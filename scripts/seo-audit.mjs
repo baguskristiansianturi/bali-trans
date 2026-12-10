@@ -19,8 +19,8 @@ const issues = [];
 const pages = [];
 const normalize = (value) => value?.replace(/\s+/g, ' ').trim() || '';
 const attr = (tag, name) => {
-  const match = tag.match(new RegExp('\\b' + name + '\\s*=\\s*["\\']([^"\\']*)["\\']', 'i'));
-  return match ? normalize(match[1]) : '';
+  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\"])(.*?)\\1", 'i'));
+  return match ? normalize(match[2]) : '';
 };
 const add = (severity, file, code, message) => issues.push({
   severity, file: path.relative(root, file).replaceAll(path.sep, '/'), code, message
