@@ -28,14 +28,14 @@ const add = (severity, file, code, message) => issues.push({
 
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, 'utf8');
-  const title = normalize(source.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/<[^>]+>/g, ''));
-  const descriptionTag = source.match(/<meta\\b[^>]*name=["']description["'][^>]*>/i)?.[0] || '';
+  const title = normalize(source.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, ''));
+  const descriptionTag = source.match(/<meta\b[^>]*name=["']description["'][^>]*>/i)?.[0] || '';
   const description = attr(descriptionTag, 'content');
-  const robotsTag = source.match(/<meta\\b[^>]*name=["']robots["'][^>]*>/i)?.[0] || '';
+  const robotsTag = source.match(/<meta\b[^>]*name=["']robots["'][^>]*>/i)?.[0] || '';
   const robots = attr(robotsTag, 'content').toLowerCase();
-  const canonicalTag = source.match(/<link\\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0] || '';
+  const canonicalTag = source.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0] || '';
   const canonical = attr(canonicalTag, 'href');
-  const h1Count = (source.match(/<h1\\b/gi) || []).length;
+  const h1Count = (source.match(/<h1\b/gi) || []).length;
 
   if (!title) add('error', file, 'missing-title', 'Halaman tidak memiliki elemen title.');
   if (!description) add('warning', file, 'missing-description', 'Meta description belum tersedia.');
