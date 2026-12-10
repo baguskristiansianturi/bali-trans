@@ -55,6 +55,11 @@
 .article-topic-tags>span { margin-right:3px; color:#64748b; font-size:12px; font-weight:700; }
 .article-topic-tags a,.article-topic-tag { padding:6px 10px; border:1px solid #e2e8f0; border-radius:999px; color:#52647a; background:#fff; font-size:12px; text-decoration:none; }
 .article-detail-page .article-sources { max-width:720px; margin:28px auto 0; }
+
+.article-detail-page .article-sources h2 { margin:0 0 10px; color:#26384f; font-size:17px; font-weight:750; }
+.article-detail-page .article-sources ol { margin:0; padding-left:20px; color:#64748b; font-size:13px; line-height:1.7; }
+.article-detail-page .article-sources li { margin:5px 0; padding-left:3px; }
+.article-detail-page .article-sources a { color:#1769aa; text-decoration:underline; text-underline-offset:3px; }
 .article-detail-page section[aria-labelledby="related-guides-title"] { max-width:720px; margin:28px auto 0; }
 .article-detail-page #related-guides-title { color:#26384f; font-size:19px; font-weight:750; }
 .article-back-link { max-width:720px; margin:28px auto 0; }
