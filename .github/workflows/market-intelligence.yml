@@ -1,6 +1,12 @@
 name: Bali Trans Market Intelligence
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/market-intelligence.mjs'
+      - 'research/**'
+      - '.github/workflows/market-intelligence.yml'
   workflow_dispatch:
   schedule:
     - cron: "43 1 * * *"
