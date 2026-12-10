@@ -1,69 +1,110 @@
-# Bali Trans — editorial and maintenance queue
+# Bali Trans — editorial and front-end completion queue
 
 **Owner:** Bali Trans  
 **Agent:** PLUITS Agent  
 **Repository:** `baguskristiansianturi/bali-trans`  
 **Last reviewed:** 2026-12-11  
-**Rule:** Use `MASTER/01-DATA/DESTINATION-MASTER.md` as the complete source inventory. This queue is a starting priority list, not a replacement for the master data.
+**Current phase:** Front-end, editorial library, UX, SEO, responsive quality and maintenance only. No backend dependency may block this phase.
 
-## Priority 0 — fix verified technical blockers
+## Mission for this phase
 
-- [ ] Review missing stylesheet reference `assets/css/pages/transport-journey-results.css` found on:
+Complete the useful public-facing website before introducing backend systems. Work continuously through the backlog without waiting for a new chat prompt. Publish low-risk, fully researched editorial and isolated front-end improvements directly to `main` after checks pass. Every meaningful change must be visible in GitHub history and on GitHub Pages after a successful deployment.
+
+Do not manufacture activity. If a page is already complete and tests pass, mark it complete and move on. Do not keep rewriting good pages or creating near-duplicate articles to inflate page count.
+
+## Priority 0 — complete and verify the existing article
+
+- [ ] Re-research the existing Pantai Kuta article against current official and primary sources.
+- [ ] Verify each material factual claim and replace stale/broken source URLs with current specific source pages.
+- [ ] Review all headings, article length, reader usefulness, internal links, FAQs, image credits/licences, alt text, metadata, canonical and preview noindex.
+- [ ] Add a visible last-reviewed record to the content audit metadata (not unnecessary dated copy inside the article body).
+- [ ] Test the article route on mobile and desktop, including source links, image fallbacks, TOC, FAQ, share, related content, and no horizontal overflow.
+- [ ] Keep it published only if evidence and checks support it; otherwise fix it before proceeding.
+
+## Priority 1 — build the first destination article cluster
+
+The current `assets/js/data.js` source contains one `BALI_BLOGS` record: `pantai-kuta-bali`. The older audit notes that describe seven articles are not the current live data baseline. Reconcile the master, source and route records before relying on historical audit notes.
+
+Create genuinely distinct, useful articles in this order:
+1. Kelingking Beach — viewpoints, access, stairs/terrain, facilities, safety and practical planning.
+2. Crystal Bay — beach character, access, marine activities, variable sea conditions, safety and responsible visits.
+3. Diamond Beach — access and stairs, terrain, viewpoints, facilities, safety and practical planning.
+4. Atuh Beach — eastern Nusa Penida coast, access, terrain, viewpoints, facilities and trip planning.
+5. Broken Beach (Pasih Uug) — coastal formation, viewpoints, access and visitor guidance.
+
+For every article:
+- establish a distinct reader need and search intent before writing;
+- review the destination master and existing routes to avoid duplicate or conflicting pages;
+- research official/primary sources and credible local/authority sources; record exact URLs and checked dates;
+- compare current competitor coverage to find unanswered visitor questions, never copy competitor wording;
+- distinguish stable facts from variable conditions such as weather, sea state, access, prices and opening times;
+- do not promise swimming/snorkelling safety or state conditions are safe without current authoritative evidence;
+- source images with suitable reuse rights, keep licence/credit details and meaningful alt text;
+- add contextually useful internal links, metadata, FAQ only when useful, and a clear update record;
+- run syntax, route, link, image, SEO, responsive and browser smoke tests before publishing.
+
+## Priority 2 — resolve technical and UX blockers
+
+- [ ] Investigate missing stylesheet reference `assets/css/pages/transport-journey-results.css` reported on:
   - `bali-intercity-transfer.html`
   - `bali-port-transfer.html`
   - `car-rental.html`
   - `private-transport.html`
   - `transport-service.html`
-- [ ] Determine whether the stylesheet was renamed or removed. Do not invent a replacement stylesheet or add broad CSS patches. Restore the correct owned module or remove only a confirmed stale reference after visual regression checks.
-- [ ] Review the other metadata warnings in the latest SEO audit artifact. Keep preview `noindex` intentional.
-- [ ] Re-run browser smoke tests and verify the live Pages deployment after fixes.
+- [ ] Determine whether the stylesheet was renamed or removed. Restore the correct module or remove only confirmed stale references; no broad CSS patch.
+- [ ] Reconcile all discovery routes with the destination master and actual article data.
+- [ ] Fix the browser smoke failures caused by missing article routes, without weakening the tests.
+- [ ] Review metadata warnings and duplicate titles/descriptions. Keep preview `noindex` intentional.
+- [ ] Test mobile navigation, all page routes, booking/inquiry front-end flows, forms and validation, back/forward, empty/error states, accessibility and overflow.
+- [ ] Check image loading, alt text, image rights/credits, layout stability and performance.
+- [ ] Preserve existing visual design unless a clearly evidenced defect warrants an isolated change.
 
-## Priority 1 — complete the first destination article cluster
+## Priority 3 — complete the front-end business experience
 
-The browser smoke suite currently expects these individual Nusa Islands articles, but the article data currently contains only the Pantai Kuta article. Research, draft, source-check, and add each as a distinct useful article:
+Before backend work, ensure that all visitor-facing screens are coherent and usable:
+- homepage and destination discovery;
+- destination and editorial article pages;
+- transport, airport/port transfer, private driver and car-rental service pages;
+- tour/activity catalogue and detail pages;
+- inquiry/quote/booking forms with clear front-end-only status;
+- cart/checkout presentation without implying that a real payment or booking was processed;
+- About, Contact, FAQ/help, partner information, legal/privacy and image-credit pages;
+- shared navigation, footer, language/currency UI and mobile behavior.
 
-1. [ ] Kelingking Beach — viewpoints, access, stairs/terrain, facilities, safety, best visit windows, transport planning.
-2. [ ] Crystal Bay — beach character, swimming/snorkelling conditions, access, facilities, safety, responsible marine activities.
-3. [ ] Diamond Beach — access and stairs, terrain, viewpoints, facilities, safety, practical visit planning.
+Do not display technical placeholder copy such as “demo” as polished customer-facing content. Where a backend-dependent action cannot actually complete, explain its current front-end status clearly and honestly.
 
-For each article:
-- establish distinct search intent and avoid repeating generic Nusa Penida copy;
-- cite authoritative and current sources for facts;
-- separate stable facts from conditions that change seasonally or daily;
-- add metadata, descriptive image alt text, FAQ only where genuinely useful, topic tags, and relevant internal links;
-- preserve stable URLs and verify all related links;
-- run source, route, and mobile browser tests before publication.
+## Priority 4 — Bali-wide content expansion
 
-## Priority 2 — expand Bali-wide coverage
+After the initial article cluster and front-end blockers are complete, prioritize destination coverage from `MASTER/01-DATA/DESTINATION-MASTER.md` by visitor usefulness, business relevance, source availability, search demand and genuine competitor gaps.
 
-Build the article plan from the destination master and group it into useful topic clusters rather than publishing a thin page for every keyword variation:
-
+Build coherent clusters for:
 - Bali regions and travel bases;
 - beaches and coastal destinations;
-- temples, culture, and local etiquette;
-- nature, waterfalls, mountains, and outdoor activities;
+- temples, culture and local etiquette;
+- nature, waterfalls, mountains and outdoor activities;
 - family-friendly and accessible travel;
 - adventure and watersports;
 - itineraries by trip length and traveller needs;
 - airport/port transfers and getting around;
-- seasonal, weather, and practical travel guidance.
+- seasonal and practical travel guidance.
 
-Prioritize pages by visitor usefulness, business relevance, search demand, competition gap, source availability, and distinct intent. Maintain one canonical page per intent unless a clear user need justifies separate pages.
+One canonical page per genuine visitor intent. Do not create thin pages for every keyword variation.
 
-## Priority 3 — recurring maintenance
+## Priority 5 — continuous care and completion standard
 
-- [ ] Re-check time-sensitive claims against primary sources and update `last_checked` dates.
-- [ ] Detect broken internal/external links, orphan pages, duplicate titles/descriptions, missing canonicals, and outdated sitemap entries.
-- [ ] Review competitor SERP changes and content gaps without copying competitor text.
-- [ ] Review Search Console impressions, clicks, CTR, indexing, and query/page performance when a verified connection is configured.
-- [ ] Review Core Web Vitals and mobile experience with actual measurement data.
-- [ ] Produce a dated owner report and keep an evidence trail for every content or URL change.
+- [ ] Recheck each published article at least every 48 hours for source freshness, broken links, factual changes, image availability/rights and competitor/search-intent changes.
+- [ ] Rotate through all public routes to check responsive behavior, navigation, forms, accessibility, performance and SEO.
+- [ ] Check broken internal/external links, orphan pages, duplicate metadata, canonical integrity, structured data and sitemap coverage.
+- [ ] Review Search Console and analytics only when authorized connections provide reliable data.
+- [ ] Maintain a dated owner report and evidence trail for every meaningful change.
 
-## Current monitoring baseline
+A page/article is complete only when its content is useful and sourced, metadata and links are correct, images are licensed/credited, mobile/desktop behavior is verified, accessibility and technical checks pass, no high-severity issue remains, and the deployed GitHub Pages version has been checked. A successful deployment alone is not proof of quality or search indexing.
 
-The automated source audit on 2026-12-11 checked 33 HTML pages and reported:
-- 5 broken local stylesheet references (the repeated missing file above);
+## Monitoring baseline
+
+The existing source audit previously checked 33 HTML pages and reported:
+- 5 broken local stylesheet references (the repeated missing file listed above);
 - 20 metadata/heading/canonical warnings;
 - 31 informational preview noindex findings.
 
-The SEO monitor itself passed. These are source-level findings, not Google ranking or live-indexing measurements. The mobile browser smoke suite still fails because the three Nusa Penida article routes above are not present in the current article data. Do not mark the website QA as fully passed until those routes are implemented and verified.
+The SEO audit passing does not mean the full site QA passed. Re-run the audit and browser suite against the current commit; update this baseline with actual fresh results. The scheduled SEO workflow is a technical monitor only, not the always-on AI manager.
