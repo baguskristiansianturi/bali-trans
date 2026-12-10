@@ -32,6 +32,13 @@ function getArticlePublicUrl(blog) {
             return '<section class="article-recommended" aria-labelledby="related-guides-title"><div class="article-recommended__heading"><span>RECOMMENDED READING</span><h2 id="related-guides-title">Artikel terkait</h2><p>Pilihan bacaan lain yang memiliki topik atau konteks destinasi serupa.</p></div>' + (cards ? '<div class="article-recommended__grid">' + cards + '</div>' : '<div class="article-recommended__empty">Belum ada artikel lain yang cukup relevan untuk direkomendasikan. Bagian ini akan terisi saat artikel terkait diterbitkan.</div>') + '</section>';
         }
 
+        function renderArticleSources(blog) {
+            const sources = Array.isArray(blog.sources) ? blog.sources.filter(source => source && /^https?:\/\//i.test(String(source.url || ''))) : [];
+            if (!sources.length) return '';
+            const escapeHtml = value => String(value || '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+            return '<section class="article-sources" aria-labelledby="article-sources-title"><h2 id="article-sources-title">Sumber dan referensi</h2><ol>' + sources.map(source => '<li><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.title || source.url) + '</a></li>').join('') + '</ol></section>';
+        }
+
         function renderArticleFaq(blog) {
             const items = Array.isArray(blog.faq) ? blog.faq : [];
             if (!items.length) return '';
@@ -327,6 +334,7 @@ function getArticlePublicUrl(blog) {
                                 ${articleContent}
                             </div>
                         </div>
+                        ${renderArticleSources(blog)}
                         ${renderArticleFaq(blog)}
                         ${renderArticleConclusion(blog)}
                         ${renderArticleTopicTags(blog)}
