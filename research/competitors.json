@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "market": "Bali, Indonesia",
+  "note": "Seed list for public-surface monitoring only. No private sales data is implied. Review relevance against Bali Trans' confirmed services.",
+  "competitors": [
+    {
+      "name": "Bali Nusa Transport",
+      "url": "https://balinusatransport.com/",
+      "focus": [
+        "private driver",
+        "airport transfer",
+        "car rental with driver",
+        "day tours"
+      ],
+      "source": "https://balinusatransport.com/"
+    },
+    {
+      "name": "LokaVibe",
+      "url": "https://lokavibe.com/",
+      "focus": [
+        "day tours",
+        "airport transfers"
+      ],
+      "source": "https://lokavibe.com/"
+    },
+    {
+      "name": "Bali Simple Trip",
+      "url": "https://balisimpletrip.com/",
+      "focus": [
+        "private driver",
+        "tour packages",
+        "airport transfer"
+      ],
+      "source": "https://balisimpletrip.com/"
+    },
+    {
+      "name": "Transport Service Bali",
+      "url": "https://www.transportservicebali.com/",
+      "focus": [
+        "private driver",
+        "airport transfer",
+        "tour packages"
+      ],
+      "source": "https://www.transportservicebali.com/"
+    },
+    {
+      "name": "Great Rides Bali Transport",
+      "url": "https://greatridesbalitransport.com/",
+      "focus": [
+        "fixed-rate transport",
+        "airport transfer",
+        "private driver"
+      ],
+      "source": "https://greatridesbalitransport.com/"
+    },
+    {
+      "name": "KSP Rent",
+      "url": "https://tourtravelinbali.com/",
+      "focus": [
+        "private driver",
+        "car rental",
+        "airport transfer"
+      ],
+      "source": "https://tourtravelinbali.com/"
+    }
+  ]
+}
