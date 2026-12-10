@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "market": "Bali",
+  "status": "hypotheses-not-volume-data",
+  "guidance": "These are seed topic clusters derived from the service catalogue and public competitor page language. They are not keyword-volume, difficulty, rank, or conversion measurements. Validate with Search Console or another authorized source before claiming metrics.",
+  "clusters": [
+    {
+      "cluster": "Airport transfer",
+      "intent": "transactional",
+      "keywords": [
+        "Bali airport transfer",
+        "Ngurah Rai airport transfer",
+        "DPS airport pickup",
+        "airport transfer to Ubud",
+        "airport transfer to Seminyak"
+      ],
+      "landingPage": "bali-airport-transfer.html",
+      "priority": "high",
+      "why": "Directly matches a confirmed Bali Trans service category."
+    },
+    {
+      "cluster": "Private transport",
+      "intent": "commercial",
+      "keywords": [
+        "private driver Bali",
+        "Bali car with driver",
+        "private transport Bali",
+        "hire driver in Bali"
+      ],
+      "landingPage": "private-transport.html",
+      "priority": "high",
+      "why": "Directly matches confirmed private transport category."
+    },
+    {
+      "cluster": "Intercity transfer",
+      "intent": "transactional",
+      "keywords": [
+        "Bali private transfer between cities",
+        "Ubud to Uluwatu private transfer",
+        "Seminyak to Ubud transfer"
+      ],
+      "landingPage": "bali-intercity-transfer.html",
+      "priority": "high",
+      "why": "Matches existing intercity transfer page; route variants need unique useful details, not doorway pages."
+    },
+    {
+      "cluster": "Port transfer",
+      "intent": "transactional",
+      "keywords": [
+        "Bali port transfer",
+        "Padang Bai port transfer",
+        "Sanur port pickup"
+      ],
+      "landingPage": "bali-port-transfer.html",
+      "priority": "medium",
+      "why": "Matches existing port transfer page; verify actual ports and coverage."
+    },
+    {
+      "cluster": "Private day tour",
+      "intent": "commercial",
+      "keywords": [
+        "Bali private day tour",
+        "Bali private driver itinerary",
+        "Bali custom day tour"
+      ],
+      "landingPage": "bali-private-day-tour.html",
+      "priority": "high",
+      "why": "Matches confirmed private day-tour category."
+    },
+    {
+      "cluster": "Destination planning",
+      "intent": "informational",
+      "keywords": [
+        "best places to visit in Bali",
+        "Bali itinerary 3 days",
+        "Bali itinerary 5 days",
+        "things to do in Ubud",
+        "South Bali travel guide"
+      ],
+      "landingPage": "blog and destination articles",
+      "priority": "medium",
+      "why": "Supports destination research and internal links to confirmed services."
+    }
+  ]
+}
