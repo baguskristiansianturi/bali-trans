@@ -68,7 +68,7 @@ async function checkRoute(label, query, expectedHeading) {
 }
 
 try {
-  await checkRoute('homepage', '', 'Find your way around Bali');
+  await checkRoute('homepage', '', 'Discover Bali.');
   await page.waitForSelector('.bt-site-header[data-ready="true"]');
   await page.waitForSelector('.bt-site-footer');
   const homepageShellCounts = await page.evaluate(() => ({
