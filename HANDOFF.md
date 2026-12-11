@@ -120,3 +120,13 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Counts are derived from published article-to-Master relations. Latest uses Master record `master_added_at` / `master_updated_at` metadata and falls back to Master array order for legacy records; it does not sort by article upload date.
 - Cards link to the published editorial article route, not to the legacy region discovery view. Destination Hub and Editorial Article remain distinct page families.
 - Added the Destination Hub publication/count/Latest checklist to `SOP.md` and updated `TEMPLATE-REGISTRY.md`. Physical Android visual QA and final visual approval remain pending.
+
+
+## Private transport soft-launch scope — 11 December 2026
+
+- Narrowed the private transport request page to private vehicle-with-driver hire; airport-transfer and harbour-transfer tabs were removed from this page.
+- Replaced one-way/return fields with a start date and end date, daily service hours, passenger count, preferred vehicle, pickup location, destination/area and itinerary notes.
+- Rental duration is calculated as the date difference (end date minus start date). The form rejects an end date that is not later than the start date.
+- The CTA sends a WhatsApp availability request for the entire selected period. It does not claim live inventory or confirm a reservation: vehicle scheduling and final price still require team confirmation.
+- Added a direct link to the existing private tour page so the two soft-launch service families remain Private Transport and Tour Packages.
+- Automated browser smoke test updated to cover date-range calculation and the WhatsApp payload. GitHub Actions validation/deployment for this change must be checked before calling it live.
