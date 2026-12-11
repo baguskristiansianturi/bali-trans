@@ -105,7 +105,7 @@
         '<a class="bt-footer-contact" href="' + routes.contact + '">Contact our team <span aria-hidden="true">→</span></a></div>' +
       '<nav class="bt-footer-links" aria-label="Explore"><h2>Explore</h2><a href="' + routes.destinations + '">Destinations</a><a href="' + routes.tours + '">Tours</a><a href="./transport-service.html">Private transport</a><a href="' + routes.guides + '">Travel guides</a></nav>' +
       '<nav class="bt-footer-links" aria-label="Information"><h2>Information</h2><a href="' + routes.about + '">About us</a><a href="' + routes.contact + '">Contact</a><a href="' + routes.faq + '">FAQs</a><a href="' + routes.terms + '">Terms &amp; conditions</a><a href="' + routes.privacy + '">Privacy policy</a></nav>' +
-    '</div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' ' + brandName + '. All rights reserved.</span><span>Bali, Indonesia</span></div></div>';
+    '</div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' ' + brandName + '. All rights reserved.</span></div></div>';
 
   function init() {
     // Rebuild the shared shell from one canonical template instead of retaining stale/duplicated controls.
