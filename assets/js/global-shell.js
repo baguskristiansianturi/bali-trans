@@ -318,11 +318,9 @@
     }
     if (isHomePage && params.has('q') && typeof window.handleGlobalSearch === 'function') {
       const query = params.get('q');
-      searchPanel.classList.remove('hidden');
-      searchButton.setAttribute('aria-expanded', 'true');
-      searchButton.setAttribute('aria-label', 'Close search');
-      document.getElementById('headerSearchIcon').textContent = '×';
-      searchInput.value = query;
+      if (searchPanel) searchPanel.classList.remove('hidden');
+      if (searchButton) { searchButton.setAttribute('aria-expanded', 'true'); searchButton.setAttribute('aria-label', 'Close search'); }
+      if (searchInput) searchInput.value = query;
       window.handleGlobalSearch(query);
     }
     header.dataset.ready = 'true';
