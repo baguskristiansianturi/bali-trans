@@ -43,10 +43,6 @@ function renderHomeView(){
  .bdm-home .bdm-section-head{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:14px}
  .bdm-home .bdm-section-head>div{min-width:0;width:100%}
  .bdm-home .bdm-link{font-size:11px}
- .bdm-home .bdm-hero{min-height:440px}
- .bdm-home .bdm-hero-copy{padding:42px 0 58px}
- .bdm-home .bdm-hero-search{grid-template-columns:minmax(0,1fr) auto}
- .bdm-home .bdm-search-submit{padding-inline:13px;font-size:11px}
  .bdm-home .bdm-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .bdm-home .bdm-category-card,.bdm-home .bdm-category-main{min-height:215px}
  .bdm-home .bdm-category-copy{padding:14px}
@@ -63,10 +59,7 @@ function renderHomeView(){
 }
 @media(max-width:380px){
  .bdm-home .bdm-wrap{padding-inline:12px}
- .bdm-home .bdm-hero{min-height:420px}
  .bdm-home h1{font-size:clamp(34px,10vw,40px)}
- .bdm-home .bdm-hero-search{grid-template-columns:minmax(0,1fr);gap:5px}
- .bdm-home .bdm-search-submit{width:100%}
  .bdm-home .bdm-offer-card{flex-basis:88%;height:190px}
  .bdm-home .bdm-category-card,.bdm-home .bdm-category-main{min-height:195px}
  .bdm-home .bdm-blog-grid{gap:8px}
