@@ -244,27 +244,25 @@ try {
   await page.goto('http://127.0.0.1:4173/private-transport.html', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.bt-site-header[data-ready="true"]');
   await page.evaluate(() => { window.__capturedWhatsApp = []; window.open = (url) => { window.__capturedWhatsApp.push(String(url)); return null; }; });
-  await page.locator('input[name="direction"][value="to"]').check();
   await page.locator('#pickup').fill('Kuta family hotel');
-  await page.locator('#destinationAirport').selectOption({ index: 0 });
-  const nextDay = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
-  await page.locator('#travelDate').fill(nextDay);
-  await page.locator('#travelTime').fill('10:30');
-  await page.locator('#flightNumber').fill('QZ 506');
+  await page.locator('#destination').fill('Ubud and North Bali');
+  const startDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
+  const endDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 5); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
+  await page.locator('#startDate').fill(startDate);
+  await page.locator('#endDate').fill(endDate);
+  await page.locator('#startTime').fill('10:30');
+  await page.locator('#endTime').fill('18:00');
   await page.locator('#passengers').selectOption({ label: '3 passengers' });
   await page.locator('#notes').fill('Please quote a child seat.');
+  if (!(await page.locator('#durationValue').textContent()).includes('3 days')) throw new Error('Private transport should calculate the selected date range');
   await page.locator('#transportForm button[type="submit"]').click();
   await page.waitForFunction(() => window.__capturedWhatsApp && window.__capturedWhatsApp.length === 1);
   const privateTransportRequest = await page.evaluate(() => window.__capturedWhatsApp[0]);
   const privateTransportUrl = new URL(privateTransportRequest);
   const privateTransportMessage = privateTransportUrl.searchParams.get('text') || '';
   if (privateTransportUrl.hostname !== 'wa.me' || privateTransportUrl.pathname !== '/628218187917') throw new Error('Private transport must target the configured WhatsApp number');
-  for (const detail of ['Airport transfer', 'Kuta family hotel', 'Ngurah Rai International Airport', nextDay, '10:30', 'QZ 506', '3 passengers', 'Please quote a child seat.']) { if (!privateTransportMessage.includes(detail)) throw new Error('Private transport WhatsApp message is missing: ' + detail); }
-  await page.locator('[data-service="daily"]').click();
-  if (!(await page.locator('#durationWrap').isVisible()) || await page.locator('#flightWrap').isVisible()) throw new Error('Daily car hire must show duration and hide flight-only fields');
-  await page.locator('[data-service="harbour"]').click();
-  if (!(await page.locator('#directionField').isVisible()) || await page.locator('#flightWrap').isVisible()) throw new Error('Harbour transfer must show direction and hide airport flight fields');
-  console.log('PASS private transport WhatsApp enquiry includes trip details; service tabs switch correctly');
+  for (const detail of ['Kuta family hotel', 'Ubud and North Bali', startDate, endDate, '3 days', '10:30', '18:00', '3 passengers', 'Please quote a child seat.']) { if (!privateTransportMessage.includes(detail)) throw new Error('Private transport WhatsApp message is missing: ' + detail); }
+  console.log('PASS private transport date-range duration and WhatsApp availability request');
 
   await page.goto('http://127.0.0.1:4173/index.html?page=contact', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#contactEnquiryForm'));
