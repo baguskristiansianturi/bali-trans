@@ -101,3 +101,14 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
 .bt-mobile-register-note a{color:#31558d;font-weight:750;text-decoration:underline;text-underline-offset:2px}
 .bt-mobile-account+.bt-mobile-extras{margin-top:12px}
 .bt-mobile-extras button{font-size:12px}
+
+/* BDM Trans homepage: simple editorial-site header, not an app navigation bar. */
+.bt-home-site-header .bt-header-row{min-height:64px;justify-content:stretch}
+.bt-home-site-header .bt-home-header-actions{width:100%;margin:0;justify-content:space-between;gap:12px}
+.bt-home-site-header .bt-mobile-toggle{display:grid!important;width:40px;height:40px}
+.bt-home-site-header .bt-locale{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #e1e9e8;background:#fff}
+.bt-home-site-header #localeButton .bt-locale-flag{display:inline-block!important;font-size:19px;line-height:1}
+.bt-home-site-header #localeButton .bt-locale-current-code{display:inline-block!important;font-size:12px;line-height:1;font-weight:850}
+.bt-home-site-header .bt-mobile-panel{border-top:1px solid #edf1f0;box-shadow:0 12px 24px #102a4310}
+.bt-home-site-header .bt-mobile-links a{border-radius:8px}
+@media(max-width:767px){.bt-home-site-header .bt-header-row{min-height:58px}.bt-home-site-header .bt-mobile-toggle{width:38px;height:38px}.bt-home-site-header .bt-locale{height:38px}.bt-home-site-header .bt-mobile-panel{padding:10px 0 14px}}
