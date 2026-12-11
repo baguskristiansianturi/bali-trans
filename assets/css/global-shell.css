@@ -138,3 +138,33 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
  .bt-home-site-header .bt-home-brand .bt-brand-name{font-size:15px}
  .bt-home-site-header .bt-home-brand .bt-brand-tagline{font-size:7px}
 }
+
+
+/* Footer scale and spacing: compact, readable, and consistent on phones. */
+.bt-site-footer{margin-top:36px;font-size:12px;line-height:1.5}
+.bt-site-footer .bt-footer-inner{padding:30px 20px 14px}
+.bt-site-footer .bt-footer-grid{gap:24px;padding-bottom:22px}
+.bt-site-footer .bt-footer-brand{gap:8px;margin-bottom:8px}
+.bt-site-footer .bt-footer-brand .bt-brand-mark{width:30px;height:30px;font-size:16px}
+.bt-site-footer .bt-footer-brand .bt-brand-name{font-size:16px}
+.bt-site-footer .bt-footer-copy{max-width:280px;margin-bottom:10px;font-size:12px;line-height:1.55}
+.bt-site-footer .bt-footer-contact{font-size:12px}
+.bt-site-footer .bt-footer-links{gap:7px;min-width:0}
+.bt-site-footer .bt-footer-links h2{margin:1px 0 4px;font-size:10px;letter-spacing:.08em}
+.bt-site-footer .bt-footer-links a{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.bt-site-footer .bt-footer-bottom{padding-top:12px;font-size:10px;line-height:1.45}
+@media(max-width:700px){
+ .bt-site-footer{margin-top:26px}
+ .bt-site-footer .bt-footer-inner{padding:24px 14px 13px}
+ .bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 14px;padding-bottom:18px}
+ .bt-site-footer .bt-footer-intro{grid-column:1/-1}
+ .bt-site-footer .bt-footer-links{gap:6px}
+ .bt-site-footer .bt-footer-links h2{font-size:9.5px}
+ .bt-site-footer .bt-footer-links a{font-size:11px;line-height:1.4}
+ .bt-site-footer .bt-footer-bottom{flex-direction:row;align-items:flex-start;gap:8px;font-size:9.5px}
+}
+@media(max-width:360px){
+ .bt-site-footer .bt-footer-inner{padding-inline:12px}
+ .bt-site-footer .bt-footer-grid{column-gap:10px}
+ .bt-site-footer .bt-footer-links a{font-size:10.5px}
+}
