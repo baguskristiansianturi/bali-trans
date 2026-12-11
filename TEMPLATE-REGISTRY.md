@@ -20,7 +20,7 @@ This file is the canonical index of reusable layouts and shared components. When
 | Site-wide header, navigation, footer | `assets/js/global-shell.js` | `assets/css/global-shell.css`, `assets/css/styles.css` | Shared source exists; preserve it and change it centrally |
 | Airport transfer / service booking form | `booking-form.html` | `assets/css/pages/booking-form.css`, `assets/js/pages/booking-form.js` | Canonical booking-form design; service adapter being expanded |
 | Tour detail — Bali Dolphin Tour | SPA renderer in `assets/js/views/detail.js` | `assets/css/styles.css`; SEO metadata/schema in `assets/js/navigation.js` | Template SEO layer implemented (heading/alt/meta/JSON-LD); production indexing remains blocked by site-wide noindex and client-rendered SPA architecture |
-| Private day-tour service page | `bali-private-day-tour.html` | `assets/css/pages/bali-private-day-tour.css`, `assets/js/pages/bali-private-day-tour-form.js` | Separate service-detail layout; keep scoped |
+| Tour packages | `bali-private-day-tour.html` | `assets/css/pages/bali-private-day-tour.css`, `assets/js/pages/bali-private-day-tour-form.js` | Launch service family; existing package/detail layout retained |
 | Destination hub | `assets/js/views/destination-hub.js` | `assets/css/pages/destination-hub.css`; taxonomy `content/bali-master-data.json`; published article links from `BALI_BLOGS` | First responsive implementation; awaiting Mas Bagus's visual approval and live QA |
 | Destination category catalog | To be selected and approved | Reuses destination catalog card/filter components with category context | Structure defined; visual template not yet approved |
 | Destination place detail | To be selected and approved | Destination place data from `MASTER/01-DATA/DESTINATION-MASTER.md`; dedicated place renderer/styles to be recorded | Separate destination template required; not yet approved |
@@ -79,3 +79,8 @@ After implementation:
 - Verify responsive behaviour and affected interactions.
 - Check GitHub Actions deployment and the actual live URL.
 - Update this registry and `HANDOFF.md` with what was actually verified.
+
+
+## Soft-launch service scope — 11 December 2026
+
+For the initial BDM Trans soft launch, the public offer is limited to two service families: **Private Transport** and **Tour Packages**. The private-transport request form uses a start/end date range and calculates rental days as the difference between those dates. Its current WhatsApp handoff is an availability enquiry only; it is not a live inventory engine or booking confirmation. Do not claim automatic vehicle availability until a real schedule/inventory source is implemented and overlap checks are tested.
