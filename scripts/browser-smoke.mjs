@@ -142,6 +142,29 @@ try {
   await checkRoute('article detail', '?page=blog-read&item=pantai-kuta-bali', 'Pantai Kuta Bali');
   if (await page.locator('#article-sources-title').count() !== 1) throw new Error('Existing article detail is missing its source list');
   await checkRoute('Nusa Islands region', '?page=discovery&item=region%3Anusa', 'Explore the Nusa Islands');
+  await page.goto('http://127.0.0.1:4173/private-transport.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.bt-site-header[data-ready="true"]');
+  await page.evaluate(() => { window.__capturedWhatsApp = []; window.open = (url) => { window.__capturedWhatsApp.push(String(url)); return null; }; });
+  await page.locator('#pickup').fill('Kuta family hotel');
+  await page.locator('#destination').fill('Ubud and North Bali');
+  const startDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
+  const endDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 5); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
+  await page.locator('#startDate').fill(startDate);
+  await page.locator('#endDate').fill(endDate);
+  await page.locator('#startTime').fill('10:30');
+  await page.locator('#endTime').fill('18:00');
+  await page.locator('#passengers').selectOption({ label: '3 passengers' });
+  await page.locator('#notes').fill('Please quote a child seat.');
+  if (!(await page.locator('#durationValue').textContent()).includes('3 days')) throw new Error('Private transport should calculate the selected date range');
+  await page.locator('#transportForm button[type="submit"]').click();
+  await page.waitForFunction(() => window.__capturedWhatsApp && window.__capturedWhatsApp.length === 1);
+  const privateTransportRequest = await page.evaluate(() => window.__capturedWhatsApp[0]);
+  const privateTransportUrl = new URL(privateTransportRequest);
+  const privateTransportMessage = privateTransportUrl.searchParams.get('text') || '';
+  if (privateTransportUrl.hostname !== 'wa.me' || privateTransportUrl.pathname !== '/628218187917') throw new Error('Private transport must target the configured WhatsApp number');
+  for (const detail of ['Kuta family hotel', 'Ubud and North Bali', startDate, endDate, '3 days', '10:30', '18:00', '3 passengers', 'Please quote a child seat.']) { if (!privateTransportMessage.includes(detail)) throw new Error('Private transport WhatsApp message is missing: ' + detail); }
+  console.log('PASS private transport date-range duration and WhatsApp availability request');
+
   await checkRoute('Kelingking Beach article', '?page=blog-read&item=nusa-penida-kelingking-beach', 'Kelingking Beach: Viewpoints, Access and Safety');
   if (await page.locator('#article-sources-title').count() !== 1) throw new Error('Kelingking article is missing its source list');
   await checkRoute('Crystal Bay article', '?page=blog-read&item=nusa-penida-crystal-bay', 'Crystal Bay: Coastal Views and Marine Activities');
@@ -241,28 +264,7 @@ try {
   await page.getByRole('link', { name: 'Travel guides' }).last().click();
   await page.waitForURL('**/index.html?page=blog');
   console.log('PASS shared shell, outside-click close and working travel-guide route');
-  await page.goto('http://127.0.0.1:4173/private-transport.html', { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.bt-site-header[data-ready="true"]');
-  await page.evaluate(() => { window.__capturedWhatsApp = []; window.open = (url) => { window.__capturedWhatsApp.push(String(url)); return null; }; });
-  await page.locator('#pickup').fill('Kuta family hotel');
-  await page.locator('#destination').fill('Ubud and North Bali');
-  const startDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
-  const endDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 5); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
-  await page.locator('#startDate').fill(startDate);
-  await page.locator('#endDate').fill(endDate);
-  await page.locator('#startTime').fill('10:30');
-  await page.locator('#endTime').fill('18:00');
-  await page.locator('#passengers').selectOption({ label: '3 passengers' });
-  await page.locator('#notes').fill('Please quote a child seat.');
-  if (!(await page.locator('#durationValue').textContent()).includes('3 days')) throw new Error('Private transport should calculate the selected date range');
-  await page.locator('#transportForm button[type="submit"]').click();
-  await page.waitForFunction(() => window.__capturedWhatsApp && window.__capturedWhatsApp.length === 1);
-  const privateTransportRequest = await page.evaluate(() => window.__capturedWhatsApp[0]);
-  const privateTransportUrl = new URL(privateTransportRequest);
-  const privateTransportMessage = privateTransportUrl.searchParams.get('text') || '';
-  if (privateTransportUrl.hostname !== 'wa.me' || privateTransportUrl.pathname !== '/628218187917') throw new Error('Private transport must target the configured WhatsApp number');
-  for (const detail of ['Kuta family hotel', 'Ubud and North Bali', startDate, endDate, '3 days', '10:30', '18:00', '3 passengers', 'Please quote a child seat.']) { if (!privateTransportMessage.includes(detail)) throw new Error('Private transport WhatsApp message is missing: ' + detail); }
-  console.log('PASS private transport date-range duration and WhatsApp availability request');
+
 
   await page.goto('http://127.0.0.1:4173/index.html?page=contact', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#contactEnquiryForm'));
