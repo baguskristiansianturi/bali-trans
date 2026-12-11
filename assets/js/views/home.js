@@ -47,7 +47,7 @@ function renderHomeView(){
  .bdm-home .bdm-hero-copy{padding:42px 0 58px}
  .bdm-home .bdm-hero-search{grid-template-columns:minmax(0,1fr) auto}
  .bdm-home .bdm-search-submit{padding-inline:13px;font-size:11px}
- .bdm-home .bdm-discovery-grid{grid-template-columns:minmax(0,1fr);gap:17px}
+ .bdm-home .bdm-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .bdm-home .bdm-category-card,.bdm-home .bdm-category-main{min-height:215px}
  .bdm-home .bdm-category-copy{padding:14px}
  .bdm-home .bdm-category-copy strong{font-size:16px}
