@@ -97,19 +97,12 @@
   footer.className = 'bt-site-footer';
   footer.innerHTML =
     '<div class="bt-footer-inner"><div class="bt-footer-grid">' +
-      '<div class="bt-footer-intro"><a class="bt-footer-brand" href="' + routes.home + '" aria-label="' + brandName + ' home"><span class="bt-brand-mark">' + brandName.charAt(0) + '</span><span class="bt-brand-name">' + brandName + '</span></a>' +
-        '<p class="bt-footer-copy">Discover Bali tours, local experiences and private transport. Compare trip details and contact our team to discuss your plans before booking.</p>' +
-        '<a class="bt-footer-cta" href="' + routes.contact + '">Talk to our team <span aria-hidden="true">→</span></a>' +
-        '<div class="bt-footer-highlights"><div><strong>Explore Bali</strong><span>Tours and places worth discovering.</span></div><div><strong>Private transport</strong><span>Discuss routes, pickup and timing.</span></div></div></div>' +
-      '<div class="bt-footer-cols">' +
-        '<section><h2>Discover</h2><ul><li><a href="' + routes.destinations + '">Destinations</a></li><li><a href="' + routes.tours + '">Attraction</a></li><li><a href="' + routes.guides + '">Blog</a></li></ul></section>' +
-        '<section><h2>Plan your trip</h2><ul><li><a href="' + routes.tours + '">Tour packages</a></li><li><a href="./transport-service.html">Private transport</a></li><li><a href="./bali-airport-transfer.html">Airport transfer</a></li><li><a href="./bali-port-transfer.html">Port transfer</a></li><li><a href="./bali-private-day-tour.html">Private day tour</a></li></ul></section>' +
-        '<section><h2>Help &amp; support</h2><ul><li><a href="' + routes.help + '">Help centre</a></li><li><a href="' + routes.faq + '">FAQs</a></li><li><a href="' + routes.contact + '">Contact our team</a></li></ul></section>' +
-        '<section><h2>About us</h2><ul><li><a href="' + routes.about + '">About ' + brandName + '</a></li><li><a href="' + routes.terms + '">Terms &amp; conditions</a></li><li><a href="' + routes.privacy + '">Privacy policy</a></li><li><a href="' + routes.partners + '">Partner enquiries</a></li></ul></section>' +
-        '<section><h2>Your account</h2><ul><li><a href="' + routes.account + '">Create account</a></li><li><a href="' + routes.tours + '">Continue as guest</a></li><li><a href="' + routes.contact + '">Booking assistance</a></li></ul></section>' +
-      '</div></div>' +
-      '<div class="bt-footer-note"><span class="bt-footer-note-icon" aria-hidden="true">ⓘ</span><div><strong>Planning something special in Bali?</strong><p>Tell us your destination, dates and group size. Confirm trip details, prices and availability with our team before booking.</p></div></div>' +
-      '<div class="bt-footer-bottom"><p>© 2026 ' + brandName + '. Tours, experiences and private transport in Bali.</p><p>Trip details, prices and availability should be confirmed with our team before booking.</p></div></div>';
+      '<div class="bt-footer-intro"><a class="bt-footer-brand" href="' + routes.home + '" aria-label="' + brandName + ' home"><span class="bt-brand-mark">B</span><span class="bt-brand-name">' + brandName + '</span></a>' +
+        '<p class="bt-footer-copy">Private tours, local experiences and transport across Bali.</p>' +
+        '<a class="bt-footer-contact" href="' + routes.contact + '">Contact our team <span aria-hidden="true">→</span></a></div>' +
+      '<nav class="bt-footer-links" aria-label="Explore"><h2>Explore</h2><a href="' + routes.destinations + '">Destinations</a><a href="' + routes.tours + '">Tours</a><a href="./transport-service.html">Private transport</a><a href="' + routes.guides + '">Travel guides</a></nav>' +
+      '<nav class="bt-footer-links" aria-label="Information"><h2>Information</h2><a href="' + routes.about + '">About us</a><a href="' + routes.contact + '">Contact</a><a href="' + routes.faq + '">FAQs</a><a href="' + routes.terms + '">Terms &amp; conditions</a><a href="' + routes.privacy + '">Privacy policy</a></nav>' +
+    '</div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' ' + brandName + '. All rights reserved.</span><span>Bali, Indonesia</span></div></div>';
 
   function init() {
     // Rebuild the shared shell from one canonical template instead of retaining stale/duplicated controls.
