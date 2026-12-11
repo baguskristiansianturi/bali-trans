@@ -119,3 +119,12 @@ A change is not complete until source validation passes, deployment succeeds, th
 - [ ] Review the Destination Hub design with Mas Bagus and complete visual QA on physical Android and desktop.
 - [ ] Complete source validation, browser checks, GitHub Pages deployment and live URL verification for this implementation.
 - [ ] Add `master_added_at` to new Master destination records and maintain it as part of the content publication workflow.
+
+
+## 11 December 2026 — soft-launch focus
+- [x] Narrow private transport page to multi-day private vehicle hire with driver.
+- [x] Add start/end date selection and automatic rental-day calculation.
+- [x] Validate date range and include complete schedule, duration, passenger count and vehicle preference in the WhatsApp enquiry.
+- [ ] Connect a real vehicle calendar/inventory so availability can be checked automatically and overlapping reservations prevented.
+- [ ] Reconcile homepage navigation and service discovery so the public launch presents only Private Transport and Tour Packages.
+- [ ] Complete the launch audit: final brand/legal details, contact number, pricing, vehicle fleet, policies and mobile QA.
