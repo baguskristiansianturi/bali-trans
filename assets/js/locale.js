@@ -600,7 +600,7 @@ window.BALI_TRANSLATIONS = {"Explore Bali":"Jelajahi Bali","Discover Bali tours,
     apply(document, language);
     const flag = document.getElementById('localeCurrentFlag');
     const code = document.getElementById('localeCurrentCode');
-    if (flag) flag.textContent = language === 'id' ? '🇮🇩' : '🇬🇧';
+    if (flag) flag.textContent = language === 'id' ? '🇮🇩' : '🇺🇸';
     if (code) code.textContent = language === 'id' ? 'IDR' : 'USD';
     document.querySelectorAll('[data-locale]').forEach(function (button) {
       const selected = button.getAttribute('data-locale') === language;
