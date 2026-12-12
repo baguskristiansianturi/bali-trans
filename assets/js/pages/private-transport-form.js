@@ -35,11 +35,11 @@ $('clearSelection').addEventListener('click',()=>{selected=null;$('selectionSumm
 const pickup=$('pickupDate'),ret=$('returnDate'),todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
 pickup.min=todayDate();ret.min=todayDate();
 pickup.addEventListener('change',()=>{ret.min=pickup.value||todayDate();if(ret.value&&ret.value<=pickup.value)ret.value='';});
-$('rentalSearchForm').addEventListener('submit',e=>{e.preventDefault();if(!pickup.value||!ret.value){alert('Silakan pilih tanggal kedatangan dan kepulangan.');return;}if(ret.value<=pickup.value){alert('Tanggal kepulangan harus setelah tanggal kedatangan.');return;}
+$('rentalSearchForm').addEventListener('submit',e=>{e.preventDefault();if(!pickup.value||!ret.value){alert('Silakan pilih tanggal penggunaan dan tanggal selesai.');return;}if(ret.value<=pickup.value){alert('Tanggal selesai harus setelah tanggal penggunaan.');return;}
 const guests=Number($('guestCount').value);hasSearched=true;selected=null;$('selectionSummary').hidden=true;
 filtered=fleet.filter(v=>v.seats>=guests&&v.available);
 $('fleetHeading').textContent='Mobil yang sesuai dengan perjalanan Anda';
-$('fleetDescription').textContent='Hasil simulasi berdasarkan '+guests+' penumpang, '+pickup.value+' sampai '+ret.value+'.';
+$('fleetDescription').textContent='Rekomendasi simulasi untuk '+guests+' penumpang, dari '+pickup.value+' hingga '+ret.value+'.';
 $('resultsNote').textContent='Menampilkan '+filtered.length+' kendaraan yang cocok dalam simulasi frontend. Ketersediaan sebenarnya harus diperiksa melalui backend.';
 activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
 });
