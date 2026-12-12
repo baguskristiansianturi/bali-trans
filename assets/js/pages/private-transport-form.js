@@ -21,7 +21,7 @@ const fleet=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
-const luggageLabel=s=>{const m=String(s).match(/^(\\d+)(?:–(\\d+))?/);return m?(m[2]?m[1]+'–'+m[2]:m[1])+' Bags':/terbatas/i.test(s)?'Limited luggage':'Luggage space';};
+const luggageLabel=s=>{const m=String(s).match(/^(\d+)(?:–(\d+))?/);return m?(m[2]?m[1]+'–'+m[2]:m[1])+' Bags':/terbatas/i.test(s)?'Limited luggage':'Luggage space';};
 const list=$('vehicleList'),tabs=$('categoryTabs');
 let activeCategory='all',hasSearched=false,filtered=fleet.slice(),selected=null;
 function render(){
