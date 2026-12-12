@@ -391,9 +391,6 @@
 /* Raise small supporting text and labels by one readable step. */
 .bt-rental-page .bt-rental-eyebrow{font-size:11px}
 .bt-rental-page .bt-rental-hero-copy>p{font-size:14px}
-.bt-rental-page .bt-rental-search label small{font-size:11px}
-.bt-rental-page .bt-rental-search input,.bt-rental-page .bt-rental-search select{font-size:13px}
-.bt-rental-page .bt-rental-search button{font-size:13px}
 .bt-rental-page .bt-rental-search-note{font-size:11px}
 .bt-rental-page .bt-rental-heading p{font-size:13px}
 .bt-rental-page .bt-fleet-count,.bt-rental-page .bt-category-tabs button{font-size:11px}
@@ -489,3 +486,12 @@
 .bt-rental-page .bt-inclusion-subheading{margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:850;letter-spacing:-.035em}
 @media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{margin-bottom:18px;font-size:25px;line-height:1.22}}
 
+/* Rental search filter typography follows the homepage booking filter. */
+.bt-rental-page .bt-rental-search label small{font-size:10px;line-height:1.15;font-weight:700}
+.bt-rental-page .bt-rental-search input,.bt-rental-page .bt-rental-search select{font:600 10px Inter,system-ui,sans-serif}
+.bt-rental-page .bt-rental-search button{font-size:10px;font-weight:850}
+@media(max-width:760px){
+ .bt-rental-page .bt-rental-search label small{font-size:9px}
+ .bt-rental-page .bt-rental-search input,.bt-rental-page .bt-rental-search select{font-size:9px}
+ .bt-rental-page .bt-rental-search button{font-size:9px}
+}
