@@ -285,3 +285,33 @@
  .bt-other-services .bt-service-card>a{font-size:9px}
  .bt-rental-faq-section{padding-top:6px;padding-bottom:30px}
 }
+
+
+/* Clear rental inclusions, zone pricing and policy hierarchy. */
+.bt-inclusion-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bt-inclusion-grid-four article{min-height:145px}
+.bt-inclusion-grid-four article>i{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:10px;background:#eef6fb;color:#087fbd;font-size:16px}
+.bt-rental-duration-note{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 15px;border-radius:10px;background:#f3f8fb;color:#60788a;font-size:11px;line-height:1.65}
+.bt-rental-duration-note>i{flex:none;color:#087fbd;font-size:18px}
+.bt-rental-duration-note strong{color:#244760}
+.bt-zone-note{display:flex;align-items:flex-start;gap:16px;margin-top:20px;padding:20px 22px;border:1px solid #e5edf3;border-left:4px solid #087fbd;border-radius:12px;background:#fbfdff}
+.bt-zone-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#edf6fb;color:#087fbd;font-size:17px}
+.bt-zone-copy h2,.bt-terms-link-section h2{margin:6px 0 8px;color:#102f50;font-size:clamp(17px,2vw,21px);line-height:1.25;font-weight:850}
+.bt-zone-copy p,.bt-terms-link-section p{margin:0 0 7px;color:#647b8d;font-size:11px;line-height:1.7}
+.bt-terms-link-section{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;padding:18px 20px;border:1px solid #e5edf3;border-radius:12px}
+.bt-terms-link-section>div{min-width:0}
+.bt-terms-link-section>a{display:inline-flex;align-items:center;gap:9px;flex:none;color:#087fbd;text-decoration:none;font-size:11px;font-weight:850}
+.bt-terms-link-section>a i{transition:transform .18s}
+.bt-terms-link-section>a:hover i{transform:translateX(3px)}
+@media(max-width:760px){
+ .bt-inclusion-grid-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bt-inclusion-grid-four article{min-height:132px;padding:13px}
+ .bt-inclusion-grid-four article>i{width:32px;height:32px;margin-bottom:9px}
+ .bt-rental-duration-note{align-items:flex-start;padding:12px;font-size:10px}
+ .bt-zone-note{gap:11px;margin-top:14px;padding:15px 13px}
+ .bt-zone-mark{width:34px;height:34px;font-size:14px}
+ .bt-zone-copy h2,.bt-terms-link-section h2{font-size:16px}
+ .bt-zone-copy p,.bt-terms-link-section p{font-size:10px}
+ .bt-terms-link-section{align-items:flex-start;flex-direction:column;gap:10px;margin-top:10px;padding:15px}
+ .bt-terms-link-section>a{font-size:10px}
+}
