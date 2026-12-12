@@ -38,7 +38,8 @@ alphard:'MPV mewah untuk perjalanan dengan perhatian pada kenyamanan kabin.',
 'medium-bus':'Pilihan bus pariwisata untuk rombongan menengah; konfigurasi unit perlu dikonfirmasi.',
 'big-bus':'Pilihan bus pariwisata untuk rombongan besar; konfigurasi unit perlu dikonfirmasi.'
 };
-detailLinks.innerHTML=fleet.map(v=>'<a class="bt-detail-link" href="./vehicle-detail.html?vehicle='+encodeURIComponent(v.id)+'"><span><strong>'+esc(v.make+' '+v.name)+'</strong><small>'+esc(v.categoryLabel)+' · Lihat detail model</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>').join('');
+const detailSlugs={"calya":"toyota-calya","avanza":"toyota-avanza","ertiga":"suzuki-ertiga","rush":"toyota-rush","xpander":"mitsubishi-xpander","reborn":"toyota-innova-reborn","zenix":"toyota-innova-zenix","fortuner":"toyota-fortuner","denza":"denza","alphard":"toyota-alphard","lexus-lm":"lexus-lm-500","hiace-premio":"toyota-hiace-premio","hiace-commuter":"toyota-hiace-commuter","medium-bus":"medium-bus-pariwisata","big-bus":"big-bus-pariwisata"};
+detailLinks.innerHTML=fleet.map(v=>'<a class="bt-detail-link" href="./kendaraan-'+detailSlugs[v.id]+'.html"><span><strong>'+esc(v.make+' '+v.name)+'</strong><small>'+esc(v.categoryLabel)+' · Lihat detail model</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>').join('');
 }
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
 const list=$('vehicleList'),tabs=$('categoryTabs');
