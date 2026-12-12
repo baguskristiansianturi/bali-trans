@@ -476,6 +476,6 @@
 }
 
 /* Rental terms section: inclusions subheading */
-.bt-rental-page .bt-inclusion-subheading{margin:0 0 16px;color:#244760;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
-@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{margin-bottom:12px;font-size:14px}}
+.bt-rental-page .bt-inclusion-subheading{margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:850;letter-spacing:-.035em}
+@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{margin-bottom:18px;font-size:25px;line-height:1.22}}
 
