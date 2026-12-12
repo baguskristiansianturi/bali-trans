@@ -32,6 +32,7 @@
   ];
   const linkHTML = links.map(([label, url]) => '<a href="' + url.replace(/&/g, '&amp;') + '">' + label + '</a>').join('');
   const isHomePage = !!document.querySelector('#appContainer');
+  const useHomeHeader = isHomePage || document.body.classList.contains('bt-use-home-header');
   const hasLiveChatBar = !!document.getElementById('topLiveChatState');
   const localeOptions = [
     { code: 'id', flag: '🇮🇩', name: 'Bahasa Indonesia', detail: 'IDR · Indonesian Rupiah', check: 'localeCheckId' },
@@ -83,7 +84,7 @@
     '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell">' +
       '<nav class="bt-mobile-links" aria-label="Mobile navigation">' + linkHTML + '</nav>' + mobileExtraHTML +
     '</div></div>';
-  if (isHomePage) {
+  if (useHomeHeader) {
     header.classList.add('bt-home-site-header');
     header.innerHTML =
       '<div class="bt-shell"><div class="bt-header-row">' +
