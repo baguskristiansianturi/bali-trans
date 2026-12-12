@@ -20,28 +20,6 @@ const fleet=[
 {id:'big-bus',name:'Big Bus Pariwisata',make:'Bus Pariwisata',category:'bus',categoryLabel:'Bus',seats:45,bags:'Bagasi bawah bus',price:4500000,image:'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=85',available:false}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const detailLinks=$('vehicleDetailLinks');
-if(detailLinks){
-const detailDescriptions={
-calya:'Mobil kompak untuk perjalanan keluarga kecil dan mobilitas ringan.',
-avanza:'MPV keluarga yang fleksibel untuk perjalanan bersama keluarga.',
-ertiga:'MPV keluarga untuk perjalanan harian dan kunjungan destinasi.',
-rush:'SUV keluarga untuk perjalanan dengan posisi duduk lebih tinggi.',
-xpander:'MPV dengan kabin keluarga untuk perjalanan di Bali.',
-reborn:'MPV premium untuk perjalanan keluarga dan antarlokasi.',
-zenix:'MPV modern untuk perjalanan yang mengutamakan kenyamanan kabin.',
-fortuner:'SUV premium untuk perjalanan pribadi dan keluarga.',
-denza:'Kendaraan kategori mewah; model dan variannya perlu dipastikan.',
-alphard:'MPV mewah untuk perjalanan dengan perhatian pada kenyamanan kabin.',
-'lexus-lm':'MPV mewah Lexus untuk perjalanan privat.',
-'hiace-premio':'Minibus untuk rombongan yang membutuhkan ruang penumpang lebih luas.',
-'hiace-commuter':'Minibus dengan konfigurasi kursi untuk rombongan.',
-'medium-bus':'Pilihan bus pariwisata untuk rombongan menengah; konfigurasi unit perlu dikonfirmasi.',
-'big-bus':'Pilihan bus pariwisata untuk rombongan besar; konfigurasi unit perlu dikonfirmasi.'
-};
-const detailSlugs={"calya":"toyota-calya","avanza":"toyota-avanza","ertiga":"suzuki-ertiga","rush":"toyota-rush","xpander":"mitsubishi-xpander","reborn":"toyota-innova-reborn","zenix":"toyota-innova-zenix","fortuner":"toyota-fortuner","denza":"denza","alphard":"toyota-alphard","lexus-lm":"lexus-lm-500","hiace-premio":"toyota-hiace-premio","hiace-commuter":"toyota-hiace-commuter","medium-bus":"medium-bus-pariwisata","big-bus":"big-bus-pariwisata"};
-detailLinks.innerHTML=fleet.map(v=>'<a class="bt-detail-link" href="./kendaraan-'+detailSlugs[v.id]+'.html"><span><strong>'+esc(v.make+' '+v.name)+'</strong><small>'+esc(v.categoryLabel)+' · Lihat detail model</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>').join('');
-}
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
 const list=$('vehicleList'),tabs=$('categoryTabs');
 let activeCategory='all',hasSearched=false,filtered=fleet.slice(),selected=null;
