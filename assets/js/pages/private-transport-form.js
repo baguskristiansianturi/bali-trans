@@ -19,6 +19,7 @@ const fleet=[
 {id:'medium-bus',name:'Medium Bus Pariwisata',make:'Bus Pariwisata',category:'bus',categoryLabel:'Bus',seats:25,bags:'Kompartemen bagasi',price:2500000,image:'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=85',available:true},
 {id:'big-bus',name:'Big Bus Pariwisata',make:'Bus Pariwisata',category:'bus',categoryLabel:'Bus',seats:45,bags:'Bagasi bawah bus',price:4500000,image:'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=85',available:false}
 ];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const detailLinks=$('vehicleDetailLinks');
 if(detailLinks){
 const detailDescriptions={
@@ -44,7 +45,6 @@ detailLinks.innerHTML=fleet.map(v=>'<a class="bt-detail-link" href="./kendaraan-
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
 const list=$('vehicleList'),tabs=$('categoryTabs');
 let activeCategory='all',hasSearched=false,filtered=fleet.slice(),selected=null;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
 const rows=filtered.filter(v=>activeCategory==='all'||v.category===activeCategory);
 $('fleetCount').textContent=rows.length+' pilihan kendaraan';
