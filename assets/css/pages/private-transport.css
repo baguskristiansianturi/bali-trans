@@ -288,9 +288,9 @@
 
 
 /* Clear rental inclusions, zone pricing and policy hierarchy. */
-.bt-inclusion-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.bt-inclusion-grid-four article{min-height:145px}
-.bt-inclusion-grid-four article>i{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:10px;background:#eef6fb;color:#087fbd;font-size:16px}
+.bt-inclusion-grid-six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bt-inclusion-grid-six article{min-height:145px}
+.bt-inclusion-grid-six article>i{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:10px;background:#eef6fb;color:#087fbd;font-size:16px}
 .bt-rental-duration-note{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 15px;border-radius:10px;background:#f3f8fb;color:#60788a;font-size:11px;line-height:1.65}
 .bt-rental-duration-note>i{flex:none;color:#087fbd;font-size:18px}
 .bt-rental-duration-note strong{color:#244760}
@@ -304,9 +304,9 @@
 .bt-terms-link-section>a i{transition:transform .18s}
 .bt-terms-link-section>a:hover i{transform:translateX(3px)}
 @media(max-width:760px){
- .bt-inclusion-grid-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .bt-inclusion-grid-four article{min-height:132px;padding:13px}
- .bt-inclusion-grid-four article>i{width:32px;height:32px;margin-bottom:9px}
+ .bt-inclusion-grid-six{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bt-inclusion-grid-six article{min-height:132px;padding:13px}
+ .bt-inclusion-grid-six article>i{width:32px;height:32px;margin-bottom:9px}
  .bt-rental-duration-note{align-items:flex-start;padding:12px;font-size:10px}
  .bt-zone-note{gap:11px;margin-top:14px;padding:15px 13px}
  .bt-zone-mark{width:34px;height:34px;font-size:14px}
