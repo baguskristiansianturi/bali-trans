@@ -32,21 +32,20 @@
 .bt-category-tabs button.is-active{border-color:#087fbd;background:#087fbd;color:#fff;box-shadow:0 5px 13px #087fbd24}
 .bt-rental-results-note{margin:4px 0 12px;padding:10px 12px;border-radius:9px;background:#f2f8fc;color:#4f6b80;font-size:10px;line-height:1.5}
 .bt-vehicle-list{display:grid;gap:11px}
-.bt-vehicle-card{display:grid;grid-template-columns:minmax(180px,32%) minmax(0,1fr);min-width:0;min-height:164px;overflow:hidden;border:1px solid #e4ebf1;border-radius:13px;background:#fff;box-shadow:0 3px 12px #102f5008}
-.bt-vehicle-photo{position:relative;min-width:0;min-height:164px;background:#e8f0f5}
+.bt-vehicle-card{display:grid;grid-template-columns:minmax(180px,32%) minmax(0,1fr);min-height:164px;overflow:hidden;border:1px solid #e4ebf1;border-radius:13px;background:#fff;box-shadow:0 3px 12px #102f5008}
+.bt-vehicle-photo{position:relative;min-height:164px;background:#e8f0f5}
 .bt-vehicle-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bt-vehicle-category{position:absolute;left:10px;top:10px;padding:5px 8px;border-radius:999px;background:#ffffffed;color:#234760;font-size:9px;font-weight:850}
 .bt-vehicle-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:13px 16px}
-.bt-vehicle-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
-.bt-vehicle-name{margin:0;color:#102f50;font-size:16px;line-height:1.2;font-weight:850;overflow-wrap:anywhere}
+.bt-vehicle-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bt-vehicle-name{margin:0;color:#102f50;font-size:16px;line-height:1.2;font-weight:850}
 .bt-vehicle-make{display:block;margin-top:4px;color:#71879a;font-size:10px}
 .bt-vehicle-status{flex:none;padding:5px 8px;border-radius:999px;background:#edf7f2;color:#23734e;font-size:9px;font-weight:850}
 .bt-vehicle-status.is-unavailable{background:#fff2ed;color:#b45335}
 .bt-vehicle-specs{display:flex;flex-wrap:wrap;gap:8px 17px;margin:13px 0 12px}
-.bt-vehicle-spec{display:inline-flex;align-items:center;gap:6px;min-width:0;color:#536d81;font-size:10px}
-.bt-vehicle-spec i{width:13px;flex:none;color:#087fbd;text-align:center}
-.bt-vehicle-bottom{display:flex;align-items:end;justify-content:space-between;gap:12px;min-width:0;border-top:1px solid #edf1f4;padding-top:10px}
-.bt-vehicle-price{min-width:0}
+.bt-vehicle-spec{display:inline-flex;align-items:center;gap:6px;color:#536d81;font-size:10px}
+.bt-vehicle-spec i{width:13px;color:#087fbd;text-align:center}
+.bt-vehicle-bottom{display:flex;align-items:end;justify-content:space-between;gap:12px;border-top:1px solid #edf1f4;padding-top:10px}
 .bt-vehicle-price small{display:block;color:#8293a1;font-size:9px}
 .bt-vehicle-price strong{display:block;margin-top:2px;color:#102f50;font-size:17px;font-weight:900;letter-spacing:-.025em}
 .bt-vehicle-price em{color:#7b8e9d;font-size:9px;font-style:normal;font-weight:500}
