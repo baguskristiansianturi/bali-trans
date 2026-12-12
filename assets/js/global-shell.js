@@ -95,7 +95,7 @@
           '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
           '<a href="./bali-adventure-activities.html">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
           '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="./private-transport.html">Sewa Mobil</a>' +
+          '<a href="./sewa-mobil-bali.html">Sewa Mobil</a>' +
           '<a href="' + routes.about + '">Tentang Kami</a>' +
           '<a href="' + routes.guides + '">Blog</a>' +
         '</nav>' +
@@ -111,7 +111,7 @@
   footer.innerHTML =
     '<div class="bt-footer-inner"><div class="bt-footer-grid">' +
       '<div class="bt-footer-intro"><a class="bt-footer-brand" href="' + routes.home + '" aria-label="' + brandName + ' home"><span class="bt-footer-mark"><i class="fas fa-water"></i></span><span class="bt-footer-brand-copy"><strong>Bali Trans</strong><small>Your Trusted Travel Partner in Bali</small></span></a></div>' +
-      '<nav class="bt-footer-links" aria-label="Navigasi"><h2>Navigasi</h2><a href="' + routes.destinations + '">Destinasi</a><a href="./bali-adventure-activities.html">Aktivitas</a><a href="' + routes.tours + '">Paket Tour</a><a href="./private-transport.html">Sewa Mobil</a><a href="' + routes.about + '">Tentang Kami</a></nav>' +
+      '<nav class="bt-footer-links" aria-label="Navigasi"><h2>Navigasi</h2><a href="' + routes.destinations + '">Destinasi</a><a href="./bali-adventure-activities.html">Aktivitas</a><a href="' + routes.tours + '">Paket Tour</a><a href="./sewa-mobil-bali.html">Sewa Mobil</a><a href="' + routes.about + '">Tentang Kami</a></nav>' +
       '<nav class="bt-footer-links" aria-label="Bantuan"><h2>Bantuan</h2><a href="' + routes.faq + '">FAQ</a><a href="' + routes.help + '">Cara Pemesanan</a><a href="' + routes.terms + '">Syarat &amp; Ketentuan</a><a href="' + routes.privacy + '">Kebijakan Privasi</a></nav>' +
       '<div class="bt-footer-social"><h2>Ikuti Kami</h2><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></div>' +
       '<div class="bt-footer-news"><h2>Dapatkan info terbaru seputar Bali</h2><p>Hubungi tim kami untuk mendapatkan inspirasi perjalanan terbaru.</p><a href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane"></i></a></div>' +
