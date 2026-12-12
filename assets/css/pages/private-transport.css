@@ -48,7 +48,7 @@
 .bt-vehicle-spec i{width:13px;color:#087fbd;text-align:center}
 .bt-vehicle-bottom{display:flex;align-items:end;justify-content:space-between;gap:12px;border-top:1px solid #edf1f4;padding-top:10px}
 .bt-vehicle-price small{display:block;color:#8293a1;font-size:9px}
-.bt-vehicle-price strong{display:block;margin-top:2px;color:#102f50;font-size:17px;font-weight:900;letter-spacing:-.025em}
+.bt-vehicle-price strong{display:block;margin-top:2px;color:#102f50;font-size:17px;font-weight:650;letter-spacing:-.02em}
 .bt-vehicle-price em{color:#7b8e9d;font-size:9px;font-style:normal;font-weight:500}
 .bt-vehicle-select{min-height:36px;padding:0 14px;border:1px solid #087fbd;border-radius:9px;background:#087fbd;color:#fff;font-size:10px;font-weight:850;cursor:pointer}
 .bt-vehicle-select:disabled{border-color:#d9e1e7;background:#f1f4f6;color:#9aa7b1;cursor:not-allowed}
