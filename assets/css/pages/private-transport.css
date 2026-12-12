@@ -309,13 +309,14 @@
 .bt-rental-page .bt-zone-note>h2{margin:0;color:#102f50;font-size:20px;line-height:1.3;font-weight:750}
 .bt-zone-panels{display:grid;grid-template-columns:1fr;gap:10px}
 .bt-zone-card{min-width:0;padding:14px 15px;border-radius:10px}
-.bt-zone-regular{background:#f0f7fb}
-.bt-zone-outside{background:#f7f6f2}
+.bt-zone-regular{background:#eaf7ef}
+.bt-zone-outside{background:#fff0ef}
 .bt-zone-card h3{margin:0 0 5px;color:#244760;font-size:14px;font-weight:700}
-.bt-zone-card>strong{display:block;margin-bottom:6px;color:#28734f;font-size:12px;font-weight:650}
+.bt-zone-card>strong{display:flex;align-items:center;gap:7px;margin-bottom:6px;color:#247447;font-size:12px;font-weight:700}
+.bt-zone-card>strong i{font-size:14px}
 .bt-zone-card>p{margin:0;color:#536d80;font-size:13px;line-height:1.65}
-.bt-zone-outside>p{color:#6d6657}
-.bt-zone-contact{margin:0;color:#647b8d;font-size:12px;line-height:1.65}
+.bt-zone-outside>strong{color:#c43d36}
+.bt-zone-outside>p{color:#765b59}
 @media(max-width:760px){
  .bt-rental-page .bt-zone-panels{grid-template-columns:1fr;gap:8px}
  .bt-rental-page .bt-zone-note{gap:10px;margin-top:14px;padding:13px 11px}
@@ -323,8 +324,8 @@
  .bt-rental-page .bt-zone-card{padding:12px}
  .bt-rental-page .bt-zone-card h3{font-size:13px}
  .bt-rental-page .bt-zone-card>strong{font-size:11px}
+ .bt-rental-page .bt-zone-card>strong i{font-size:13px}
  .bt-rental-page .bt-zone-card>p{font-size:12px}
- .bt-rental-page .bt-zone-contact{font-size:11px}
 }
 
 /* FAQ: subtle enclosing border, full responsive width and clear item separators. */
