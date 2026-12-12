@@ -168,3 +168,58 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
  .bt-site-footer .bt-footer-grid{column-gap:10px}
  .bt-site-footer .bt-footer-links a{font-size:10.5px}
 }
+
+/* Homepage header/footer match the approved Bali Trans destination-first design. */
+.bt-home-site-header{position:absolute!important;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(7px)}
+.bt-home-site-header .bt-header-row{min-height:58px!important;gap:20px}
+.bt-home-site-header .bt-home-brand{gap:7px}
+.bt-home-site-header .bt-home-brand .bt-brand-mark{width:42px;height:42px;background:transparent!important;border-radius:0!important;padding:0!important}
+.bt-home-site-header .bt-home-brand .bt-brand-name{font-size:18px;color:#082f50}
+.bt-home-site-header .bt-home-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,25px);flex:1;min-width:0}
+.bt-home-site-header .bt-home-nav a{display:inline-flex;align-items:center;gap:5px;color:#102f4c;text-decoration:none;font:700 11px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+.bt-home-site-header .bt-home-nav a:hover{color:#0878bd}
+.bt-home-site-header .bt-home-nav i{font-size:8px;color:#678196}
+.bt-home-site-header .bt-home-header-actions{gap:9px}
+.bt-home-site-header .bt-locale{height:34px;padding:0 10px;border:1px solid #d7e5f0;background:#ffffffd9;gap:6px}
+.bt-home-site-header .bt-locale .bt-locale-flag{font-size:15px!important}
+.bt-home-site-header .bt-locale .bt-locale-current-code{font-size:11px!important}
+.bt-home-site-header .bt-locale>i{font-size:8px;color:#637d91}
+.bt-home-site-header .bt-mobile-toggle{display:grid!important;width:34px;height:34px;border:0;background:transparent}
+.bt-home-site-header .bt-mobile-panel{background:#fff;box-shadow:0 15px 25px #102f4c20}
+.bt-site-footer{margin-top:0!important;background:#062d55!important;color:#e5f0fa!important;position:relative;overflow:hidden}
+.bt-site-footer:before{content:"";position:absolute;inset:auto 0 0;height:70px;background:radial-gradient(ellipse at 15% 100%,#0c5b8c66,transparent 55%),radial-gradient(ellipse at 85% 100%,#0c5b8c55,transparent 55%);pointer-events:none}
+.bt-site-footer .bt-footer-inner{position:relative;z-index:1;width:min(1180px,100%);padding:24px 24px 12px}
+.bt-site-footer .bt-footer-grid{grid-template-columns:1.35fr .8fr .9fr .8fr 1.25fr;gap:22px;padding-bottom:18px}
+.bt-site-footer .bt-footer-brand{gap:9px;color:#fff;text-decoration:none}
+.bt-site-footer .bt-footer-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#079bd5;color:#fff;font-size:19px}
+.bt-site-footer .bt-footer-brand-copy strong{display:block;font-size:18px;line-height:1.1}
+.bt-site-footer .bt-footer-brand-copy small{display:block;margin-top:4px;color:#b5c9da;font-size:8px;white-space:nowrap}
+.bt-site-footer .bt-footer-links,.bt-site-footer .bt-footer-social,.bt-site-footer .bt-footer-news{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.bt-site-footer .bt-footer-links h2,.bt-site-footer .bt-footer-social h2,.bt-site-footer .bt-footer-news h2{margin:0 0 3px;color:#fff;font-size:10px;letter-spacing:0;text-transform:none}
+.bt-site-footer .bt-footer-links a{color:#d2e0ec;font-size:10px}
+.bt-site-footer .bt-social-links{display:flex;gap:12px}
+.bt-site-footer .bt-social-links a{color:#fff;font-size:17px}
+.bt-site-footer .bt-footer-news p{margin:0;color:#b5c9da;font-size:9px;line-height:1.45}
+.bt-site-footer .bt-footer-news>a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:7px 9px;border-radius:6px;background:#fff;color:#34546d;text-decoration:none;font-size:10px;font-weight:700}
+.bt-site-footer .bt-footer-news>a i{padding:7px;margin:-7px -9px -7px 0;border-radius:0 6px 6px 0;background:#079bd5;color:#fff}
+.bt-site-footer .bt-footer-bottom{padding-top:10px;border-color:#ffffff2b;color:#c4d5e4;font-size:9px}
+@media(max-width:850px){
+ .bt-home-site-header .bt-home-nav{gap:10px}
+ .bt-home-site-header .bt-home-nav a{font-size:9px}
+ .bt-site-footer .bt-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bt-site-footer .bt-footer-intro{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .bt-home-site-header{position:absolute!important}
+ .bt-home-site-header .bt-header-row{min-height:54px!important;padding-inline:8px}
+ .bt-home-site-header .bt-home-nav{display:none}
+ .bt-home-site-header .bt-home-brand .bt-brand-mark{width:37px;height:37px}
+ .bt-home-site-header .bt-home-brand .bt-brand-name{font-size:16px}
+ .bt-home-site-header .bt-home-header-actions{gap:6px}
+ .bt-home-site-header .bt-locale{height:32px;padding-inline:8px}
+ .bt-home-site-header .bt-mobile-toggle{width:32px;height:32px}
+ .bt-site-footer .bt-footer-inner{padding:22px 14px 12px}
+ .bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}
+ .bt-site-footer .bt-footer-intro{grid-column:1/-1}
+ .bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}
+}
