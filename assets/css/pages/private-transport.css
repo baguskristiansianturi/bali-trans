@@ -457,3 +457,20 @@
 }
 @media(hover:none){.bt-rental-page .bt-vehicle-card:hover,.bt-rental-page .bt-other-services .bt-service-card:hover{transform:none;box-shadow:0 3px 12px rgba(16,47,80,.05)}}
 @media(prefers-reduced-motion:reduce){.bt-rental-page .bt-vehicle-card,.bt-rental-page .bt-vehicle-photo img,.bt-rental-page .bt-vehicle-select,.bt-rental-page .bt-other-services .bt-service-card,.bt-rental-page .bt-other-services .bt-service-card .bt-service-icon{transition:none}}
+
+
+/* Fleet category separators: keep existing vehicle-card design untouched. */
+.bt-rental-page .bt-fleet-category-group{min-width:0}
+.bt-rental-page .bt-fleet-category-group+.bt-fleet-category-group{margin-top:30px}
+.bt-rental-page .bt-fleet-category-heading{display:flex;align-items:center;gap:14px;margin:0 0 15px;color:#244760}
+.bt-rental-page .bt-fleet-category-heading span{flex:none;color:#173d5a;font-size:15px;line-height:1.2;font-weight:850;letter-spacing:.005em}
+.bt-rental-page .bt-fleet-category-heading i{display:block;flex:1;height:1px;background:#dfe8ee}
+.bt-rental-page .bt-vehicle-category-list{display:grid;gap:11px}
+.bt-rental-page .bt-fleet-list-end{height:1px;margin-top:28px;background:#dfe8ee}
+@media(max-width:760px){
+ .bt-rental-page .bt-fleet-category-group+.bt-fleet-category-group{margin-top:24px}
+ .bt-rental-page .bt-fleet-category-heading{gap:10px;margin-bottom:12px}
+ .bt-rental-page .bt-fleet-category-heading span{font-size:14px}
+ .bt-rental-page .bt-vehicle-category-list{gap:10px}
+ .bt-rental-page .bt-fleet-list-end{margin-top:23px}
+}
