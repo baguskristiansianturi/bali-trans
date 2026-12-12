@@ -290,7 +290,10 @@
 /* Clear rental inclusions, zone pricing and policy hierarchy. */
 .bt-inclusion-grid-six{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bt-inclusion-grid-six article{min-height:145px}
-.bt-inclusion-grid-six .bt-inclusion-title{display:flex;align-items:flex-start;gap:10px;min-width:0;margin-bottom:12px}\n.bt-inclusion-grid-six .bt-inclusion-title>i{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;margin:0;border-radius:10px;background:#eef6fb;color:#087fbd;font-size:16px}\n.bt-inclusion-grid-six .bt-inclusion-title h3{min-width:0;margin:2px 0 0;color:#244760;font-size:13px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}\n.bt-inclusion-grid-six article>p{margin:0}
+.bt-inclusion-grid-six .bt-inclusion-title{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:12px}
+.bt-inclusion-grid-six .bt-inclusion-title>i{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;margin:0;border-radius:10px;background:#eef6fb;color:#087fbd;font-size:16px}
+.bt-inclusion-grid-six .bt-inclusion-title h3{min-width:0;margin:0;color:#244760;font-size:13px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.bt-inclusion-grid-six article>p{margin:0}
 .bt-rental-duration-note{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 15px;border-radius:10px;background:#f3f8fb;color:#60788a;font-size:11px;line-height:1.65}
 .bt-rental-duration-note>i{flex:none;color:#087fbd;font-size:18px}
 .bt-rental-duration-note strong{color:#244760}
@@ -306,7 +309,8 @@
 @media(max-width:760px){
  .bt-inclusion-grid-six{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .bt-inclusion-grid-six article{min-height:132px;padding:13px}
- .bt-inclusion-grid-six .bt-inclusion-title{gap:8px;margin-bottom:9px}\n .bt-inclusion-grid-six .bt-inclusion-title>i{flex-basis:32px;width:32px;height:32px}
+ .bt-inclusion-grid-six .bt-inclusion-title{gap:8px;margin-bottom:9px}
+ .bt-inclusion-grid-six .bt-inclusion-title>i{flex-basis:32px;width:32px;height:32px}
  .bt-rental-duration-note{align-items:flex-start;padding:12px;font-size:10px}
  .bt-zone-note{gap:11px;margin-top:14px;padding:15px 13px}
  .bt-zone-mark{width:34px;height:34px;font-size:14px}
