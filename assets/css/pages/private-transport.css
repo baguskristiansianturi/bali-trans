@@ -86,8 +86,8 @@
  .bt-rental-heading p{font-size:10px;margin-top:5px}
  .bt-fleet-count{padding:6px 8px;font-size:9px}
  .bt-category-tabs{margin-inline:-12px;padding:2px 12px 9px}
- .bt-vehicle-card{grid-template-columns:minmax(112px,36%) minmax(0,1fr);min-height:145px}
- .bt-vehicle-photo{min-height:145px}
+ .bt-vehicle-card{grid-template-columns:minmax(180px,38%) minmax(0,1fr);min-height:150px}
+ .bt-vehicle-photo{min-height:150px}
  .bt-vehicle-copy{padding:10px}
  .bt-vehicle-top{gap:6px}
  .bt-vehicle-name{font-size:13px}
@@ -105,16 +105,6 @@
 @media(max-width:420px){
  .bt-rental-heading{flex-wrap:wrap}
  .bt-fleet-count{margin-left:auto}
- .bt-vehicle-card{grid-template-columns:34% minmax(0,1fr);min-height:140px}
- .bt-vehicle-photo{min-height:140px}
- .bt-vehicle-copy{padding:8px}
- .bt-vehicle-top{flex-direction:column;align-items:flex-start;gap:5px}
- .bt-vehicle-name{font-size:12px}
- .bt-vehicle-specs{gap:6px 8px;margin:8px 0}
- .bt-vehicle-spec{font-size:8px}
- .bt-vehicle-bottom{align-items:center;flex-wrap:wrap}
- .bt-vehicle-price strong{font-size:13px}
- .bt-vehicle-select{padding-inline:7px;font-size:8px}
 }
 @media(max-width:360px){
  .bt-rental-wrap{padding-inline:10px}
@@ -125,14 +115,5 @@
  .bt-rental-search label small{font-size:8px}
  .bt-rental-search input,.bt-rental-search select{font-size:8px}
  .bt-category-tabs{margin-inline:-10px;padding-inline:10px}
- .bt-vehicle-card{grid-template-columns:1fr}
- .bt-vehicle-photo{min-height:155px;height:155px}
- .bt-vehicle-copy{padding:11px}
- .bt-vehicle-top{flex-direction:row;align-items:flex-start}
- .bt-vehicle-name{font-size:14px}
- .bt-vehicle-spec{font-size:9px}
- .bt-vehicle-bottom{flex-wrap:nowrap}
- .bt-vehicle-price strong{font-size:15px}
- .bt-vehicle-select{font-size:9px;padding-inline:11px}
 }
 @media(prefers-reduced-motion:reduce){.bt-rental-page *{scroll-behavior:auto!important;transition:none!important}}
