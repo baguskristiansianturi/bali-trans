@@ -514,3 +514,13 @@
  .bt-rental-page .bt-category-tabs button{scroll-margin-inline:12px;}
 }
 @media(prefers-reduced-motion:reduce){.bt-rental-page .bt-category-tabs{scroll-behavior:auto}}
+
+
+/* Vehicle-card-only refinements: compact single-line specs and lighter type hierarchy. */
+.bt-rental-page .bt-vehicle-specs{flex-wrap:nowrap;gap:6px 12px}
+.bt-rental-page .bt-vehicle-spec{white-space:nowrap}
+.bt-rental-page .bt-vehicle-name{font-weight:750}
+.bt-rental-page .bt-vehicle-price strong{font-size:16px}
+@media(max-width:760px){
+ .bt-rental-page .bt-vehicle-price strong{font-size:14px}
+}
