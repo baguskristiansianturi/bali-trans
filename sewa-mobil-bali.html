@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sewa Mobil Bali dengan Sopir | Pilihan Armada &amp; Harga – Bali Trans</title>
+<meta name="description" content="Cari sewa mobil Bali dengan sopir untuk perjalanan pribadi, keluarga, atau rombongan. Pilih armada, lihat harga harian, dan konfirmasi ketersediaan bersama Bali Trans.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baguskristiansianturi.github.io/bali-trans/private-transport.html">
+<meta property="og:title" content="Sewa Mobil Bali dengan Sopir | Bali Trans">
+<meta property="og:description" content="Pilih mobil untuk perjalanan pribadi, keluarga, atau rombongan di Bali. Lihat pilihan armada dan harga harian, lalu konfirmasi ketersediaan bersama Bali Trans.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sewa Mobil Bali dengan Sopir | Bali Trans">
+<meta name="twitter:description" content="Sewa mobil Bali dengan sopir untuk perjalanan pribadi, keluarga, dan rombongan. Pilih armada dan lihat harga harian Bali Trans.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261212-22">
+<link rel="stylesheet" href="./assets/css/global-shell.css">
+</head>
+<body class="bt-use-home-header">
+<main class="bt-rental-page">
+<section class="bt-rental-hero">
+<img class="bt-rental-hero-bg" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=88" alt="Pemandangan Bali sebagai latar halaman sewa mobil Bali" fetchpriority="high">
+<div class="bt-rental-hero-overlay"></div>
+<div class="bt-rental-wrap bt-rental-hero-copy">
+<span class="bt-rental-eyebrow">BALI TRANS · SEWA MOBIL &amp; TRANSPORTASI PRIVAT</span>
+<h1>Sewa Mobil Bali dengan Sopir<br><span>Untuk Perjalanan Pribadi, Keluarga &amp; Rombongan</span></h1>
+<p>Pilih kendaraan privat sesuai jumlah penumpang dan kebutuhan perjalanan Anda di Bali. Lihat pilihan armada dan harga harian, lalu konsultasikan rute serta ketersediaan kendaraan kepada tim kami.</p>
+<form class="bt-rental-search" id="rentalSearchForm">
+<label><i class="fa-regular fa-calendar"></i><span><small>Tanggal penggunaan</small><input type="date" id="pickupDate" required aria-label="Tanggal penggunaan"></span></label>
+<label><i class="fa-regular fa-calendar-check"></i><span><small>Tanggal selesai</small><input type="date" id="returnDate" required aria-label="Tanggal selesai"></span></label>
+<label><i class="fa-solid fa-users"></i><span><small>Jumlah penumpang</small><select id="guestCount" aria-label="Jumlah penumpang"><option value="1">1 penumpang</option><option value="2" selected>2 penumpang</option><option value="3">3 penumpang</option><option value="4">4 penumpang</option><option value="5">5 penumpang</option><option value="6">6 penumpang</option><option value="7">7 penumpang</option><option value="8">8 penumpang</option><option value="9">9 penumpang</option><option value="10">10 penumpang</option><option value="11">11 penumpang</option><option value="12">12 penumpang</option><option value="13">13 penumpang</option><option value="14">14 penumpang</option><option value="15">15 penumpang</option><option value="20">16–20 penumpang</option><option value="25">21–25 penumpang</option><option value="35">26–35 penumpang</option><option value="45">36–45 penumpang</option></select></span></label>
+<button type="submit"><i class="fa-solid fa-magnifying-glass"></i> Cari Mobil</button>
+</form>
+<p class="bt-rental-search-note"><i class="fa-solid fa-circle-info"></i> Pilih tanggal perjalanan dan jumlah penumpang untuk menemukan kendaraan yang sesuai.</p>
+</div>
+</section>
+
+<section class="bt-rental-wrap bt-rental-fleet" id="fleet">
+<div class="bt-rental-heading">
+<div><span class="bt-rental-eyebrow">ARMADA BALI TRANS</span><h2 id="fleetHeading">Pilihan Mobil untuk Disewa di Bali</h2><p id="fleetDescription">Bandingkan mobil reguler, premium, luxury, minivan, dan bus berdasarkan kapasitas penumpang serta kebutuhan perjalanan Anda.</p></div>
+<span class="bt-fleet-count" id="fleetCount">15 pilihan kendaraan</span>
+</div>
+<div class="bt-category-tabs" id="categoryTabs" role="group" aria-label="Filter kategori kendaraan">
+<button class="is-active" type="button" data-category="all">Semua</button>
+<button type="button" data-category="regular">Reguler</button>
+<button type="button" data-category="premium">Premium</button>
+<button type="button" data-category="luxury">Luxury</button>
+<button type="button" data-category="minibus">Minivan</button>
+<button type="button" data-category="bus">Bus</button>
+</div>
+<div class="bt-rental-results-note" id="resultsNote" aria-live="polite">Menampilkan katalog armada. Pilih tanggal untuk melihat hasil simulasi ketersediaan.</div>
+<div class="bt-vehicle-list" id="vehicleList" aria-live="polite"></div>
+<div class="bt-selection-summary" id="selectionSummary" hidden>
+<div class="bt-selection-copy"><small>KENDARAAN DIPILIH</small><strong id="selectedVehicleName"></strong><span id="selectedVehicleDetail"></span></div>
+<div class="bt-selection-actions"><a id="selectionCta" class="bt-selection-cta" href="https://wa.me/628218187917" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Lanjutkan konsultasi</a><button type="button" id="clearSelection" aria-label="Batalkan pilihan"><i class="fa-solid fa-xmark"></i></button></div>
+</div>
+</section>
+
+
+
+
+<section class="bt-rental-wrap bt-rental-guide bt-rental-inclusions" id="termasuk-sewa">
+  <div class="bt-content-heading">
+    <span class="bt-rental-eyebrow">SEWA MOBIL DENGAN SOPIR</span>
+    <h2>Sewa Mobil Bali untuk Perjalanan Privat</h2>
+    <p>Nikmati perjalanan di Bali dengan kendaraan privat dan pengemudi profesional. Pilih armada sesuai jumlah penumpang, rencanakan area penjemputan serta tujuan, dan konfirmasikan rincian perjalanan sebelum pemesanan.</p>
+  </div>
+  <h3 class="bt-inclusion-subheading">Apa saja yang termasuk dalam harga sewa?</h3>
+  <div class="bt-inclusion-grid bt-inclusion-grid-four">
+    <article><i class="fa-solid fa-car"></i><h3>Kendaraan privat</h3><p>Kendaraan khusus untuk Anda dan rombongan, tanpa digabung dengan penumpang lain.</p></article>
+    <article><i class="fa-solid fa-user-tie"></i><h3>Pengemudi profesional</h3><p>Pengemudi yang ramah dan membantu perjalanan Anda. Anda juga dapat meminta sopir Muslim saat pemesanan, sesuai ketersediaan.</p></article>
+    <article><i class="fa-solid fa-gas-pump"></i><h3>BBM termasuk</h3><p>Biaya bahan bakar sudah termasuk selama perjalanan sesuai rute yang disepakati.</p></article>
+    <article><i class="fa-solid fa-square-parking"></i><h3>Biaya parkir termasuk</h3><p>Biaya parkir kendaraan selama perjalanan sudah termasuk dalam harga sewa.</p></article>
+    <article><i class="fa-solid fa-road"></i><h3>Biaya tol termasuk</h3><p>Biaya tol untuk rute perjalanan yang telah disepakati sudah termasuk dalam harga sewa.</p></article>
+    <article><i class="fa-regular fa-clock"></i><h3>Jam Operasional</h3><p>06.30–23.00. Penggunaan di luar jam operasional dikenakan biaya tambahan.</p></article>
+  </div>
+</section>
+
+<section class="bt-rental-wrap bt-zone-note" id="zona-reguler">
+  <div class="bt-zone-mark"><i class="fa-solid fa-location-dot"></i></div>
+  <div class="bt-zone-copy">
+    <span class="bt-rental-eyebrow">HARGA REGULER</span>
+    <h2>Area Penjemputan yang Tercakup</h2>
+    <p>Harga reguler sudah mencakup penjemputan di kawasan berikut tanpa biaya tambahan area. Daftar dimulai dari kawasan sekitar Bandara Ngurah Rai:</p>
+    <p>Tuban, Kuta, Jimbaran, Legian, Seminyak, Denpasar, Nusa Dua, dan Sanur, termasuk kawasan sekitarnya.</p>
+    <p>Untuk titik penjemputan di luar area tersebut, tim Bali Trans akan mengonfirmasi kemungkinan biaya tambahan sebelum pemesanan disetujui.</p>
+  </div>
+</section>
+
+<section class="bt-rental-wrap bt-terms-link-section" id="syarat-ketentuan">
+  <div>
+    <span class="bt-rental-eyebrow">SEBELUM MELAKUKAN PEMESANAN</span>
+    <h2>Ketentuan Sewa Mobil di Bali</h2>
+    <p>Periksa informasi area penjemputan, durasi sewa, dan kemungkinan biaya tambahan sebelum memesan.</p>
+  </div>
+  <a href="./terms-and-conditions.html">Lihat syarat dan ketentuan <i class="fa-solid fa-arrow-right"></i></a>
+</section>
+
+<section class="bt-rental-wrap bt-rental-guide bt-rental-faq-section" id="faq-sewa-mobil">
+  <div class="bt-rental-faq">
+    <span class="bt-rental-eyebrow">BANTUAN &amp; INFORMASI</span>
+    <h2>FAQ Sewa Mobil Bali</h2>
+    <details><summary>Apakah bisa request sopir Muslim?</summary><p>Bisa. Sampaikan permintaan sopir Muslim saat menghubungi tim Bali Trans. Ketersediaannya akan dikonfirmasi sebelum pemesanan disetujui.</p></details>
+    <details><summary>Apakah tersedia mobil untuk keluarga dan rombongan?</summary><p>Tersedia pilihan mobil reguler, premium, luxury, minivan, hingga bus. Sesuaikan pilihan dengan jumlah penumpang dan barang bawaan, lalu konfirmasikan konfigurasi unit yang tersedia kepada tim kami.</p></details>
+    <details><summary>Area mana saja yang termasuk dalam harga reguler?</summary><p>Harga reguler mencakup penjemputan di Tuban, Kuta, Jimbaran, Legian, Seminyak, Denpasar, Nusa Dua, Sanur, dan kawasan sekitarnya. Titik di luar area tersebut akan dikonfirmasi terlebih dahulu.</p></details>
+    <details><summary>Apakah BBM, parkir, dan tol sudah termasuk harga sewa?</summary><p>BBM, parkir, dan biaya tol untuk rute yang telah disepakati termasuk dalam harga sewa reguler. Biaya lain di luar cakupan akan diinformasikan sebelum perjalanan.</p></details>
+    <details><summary>Berapa lama durasi sewa mobil dengan sopir?</summary><p>Durasi standar hingga 12 jam per hari dalam jam operasional pukul 06.30–23.00. Penggunaan melewati pukul 23.00 dikenakan biaya tambahan.</p></details>
+    <details><summary>Bagaimana cara memastikan ketersediaan mobil?</summary><p>Kirim tanggal perjalanan, jumlah penumpang, pilihan kendaraan, titik jemput, dan tujuan. Tim Bali Trans akan mengonfirmasi ketersediaan unit serta rincian harga sebelum pemesanan disetujui.</p></details>
+  </div>
+</section>
+
+<section class="bt-rental-wrap bt-rental-guide bt-other-services" id="transportasi-lainnya">
+  <div class="bt-content-heading">
+    <span class="bt-rental-eyebrow">LAYANAN TRANSPORTASI LAIN</span>
+    <h2>Layanan Transportasi Bali Lainnya</h2>
+    <p>Temukan layanan perjalanan lain sesuai kebutuhan Anda di Bali.</p>
+  </div>
+  <div class="bt-service-grid">
+    <article class="bt-service-card"><span class="bt-service-icon"><i class="fa-solid fa-plane-arrival"></i></span><h3>Antar-jemput bandara</h3><p>Perjalanan privat dari Bandara Ngurah Rai menuju hotel atau lokasi tujuan, maupun sebaliknya.</p><a href="./bali-airport-transfer.html">Lihat layanan <i class="fa-solid fa-arrow-right"></i></a></article>
+    <article class="bt-service-card"><span class="bt-service-icon"><i class="fa-solid fa-ship"></i></span><h3>Antar-jemput pelabuhan</h3><p>Atur perjalanan dari atau menuju pelabuhan dengan kendaraan sesuai kebutuhan penumpang.</p><a href="./bali-port-transfer.html">Lihat layanan <i class="fa-solid fa-arrow-right"></i></a></article>
+    <article class="bt-service-card"><span class="bt-service-icon"><i class="fa-solid fa-route"></i></span><h3>Transfer antarkota</h3><p>Perjalanan privat antarkawasan di Bali untuk perpindahan hotel atau tujuan lainnya.</p><a href="./bali-intercity-transfer.html">Lihat layanan <i class="fa-solid fa-arrow-right"></i></a></article>
+    <article class="bt-service-card"><span class="bt-service-icon"><i class="fa-solid fa-map-location-dot"></i></span><h3>Wisata privat Bali</h3><p>Jelajahi destinasi Bali dengan kendaraan dan pengemudi untuk perjalanan privat.</p><a href="./bali-private-day-tour.html">Lihat layanan <i class="fa-solid fa-arrow-right"></i></a></article>
+  </div>
+</section>
+
+</main>
+<script src="./assets/js/pages/private-transport-form.js?v=20261212-8"></script>
+<script src="./assets/js/locale.js?v=20261029-6"></script>
+<script src="./assets/js/global-shell.js?v=20261212-2" defer></script>
+</body>
+</html>
