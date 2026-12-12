@@ -88,9 +88,18 @@
     header.innerHTML =
       '<div class="bt-shell"><div class="bt-header-row">' +
         '<a class="bt-brand bt-home-brand" href="' + routes.home + '" aria-label="' + brandName + ' home">' +
-          '<span class="bt-brand-mark" aria-hidden="true">B</span><span class="bt-brand-copy"><span class="bt-brand-name">' + brandName + '</span><span class="bt-brand-tagline">Tours · Transfers · Experiences</span></span>' +
-        '</a><div class="bt-actions bt-home-header-actions">' +
-          '<div class="bt-locale-control" id="localeControl"><button class="bt-locale" type="button" id="localeButton" aria-label="Choose language and currency" aria-controls="localeMenu" aria-expanded="false"><span class="bt-locale-flag" id="localeCurrentFlag" aria-hidden="true">🇮🇩</span><span id="localeCurrentCode" class="bt-locale-current-code">IDR</span></button><div class="bt-locale-menu hidden" id="localeMenu">' + localeHTML + '</div></div>' +
+          '<span class="bt-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42"><path d="M5 29c8-12 15-16 24-14 5 1 9 5 14 12-8-4-14-4-20 1-6 5-11 6-18 1Z" fill="#0799d4"/><path d="M5 35c8-7 15-9 23-5 5 2 9 2 15-1-7 9-15 12-24 8-5-2-9-2-14-2Z" fill="#0878bd"/><circle cx="29" cy="10" r="5" fill="#28b5e7"/></svg></span><span class="bt-brand-copy"><span class="bt-brand-name">Bali Trans</span></span>' +
+        '</a>' +
+        '<nav class="bt-home-nav" aria-label="Main navigation">' +
+          '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="./bali-adventure-activities.html">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="./private-transport.html">Sewa Mobil</a>' +
+          '<a href="' + routes.about + '">Tentang Kami</a>' +
+          '<a href="' + routes.guides + '">Blog</a>' +
+        '</nav>' +
+        '<div class="bt-actions bt-home-header-actions">' +
+          '<div class="bt-locale-control" id="localeControl"><button class="bt-locale" type="button" id="localeButton" aria-label="Choose language and currency" aria-controls="localeMenu" aria-expanded="false"><span class="bt-locale-flag" id="localeCurrentFlag" aria-hidden="true">🇮🇩</span><span id="localeCurrentCode" class="bt-locale-current-code">IDR</span><i class="fas fa-chevron-down"></i></button><div class="bt-locale-menu hidden" id="localeMenu">' + localeHTML + '</div></div>' +
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
       '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-mobile-links" aria-label="Site menu">' + linkHTML + '</nav></div></div>';
@@ -100,12 +109,12 @@
   footer.className = 'bt-site-footer';
   footer.innerHTML =
     '<div class="bt-footer-inner"><div class="bt-footer-grid">' +
-      '<div class="bt-footer-intro"><a class="bt-footer-brand" href="' + routes.home + '" aria-label="' + brandName + ' home"><span class="bt-brand-mark">B</span><span class="bt-brand-name">' + brandName + '</span></a>' +
-        '<p class="bt-footer-copy">Private tours, local experiences and transport across Bali.</p>' +
-        '<a class="bt-footer-contact" href="' + routes.contact + '">Contact our team <span aria-hidden="true">→</span></a></div>' +
-      '<nav class="bt-footer-links" aria-label="Explore"><h2>Explore</h2><a href="' + routes.destinations + '">Destinations</a><a href="' + routes.tours + '">Tours</a><a href="./transport-service.html">Private transport</a><a href="' + routes.guides + '">Travel guides</a></nav>' +
-      '<nav class="bt-footer-links" aria-label="Information"><h2>Information</h2><a href="' + routes.about + '">About us</a><a href="' + routes.contact + '">Contact</a><a href="' + routes.faq + '">FAQs</a><a href="' + routes.terms + '">Terms &amp; conditions</a><a href="' + routes.privacy + '">Privacy policy</a></nav>' +
-    '</div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' ' + brandName + '. All rights reserved.</span></div></div>';
+      '<div class="bt-footer-intro"><a class="bt-footer-brand" href="' + routes.home + '" aria-label="' + brandName + ' home"><span class="bt-footer-mark"><i class="fas fa-water"></i></span><span class="bt-footer-brand-copy"><strong>Bali Trans</strong><small>Your Trusted Travel Partner in Bali</small></span></a></div>' +
+      '<nav class="bt-footer-links" aria-label="Navigasi"><h2>Navigasi</h2><a href="' + routes.destinations + '">Destinasi</a><a href="./bali-adventure-activities.html">Aktivitas</a><a href="' + routes.tours + '">Paket Tour</a><a href="./private-transport.html">Sewa Mobil</a><a href="' + routes.about + '">Tentang Kami</a></nav>' +
+      '<nav class="bt-footer-links" aria-label="Bantuan"><h2>Bantuan</h2><a href="' + routes.faq + '">FAQ</a><a href="' + routes.help + '">Cara Pemesanan</a><a href="' + routes.terms + '">Syarat &amp; Ketentuan</a><a href="' + routes.privacy + '">Kebijakan Privasi</a></nav>' +
+      '<div class="bt-footer-social"><h2>Ikuti Kami</h2><div class="bt-social-links"><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a></div></div>' +
+      '<div class="bt-footer-news"><h2>Dapatkan info terbaru seputar Bali</h2><p>Hubungi tim kami untuk mendapatkan inspirasi perjalanan terbaru.</p><a href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane"></i></a></div>' +
+    '</div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
 
   function init() {
     // Rebuild the shared shell from one canonical template instead of retaining stale/duplicated controls.
