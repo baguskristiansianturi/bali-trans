@@ -12,9 +12,9 @@
             EUR:{symbol:'€',rate:0.000058,format:v=>'€'+(v*0.000058).toFixed(2)}
         };
         const LOCALE_SETTINGS={id:{currency:'IDR',flag:'🇮🇩',code:'ID',lang:'id',dir:'ltr',name:'Bahasa Indonesia'},en:{currency:'USD',flag:'🇬🇧',code:'EN',lang:'en',dir:'ltr',name:'English'}};
-        let currentCurrency='USD',currentLanguage='en';
-        try{currentLanguage=localStorage.getItem('baliTransLanguage')||'en';}catch(e){}
-        if(!LOCALE_SETTINGS[currentLanguage])currentLanguage='en';
+        let currentCurrency='IDR',currentLanguage='id';
+        try{currentLanguage=localStorage.getItem('baliTransLanguage')||'id';}catch(e){}
+        if(!LOCALE_SETTINGS[currentLanguage])currentLanguage='id';
         currentCurrency=LOCALE_SETTINGS[currentLanguage].currency;
 
         const BALI_PACKAGES = [
