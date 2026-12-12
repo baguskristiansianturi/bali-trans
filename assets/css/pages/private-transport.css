@@ -495,3 +495,14 @@
  .bt-rental-page .bt-rental-search input,.bt-rental-page .bt-rental-search select{font-size:9px}
  .bt-rental-page .bt-rental-search button{font-size:9px}
 }
+
+
+/* Compact, regular-weight vehicle action; the whole available card is selectable. */
+.bt-rental-page .bt-vehicle-card{cursor:pointer}
+.bt-rental-page .bt-vehicle-card.is-selected{border-color:#087fbd;box-shadow:0 0 0 1px rgba(8,127,189,.18),0 5px 16px rgba(16,47,80,.08)}
+.bt-rental-page .bt-vehicle-select{min-height:28px;padding:0 11px;border-radius:7px;font-size:10px;font-weight:400;letter-spacing:0;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.bt-rental-page .bt-vehicle-select:not(:disabled):hover{background:#066da7;border-color:#066da7;box-shadow:0 3px 9px rgba(8,127,189,.2);transform:translateY(-1px)}
+.bt-rental-page .bt-vehicle-select:not(:disabled):active{background:#055d91;transform:scale(.96);box-shadow:inset 0 1px 3px rgba(0,0,0,.16)}
+.bt-rental-page .bt-vehicle-select:focus-visible,.bt-rental-page .bt-vehicle-card:focus-visible{outline:2px solid #79bfe0;outline-offset:3px}
+@media(max-width:760px){.bt-rental-page .bt-vehicle-select{min-height:26px;padding:0 9px;font-size:9px;font-weight:400}}
+@media(prefers-reduced-motion:reduce){.bt-rental-page .bt-vehicle-select{transition:none}}
