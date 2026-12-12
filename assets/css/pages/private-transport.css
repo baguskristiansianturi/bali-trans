@@ -474,3 +474,7 @@
  .bt-rental-page .bt-vehicle-category-list{gap:10px}
  .bt-rental-page .bt-fleet-list-end{margin-top:23px}
 }
+
+/* Rental terms section: inclusions subheading */
+.bt-rental-page .bt-inclusion-subheading{margin:0 0 16px;color:#244760;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{margin-bottom:12px;font-size:14px}}
