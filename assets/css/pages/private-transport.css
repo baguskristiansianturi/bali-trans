@@ -364,3 +364,96 @@
   .bt-rental-faq summary{min-height:46px;padding:12px 30px 12px 8px}
   .bt-rental-faq details p{padding:0 28px 13px 8px}
 }
+
+/* Readability and section rhythm refinement — scoped to the rental page only. */
+.bt-rental-page .bt-rental-fleet{padding-bottom:clamp(28px,4vw,42px)}
+.bt-rental-page .bt-rental-inclusions{padding-top:clamp(34px,4.5vw,50px);padding-bottom:clamp(30px,4vw,42px)}
+.bt-rental-page .bt-zone-note{margin-top:clamp(22px,3vw,34px);margin-bottom:clamp(22px,3vw,34px)}
+.bt-rental-page .bt-terms-link-section{margin-top:clamp(20px,3vw,30px);margin-bottom:clamp(22px,3vw,34px)}
+.bt-rental-page .bt-rental-faq-section{padding-top:clamp(26px,3.5vw,40px);padding-bottom:clamp(32px,4vw,48px)}
+.bt-rental-page .bt-other-services{padding-top:clamp(30px,4vw,46px);padding-bottom:clamp(38px,5vw,54px)}
+.bt-rental-page .bt-content-heading{margin-bottom:clamp(20px,2.8vw,28px)}
+.bt-rental-page .bt-rental-faq{padding:clamp(20px,2.8vw,28px)}
+.bt-rental-page .bt-rental-faq h2{margin-bottom:20px}
+.bt-rental-page .bt-rental-faq summary{min-height:54px;padding-top:15px;padding-bottom:15px}
+.bt-rental-page .bt-rental-faq details p{padding-bottom:18px}
+
+/* Raise small supporting text and labels by one readable step. */
+.bt-rental-page .bt-rental-eyebrow{font-size:11px}
+.bt-rental-page .bt-rental-hero-copy>p{font-size:14px}
+.bt-rental-page .bt-rental-search label small{font-size:11px}
+.bt-rental-page .bt-rental-search input,.bt-rental-page .bt-rental-search select{font-size:13px}
+.bt-rental-page .bt-rental-search button{font-size:13px}
+.bt-rental-page .bt-rental-search-note{font-size:11px}
+.bt-rental-page .bt-rental-heading p{font-size:13px}
+.bt-rental-page .bt-fleet-count,.bt-rental-page .bt-category-tabs button{font-size:11px}
+.bt-rental-page .bt-rental-results-note{font-size:11px}
+.bt-rental-page .bt-vehicle-name{font-size:17px}
+.bt-rental-page .bt-vehicle-make{font-size:11px}
+.bt-rental-page .bt-vehicle-status{font-size:10px}
+.bt-rental-page .bt-vehicle-spec{font-size:11px}
+.bt-rental-page .bt-vehicle-price small,.bt-rental-page .bt-vehicle-price em{font-size:10px}
+.bt-rental-page .bt-vehicle-price strong{font-size:18px}
+.bt-rental-page .bt-vehicle-select{font-size:11px}
+.bt-rental-page .bt-selection-summary small{font-size:10px}
+.bt-rental-page .bt-selection-summary strong{font-size:14px}
+.bt-rental-page .bt-selection-summary span{font-size:11px}
+.bt-rental-page .bt-selection-cta{font-size:11px}
+.bt-rental-page .bt-content-heading>p{font-size:14px}
+.bt-rental-page .bt-service-card h3,.bt-rental-page .bt-guide-grid h3{font-size:15px}
+.bt-rental-page .bt-service-card p,.bt-rental-page .bt-guide-grid p{font-size:12px}
+.bt-rental-page .bt-inclusion-grid h3{font-size:13px}
+.bt-rental-page .bt-inclusion-grid p{font-size:11px}
+.bt-rental-page .bt-rental-duration-note{font-size:12px}
+.bt-rental-page .bt-zone-copy p,.bt-rental-page .bt-terms-link-section p{font-size:12px}
+.bt-rental-page .bt-terms-link-section>a{font-size:12px}
+.bt-rental-page .bt-rental-faq summary{font-size:13px}
+.bt-rental-page .bt-rental-faq details p{font-size:12px}
+.bt-rental-page .bt-other-services .bt-service-card>a{font-size:11px}
+
+/* Restrained hover feedback for both vehicle and other-service cards. */
+.bt-rental-page .bt-vehicle-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.bt-rental-page .bt-vehicle-card:hover{transform:translateY(-3px);border-color:#b8d5e5;box-shadow:0 10px 25px rgba(16,47,80,.10)}
+.bt-rental-page .bt-vehicle-photo img{transition:transform .35s ease}
+.bt-rental-page .bt-vehicle-card:hover .bt-vehicle-photo img{transform:scale(1.035)}
+.bt-rental-page .bt-vehicle-select{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.bt-rental-page .bt-vehicle-select:not(:disabled):hover{background:#066da7;box-shadow:0 5px 13px rgba(8,127,189,.2);transform:translateY(-1px)}
+.bt-rental-page .bt-other-services .bt-service-card{min-height:100%;border-color:#e2eaf0;box-shadow:0 3px 12px rgba(16,47,80,.035);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.bt-rental-page .bt-other-services .bt-service-card:hover{transform:translateY(-4px);border-color:#b5d3e4;background:#fcfeff;box-shadow:0 12px 26px rgba(16,47,80,.09)}
+.bt-rental-page .bt-other-services .bt-service-card .bt-service-icon{transition:transform .2s ease,background-color .2s ease}
+.bt-rental-page .bt-other-services .bt-service-card:hover .bt-service-icon{transform:translateY(-2px);background:#e3f2fa}
+.bt-rental-page .bt-other-services .bt-service-card>a{transition:color .18s ease}
+.bt-rental-page .bt-other-services .bt-service-card>a:hover{color:#055f94}
+@media(max-width:760px){
+ .bt-rental-page .bt-rental-fleet{padding-bottom:30px}
+ .bt-rental-page .bt-rental-inclusions{padding-top:34px;padding-bottom:30px}
+ .bt-rental-page .bt-zone-note{margin-top:20px;margin-bottom:20px}
+ .bt-rental-page .bt-terms-link-section{margin-top:20px;margin-bottom:22px}
+ .bt-rental-page .bt-rental-faq-section{padding-top:26px;padding-bottom:34px}
+ .bt-rental-page .bt-other-services{padding-top:30px;padding-bottom:38px}
+ .bt-rental-page .bt-rental-faq{padding:17px 14px}
+ .bt-rental-page .bt-content-heading{margin-bottom:20px}
+ .bt-rental-page .bt-rental-hero-copy>p{font-size:12px}
+ .bt-rental-page .bt-rental-search-note{font-size:11px}
+ .bt-rental-page .bt-rental-heading p{font-size:11px}
+ .bt-rental-page .bt-fleet-count{font-size:10px}
+ .bt-rental-page .bt-vehicle-name{font-size:14px}
+ .bt-rental-page .bt-vehicle-make{font-size:10px}
+ .bt-rental-page .bt-vehicle-status{font-size:9px}
+ .bt-rental-page .bt-vehicle-spec{font-size:10px}
+ .bt-rental-page .bt-vehicle-price strong{font-size:15px}
+ .bt-rental-page .bt-vehicle-price small,.bt-rental-page .bt-vehicle-price em{font-size:9px}
+ .bt-rental-page .bt-vehicle-select{font-size:10px}
+ .bt-rental-page .bt-content-heading>p{font-size:12px}
+ .bt-rental-page .bt-service-card h3{font-size:13px}
+ .bt-rental-page .bt-service-card p{font-size:11px}
+ .bt-rental-page .bt-inclusion-grid h3{font-size:13px}
+ .bt-rental-page .bt-inclusion-grid p{font-size:11px}
+ .bt-rental-page .bt-rental-duration-note{font-size:11px}
+ .bt-rental-page .bt-zone-copy p,.bt-rental-page .bt-terms-link-section p{font-size:11px}
+ .bt-rental-page .bt-rental-faq summary{font-size:12px}
+ .bt-rental-page .bt-rental-faq details p{font-size:11px}
+ .bt-rental-page .bt-other-services .bt-service-card>a{font-size:10px}
+}
+@media(hover:none){.bt-rental-page .bt-vehicle-card:hover,.bt-rental-page .bt-other-services .bt-service-card:hover{transform:none;box-shadow:0 3px 12px rgba(16,47,80,.05)}}
+@media(prefers-reduced-motion:reduce){.bt-rental-page .bt-vehicle-card,.bt-rental-page .bt-vehicle-photo img,.bt-rental-page .bt-vehicle-select,.bt-rental-page .bt-other-services .bt-service-card,.bt-rental-page .bt-other-services .bt-service-card .bt-service-icon{transition:none}}
