@@ -222,7 +222,14 @@
                     'place:kelingking-beach':['Kelingking Beach, Nusa Penida | Bali Trans','Plan a safe visit to Kelingking’s cliff viewpoint and review steep-access and coastal safety guidance.'],
                     'place:crystal-bay':['Crystal Bay, Nusa Penida | Bali Trans','Review practical access, snorkelling considerations and sea-safety guidance for Crystal Bay.'],
                     'place:diamond-beach':['Diamond Beach, Nusa Penida | Bali Trans','Plan a visit to Diamond Beach and review steep-step access and coastal safety considerations.'],
-                    'place:atuh-beach':['Atuh Beach, Nusa Penida | Bali Trans','Discover Atuh Beach with practical notes on access, tide conditions and swimming safety.']
+                    'place:atuh-beach':['Atuh Beach, Nusa Penida | Bali Trans','Discover Atuh Beach with practical notes on access, tide conditions and swimming safety.'],
+                    'place:tanah-lot':['Tanah Lot Temple | Bali Trans','Discover Tanah Lot, its coastal temple setting and practical guidance for visiting respectfully.'],
+                    'place:bali-zoo':['Bali Zoo | Bali Trans','Plan a family visit to Bali Zoo and review current animal experiences, facilities and visitor guidance.'],
+                    'place:bali-safari':['Bali Safari & Marine Park | Bali Trans','Explore family-friendly wildlife experiences and check current visitor information before your visit.'],
+                    'place:bali-bird-park':['Bali Bird Park | Bali Trans','Discover bird habitats and family visitor experiences at Bali Bird Park.'],
+                    'place:monkey-forest':['Sacred Monkey Forest Sanctuary | Bali Trans','Plan a respectful visit to Ubud’s forest sanctuary and follow local wildlife guidance.'],
+                    'place:atv':['ATV Adventure in Bali | Bali Trans','Review route difficulty, safety equipment and age requirements before booking an ATV experience.'],
+                    'place:mount-batur':['Mount Batur | Bali Trans','Explore Mount Batur and review hiking conditions, local guide requirements and sunrise planning.']
                 };
                 selected = destinationMetadata[params] || metadata['not-found'];
             }
