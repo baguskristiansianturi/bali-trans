@@ -68,10 +68,10 @@
 @media(max-width:760px){
  .bt-rental-page{--r-container:calc(100% - 24px);--r-section-space:28px}
  .bt-rental-wrap{width:var(--r-container);padding-inline:0}
- .bt-rental-hero{min-height:clamp(360px,112vw,440px);align-items:flex-end}
+ .bt-rental-hero{min-height:calc(clamp(360px,112vw,440px) + 50px);align-items:flex-end}
  .bt-rental-hero-bg{object-position:61% center}
  .bt-rental-hero-overlay{background:linear-gradient(0deg,#e7f3fbeF,#e7f3fbc9 55%,#e7f3fb28)}
- .bt-rental-hero-copy{padding:clamp(58px,16vw,76px) 0 24px}
+ .bt-rental-hero-copy{padding:65px 0 20px;max-width:100%}
  .bt-rental-hero h1{max-width:340px;font-size:clamp(30px,8vw,40px)}
  .bt-rental-hero-copy>p{max-width:330px;font-size:11px}
  .bt-rental-search{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;margin-top:16px;padding:7px;border-radius:13px}
