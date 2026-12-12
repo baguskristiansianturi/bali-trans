@@ -224,3 +224,64 @@ body.bt-rental-page-shell .bt-home-site-header{position:relative!important;inset
  .bt-site-footer .bt-footer-intro{grid-column:1/-1}
  .bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}
 }
+
+
+/* =========================================================
+   BALI TRANS TYPOGRAPHY SYSTEM — site-wide rollout
+   Reference: approved homepage hierarchy.
+   Content is readable; navigation and footer stay compact.
+   ========================================================= */
+:root{
+  --bt-font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bt-type-display:clamp(32px,4vw,44px);
+  --bt-type-h1:clamp(30px,3.4vw,40px);
+  --bt-type-h2:clamp(24px,2.7vw,30px);
+  --bt-type-h3:clamp(19px,2vw,22px);
+  --bt-type-h4:18px;
+  --bt-type-body:16px;
+  --bt-type-card:14px;
+  --bt-type-ui:14px;
+  --bt-type-meta:12px;
+}
+html,body{font-family:var(--bt-font-family)}
+body{font-size:var(--bt-type-body);line-height:1.6}
+
+/* Shared header and navigation: identical scale on every page. */
+.bt-site-header,.bt-home-site-header{font-family:var(--bt-font-family)}
+.bt-main-nav a,.bt-main-nav button,
+.bt-home-site-header .bt-home-nav a,
+.bt-desktop-link{font-size:13px!important;line-height:1.4!important;font-weight:600!important}
+.bt-mobile-links a,.bt-mobile-menu a,.bt-mobile-extras button,
+.bt-account-menu a,.bt-account-menu button{font-size:13px!important;line-height:1.45!important}
+.bt-home-site-header .bt-home-brand .bt-brand-name{font-size:18px!important}
+.bt-home-site-header .bt-home-brand .bt-brand-tagline{font-size:9px!important}
+.bt-locale,.bt-locale-current-code,.bt-locale-option{font-size:12px!important}
+
+/* Main page hierarchy. Applies consistently to SPA and standalone pages. */
+main{font-family:var(--bt-font-family)}
+main h1{font-size:var(--bt-type-h1)!important;line-height:1.18!important;font-weight:750!important;letter-spacing:-.035em!important}
+main h2{font-size:var(--bt-type-h2)!important;line-height:1.28!important;font-weight:700!important;letter-spacing:-.025em!important}
+main h3{font-size:var(--bt-type-h3)!important;line-height:1.35!important;font-weight:650!important;letter-spacing:-.015em!important}
+main h4{font-size:var(--bt-type-h4)!important;line-height:1.4!important;font-weight:650!important}
+main p{font-size:var(--bt-type-body)!important;line-height:1.65!important;font-weight:400}
+main li{font-size:15px!important;line-height:1.6!important}
+main article p,main .card p,main [class*="-card"] p{font-size:var(--bt-type-card)!important;line-height:1.55!important}
+main label,main input,main select,main textarea,main button{font-family:var(--bt-font-family)}
+main label,main input,main select,main textarea{font-size:var(--bt-type-ui)!important;line-height:1.45!important}
+main button{font-size:var(--bt-type-ui)!important;line-height:1.35!important}
+main small,main figcaption,main .caption,main [class*="eyebrow"],main [class*="meta"]{font-size:var(--bt-type-meta)!important;line-height:1.45!important}
+
+/* Footer: compact but comfortably readable, matching across every page. */
+.bt-site-footer{font-family:var(--bt-font-family)!important;font-size:13px!important;line-height:1.55!important}
+.bt-site-footer .bt-footer-copy{font-size:13px!important;line-height:1.6!important}
+.bt-site-footer .bt-footer-contact,
+.bt-site-footer .bt-footer-links a{font-size:12px!important;line-height:1.5!important}
+.bt-site-footer .bt-footer-links h2,
+.bt-site-footer .bt-footer-social h2,
+.bt-site-footer .bt-footer-news h2{font-size:11px!important;line-height:1.4!important}
+.bt-site-footer .bt-footer-bottom{font-size:11px!important;line-height:1.5!important}
+@media(max-width:700px){
+  .bt-site-footer .bt-footer-copy{font-size:12.5px!important}
+  .bt-site-footer .bt-footer-links a{font-size:12px!important}
+  .bt-site-footer .bt-footer-bottom{font-size:11px!important}
+}
