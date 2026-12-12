@@ -506,3 +506,11 @@
 .bt-rental-page .bt-vehicle-select:focus-visible,.bt-rental-page .bt-vehicle-card:focus-visible{outline:2px solid #79bfe0;outline-offset:3px}
 @media(max-width:760px){.bt-rental-page .bt-vehicle-select{min-height:26px;padding:0 9px;font-size:9px;font-weight:400}}
 @media(prefers-reduced-motion:reduce){.bt-rental-page .bt-vehicle-select{transition:none}}
+
+
+/* Mobile category carousel: keep edge tabs fully visible and center the active tab. */
+@media(max-width:760px){
+ .bt-rental-page .bt-category-tabs{padding-inline:2px 12px;scroll-padding-inline:12px;scroll-behavior:smooth;overscroll-behavior-inline:contain;}
+ .bt-rental-page .bt-category-tabs button{scroll-margin-inline:12px;}
+}
+@media(prefers-reduced-motion:reduce){.bt-rental-page .bt-category-tabs{scroll-behavior:auto}}
