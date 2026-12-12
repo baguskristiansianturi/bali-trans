@@ -478,3 +478,22 @@
 /* Rental terms section: inclusions subheading */
 .bt-rental-page .bt-inclusion-subheading{margin:0 0 16px;color:#244760;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
 @media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{margin-bottom:12px;font-size:14px}}
+
+
+/* Hero contrast refinement: dark photographic overlay with readable white copy. */
+.bt-rental-page .bt-rental-hero-overlay{
+ background:linear-gradient(90deg,rgba(5,12,20,.88) 0%,rgba(5,12,20,.76) 38%,rgba(5,12,20,.42) 70%,rgba(5,12,20,.12) 100%);
+}
+.bt-rental-page .bt-rental-eyebrow{color:#d9e8f3}
+.bt-rental-page .bt-rental-hero h1{color:#fff}
+.bt-rental-page .bt-rental-hero h1 span{color:#8ed8ff}
+.bt-rental-page .bt-rental-hero-copy>p{color:rgba(255,255,255,.9)}
+.bt-rental-page .bt-rental-search-note{color:rgba(255,255,255,.88)}
+.bt-rental-page .bt-rental-search-note i{color:#9bdcff}
+@media(max-width:760px){
+ .bt-rental-page .bt-rental-hero-overlay{
+  background:linear-gradient(180deg,rgba(4,10,17,.84) 0%,rgba(4,10,17,.76) 42%,rgba(4,10,17,.88) 72%,rgba(4,10,17,.94) 100%);
+ }
+ .bt-rental-page .bt-rental-hero h1{text-shadow:0 2px 12px rgba(0,0,0,.28)}
+ .bt-rental-page .bt-rental-search-note{color:rgba(255,255,255,.9)}
+}
