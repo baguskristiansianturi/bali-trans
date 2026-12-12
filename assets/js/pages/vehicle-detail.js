@@ -17,7 +17,7 @@ const fleet=[
 {id:'medium-bus',name:'Medium Bus Pariwisata',category:'Bus',seats:'25*',bags:'Kompartemen bagasi*',price:'Rp2.500.000',image:'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=85',intro:'Pilihan bus pariwisata untuk rombongan menengah.',desc:'Kategori medium bus ditampilkan sebagai opsi katalog. Model, konfigurasi kursi, fasilitas, dan unit yang tersedia harus dikonfirmasi sesuai tanggal perjalanan.',use:'Rombongan wisata dan perjalanan grup.'},
 {id:'big-bus',name:'Big Bus Pariwisata',category:'Bus',seats:'45*',bags:'Bagasi bawah bus*',price:'Rp4.500.000',image:'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=85',intro:'Pilihan bus pariwisata untuk rombongan besar.',desc:'Kategori big bus ditampilkan sebagai opsi katalog. Kapasitas aktual, konfigurasi kursi, ruang bagasi, dan unit yang tersedia perlu dipastikan sebelum perjalanan.',use:'Rombongan besar dan perjalanan grup.'}
 ];
-const id=new URLSearchParams(location.search).get('vehicle')||'avanza';
+const id=document.body.dataset.vehicle||new URLSearchParams(location.search).get('vehicle')||'avanza';
 const v=fleet.find(x=>x.id===id)||fleet[1];
 const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
 document.title=v.name+' di Bali | Detail Kendaraan – Bali Trans';
