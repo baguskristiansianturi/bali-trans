@@ -210,7 +210,7 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
  .bt-site-footer .bt-footer-intro{grid-column:1/-1}
 }
 @media(max-width:700px){
- .bt-home-site-header{position:absolute!important}
+ body:not(.bt-rental-page-shell) .bt-home-site-header{position:absolute!important}
  .bt-home-site-header .bt-header-row{min-height:54px!important;padding-inline:8px}
  .bt-home-site-header .bt-home-nav{display:none}
  .bt-home-site-header .bt-home-brand .bt-brand-mark{width:37px;height:37px}
