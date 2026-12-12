@@ -61,9 +61,9 @@
 .bt-selection-summary strong{color:#102f50;font-size:13px}
 .bt-selection-summary span{color:#627b8e;font-size:10px}
 .bt-selection-summary button{width:32px;height:32px;border:0;border-radius:50%;background:#e2f0f7;color:#315b75;cursor:pointer}
-.bt-rental-disclaimer{display:flex;align-items:flex-start;gap:10px;margin-top:clamp(18px,2.5vw,24px);margin-bottom:clamp(24px,3vw,34px);padding:13px 15px;border:1px solid #e2edf4;border-radius:10px;background:#f8fbfd;color:#60788a}
-.bt-rental-disclaimer>i{margin-top:2px;color:#087fbd}
-.bt-rental-disclaimer p{margin:0;font-size:10px;line-height:1.6}
+.bt-rental-disclaimer{display:flex;align-items:flex-start;gap:13px;margin-top:clamp(22px,3vw,28px);margin-bottom:clamp(30px,4vw,40px);padding:17px 19px;border:1px solid #e2edf4;border-radius:12px;background:#f8fbfd;color:#60788a}
+.bt-rental-disclaimer>i{flex:0 0 18px;width:18px;margin:3px 0 0 1px;color:#087fbd;text-align:center}
+.bt-rental-disclaimer p{min-width:0;margin:0;font-size:10px;line-height:1.7}
 .bt-rental-disclaimer strong{color:#294d65}
 @media(max-width:760px){
  .bt-rental-page{--r-container:calc(100% - 24px);--r-section-space:28px}
@@ -102,8 +102,8 @@
  .bt-vehicle-price strong{font-size:14px}
  .bt-vehicle-price small,.bt-vehicle-price em{font-size:8px}
  .bt-vehicle-select{min-height:32px;padding:0 9px;font-size:9px}
- .bt-rental-disclaimer{margin-top:17px;margin-bottom:22px;padding:11px}
- .bt-rental-disclaimer p{font-size:9px}
+ .bt-rental-disclaimer{gap:12px;margin-top:24px;margin-bottom:30px;padding:15px 16px}
+ .bt-rental-disclaimer p{font-size:9px;line-height:1.7}
 }
 @media(max-width:380px){
  .bt-rental-page{--r-container:calc(100% - 20px)}
