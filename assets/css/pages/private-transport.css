@@ -1,17 +1,17 @@
 /* Sewa Mobil page — scoped so the approved homepage remains untouched. */
-.bt-rental-page{--r-ink:#102f50;--r-blue:#087fbd;--r-muted:#647b8d;background:#fff;color:var(--r-ink);font-family:Inter,system-ui,sans-serif;min-height:60vh}
+.bt-rental-page{--r-ink:#102f50;--r-blue:#087fbd;--r-muted:#647b8d;--r-container:min(1180px,calc(100% - clamp(24px,5vw,52px)));--r-section-space:clamp(28px,4vw,44px);background:#fff;color:var(--r-ink);font-family:Inter,system-ui,sans-serif;min-height:60vh;overflow-x:clip}
 .bt-rental-page *{box-sizing:border-box}
-.bt-rental-wrap{width:min(1180px,calc(100% - 52px));margin-inline:auto}
-.bt-rental-hero{position:relative;isolation:isolate;min-height:315px;display:flex;align-items:center;overflow:hidden;background:#d7eafa}
+.bt-rental-wrap{width:var(--r-container);max-width:1180px;margin-inline:auto}
+.bt-rental-hero{position:relative;isolation:isolate;min-height:clamp(300px,34vw,390px);display:flex;align-items:center;overflow:hidden;background:#d7eafa}
 .bt-rental-hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 48%}
 .bt-rental-hero-overlay{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(239,248,255,.97),rgba(226,242,255,.88) 38%,rgba(217,238,255,.12) 72%,transparent)}
-.bt-rental-hero-copy{padding:70px 0 69px;max-width:620px}
+.bt-rental-hero-copy{padding-block:clamp(44px,6vw,72px);max-width:760px;width:var(--r-container);margin-inline:auto}
 .bt-rental-eyebrow{display:block;color:#075d98;font-size:10px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}
 .bt-rental-hero h1{margin:10px 0 8px;color:#0b2d4d;font-size:clamp(34px,4.2vw,48px);line-height:1.02;letter-spacing:-.045em;font-weight:850}
 .bt-rental-hero h1 span{color:#087fbd}
 .bt-rental-hero-copy>p{max-width:460px;margin:0;color:#163b58;font-size:13px;line-height:1.55}
 .bt-rental-search-wrap{position:relative;z-index:5;margin-top:-1px}
-.bt-rental-search{display:grid;grid-template-columns:1.1fr 1.1fr 1fr auto;gap:0;align-items:center;width:min(690px,100%);margin:17px 0 0;padding:6px;border:1px solid #e2edf5;border-radius:999px;background:#fff;box-shadow:0 8px 25px #17344a1a}
+.bt-rental-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:0;align-items:center;width:min(760px,100%);margin:clamp(14px,2vw,20px) 0 0;padding:6px;border:1px solid #e2edf5;border-radius:999px;background:#fff;box-shadow:0 8px 25px #17344a1a}
 .bt-rental-search label{display:flex;align-items:center;gap:9px;min-width:0;padding:4px 13px;border-right:1px solid #e5edf4;color:#087fbd}
 .bt-rental-search label:nth-child(3){border:0}
 .bt-rental-search label>i{flex:none;font-size:14px}
@@ -20,14 +20,14 @@
 .bt-rental-search input,.bt-rental-search select{width:100%;min-width:0;height:24px;border:0;outline:0;background:transparent;color:#294960;font:700 11px Inter,system-ui,sans-serif}
 .bt-rental-search button{height:40px;padding:0 20px;border:0;border-radius:30px;background:linear-gradient(90deg,#0787c8,#0874bd);color:#fff;font-size:11px;font-weight:850;white-space:nowrap;cursor:pointer}
 .bt-rental-search button:active{transform:scale(.98)}
-.bt-rental-search-note{display:flex;align-items:center;justify-content:center;gap:6px;margin:9px 0 0;color:#6d8294;font-size:10px}
+.bt-rental-search-note{display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;max-width:760px;margin:10px 0 0;color:#6d8294;font-size:10px}
 .bt-rental-search-note i{color:#087fbd}
-.bt-rental-fleet{padding:35px 0 12px}
-.bt-rental-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.bt-rental-fleet{padding:var(--r-section-space) 0 12px}
+.bt-rental-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(12px,2vw,20px);margin-bottom:clamp(14px,2vw,18px)}
 .bt-rental-heading h2{margin:7px 0 0;color:#102f50;font-size:clamp(22px,2.4vw,28px);line-height:1.12;letter-spacing:-.035em;font-weight:850}
 .bt-rental-heading p{margin:7px 0 0;color:#647b8d;font-size:12px;line-height:1.5}
 .bt-fleet-count{flex:none;padding:7px 11px;border:1px solid #e5edf4;border-radius:999px;color:#47657c;font-size:10px;font-weight:800;white-space:nowrap}
-.bt-category-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.bt-category-tabs{display:flex;gap:8px;min-width:0;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .bt-category-tabs::-webkit-scrollbar{display:none}
 .bt-category-tabs button{flex:none;padding:8px 14px;border:1px solid #dfe9f1;border-radius:999px;background:#fff;color:#476176;font-size:10px;font-weight:800;cursor:pointer}
 .bt-category-tabs button.is-active{border-color:#087fbd;background:#087fbd;color:#fff;box-shadow:0 5px 13px #087fbd24}
@@ -61,31 +61,32 @@
 .bt-selection-summary strong{color:#102f50;font-size:13px}
 .bt-selection-summary span{color:#627b8e;font-size:10px}
 .bt-selection-summary button{width:32px;height:32px;border:0;border-radius:50%;background:#e2f0f7;color:#315b75;cursor:pointer}
-.bt-rental-disclaimer{display:flex;align-items:flex-start;gap:10px;margin-top:22px;margin-bottom:30px;padding:13px 15px;border:1px solid #e2edf4;border-radius:10px;background:#f8fbfd;color:#60788a}
+.bt-rental-disclaimer{display:flex;align-items:flex-start;gap:10px;margin-top:clamp(18px,2.5vw,24px);margin-bottom:clamp(24px,3vw,34px);padding:13px 15px;border:1px solid #e2edf4;border-radius:10px;background:#f8fbfd;color:#60788a}
 .bt-rental-disclaimer>i{margin-top:2px;color:#087fbd}
 .bt-rental-disclaimer p{margin:0;font-size:10px;line-height:1.6}
 .bt-rental-disclaimer strong{color:#294d65}
 @media(max-width:760px){
- .bt-rental-wrap{width:100%;padding-inline:12px}
- .bt-rental-hero{min-height:350px;align-items:flex-end}
+ .bt-rental-page{--r-container:calc(100% - 24px);--r-section-space:28px}
+ .bt-rental-wrap{width:var(--r-container);padding-inline:0}
+ .bt-rental-hero{min-height:clamp(360px,112vw,440px);align-items:flex-end}
  .bt-rental-hero-bg{object-position:61% center}
  .bt-rental-hero-overlay{background:linear-gradient(0deg,#e7f3fbeF,#e7f3fbc9 55%,#e7f3fb28)}
- .bt-rental-hero-copy{padding:65px 12px 25px}
+ .bt-rental-hero-copy{padding:clamp(58px,16vw,76px) 0 24px}
  .bt-rental-hero h1{max-width:340px;font-size:clamp(30px,8vw,40px)}
  .bt-rental-hero-copy>p{max-width:330px;font-size:11px}
- .bt-rental-search{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px;border-radius:13px}
+ .bt-rental-search{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;margin-top:16px;padding:7px;border-radius:13px}
  .bt-rental-search label{min-height:48px;padding:4px 7px;border:0;border-bottom:1px solid #e7eef4}
  .bt-rental-search label:nth-child(2){border-left:1px solid #e7eef4}
  .bt-rental-search label:nth-child(3){border:0}
  .bt-rental-search input,.bt-rental-search select{font-size:10px}
  .bt-rental-search button{height:38px;padding-inline:10px;font-size:10px}
- .bt-rental-search-note{align-items:flex-start;justify-content:flex-start;padding-inline:2px;font-size:9px}
- .bt-rental-fleet{padding-top:26px}
- .bt-rental-heading{align-items:flex-start;gap:7px}
+ .bt-rental-search-note{align-items:flex-start;justify-content:flex-start;padding-inline:0;font-size:9px}
+ .bt-rental-fleet{padding-top:var(--r-section-space)}
+ .bt-rental-heading{align-items:flex-start;gap:10px}
  .bt-rental-heading h2{font-size:21px}
  .bt-rental-heading p{font-size:10px}
  .bt-fleet-count{padding:6px 8px;font-size:9px}
- .bt-category-tabs{margin-inline:-12px;padding-inline:12px}
+ .bt-category-tabs{margin-inline:0;padding-inline:0}
  .bt-vehicle-card{grid-template-columns:38% minmax(0,1fr);min-height:150px}
  .bt-vehicle-photo{min-height:150px}
  .bt-vehicle-photo img{object-position:center}
@@ -104,7 +105,8 @@
  .bt-rental-disclaimer p{font-size:9px}
 }
 @media(max-width:380px){
- .bt-rental-wrap{padding-inline:10px}
+ .bt-rental-page{--r-container:calc(100% - 20px)}
+ .bt-rental-wrap{padding-inline:0}
  .bt-rental-search label{gap:6px;padding-inline:5px}
  .bt-rental-search label>i{font-size:12px}
  .bt-vehicle-card{grid-template-columns:36% minmax(0,1fr)}
