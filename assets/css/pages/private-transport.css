@@ -71,7 +71,7 @@
  .bt-rental-hero{height:auto;min-height:560px;align-items:flex-start}
  .bt-rental-hero-bg{object-position:61% center}
  .bt-rental-hero-overlay{background:rgba(4,10,17,.60)}
- .bt-rental-hero-copy{margin-top:30px;padding:28px 0 30px;max-width:100%}
+ .bt-rental-hero-copy{margin-top:50px;padding:0 0 30px;max-width:100%}
  .bt-rental-hero h1{max-width:370px;margin:0 0 18px;font-size:clamp(36px,8.5vw,42px);line-height:1.12;text-shadow:0 1px 1px rgba(255,255,255,.22)}
  .bt-rental-hero-copy>p{max-width:350px;margin:0;font-size:13px;line-height:1.7}
  .bt-rental-search{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin-top:28px;padding:10px;border-radius:16px}
