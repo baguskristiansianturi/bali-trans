@@ -232,3 +232,56 @@
  #relatedVehicles{grid-template-columns:repeat(2,minmax(0,1fr))}
  #relatedVehicles a{padding:11px 9px;font-size:10px}
 }
+
+/* Rental booking flow and secondary service hierarchy. Vehicle card styles above remain unchanged. */
+.bt-selection-summary{gap:14px;flex-wrap:wrap}
+.bt-selection-copy{display:grid;gap:3px;min-width:0;flex:1 1 180px}
+.bt-selection-actions{display:flex;align-items:center;gap:9px;flex:none}
+.bt-selection-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 15px;border-radius:9px;background:#087fbd;color:#fff;text-decoration:none;font-size:10px;font-weight:850;white-space:nowrap}
+.bt-selection-cta i{font-size:14px}
+.bt-selection-actions #clearSelection{flex:none}
+.bt-booking-flow{padding-top:30px}
+.bt-booking-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.bt-booking-steps article{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:17px 15px;border:1px solid #e5edf3;border-radius:12px;background:#fff}
+.bt-booking-steps article>span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#edf6fb;color:#087fbd;font-size:10px;font-weight:900}
+.bt-booking-steps h3{margin:1px 0 6px;color:#153b59;font-size:12px;font-weight:850;line-height:1.35}
+.bt-booking-steps p{margin:0;color:#647b8d;font-size:10px;line-height:1.65}
+.bt-booking-reminder{display:flex;align-items:flex-start;gap:11px;margin-top:13px;padding:14px 16px;border-radius:10px;background:#f4f8fb;color:#60788a}
+.bt-booking-reminder>i{margin-top:2px;color:#087fbd}
+.bt-booking-reminder p{margin:0;font-size:11px;line-height:1.65}
+.bt-booking-reminder strong{color:#294d65}
+.bt-rental-inclusions{padding-top:18px}
+.bt-inclusion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.bt-inclusion-grid article{padding:18px;border:1px solid #e5edf3;border-radius:12px}
+.bt-inclusion-grid article>i{margin-bottom:12px;color:#087fbd;font-size:17px}
+.bt-inclusion-grid h3{margin:0 0 6px;color:#244760;font-size:12px;font-weight:850}
+.bt-inclusion-grid p{margin:0;color:#6b8090;font-size:10px;line-height:1.7}
+.bt-rental-inclusions .bt-inclusion-footnote{margin-top:14px;padding:13px 15px;border:0;border-radius:9px;background:#f4f8fb}
+.bt-other-services{padding-top:22px}
+.bt-other-services .bt-service-card{display:flex;flex-direction:column;align-items:flex-start}
+.bt-other-services .bt-service-card p{flex:1}
+.bt-other-services .bt-service-card>a{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#087fbd;text-decoration:none;font-size:10px;font-weight:850}
+.bt-other-services .bt-service-card>a i{font-size:10px;transition:transform .18s}
+.bt-other-services .bt-service-card>a:hover i{transform:translateX(3px)}
+.bt-rental-faq-section{padding-top:12px;padding-bottom:44px}
+.bt-rental-faq-section .bt-rental-faq{margin-top:0}
+@media(max-width:760px){
+ .bt-selection-summary{align-items:flex-start}
+ .bt-selection-actions{width:100%;justify-content:space-between}
+ .bt-selection-cta{flex:1}
+ .bt-booking-flow{padding-top:20px}
+ .bt-booking-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bt-booking-steps article{gap:9px;padding:13px 11px}
+ .bt-booking-steps article>span{flex-basis:26px;width:26px;height:26px;font-size:9px}
+ .bt-booking-steps h3{font-size:11px}
+ .bt-booking-steps p{font-size:9px}
+ .bt-booking-reminder{padding:12px}
+ .bt-booking-reminder p{font-size:10px}
+ .bt-rental-inclusions{padding-top:12px}
+ .bt-inclusion-grid{grid-template-columns:1fr;gap:8px}
+ .bt-inclusion-grid article{padding:14px}
+ .bt-inclusion-grid article>i{margin-bottom:8px}
+ .bt-other-services{padding-top:15px}
+ .bt-other-services .bt-service-card>a{font-size:9px}
+ .bt-rental-faq-section{padding-top:6px;padding-bottom:30px}
+}
