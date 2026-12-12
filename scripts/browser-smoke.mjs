@@ -68,7 +68,7 @@ async function checkRoute(label, query, expectedHeading) {
 }
 
 try {
-  await checkRoute('homepage', '', 'Discover Bali.');
+  await checkRoute('homepage', '', 'Jelajahi Keindahan');
   await page.waitForSelector('.bt-site-header[data-ready="true"]');
   await page.waitForSelector('.bt-site-footer');
   const homepageShellCounts = await page.evaluate(() => ({
@@ -80,17 +80,18 @@ try {
   }
   await page.locator('#localeButton').click();
   if (!(await page.locator('#localeMenu').isVisible())) throw new Error('Shared language/currency menu did not open on the homepage');
-  await page.locator('#headerSearchButton').click();
-  if (!(await page.locator('#headerSearchPanel').isVisible()) || await page.locator('#localeMenu').isVisible()) {
-    throw new Error('Opening search should close the locale menu and reveal the search overlay');
-  }
+  await page.locator('#localeButton').click();
   await page.locator('#mobileMenuButton').click();
-  if (!(await page.locator('#mobileMenuPanel').isVisible()) || await page.locator('#headerSearchPanel').isVisible()) {
-    throw new Error('Opening the mobile menu should close search and reveal navigation');
-  }
+  if (!(await page.locator('#mobileMenuPanel').isVisible())) throw new Error('Mobile menu did not open');
   await page.locator('#mobileMenuButton').click();
   if (await page.locator('#mobileMenuPanel').isVisible()) throw new Error('Mobile navigation did not close when toggled');
-  console.log('PASS homepage uses the shared shell with functional locale, search and mobile overlays');
+  if (!(await page.locator('#btSearchForm').isVisible()) || !(await page.locator('#btDestination').isVisible())) {
+    throw new Error('Homepage hero destination search is missing');
+  }
+  await page.locator('#btDestination').selectOption('region:south');
+  await page.locator('#btSearchForm button').click();
+  await page.waitForURL(/page=discovery/);
+  console.log('PASS homepage shared shell, locale and mobile menu plus hero destination search');
   await page.goto('http://127.0.0.1:4173/admin/', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#login-form');
   if (!(await page.locator('.auth-brand').innerText()).includes('BALI TRANS')) throw new Error('Admin application must use the Bali Trans identity');
