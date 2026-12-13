@@ -674,10 +674,21 @@
 .bt-rental-page .bt-service-image-card:focus-visible{outline:3px solid #1686b8;outline-offset:3px}
 .bt-rental-page .bt-service-image-card:active{transform:scale(.99)}
 @media(max-width:760px){
- .bt-rental-page .bt-service-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none}
- .bt-rental-page .bt-service-image-card{border-radius:9px}
- .bt-rental-page .bt-service-image-copy{padding:7px 8px 8px}
- .bt-rental-page .bt-service-image-copy h3{font-size:11px;line-height:1.25;margin-bottom:3px}
- .bt-rental-page .bt-service-image-copy p{font-size:9px;line-height:1.4}
+ .bt-rental-page .bt-service-image-grid{
+  display:flex;gap:10px;max-width:none;width:100%;
+  overflow-x:auto;overflow-y:hidden;padding:0 0 5px;
+  scroll-snap-type:x mandatory;scroll-padding-inline:0;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:none
+ }
+ .bt-rental-page .bt-service-image-grid::-webkit-scrollbar{display:none}
+ .bt-rental-page .bt-service-image-card{
+  flex:0 0 100%;width:100%;min-width:100%;border-radius:10px;
+  scroll-snap-align:start;scroll-snap-stop:always
+ }
+ .bt-rental-page .bt-service-image-card>img{aspect-ratio:16/9}
+ .bt-rental-page .bt-service-image-copy{padding:9px 10px 11px}
+ .bt-rental-page .bt-service-image-copy h3{font-size:12px;line-height:1.3;margin-bottom:4px}
+ .bt-rental-page .bt-service-image-copy p{font-size:10px;line-height:1.45}
 }
 @media(prefers-reduced-motion:reduce){.bt-rental-page .bt-service-image-card{transition:none}}
