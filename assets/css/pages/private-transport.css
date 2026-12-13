@@ -1088,3 +1088,10 @@
   color:#102f50;
   font-weight:600;
 }
+
+
+/* Innova Reborn family-choice label: red background with white text. */
+.bt-rental-page .bt-vehicle-ribbon--pilihanKeluarga{
+  background:#d94348;
+  color:#fff;
+}
