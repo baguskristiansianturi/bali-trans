@@ -1063,3 +1063,13 @@
   color:#2586a7;
   fill:currentColor;
 }
+
+
+/* Final icon tone selected by user: soft mist blue-grey. */
+.bt-rental-page .bt-vehicle-spec i,
+.bt-rental-page .bt-vehicle-spec svg,
+.bt-rental-page .bt-vehicle-spec .icon,
+.bt-rental-page .bt-vehicle-image-placeholder>i{
+  color:#E8EEF1;
+  fill:currentColor;
+}
