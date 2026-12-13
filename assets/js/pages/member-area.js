@@ -43,7 +43,7 @@ $('paymentProof').addEventListener('change',()=>{
  const file=$('paymentProof').files?.[0];proofData='';
  if(!file){$('proofPreview').hidden=true;return;}
  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>5*1024*1024){toast('Pilih gambar JPG, PNG, atau WebP maksimal 5 MB.');$('paymentProof').value='';return;}
- const reader=new FileReader();reader.onload=()=>{proofData=String(reader.result||'');$('proofPreview').src=proofData;$('proofPreview').hidden=false;};reader.readAsDataURL(file);
+ const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{const scale=Math.min(1,1400/Math.max(image.width,image.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);proofData=canvas.toDataURL('image/jpeg',.72);$('proofPreview').src=proofData;$('proofPreview').hidden=false;};image.src=String(reader.result||'');};reader.readAsDataURL(file);
 });
 $('confirmationForm').addEventListener('submit',e=>{
  e.preventDefault();const order=orders.find(o=>o.id===$('confirmOrder').value);

@@ -69,7 +69,7 @@ function validateDetails(){
  for(const id of required){const el=$(id);if(!el.value.trim()){el.focus();el.reportValidity();return false;}}
  if(returnDate.value<pickupDate.value){returnDate.setCustomValidity('Tanggal selesai harus setelah atau sama dengan tanggal mulai.');returnDate.reportValidity();returnDate.setCustomValidity('');return false;}
  const duration=getDuration();if(!duration){returnTime.focus();returnTime.setCustomValidity('Waktu selesai harus setelah waktu mulai.');returnTime.reportValidity();returnTime.setCustomValidity('');return false;}
- const phone=$('customerPhone').value.replace(/[\s()-]/g,'');if(!/^\+?[0-9]{8,16}$/.test(phone)){$('customerPhone').setCustomValidity('Masukkan nomor WhatsApp yang valid.');$('customerPhone').reportValidity();$('customerPhone').setCustomValidity('');return false;}
+ const email=$('customerEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('customerEmail').setCustomValidity('Masukkan alamat email yang valid.');$('customerEmail').reportValidity();$('customerEmail').setCustomValidity('');return false;}\n const phone=$('customerPhone').value.replace(/[\s()-]/g,'');if(!/^\+?[0-9]{8,16}$/.test(phone)){$('customerPhone').setCustomValidity('Masukkan nomor WhatsApp yang valid.');$('customerPhone').reportValidity();$('customerPhone').setCustomValidity('');return false;}
  return true;
 }
 $('rentalBookingForm').addEventListener('submit',e=>{e.preventDefault();if(!validateDetails())return;updateSummary();stage(2)});
