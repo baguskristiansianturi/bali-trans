@@ -151,12 +151,12 @@ $('finishBooking').addEventListener('click',()=>{
  }
  $('successReference').textContent=ref;
  $('successAmount').textContent=money(booking.total);
- $('successPayment').textContent=isOnline?'Pembayaran berhasil (simulasi)':'Bayar di lokasi · Tanpa deposit';
- $('successStatus').textContent=isOnline?'LUNAS · SIMULASI':'PESANAN · SIMULASI';
+ $('successPayment').textContent=isOnline?'Pembayaran berhasil':'Bayar di lokasi · Tanpa deposit';
+ $('successStatus').textContent=isOnline?'PEMBAYARAN':'PESANAN';
  $('successTitle').textContent=isOnline?'Pembayaran berhasil!':'Pemesanan berhasil disiapkan!';
  $('successDescription').textContent=isOnline
-  ?'Alur pembayaran berhasil diselesaikan dalam mode simulasi. Tidak ada dana yang ditarik.'
-  :'Permintaan pemesanan berhasil diselesaikan dalam mode simulasi. Pembayaran dilakukan langsung saat layanan berlangsung.';
+  ?'Pembayaran Anda telah dipilih. Tim Bali Trans akan membantu proses konfirmasi.'
+  :'Pemesanan Anda telah disiapkan. Pembayaran dilakukan langsung saat layanan berlangsung.';
  $('successIcon').textContent='✓';
  const customer={name:$('customerName').value.trim(),email:$('customerEmail').value.trim(),phone:$('customerPhone').value.trim()};
  const order={
