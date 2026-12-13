@@ -655,3 +655,19 @@
  .bt-booking-cta-action>span{font-size:8px}
  .bt-booking-cta-decoration{right:-30px;bottom:-38px;width:140px;height:140px;font-size:65px;opacity:.45}
 }
+
+/* Keep the chosen vehicle immediately visible above the fleet catalogue. */
+.bt-rental-fleet .bt-selection-summary{position:relative;z-index:2;margin:0 0 15px;padding:15px 17px;border:1px solid #9dcde2;border-left:4px solid #087fbd;border-radius:12px;background:#f0f8fc;box-shadow:0 5px 18px rgba(16,47,80,.07);scroll-margin-top:100px}
+.bt-rental-fleet .bt-selection-summary[hidden]{display:none}
+.bt-rental-fleet .bt-selection-copy{min-width:0;gap:4px}
+.bt-rental-fleet .bt-selection-copy small{font-size:9px;letter-spacing:.1em}
+.bt-rental-fleet .bt-selection-copy strong{font-size:15px}
+.bt-rental-fleet .bt-selection-copy span{font-size:11px}
+@media(max-width:760px){
+ .bt-rental-fleet .bt-selection-summary{align-items:center;gap:8px;margin-bottom:13px;padding:12px 10px;scroll-margin-top:76px}
+ .bt-rental-fleet .bt-selection-copy strong{font-size:13px}
+ .bt-rental-fleet .bt-selection-copy span{font-size:10px}
+ .bt-rental-fleet .bt-selection-actions{gap:5px}
+ .bt-rental-fleet .bt-selection-cta{min-height:35px;padding:0 10px;font-size:10px}
+ .bt-rental-fleet .bt-selection-actions #clearSelection{width:29px;height:29px}
+}
