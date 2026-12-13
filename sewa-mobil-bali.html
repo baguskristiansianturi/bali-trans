@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-7">
+<link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-8">
 <link rel="stylesheet" href="./assets/css/global-shell.css">
 </head>
 <body class="bt-use-home-header bt-rental-page-shell">
@@ -81,15 +81,68 @@
 </section>
 
 <section class="bt-rental-wrap bt-zone-note" id="zona-reguler">
-  <div class="bt-zone-mark"><i class="fa-solid fa-location-dot"></i></div>
-  <div class="bt-zone-copy">
-    <span class="bt-rental-eyebrow">HARGA REGULER</span>
+  <div class="bt-zone-content">
+    <span class="bt-rental-eyebrow">INFORMASI AREA LAYANAN</span>
     <h2>Zona Layanan &amp; Jam Operasional Driver</h2>
-    <h3>Zona Daerah Layanan</h3>
-    <p>Harga reguler mencakup penjemputan di Tuban, Kuta, Jimbaran, Legian, Seminyak, Denpasar, Nusa Dua, dan Sanur beserta kawasan sekitarnya, tanpa biaya tambahan area.</p>
-    <p>Penjemputan di luar zona tersebut akan dikonfirmasi terlebih dahulu oleh tim Bali Trans, termasuk informasi biaya tambahan jika berlaku.</p>
-    <h3>Jam Operasional Driver</h3>
-    <p>Layanan driver beroperasi setiap hari pukul <strong>06.30–23.00 WITA</strong>, dengan durasi sewa hingga 12 jam per hari. Penggunaan di luar jam operasional perlu dikonfirmasi terlebih dahulu.</p>
+    <h3 class="bt-zone-section-title">Peta Zona Penjemputan di Bali</h3>
+    <p class="bt-zone-intro">Kami melayani penjemputan, pengantaran, dan tour ke seluruh wilayah Bali. Lihat pembagian zona penjemputan berikut untuk mengetahui area dengan harga reguler dan area dengan biaya tambahan.</p>
+    <div class="bt-zone-map-card">
+      <svg class="bt-bali-zone-map" viewBox="0 0 720 420" role="img" aria-labelledby="baliMapTitle baliMapDesc">
+        <title id="baliMapTitle">Peta zona layanan penjemputan Bali Trans</title>
+        <desc id="baliMapDesc">Ilustrasi peta Pulau Bali. Zona hijau menunjukkan area reguler di sekitar Seminyak, Kuta, Denpasar, Sanur, Jimbaran, dan Nusa Dua. Zona merah menunjukkan area di luar zona reguler seperti Canggu, Pecatu, dan Uluwatu.</desc>
+        <defs>
+          <clipPath id="baliIslandClip"><path d="M58 160 C83 143 105 135 137 138 C168 140 192 124 222 127 C255 130 276 116 310 121 C342 126 363 111 393 120 C425 130 445 113 477 126 C505 138 535 129 563 146 C589 162 615 163 637 184 C654 201 646 219 625 231 C605 243 587 248 572 264 C556 280 549 298 530 310 C511 323 494 331 486 350 C477 372 464 389 448 384 C430 379 425 355 412 337 C399 319 381 314 361 306 C337 297 320 290 297 293 C272 296 249 289 228 276 C205 262 181 259 158 248 C133 237 110 222 88 208 C68 196 48 180 58 160 Z"/></clipPath>
+        </defs>
+        <rect width="720" height="420" rx="14" fill="#f1f7fa"/>
+        <g fill="#dcebf1" opacity=".72">
+          <path d="M0 76 Q115 38 220 75 T450 70 T720 72 V0 H0Z"/>
+          <path d="M0 350 Q120 320 240 352 T480 350 T720 340 V420 H0Z"/>
+        </g>
+        <path d="M58 160 C83 143 105 135 137 138 C168 140 192 124 222 127 C255 130 276 116 310 121 C342 126 363 111 393 120 C425 130 445 113 477 126 C505 138 535 129 563 146 C589 162 615 163 637 184 C654 201 646 219 625 231 C605 243 587 248 572 264 C556 280 549 298 530 310 C511 323 494 331 486 350 C477 372 464 389 448 384 C430 379 425 355 412 337 C399 319 381 314 361 306 C337 297 320 290 297 293 C272 296 249 289 228 276 C205 262 181 259 158 248 C133 237 110 222 88 208 C68 196 48 180 58 160 Z" fill="#b9dfc4" stroke="#6c9f7b" stroke-width="4"/>
+        <g clip-path="url(#baliIslandClip)">
+          <path d="M35 115 L250 110 L260 205 L190 255 L70 220 Z" fill="#efb1ad" opacity=".96"/>
+          <path d="M375 265 L520 265 L520 430 L375 430 Z" fill="#efb1ad" opacity=".98"/>
+          <path d="M180 90 L280 90 L285 145 L180 160 Z" fill="#efb1ad" opacity=".96"/>
+        </g>
+        <path d="M58 160 C83 143 105 135 137 138 C168 140 192 124 222 127 C255 130 276 116 310 121 C342 126 363 111 393 120 C425 130 445 113 477 126 C505 138 535 129 563 146 C589 162 615 163 637 184 C654 201 646 219 625 231 C605 243 587 248 572 264 C556 280 549 298 530 310 C511 323 494 331 486 350 C477 372 464 389 448 384 C430 379 425 355 412 337 C399 319 381 314 361 306 C337 297 320 290 297 293 C272 296 249 289 228 276 C205 262 181 259 158 248 C133 237 110 222 88 208 C68 196 48 180 58 160 Z" fill="none" stroke="#5e9270" stroke-width="4"/>
+        <g fill="#173b54" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650">
+          <text x="310" y="183">DENPASAR</text>
+          <text x="430" y="220">SANUR</text>
+          <text x="365" y="270">JIMBARAN</text>
+          <text x="485" y="300">NUSA DUA</text>
+          <text x="220" y="218">SEMINYAK</text>
+          <text x="118" y="155" fill="#a33d39">CANGGU</text>
+          <text x="445" y="355" fill="#a33d39">PECATU</text>
+          <text x="510" y="382" fill="#a33d39">ULUWATU</text>
+        </g>
+        <g fill="#fff" stroke="#2f8b56" stroke-width="4">
+          <circle cx="328" cy="196" r="7"/><circle cx="446" cy="231" r="7"/><circle cx="379" cy="279" r="7"/><circle cx="495" cy="309" r="7"/><circle cx="244" cy="230" r="7"/>
+        </g>
+        <g fill="#fff" stroke="#c84d48" stroke-width="4">
+          <circle cx="139" cy="165" r="7"/><circle cx="465" cy="361" r="7"/><circle cx="530" cy="386" r="7"/>
+        </g>
+        <text x="34" y="396" fill="#708b9c" font-family="Inter,Arial,sans-serif" font-size="11">ILUSTRASI ZONA LAYANAN • BUKAN BATAS ADMINISTRATIF</text>
+      </svg>
+      <div class="bt-zone-legend">
+        <span><i class="bt-zone-dot bt-zone-dot-regular"></i><strong>Zona Reguler</strong></span>
+        <span><i class="bt-zone-dot bt-zone-dot-extra"></i><strong>Di luar zona reguler</strong></span>
+      </div>
+    </div>
+    <div class="bt-zone-descriptions">
+      <div class="bt-zone-description bt-zone-description-regular">
+        <span class="bt-zone-description-title"><i class="fa-solid fa-check"></i> Zona Reguler</span>
+        <p>Seminyak, Kuta, Denpasar, Sanur, Jimbaran, dan Nusa Dua. Penjemputan di area ini mengikuti harga normal tanpa biaya tambahan area.</p>
+      </div>
+      <div class="bt-zone-description bt-zone-description-extra">
+        <span class="bt-zone-description-title"><i class="fa-solid fa-plus"></i> Di Luar Zona Reguler</span>
+        <p>Canggu, Pecatu, Uluwatu, dan area lain di luar zona hijau. Biaya tambahan berlaku dan akan diinformasikan sebelum pemesanan dikonfirmasi.</p>
+      </div>
+    </div>
+    <p class="bt-zone-disclaimer">Batas zona pada peta bersifat ilustratif. Biaya akhir mengikuti alamat penjemputan dan akan dikonfirmasi oleh tim Bali Trans sebelum perjalanan.</p>
+    <div class="bt-zone-hours">
+      <h3 class="bt-zone-section-title">Jam Operasional Driver</h3>
+      <div class="bt-zone-hours-row"><i class="fa-regular fa-clock"></i><div><strong>Setiap hari · 06.30–23.00 WITA</strong><span>Durasi sewa hingga 12 jam per hari. Penggunaan di luar jam operasional perlu dikonfirmasi terlebih dahulu.</span></div></div>
+    </div>
   </div>
 </section>
 
