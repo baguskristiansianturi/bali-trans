@@ -972,3 +972,15 @@
   .bt-rental-page .bt-vehicle-image-placeholder strong{font-size:9px}
   .bt-rental-page .bt-vehicle-image-placeholder small{font-size:8px}
 }
+
+/* Keep the real img element ready to display and be indexed as soon as its src is supplied. */
+.bt-rental-page .bt-vehicle-seo-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  object-fit:cover;
+  clip:auto;
+  clip-path:none;
+}
