@@ -766,3 +766,51 @@
  .bt-rental-page .bt-home-booking button{height:34px;padding:0 10px;font-size:9px}
 }
 @media(max-width:380px){.bt-rental-page .bt-home-hero-copy{padding-inline:10px}.bt-rental-page .bt-home-booking{width:100%}}
+
+
+/* Shopee-inspired fleet accents: editorial text tags and clear orange pricing. */
+.bt-rental-page .bt-vehicle-tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#ee4d2d;
+  font-family:Inter,Roboto,Arial,sans-serif;
+  font-size:10px;
+  font-weight:750;
+  line-height:1.25;
+  letter-spacing:.005em;
+  box-shadow:none;
+}
+.bt-rental-page .bt-vehicle-price strong{
+  color:#ee4d2d;
+  font-family:Inter,Roboto,Arial,sans-serif;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums lining-nums;
+  white-space:nowrap;
+}
+.bt-rental-page .bt-vehicle-price small{
+  color:#8b969e;
+  font-size:10px;
+  font-weight:500;
+}
+.bt-rental-page .bt-vehicle-price em{
+  color:#8b969e;
+  font-size:10px;
+  font-style:normal;
+  font-weight:500;
+}
+@media(max-width:760px){
+ .bt-rental-page .bt-vehicle-tag{font-size:9px;font-weight:750}
+ .bt-rental-page .bt-vehicle-price strong{font-size:16px;letter-spacing:-.04em}
+ .bt-rental-page .bt-vehicle-price small,.bt-rental-page .bt-vehicle-price em{font-size:9px}
+}
+@media(max-width:380px){
+ .bt-rental-page .bt-vehicle-price strong{font-size:15px}
+}
