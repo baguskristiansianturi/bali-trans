@@ -128,15 +128,16 @@
  .bt-vehicle-landing .bt-rental-rate-section{width:calc(100% - 20px)}
 }
 
-/* Mobile vertical rhythm: keep every Calya content section 20px apart. */
+/* Mobile: enforce the same 20px vertical rhythm across every Calya section.
+   Higher specificity intentionally overrides each section's older padding declarations. */
 @media(max-width:760px){
- .bt-vehicle-landing>section:not(.bt-rental-hero){
+ .bt-vehicle-landing.bt-vehicle-landing > section:not(.bt-rental-hero){
   padding-top:10px!important;
   padding-bottom:10px!important;
   margin-top:0!important;
   margin-bottom:0!important;
  }
- .bt-vehicle-landing>section:last-child{
+ .bt-vehicle-landing.bt-vehicle-landing > section:last-child{
   padding-bottom:20px!important;
  }
 }
