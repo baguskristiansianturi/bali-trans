@@ -85,11 +85,11 @@ $('continuePayment').addEventListener('click',()=>{
  if(selected==='onsite'){
   $('finalPaymentTitle').textContent='Pembayaran di lokasi';
   $('finalPaymentDescription').textContent='Anda memilih untuk membayar langsung saat layanan berlangsung.';
-  $('onsiteNotice').hidden=false;$('gatewayNotice').hidden=true;$('finalPaymentIcon').textContent='✓';
+  $('onsiteNotice').hidden=false;$('gatewayNotice').hidden=true;$('finalPaymentIcon').textContent='✓';$('finishBooking').textContent='Konfirmasi pemesanan';
  }else{
   $('finalPaymentTitle').textContent='Lanjutkan pembayaran online';
   $('finalPaymentDescription').textContent='Metode pembayaran pilihan Anda sudah tercatat pada rancangan pemesanan.';
-  $('onsiteNotice').hidden=true;$('gatewayNotice').hidden=false;$('finalPaymentIcon').textContent='⌑';
+  $('onsiteNotice').hidden=true;$('gatewayNotice').hidden=false;$('finalPaymentIcon').textContent='⌑';$('finishBooking').textContent='Simulasikan pembayaran berhasil';
  }
  const payload={
   service:'car-rental',vehicle:{name:vehicle.name,category:vehicle.category,seats:vehicle.seats,pricePerDay:vehicle.price},
