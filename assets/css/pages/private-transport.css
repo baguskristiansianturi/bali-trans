@@ -24,6 +24,8 @@
 .bt-rental-search-note i{color:#9bdcff}
 .bt-rental-fleet{padding:var(--r-section-space) 0 12px}
 .bt-rental-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(12px,2vw,20px);margin-bottom:clamp(14px,2vw,18px)}
+.bt-rental-heading>div{flex:1 1 auto;min-width:0}
+.bt-rental-heading p{display:block;width:100%;max-width:none}
 .bt-rental-heading h2{margin:7px 0 0;color:#102f50;font-size:clamp(22px,2.4vw,28px);line-height:1.12;letter-spacing:-.035em;font-weight:850}
 .bt-rental-heading p{margin:7px 0 0;color:#647b8d;font-size:12px;line-height:1.5}
 .bt-fleet-count{flex:none;padding:7px 11px;border:1px solid #e5edf4;border-radius:999px;color:#47657c;font-size:10px;font-weight:800;white-space:nowrap}
