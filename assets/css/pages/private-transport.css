@@ -472,14 +472,14 @@
 .bt-rental-page .bt-fleet-category-group{min-width:0}
 .bt-rental-page .bt-fleet-category-group+.bt-fleet-category-group{margin-top:30px}
 .bt-rental-page .bt-fleet-category-heading{display:flex;align-items:center;gap:14px;margin:0 0 15px;color:#244760}
-.bt-rental-page .bt-fleet-category-heading span{flex:none;color:#173d5a;font-size:15px;line-height:1.2;font-weight:850;letter-spacing:.005em}
+.bt-rental-page .bt-fleet-category-heading span{flex:none;color:#87939c;font-size:15px;line-height:1.2;font-weight:400;letter-spacing:0}
 .bt-rental-page .bt-fleet-category-heading i{display:block;flex:1;height:1px;background:#dfe8ee}
 .bt-rental-page .bt-vehicle-category-list{display:grid;gap:11px}
 .bt-rental-page .bt-fleet-list-end{height:1px;margin-top:28px;background:#dfe8ee}
 @media(max-width:760px){
  .bt-rental-page .bt-fleet-category-group+.bt-fleet-category-group{margin-top:24px}
  .bt-rental-page .bt-fleet-category-heading{gap:10px;margin-bottom:12px}
- .bt-rental-page .bt-fleet-category-heading span{font-size:14px}
+ .bt-rental-page .bt-fleet-category-heading span{font-size:14px;font-weight:400;color:#87939c}
  .bt-rental-page .bt-vehicle-category-list{gap:10px}
  .bt-rental-page .bt-fleet-list-end{margin-top:23px}
 }
