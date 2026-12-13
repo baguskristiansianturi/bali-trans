@@ -220,3 +220,10 @@
   .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option{padding:12px 0 14px;gap:3px 10px}
   .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>b{font-size:22px}
 }
+
+
+/* Refine only the daily rental price numeral size. */
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>b{font-size:19px!important;font-weight:700}
+@media(max-width:760px){
+  .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>b{font-size:18px!important}
+}
