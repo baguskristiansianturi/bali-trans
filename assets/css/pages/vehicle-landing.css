@@ -234,3 +234,22 @@
 .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong>i{flex:none;color:#60717d;font-size:12px;line-height:1}
 .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong>span{font-size:11px}
 @media(max-width:760px){.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong>i{font-size:12px}}
+
+
+/* Calya page: normalize vertical rhythm between every content section. */
+.bt-vehicle-landing .bt-v-overview{padding-top:28px;padding-bottom:14px}
+.bt-vehicle-landing .bt-v-gallery-section{padding-top:14px;padding-bottom:14px}
+.bt-vehicle-landing .bt-rental-rate-section{margin-top:12px!important;margin-bottom:12px!important}
+.bt-vehicle-landing .bt-v-booking-info{padding-top:14px;padding-bottom:14px}
+.bt-vehicle-landing .bt-rental-faq-section{padding-top:12px!important;padding-bottom:14px!important}
+.bt-vehicle-landing .bt-v-cta{margin-top:0;margin-bottom:22px}
+.bt-vehicle-landing .bt-v-related{padding-top:10px}
+@media(max-width:760px){
+ .bt-vehicle-landing .bt-v-overview{padding-top:22px;padding-bottom:12px}
+ .bt-vehicle-landing .bt-v-gallery-section{padding-top:12px;padding-bottom:12px}
+ .bt-vehicle-landing .bt-rental-rate-section{margin-top:10px!important;margin-bottom:10px!important}
+ .bt-vehicle-landing .bt-v-booking-info{padding-top:12px;padding-bottom:12px}
+ .bt-vehicle-landing .bt-rental-faq-section{padding-top:10px!important;padding-bottom:12px!important}
+ .bt-vehicle-landing .bt-v-cta{margin-bottom:18px}
+ .bt-vehicle-landing .bt-v-related{padding-top:8px}
+}
