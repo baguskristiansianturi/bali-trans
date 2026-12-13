@@ -878,13 +878,13 @@
   position:absolute;
   z-index:3;
   top:0;
-  left:0;
+  right:0;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   min-height:20px;
   padding:0 9px;
-  border-radius:0 0 8px 0;
+  border-radius:0 0 0 8px;
   background:#d94343;
   color:#fff;
   font:700 9px/1 Inter,system-ui,sans-serif;
@@ -892,8 +892,9 @@
   white-space:nowrap;
   box-shadow:0 1px 3px rgba(25,35,45,.12);
 }
-.bt-rental-page .bt-vehicle-discount{left:auto;right:8px;top:8px}
+/* Discount remains a separate badge at the upper-left corner. */
+.bt-rental-page .bt-vehicle-discount{left:8px;right:auto;top:8px}
 @media(max-width:760px){
   .bt-rental-page .bt-vehicle-ribbon{min-height:18px;padding:0 7px;font-size:8px}
-  .bt-rental-page .bt-vehicle-discount{left:auto;right:7px;top:7px}
+  .bt-rental-page .bt-vehicle-discount{left:7px;right:auto;top:7px}
 }
