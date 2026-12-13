@@ -873,12 +873,10 @@
 }
 
 
-/* Compact red corner ribbons for vehicle highlights. Label content is data-driven. */
+/* Highlight ribbon sits in the card's right content column, directly above its CTA. */
+.bt-rental-page .bt-vehicle-action{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:5px;flex:none}
 .bt-rental-page .bt-vehicle-ribbon{
-  position:absolute;
-  z-index:3;
-  top:0;
-  right:0;
+  position:static;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -892,9 +890,10 @@
   white-space:nowrap;
   box-shadow:0 1px 3px rgba(25,35,45,.12);
 }
-/* Discount remains a separate badge at the upper-left corner. */
+/* Discount remains a separate badge at the upper-left of the vehicle photo. */
 .bt-rental-page .bt-vehicle-discount{left:8px;right:auto;top:8px}
 @media(max-width:760px){
+  .bt-rental-page .bt-vehicle-action{gap:4px}
   .bt-rental-page .bt-vehicle-ribbon{min-height:18px;padding:0 7px;font-size:8px}
   .bt-rental-page .bt-vehicle-discount{left:7px;right:auto;top:7px}
 }
