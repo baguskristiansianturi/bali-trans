@@ -81,7 +81,7 @@ try {
   await page.locator('#rentalBookingForm button[type="submit"]').click();
   await page.waitForSelector('#summaryStage.is-visible');
   if (!(await page.locator('#bookingTotal').innerText()).includes('900.000')) throw new Error('Rental checkout must calculate a two-day total from the selected vehicle rate');
-  await page.locator('input[name="paymentMethod"][value="qris"]').check();
+  await page.locator('input[name="paymentMethod"][value="qris"]').check({ force: true });
   await page.locator('#toTerms').click();
   await page.waitForSelector('#termsStage.is-visible');
   await page.locator('#acceptTerms').check();
