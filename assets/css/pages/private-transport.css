@@ -308,6 +308,7 @@
 .bt-zone-note{display:flex;align-items:flex-start;gap:16px;margin-top:20px;padding:20px 22px;border:1px solid #e5edf3;border-left:4px solid #087fbd;border-radius:12px;background:#fbfdff}
 .bt-zone-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#edf6fb;color:#087fbd;font-size:17px}
 .bt-zone-copy h2,.bt-terms-link-section h2{margin:6px 0 8px;color:#102f50;font-size:clamp(17px,2vw,21px);line-height:1.25;font-weight:850}
+.bt-zone-copy h3{margin:12px 0 4px;color:#29485f;font-size:12px;line-height:1.4;font-weight:600}
 .bt-zone-copy p,.bt-terms-link-section p{margin:0 0 7px;color:#647b8d;font-size:11px;line-height:1.7}
 .bt-terms-link-section{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;padding:18px 20px;border:1px solid #e5edf3;border-radius:12px}
 .bt-terms-link-section>div{min-width:0}
@@ -321,6 +322,7 @@
  .bt-zone-note{gap:11px;margin-top:14px;padding:15px 13px}
  .bt-zone-mark{width:34px;height:34px;font-size:14px}
  .bt-zone-copy h2,.bt-terms-link-section h2{font-size:16px}
+ .bt-zone-copy h3{font-size:11px}
  .bt-zone-copy p,.bt-terms-link-section p{font-size:10px}
  .bt-terms-link-section{align-items:flex-start;flex-direction:column;gap:10px;margin-top:10px;padding:15px}
  .bt-terms-link-section>a{font-size:10px}
