@@ -41,8 +41,9 @@ $('vehicleList').addEventListener('click',e=>{const card=e.target.closest('.bt-v
 $('vehicleList').addEventListener('keydown',e=>{const card=e.target.closest('.bt-vehicle-card');if(!card||e.target!==card||!(e.key==='Enter'||e.key===' '))return;e.preventDefault();chooseVehicle(card.dataset.vehicle);});
 $('clearSelection').addEventListener('click',()=>{selected=null;$('selectionSummary').hidden=true;render();});
 const pickup=$('pickupDate'),ret=$('returnDate'),todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
-pickup.min=todayDate();ret.min=todayDate();
-pickup.addEventListener('change',()=>{ret.min=pickup.value||todayDate();if(ret.value&&ret.value<=pickup.value)ret.value='';});
+const today=todayDate();
+[pickup,ret].forEach(input=>{input.min=today;input.addEventListener('blur',()=>{if(!input.value)input.type='text';});});
+pickup.addEventListener('change',()=>{ret.min=pickup.value||today;if(ret.value&&ret.value<=pickup.value){ret.value='';ret.type='text';}});
 $('rentalSearchForm').addEventListener('submit',e=>{e.preventDefault();if(!pickup.value||!ret.value){alert('Silakan pilih tanggal penggunaan dan tanggal selesai.');return;}if(ret.value<=pickup.value){alert('Tanggal selesai harus setelah tanggal penggunaan.');return;}
 const guests=Number($('guestCount').value);hasSearched=true;selected=null;$('selectionSummary').hidden=true;
 filtered=fleet.filter(v=>v.seats>=guests&&v.available);
