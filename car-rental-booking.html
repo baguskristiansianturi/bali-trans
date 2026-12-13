@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-2">
+<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-3">
 </head>
 <body class="bt-car-checkout">
 <main class="checkout-shell">
@@ -57,6 +57,7 @@
         <div class="block-heading"><span class="block-icon">03</span><div><h2>Informasi pemesan</h2><p>Detail ini digunakan untuk menghubungi Anda terkait pemesanan.</p></div></div>
         <div class="field-grid">
           <label class="field"><span>Nama pemesan <b>*</b></span><input type="text" id="customerName" placeholder="Nama lengkap" autocomplete="name" required></label>
+          <label class="field"><span>Email aktif <b>*</b></span><input type="email" id="customerEmail" placeholder="nama@email.com" autocomplete="email" required></label>
           <label class="field"><span>Nomor WhatsApp <b>*</b></span><input type="tel" id="customerPhone" placeholder="+62 812 3456 7890" autocomplete="tel" required></label>
         </div>
       </section>
@@ -153,11 +154,12 @@
       <div class="success-reference"><span>Nomor referensi</span><strong id="successReference">BT-DEMO-00000000-XXXXX</strong></div>
       <div class="final-amount"><span>Total pemesanan</span><strong id="successAmount">Rp 450.000</strong></div>
       <div class="final-method"><span>Status pembayaran</span><strong id="successPayment">Bayar di lokasi</strong></div>
-      <div class="success-demo-note"><strong>Catatan pengujian</strong><p>Ini adalah hasil simulasi tampilan frontend. Belum ada pesanan tersimpan di server dan belum ada pembayaran atau penarikan dana yang terjadi.</p></div>
-      <a class="primary-button payment-finish-button success-home-button" href="./index.html">Kembali ke Beranda <span>→</span></a>
+      <div class="success-demo-note"><strong>Akun dan pesanan demo</strong><p>Member Area akan dibuka otomatis. Data ini tersimpan hanya di browser perangkat ini untuk pratinjau; belum ada pembayaran nyata atau pengiriman email dan WhatsApp.</p></div>
+      <a class="primary-button payment-finish-button success-home-button" id="openMemberArea" href="./member-area.html">Masuk ke Member Area <span>→</span></a>
+      <p class="redirect-countdown" id="memberRedirectNote">Anda akan diarahkan ke Member Area secara otomatis…</p>
     </div>
   </section>
 </main>
-<script src="./assets/js/pages/car-rental-booking.js?v=20261213-2"></script>
+<script src="./assets/js/pages/car-rental-booking.js?v=20261213-3"></script>
 </body>
 </html>

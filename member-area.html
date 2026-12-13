@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fff">
+<title>Member Area | Bali Trans</title>
+<meta name="description" content="Kelola pesanan, invoice, dan konfirmasi pembayaran Bali Trans.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/pages/member-area.css?v=20261213-1">
+</head>
+<body class="bt-member">
+<header class="member-header"><a class="member-brand" href="./index.html"><span class="brand-mark">B</span><span>Bali Trans</span></a><div class="member-header-right"><span class="member-secure">MEMBER AREA</span><a href="./index.html">Kembali ke website ↗</a></div></header>
+<main class="member-layout">
+<aside class="member-sidebar"><div class="member-welcome"><div class="member-avatar" id="memberAvatar">M</div><div><small>AKUN ANDA</small><strong id="memberName">Member</strong><span id="memberEmail">—</span></div></div>
+<nav class="member-nav" aria-label="Navigasi member"><button class="is-active" data-view="orders"><span>▤</span> Pesanan</button><button data-view="confirmation"><span>✓</span> Konfirmasi pembayaran</button><button data-view="profile"><span>♙</span> Profil akun</button></nav>
+<div class="member-sidebar-note"><strong>Butuh bantuan?</strong><p>Tim Bali Trans siap membantu kebutuhan perjalanan Anda.</p><a href="./index.html#contact">Hubungi Bali Trans ↗</a></div>
+</aside>
+<section class="member-content">
+<div class="member-view is-active" data-panel="orders">
+<div class="page-heading"><div><span class="eyebrow">DASHBOARD AKUN</span><h1>Pesanan Anda</h1><p>Semua layanan perjalanan Anda dalam satu tempat.</p></div><span class="account-state"><i></i> Akun aktif · Demo</span></div>
+<div class="order-summary-stats"><article><small>Total pesanan</small><strong id="totalOrders">0</strong></article><article><small>Menunggu konfirmasi</small><strong id="pendingOrders">0</strong></article><article><small>Invoice tersedia</small><strong id="invoiceCount">0</strong></article></div>
+<div class="section-toolbar"><div><h2>Riwayat pesanan</h2><p>Sewa mobil, paket tour, tiket, dan layanan lainnya.</p></div><select id="orderFilter" aria-label="Filter pesanan"><option value="all">Semua layanan</option><option value="car-rental">Sewa mobil</option><option value="tour">Paket tour</option><option value="ticket">Tiket</option></select></div>
+<div class="orders-list" id="ordersList"></div>
+<div class="empty-orders" id="emptyOrders" hidden><div>▤</div><strong>Belum ada pesanan</strong><p>Pesanan perjalanan Anda akan tampil di halaman ini.</p><a href="./index.html">Jelajahi layanan Bali Trans</a></div>
+</div>
+<div class="member-view" data-panel="confirmation">
+<div class="page-heading"><div><span class="eyebrow">PEMBAYARAN</span><h1>Konfirmasi pembayaran</h1><p>Kirim bukti transfer agar tim kami dapat memeriksa pembayaran Anda.</p></div></div>
+<div class="confirmation-layout"><div class="confirmation-main"><label class="form-label">Pilih nomor invoice<select id="confirmOrder"></select></label><div class="selected-invoice" id="selectedInvoice"></div>
+<form id="confirmationForm">
+<label class="form-label">Pembayaran atas nama siapa?<input id="senderName" type="text" placeholder="Nama pemilik rekening" required></label>
+<label class="form-label">Tanggal transfer<input id="transferDate" type="date" required></label>
+<label class="form-label">Nomor referensi / berita transfer <span class="optional">Opsional</span><input id="transferReference" type="text" placeholder="Nomor referensi bank"></label>
+<label class="form-label">Unggah bukti pembayaran <span class="required">*</span><span class="upload-zone"><input id="paymentProof" type="file" accept="image/png,image/jpeg,image/webp" required><span class="upload-icon">↑</span><strong>Pilih screenshot atau foto bukti transfer</strong><small>JPG, PNG, atau WebP · Maksimal 5 MB</small><img id="proofPreview" alt="Pratinjau bukti pembayaran" hidden></span></label>
+<p class="confirmation-hint">Pastikan nominal, tanggal, dan nama pengirim pada bukti transfer dapat dibaca dengan jelas.</p>
+<button class="member-primary" type="submit" id="submitConfirmation">Kirim konfirmasi pembayaran</button>
+<p class="demo-disclaimer">Mode demo: konfirmasi tersimpan di browser ini dan belum dikirim ke server atau tim operasional.</p>
+</form></div>
+<aside class="confirmation-help"><strong>Bagaimana prosesnya?</strong><ol><li>Pilih invoice yang ingin dikonfirmasi.</li><li>Isi nama pemilik rekening dan tanggal transfer.</li><li>Unggah bukti pembayaran.</li><li>Tim Bali Trans nantinya memeriksa dan memperbarui status pesanan.</li></ol><div class="notice-box">Invoice dan tautan konfirmasi nantinya dapat dibuka dari email maupun WhatsApp yang terdaftar.</div></aside></div>
+</div>
+<div class="member-view" data-panel="profile">
+<div class="page-heading"><div><span class="eyebrow">INFORMASI AKUN</span><h1>Profil akun</h1><p>Informasi kontak yang digunakan untuk pesanan dan invoice.</p></div></div>
+<div class="profile-card"><div class="profile-avatar" id="profileAvatar">M</div><div class="profile-fields"><label class="form-label">Nama lengkap<input id="profileName" readonly></label><label class="form-label">Email<input id="profileEmail" readonly></label><label class="form-label">Nomor telepon / WhatsApp<input id="profilePhone" readonly></label><p class="demo-disclaimer">Pendaftaran akun demo menggunakan email dan nomor telepon. Pengelolaan akun dan login aman akan diaktifkan setelah backend tersedia.</p></div></div>
+</div>
+</section>
+</main>
+<div class="invoice-modal" id="invoiceModal" hidden><div class="invoice-backdrop" data-close-invoice></div><article class="invoice-paper"><button class="modal-close" data-close-invoice aria-label="Tutup">×</button><div class="invoice-top"><span class="brand-mark">B</span><strong>Bali Trans</strong><small>INVOICE PEMESANAN</small></div><div class="invoice-number"><span>Nomor invoice</span><strong id="invoiceNumber">—</strong></div><div id="invoiceDetails"></div><div class="invoice-total"><span>Total</span><strong id="invoiceTotal">—</strong></div><p class="invoice-demo">Invoice pratinjau · Bukan dokumen penagihan resmi.</p><button class="member-primary print-invoice" id="printInvoice">Cetak / Simpan PDF</button></article></div>
+<div class="toast" id="memberToast" role="status" aria-live="polite"></div>
+<script src="./assets/js/pages/member-area.js?v=20261213-1"></script>
+</body></html>

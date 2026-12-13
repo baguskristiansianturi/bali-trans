@@ -5,7 +5,7 @@
 .success-demo-note{margin-top:15px;padding:15px 16px;border:1px solid #f0e5c8;border-radius:10px;background:#fffbf1;text-align:left}
 .success-demo-note strong{color:#785c22;font-size:12px}
 .success-demo-note p{margin:5px 0 0;color:#8a7953;font-size:10px;line-height:1.7}
-.success-home-button{text-decoration:none}
+.success-home-button{text-decoration:none}.redirect-countdown{margin-top:9px!important;font-size:9px!important;color:#98a4af!important}
 
 .success-reference{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:15px 17px;border:1px solid #e4ebf0;border-radius:9px;text-align:left;color:#80909e;font-size:11px}
 .success-reference strong{color:#29465e;font-size:12px;letter-spacing:.4px}

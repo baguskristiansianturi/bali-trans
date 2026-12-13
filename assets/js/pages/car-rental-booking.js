@@ -54,7 +54,7 @@ function updateSummary(){
  $('finalTotal').textContent=money(total);$('finalMethod').textContent=methodNames[booking.method];
 }
 ['input','change'].forEach(eventName=>{
- ['pickupDate','pickupTime','returnDate','returnTime','pickupLocation','customerName','customerPhone'].forEach(id=>$(id).addEventListener(eventName,updateSummary));
+ ['pickupDate','pickupTime','returnDate','returnTime','pickupLocation','customerName','customerEmail','customerPhone'].forEach(id=>$(id).addEventListener(eventName,updateSummary));
 });
 document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>input.addEventListener('change',()=>{
  document.querySelectorAll('.payment-card').forEach(card=>card.classList.toggle('is-selected',card.querySelector('input').checked));updateSummary();
@@ -65,7 +65,7 @@ function stage(n){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function validateDetails(){
- const required=['pickupDate','pickupTime','returnDate','returnTime','pickupLocation','customerName','customerPhone'];
+ const required=['pickupDate','pickupTime','returnDate','returnTime','pickupLocation','customerName','customerEmail','customerPhone'];
  for(const id of required){const el=$(id);if(!el.value.trim()){el.focus();el.reportValidity();return false;}}
  if(returnDate.value<pickupDate.value){returnDate.setCustomValidity('Tanggal selesai harus setelah atau sama dengan tanggal mulai.');returnDate.reportValidity();returnDate.setCustomValidity('');return false;}
  const duration=getDuration();if(!duration){returnTime.focus();returnTime.setCustomValidity('Waktu selesai harus setelah waktu mulai.');returnTime.reportValidity();returnTime.setCustomValidity('');return false;}
@@ -95,7 +95,7 @@ $('continuePayment').addEventListener('click',()=>{
   service:'car-rental',vehicle:{name:vehicle.name,category:vehicle.category,seats:vehicle.seats,pricePerDay:vehicle.price},
   pickup:{date:pickupDate.value,time:pickupTime.value,location:$('pickupLocation').value.trim()},
   return:{date:returnDate.value,time:returnTime.value},durationDays:booking.duration.days,
-  customer:{name:$('customerName').value.trim(),whatsapp:$('customerPhone').value.trim()},
+  customer:{name:$('customerName').value.trim(),email:$('customerEmail').value.trim(),whatsapp:$('customerPhone').value.trim()},
   paymentMethod:selected,total:booking.total,currency:'IDR',termsAccepted:true,
   status:'frontend-preview-not-submitted'
  };
@@ -120,7 +120,26 @@ $('finishBooking').addEventListener('click',()=>{
   ?'Alur pembayaran berhasil diselesaikan dalam mode simulasi. Tidak ada dana yang ditarik.'
   :'Permintaan pemesanan berhasil diselesaikan dalam mode simulasi. Pembayaran dilakukan langsung saat layanan berlangsung.';
  $('successIcon').textContent='✓';
+ const customer={name:$('customerName').value.trim(),email:$('customerEmail').value.trim(),phone:$('customerPhone').value.trim()};
+ const order={
+  id:ref,invoiceNumber:'INV-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),
+  service:'Sewa Mobil',serviceType:'car-rental',vehicle:{name:vehicle.name,category:vehicle.category,seats:vehicle.seats,image:vehicle.image,pricePerDay:vehicle.price},
+  pickup:{date:pickupDate.value,time:pickupTime.value,location:$('pickupLocation').value.trim()},
+  return:{date:returnDate.value,time:returnTime.value},durationDays:booking.duration.days,
+  customer,method:booking.method,total:booking.total,currency:'IDR',status:isOnline?'Menunggu verifikasi':'Menunggu layanan',
+  paymentStatus:isOnline?'Menunggu konfirmasi':'Bayar di lokasi',createdAt:new Date().toISOString(),
+  demo:true,termsAccepted:true
+ };
+ try{
+  const accountKey='baliTransMemberAccount',ordersKey='baliTransMemberOrders';
+  localStorage.setItem(accountKey,JSON.stringify({name:customer.name,email:customer.email,phone:customer.phone,createdAt:new Date().toISOString()}));
+  const orders=JSON.parse(localStorage.getItem(ordersKey)||'[]');orders.unshift(order);localStorage.setItem(ordersKey,JSON.stringify(orders));
+ }catch(err){console.warn('Member demo storage unavailable',err);}
+ window.BALI_TRANS_BOOKING_DRAFT=Object.assign({},window.BALI_TRANS_BOOKING_DRAFT||{},order);
+ $('openMemberArea').href='./member-area.html?order='+encodeURIComponent(order.id);
+ $('memberRedirectNote').textContent='Membuka Member Area secara otomatis dalam 3 detik…';
  stage(5);
+ window.setTimeout(()=>{location.href='./member-area.html?order='+encodeURIComponent(order.id);},3000);
 });
 updateSummary();
 })();
