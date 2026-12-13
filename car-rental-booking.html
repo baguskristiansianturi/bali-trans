@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-3">
+<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-4">
 </head>
 <body class="bt-car-checkout">
 <main class="checkout-shell">
@@ -31,6 +31,13 @@
       <span class="eyebrow">PEMESANAN SEWA MOBIL</span>
       <h1>Lengkapi detail perjalanan</h1>
       <p>Masukkan jadwal dan informasi kontak agar tim Bali Trans dapat menyiapkan pemesanan Anda.</p>
+    </div>
+    <section class="form-block vehicle-choice-block" id="vehicleChoiceBlock" hidden>
+      <div class="block-heading"><span class="block-icon">01</span><div><h2>Pilih kendaraan</h2><p>Pilih armada yang sesuai dengan perjalanan Anda.</p></div></div>
+      <label class="field"><span>Mobil yang ingin dipesan</span><select id="vehicleChoice" class="vehicle-choice-select"></select></label>
+    </section>
+    <div class="availability-panel" id="availabilityPanel" role="status" aria-live="polite">
+      <span class="availability-indicator"></span><div><strong id="availabilityTitle">Periksa ketersediaan mobil</strong><p id="availabilityMessage">Pilih tanggal mulai dan tanggal selesai untuk melihat ketersediaan.</p></div>
     </div>
     <article class="vehicle-mini-card">
       <img id="vehicleImage" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=480&q=80" alt="Kendaraan pilihan">
@@ -97,7 +104,7 @@
         <label class="payment-card"><input type="radio" name="paymentMethod" value="va"><span class="payment-symbol">▦</span><span class="payment-text"><strong>Virtual account</strong><small>Pembayaran melalui nomor virtual account.</small></span><span class="radio-dot"></span></label>
         <label class="payment-card"><input type="radio" name="paymentMethod" value="qris"><span class="payment-symbol">▧</span><span class="payment-text"><strong>QRIS</strong><small>Bayar melalui aplikasi pembayaran yang mendukung QRIS.</small></span><span class="radio-dot"></span></label>
       </div>
-      <p class="payment-disclaimer"><span>ⓘ</span> Metode pembayaran online ditampilkan sebagai rancangan antarmuka. Transaksi online akan diaktifkan setelah payment gateway terhubung.</p>
+      
     </section>
     <div class="bottom-actions"><button type="button" class="secondary-button" data-back="1">← Kembali</button><button type="button" class="primary-button" id="toTerms">Lanjutkan <span>→</span></button></div>
   </section>
@@ -138,10 +145,10 @@
       <p id="finalPaymentDescription">Periksa informasi pembayaran Anda.</p>
       <div class="final-amount"><span>Total pemesanan</span><strong id="finalTotal">Rp 450.000</strong></div>
       <div class="final-method"><span>Metode pembayaran</span><strong id="finalMethod">Bayar di lokasi</strong></div>
-      <div class="gateway-notice" id="gatewayNotice"><strong>Pembayaran online belum diaktifkan</strong><p>Halaman dan pilihan pembayaran sudah disiapkan. Transaksi belum dapat diproses sampai payment gateway dan backend pemesanan Bali Trans terhubung. Tidak ada dana yang akan ditarik pada tahap pratinjau ini.</p></div>
-      <div class="onsite-notice" id="onsiteNotice" hidden><strong>Bayar langsung di lokasi layanan</strong><p>Anda memilih pembayaran tanpa deposit. Pembayaran dilakukan langsung saat layanan berlangsung. Konfirmasi pemesanan otomatis akan diaktifkan setelah backend Bali Trans tersedia.</p></div>
+      <div class="gateway-notice" id="gatewayNotice"><strong>Pembayaran ini belum dapat diproses</strong><p>Silakan pilih metode bayar di lokasi untuk melanjutkan pemesanan.</p></div>
+      <div class="onsite-notice" id="onsiteNotice" hidden><strong>Bayar langsung di lokasi layanan</strong><p>Pembayaran dilakukan langsung saat layanan berlangsung. Tanpa deposit.</p></div>
       <button type="button" class="primary-button payment-finish-button" id="finishBooking">Selesai melihat alur pemesanan</button>
-      <p class="payment-footnote">Mode simulasi frontend. Tombol di bawah hanya menampilkan hasil sukses untuk pengujian; tidak ada transaksi nyata atau data yang dikirim ke server.</p>
+      
     </div>
   </section>
   <section class="checkout-stage payment-final-stage success-stage" data-stage="5" id="successStage" hidden>
@@ -154,12 +161,12 @@
       <div class="success-reference"><span>Nomor referensi</span><strong id="successReference">BT-DEMO-00000000-XXXXX</strong></div>
       <div class="final-amount"><span>Total pemesanan</span><strong id="successAmount">Rp 450.000</strong></div>
       <div class="final-method"><span>Status pembayaran</span><strong id="successPayment">Bayar di lokasi</strong></div>
-      <div class="success-demo-note"><strong>Akun dan pesanan demo</strong><p>Member Area akan dibuka otomatis. Data ini tersimpan hanya di browser perangkat ini untuk pratinjau; belum ada pembayaran nyata atau pengiriman email dan WhatsApp.</p></div>
+      
       <a class="primary-button payment-finish-button success-home-button" id="openMemberArea" href="./member-area.html">Masuk ke Member Area <span>→</span></a>
       <p class="redirect-countdown" id="memberRedirectNote">Anda akan diarahkan ke Member Area secara otomatis…</p>
     </div>
   </section>
 </main>
-<script src="./assets/js/pages/car-rental-booking.js?v=20261213-3"></script>
+<script src="./assets/js/pages/car-rental-booking.js?v=20261213-4"></script>
 </body>
 </html>
