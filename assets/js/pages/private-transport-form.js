@@ -46,7 +46,7 @@ $('rentalSearchForm').addEventListener('submit',e=>{e.preventDefault();if(!picku
 const guests=Number($('guestCount').value);hasSearched=true;
 filtered=fleet.filter(v=>v.seats>=guests&&v.available);
 $('fleetHeading').textContent='Rekomendasi Mobil untuk Perjalanan Anda';
-$('fleetDescription').textContent='Pilihan kendaraan untuk '+guests+' penumpang, dari '+pickup.value+' hingga '+ret.value+'.';
+$('fleetDescription').textContent='Pilihan mobil yang sesuai untuk '+guests+' penumpang.';
 $('resultsNote').textContent='Menampilkan '+filtered.length+' pilihan kendaraan yang sesuai dengan tanggal dan jumlah penumpang Anda.';
 activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
 });
