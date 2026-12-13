@@ -5,13 +5,16 @@ window.BT_FLEET_BADGE_CONFIG={
   labels:{
     hemat:{text:'Termurah'},
     terlaris:{text:'Terlaris'},
-    favorit:{text:'Favorit'}
+    favorit:{text:'Favorit'},
+    pilihanKeluarga:{text:'Pilihan Keluarga'},
+    hematRombongan:{text:'Hemat Rombongan'}
   },
   vehicleLabels:{
     calya:['hemat'],
     avanza:['terlaris'],
-    reborn:['favorit'],
-    zenix:['favorit']
+    reborn:['pilihanKeluarga'],
+    zenix:['favorit'],
+    'hiace-commuter':['hematRombongan']
   }
 };
 })();
