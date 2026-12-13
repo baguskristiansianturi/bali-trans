@@ -540,12 +540,19 @@ try {
   for (const route of standalonePages) {
     await page.goto('http://127.0.0.1:4173/' + route, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]');
-    const audit = await page.evaluate(() => ({
+    const audit = await page.evaluate(() => {
+      const header = document.querySelector('.bt-site-header');
+      const brand = header?.querySelector('.bt-home-brand');
+      const actions = header?.querySelector('.bt-home-header-actions');
+      const rect = el => { const r=el?.getBoundingClientRect(); return r ? {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)} : null; };
+      return {
+      headerBox: rect(header), brandBox: rect(brand), actionsBox: rect(actions),
       headers: document.querySelectorAll('.bt-site-header').length,
       footers: document.querySelectorAll('.bt-site-footer').length,
       width: document.documentElement.scrollWidth,
       viewport: window.innerWidth
-    }));
+      };
+    });
     if (audit.headers !== 1 || audit.footers !== 1) throw new Error(route + ': expected exactly one shared header and footer');
     if (audit.width > audit.viewport + 2) throw new Error(route + ': horizontal overflow (' + audit.width + 'px vs ' + audit.viewport + 'px)');
   }
