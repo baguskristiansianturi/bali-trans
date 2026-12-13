@@ -57,7 +57,7 @@
 .bt-v-terms ul{margin:0;padding-left:17px;color:#687d8b;font-size:10px;line-height:1.8}
 .bt-v-terms a{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:#087fbd;font-size:10px;font-weight:700;text-decoration:none}
 .bt-vehicle-landing .bt-rental-faq-section{padding-top:12px!important;padding-bottom:14px!important}
-.bt-v-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 22px;padding:24px;border:1px solid #dce8ef;border-radius:14px;background:#f3f8fb}
+.bt-v-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 auto 22px;padding:24px;border:1px solid #dce8ef;border-radius:14px;background:#f3f8fb}
 .bt-v-cta h2{margin:0;color:var(--v-ink);font-size:22px;font-weight:750;line-height:1.2;letter-spacing:-.025em}
 .bt-v-cta p{margin:7px 0 0;color:#637a8b;font-size:11px;line-height:1.6}
 .bt-v-book-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:none;min-height:43px;padding:0 17px;border-radius:8px;background:#087fbd;color:#fff;text-decoration:none;font-size:11px;font-weight:750}
