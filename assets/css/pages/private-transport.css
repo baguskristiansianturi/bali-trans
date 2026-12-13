@@ -487,7 +487,7 @@
 }
 
 /* Rental terms section: inclusions subheading */
-.bt-rental-page .bt-inclusion-subheading{display:flex;align-items:flex-start;gap:12px;margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.bt-rental-page .bt-inclusion-subheading{display:flex;align-items:flex-start;gap:12px;margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
 .bt-rental-page .bt-inclusion-subheading>i{box-sizing:border-box;display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e2e6ea;border-radius:50%;background:#f7f8fa;color:#087fbd;font-size:21px;line-height:1}
 .bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
 @media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:11px;margin-bottom:18px;font-size:25px;line-height:1.22}.bt-rental-page .bt-inclusion-subheading>i{flex-basis:42px;width:42px;height:42px;font-size:20px}}
