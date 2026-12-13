@@ -502,7 +502,7 @@ try {
   console.log('PASS rental vehicle CTA opens clean booking form with trip details preserved');
 
   const standalonePages = [
-    'car-rental.html', 'bali-adventure-activities.html', 'bali-airport-transfer.html',
+    'car-rental.html', 'sewa-mobil-bali.html', 'bali-adventure-activities.html', 'bali-airport-transfer.html',
     'bali-intercity-transfer.html', 'bali-port-transfer.html',
     'bali-private-day-tour.html', 'private-transport.html',
     'terms-and-conditions.html', 'transport-service.html',
