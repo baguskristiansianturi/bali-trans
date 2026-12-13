@@ -590,3 +590,23 @@
  .bt-zone-hours-row strong{font-size:11px}
  .bt-zone-hours-row span{font-size:10px}
 }
+
+
+/* Lightweight static Bali service-zone illustration (no map tiles or scripts). */
+.bt-rental-page .bt-zone-map-card{overflow:hidden;border:1px solid #e1eaf0;border-radius:14px;background:#f1f7fa}
+.bt-rental-page .bt-bali-illustration{width:100%;padding:10px}
+.bt-rental-page .bt-bali-svg{display:block;width:100%;height:auto;max-height:430px;border-radius:10px}
+.bt-rental-page .bt-zone-legend{display:flex;flex-wrap:wrap;gap:10px 20px;padding:13px 16px;border-top:1px solid #e1eaf0;background:#fff}
+.bt-rental-page .bt-zone-legend>span{display:inline-flex;align-items:center;gap:8px;color:#526c7f;font-size:11px}
+.bt-rental-page .bt-zone-legend strong{font-weight:750}
+.bt-rental-page .bt-zone-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
+.bt-rental-page .bt-zone-dot-regular{background:#62b879;border:1px solid #328454}
+.bt-rental-page .bt-zone-dot-extra{background:#df716b;border:1px solid #c6534e}
+.bt-rental-page .bt-zone-dot-office{background:#23814f;box-shadow:0 0 0 3px #23814f25}
+.bt-rental-page .bt-zone-dot-landmark{background:#8299a8}
+@media(max-width:600px){
+ .bt-rental-page .bt-bali-illustration{padding:5px}
+ .bt-rental-page .bt-bali-svg{min-height:205px}
+ .bt-rental-page .bt-zone-legend{gap:9px 13px;padding:11px}
+ .bt-rental-page .bt-zone-legend>span{font-size:10px}
+}
