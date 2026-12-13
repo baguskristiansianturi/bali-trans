@@ -19,6 +19,7 @@ This file is the canonical index of reusable layouts and shared components. When
 |---|---|---|---|
 | Site-wide header, navigation, footer | `assets/js/global-shell.js` | `assets/css/global-shell.css`, `assets/css/styles.css` | Shared source exists; preserve it and change it centrally |
 | Airport transfer / service booking form | `booking-form.html` | `assets/css/pages/booking-form.css`, `assets/js/pages/booking-form.js` | Canonical booking-form design; service adapter being expanded |
+| Car rental booking | `car-rental-booking.html` | `assets/css/pages/car-rental-booking.css`, `assets/js/pages/car-rental-booking.js` | Frontend flow implemented 13 Dec 2026; backend/payment gateway not connected; awaiting live visual QA |
 | Tour detail — Bali Dolphin Tour | SPA renderer in `assets/js/views/detail.js` | `assets/css/styles.css`; SEO metadata/schema in `assets/js/navigation.js` | Template SEO layer implemented (heading/alt/meta/JSON-LD); production indexing remains blocked by site-wide noindex and client-rendered SPA architecture |
 | Tour packages | `bali-private-day-tour.html` | `assets/css/pages/bali-private-day-tour.css`, `assets/js/pages/bali-private-day-tour-form.js` | Launch service family; existing package/detail layout retained |
 | Destination hub | `assets/js/views/destination-hub.js` | `assets/css/pages/destination-hub.css`; taxonomy `content/bali-master-data.json`; published article links from `BALI_BLOGS` | First responsive implementation; awaiting Mas Bagus's visual approval and live QA |
@@ -44,7 +45,7 @@ Public URL patterns and router implementation must be checked against the curren
 
 ## Shared booking form contract
 
-The Airport Transfer form is the visual reference. Reuse its progress indicator, two-stage flow, summary card, field styling, fare breakdown, guest/contact details, payment notice, terms consent, responsive layout and WhatsApp request handoff.
+The Airport Transfer form is the visual reference for Airport Transfer and Tour booking. Reuse its progress indicator, summary card, field styling, fare breakdown, guest/contact details, payment notice, terms consent and responsive layout for those services. Car Rental has a separate approved three-stage checkout because it requires a distinct rental-date/contact → order/payment-method → terms → clean payment-screen journey.
 
 - HTML structure: `booking-form.html`
 - Visual design: `assets/css/pages/booking-form.css`
@@ -84,3 +85,14 @@ After implementation:
 ## Soft-launch service scope — 11 December 2026
 
 For the initial BDM Trans soft launch, the public offer is limited to two service families: **Private Transport** and **Tour Packages**. The private-transport request form uses a start/end date range and calculates rental days as the difference between those dates. Its current WhatsApp handoff is an availability enquiry only; it is not a live inventory engine or booking confirmation. Do not claim automatic vehicle availability until a real schedule/inventory source is implemented and overlap checks are tested.
+
+
+## Car rental checkout contract — 13 December 2026
+
+- Canonical source: `car-rental-booking.html`; dedicated behaviour and styling live in `assets/js/pages/car-rental-booking.js` and `assets/css/pages/car-rental-booking.css`.
+- Entry point: vehicle selection from `sewa-mobil-bali.html`; pass vehicle name/category/capacity/daily price/image, selected date range and passenger count in the query string.
+- Stages: customer trip details; order review with computed total and payment-method selection; terms review and explicit checkbox; final clean payment stage without global navbar/footer.
+- Rental duration is calculated from pickup and return date-time values and rounded up to whole days. Total = selected catalogue daily rate × calculated days.
+- Payment choices: pay at location (no deposit in this prototype), credit/debit card, bank transfer, virtual account and QRIS.
+- Do not claim availability confirmation, booking submission, deposit collection or online payment. Until backend/payment gateway integration exists, the page only prepares a draft payload and clearly marks online payment as unavailable.
+- Future integration contract: `window.BALI_TRANS_BOOKING_DRAFT` and the `bali-trans:booking-ready` event expose the validated frontend draft. Replace this bridge with the authenticated booking API and payment provider only after those services are implemented and tested.

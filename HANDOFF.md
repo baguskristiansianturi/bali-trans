@@ -130,3 +130,15 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - The CTA sends a WhatsApp availability request for the entire selected period. It does not claim live inventory or confirm a reservation: vehicle scheduling and final price still require team confirmation.
 - Added a direct link to the existing private tour page so the two soft-launch service families remain Private Transport and Tour Packages.
 - Automated browser smoke test updated to cover date-range calculation and the WhatsApp payload. GitHub Actions validation/deployment for this change must be checked before calling it live.
+
+
+## Car rental booking flow — 13 December 2026
+
+- Added a dedicated standalone booking route: `car-rental-booking.html`, with page-owned CSS and JavaScript under `assets/css/pages/car-rental-booking.css` and `assets/js/pages/car-rental-booking.js`.
+- The vehicle selection action on `sewa-mobil-bali.html` now passes the selected vehicle, category, capacity, rate, image, search date range and passenger count into the booking route.
+- Frontend stages: trip/contact details → order summary and payment-method selection → terms acceptance → clean payment stage. The booking route does not load the shared global header/footer.
+- The total is calculated from the selected vehicle's daily catalogue rate and the exact pickup/return date-time duration, rounded up to whole rental days.
+- Payment options shown: pay at location (no deposit in this prototype), credit/debit card, bank transfer, virtual account and QRIS.
+- **Backend/payment boundary:** no booking is submitted and no payment is collected. Online methods show an integration notice until the booking API and payment gateway are connected. A structured draft payload is exposed as `window.BALI_TRANS_BOOKING_DRAFT` and a `bali-trans:booking-ready` browser event for later integration.
+- GitHub Pages deployment succeeded on commit `b68623e20e1bb7cc6bb370d0ec21ee2588326a1e` (workflow: https://github.com/baguskristiansianturi/bali-trans/actions/runs/49063076071).
+- JavaScript syntax and route/content reference checks passed. The overall browser validation stopped earlier on the existing homepage hero-search assertion at `scripts/browser-smoke.mjs:93` (expected `page=discovery` URL); it did not reach the new booking flow. The live page could not be visually inspected by the current browser retrieval tool, so physical Android/mobile visual QA remains outstanding.
