@@ -51,7 +51,7 @@ pickupDate.min=today();returnDate.min=today();
 pickupDate.value=params.get('start')||params.get('pickupDate')||'';
 returnDate.value=params.get('end')||params.get('returnDate')||'';
 $('pickupLocation').value=params.get('location')||'';
-if(!pickupTime.value)pickupTime.value='09:00';
+pickupTime.value=params.get('start_time')||pickupTime.value||'09:00';
 if(!returnTime.value)returnTime.value='09:00';
 pickupDate.addEventListener('change',()=>{returnDate.min=pickupDate.value||today();if(returnDate.value&&returnDate.value<pickupDate.value)returnDate.value='';checkAvailability();updateSummary();});
 returnDate.addEventListener('change',()=>{checkAvailability();updateSummary();});
