@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 const money=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
 const safe=(v,fallback='')=>v==null||v===''?fallback:String(v);
-const vehicle={
+const selectedPassengers=Number(params.get('passengers')||0);\nconst vehicle={
  name:safe(params.get('vehicleName'),'Toyota Avanza'),
  category:safe(params.get('category'),'Kendaraan pilihan'),
  seats:Number(params.get('seats')||6),
