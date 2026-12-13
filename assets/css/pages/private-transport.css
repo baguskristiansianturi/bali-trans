@@ -12,12 +12,12 @@
 .bt-rental-hero-copy>p{max-width:480px;margin:0;color:rgba(255,255,255,.9);font-size:14px;line-height:1.7}
 .bt-rental-search-wrap{position:relative;z-index:5;margin-top:-1px}
 .bt-rental-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:0;align-items:stretch;width:min(760px,100%);margin:clamp(24px,2.6vw,30px) 0 0;padding:7px;border:1px solid #e2edf5;border-radius:999px;background:#fff;box-shadow:0 8px 25px #17344a1a}
-.bt-rental-search label{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:5px 13px;border-right:1px solid #e5edf4;color:#087fbd}
+.bt-rental-search label{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;padding:4px 12px;border-right:1px solid #e5edf4;color:#087fbd}
 .bt-rental-search label:nth-child(3){border:0}
-.bt-rental-search label>i{flex:0 0 16px;width:16px;font-size:15px;line-height:1;text-align:center}
-.bt-rental-search label>span{display:grid;align-content:center;min-width:0;gap:4px;width:100%}
-.bt-rental-search label small{color:#718697;font-size:10px;line-height:1.15;font-weight:700}
-.bt-rental-search input,.bt-rental-search select{width:100%;min-width:0;height:22px;padding:0;border:0;outline:0;background:transparent;color:#294960;font:700 12px Inter,system-ui,sans-serif}
+.bt-rental-search label>i{flex:none;width:16px;font-size:13px;line-height:1;text-align:center}
+.bt-rental-search input,.bt-rental-search select{display:block;width:100%;min-width:0;height:29px;padding:0;border:0;outline:0;background:transparent;color:#294960;font:600 10px Inter,system-ui,sans-serif}
+.bt-rental-search input::placeholder,.bt-rental-search select:invalid{color:#496174;opacity:1}
+.bt-rental-search select:has(option:checked[value=""]){color:#496174}
 .bt-rental-search button{align-self:center;height:36px;padding:0 17px;border:0;border-radius:24px;background:linear-gradient(90deg,#0787c8,#0874bd);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
 .bt-rental-search button:active{transform:scale(.98)}
 .bt-rental-search-note{display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;max-width:760px;margin:16px 0 0;color:rgba(255,255,255,.88);font-size:10px}
@@ -75,11 +75,11 @@
  .bt-rental-hero h1{max-width:370px;margin:0 0 18px;font-size:clamp(36px,8.5vw,42px);line-height:1.12;text-shadow:0 1px 1px rgba(255,255,255,.22)}
  .bt-rental-hero-copy>p{max-width:350px;margin:0;font-size:13px;line-height:1.7}
  .bt-rental-search{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin-top:28px;padding:10px;border-radius:16px}
- .bt-rental-search label{min-height:58px;padding:7px 9px;border:0;border-bottom:1px solid #e7eef4}
+ .bt-rental-search label{min-height:48px;padding:5px 8px;border:0;border-bottom:1px solid #e7eef4;gap:7px}
  .bt-rental-search label:nth-child(2){border-left:1px solid #e7eef4}
  .bt-rental-search label:nth-child(3){border:0}
- .bt-rental-search label small{font-size:10px;letter-spacing:0;color:#718596}
- .bt-rental-search input,.bt-rental-search select{height:21px;font-size:12px}
+ .bt-rental-search label>i{flex:0 0 16px;width:16px;font-size:13px}
+ .bt-rental-search input,.bt-rental-search select{height:29px;font-size:10px}
  .bt-rental-search button{height:34px;min-width:0;padding-inline:10px;font-size:12px}
  .bt-rental-search-note{align-items:flex-start;justify-content:flex-start;gap:9px;margin:18px 0 0 !important;padding:0 2px;font-size:11px;line-height:1.7;color:#29485f}
  .bt-rental-fleet{padding-top:var(--r-section-space)}
