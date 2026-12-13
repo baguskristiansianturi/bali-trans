@@ -483,8 +483,10 @@
 }
 
 /* Rental terms section: inclusions subheading */
-.bt-rental-page .bt-inclusion-subheading{margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:850;letter-spacing:-.035em}
-@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{margin-bottom:18px;font-size:25px;line-height:1.22}}
+.bt-rental-page .bt-inclusion-subheading{display:flex;align-items:flex-start;gap:12px;margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.bt-rental-page .bt-inclusion-subheading>i{box-sizing:border-box;display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e2e6ea;border-radius:50%;background:#f7f8fa;color:#087fbd;font-size:21px;line-height:1}
+.bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
+@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:11px;margin-bottom:18px;font-size:25px;line-height:1.22}.bt-rental-page .bt-inclusion-subheading>i{flex-basis:42px;width:42px;height:42px;font-size:20px}}
 
 /* Rental search filter typography follows the homepage booking filter. */
 .bt-rental-page .bt-rental-search label small{font-size:10px;line-height:1.15;font-weight:700}
@@ -523,41 +525,4 @@
 .bt-rental-page .bt-vehicle-price strong{font-size:16px}
 @media(max-width:760px){
  .bt-rental-page .bt-vehicle-price strong{font-size:14px}
-}
-
-
-/* Inclusion heading: consistent icon color, breathing room and medium typography. */
-.bt-rental-page .bt-inclusion-subheading{display:flex;align-items:center;gap:12px;font-weight:500;letter-spacing:-.02em}
-.bt-rental-page .bt-inclusion-subheading>i{flex:none;color:#087fbd;font-size:.78em;line-height:1}
-@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:10px;font-weight:500}}
-
-
-/* Final alignment: icon matches heading size and anchors to the first text line. */
-.bt-rental-page .bt-inclusion-subheading{align-items:flex-start;gap:12px}
-.bt-rental-page .bt-inclusion-subheading>i{font-size:1em;line-height:1.2;margin-top:0;align-self:flex-start}
-.bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
-@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:10px}}
-
-
-/* Inclusion heading icon: soft circular outline with clear spacing from the title. */
-.bt-rental-page .bt-inclusion-subheading{align-items:flex-start;gap:12px}
-.bt-rental-page .bt-inclusion-subheading>i{
-  box-sizing:border-box;
-  flex:0 0 44px;
-  width:44px;
-  height:44px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid #e2e6ea;
-  border-radius:50%;
-  background:#f7f8fa;
-  color:#087fbd;
-  font-size:21px;
-  line-height:1;
-}
-.bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
-@media(max-width:760px){
-  .bt-rental-page .bt-inclusion-subheading{gap:11px}
-  .bt-rental-page .bt-inclusion-subheading>i{flex-basis:42px;width:42px;height:42px;font-size:20px}
 }
