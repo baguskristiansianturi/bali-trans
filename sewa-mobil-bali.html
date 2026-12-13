@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-9">
 <link rel="stylesheet" href="./assets/css/global-shell.css">
 </head>
 <body class="bt-use-home-header bt-rental-page-shell">
@@ -84,48 +84,15 @@
   <div class="bt-zone-content">
     <span class="bt-rental-eyebrow">INFORMASI AREA LAYANAN</span>
     <h2>Zona Layanan &amp; Jam Operasional Driver</h2>
-    <h3 class="bt-zone-section-title">Peta Zona Penjemputan di Bali</h3>
-    <p class="bt-zone-intro">Kami melayani penjemputan, pengantaran, dan tour ke seluruh wilayah Bali. Lihat pembagian zona penjemputan berikut untuk mengetahui area dengan harga reguler dan area dengan biaya tambahan.</p>
+    <h3 class="bt-zone-section-title">Peta Area Layanan Bali</h3>
+    <p class="bt-zone-intro">Kami melayani penjemputan, pengantaran, dan tour ke seluruh wilayah Bali. Peta ini menunjukkan lokasi BDM Trans di Denpasar, area penjemputan reguler, serta beberapa destinasi utama di Bali.</p>
     <div class="bt-zone-map-card">
-      <svg class="bt-bali-zone-map" viewBox="0 0 720 420" role="img" aria-labelledby="baliMapTitle baliMapDesc">
-        <title id="baliMapTitle">Peta zona layanan penjemputan Bali Trans</title>
-        <desc id="baliMapDesc">Ilustrasi peta Pulau Bali. Zona hijau menunjukkan area reguler di sekitar Seminyak, Kuta, Denpasar, Sanur, Jimbaran, dan Nusa Dua. Zona merah menunjukkan area di luar zona reguler seperti Canggu, Pecatu, dan Uluwatu.</desc>
-        <defs>
-          <clipPath id="baliIslandClip"><path d="M58 160 C83 143 105 135 137 138 C168 140 192 124 222 127 C255 130 276 116 310 121 C342 126 363 111 393 120 C425 130 445 113 477 126 C505 138 535 129 563 146 C589 162 615 163 637 184 C654 201 646 219 625 231 C605 243 587 248 572 264 C556 280 549 298 530 310 C511 323 494 331 486 350 C477 372 464 389 448 384 C430 379 425 355 412 337 C399 319 381 314 361 306 C337 297 320 290 297 293 C272 296 249 289 228 276 C205 262 181 259 158 248 C133 237 110 222 88 208 C68 196 48 180 58 160 Z"/></clipPath>
-        </defs>
-        <rect width="720" height="420" rx="14" fill="#f1f7fa"/>
-        <g fill="#dcebf1" opacity=".72">
-          <path d="M0 76 Q115 38 220 75 T450 70 T720 72 V0 H0Z"/>
-          <path d="M0 350 Q120 320 240 352 T480 350 T720 340 V420 H0Z"/>
-        </g>
-        <path d="M58 160 C83 143 105 135 137 138 C168 140 192 124 222 127 C255 130 276 116 310 121 C342 126 363 111 393 120 C425 130 445 113 477 126 C505 138 535 129 563 146 C589 162 615 163 637 184 C654 201 646 219 625 231 C605 243 587 248 572 264 C556 280 549 298 530 310 C511 323 494 331 486 350 C477 372 464 389 448 384 C430 379 425 355 412 337 C399 319 381 314 361 306 C337 297 320 290 297 293 C272 296 249 289 228 276 C205 262 181 259 158 248 C133 237 110 222 88 208 C68 196 48 180 58 160 Z" fill="#b9dfc4" stroke="#6c9f7b" stroke-width="4"/>
-        <g clip-path="url(#baliIslandClip)">
-          <path d="M45 115 L205 115 L215 205 L160 235 L70 205 Z" fill="#efb1ad" opacity=".96"/>
-          <path d="M375 265 L520 265 L520 430 L375 430 Z" fill="#efb1ad" opacity=".98"/>
-        </g>
-        <path d="M58 160 C83 143 105 135 137 138 C168 140 192 124 222 127 C255 130 276 116 310 121 C342 126 363 111 393 120 C425 130 445 113 477 126 C505 138 535 129 563 146 C589 162 615 163 637 184 C654 201 646 219 625 231 C605 243 587 248 572 264 C556 280 549 298 530 310 C511 323 494 331 486 350 C477 372 464 389 448 384 C430 379 425 355 412 337 C399 319 381 314 361 306 C337 297 320 290 297 293 C272 296 249 289 228 276 C205 262 181 259 158 248 C133 237 110 222 88 208 C68 196 48 180 58 160 Z" fill="none" stroke="#5e9270" stroke-width="4"/>
-        <g fill="#173b54" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="650">
-          <text x="310" y="183">DENPASAR</text>
-          <text x="430" y="220">SANUR</text>
-          <text x="365" y="270">JIMBARAN</text>
-          <text x="485" y="300">NUSA DUA</text>
-          <text x="220" y="218">SEMINYAK</text>
-          <text x="207" y="247">KUTA</text>
-          <text x="118" y="155" fill="#a33d39">CANGGU</text>
-          <text x="445" y="355" fill="#a33d39">PECATU</text>
-          <text x="510" y="382" fill="#a33d39">ULUWATU</text>
-        </g>
-        <g fill="#fff" stroke="#2f8b56" stroke-width="4">
-          <circle cx="328" cy="196" r="7"/><circle cx="446" cy="231" r="7"/><circle cx="379" cy="279" r="7"/><circle cx="495" cy="309" r="7"/><circle cx="244" cy="230" r="7"/>
-        </g>
-        <g fill="#fff" stroke="#c84d48" stroke-width="4">
-          <circle cx="139" cy="165" r="7"/><circle cx="465" cy="361" r="7"/><circle cx="530" cy="386" r="7"/>
-        </g>
-        <text x="34" y="396" fill="#708b9c" font-family="Inter,Arial,sans-serif" font-size="11">ILUSTRASI ZONA LAYANAN • BUKAN BATAS ADMINISTRATIF</text>
-      </svg>
+      <div id="btBaliServiceMap" class="bt-bali-live-map" role="application" aria-label="Peta interaktif Bali dengan lokasi BDM Trans dan zona layanan"></div>
       <div class="bt-zone-legend">
-        <span><i class="bt-zone-dot bt-zone-dot-regular"></i><strong>Zona Reguler</strong></span>
-        <span><i class="bt-zone-dot bt-zone-dot-extra"></i><strong>Di luar zona reguler</strong></span>
+        <span><i class="bt-zone-dot bt-zone-dot-regular"></i><strong>Zona Reguler · Harga normal</strong></span>
+        <span><i class="bt-zone-dot bt-zone-dot-extra"></i><strong>Di luar zona reguler · Biaya tambahan</strong></span>
+        <span><i class="bt-zone-dot bt-zone-dot-office"></i><strong>Lokasi BDM Trans</strong></span>
+        <span><i class="bt-zone-dot bt-zone-dot-landmark"></i><strong>Destinasi / area terkenal</strong></span>
       </div>
     </div>
     <div class="bt-zone-descriptions">
@@ -135,10 +102,10 @@
       </div>
       <div class="bt-zone-description bt-zone-description-extra">
         <span class="bt-zone-description-title"><i class="fa-solid fa-plus"></i> Di Luar Zona Reguler</span>
-        <p>Canggu, Pecatu, Uluwatu, dan area lain di luar zona hijau. Biaya tambahan berlaku dan akan diinformasikan sebelum pemesanan dikonfirmasi.</p>
+        <p>Canggu, Pecatu, Uluwatu, serta wilayah lain di luar zona hijau. Biaya tambahan berlaku dan akan diinformasikan sebelum pemesanan dikonfirmasi.</p>
       </div>
     </div>
-    <p class="bt-zone-disclaimer">Batas zona pada peta bersifat ilustratif. Biaya akhir mengikuti alamat penjemputan dan akan dikonfirmasi oleh tim Bali Trans sebelum perjalanan.</p>
+    <p class="bt-zone-disclaimer">Peta menggunakan peta jalan OpenStreetMap. Area berwarna merupakan panduan zona layanan, bukan batas administratif. Titik lokasi BDM Trans menunjukkan area Denpasar, bukan alamat kantor secara detail. Biaya akhir mengikuti alamat penjemputan dan dikonfirmasi sebelum perjalanan.</p>
     <div class="bt-zone-hours">
       <h3 class="bt-zone-section-title">Jam Operasional Driver</h3>
       <div class="bt-zone-hours-row"><i class="fa-regular fa-clock"></i><div><strong>Setiap hari · 06.30–23.00 WITA</strong><span>Durasi sewa hingga 12 jam per hari. Penggunaan di luar jam operasional perlu dikonfirmasi terlebih dahulu.</span></div></div>
@@ -183,6 +150,56 @@
 </section>
 
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+(function(){
+  function initBaliServiceMap(){
+    var el=document.getElementById('btBaliServiceMap');
+    if(!el||!window.L||el.dataset.ready)return;
+    el.dataset.ready='1';
+    var map=L.map(el,{scrollWheelZoom:false,zoomControl:true,preferCanvas:true});
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:18,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    var greenStyle={color:'#328454',weight:2,opacity:.9,fillColor:'#62b879',fillOpacity:.22};
+    var redStyle={color:'#c6534e',weight:2,opacity:.95,fillColor:'#df716b',fillOpacity:.27,dashArray:'5 5'};
+    var regular=[
+      [-8.755,115.135],[-8.708,115.135],[-8.686,115.158],[-8.674,115.191],
+      [-8.671,115.235],[-8.689,115.275],[-8.731,115.294],[-8.779,115.282],
+      [-8.817,115.245],[-8.817,115.192],[-8.791,115.153]
+    ];
+    L.polygon(regular,greenStyle).addTo(map).bindPopup('<strong>Zona Reguler</strong><br>Penjemputan dengan harga normal di area yang ditandai hijau.');
+    L.circle([-8.650,115.137],{radius:1900,...redStyle}).addTo(map).bindPopup('<strong>Canggu</strong><br>Di luar zona reguler · Biaya tambahan berlaku.');
+    L.polygon([[-8.785,115.085],[-8.815,115.075],[-8.865,115.085],[-8.895,115.13],[-8.87,115.19],[-8.825,115.17]],redStyle).addTo(map).bindPopup('<strong>Pecatu &amp; Uluwatu</strong><br>Di luar zona reguler · Biaya tambahan berlaku.');
+    function pin(lat,lng,label,kind,detail){
+      var cls=kind==='office'?'bt-map-pin-office':kind==='extra'?'bt-map-pin-extra':'bt-map-pin-landmark';
+      var html='<span class="bt-map-pin '+cls+'"><i></i></span>';
+      var icon=L.divIcon({className:'bt-map-pin-wrap',html:html,iconSize:[22,30],iconAnchor:[11,27],popupAnchor:[0,-25]});
+      var marker=L.marker([lat,lng],{icon:icon}).addTo(map);
+      marker.bindPopup('<strong>'+label+'</strong><br>'+detail);
+      return marker;
+    }
+    pin(-8.6705,115.2126,'BDM Trans · Denpasar','office','Lokasi kami di area Denpasar.');
+    pin(-8.6913,115.1687,'Seminyak','regular','Zona reguler · Harga normal.');
+    pin(-8.723,115.175,'Kuta','regular','Zona reguler · Harga normal.');
+    pin(-8.693,115.263,'Sanur','regular','Zona reguler · Harga normal.');
+    pin(-8.790,115.160,'Jimbaran','regular','Zona reguler · Harga normal.');
+    pin(-8.800,115.230,'Nusa Dua','regular','Zona reguler · Harga normal.');
+    pin(-8.650,115.137,'Canggu','extra','Di luar zona reguler · Biaya tambahan berlaku.');
+    pin(-8.829,115.084,'Pecatu / Uluwatu','extra','Di luar zona reguler · Biaya tambahan berlaku.');
+    pin(-8.506,115.262,'Ubud','landmark','Destinasi populer di Bali.');
+    pin(-8.241,115.375,'Kintamani','landmark','Destinasi populer di Bali.');
+    pin(-8.113,115.089,'Lovina','landmark','Destinasi populer di Bali.');
+    pin(-8.545,115.507,'Padang Bai','landmark','Destinasi populer di Bali.');
+    map.fitBounds([[-8.91,114.42],[-8.05,115.76]],{padding:[12,12]});
+    setTimeout(function(){map.invalidateSize();},250);
+    window.addEventListener('resize',function(){map.invalidateSize();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBaliServiceMap);
+  else initBaliServiceMap();
+})();
+</script>
 <script src="./assets/js/pages/private-transport-form.js?v=20261213-4"></script>
 <script src="./assets/js/locale.js?v=20261029-6"></script>
 <script src="./assets/js/global-shell.js?v=20261212-2" defer></script>
