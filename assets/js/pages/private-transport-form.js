@@ -8,7 +8,7 @@ const fleet=[
 {id:'ertiga',name:'Ertiga',make:'Suzuki',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2–3 koper sedang',price:700000,image:'',available:false},
 {id:'rush',name:'Rush',make:'Toyota',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2 koper sedang',price:750000,image:'',available:true},
 {id:'xpander',name:'Xpander',make:'Mitsubishi',category:'premium',categoryLabel:'Premium',seats:6,bags:'2–3 koper sedang',price:800000,image:'',available:true},
-{id:'reborn',name:'Innova Reborn',make:'Toyota',category:'premium',categoryLabel:'Premium',seats:6,bags:'3 koper sedang',price:950000,discountPrice:900000,image:'',available:true},
+{id:'reborn',name:'Innova Reborn',make:'Toyota',category:'premium',categoryLabel:'Premium',seats:6,bags:'3 koper sedang',price:950000,discountPrice:825000,image:'',available:true},
 {id:'zenix',name:'Innova Zenix',make:'Toyota',category:'premium',categoryLabel:'Premium',seats:6,bags:'3 koper sedang',price:1200000,image:'',available:true},
 {id:'fortuner',name:'Fortuner',make:'Toyota',category:'premium',categoryLabel:'Premium',seats:6,bags:'2–3 koper sedang',price:1400000,image:'',available:false},
 {id:'denza',name:'Denza (model konfirmasi)',make:'Denza',category:'luxury',categoryLabel:'Mewah',seats:5,bags:'2 koper sedang',price:1800000,image:'',available:true},
