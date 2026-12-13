@@ -3,26 +3,28 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const fleet=[
-{id:'calya',name:'Calya',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2 koper sedang',price:650000,image:'',available:true},
-{id:'avanza',name:'Avanza',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2–3 koper sedang',price:700000,image:'',available:true},
+{id:'calya',name:'Calya',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:650000,discountPrice:625000,image:'',available:true},
+{id:'avanza',name:'Avanza',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:700000,discountPrice:650000,image:'',available:true},
 {id:'ertiga',name:'Ertiga',make:'Suzuki',year:'Tahun kendaraan: 2022 ke atas',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2–3 koper sedang',price:700000,image:'',available:false},
 {id:'rush',name:'Rush',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2 koper sedang',price:750000,image:'',available:true},
-{id:'xpander',name:'Xpander',make:'Mitsubishi',year:'Tahun kendaraan: 2022 ke atas',category:'premium',categoryLabel:'Premium',seats:6,bags:'2–3 koper sedang',price:800000,image:'',available:true},
+{id:'xpander',name:'Xpander',make:'Mitsubishi',year:'Tahun kendaraan: 2022 ke atas',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:800000,image:'',available:true},
 {id:'reborn',name:'Innova Reborn',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'premium',categoryLabel:'Premium',seats:6,bags:'3 koper sedang',price:950000,discountPrice:825000,image:'',available:true},
 {id:'zenix',name:'Innova Zenix',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'premium',categoryLabel:'Premium',seats:6,bags:'3 koper sedang',price:1200000,image:'',available:true},
 {id:'fortuner',name:'Fortuner',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'premium',categoryLabel:'Premium',seats:6,bags:'2–3 koper sedang',price:1400000,image:'',available:false},
 {id:'denza',name:'Denza (model konfirmasi)',make:'Denza',year:'Tahun kendaraan: 2022 ke atas',category:'luxury',categoryLabel:'Mewah',seats:5,bags:'2 koper sedang',price:1800000,image:'',available:true},
 {id:'alphard',name:'Alphard',make:'Toyota',year:'Tahun kendaraan: 2022 ke atas',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'3 koper sedang',price:2200000,image:'',available:true},
 {id:'lexus-lm',name:'Lexus LM 500',make:'Lexus',year:'Tahun kendaraan: 2022 ke atas',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'2–3 koper sedang',price:3500000,image:'',available:false},
-{id:'hiace-premio',name:'Hiace Premio',make:'Toyota',year:'Tahun kendaraan: 2021 ke atas',category:'minibus',categoryLabel:'Minivan',seats:11,bags:'10–12 tas/koper kabin',price:1300000,discountPrice:1200000,image:'',available:true},
-{id:'hiace-commuter',name:'Hiace Commuter',make:'Toyota',year:'Tahun kendaraan: 2020 ke atas',category:'minibus',categoryLabel:'Minibus',seats:14,bags:'Bagasi terbatas sesuai kursi',price:1100000,discountPrice:900000,image:'',available:true},
-{id:'long-elf',name:'Long Elf',make:'Isuzu',year:'Tahun kendaraan: 2017 ke atas',category:'minibus',categoryLabel:'Minivan',seats:19,bags:'Bagasi luas untuk rombongan',price:1600000,image:'',available:true},
-{id:'medium-bus',name:'Medium Bus Pariwisata',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017 ke atas',category:'bus',categoryLabel:'Bus',seats:25,bags:'Kompartemen bagasi',price:2500000,image:'',available:true},
-{id:'big-bus',name:'Big Bus Pariwisata',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017 ke atas',category:'bus',categoryLabel:'Bus',seats:45,bags:'Bagasi bawah bus',price:4500000,image:'',available:false}
+{id:'hiace-premio',name:'Hiace Premio',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'minibus',categoryLabel:'Minivan',seats:11,bags:'10–12 tas/koper kabin',price:1250000,image:'',available:true},
+{id:'hiace-commuter',name:'Hiace Commuter',make:'Toyota',year:'Tahun kendaraan: 2020+',category:'minibus',categoryLabel:'Minibus',seats:14,bags:'Bagasi terbatas sesuai kursi',price:1100000,discountPrice:975000,image:'',available:true},
+{id:'long-elf',name:'Long Elf',make:'Isuzu',year:'Tahun kendaraan: 2019+',category:'minibus',categoryLabel:'Minivan',seats:19,bags:'Bagasi luas untuk rombongan',price:1300000,image:'',available:true},
+{id:'bus-25',name:'Bus Pariwisata 25 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:25,bags:'Kompartemen bagasi',price:2000000,image:'',available:true},
+{id:'bus-30',name:'Bus Pariwisata 30 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:30,bags:'Kompartemen bagasi',price:2200000,image:'',available:true},
+{id:'bus-35',name:'Bus Pariwisata 35 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:35,bags:'Kompartemen bagasi',price:2500000,image:'',available:true},
+{id:'bus-40',name:'Bus Pariwisata 40 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:40,bags:'Bagasi bawah bus',price:3000000,image:'',available:false}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
-const luggageLabel=s=>{const m=String(s).match(/^(\d+)(?:–(\d+))?/);return m?(m[2]?m[1]+'–'+m[2]:m[1])+' Bags':/terbatas/i.test(s)?'Limited luggage':'Luggage space';};
+const luggageLabel=s=>{const m=String(s).match(/^(\d+)(?:–(\d+))?/);return m?(m[2]?m[1]+'–'+m[2]:m[1])+(String(s).includes('medium')?' Medium Bags':' Bags'):/terbatas/i.test(s)?'Limited luggage':'Luggage space';};
 const list=$('vehicleList'),tabs=$('categoryTabs');
 let activeCategory='all',hasSearched=false,filtered=fleet.slice();
 function render(){
