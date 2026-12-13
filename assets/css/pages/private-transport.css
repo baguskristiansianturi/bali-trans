@@ -871,3 +871,29 @@
   .bt-rental-page .bt-vehicle-discount{top:7px;left:7px;min-width:31px;height:19px;font-size:9px}
   .bt-rental-page .bt-vehicle-price del{font-size:9px}
 }
+
+
+/* Compact red corner ribbons for vehicle highlights. Label content is data-driven. */
+.bt-rental-page .bt-vehicle-ribbon{
+  position:absolute;
+  z-index:3;
+  top:0;
+  left:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:20px;
+  padding:0 9px;
+  border-radius:0 0 8px 0;
+  background:#d94343;
+  color:#fff;
+  font:700 9px/1 Inter,system-ui,sans-serif;
+  letter-spacing:.015em;
+  white-space:nowrap;
+  box-shadow:0 1px 3px rgba(25,35,45,.12);
+}
+.bt-rental-page .bt-vehicle-discount{left:auto;right:8px;top:8px}
+@media(max-width:760px){
+  .bt-rental-page .bt-vehicle-ribbon{min-height:18px;padding:0 7px;font-size:8px}
+  .bt-rental-page .bt-vehicle-discount{left:auto;right:7px;top:7px}
+}
