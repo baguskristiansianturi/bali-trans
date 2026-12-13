@@ -1101,3 +1101,19 @@
 .bt-rental-page .bt-vehicle-price strong{font-size:18px}
 @media(max-width:760px){.bt-rental-page .bt-vehicle-price strong{font-size:15px}}
 @media(max-width:380px){.bt-rental-page .bt-vehicle-price strong{font-size:14px}}
+
+
+/* Consistent red vehicle labels and slightly darker mist-grey specification icons. */
+.bt-rental-page .bt-vehicle-ribbon,
+.bt-rental-page .bt-vehicle-ribbon--pilihanKeluarga,
+.bt-rental-page .bt-vehicle-discount{
+  background:#d94348;
+  color:#fff;
+}
+.bt-rental-page .bt-vehicle-spec i,
+.bt-rental-page .bt-vehicle-spec svg,
+.bt-rental-page .bt-vehicle-spec .icon,
+.bt-rental-page .bt-vehicle-image-placeholder>i{
+  color:#c7d4da;
+  fill:currentColor;
+}
