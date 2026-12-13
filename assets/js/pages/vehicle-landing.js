@@ -18,6 +18,8 @@ const book=document.getElementById('vBookingLink');book.href='./car-rental-booki
 const related=[['avanza','Toyota Avanza','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'],['ertiga','Suzuki Ertiga','https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80'],['rush','Toyota Rush','https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80'],['calya','Toyota Calya','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80']];
 document.getElementById('vRelated').innerHTML=related.filter(x=>x[0]!==id).map(x=>'<a href="'+(x[0]==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+x[0])+'"><img src="'+x[2]+'" alt="'+x[1]+'"><span><small>REGULER</small><b>'+x[1]+'</b><em>Lihat detail <i class="fa-solid fa-arrow-right"></i></em></span></a>').join('');
 const startInput=document.getElementById('vStartDate'),startTimeInput=document.getElementById('vStartTime'),endInput=document.getElementById('vEndDate'),endTimeInput=document.getElementById('vEndTime'),driverInput=document.getElementById('vDriverOption'),availabilityForm=document.getElementById('vAvailabilityForm'),message=document.getElementById('vAvailabilityMessage');
+const driverIcon=document.getElementById('vDriverIcon');
+driverInput.addEventListener('change',()=>{driverIcon.className=driverInput.value==='without_driver'?'fa-solid fa-key':'fa-solid fa-user-tie';});
 const todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
 const today=todayDate();
 startInput.min=today;endInput.min=today;
