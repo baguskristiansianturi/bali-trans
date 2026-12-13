@@ -874,7 +874,7 @@
 
 
 /* Vehicle highlight: fixed to the upper-right corner of the full card, outside the photo. */
-.bt-rental-page .bt-vehicle-copy.has-ribbon{position:relative;padding-top:30px}
+.bt-rental-page .bt-vehicle-copy.has-ribbon{position:relative}
 .bt-rental-page .bt-vehicle-ribbon{
   position:absolute;
   z-index:3;
@@ -896,7 +896,6 @@
 /* Discount remains at the upper-left of the vehicle photo. */
 .bt-rental-page .bt-vehicle-discount{left:8px;right:auto;top:8px}
 @media(max-width:760px){
-  .bt-rental-page .bt-vehicle-copy.has-ribbon{padding-top:27px}
   .bt-rental-page .bt-vehicle-ribbon{min-height:19px;padding:0 8px;font-size:8px}
   .bt-rental-page .bt-vehicle-discount{left:7px;right:auto;top:7px}
 }
