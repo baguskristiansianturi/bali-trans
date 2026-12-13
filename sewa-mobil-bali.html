@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-9">
+<link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-9">
 <link rel="stylesheet" href="./assets/css/global-shell.css">
 </head>
 <body class="bt-use-home-header bt-rental-page-shell">
@@ -87,11 +87,45 @@
     <h3 class="bt-zone-section-title">Peta Area Layanan Bali</h3>
     <p class="bt-zone-intro">Kami melayani penjemputan, pengantaran, dan tour ke seluruh wilayah Bali. Peta ini menunjukkan lokasi BDM Trans di Denpasar, area penjemputan reguler, serta beberapa destinasi utama di Bali.</p>
     <div class="bt-zone-map-card">
-      <div id="btBaliServiceMap" class="bt-bali-live-map" role="application" aria-label="Peta interaktif Bali dengan lokasi BDM Trans dan zona layanan"></div>
+      <div class="bt-bali-illustration" role="img" aria-label="Ilustrasi Pulau Bali dengan zona reguler berwarna hijau, area di luar zona reguler berwarna merah, lokasi BDM Trans di Denpasar, dan destinasi utama">
+        <svg class="bt-bali-svg" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="btSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f9fc"/><stop offset="1" stop-color="#e8f2f7"/></linearGradient>
+            <linearGradient id="btIsland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5e9dc"/><stop offset="1" stop-color="#d5dfd0"/></linearGradient>
+            <filter id="btPinShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#17344a" flood-opacity=".2"/></filter>
+            <clipPath id="btBaliClip"><path d="M76 190 L99 173 119 166 137 151 166 145 184 129 213 133 237 119 262 126 287 112 311 119 338 105 361 115 388 101 416 111 441 100 464 111 491 104 516 116 541 113 565 126 591 127 615 142 638 151 661 170 680 185 672 204 650 214 633 234 607 244 587 260 563 270 541 286 517 287 496 301 469 301 447 314 421 309 396 324 372 316 348 329 325 316 301 325 277 311 251 317 228 301 205 300 184 280 163 276 145 257 124 250 108 229 88 218 Z"/></clipPath>
+          </defs>
+          <rect width="760" height="390" rx="16" fill="url(#btSea)"/>
+          <g fill="#b5c9d4" opacity=".6" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="2"><text x="28" y="34">LAUT BALI</text><text x="585" y="365">SAMUDRA HINDIA</text></g>
+          <path d="M76 190 L99 173 119 166 137 151 166 145 184 129 213 133 237 119 262 126 287 112 311 119 338 105 361 115 388 101 416 111 441 100 464 111 491 104 516 116 541 113 565 126 591 127 615 142 638 151 661 170 680 185 672 204 650 214 633 234 607 244 587 260 563 270 541 286 517 287 496 301 469 301 447 314 421 309 396 324 372 316 348 329 325 316 301 325 277 311 251 317 228 301 205 300 184 280 163 276 145 257 124 250 108 229 88 218 Z" fill="url(#btIsland)" stroke="#a5b7a8" stroke-width="2.5"/>
+          <g clip-path="url(#btBaliClip)">
+            <path d="M350 205 L405 177 465 178 516 190 560 214 582 246 558 285 500 304 441 307 388 286 354 250 Z" fill="#72b987" fill-opacity=".88" stroke="#39895b" stroke-width="2"/>
+            <path d="M105 170 L160 145 209 132 258 127 303 117 338 105 365 116 337 151 293 172 245 188 198 198 147 193 Z" fill="#e58a81" fill-opacity=".9" stroke="#bf5b54" stroke-width="1.5"/>
+            <path d="M145 257 L183 280 228 301 277 311 325 316 348 329 396 324 421 309 447 314 469 301 496 301 517 287 541 286 563 270 587 260 607 244 633 234 650 214 672 204 680 240 630 280 565 318 495 337 420 350 340 346 260 330 190 301 140 270 Z" fill="#e58a81" fill-opacity=".76" stroke="#bf5b54" stroke-width="1.5"/>
+            <path d="M95 205 Q220 180 335 206 T620 215" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+          </g>
+          <g font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#39576a">
+            <text x="102" y="105">BALI BARAT</text><text x="510" y="83">BALI TIMUR</text><text x="333" y="370" font-size="13" letter-spacing="3" fill="#78909d">PULAU BALI</text>
+          </g>
+          <g filter="url(#btPinShadow)" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">
+            <g transform="translate(467 239)"><circle r="11" fill="#fff" stroke="#23814f" stroke-width="4"/><circle r="4" fill="#23814f"/><path d="M0 13 L-5 23 L5 23 Z" fill="#23814f"/><rect x="15" y="-15" width="113" height="25" rx="7" fill="#fff"/><text x="23" y="2" fill="#24543a">Denpasar</text></g>
+            <g transform="translate(400 220)"><circle r="5" fill="#fff" stroke="#328454" stroke-width="3"/><text x="-52" y="-10" fill="#315d45">Seminyak</text></g>
+            <g transform="translate(421 236)"><circle r="5" fill="#fff" stroke="#328454" stroke-width="3"/><text x="-8" y="20" fill="#315d45">Kuta</text></g>
+            <g transform="translate(503 250)"><circle r="5" fill="#fff" stroke="#328454" stroke-width="3"/><text x="9" y="4" fill="#315d45">Sanur</text></g>
+            <g transform="translate(432 275)"><circle r="5" fill="#fff" stroke="#328454" stroke-width="3"/><text x="-52" y="18" fill="#315d45">Jimbaran</text></g>
+            <g transform="translate(505 286)"><circle r="5" fill="#fff" stroke="#328454" stroke-width="3"/><text x="8" y="17" fill="#315d45">Nusa Dua</text></g>
+            <g transform="translate(359 199)"><circle r="5" fill="#fff" stroke="#c6534e" stroke-width="3"/><text x="-48" y="-11" fill="#a94c47">Canggu</text></g>
+            <g transform="translate(378 305)"><circle r="5" fill="#fff" stroke="#c6534e" stroke-width="3"/><text x="-58" y="20" fill="#a94c47">Uluwatu</text></g>
+            <g transform="translate(470 155)"><circle r="4" fill="#fff" stroke="#8299a8" stroke-width="2"/><text x="8" y="4" fill="#587184">Ubud</text></g>
+            <g transform="translate(548 120)"><circle r="4" fill="#fff" stroke="#8299a8" stroke-width="2"/><text x="8" y="4" fill="#587184">Kintamani</text></g>
+            <g transform="translate(252 145)"><circle r="4" fill="#fff" stroke="#8299a8" stroke-width="2"/><text x="-37" y="-10" fill="#587184">Lovina</text></g>
+          </g>
+        </svg>
+      </div>
       <div class="bt-zone-legend">
         <span><i class="bt-zone-dot bt-zone-dot-regular"></i><strong>Zona Reguler · Harga normal</strong></span>
         <span><i class="bt-zone-dot bt-zone-dot-extra"></i><strong>Di luar zona reguler · Biaya tambahan</strong></span>
-        <span><i class="bt-zone-dot bt-zone-dot-office"></i><strong>Lokasi BDM Trans</strong></span>
+        <span><i class="bt-zone-dot bt-zone-dot-office"></i><strong>Lokasi BDM Trans · Denpasar</strong></span>
         <span><i class="bt-zone-dot bt-zone-dot-landmark"></i><strong>Destinasi / area terkenal</strong></span>
       </div>
     </div>
@@ -105,7 +139,7 @@
         <p>Canggu, Pecatu, Uluwatu, serta wilayah lain di luar zona hijau. Biaya tambahan berlaku dan akan diinformasikan sebelum pemesanan dikonfirmasi.</p>
       </div>
     </div>
-    <p class="bt-zone-disclaimer">Peta menggunakan peta jalan OpenStreetMap. Area berwarna merupakan panduan zona layanan, bukan batas administratif. Titik lokasi BDM Trans menunjukkan area Denpasar, bukan alamat kantor secara detail. Biaya akhir mengikuti alamat penjemputan dan dikonfirmasi sebelum perjalanan.</p>
+    <p class="bt-zone-disclaimer">Ilustrasi ini merupakan panduan visual zona layanan, bukan batas administratif yang presisi. Titik BDM Trans menunjukkan area Denpasar, bukan alamat kantor secara detail. Biaya akhir mengikuti alamat penjemputan dan dikonfirmasi sebelum perjalanan.</p>
     <div class="bt-zone-hours">
       <h3 class="bt-zone-section-title">Jam Operasional Driver</h3>
       <div class="bt-zone-hours-row"><i class="fa-regular fa-clock"></i><div><strong>Setiap hari · 06.30–23.00 WITA</strong><span>Durasi sewa hingga 12 jam per hari. Penggunaan di luar jam operasional perlu dikonfirmasi terlebih dahulu.</span></div></div>
@@ -150,56 +184,7 @@
 </section>
 
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-<script>
-(function(){
-  function initBaliServiceMap(){
-    var el=document.getElementById('btBaliServiceMap');
-    if(!el||!window.L||el.dataset.ready)return;
-    el.dataset.ready='1';
-    var map=L.map(el,{scrollWheelZoom:false,zoomControl:true,preferCanvas:true});
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      maxZoom:18,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(map);
-    var greenStyle={color:'#328454',weight:2,opacity:.9,fillColor:'#62b879',fillOpacity:.22};
-    var redStyle={color:'#c6534e',weight:2,opacity:.95,fillColor:'#df716b',fillOpacity:.27,dashArray:'5 5'};
-    var regular=[
-      [-8.755,115.135],[-8.708,115.135],[-8.686,115.158],[-8.674,115.191],
-      [-8.671,115.235],[-8.689,115.275],[-8.731,115.294],[-8.779,115.282],
-      [-8.817,115.245],[-8.817,115.192],[-8.791,115.153]
-    ];
-    L.polygon(regular,greenStyle).addTo(map).bindPopup('<strong>Zona Reguler</strong><br>Penjemputan dengan harga normal di area yang ditandai hijau.');
-    L.circle([-8.650,115.137],{radius:1900,...redStyle}).addTo(map).bindPopup('<strong>Canggu</strong><br>Di luar zona reguler · Biaya tambahan berlaku.');
-    L.polygon([[-8.785,115.085],[-8.815,115.075],[-8.865,115.085],[-8.895,115.13],[-8.87,115.19],[-8.825,115.17]],redStyle).addTo(map).bindPopup('<strong>Pecatu &amp; Uluwatu</strong><br>Di luar zona reguler · Biaya tambahan berlaku.');
-    function pin(lat,lng,label,kind,detail){
-      var cls=kind==='office'?'bt-map-pin-office':kind==='extra'?'bt-map-pin-extra':'bt-map-pin-landmark';
-      var html='<span class="bt-map-pin '+cls+'"><i></i></span>';
-      var icon=L.divIcon({className:'bt-map-pin-wrap',html:html,iconSize:[22,30],iconAnchor:[11,27],popupAnchor:[0,-25]});
-      var marker=L.marker([lat,lng],{icon:icon}).addTo(map);
-      marker.bindPopup('<strong>'+label+'</strong><br>'+detail);
-      return marker;
-    }
-    pin(-8.6705,115.2126,'BDM Trans · Denpasar','office','Lokasi kami di area Denpasar.');
-    pin(-8.6913,115.1687,'Seminyak','regular','Zona reguler · Harga normal.');
-    pin(-8.723,115.175,'Kuta','regular','Zona reguler · Harga normal.');
-    pin(-8.693,115.263,'Sanur','regular','Zona reguler · Harga normal.');
-    pin(-8.790,115.160,'Jimbaran','regular','Zona reguler · Harga normal.');
-    pin(-8.800,115.230,'Nusa Dua','regular','Zona reguler · Harga normal.');
-    pin(-8.650,115.137,'Canggu','extra','Di luar zona reguler · Biaya tambahan berlaku.');
-    pin(-8.829,115.084,'Pecatu / Uluwatu','extra','Di luar zona reguler · Biaya tambahan berlaku.');
-    pin(-8.506,115.262,'Ubud','landmark','Destinasi populer di Bali.');
-    pin(-8.241,115.375,'Kintamani','landmark','Destinasi populer di Bali.');
-    pin(-8.113,115.089,'Lovina','landmark','Destinasi populer di Bali.');
-    pin(-8.545,115.507,'Padang Bai','landmark','Destinasi populer di Bali.');
-    map.fitBounds([[-8.91,114.42],[-8.05,115.76]],{padding:[12,12]});
-    setTimeout(function(){map.invalidateSize();},250);
-    window.addEventListener('resize',function(){map.invalidateSize();});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBaliServiceMap);
-  else initBaliServiceMap();
-})();
-</script>
+
 <script src="./assets/js/pages/private-transport-form.js?v=20261213-4"></script>
 <script src="./assets/js/locale.js?v=20261029-6"></script>
 <script src="./assets/js/global-shell.js?v=20261212-2" defer></script>
