@@ -68,6 +68,26 @@ async function checkRoute(label, query, expectedHeading) {
 }
 
 try {
+  await page.goto('http://127.0.0.1:4173/sewa-mobil-bali.html', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.bt-site-header[data-ready="true"]');
+  for (const width of [360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.waitForTimeout(100);
+    const audit = await page.evaluate(() => {
+      const viewport = document.documentElement.clientWidth;
+      const offenders = [...document.querySelectorAll('body *')].map(el => {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        return {tag:el.tagName,cls:typeof el.className==='string'?el.className:'',id:el.id,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,overflowX:cs.overflowX};
+      }).filter(x => x.width && (x.left < -1 || x.right > viewport + 1 || x.scrollWidth > x.clientWidth + 2));
+      return {viewport,documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,offenders:offenders.slice(0,25)};
+    });
+    console.log('RENTAL RESPONSIVE AUDIT '+JSON.stringify({width,...audit}));
+    if (audit.documentWidth > width + 2) throw new Error('Sewa Mobil Bali horizontal overflow at '+width+'px: '+JSON.stringify(audit.offenders.slice(0,8)));
+  }
+  console.log('PASS sewa-mobil-bali responsive viewport audit at 360/390/430px');
+  await page.setViewportSize({width:360,height:800});
+
   await page.goto('http://127.0.0.1:4173/car-rental-booking.html?vehicleName=Toyota%20Avanza&category=MPV&seats=6&price=450000&passengers=3', { waitUntil: 'domcontentloaded' });
   const bookingStartDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
   const bookingEndDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 5); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
