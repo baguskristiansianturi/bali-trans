@@ -671,3 +671,12 @@
  .bt-rental-fleet .bt-selection-cta{min-height:35px;padding:0 10px;font-size:10px}
  .bt-rental-fleet .bt-selection-actions #clearSelection{width:29px;height:29px}
 }
+
+/* Vehicle detail link: visible, consistent action on every fleet card. */
+.bt-rental-page .bt-vehicle-card{border:1px solid #d8e2e9}
+.bt-rental-page .bt-vehicle-detail{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:32px;padding:0 12px;border:1px solid #087fbd;border-radius:7px;background:#fff;color:#087fbd;text-decoration:none;font-size:10px;font-weight:750;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+.bt-rental-page .bt-vehicle-detail i{font-size:9px}
+.bt-rental-page .bt-vehicle-detail:hover{background:#087fbd;color:#fff}
+.bt-rental-page .bt-vehicle-detail:focus-visible{outline:2px solid #79bfe0;outline-offset:3px}
+@media(max-width:760px){.bt-rental-page .bt-vehicle-detail{min-height:29px;padding:0 9px;font-size:9px;gap:5px}}
+@media(max-width:380px){.bt-rental-page .bt-vehicle-detail{min-height:27px;padding:0 7px;font-size:8px}}
