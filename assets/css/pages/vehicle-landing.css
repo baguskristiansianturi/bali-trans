@@ -119,3 +119,11 @@
  .bt-v-filter-actions .bt-v-driver-choice{padding-inline:5px}
  .bt-v-filter-actions button{font-size:9px}
 }
+
+/* Calya hero spacing: lower the heading and give the filter more breathing room. */
+.bt-vehicle-landing .bt-rental-hero-copy{padding-top:clamp(68px,7vw,88px);padding-bottom:clamp(44px,5vw,60px)}
+.bt-vehicle-landing .bt-v-availability-search{margin-top:28px}
+@media(max-width:760px){
+ .bt-vehicle-landing .bt-rental-hero-copy{margin-top:64px;padding:0 0 30px}
+ .bt-vehicle-landing .bt-v-availability-search{margin-top:30px}
+}
