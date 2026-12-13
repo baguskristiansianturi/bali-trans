@@ -127,22 +127,3 @@
  .bt-vehicle-landing .bt-rental-hero-copy{margin-top:64px;padding:0 0 30px}
  .bt-vehicle-landing .bt-v-availability-search{margin-top:30px}
 }
-
-/* Compact 10-day availability glance below the Calya filter. */
-.bt-vehicle-landing .bt-v-availability-preview{width:min(760px,100%);margin:12px 0 0;padding:10px 12px;border:1px solid #ffffff80;border-radius:12px;background:#ffffffed;box-shadow:0 5px 18px #102f5012}
-.bt-v-preview-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.bt-v-preview-day{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:4px 5px;border:1px solid #e5ebef;border-radius:8px;background:#fff;color:#385467}
-.bt-v-preview-day span{display:grid;gap:1px;text-align:left}
-.bt-v-preview-day small{color:#8a9aa4;font-size:8px;line-height:1.1}
-.bt-v-preview-day b{color:#304d60;font-size:11px;line-height:1.1}
-.bt-v-preview-day.is-unavailable{border-color:#f0d8d6;background:#fff8f7;position:relative}
-.bt-v-preview-day.is-unavailable:after{content:'×';margin-left:2px;color:#d94343;font-size:16px;font-weight:800;line-height:1}
-.bt-v-availability-preview.is-hidden{display:none}
-@media(max-width:760px){
- .bt-vehicle-landing .bt-v-availability-preview{margin-top:11px;padding:9px;border-radius:10px}
- .bt-v-preview-days{gap:5px}
- .bt-v-preview-day{min-height:32px;gap:4px;padding:4px 2px;border-radius:7px}
- .bt-v-preview-day small{font-size:7px}
- .bt-v-preview-day b{font-size:10px}
- .bt-v-preview-day i{font-size:10px}
-}

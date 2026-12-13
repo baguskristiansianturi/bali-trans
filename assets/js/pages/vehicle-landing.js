@@ -27,24 +27,6 @@ startInput.min=today;endInput.min=today;
 startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<startInput.value){endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;}hideAvailabilityPreview();});
 endInput.addEventListener('change',()=>{endTimeInput.disabled=!endInput.value;if(!endInput.value)endTimeInput.value='';endTimeInput.setCustomValidity('');hideAvailabilityPreview();});
 
-const preview=document.getElementById('vAvailabilityPreview'),previewDays=document.getElementById('vAvailabilityDays');
-const dayNames=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
-const monthShort=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const previewToday=new Date();previewToday.setHours(0,0,0,0);
-const previewDateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function renderAvailabilityPreview(){
- const days=[];
- for(let i=0;i<10;i++){
-  const d=new Date(previewToday);d.setDate(d.getDate()+i);
-  const unavailable=[0,6].includes(d.getDay())&&[2,3].includes(Math.floor(d.getDate()/7));
-  days.push('<div class="bt-v-preview-day '+(unavailable?'is-unavailable':'is-available')+'" aria-label="'+dayNames[d.getDay()]+' '+d.getDate()+' '+monthShort[d.getMonth()]+(unavailable?', tidak tersedia':', tersedia')+'"><span><small>'+dayNames[d.getDay()]+'</small><b>'+d.getDate()+' '+monthShort[d.getMonth()]+'</b></span></div>');
- }
- previewDays.innerHTML=days.join('');
-}
-function hideAvailabilityPreview(){preview.classList.add('is-hidden');}
-renderAvailabilityPreview();
-[startInput,startTimeInput,endInput,endTimeInput,driverInput].forEach(input=>input.addEventListener('change',hideAvailabilityPreview));
-
 availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!startTimeInput.value||!endInput.value||!endTimeInput.value||!driverInput.value)return;
 const startDateTime=startInput.value+'T'+startTimeInput.value,endDateTime=endInput.value+'T'+endTimeInput.value;
 if(endDateTime<=startDateTime){endTimeInput.setCustomValidity('Tanggal dan jam selesai harus setelah waktu mulai.');endTimeInput.reportValidity();return;}
