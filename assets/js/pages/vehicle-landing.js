@@ -10,13 +10,13 @@ rush:{name:'Toyota Rush',category:'REGULER',intro:'SUV keluarga untuk perjalanan
 const car=cars[id]||cars.calya;
 document.title='Sewa '+car.name+' di Bali | Bali Trans';
 const meta=document.querySelector('meta[name="description"]');if(meta)meta.content='Sewa '+car.name+' di Bali bersama Bali Trans. Lihat informasi kendaraan, pilih tanggal perjalanan, dan kirim permintaan pemesanan.';
-const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://baguskristiansianturi.github.io/bali-trans/detail-mobil-bali.html?vehicle='+encodeURIComponent(id);
+const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://baguskristiansianturi.github.io/bali-trans/'+(id==='calya'?'sewa-mobil-calya-bali.html':'detail-mobil-bali.html?vehicle='+encodeURIComponent(id));
 const put=(key,value)=>{const el=document.getElementById(key);if(el)el.textContent=value;};
 put('vHeroTitle','Sewa '+car.name+' di Bali');put('vHeroIntro',car.intro);put('vSubheading',car.heading);put('vLongDescription',car.description);
 const front=document.getElementById('vPhotoFront');front.src=car.photo;front.alt='Tampilan kendaraan '+car.name;
 const book=document.getElementById('vBookingLink');book.href='./car-rental-booking.html?vehicle='+encodeURIComponent(id);
 const related=[['avanza','Toyota Avanza','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'],['ertiga','Suzuki Ertiga','https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80'],['rush','Toyota Rush','https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80'],['calya','Toyota Calya','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80']];
-document.getElementById('vRelated').innerHTML=related.filter(x=>x[0]!==id).map(x=>'<a href="./detail-mobil-bali.html?vehicle='+x[0]+'"><img src="'+x[2]+'" alt="'+x[1]+'"><span><small>REGULER</small><b>'+x[1]+'</b><em>Lihat detail <i class="fa-solid fa-arrow-right"></i></em></span></a>').join('');
+document.getElementById('vRelated').innerHTML=related.filter(x=>x[0]!==id).map(x=>'<a href="'+(x[0]==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+x[0])+'"><img src="'+x[2]+'" alt="'+x[1]+'"><span><small>REGULER</small><b>'+x[1]+'</b><em>Lihat detail <i class="fa-solid fa-arrow-right"></i></em></span></a>').join('');
 const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 let shown=new Date();shown.setDate(1);
 const busyDemo=[1,2,3];
