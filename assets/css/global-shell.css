@@ -237,3 +237,43 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
   .bt-home-site-header .bt-mobile-toggle{flex:0 0 32px}
 }
 
+/* Rental-page mobile header alignment: keep the entire header box inside the viewport. */
+@media(max-width:767px){
+  body.bt-rental-page-shell{margin:0!important;padding:0!important}
+  body.bt-rental-page-shell>.bt-home-site-header{
+    position:absolute!important;
+    inset:0 0 auto 0!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+    box-sizing:border-box!important;
+  }
+  body.bt-rental-page-shell>.bt-home-site-header,
+  body.bt-rental-page-shell>.bt-home-site-header *,
+  body.bt-rental-page-shell>.bt-home-site-header *::before,
+  body.bt-rental-page-shell>.bt-home-site-header *::after{box-sizing:border-box}
+  body.bt-rental-page-shell>.bt-home-site-header>.bt-shell{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0 auto!important;
+    padding:0 12px!important;
+  }
+  body.bt-rental-page-shell>.bt-home-site-header>.bt-shell>.bt-header-row{
+    display:flex!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+  }
+  body.bt-rental-page-shell .bt-home-brand{flex:0 1 auto!important;min-width:0!important;margin:0!important}
+  body.bt-rental-page-shell .bt-home-header-actions{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0 0 0 auto!important}
+  body.bt-rental-page-shell .bt-home-nav{display:none!important}
+}
+
