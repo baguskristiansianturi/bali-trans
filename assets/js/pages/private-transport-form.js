@@ -14,8 +14,8 @@ const fleet=[
 {id:'denza',name:'Denza (model konfirmasi)',make:'Denza',category:'luxury',categoryLabel:'Mewah',seats:5,bags:'2 koper sedang',price:1800000,image:'',available:true},
 {id:'alphard',name:'Alphard',make:'Toyota',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'3 koper sedang',price:2200000,image:'',available:true},
 {id:'lexus-lm',name:'Lexus LM 500',make:'Lexus',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'2–3 koper sedang',price:3500000,image:'',available:false},
-{id:'hiace-premio',name:'Hiace Premio',make:'Toyota',category:'minibus',categoryLabel:'Minivan',seats:11,bags:'10–12 tas/koper kabin',price:1300000,image:'',available:true},
-{id:'hiace-commuter',name:'Hiace Commuter',make:'Toyota',category:'minibus',categoryLabel:'Minibus',seats:14,bags:'Bagasi terbatas sesuai kursi',price:1100000,image:'',available:true},
+{id:'hiace-premio',name:'Hiace Premio',make:'Toyota',category:'minibus',categoryLabel:'Minivan',seats:11,bags:'10–12 tas/koper kabin',price:1200000,image:'',available:true},
+{id:'hiace-commuter',name:'Hiace Commuter',make:'Toyota',category:'minibus',categoryLabel:'Minibus',seats:14,bags:'Bagasi terbatas sesuai kursi',price:900000,image:'',available:true},
 {id:'long-elf',name:'Long Elf',make:'Isuzu',category:'minibus',categoryLabel:'Minivan',seats:19,bags:'Bagasi luas untuk rombongan',price:1600000,image:'',available:true},
 {id:'medium-bus',name:'Medium Bus Pariwisata',make:'Bus Pariwisata',category:'bus',categoryLabel:'Bus',seats:25,bags:'Kompartemen bagasi',price:2500000,image:'',available:true},
 {id:'big-bus',name:'Big Bus Pariwisata',make:'Bus Pariwisata',category:'bus',categoryLabel:'Bus',seats:45,bags:'Bagasi bawah bus',price:4500000,image:'',available:false}
