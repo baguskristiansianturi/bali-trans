@@ -1073,3 +1073,18 @@
   color:#DCE5E9;
   fill:currentColor;
 }
+
+
+/* Vehicle price hierarchy: emphasize the amount, soften the currency label. */
+.bt-rental-page .bt-vehicle-price strong{
+  color:#102f50;
+  font-weight:600;
+}
+.bt-rental-page .bt-vehicle-price .bt-price-currency{
+  color:#8b969e;
+  font-weight:400;
+}
+.bt-rental-page .bt-vehicle-price .bt-price-amount{
+  color:#102f50;
+  font-weight:600;
+}
