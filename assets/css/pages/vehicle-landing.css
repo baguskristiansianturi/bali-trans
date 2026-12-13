@@ -176,3 +176,47 @@
 @media(max-width:380px){
  .bt-vehicle-landing .bt-rental-rate-section{width:calc(100% - 20px)}
 }
+
+
+/* Calya pricing correction: remove only the daily-price card frame; preserve the two details cards. */
+.bt-vehicle-landing .bt-rental-rate-card:not(.bt-rental-rate-main){
+  border:1px solid #e3e9ed;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 4px 16px #102f5008;
+}
+.bt-vehicle-landing .bt-rental-rate-main{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"label price" "duration period";
+  align-items:center;
+  justify-content:initial;
+  gap:3px 14px;
+  padding:14px 0;
+  text-align:left;
+}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong{grid-area:label}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>.bt-rental-rate-duration{grid-area:duration}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>b{
+  grid-area:price;
+  justify-self:end;
+  margin:0;
+  text-align:right;
+}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>.bt-rental-rate-period{
+  grid-area:period;
+  justify-self:end;
+  text-align:right;
+}
+@media(max-width:760px){
+  .bt-vehicle-landing .bt-rental-rate-card:not(.bt-rental-rate-main){border-radius:11px}
+  .bt-vehicle-landing .bt-rental-rate-main{padding:16px 15px;border:0;border-radius:0}
+  .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option{padding:12px 0 14px;gap:3px 10px}
+  .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>b{font-size:22px}
+}
