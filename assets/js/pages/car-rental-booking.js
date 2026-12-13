@@ -52,7 +52,7 @@ pickupDate.value=params.get('start')||params.get('pickupDate')||'';
 returnDate.value=params.get('end')||params.get('returnDate')||'';
 $('pickupLocation').value=params.get('location')||'';
 pickupTime.value=params.get('start_time')||pickupTime.value||'09:00';
-if(!returnTime.value)returnTime.value='09:00';
+returnTime.value=params.get('return_time')||returnTime.value||'09:00';
 pickupDate.addEventListener('change',()=>{returnDate.min=pickupDate.value||today();if(returnDate.value&&returnDate.value<pickupDate.value)returnDate.value='';checkAvailability();updateSummary();});
 returnDate.addEventListener('change',()=>{checkAvailability();updateSummary();});
 function checkAvailability(){
@@ -132,7 +132,7 @@ $('continuePayment').addEventListener('click',()=>{
  const payload={
   service:'car-rental',vehicle:{name:vehicle.name,category:vehicle.category,seats:vehicle.seats,pricePerDay:vehicle.price},
   pickup:{date:pickupDate.value,time:pickupTime.value,location:$('pickupLocation').value.trim()},
-  return:{date:returnDate.value,time:returnTime.value},durationDays:booking.duration.days,
+  return:{date:returnDate.value,time:returnTime.value},driverOption:params.get('driver_option')||'',durationDays:booking.duration.days,
   customer:{name:$('customerName').value.trim(),email:$('customerEmail').value.trim(),whatsapp:$('customerPhone').value.trim()},
   paymentMethod:selected,total:booking.total,currency:'IDR',termsAccepted:true,
   status:'frontend-preview-not-submitted'

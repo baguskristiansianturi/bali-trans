@@ -91,3 +91,31 @@
 .bt-v-availability-form input:focus,.bt-v-availability-form select:focus{outline:2px solid #d8edf7;border-color:#7db9d6}
 .bt-v-availability-form button{display:flex;align-items:center;justify-content:center;gap:9px;height:43px;margin-top:3px;border:0;border-radius:8px;background:#087fbd;color:#fff;font-size:11px;font-weight:750;cursor:pointer}
 .bt-v-availability-note{margin:12px 0 0;padding-top:10px;border-top:1px solid #edf0f2;color:#7a8d99;font-size:10px;line-height:1.6}
+
+/* Calya availability filter: paired date/time fields and clear service selection */
+.bt-vehicle-landing .bt-v-availability-search{display:grid;grid-template-columns:1fr;gap:9px;width:min(760px,100%);border-radius:18px}
+.bt-v-date-time-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.bt-v-date-time-grid label{border-right:1px solid #e5edf4}
+.bt-v-date-time-grid label:last-child{border-right:0}
+.bt-v-filter-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+.bt-v-filter-actions .bt-v-driver-choice{min-height:42px;padding:5px 12px;border:1px solid #e1e7eb;border-radius:10px;background:#f1f3f5;color:#60717d}
+.bt-v-filter-actions .bt-v-driver-choice select{font-weight:650;color:#405563}
+.bt-v-filter-actions .bt-v-driver-choice select:invalid{color:#60717d}
+.bt-v-filter-actions button{height:42px;padding-inline:20px;border-radius:10px}
+@media(max-width:760px){
+ .bt-vehicle-landing .bt-v-availability-search{grid-template-columns:1fr;gap:9px;margin-top:22px;padding:9px;border-radius:14px}
+ .bt-v-date-time-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 7px}
+ .bt-v-date-time-grid label{min-height:46px;padding:5px 6px;border:0;border-bottom:1px solid #e7eef4}
+ .bt-v-date-time-grid label:nth-child(2n){border-left:1px solid #e7eef4}
+ .bt-v-date-time-grid label>i{flex-basis:14px;width:14px}
+ .bt-v-date-time-grid input{font-size:10px}
+ .bt-v-filter-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:7px}
+ .bt-v-filter-actions .bt-v-driver-choice{min-height:39px;padding:4px 7px;gap:5px;border-radius:9px;background:#f0f2f4}
+ .bt-v-filter-actions .bt-v-driver-choice select{font-size:10px}
+ .bt-v-filter-actions button{height:39px;padding-inline:7px;font-size:10px}
+}
+@media(max-width:380px){
+ .bt-v-filter-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+ .bt-v-filter-actions .bt-v-driver-choice{padding-inline:5px}
+ .bt-v-filter-actions button{font-size:9px}
+}

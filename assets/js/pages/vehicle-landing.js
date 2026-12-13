@@ -17,14 +17,19 @@ const front=document.getElementById('vPhotoFront');front.src=car.photo;front.alt
 const book=document.getElementById('vBookingLink');book.href='./car-rental-booking.html?vehicle='+encodeURIComponent(id);
 const related=[['avanza','Toyota Avanza','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'],['ertiga','Suzuki Ertiga','https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80'],['rush','Toyota Rush','https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80'],['calya','Toyota Calya','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80']];
 document.getElementById('vRelated').innerHTML=related.filter(x=>x[0]!==id).map(x=>'<a href="'+(x[0]==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+x[0])+'"><img src="'+x[2]+'" alt="'+x[1]+'"><span><small>REGULER</small><b>'+x[1]+'</b><em>Lihat detail <i class="fa-solid fa-arrow-right"></i></em></span></a>').join('');
-const startInput=document.getElementById('vStartDate'),startTimeInput=document.getElementById('vStartTime'),endInput=document.getElementById('vEndDate'),driverInput=document.getElementById('vDriverOption'),availabilityForm=document.getElementById('vAvailabilityForm'),message=document.getElementById('vAvailabilityMessage');
+const startInput=document.getElementById('vStartDate'),startTimeInput=document.getElementById('vStartTime'),endInput=document.getElementById('vEndDate'),endTimeInput=document.getElementById('vEndTime'),driverInput=document.getElementById('vDriverOption'),availabilityForm=document.getElementById('vAvailabilityForm'),message=document.getElementById('vAvailabilityMessage');
 const todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
-const today=todayDate();startInput.min=today;endInput.min=today;\n[startInput,endInput].forEach(input=>input.addEventListener('blur',()=>{if(!input.value)input.type='text';}));
-startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<=startInput.value)endInput.value='';});
-availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!startTimeInput.value||!endInput.value||!driverInput.value)return;if(endInput.value<=startInput.value){message.textContent='Tanggal selesai harus setelah tanggal mulai.';return;}
-const params=new URLSearchParams({vehicle:id,start:startInput.value,start_time:startTimeInput.value,end:endInput.value,driver_option:driverInput.value});
+const today=todayDate();
+startInput.min=today;endInput.min=today;
+[startInput,endInput].forEach(input=>input.addEventListener('blur',()=>{if(!input.value)input.type='text';}));
+startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<startInput.value){endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;}});
+endInput.addEventListener('change',()=>{endTimeInput.disabled=!endInput.value;if(!endInput.value)endTimeInput.value='';});
+availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!startTimeInput.value||!endInput.value||!endTimeInput.value||!driverInput.value)return;
+const startDateTime=startInput.value+'T'+startTimeInput.value,endDateTime=endInput.value+'T'+endTimeInput.value;
+if(endDateTime<=startDateTime){message.textContent='Tanggal dan jam selesai harus setelah waktu mulai.';return;}
+const params=new URLSearchParams({vehicle:id,start:startInput.value,start_time:startTimeInput.value,end:endInput.value,return_time:endTimeInput.value,driver_option:driverInput.value});
 book.href='./car-rental-booking.html?'+params.toString();
-message.innerHTML='<i class="fa-solid fa-circle-info"></i> Tanggal dan jam keberangkatan serta pilihan layanan sudah dicatat. Lanjutkan pemesanan untuk mengirim detail perjalanan dan meminta konfirmasi ketersediaan dari tim Bali Trans.';
+message.innerHTML='<i class="fa-solid fa-circle-info"></i> Tanggal dan jam mulai serta selesai, termasuk pilihan layanan, sudah dicatat. Lanjutkan pemesanan untuk mengirim detail perjalanan dan meminta konfirmasi ketersediaan dari tim Bali Trans.';
 book.scrollIntoView({behavior:'smooth',block:'center'});
 });
 })();
