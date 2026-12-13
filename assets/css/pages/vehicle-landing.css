@@ -1,5 +1,5 @@
 .bt-vehicle-landing{--v-ink:#102f50;--v-muted:#687e8e;--v-line:#e3e9ed}
-.bt-v-overview{display:grid;grid-template-columns:minmax(290px,.88fr) minmax(0,1.12fr);gap:clamp(25px,4vw,54px);padding-block:35px 25px}
+.bt-v-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-block:35px 25px}
 .bt-v-calendar-panel{padding:20px;border:1px solid var(--v-line);border-radius:14px;background:#fff;box-shadow:0 5px 20px #102f5008}
 .bt-v-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
 .bt-v-kicker{display:block;margin-bottom:8px;color:#718697;font-size:9px;font-weight:800;letter-spacing:.12em}
@@ -66,9 +66,9 @@
 .bt-v-related-grid b{color:#29485d;font-size:13px}
 .bt-v-related-grid em{display:flex;align-items:center;gap:7px;color:#6b8291;font-size:9px;font-style:normal}
 @media(max-width:760px){
- .bt-v-overview{grid-template-columns:1fr;gap:22px;padding-block:22px 15px}
+ .bt-v-overview{grid-template-columns:1fr;gap:0;padding-block:22px 15px}
  .bt-v-calendar-panel{padding:15px;border-radius:11px}
- .bt-v-section-head h2,.bt-v-intro-copy h2,.bt-v-gallery-copy h2,.bt-v-info-main h2,.bt-v-faq h2{font-size:21px}
+ .bt-v-intro-copy h2,.bt-v-gallery-copy h2,.bt-v-info-main h2,.bt-v-faq h2{font-size:21px}
  .bt-v-date{min-height:37px;font-size:11px}
  .bt-v-intro-copy>p{font-size:12px;line-height:1.8}
  .bt-v-gallery-section{grid-template-columns:1fr;gap:13px;padding-block:15px 25px}
@@ -89,7 +89,7 @@
  .bt-v-related-grid span{padding:10px}
  .bt-v-related-grid b{font-size:11px}
 }
-@media(max-width:360px){.bt-v-date{min-height:33px}.bt-v-calendar{gap:3px}.bt-v-calendar-panel{padding:12px}}
+
 
 /* Vehicle page availability filter */
 .bt-v-availability-form{display:grid;gap:11px;margin-top:19px}

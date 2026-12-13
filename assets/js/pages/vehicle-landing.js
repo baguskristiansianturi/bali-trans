@@ -19,12 +19,12 @@ const related=[['avanza','Toyota Avanza','https://images.unsplash.com/photo-1549
 document.getElementById('vRelated').innerHTML=related.filter(x=>x[0]!==id).map(x=>'<a href="'+(x[0]==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+x[0])+'"><img src="'+x[2]+'" alt="'+x[1]+'"><span><small>REGULER</small><b>'+x[1]+'</b><em>Lihat detail <i class="fa-solid fa-arrow-right"></i></em></span></a>').join('');
 const startInput=document.getElementById('vStartDate'),endInput=document.getElementById('vEndDate'),guestInput=document.getElementById('vGuestCount'),availabilityForm=document.getElementById('vAvailabilityForm'),message=document.getElementById('vAvailabilityMessage');
 const todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
-const today=todayDate();startInput.min=today;endInput.min=today;
+const today=todayDate();startInput.min=today;endInput.min=today;\n[startInput,endInput].forEach(input=>input.addEventListener('blur',()=>{if(!input.value)input.type='text';}));
 startInput.addEventListener('change',()=>{endInput.min=startInput.value||today;if(endInput.value&&endInput.value<=startInput.value)endInput.value='';});
 availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!endInput.value||!guestInput.value)return;if(endInput.value<=startInput.value){message.textContent='Tanggal selesai harus setelah tanggal mulai.';return;}
 const params=new URLSearchParams({vehicle:id,start_date:startInput.value,end_date:endInput.value,passengers:guestInput.value});
 book.href='./car-rental-booking.html?'+params.toString();
-message.textContent='Jadwal sudah dipilih. Lanjutkan pemesanan untuk mengirim detail perjalanan dan meminta konfirmasi ketersediaan dari tim Bali Trans.';
+message.innerHTML='<i class="fa-solid fa-circle-info"></i> Jadwal sudah dipilih. Lanjutkan pemesanan untuk mengirim detail perjalanan dan meminta konfirmasi ketersediaan dari tim Bali Trans.';
 book.scrollIntoView({behavior:'smooth',block:'center'});
 });
 })();
