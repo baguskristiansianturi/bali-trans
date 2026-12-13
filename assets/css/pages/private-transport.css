@@ -1053,3 +1053,13 @@
   background:#d94348;
   color:#fff;
 }
+
+
+/* Sea-blue icons throughout the vehicle cards, including icon-font and SVG variants. */
+.bt-rental-page .bt-vehicle-spec i,
+.bt-rental-page .bt-vehicle-spec svg,
+.bt-rental-page .bt-vehicle-spec .icon,
+.bt-rental-page .bt-vehicle-image-placeholder>i{
+  color:#2586a7;
+  fill:currentColor;
+}
