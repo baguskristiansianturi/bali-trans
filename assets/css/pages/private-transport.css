@@ -531,19 +531,33 @@
 
 
 /* Bali Trans pickup-zone map — scoped to the rental page. */
+
+
+/* Interactive geographic Bali service map with actual road and coastline tiles. */
 .bt-zone-note{display:block;margin-top:20px;padding:22px;border:1px solid #e5edf3;border-radius:14px;background:#fff}
 .bt-zone-mark{display:none}
 .bt-zone-content{width:100%;max-width:980px;margin-inline:auto}
-.bt-zone-copy h2,.bt-zone-content>h2{margin:5px 0 8px;color:#102f50;font-size:clamp(19px,2.2vw,23px);line-height:1.25;font-weight:800}
+.bt-zone-content>h2{margin:5px 0 8px;color:#102f50;font-size:clamp(19px,2.2vw,23px);line-height:1.25;font-weight:800}
 .bt-zone-section-title{margin:15px 0 6px;color:#29485f;font-size:14px;line-height:1.4;font-weight:700}
 .bt-zone-intro{max-width:760px;margin:0 0 14px;color:#647b8d;font-size:12px;line-height:1.7}
 .bt-zone-map-card{overflow:hidden;border:1px solid #e3edf1;border-radius:12px;background:#f1f7fa}
-.bt-bali-zone-map{display:block;width:100%;height:auto;max-height:480px}
-.bt-zone-legend{display:flex;flex-wrap:wrap;gap:12px 22px;padding:11px 15px;background:#fff;border-top:1px solid #e3edf1}
+.bt-bali-live-map{width:100%;height:470px;background:#eaf1f3;z-index:0}
+.bt-bali-live-map .leaflet-control-attribution{font-size:9px}
+.bt-zone-legend{display:flex;flex-wrap:wrap;gap:10px 20px;padding:11px 15px;background:#fff;border-top:1px solid #e3edf1}
 .bt-zone-legend>span{display:inline-flex;align-items:center;gap:7px;color:#29485f;font-size:11px}
-.bt-zone-dot{width:10px;height:10px;border-radius:50%}
-.bt-zone-dot-regular{background:#73b985}
-.bt-zone-dot-extra{background:#d96b65}
+.bt-zone-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.bt-zone-dot-regular{background:#62b879}
+.bt-zone-dot-extra{background:#df716b}
+.bt-zone-dot-office{background:#087fbd;box-shadow:0 0 0 3px #d9eef8}
+.bt-zone-dot-landmark{background:#6f8290}
+.bt-map-pin-wrap{background:transparent;border:0}
+.bt-map-pin{position:relative;display:block;width:19px;height:19px;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 1px 6px #17384b66}
+.bt-map-pin i{position:absolute;top:4px;left:4px;width:5px;height:5px;border-radius:50%;background:#fff}
+.bt-map-pin-office{width:25px;height:25px;background:#087fbd;box-shadow:0 0 0 4px #087fbd35,0 2px 8px #17384b55}
+.bt-map-pin-office i{top:7px;left:7px;width:5px;height:5px}
+.bt-map-pin-extra{background:#d45e58}
+.bt-map-pin-landmark{background:#6f8290;width:15px;height:15px}
+.bt-map-pin-landmark i{top:3px;left:3px;width:3px;height:3px}
 .bt-zone-descriptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .bt-zone-description{padding:13px 14px;border-radius:10px}
 .bt-zone-description-regular{background:#edf7ef;border:1px solid #d6eadb}
@@ -565,8 +579,8 @@
  .bt-zone-content>h2{font-size:17px}
  .bt-zone-section-title{margin-top:12px;font-size:13px}
  .bt-zone-intro{font-size:11px;line-height:1.65}
- .bt-bali-zone-map{min-height:0}
- .bt-zone-legend{gap:8px 14px;padding:10px}
+ .bt-bali-live-map{height:410px}
+ .bt-zone-legend{gap:8px 13px;padding:10px}
  .bt-zone-legend>span{font-size:10px}
  .bt-zone-descriptions{grid-template-columns:1fr;gap:8px}
  .bt-zone-description{padding:11px 12px}
