@@ -227,3 +227,10 @@
 @media(max-width:760px){
   .bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>b{font-size:18px!important}
 }
+
+
+/* Align service icons with labels in the daily price section only. */
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong{display:flex;align-items:center;gap:7px}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong>i{flex:none;color:#60717d;font-size:12px;line-height:1}
+.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong>span{font-size:11px}
+@media(max-width:760px){.bt-vehicle-landing .bt-rental-rate-main .bt-rental-rate-option>strong>i{font-size:12px}}
