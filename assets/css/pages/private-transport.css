@@ -293,7 +293,7 @@
 .bt-inclusion-grid-six{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .bt-rental-page .bt-inclusion-grid-six article{min-width:0;padding:17px 16px;border:1px solid #e1e9ef;border-radius:13px;background:#fff;box-shadow:0 3px 12px rgba(16,47,80,.045)}
 .bt-inclusion-grid-six .bt-inclusion-title{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:11px}
-.bt-inclusion-grid-six .bt-inclusion-title>i{flex:none;margin:0;color:#087fbd;font-size:18px;line-height:1}
+.bt-inclusion-grid-six .bt-inclusion-title>i{flex:none;margin:0;color:#6babc2;font-size:18px;line-height:1}
 .bt-rental-page .bt-inclusion-grid-six .bt-inclusion-title h3{min-width:0;margin:0;color:#29485f;font-size:15px;font-weight:700;line-height:1.35;letter-spacing:0;overflow-wrap:anywhere}
 .bt-rental-page .bt-inclusion-grid-six article>p{margin:0;color:#5f7180;font-size:13px;font-weight:400;line-height:1.55}
 @media(max-width:760px){
@@ -488,7 +488,7 @@
 
 /* Rental terms section: inclusions subheading */
 .bt-rental-page .bt-inclusion-subheading{display:flex;align-items:flex-start;gap:12px;margin:0 0 22px;color:#102f50;font-size:clamp(25px,3vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.bt-rental-page .bt-inclusion-subheading>i{box-sizing:border-box;display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e2e6ea;border-radius:50%;background:#f7f8fa;color:#087fbd;font-size:21px;line-height:1}
+.bt-rental-page .bt-inclusion-subheading>i{box-sizing:border-box;display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e2e6ea;border-radius:50%;background:#f7f8fa;color:#6babc2;font-size:21px;line-height:1}
 .bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
 @media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:11px;margin-bottom:18px;font-size:25px;line-height:1.22}.bt-rental-page .bt-inclusion-subheading>i{flex-basis:42px;width:42px;height:42px;font-size:20px}}
 
