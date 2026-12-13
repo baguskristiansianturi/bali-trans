@@ -34,7 +34,7 @@
 .bt-v-photo{position:relative;min-width:0;margin:0;overflow:hidden;border-radius:11px;background:#edf1f3}
 .bt-v-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .bt-v-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,#102f50b8);color:#fff;font-size:10px;font-weight:600}
-.bt-v-booking-info{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;padding-block:24px 35px;border-top:1px solid #edf0f2}
+.bt-v-booking-info{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;padding-block:26px 35px;border-top:1px solid #edf0f2}
 .bt-v-steps{display:grid;gap:15px;margin:18px 0 0;padding:0;list-style:none}
 .bt-v-steps li{display:flex;gap:12px;align-items:flex-start}
 .bt-v-steps li>span{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:#eef5f8;color:#35647e;font-size:11px;font-weight:750}
@@ -67,7 +67,7 @@
  .bt-v-gallery{grid-template-rows:repeat(2, minmax(112px, 1fr));gap:8px}
  .bt-v-photo{aspect-ratio:1.25/1}
  .bt-v-photo figcaption{padding:18px 9px 8px;font-size:9px}
- .bt-v-booking-info{grid-template-columns:1fr;gap:18px;padding-block:20px 25px}
+ .bt-v-booking-info{grid-template-columns:1fr;gap:18px;padding-block:22px 25px}
  .bt-v-terms{padding:15px}
 
  .bt-v-cta{display:grid;gap:15px;margin-bottom:25px;padding:18px}
@@ -130,7 +130,7 @@
 
 
 /* Calya pricing cards: exact page container width and horizontal icon/title alignment. */
-.bt-vehicle-landing .bt-rental-rate-section{display:grid;width:var(--r-container);max-width:1180px;box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px;margin:24px auto 8px!important;padding:0}
+.bt-vehicle-landing .bt-rental-rate-section{display:grid;width:var(--r-container);max-width:1180px;box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px;margin:24px auto 18px!important;padding:0}
 .bt-vehicle-landing .bt-rental-rate-card{box-sizing:border-box;min-width:0;padding:20px 19px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .bt-vehicle-landing .bt-rental-rate-card:first-child{background:transparent}
 .bt-vehicle-landing .bt-rental-rate-heading{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px;min-width:0;margin:0 0 16px}
@@ -163,7 +163,7 @@
  .bt-vehicle-landing .bt-rental-rate-card:last-child{grid-column:1/-1}
 }
 @media(max-width:760px){
- .bt-vehicle-landing .bt-rental-rate-section{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr);gap:10px;margin:19px auto 5px!important}
+ .bt-vehicle-landing .bt-rental-rate-section{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr);gap:10px;margin:19px auto 22px!important}
  .bt-vehicle-landing .bt-rental-rate-card:last-child{grid-column:auto}
  .bt-vehicle-landing .bt-rental-rate-card{padding:16px 15px;border-radius:11px}
  .bt-vehicle-landing .bt-rental-rate-heading{gap:10px;margin-bottom:13px}
