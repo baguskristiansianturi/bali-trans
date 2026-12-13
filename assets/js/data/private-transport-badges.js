@@ -3,7 +3,7 @@
 'use strict';
 window.BT_FLEET_BADGE_CONFIG={
   labels:{
-    hemat:{text:'Hemat'},
+    hemat:{text:'Termurah'},
     terlaris:{text:'Terlaris'},
     favorit:{text:'Favorit'}
   },
