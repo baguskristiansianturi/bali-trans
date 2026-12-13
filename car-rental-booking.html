@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-1">
+<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-2">
 </head>
 <body class="bt-car-checkout">
 <main class="checkout-shell">
@@ -143,7 +143,21 @@
       <p class="payment-footnote">Mode simulasi frontend. Tombol di bawah hanya menampilkan hasil sukses untuk pengujian; tidak ada transaksi nyata atau data yang dikirim ke server.</p>
     </div>
   </section>
+  <section class="checkout-stage payment-final-stage success-stage" data-stage="5" id="successStage" hidden>
+    <div class="payment-clean-top"><a class="checkout-brand" href="./index.html"><span class="brand-mark">B</span><span>Bali Trans</span></a><span class="payment-lock">⌑ Ringkasan transaksi</span></div>
+    <div class="payment-final-content">
+      <div class="payment-final-icon" id="successIcon">✓</div>
+      <span class="eyebrow" id="successStatus">PESANAN · SIMULASI</span>
+      <h1 id="successTitle">Pemesanan berhasil!</h1>
+      <p id="successDescription">Alur pemesanan telah selesai dalam mode simulasi.</p>
+      <div class="success-reference"><span>Nomor referensi</span><strong id="successReference">BT-DEMO-00000000-XXXXX</strong></div>
+      <div class="final-amount"><span>Total pemesanan</span><strong id="successAmount">Rp 450.000</strong></div>
+      <div class="final-method"><span>Status pembayaran</span><strong id="successPayment">Bayar di lokasi</strong></div>
+      <div class="success-demo-note"><strong>Catatan pengujian</strong><p>Ini adalah hasil simulasi tampilan frontend. Belum ada pesanan tersimpan di server dan belum ada pembayaran atau penarikan dana yang terjadi.</p></div>
+      <a class="primary-button payment-finish-button success-home-button" href="./index.html">Kembali ke Beranda <span>→</span></a>
+    </div>
+  </section>
 </main>
-<script src="./assets/js/pages/car-rental-booking.js?v=20261213-1"></script>
+<script src="./assets/js/pages/car-rental-booking.js?v=20261213-2"></script>
 </body>
 </html>

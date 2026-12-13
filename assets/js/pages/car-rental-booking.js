@@ -102,6 +102,24 @@ $('continuePayment').addEventListener('click',()=>{
  window.dispatchEvent(new CustomEvent('bali-trans:booking-ready',{detail:payload}));
  stage(4);
 });
-$('finishBooking').addEventListener('click',()=>{stage(3)});
+$('finishBooking').addEventListener('click',()=>{
+ const isOnline=booking.method!=='onsite';
+ const ref='BT-DEMO-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ if(window.BALI_TRANS_BOOKING_DRAFT){
+  window.BALI_TRANS_BOOKING_DRAFT.status='simulated-success';
+  window.BALI_TRANS_BOOKING_DRAFT.demoReference=ref;
+  window.BALI_TRANS_BOOKING_DRAFT.paymentStatus=isOnline?'simulated-paid':'pay-at-location';
+ }
+ $('successReference').textContent=ref;
+ $('successAmount').textContent=money(booking.total);
+ $('successPayment').textContent=isOnline?'Pembayaran berhasil (simulasi)':'Bayar di lokasi · Tanpa deposit';
+ $('successStatus').textContent=isOnline?'LUNAS · SIMULASI':'PESANAN · SIMULASI';
+ $('successTitle').textContent=isOnline?'Pembayaran berhasil!':'Pemesanan berhasil disiapkan!';
+ $('successDescription').textContent=isOnline
+  ?'Alur pembayaran berhasil diselesaikan dalam mode simulasi. Tidak ada dana yang ditarik.'
+  :'Permintaan pemesanan berhasil diselesaikan dalam mode simulasi. Pembayaran dilakukan langsung saat layanan berlangsung.';
+ $('successIcon').textContent='✓';
+ stage(5);
+});
 updateSummary();
 })();
