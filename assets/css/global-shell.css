@@ -224,3 +224,16 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-intro{grid-column:1/-1}
  .bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}
 }
+
+/* Mobile width correction for the shared Bali Trans header. */
+@media(max-width:700px){
+  .bt-home-site-header,
+  .bt-home-site-header .bt-shell,
+  .bt-home-site-header .bt-header-row{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+  .bt-home-site-header .bt-shell{padding-inline:12px}
+  .bt-home-site-header .bt-header-row{padding-inline:0}
+  .bt-home-site-header .bt-home-brand{min-width:0;flex:0 1 auto}
+  .bt-home-site-header .bt-home-header-actions{min-width:0;flex:0 0 auto}
+  .bt-home-site-header .bt-mobile-toggle{flex:0 0 32px}
+}
+
