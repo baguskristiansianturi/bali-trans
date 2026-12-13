@@ -62,7 +62,7 @@
  .bt-v-calendar-panel{padding:15px;border-radius:11px}
  .bt-v-intro-copy h2,.bt-v-gallery-copy h2,.bt-v-info-main h2,.bt-v-faq h2{font-size:21px}
  .bt-v-date{min-height:37px;font-size:11px}
- .bt-v-intro-copy>p{font-size:13px;line-height:1.8}
+ .bt-v-intro-copy>p{font-size:14px;line-height:1.8}
  .bt-v-gallery-section{grid-template-columns:1fr;gap:13px;padding-block:15px 25px}
  .bt-v-gallery{grid-template-rows:repeat(2, minmax(112px, 1fr));gap:8px}
  .bt-v-photo{aspect-ratio:1.25/1}
