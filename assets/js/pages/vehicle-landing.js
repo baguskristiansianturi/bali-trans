@@ -17,19 +17,14 @@ const front=document.getElementById('vPhotoFront');front.src=car.photo;front.alt
 const book=document.getElementById('vBookingLink');book.href='./car-rental-booking.html?vehicle='+encodeURIComponent(id);
 const related=[['avanza','Toyota Avanza','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'],['ertiga','Suzuki Ertiga','https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80'],['rush','Toyota Rush','https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80'],['calya','Toyota Calya','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80']];
 document.getElementById('vRelated').innerHTML=related.filter(x=>x[0]!==id).map(x=>'<a href="'+(x[0]==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+x[0])+'"><img src="'+x[2]+'" alt="'+x[1]+'"><span><small>REGULER</small><b>'+x[1]+'</b><em>Lihat detail <i class="fa-solid fa-arrow-right"></i></em></span></a>').join('');
-const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-let shown=new Date();shown.setDate(1);
-const busyDemo=[1,2,3];
-function renderCalendar(){
- const y=shown.getFullYear(),m=shown.getMonth(),start=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
- put('vMonthLabel',monthNames[m]+' '+y);
- const root=document.getElementById('vCalendar');let out=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>'<div class="bt-v-dayname">'+d+'</div>').join('');
- for(let i=0;i<start;i++)out+='<div class="bt-v-date is-empty"></div>';
- for(let d=1;d<=days;d++){const busy=(y===shown.getFullYear()&&m===shown.getMonth()&&busyDemo.includes(d));out+='<button type="button" class="bt-v-date '+(busy?'is-busy':'is-free')+(d===new Date().getDate()&&m===new Date().getMonth()&&y===new Date().getFullYear()?' is-today':'')+'" '+(busy?'disabled aria-label="Tanggal '+d+' tidak tersedia"':'aria-label="Pilih tanggal '+d+'" data-date="'+y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'"')+'>'+d+'</button>';}
- root.innerHTML=out;
- root.querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>{root.querySelectorAll('.is-selected').forEach(x=>x.classList.remove('is-selected'));btn.classList.add('is-selected');}));
-}
-document.getElementById('vPrevMonth').addEventListener('click',()=>{shown.setMonth(shown.getMonth()-1);renderCalendar();});
-document.getElementById('vNextMonth').addEventListener('click',()=>{shown.setMonth(shown.getMonth()+1);renderCalendar();});
-renderCalendar();
+const startInput=document.getElementById('vStartDate'),endInput=document.getElementById('vEndDate'),guestInput=document.getElementById('vGuestCount'),availabilityForm=document.getElementById('vAvailabilityForm'),message=document.getElementById('vAvailabilityMessage');
+const todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
+const today=todayDate();startInput.min=today;endInput.min=today;
+startInput.addEventListener('change',()=>{endInput.min=startInput.value||today;if(endInput.value&&endInput.value<=startInput.value)endInput.value='';});
+availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!endInput.value||!guestInput.value)return;if(endInput.value<=startInput.value){message.textContent='Tanggal selesai harus setelah tanggal mulai.';return;}
+const params=new URLSearchParams({vehicle:id,start_date:startInput.value,end_date:endInput.value,passengers:guestInput.value});
+book.href='./car-rental-booking.html?'+params.toString();
+message.textContent='Jadwal sudah dipilih. Lanjutkan pemesanan untuk mengirim detail perjalanan dan meminta konfirmasi ketersediaan dari tim Bali Trans.';
+book.scrollIntoView({behavior:'smooth',block:'center'});
+});
 })();

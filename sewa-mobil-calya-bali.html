@@ -32,12 +32,15 @@
 </div>
 </section>
 <section class="bt-rental-wrap bt-v-overview">
-<div class="bt-v-calendar-panel">
-<div class="bt-v-section-head"><div><span class="bt-v-kicker">RENCANAKAN PERJALANAN</span><h2>Lihat kalender perjalanan</h2><p>Pilih tanggal untuk memulai permintaan pemesanan.</p></div><span class="bt-v-calendar-icon"><i class="fa-regular fa-calendar"></i></span></div>
-<div class="bt-v-monthbar"><button type="button" id="vPrevMonth" aria-label="Bulan sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><strong id="vMonthLabel"></strong><button type="button" id="vNextMonth" aria-label="Bulan berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div>
-<div class="bt-v-calendar" id="vCalendar" aria-label="Kalender tanggal"></div>
-<div class="bt-v-legend"><span><i class="bt-v-dot bt-v-free"></i>Tanggal dapat diminta</span><span><i class="bt-v-dot bt-v-busy"></i>Tidak tersedia</span></div>
-<p class="bt-v-calendar-note">Pilih tanggal untuk melanjutkan permintaan. Ketersediaan akhir akan dikonfirmasi oleh tim Bali Trans.</p>
+<div class="bt-v-calendar-panel bt-v-availability-panel">
+<div class="bt-v-section-head"><div><span class="bt-v-kicker">RENCANAKAN PERJALANAN</span><h2>Cek ketersediaan mobil</h2><p>Pilih jadwal dan jumlah penumpang untuk memulai pengecekan.</p></div><span class="bt-v-calendar-icon"><i class="fa-solid fa-car"></i></span></div>
+<form class="bt-v-availability-form" id="vAvailabilityForm">
+<label><span>Tanggal mulai</span><input type="date" id="vStartDate" required></label>
+<label><span>Tanggal selesai</span><input type="date" id="vEndDate" required></label>
+<label><span>Jumlah penumpang</span><select id="vGuestCount" required><option value="" selected disabled>Pilih jumlah</option><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option></select></label>
+<button type="submit"><i class="fa-solid fa-magnifying-glass"></i> Cek ketersediaan</button>
+</form>
+<p class="bt-v-availability-note" id="vAvailabilityMessage" aria-live="polite">Ketersediaan akhir akan dikonfirmasi oleh tim Bali Trans setelah detail perjalanan dikirim.</p>
 </div>
 <div class="bt-v-intro-copy">
 <span class="bt-v-kicker">KENALI KENDARAAN</span>
