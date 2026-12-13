@@ -1042,3 +1042,14 @@
   .bt-rental-page .bt-vehicle-detail:hover{background:#fff;color:#75808a}
   .bt-rental-page .bt-vehicle-detail:active{background:#eef0f2;color:#35414a}
 }
+
+
+/* Badge color correction: category-tab blue for vehicle labels, red for discount. */
+.bt-rental-page .bt-vehicle-ribbon{
+  background:#087fbd;
+  color:#fff;
+}
+.bt-rental-page .bt-vehicle-discount{
+  background:#d94348;
+  color:#fff;
+}
