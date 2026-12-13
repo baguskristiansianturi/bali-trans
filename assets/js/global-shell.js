@@ -56,7 +56,7 @@
         '<button type="button" data-shell-action="wishlist">Wishlist <span id="mobileWishlistCount">(0)</span></button>' +
         '<button type="button" data-shell-action="recent">Recently viewed</button>' +
       '</div>' : '');
-  const header = document.createElement('header');
+  let header = document.createElement('header');
   header.className = 'bt-site-header';
   header.innerHTML =
     '<div class="bt-shell"><div class="bt-header-row">' +
@@ -118,8 +118,11 @@
     '</div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
 
   function init() {
-    // Rebuild the shared shell from one canonical template instead of retaining stale/duplicated controls.
-    document.querySelectorAll('.bt-site-header, .bt-site-footer').forEach(node => node.remove());
+    // Reuse server-rendered header markup when present; this prevents late insertion and layout shift.
+    const existingHeader = document.querySelector('.bt-site-header');
+    if (existingHeader) header = existingHeader;
+    // Keep exactly one shared header and footer on the page.
+    document.querySelectorAll('.bt-site-header, .bt-site-footer').forEach(node => { if (node !== header) node.remove(); });
 
     // Preserve the approved four-item mobile bottom navigation on the SPA homepage.
     // The shared header supplements this navigation; it must never remove it.
