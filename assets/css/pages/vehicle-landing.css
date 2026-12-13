@@ -144,7 +144,6 @@
 .bt-v-calendar-weekday{padding:2px 0;text-align:center;color:#8b9aa4;font-size:8px;font-weight:700}
 .bt-v-calendar-day{position:relative;display:grid;place-items:center;min-height:25px;border:1px solid transparent;border-radius:6px;background:transparent;color:#385467;font:600 9px Inter,system-ui,sans-serif}
 .bt-v-calendar-day.is-available{border-color:#e2e9ed;background:#fff}
-.bt-v-calendar-day.is-available:after{content:"";position:absolute;right:3px;top:3px;width:4px;height:4px;border-radius:50%;background:#8bb9a5}
 .bt-v-calendar-day.is-unavailable{background:#f5f6f7;color:#aeb8bf;text-decoration:line-through;text-decoration-thickness:1px;cursor:not-allowed}
 .bt-v-calendar-day.is-past{color:#c5cdd2;cursor:not-allowed}
 .bt-v-calendar-day.is-range{border-color:#1688c4;background:#e4f3fb;color:#075f91}

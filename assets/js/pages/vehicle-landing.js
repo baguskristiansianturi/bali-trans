@@ -38,7 +38,7 @@ const parseDate=s=>{if(!s)return null;const p=s.split('-').map(Number);return p.
 const isUnavailable=d=>[0,6].includes(d.getDay())&&[2,3].includes(Math.floor(d.getDate()/7));
 function renderCalendar(){
  const chosenStart=parseDate(startInput.value),chosenEnd=parseDate(endInput.value);
- if(chosenStart)calendarBase=new Date(chosenStart.getFullYear(),chosenStart.getMonth(),1);
+ if(chosenStart){const offset=(chosenStart.getFullYear()-calendarBase.getFullYear())*12+chosenStart.getMonth()-calendarBase.getMonth();if(offset<0||offset>2)calendarBase=new Date(chosenStart.getFullYear(),chosenStart.getMonth(),1);}
  let count=3;
  if(chosenStart&&chosenEnd){const diff=(chosenEnd.getFullYear()-chosenStart.getFullYear())*12+chosenEnd.getMonth()-chosenStart.getMonth();count=Math.max(3,Math.min(6,diff+1));}
  const months=Array.from({length:count},(_,i)=>new Date(calendarBase.getFullYear(),calendarBase.getMonth()+i,1));
