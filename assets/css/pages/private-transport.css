@@ -610,3 +610,53 @@
  .bt-rental-page .bt-zone-legend{gap:9px 13px;padding:11px}
  .bt-rental-page .bt-zone-legend>span{font-size:10px}
 }
+
+
+/* Clean service-area map: real, unlabeled Bali road map with restrained zone overlays. */
+.bt-rental-page .bt-service-area-section{padding:clamp(28px,4vw,44px) 0 20px}
+.bt-rental-page .bt-service-area-heading{margin-bottom:16px}
+.bt-rental-page .bt-service-area-heading h2{margin:5px 0 0;color:#102f50;font-size:clamp(22px,2.5vw,29px);line-height:1.2;font-weight:850;letter-spacing:-.03em}
+.bt-rental-page .bt-real-map-card{overflow:hidden;border:1px solid #e3eaf0;border-radius:14px;background:#f7fafb}
+.bt-rental-page .bt-real-map-stage{position:relative;width:100%;line-height:0;background:#eaf3f7}
+.bt-rental-page .bt-real-map-stage>img{display:block;width:100%;height:auto;min-height:0;object-fit:contain}
+.bt-rental-page .bt-zone-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bt-rental-page .bt-zone-green-shape{fill:#42a66b;fill-opacity:.32;stroke:#25834e;stroke-width:7;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.bt-rental-page .bt-zone-red-shape{fill:#e45d58;fill-opacity:.32;stroke:#c64742;stroke-width:7;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.bt-rental-page .bt-zone-office-point{fill:#123d5a;stroke:#fff;stroke-width:6;vector-effect:non-scaling-stroke}
+.bt-rental-page .bt-map-credit{padding:9px 13px;background:#fff;border-top:1px solid #e8eef2;color:#738797;font-size:10px;line-height:1.5}
+.bt-rental-page .bt-map-credit a{color:#456a83;text-decoration:underline;text-underline-offset:2px}
+.bt-rental-page .bt-zone-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.bt-rental-page .bt-zone-card{min-width:0;padding:16px 17px;border:1px solid;border-radius:12px}
+.bt-rental-page .bt-zone-card-green{border-color:#cce8d5;background:#f1faf4}
+.bt-rental-page .bt-zone-card-red{border-color:#f0d0ce;background:#fff5f4}
+.bt-rental-page .bt-zone-card-heading{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.bt-rental-page .bt-zone-card-heading h3{margin:0;color:#183c52;font-size:14px;font-weight:800}
+.bt-rental-page .bt-zone-status-dot{width:9px;height:9px;flex:none;border-radius:50%}
+.bt-rental-page .bt-zone-card-green .bt-zone-status-dot{background:#2f9b5d}
+.bt-rental-page .bt-zone-card-red .bt-zone-status-dot{background:#d9514c}
+.bt-rental-page .bt-zone-card p{margin:0;color:#526b7c;font-size:12px;line-height:1.65}
+.bt-rental-page .bt-driver-hours-section{padding:8px 0 clamp(28px,4vw,42px)}
+.bt-rental-page .bt-driver-hours-card{display:flex;align-items:flex-start;gap:15px;padding:19px 20px;border:1px solid #e3eaf0;border-radius:12px;background:#fff}
+.bt-rental-page .bt-driver-hours-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:#f0f5f8;color:#3d647d;font-size:17px}
+.bt-rental-page .bt-driver-hours-card .bt-rental-eyebrow{margin:0 0 5px;color:#758b9b;font-size:10px}
+.bt-rental-page .bt-driver-hours-card h2{margin:0 0 8px;color:#102f50;font-size:17px;line-height:1.25;font-weight:800}
+.bt-rental-page .bt-driver-hours-card strong{display:block;color:#244d68;font-size:14px}
+.bt-rental-page .bt-driver-hours-card p{margin:6px 0 0;color:#667d8e;font-size:11px;line-height:1.6}
+@media(max-width:760px){
+ .bt-rental-page .bt-service-area-section{padding:25px 0 14px}
+ .bt-rental-page .bt-service-area-heading{margin-bottom:12px}
+ .bt-rental-page .bt-service-area-heading h2{font-size:22px}
+ .bt-rental-page .bt-real-map-card{border-radius:11px}
+ .bt-rental-page .bt-real-map-stage>img{width:100%;min-height:0}
+ .bt-rental-page .bt-map-credit{padding:8px 10px;font-size:9px}
+ .bt-rental-page .bt-zone-cards{grid-template-columns:1fr;gap:9px;margin-top:11px}
+ .bt-rental-page .bt-zone-card{padding:14px}
+ .bt-rental-page .bt-zone-card-heading h3{font-size:14px}
+ .bt-rental-page .bt-zone-card p{font-size:11px;line-height:1.6}
+ .bt-rental-page .bt-driver-hours-section{padding:8px 0 30px}
+ .bt-rental-page .bt-driver-hours-card{gap:12px;padding:15px}
+ .bt-rental-page .bt-driver-hours-icon{width:36px;height:36px}
+ .bt-rental-page .bt-driver-hours-card h2{font-size:16px}
+ .bt-rental-page .bt-driver-hours-card strong{font-size:13px}
+ .bt-rental-page .bt-driver-hours-card p{font-size:10px}
+}
