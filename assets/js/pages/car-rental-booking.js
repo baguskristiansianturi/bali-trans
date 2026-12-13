@@ -12,8 +12,8 @@ const vehicle={
 };
 if(!Number.isFinite(vehicle.price)||vehicle.price<=0)vehicle.price=450000;
 $('vehicleName').textContent=vehicle.name;$('vehicleCategory').textContent=vehicle.category.toUpperCase();
-$('vehicleMeta').textContent=vehicle.seats+' penumpang · Harga per hari';$('vehicleImage').src=vehicle.image;
-$('summaryVehicleImage').src=vehicle.image;$('summaryVehicleName').textContent=vehicle.name;$('summaryVehicleCapacity').textContent=vehicle.seats+' penumpang';
+$('vehicleMeta').textContent=(selectedPassengers?selectedPassengers+' penumpang dipilih · ':'Kapasitas hingga ')+vehicle.seats+' · Harga per hari';$('vehicleImage').src=vehicle.image;
+$('summaryVehicleImage').src=vehicle.image;$('summaryVehicleName').textContent=vehicle.name;$('summaryVehicleCapacity').textContent=(selectedPassengers?selectedPassengers+' penumpang dipilih · ':'Kapasitas ')+vehicle.seats+' penumpang';
 $('termsVehicleImage').src=vehicle.image;$('termsVehicleName').textContent=vehicle.name;
 $('changeVehicle').addEventListener('click',()=>location.href='./sewa-mobil-bali.html#fleet');
 $('checkoutBack').href='./sewa-mobil-bali.html#fleet';
