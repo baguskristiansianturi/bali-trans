@@ -624,3 +624,34 @@
  .bt-rental-page .bt-service-image-copy p{font-size:9px;line-height:1.35}
 }
 @media(prefers-reduced-motion:reduce){.bt-rental-page .bt-service-image-card,.bt-rental-page .bt-service-image-card>img{transition:none}}
+
+
+/* Dedicated booking CTA — scoped to the rental page and placed before other transport services. */
+.bt-booking-cta-wrap{padding:12px 0 22px}
+.bt-booking-cta-card{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;min-height:220px;padding:clamp(25px,4vw,42px);border:1px solid #dce8ef;border-radius:19px;background:linear-gradient(112deg,#f3f8fb 0%,#edf4f8 57%,#e5eff5 100%);box-shadow:0 12px 32px #102f500c}
+.bt-booking-cta-content{position:relative;z-index:1;max-width:700px}
+.bt-booking-cta-kicker{display:inline-flex;align-items:center;gap:8px;color:#087fbd;font-size:9px;font-weight:900;letter-spacing:.12em}
+.bt-booking-cta-kicker i{font-size:13px}
+.bt-booking-cta-content h2{max-width:570px;margin:12px 0 9px;color:#102f50;font-size:clamp(23px,2.7vw,31px);line-height:1.16;letter-spacing:-.035em;font-weight:850}
+.bt-booking-cta-content>p{max-width:640px;margin:0;color:#5e7588;font-size:12px;line-height:1.75}
+.bt-booking-cta-points{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:17px}
+.bt-booking-cta-points span{display:inline-flex;align-items:center;gap:6px;color:#3f6178;font-size:10px;font-weight:650}
+.bt-booking-cta-points i{color:#18845f;font-size:11px}
+.bt-booking-cta-action{position:relative;z-index:2;display:grid;justify-items:start;gap:9px;flex:0 0 auto;min-width:190px}
+.bt-booking-cta-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:47px;padding:0 20px;border:1px solid #087fbd;border-radius:10px;background:#087fbd;color:#fff;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 7px 17px #087fbd25;transition:background .18s,transform .18s,box-shadow .18s}
+.bt-booking-cta-button:hover{transform:translateY(-2px);background:#076fa6;box-shadow:0 10px 20px #087fbd30}
+.bt-booking-cta-button i{font-size:11px}
+.bt-booking-cta-action>span{color:#71889a;font-size:9px;line-height:1.5}
+.bt-booking-cta-decoration{position:absolute;z-index:-1;right:19%;bottom:-47px;display:grid;place-items:center;width:190px;height:190px;border:1px solid #d8e6ee;border-radius:50%;color:#d5e4ed;font-size:88px;opacity:.72}
+@media(max-width:760px){
+ .bt-booking-cta-wrap{padding:8px 0 16px}
+ .bt-booking-cta-card{display:grid;grid-template-columns:minmax(0,1fr);gap:19px;min-height:0;padding:22px 18px;border-radius:15px}
+ .bt-booking-cta-content h2{max-width:330px;margin:10px 0 8px;font-size:22px;line-height:1.2}
+ .bt-booking-cta-content>p{font-size:11px;line-height:1.7}
+ .bt-booking-cta-points{display:grid;gap:8px;margin-top:13px}
+ .bt-booking-cta-points span{font-size:9px}
+ .bt-booking-cta-action{width:100%;min-width:0;gap:7px}
+ .bt-booking-cta-button{width:100%;min-height:45px;font-size:11px}
+ .bt-booking-cta-action>span{font-size:8px}
+ .bt-booking-cta-decoration{right:-30px;bottom:-38px;width:140px;height:140px;font-size:65px;opacity:.45}
+}
