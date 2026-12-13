@@ -25,7 +25,7 @@ const today=todayDate();
 startInput.min=today;endInput.min=today;
 [startInput,endInput].forEach(input=>input.addEventListener('blur',()=>{if(!input.value)input.type='text';}));
 startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<startInput.value){endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;}hideAvailabilityPreview();});
-endInput.addEventListener('change',()=>{endTimeInput.disabled=!endInput.value;if(!endInput.value)endTimeInput.value='';endTimeInput.setCustomValidity('');renderCalendar();});
+endInput.addEventListener('change',()=>{endTimeInput.disabled=!endInput.value;if(!endInput.value)endTimeInput.value='';endTimeInput.setCustomValidity('');hideAvailabilityPreview();});
 
 const preview=document.getElementById('vAvailabilityPreview'),previewDays=document.getElementById('vAvailabilityDays');
 const dayNames=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
@@ -37,7 +37,7 @@ function renderAvailabilityPreview(){
  for(let i=0;i<10;i++){
   const d=new Date(previewToday);d.setDate(d.getDate()+i);
   const unavailable=[0,6].includes(d.getDay())&&[2,3].includes(Math.floor(d.getDate()/7));
-  days.push('<div class="bt-v-preview-day '+(unavailable?'is-unavailable':'is-available')+'" aria-label="'+dayNames[d.getDay()]+' '+d.getDate()+' '+monthShort[d.getMonth()]+(unavailable?', tidak tersedia':', tersedia')+'"><span><small>'+dayNames[d.getDay()]+', '+monthShort[d.getMonth()]+'</small><b>'+d.getDate()+'</b></span><i class="fa-solid '+(unavailable?'fa-circle-xmark':'fa-circle-check')+'" aria-hidden="true"></i></div>');
+  days.push('<div class="bt-v-preview-day '+(unavailable?'is-unavailable':'is-available')+'" aria-label="'+dayNames[d.getDay()]+' '+d.getDate()+' '+monthShort[d.getMonth()]+(unavailable?', tidak tersedia':', tersedia')+'"><span><small>'+dayNames[d.getDay()]+'</small><b>'+d.getDate()+' '+monthShort[d.getMonth()]+'</b></span></div>');
  }
  previewDays.innerHTML=days.join('');
 }
