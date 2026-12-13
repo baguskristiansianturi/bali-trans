@@ -524,3 +524,9 @@
 @media(max-width:760px){
  .bt-rental-page .bt-vehicle-price strong{font-size:14px}
 }
+
+
+/* Inclusion heading: consistent icon color, breathing room and medium typography. */
+.bt-rental-page .bt-inclusion-subheading{display:flex;align-items:center;gap:12px;font-weight:500;letter-spacing:-.02em}
+.bt-rental-page .bt-inclusion-subheading>i{flex:none;color:#087fbd;font-size:.78em;line-height:1}
+@media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:10px;font-weight:500}}
