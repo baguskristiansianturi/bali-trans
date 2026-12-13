@@ -1095,3 +1095,9 @@
   background:#d94348;
   color:#fff;
 }
+
+
+/* Price size reduced one step; keep all fleet card geometry and typography unchanged otherwise. */
+.bt-rental-page .bt-vehicle-price strong{font-size:18px}
+@media(max-width:760px){.bt-rental-page .bt-vehicle-price strong{font-size:15px}}
+@media(max-width:380px){.bt-rental-page .bt-vehicle-price strong{font-size:14px}}
