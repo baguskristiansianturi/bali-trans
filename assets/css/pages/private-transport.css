@@ -727,3 +727,9 @@
 }
 
 
+
+/* Compact editorial labels for selected fleet cards. */
+.bt-rental-page .bt-vehicle-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:21px;padding:3px 8px;border:1px solid #e4ebef;border-radius:5px;background:#f6f8f9;color:#536b7b;font-size:9px;font-weight:650;line-height:1;letter-spacing:.01em;white-space:nowrap}
+@media(max-width:760px){
+ .bt-rental-page .bt-vehicle-tag{min-height:19px;padding:3px 6px;font-size:8px}
+}
