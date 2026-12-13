@@ -814,3 +814,22 @@
 @media(max-width:380px){
  .bt-rental-page .bt-vehicle-price strong{font-size:15px}
 }
+
+
+/* Vehicle card action: match the blue specification icons, invert quietly on hover. */
+.bt-rental-page .bt-vehicle-detail{
+  background:#087fbd;
+  border:1px solid #087fbd;
+  color:#fff;
+  gap:0;
+}
+.bt-rental-page .bt-vehicle-detail:hover,
+.bt-rental-page .bt-vehicle-detail:active{
+  background:#fff;
+  border-color:#d7dfe5;
+  color:#7b8790;
+}
+.bt-rental-page .bt-vehicle-detail:focus-visible{
+  outline:2px solid #9aaab5;
+  outline-offset:2px;
+}
