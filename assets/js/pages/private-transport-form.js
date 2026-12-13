@@ -1,9 +1,9 @@
-/* Frontend-only fleet catalogue and availability simulation. Replace FLEET data with backend inventory later. */
+/* Frontend-only fleet catalogue. Calya photo: Alex Neman, Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:2022_Toyota_Calya_1.2_G_(facelift).jpg). */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const fleet=[
-{id:'calya',name:'Calya',make:'Toyota',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2 koper sedang',price:650000,image:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85',available:true},
+{id:'calya',name:'Calya',make:'Toyota',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2 koper sedang',price:650000,image:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/2022_Toyota_Calya_1.2_G_%28facelift%29.jpg/1200px-2022_Toyota_Calya_1.2_G_%28facelift%29.jpg',available:true},
 {id:'avanza',name:'Avanza',make:'Toyota',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2–3 koper sedang',price:700000,image:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85',available:true},
 {id:'ertiga',name:'Ertiga',make:'Suzuki',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2–3 koper sedang',price:700000,image:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85',available:false},
 {id:'rush',name:'Rush',make:'Toyota',category:'regular',categoryLabel:'Reguler',seats:6,bags:'2 koper sedang',price:750000,image:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85',available:true},
