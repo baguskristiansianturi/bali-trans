@@ -69,11 +69,11 @@ async function checkRoute(label, query, expectedHeading) {
 
 try {
   await page.goto('http://127.0.0.1:4173/car-rental-booking.html?vehicleName=Toyota%20Avanza&category=MPV&seats=6&price=450000&passengers=3', { waitUntil: 'domcontentloaded' });
-  const futureDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
-  const laterDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 5); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
-  await page.locator('#pickupDate').fill(futureDate);
+  const bookingStartDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
+  const bookingEndDate = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 5); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); });
+  await page.locator('#pickupDate').fill(bookingStartDate);
   await page.locator('#pickupTime').fill('09:00');
-  await page.locator('#returnDate').fill(laterDate);
+  await page.locator('#returnDate').fill(bookingEndDate);
   await page.locator('#returnTime').fill('09:00');
   await page.locator('#pickupLocation').fill('Kuta family hotel');
   await page.locator('#customerName').fill('Browser Test Guest');
@@ -95,9 +95,9 @@ try {
   if (!(await page.locator('.success-home-button').getAttribute('href')).includes('index.html')) throw new Error('Success screen must provide a return-to-homepage link');
   console.log('PASS car rental checkout: details → order summary → QRIS → terms → simulated payment success → homepage link');
   await page.goto('http://127.0.0.1:4173/car-rental-booking.html?vehicleName=Toyota%20Avanza&price=450000', { waitUntil: 'domcontentloaded' });
-  await page.locator('#pickupDate').fill(futureDate);
+  await page.locator('#pickupDate').fill(bookingStartDate);
   await page.locator('#pickupTime').fill('09:00');
-  await page.locator('#returnDate').fill(laterDate);
+  await page.locator('#returnDate').fill(bookingEndDate);
   await page.locator('#returnTime').fill('09:00');
   await page.locator('#pickupLocation').fill('Ubud hotel');
   await page.locator('#customerName').fill('Browser Test Guest');
