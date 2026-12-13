@@ -137,6 +137,7 @@ try {
   await page.locator('#customerName').fill('Browser Test Guest');
   await page.locator('#customerPhone').fill('+628123456789');
   await page.locator('#rentalBookingForm button[type="submit"]').click();
+  await page.locator('input[name="paymentMethod"][value="qris"]').check({ force: true });
   await page.locator('#toTerms').click();
   await page.locator('#acceptTerms').check();
   await page.locator('#continuePayment').click();
