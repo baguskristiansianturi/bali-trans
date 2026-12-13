@@ -1118,51 +1118,61 @@
   fill:currentColor;
 }
 
-/* Responsive safety pass: constrain the rental page without changing its visual design. */
-html,body.bt-rental-page-shell{width:100%;max-width:100%;overflow-x:hidden}
-body.bt-rental-page-shell{margin:0}
-body.bt-rental-page-shell .bt-home-site-header{width:100%;max-width:100%}
-body.bt-rental-page-shell .bt-home-site-header .bt-shell,
-body.bt-rental-page-shell .bt-home-site-header .bt-header-row{min-width:0;max-width:100%}
-.bt-rental-page,.bt-rental-page *{box-sizing:border-box}
-.bt-rental-page{width:100%;max-width:100%;min-width:0}
-.bt-rental-page img{max-width:100%}
+/* Mobile layout correction: prevent content from forcing the document wider than the viewport. */
 @media(max-width:760px){
+  html,body.bt-rental-page-shell{width:100%;max-width:100%;overflow-x:clip}
+  body.bt-rental-page-shell{margin:0}
+  body.bt-rental-page-shell .bt-home-site-header,
+  body.bt-rental-page-shell .bt-home-site-header .bt-shell,
+  body.bt-rental-page-shell .bt-home-site-header .bt-header-row{width:100%;max-width:100%;min-width:0}
+  .bt-rental-page{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  .bt-rental-page *{min-width:0}
+  .bt-rental-page img{max-width:100%}
+  .bt-rental-page .bt-rental-wrap{width:calc(100% - 24px);max-width:100%;min-width:0}
   .bt-rental-page .bt-home-hero{width:100%;max-width:100%;min-width:0}
   .bt-rental-page .bt-home-hero-copy{width:100%;max-width:100%;min-width:0}
   .bt-rental-page .bt-home-hero h1,
   .bt-rental-page .bt-home-hero-copy>p{max-width:100%;overflow-wrap:anywhere}
-  .bt-rental-page .bt-home-booking{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;min-width:0}
-  .bt-rental-page .bt-home-booking label{min-width:0;max-width:100%}
+  .bt-rental-page .bt-home-booking{width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-rental-page .bt-home-booking label,
   .bt-rental-page .bt-home-booking input,
-  .bt-rental-page .bt-home-booking select{display:block;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+  .bt-rental-page .bt-home-booking select{width:100%;max-width:100%;min-width:0}
+  .bt-rental-page .bt-home-booking button{max-width:100%;min-width:0;white-space:normal;line-height:1.2}
   .bt-rental-page .bt-rental-heading{min-width:0;flex-wrap:wrap}
   .bt-rental-page .bt-rental-heading>div{min-width:0;max-width:100%}
-  .bt-rental-page .bt-fleet-count{max-width:100%;white-space:nowrap}
-  .bt-rental-page .bt-category-tabs{width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain}
-  .bt-rental-page .bt-vehicle-list{width:100%;max-width:100%;min-width:0}
+  .bt-rental-page .bt-fleet-count{max-width:100%;white-space:normal}
+  .bt-rental-page .bt-category-tabs{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+  .bt-rental-page .bt-vehicle-list,
+  .bt-rental-page .bt-vehicle-category-list{width:100%;max-width:100%;min-width:0}
   .bt-rental-page .bt-vehicle-card{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,36%) minmax(0,1fr)}
   .bt-rental-page .bt-vehicle-photo,
-  .bt-rental-page .bt-vehicle-copy{min-width:0;max-width:100%}
+  .bt-rental-page .bt-vehicle-copy,
   .bt-rental-page .bt-vehicle-top,
-  .bt-rental-page .bt-vehicle-bottom{min-width:0;flex-wrap:wrap}
+  .bt-rental-page .bt-vehicle-bottom,
+  .bt-rental-page .bt-vehicle-specs{min-width:0;max-width:100%}
+  .bt-rental-page .bt-vehicle-specs{flex-wrap:wrap}
+  .bt-rental-page .bt-vehicle-spec{white-space:normal;overflow-wrap:anywhere}
   .bt-rental-page .bt-vehicle-name,
-  .bt-rental-page .bt-vehicle-make,
-  .bt-rental-page .bt-vehicle-spec{min-width:0;overflow-wrap:anywhere}
+  .bt-rental-page .bt-vehicle-make{min-width:0;overflow-wrap:anywhere}
+  .bt-rental-page .bt-vehicle-top,
+  .bt-rental-page .bt-vehicle-bottom{flex-wrap:wrap}
   .bt-rental-page .bt-vehicle-price{min-width:0;max-width:100%}
-  .bt-rental-page .bt-vehicle-detail{max-width:100%}
+  .bt-rental-page .bt-vehicle-price strong{white-space:normal}
+  .bt-rental-page .bt-vehicle-detail{max-width:100%;white-space:normal}
   .bt-rental-page .bt-inclusion-grid,
   .bt-rental-page .bt-zone-cards,
-  .bt-rental-page .bt-service-grid{min-width:0;max-width:100%}
+  .bt-rental-page .bt-service-grid,
+  .bt-rental-page .bt-service-image-grid,
+  .bt-rental-page .bt-booking-cta-card{width:100%;max-width:100%;min-width:0}
   .bt-rental-page .bt-inclusion-grid>*,
   .bt-rental-page .bt-zone-cards>*,
-  .bt-rental-page .bt-service-grid>*{min-width:0}
+  .bt-rental-page .bt-service-grid>*,
+  .bt-rental-page .bt-service-image-grid>*{min-width:0;max-width:100%}
 }
 @media(max-width:380px){
   .bt-rental-page .bt-vehicle-card{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
   .bt-rental-page .bt-vehicle-copy{padding:8px}
   .bt-rental-page .bt-vehicle-top{gap:4px}
   .bt-rental-page .bt-vehicle-bottom{align-items:flex-start}
-  .bt-rental-page .bt-home-booking button{white-space:normal;line-height:1.2}
 }
 
