@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Pemesanan Sewa Mobil | Bali Trans</title>
+<meta name="description" content="Lengkapi detail perjalanan dan pemesanan sewa mobil Bali Trans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/pages/car-rental-booking.css?v=20261213-1">
+</head>
+<body class="bt-car-checkout">
+<main class="checkout-shell">
+  <header class="checkout-header">
+    <a class="checkout-back" id="checkoutBack" href="./sewa-mobil-bali.html"><span aria-hidden="true">←</span> Kembali ke pilihan mobil</a>
+    <a class="checkout-brand" href="./sewa-mobil-bali.html" aria-label="Bali Trans"><span class="brand-mark">B</span><span>Bali Trans</span></a>
+    <span class="secure-label"><span aria-hidden="true">⌑</span> Pemesanan aman</span>
+  </header>
+
+  <div class="checkout-progress" aria-label="Tahapan pemesanan">
+    <div class="progress-step is-active" data-progress="1"><span>1</span><small>Detail</small></div><i></i>
+    <div class="progress-step" data-progress="2"><span>2</span><small>Ringkasan</small></div><i></i>
+    <div class="progress-step" data-progress="3"><span>3</span><small>Persetujuan</small></div>
+  </div>
+
+  <section class="checkout-stage is-visible" data-stage="1" id="detailsStage">
+    <div class="stage-heading">
+      <span class="eyebrow">PEMESANAN SEWA MOBIL</span>
+      <h1>Lengkapi detail perjalanan</h1>
+      <p>Masukkan jadwal dan informasi kontak agar tim Bali Trans dapat menyiapkan pemesanan Anda.</p>
+    </div>
+    <article class="vehicle-mini-card">
+      <img id="vehicleImage" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=480&q=80" alt="Kendaraan pilihan">
+      <div><small id="vehicleCategory">KENDARAAN PILIHAN</small><h2 id="vehicleName">Toyota Avanza</h2><p id="vehicleMeta">6 penumpang · Harga per hari</p></div>
+      <button type="button" id="changeVehicle" class="text-action">Ubah</button>
+    </article>
+
+    <form id="rentalBookingForm" novalidate>
+      <section class="form-block">
+        <div class="block-heading"><span class="block-icon">01</span><div><h2>Jadwal perjalanan</h2><p>Tentukan waktu mulai dan selesai sewa.</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>Tanggal mulai <b>*</b></span><input type="date" id="pickupDate" required></label>
+          <label class="field"><span>Waktu penjemputan <b>*</b></span><input type="time" id="pickupTime" value="09:00" required></label>
+          <label class="field"><span>Tanggal selesai <b>*</b></span><input type="date" id="returnDate" required></label>
+          <label class="field"><span>Waktu selesai <b>*</b></span><input type="time" id="returnTime" value="09:00" required></label>
+        </div>
+      </section>
+      <section class="form-block">
+        <div class="block-heading"><span class="block-icon">02</span><div><h2>Lokasi penjemputan</h2><p>Masukkan nama hotel, villa, atau alamat penjemputan.</p></div></div>
+        <label class="field"><span>Lokasi penjemputan / nama hotel <b>*</b></span><input type="text" id="pickupLocation" placeholder="Contoh: The Anvaya Beach Resort, Kuta" autocomplete="street-address" required></label>
+        <p class="field-hint">Cantumkan nama hotel atau lokasi yang mudah ditemukan oleh pengemudi.</p>
+      </section>
+      <section class="form-block">
+        <div class="block-heading"><span class="block-icon">03</span><div><h2>Informasi pemesan</h2><p>Detail ini digunakan untuk menghubungi Anda terkait pemesanan.</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>Nama pemesan <b>*</b></span><input type="text" id="customerName" placeholder="Nama lengkap" autocomplete="name" required></label>
+          <label class="field"><span>Nomor WhatsApp <b>*</b></span><input type="tel" id="customerPhone" placeholder="+62 812 3456 7890" autocomplete="tel" required></label>
+        </div>
+      </section>
+      <div class="bottom-actions"><span class="required-note"><b>*</b> Wajib diisi</span><button class="primary-button" type="submit">Lanjutkan <span>→</span></button></div>
+    </form>
+  </section>
+
+  <section class="checkout-stage" data-stage="2" id="summaryStage" hidden>
+    <div class="stage-heading">
+      <span class="eyebrow">PERIKSA PESANAN</span>
+      <h1>Ringkasan pemesanan</h1>
+      <p>Pastikan detail perjalanan dan total biaya sudah sesuai sebelum memilih pembayaran.</p>
+    </div>
+    <article class="summary-panel">
+      <div class="summary-vehicle"><img id="summaryVehicleImage" src="" alt=""><div><small>KENDARAAN</small><h2 id="summaryVehicleName">Toyota Avanza</h2><p id="summaryVehicleCapacity">6 penumpang</p></div><button type="button" class="text-action" data-edit="1">Ubah</button></div>
+      <div class="summary-lines">
+        <div><span><i>▦</i> Jadwal sewa</span><strong id="summarySchedule">—</strong></div>
+        <div><span><i>◷</i> Durasi sewa</span><strong id="summaryDuration">—</strong></div>
+        <div><span><i>⌖</i> Penjemputan</span><strong id="summaryLocation">—</strong></div>
+        <div><span><i>♙</i> Pemesan</span><strong id="summaryCustomer">—</strong></div>
+        <div><span><i>◉</i> WhatsApp</span><strong id="summaryPhone">—</strong></div>
+      </div>
+      <div class="price-box">
+        <div><span>Harga sewa per hari</span><strong id="pricePerDay">Rp 450.000</strong></div>
+        <div><span>Durasi sewa</span><strong id="priceDuration">1 hari</strong></div>
+        <div class="price-total"><span>Total pemesanan</span><strong id="bookingTotal">Rp 450.000</strong></div>
+        <p>Harga total dihitung berdasarkan durasi dan tarif kendaraan yang dipilih.</p>
+      </div>
+    </article>
+
+    <section class="payment-section">
+      <div class="block-heading"><span class="block-icon">04</span><div><h2>Pilih metode pembayaran</h2><p>Pilih cara pembayaran yang paling nyaman.</p></div></div>
+      <div class="payment-grid">
+        <label class="payment-card is-selected"><input type="radio" name="paymentMethod" value="onsite" checked><span class="payment-symbol">⌖</span><span class="payment-text"><strong>Bayar di lokasi</strong><small>Bayar langsung saat layanan berlangsung. Tanpa deposit.</small></span><span class="radio-dot"></span></label>
+        <label class="payment-card"><input type="radio" name="paymentMethod" value="card"><span class="payment-symbol">▤</span><span class="payment-text"><strong>Kartu kredit / debit</strong><small>Pembayaran menggunakan kartu.</small></span><span class="radio-dot"></span></label>
+        <label class="payment-card"><input type="radio" name="paymentMethod" value="bank"><span class="payment-symbol">▥</span><span class="payment-text"><strong>Transfer bank</strong><small>Transfer melalui rekening bank.</small></span><span class="radio-dot"></span></label>
+        <label class="payment-card"><input type="radio" name="paymentMethod" value="va"><span class="payment-symbol">▦</span><span class="payment-text"><strong>Virtual account</strong><small>Pembayaran melalui nomor virtual account.</small></span><span class="radio-dot"></span></label>
+        <label class="payment-card"><input type="radio" name="paymentMethod" value="qris"><span class="payment-symbol">▧</span><span class="payment-text"><strong>QRIS</strong><small>Bayar melalui aplikasi pembayaran yang mendukung QRIS.</small></span><span class="radio-dot"></span></label>
+      </div>
+      <p class="payment-disclaimer"><span>ⓘ</span> Metode pembayaran online ditampilkan sebagai rancangan antarmuka. Transaksi online akan diaktifkan setelah payment gateway terhubung.</p>
+    </section>
+    <div class="bottom-actions"><button type="button" class="secondary-button" data-back="1">← Kembali</button><button type="button" class="primary-button" id="toTerms">Lanjutkan <span>→</span></button></div>
+  </section>
+
+  <section class="checkout-stage" data-stage="3" id="termsStage" hidden>
+    <div class="stage-heading">
+      <span class="eyebrow">LANGKAH TERAKHIR SEBELUM PEMBAYARAN</span>
+      <h1>Tinjau syarat dan ketentuan</h1>
+      <p>Periksa kembali informasi pemesanan dan ketentuan layanan sebelum melanjutkan.</p>
+    </div>
+    <article class="review-card">
+      <div class="review-card-heading"><h2>Pesanan Anda</h2><button type="button" class="text-action" data-edit="2">Ubah</button></div>
+      <div class="review-compact"><img id="termsVehicleImage" src="" alt=""><div><strong id="termsVehicleName">Toyota Avanza</strong><span id="termsVehicleDates">—</span><span id="termsVehicleLocation">—</span></div></div>
+      <div class="review-total"><span>Total pembayaran</span><strong id="termsTotal">Rp 450.000</strong></div>
+      <div class="review-payment"><span>Metode pembayaran</span><strong id="termsPaymentMethod">Bayar di lokasi</strong></div>
+    </article>
+    <article class="terms-card">
+      <h2>Syarat dan ketentuan sewa mobil</h2>
+      <div class="terms-copy">
+        <p><strong>1. Konfirmasi pemesanan</strong><br>Permintaan pemesanan akan mengikuti konfirmasi ketersediaan kendaraan dan persetujuan tim Bali Trans.</p>
+        <p><strong>2. Jadwal dan lokasi</strong><br>Pemesan bertanggung jawab memastikan tanggal, waktu, serta lokasi penjemputan sudah benar. Perubahan jadwal perlu dikomunikasikan kepada tim Bali Trans.</p>
+        <p><strong>3. Harga dan durasi</strong><br>Total yang ditampilkan merupakan perhitungan berdasarkan tarif kendaraan dan durasi yang dipilih. Ketentuan tambahan di luar layanan yang tercantum akan dikonfirmasi sebelum disepakati.</p>
+        <p><strong>4. Pembayaran</strong><br>Untuk pilihan bayar di lokasi, pembayaran dilakukan langsung saat layanan berlangsung tanpa deposit pada rancangan alur ini. Pembayaran online hanya dapat dilakukan setelah metode pembayaran resmi terintegrasi.</p>
+        <p><strong>5. Perubahan dan pembatalan</strong><br>Perubahan atau pembatalan pemesanan harus dikomunikasikan kepada tim Bali Trans untuk mendapatkan konfirmasi.</p>
+      </div>
+      <label class="terms-consent"><input type="checkbox" id="acceptTerms"><span>Saya telah membaca, memahami, dan menyetujui syarat dan ketentuan pemesanan sewa mobil Bali Trans.</span></label>
+      <p class="terms-error" id="termsError" hidden>Centang persetujuan syarat dan ketentuan untuk melanjutkan.</p>
+    </article>
+    <div class="bottom-actions"><button type="button" class="secondary-button" data-back="2">← Kembali</button><button type="button" class="primary-button" id="continuePayment" disabled>Lanjutkan ke pembayaran <span>→</span></button></div>
+  </section>
+
+  <section class="checkout-stage payment-final-stage" data-stage="4" id="paymentStage" hidden>
+    <div class="payment-clean-top"><button type="button" class="text-action" data-back="3">← Kembali ke persetujuan</button><span class="payment-lock">⌑ Pembayaran</span></div>
+    <div class="payment-final-content">
+      <div class="payment-final-icon" id="finalPaymentIcon">✓</div>
+      <span class="eyebrow">TAHAP PEMBAYARAN</span>
+      <h1 id="finalPaymentTitle">Metode pembayaran dipilih</h1>
+      <p id="finalPaymentDescription">Periksa informasi pembayaran Anda.</p>
+      <div class="final-amount"><span>Total pemesanan</span><strong id="finalTotal">Rp 450.000</strong></div>
+      <div class="final-method"><span>Metode pembayaran</span><strong id="finalMethod">Bayar di lokasi</strong></div>
+      <div class="gateway-notice" id="gatewayNotice"><strong>Pembayaran online belum diaktifkan</strong><p>Halaman dan pilihan pembayaran sudah disiapkan. Transaksi belum dapat diproses sampai payment gateway dan backend pemesanan Bali Trans terhubung. Tidak ada dana yang akan ditarik pada tahap pratinjau ini.</p></div>
+      <div class="onsite-notice" id="onsiteNotice" hidden><strong>Bayar langsung di lokasi layanan</strong><p>Anda memilih pembayaran tanpa deposit. Pembayaran dilakukan langsung saat layanan berlangsung. Konfirmasi pemesanan otomatis akan diaktifkan setelah backend Bali Trans tersedia.</p></div>
+      <button type="button" class="primary-button payment-finish-button" id="finishBooking">Selesai melihat alur pemesanan</button>
+      <p class="payment-footnote">Ini adalah pratinjau alur frontend. Belum ada pemesanan atau transaksi yang dikirim.</p>
+    </div>
+  </section>
+</main>
+<script src="./assets/js/pages/car-rental-booking.js?v=20261213-1"></script>
+</body>
+</html>
