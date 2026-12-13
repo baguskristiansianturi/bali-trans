@@ -660,3 +660,23 @@
  .bt-rental-page .bt-driver-hours-card strong{font-size:13px}
  .bt-rental-page .bt-driver-hours-card p{font-size:10px}
 }
+
+
+/* Full-bleed image cards for related transport services */
+.bt-service-image-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bt-service-image-card{position:relative;display:block;isolation:isolate;overflow:hidden;min-width:0;aspect-ratio:4/5;border-radius:15px;background:#dce5e9;color:#fff;text-decoration:none;box-shadow:0 5px 18px rgba(13,38,56,.09);transform:translateZ(0)}
+.bt-service-image-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.bt-service-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,35,.04) 25%,rgba(7,22,35,.76) 100%);transition:background .3s ease}
+.bt-service-image-card h3{position:absolute;left:17px;right:42px;bottom:18px;margin:0;color:#fff;font-size:clamp(14px,1.35vw,18px);line-height:1.2;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.24)}
+.bt-service-image-arrow{position:absolute;right:14px;bottom:15px;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.6);border-radius:50%;color:#fff;font-size:12px;transition:background .25s ease,transform .25s ease}
+.bt-service-image-card:hover img,.bt-service-image-card:focus-visible img{transform:scale(1.09);filter:saturate(1.08)}
+.bt-service-image-card:hover .bt-service-image-arrow,.bt-service-image-card:focus-visible .bt-service-image-arrow{background:rgba(255,255,255,.2);transform:translateX(2px)}
+.bt-service-image-card:active img{transform:scale(1.06)}
+.bt-service-image-card:focus-visible{outline:3px solid #1686b8;outline-offset:3px}
+@media(max-width:760px){
+ .bt-service-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bt-service-image-card{aspect-ratio:4/4.6;border-radius:12px}
+ .bt-service-image-card h3{left:12px;right:34px;bottom:13px;font-size:13px}
+ .bt-service-image-arrow{right:9px;bottom:10px;width:25px;height:25px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.bt-service-image-card img,.bt-service-image-arrow,.bt-service-image-shade{transition:none}}
