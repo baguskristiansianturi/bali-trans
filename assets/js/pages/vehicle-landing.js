@@ -24,50 +24,26 @@ const todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezon
 const today=todayDate();
 startInput.min=today;endInput.min=today;
 [startInput,endInput].forEach(input=>input.addEventListener('blur',()=>{if(!input.value)input.type='text';}));
-startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<startInput.value){endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;}renderCalendar();});
+startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<startInput.value){endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;}hideAvailabilityPreview();});
 endInput.addEventListener('change',()=>{endTimeInput.disabled=!endInput.value;if(!endInput.value)endTimeInput.value='';endTimeInput.setCustomValidity('');renderCalendar();});
 
-const calendarMonths=document.getElementById('vCalendarMonths');
-const calendarPrev=document.getElementById('vCalendarPrev'),calendarNext=document.getElementById('vCalendarNext');
-const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const weekdays=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
-let calendarBase=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-const parseDate=s=>{if(!s)return null;const p=s.split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):null;};
-const isUnavailable=d=>[0,6].includes(d.getDay())&&[2,3].includes(Math.floor(d.getDate()/7));
-function renderCalendar(){
- const chosenStart=parseDate(startInput.value),chosenEnd=parseDate(endInput.value);
- if(chosenStart){const offset=(chosenStart.getFullYear()-calendarBase.getFullYear())*12+chosenStart.getMonth()-calendarBase.getMonth();if(offset<0||offset>2)calendarBase=new Date(chosenStart.getFullYear(),chosenStart.getMonth(),1);}
- let count=3;
- if(chosenStart&&chosenEnd){const diff=(chosenEnd.getFullYear()-chosenStart.getFullYear())*12+chosenEnd.getMonth()-chosenStart.getMonth();count=Math.max(3,Math.min(6,diff+1));}
- const months=Array.from({length:count},(_,i)=>new Date(calendarBase.getFullYear(),calendarBase.getMonth()+i,1));
- calendarMonths.innerHTML=months.map(month=>{
-  const first=new Date(month.getFullYear(),month.getMonth(),1),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-  let cells=weekdays.map(w=>'<span class="bt-v-calendar-weekday">'+w+'</span>').join('');
-  for(let blank=0;blank<first.getDay();blank++)cells+='<span aria-hidden="true"></span>';
-  for(let day=1;day<=days;day++){
-   const d=new Date(month.getFullYear(),month.getMonth(),day),key=dateKey(d),past=key<today,busy=isUnavailable(d),inRange=chosenStart&&chosenEnd&&d>=chosenStart&&d<=chosenEnd;
-   const selectedStart=chosenStart&&key===dateKey(chosenStart),selectedEnd=chosenEnd&&key===dateKey(chosenEnd);
-   const cls=['bt-v-calendar-day',past?'is-past':busy?'is-unavailable':'is-available',inRange?'is-range':'',selectedStart?'is-range-start':'',selectedEnd?'is-range-end':'',key===today?'is-today':''].filter(Boolean).join(' ');
-   cells+='<button type="button" class="'+cls+'" data-calendar-date="'+key+'" '+(past||busy?'disabled':'')+' aria-label="'+day+' '+monthNames[month.getMonth()]+'">'+day+'</button>';
-  }
-  return '<section class="bt-v-calendar-month" data-calendar-month="'+monthKey(month)+'"><strong class="bt-v-calendar-month-title">'+monthNames[month.getMonth()]+' '+month.getFullYear()+'</strong><div class="bt-v-calendar-grid">'+cells+'</div></section>';
- }).join('');
- calendarMonths.querySelectorAll('[data-calendar-date]').forEach(button=>button.addEventListener('click',()=>{
-  const value=button.dataset.calendarDate;
-  if(!startInput.value||endInput.value||value<startInput.value){startInput.value=value;startTimeInput.disabled=false;endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;endInput.min=value;}
-  else{endInput.value=value;endTimeInput.disabled=false;endInput.min=startInput.value;}
-  renderCalendar();
- }));
- const target=chosenStart?monthKey(chosenStart):monthKey(calendarBase);
- const targetEl=calendarMonths.querySelector('[data-calendar-month="'+target+'"]');
- if(targetEl)targetEl.scrollIntoView({block:'start'});
+const preview=document.getElementById('vAvailabilityPreview'),previewDays=document.getElementById('vAvailabilityDays');
+const dayNames=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const monthShort=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const previewToday=new Date();previewToday.setHours(0,0,0,0);
+const previewDateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function renderAvailabilityPreview(){
+ const days=[];
+ for(let i=0;i<10;i++){
+  const d=new Date(previewToday);d.setDate(d.getDate()+i);
+  const unavailable=[0,6].includes(d.getDay())&&[2,3].includes(Math.floor(d.getDate()/7));
+  days.push('<div class="bt-v-preview-day '+(unavailable?'is-unavailable':'is-available')+'" aria-label="'+dayNames[d.getDay()]+' '+d.getDate()+' '+monthShort[d.getMonth()]+(unavailable?', tidak tersedia':', tersedia')+'"><span><small>'+dayNames[d.getDay()]+', '+monthShort[d.getMonth()]+'</small><b>'+d.getDate()+'</b></span><i class="fa-solid '+(unavailable?'fa-circle-xmark':'fa-circle-check')+'" aria-hidden="true"></i></div>');
+ }
+ previewDays.innerHTML=days.join('');
 }
-calendarPrev.addEventListener('click',()=>{calendarBase=new Date(calendarBase.getFullYear(),calendarBase.getMonth()-1,1);renderCalendar();});
-calendarNext.addEventListener('click',()=>{calendarBase=new Date(calendarBase.getFullYear(),calendarBase.getMonth()+1,1);renderCalendar();});
-[startInput,endInput].forEach(input=>input.addEventListener('change',renderCalendar));
-renderCalendar();
+function hideAvailabilityPreview(){preview.classList.add('is-hidden');}
+renderAvailabilityPreview();
+[startInput,startTimeInput,endInput,endTimeInput,driverInput].forEach(input=>input.addEventListener('change',hideAvailabilityPreview));
 
 availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!startTimeInput.value||!endInput.value||!endTimeInput.value||!driverInput.value)return;
 const startDateTime=startInput.value+'T'+startTimeInput.value,endDateTime=endInput.value+'T'+endTimeInput.value;
