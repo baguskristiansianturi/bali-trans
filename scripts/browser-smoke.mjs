@@ -537,6 +537,7 @@ try {
     'watersport-snorkeling-tanjung-benoa.html', 'watersport-tanjung-benoa.html',
     'watersport-wakeboard-tanjung-benoa.html'
   ];
+  await page.setViewportSize({ width: 360, height: 800 });
   for (const route of standalonePages) {
     await page.goto('http://127.0.0.1:4173/' + route, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]');
@@ -555,6 +556,11 @@ try {
     });
     if (audit.headers !== 1 || audit.footers !== 1) throw new Error(route + ': expected exactly one shared header and footer');
     if (audit.width > audit.viewport + 2) throw new Error(route + ': horizontal overflow (' + audit.width + 'px vs ' + audit.viewport + 'px)');
+    if (route === 'sewa-mobil-bali.html' &&
+        (!audit.headerBox || audit.headerBox.left < -1 || audit.headerBox.right > audit.viewport + 1 ||
+         !audit.brandBox || audit.brandBox.left < 0 || !audit.actionsBox || audit.actionsBox.right > audit.viewport + 1)) {
+      throw new Error('Sewa Mobil Bali header/logo/actions are shifted outside the 360px viewport: ' + JSON.stringify(audit));
+    }
   }
   console.log('PASS shared shell and 360px overflow audit across ' + standalonePages.length + ' standalone pages');
 
