@@ -537,3 +537,27 @@
 .bt-rental-page .bt-inclusion-subheading>i{font-size:1em;line-height:1.2;margin-top:0;align-self:flex-start}
 .bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
 @media(max-width:760px){.bt-rental-page .bt-inclusion-subheading{gap:10px}}
+
+
+/* Inclusion heading icon: soft circular outline with clear spacing from the title. */
+.bt-rental-page .bt-inclusion-subheading{align-items:flex-start;gap:12px}
+.bt-rental-page .bt-inclusion-subheading>i{
+  box-sizing:border-box;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #e2e6ea;
+  border-radius:50%;
+  background:#f7f8fa;
+  color:#087fbd;
+  font-size:21px;
+  line-height:1;
+}
+.bt-rental-page .bt-inclusion-subheading>span{display:block;flex:1;min-width:0}
+@media(max-width:760px){
+  .bt-rental-page .bt-inclusion-subheading{gap:11px}
+  .bt-rental-page .bt-inclusion-subheading>i{flex-basis:42px;width:42px;height:42px;font-size:20px}
+}
