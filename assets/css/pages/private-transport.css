@@ -988,3 +988,57 @@
   clip:auto;
   clip-path:none;
 }
+
+
+/* Final fleet card refinement: soft grey base, sea-blue accents, quiet outline action. */
+.bt-rental-page .bt-vehicle-card{
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.bt-rental-page .bt-vehicle-card:hover{
+  border-color:#d7dde2;
+  background:#f8f9fa;
+  box-shadow:0 4px 13px rgba(25,35,45,.045);
+}
+.bt-rental-page .bt-vehicle-card:active{
+  background:#f0f2f4;
+  border-color:#cfd5da;
+}
+.bt-rental-page .bt-vehicle-card:focus-visible{
+  outline:2px solid #cbd3d9;
+  outline-offset:2px;
+}
+.bt-rental-page .bt-vehicle-price strong{
+  color:#102f50;
+}
+.bt-rental-page .bt-vehicle-spec i{
+  color:#2586a7;
+}
+.bt-rental-page .bt-vehicle-detail{
+  background:#fff;
+  border:1px solid #dfe3e6;
+  color:#75808a;
+  font-weight:450;
+}
+.bt-rental-page .bt-vehicle-detail:hover,
+.bt-rental-page .bt-vehicle-detail:active{
+  background:#eef0f2;
+  border-color:#d5dadd;
+  color:#35414a;
+}
+.bt-rental-page .bt-vehicle-ribbon{
+  background:#2586a7;
+  color:#fff;
+  box-shadow:0 1px 3px rgba(25,35,45,.08);
+}
+.bt-rental-page .bt-vehicle-discount{
+  background:#2586a7;
+  color:#fff;
+  box-shadow:0 1px 3px rgba(25,35,45,.08);
+}
+@media(hover:none){
+  .bt-rental-page .bt-vehicle-card:hover{background:#fff}
+  .bt-rental-page .bt-vehicle-card:active{background:#f0f2f4}
+  .bt-rental-page .bt-vehicle-detail:hover{background:#fff;color:#75808a}
+  .bt-rental-page .bt-vehicle-detail:active{background:#eef0f2;color:#35414a}
+}
