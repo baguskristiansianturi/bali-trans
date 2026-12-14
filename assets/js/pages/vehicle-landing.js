@@ -67,6 +67,7 @@ startInput.addEventListener('change',()=>{
  const earliestEnd=startInput.value||tomorrow;
  endInput.min=earliestEnd;
  if(endInput.value&&endInput.value<earliestEnd)endInput.value='';
+ syncEndDatePlaceholder();
  endTimeInput.setCustomValidity('');
 });
 endInput.addEventListener('change',()=>{endTimeInput.setCustomValidity('');});
