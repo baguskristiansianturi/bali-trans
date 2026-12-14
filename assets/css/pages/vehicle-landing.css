@@ -200,12 +200,12 @@ body.bt-rental-page-shell .bt-home-site-header{
 
 
 /* Calya page: 30px separation between distinct sections; no decorative divider above the terms card. */
-.bt-vehicle-landing > section:not(.bt-rental-hero){
+.bt-vehicle-landing.bt-vehicle-landing > section:not(.bt-rental-hero){
  margin-top:30px!important;
  padding-top:0!important;
 }
-.bt-vehicle-landing > .bt-v-overview{margin-top:30px!important;padding-top:0!important}
-.bt-vehicle-landing > .bt-v-booking-info{border-top:0!important}
+.bt-vehicle-landing.bt-vehicle-landing > .bt-v-overview{margin-top:30px!important;padding-top:0!important}
+.bt-vehicle-landing.bt-vehicle-landing > .bt-v-booking-info{border-top:0!important}
 /* The 30px rhythm is outside section boundaries, not between elements inside a section. */
 @media(max-width:760px){
  .bt-vehicle-landing.bt-vehicle-landing > section:not(.bt-rental-hero){
