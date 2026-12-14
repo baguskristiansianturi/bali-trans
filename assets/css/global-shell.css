@@ -551,3 +551,15 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-grid{column-gap:13px}
  .bt-site-footer .bt-footer-links a{font-size:11px}
 }
+
+
+/* Contact CTA and social links sit together at the end of the footer, directly above payment methods. */
+.bt-site-footer .bt-footer-extras{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:18px 0 16px}
+.bt-site-footer .bt-footer-extras .bt-footer-news{max-width:320px}
+.bt-site-footer .bt-footer-extras .bt-footer-social{margin:0 0 2px auto}
+.bt-site-footer .bt-footer-extras .bt-social-links{display:flex;align-items:center;gap:14px}
+@media(max-width:700px){
+ .bt-site-footer .bt-footer-extras{align-items:stretch;flex-direction:column;gap:18px;padding:16px 0}
+ .bt-site-footer .bt-footer-extras .bt-footer-news{max-width:none}
+ .bt-site-footer .bt-footer-extras .bt-footer-social{margin:0}
+}
