@@ -208,25 +208,33 @@
           return '<main class="bt-support-page bt-support-contact">' +
             renderSupportPageHero('Let’s plan your Bali trip.', 'Tell us what you have in mind. Our team can help with tours, private transport, pickup arrangements and trip details.', 'Contact') +
             '<section class="bt-support-section"><div class="bt-support-container bt-contact-layout">' +
-              '<aside class="bt-contact-aside"><div class="bt-support-section-heading"><div><p class="bt-support-eyebrow">GET IN TOUCH</p><h2>How can we help?</h2><p>Share a few trip details so we can understand your plans and guide you to the right service.</p></div></div>' +
+              '<aside class="bt-contact-aside">' +
+                '<div class="bt-contact-intro"><p class="bt-support-eyebrow">WE’RE HERE TO HELP</p><h2>A better trip starts with a conversation.</h2><p>Tell us a little about your plans. We’ll help you understand the right service and the details to prepare before booking.</p></div>' +
                 '<div class="bt-contact-info-list">' +
-                  '<article class="bt-contact-info"><span class="bt-contact-info-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span><div><h3>Service area</h3><p>Bali, Indonesia. Tell us your preferred pickup area and destinations.</p></div></article>' +
-                  '<article class="bt-contact-info"><span class="bt-contact-info-icon"><i class="fas fa-route" aria-hidden="true"></i></span><div><h3>Tours & private transport</h3><p>Share your travel date, group size and places you would like to visit.</p></div></article>' +
-                  '<article class="bt-contact-info"><span class="bt-contact-info-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><div><h3>Before you book</h3><p>Confirm the final price, inclusions, availability and cancellation terms before paying.</p></div></article>' +
+                  '<article class="bt-contact-info"><span class="bt-contact-info-number">01</span><div><h3>Choose the right service</h3><p>Day tours, private transport and island trips — let us know what suits your itinerary.</p></div></article>' +
+                  '<article class="bt-contact-info"><span class="bt-contact-info-number">02</span><div><h3>Share your travel details</h3><p>Travel date, pickup area, group size and destinations help us understand your request.</p></div></article>' +
+                  '<article class="bt-contact-info"><span class="bt-contact-info-number">03</span><div><h3>Review before you confirm</h3><p>Check availability, final pricing, inclusions and terms with our team before making payment.</p></div></article>' +
                 '</div>' +
-                '<div class="bt-contact-help-card"><span><i class="fas fa-circle-question" aria-hidden="true"></i></span><div><strong>Need a quick answer?</strong><p>Browse our help centre for booking and travel information.</p><button type="button" onclick="navigateTo(\'help\')">Visit help centre <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div>' +
+                '<div class="bt-contact-help-card"><span class="bt-contact-help-symbol"><i class="fas fa-circle-question" aria-hidden="true"></i></span><div><strong>Looking for a quick answer?</strong><p>Explore common questions and practical travel information in our Help Centre.</p><button type="button" onclick="navigateTo(\'help\')">Explore Help Centre <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div>' +
               '</aside>' +
-              '<section class="bt-contact-form-card"><div class="bt-contact-form-heading"><span class="bt-contact-form-mark"><i class="fas fa-paper-plane" aria-hidden="true"></i></span><div><h2>Send an enquiry</h2><p>Complete the form and continue securely to WhatsApp.</p></div></div>' +
+              '<section class="bt-contact-form-card" aria-labelledby="btContactFormTitle">' +
+                '<div class="bt-contact-form-topline"><span>CONTACT FORM</span><span><i class="fas fa-lock" aria-hidden="true"></i> Private enquiry</span></div>' +
+                '<div class="bt-contact-form-heading"><div><p class="bt-contact-form-step">YOUR TRIP · 01 / 01</p><h2 id="btContactFormTitle">Send us your enquiry</h2><p>Complete the details below and continue to WhatsApp.</p></div><span class="bt-contact-form-mark"><i class="fas fa-paper-plane" aria-hidden="true"></i></span></div>' +
                 '<form id="contactEnquiryForm" onsubmit="submitContactEnquiry(event)" class="bt-support-form">' +
+                  '<div class="bt-contact-form-section-title"><span>01</span><strong>Your details</strong></div>' +
                   '<div class="bt-support-form-grid">' +
-                    '<label class="bt-support-field"><span>Your name <b>*</b></span><input id="contactName" name="name" required autocomplete="name" placeholder="Your full name"></label>' +
-                    '<label class="bt-support-field"><span>Email address <b>*</b></span><input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>' +
-                    '<label class="bt-support-field"><span>Service required <b>*</b></span><select id="contactService" name="service" required><option value="">Choose a service</option><option>Day tour</option><option>Private transport</option><option>Airport transfer</option><option>Island trip</option><option>Other trip enquiry</option></select></label>' +
+                    '<label class="bt-support-field"><span>Full name <b>*</b></span><input id="contactName" name="name" required autocomplete="name" placeholder="Enter your full name"></label>' +
+                    '<label class="bt-support-field"><span>Email address <b>*</b></span><input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>' +
+                  '</div>' +
+                  '<div class="bt-contact-form-section-title bt-contact-form-section-trip"><span>02</span><strong>Your trip details</strong></div>' +
+                  '<div class="bt-support-form-grid">' +
+                    '<label class="bt-support-field"><span>Service required <b>*</b></span><select id="contactService" name="service" required><option value="">Select a service</option><option>Day tour</option><option>Private transport</option><option>Airport transfer</option><option>Island trip</option><option>Other trip enquiry</option></select></label>' +
                     '<label class="bt-support-field"><span>Planned date</span><input id="contactDate" name="date" type="date" min="' + minDate + '"></label>' +
                   '</div>' +
-                  '<label class="bt-support-field bt-support-message-field"><span>Trip details <b>*</b></span><textarea id="contactMessage" name="message" required rows="5" placeholder="Pickup area, group size, destinations and any questions..."></textarea></label>' +
-                  '<div class="bt-support-form-footer"><p><i class="fas fa-lock" aria-hidden="true"></i> Your details are used to respond to this enquiry.</p><button type="submit">Continue to WhatsApp <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>' +
-                '</form></section>' +
+                  '<label class="bt-support-field bt-support-message-field"><span>How can we help? <b>*</b></span><textarea id="contactMessage" name="message" required rows="4" placeholder="Tell us your pickup area, group size, destinations or any questions..."></textarea></label>' +
+                  '<div class="bt-support-form-footer"><p><i class="fas fa-shield-halved" aria-hidden="true"></i> Your information is used only to respond to this enquiry.</p><button type="submit">Continue to WhatsApp <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>' +
+                '</form>' +
+              '</section>' +
             '</div></section></main>';
         }
 
