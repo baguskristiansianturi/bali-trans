@@ -2,10 +2,17 @@
 function renderHomeView(){
  const blogs=(typeof BALI_BLOGS!=='undefined'?BALI_BLOGS:[]).filter(b=>!b.publicationStatus||b.publicationStatus==='PUBLISHED').slice(0,4);
  const destinations=[
- ['Tanah Lot','Ikon Bali yang abadi','https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85','place:tanah-lot'],
- ['Pura Uluwatu','Sunset terbaik di Bali','https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=900&q=85','place:uluwatu'],
- ['Nusa Dua','Pantai eksklusif','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85','region:south'],
- ['Ubud','Wisata alam & budaya','https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=85','region:central']
+ ['Seminyak','20+ aktivitas seru','https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85','region:south'],
+ ['Canggu','20+ aktivitas seru','https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85','region:south'],
+ ['Ubud','20+ aktivitas seru','https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=85','region:central'],
+ ['Kintamani','20+ aktivitas seru','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85','region:central'],
+ ['Nusa Dua','20+ aktivitas seru','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85','region:south'],
+ ['Bedugul','20+ aktivitas seru','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85','region:north'],
+ ['Lovina','20+ aktivitas seru','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85','region:north'],
+ ['Amed','20+ aktivitas seru','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85','region:east'],
+ ['Kuta','20+ aktivitas seru','https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85','region:south'],
+ ['Legian','20+ aktivitas seru','https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=85','region:south'],
+ ['Denpasar','20+ aktivitas seru','https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85','region:south']
  ];
  const activities=[
  ['Menonton Tari Kecak','Uluwatu','https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=700&q=85','category:temples'],
