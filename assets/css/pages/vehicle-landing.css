@@ -247,3 +247,11 @@ body.bt-rental-page-shell .bt-home-site-header{
 .bt-vehicle-landing .bt-faq-scroll::-webkit-scrollbar-thumb{border-radius:8px;background:#c5d4de}
 .bt-vehicle-landing .bt-rental-faq .bt-faq-scroll summary{font-size:12px!important}
 .bt-vehicle-landing .bt-rental-faq .bt-faq-scroll details p{font-size:11px!important}
+
+
+/* Calya filter: visible end-date hint and explicit time field label. */
+.bt-v-date-time-grid .bt-v-end-date-field{position:relative}
+.bt-v-date-time-grid .bt-v-date-placeholder{position:absolute;left:36px;z-index:1;color:#496174;font:600 10px Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.bt-v-date-time-grid .bt-v-end-date-field input:focus + .bt-v-date-placeholder{display:none}
+.bt-v-date-time-grid .bt-v-time-label{flex:none;color:#496174;font:600 9px Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
+@media(max-width:760px){.bt-v-date-time-grid .bt-v-date-placeholder{left:26px;font-size:9px}.bt-v-date-time-grid .bt-v-time-label{font-size:8px}}
