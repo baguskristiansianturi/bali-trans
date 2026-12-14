@@ -309,3 +309,19 @@ body.bt-rental-page-shell .bt-home-site-header{
  .bt-vehicle-landing .bt-v-date-field>span{font-size:7.5px!important;line-height:11px!important}
  .bt-vehicle-landing .bt-v-date-field>input{height:17px!important;min-height:17px!important;font-size:9px!important;line-height:17px!important}
 }
+
+
+/* Final compact filter labels: neutral grey, regular weight, visually separate from icons. */
+.bt-vehicle-landing .bt-v-date-field>span{
+ color:#89939a!important;
+ font-size:8px!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+.bt-vehicle-landing .bt-v-date-field>input{
+ color:#354b59!important;
+ font-weight:500!important;
+}
+@media(max-width:760px){
+ .bt-vehicle-landing .bt-v-date-field>span{font-size:8px!important}
+}
