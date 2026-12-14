@@ -49,8 +49,8 @@
   const mobileExtraHTML =
     '<section class="bt-mobile-account" id="mobileAccountPanel" aria-label="Your account">' +
       '<a class="bt-mobile-account-primary" id="mobileLoginButton" href="' + routes.account + '">Log in</a>' +
-      '<button class="bt-mobile-account-primary hidden" id="mobileLogoutButton" type="button">Log out</button>' +
-      '<p class="bt-mobile-register-note" id="mobileRegisterNote">Don\'t have an account? <a href="' + routes.account + '&amp;mode=register">Register</a></p>' +
+      '<button class="bt-mobile-account-primary hidden" id="mobileLogoutButton" type="button">Keluar</button>' +
+      '<p class="bt-mobile-register-note" id="mobileRegisterNote">Belum memiliki akun? <a href="' + routes.account + '&amp;mode=register">Mendaftar</a></p>' +
     '</section>' +
     (isHomePage ? '<div class="bt-mobile-extras">' +
         '<button type="button" data-shell-action="help">Help</button>' +
@@ -158,7 +158,7 @@
       const mobileRegister = document.getElementById('mobileRegisterNote');
       if (mobileLogin) mobileLogin.classList.toggle('hidden', signedIn);
       if (mobileLogout) mobileLogout.classList.toggle('hidden', !signedIn);
-      if (mobileRegister) mobileRegister.classList.toggle('hidden', signedIn);
+      if (mobileRegister) mobileRegister.classList.remove('hidden');
     }
     refreshAccountMenu();
 
