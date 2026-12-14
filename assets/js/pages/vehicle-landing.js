@@ -34,7 +34,21 @@ const canonical=document.querySelector('link[rel="canonical"]');if(canonical)can
 const put=(key,value)=>{const el=document.getElementById(key);if(el)el.textContent=value;};
 put('vHeroTitle',id==='calya'?'Sewa Mobil Calya Bali':'Sewa '+car.name+' di Bali');put('vHeroIntro',car.intro);put('vSubheading',car.heading);put('vLongDescription',car.description);
 const front=document.getElementById('vPhotoFront');front.src=car.photo;front.alt='Tampilan kendaraan '+car.name;
-const book=document.getElementById('vBookingLink');book.href='./car-rental-booking.html?vehicle='+encodeURIComponent(id);
+const book=document.getElementById('vBookingLink');
+book.href='#vAvailabilityForm';
+book.addEventListener('click',e=>{
+ e.preventDefault();
+ const target=document.getElementById('vAvailabilityForm');
+ if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+});
+const whatsappLink=document.querySelector('[data-whatsapp-link]');
+if(whatsappLink){
+ const whatsappNumber=window.BALI_TRANS_WHATSAPP_NUMBER||'628218187917';
+ const whatsappMessage='Halo Bali Trans, apakah mobil '+car.name+' tersedia untuk disewa pada tanggal ____ hingga tanggal ____? Terima kasih.';
+ whatsappLink.href='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(whatsappMessage);
+ whatsappLink.target='_blank';
+ whatsappLink.rel='noopener noreferrer';
+}
 const startInput=document.getElementById('vStartDate'),startTimeInput=document.getElementById('vStartTime'),endInput=document.getElementById('vEndDate'),endTimeInput=document.getElementById('vEndTime'),driverInput=document.getElementById('vDriverOption'),availabilityForm=document.getElementById('vAvailabilityForm');
 const driverIcon=document.getElementById('vDriverIcon');
 driverInput.addEventListener('change',()=>{driverIcon.className=driverInput.value==='without_driver'?'fa-solid fa-key':'fa-solid fa-user-tie';});
