@@ -133,8 +133,6 @@
         '</a>' +
         '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan tur, aktivitas, tiket atraksi, dan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda.</p>' +
         '<a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya tentang kami <i class="fas fa-arrow-right" aria-hidden="true"></i></a>' +
-        '<div class="bt-footer-social"><h2>Ikuti Kami</h2><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></div>' +
-        '<div class="bt-footer-news"><h2>Butuh bantuan?</h2><p>Tim kami siap membantu rencana perjalanan Anda.</p><a href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane" aria-hidden="true"></i></a></div>' +
       '</section>' +
       '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
         '<a href="' + routes.destinations + '">Destinasi</a>' +
@@ -158,7 +156,7 @@
         '<a href="' + routes.terms + '">Syarat &amp; Ketentuan</a>' +
         '<a href="' + routes.privacy + '">Kebijakan Privasi</a>' +
       '</nav>' +
-    '</div><div class="bt-payment-methods"><div><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
+    '</div><div class="bt-footer-extras"><div class="bt-footer-news"><h2>Butuh bantuan?</h2><p>Tim kami siap membantu rencana perjalanan Anda.</p><a href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane" aria-hidden="true"></i></a></div><div class="bt-footer-social"><h2>Ikuti Kami</h2><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></div></div><div class="bt-payment-methods"><div><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
 
 
   function init() {
