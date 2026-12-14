@@ -159,7 +159,6 @@
         '<a href="./private-transport.html">Private Transport</a>' +
         '<a href="./transport-service.html">Car Rental &amp; Motorbike</a>' +
       '</nav>' +
-      '<section class="bt-footer-hours" aria-label="Jam Operasional"><h2>Jam Operasional</h2><div class="bt-footer-hours-card"><div><span>Layanan reguler</span><strong>06.00–23.00 WITA</strong></div><div><span>Customer Service</span><strong>24 jam setiap hari</strong></div></div></section>' +
       '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
 </div><div class="bt-payment-methods"><div><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
 
