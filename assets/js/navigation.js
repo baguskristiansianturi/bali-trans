@@ -68,6 +68,9 @@
                 case 'contact':
                     container.innerHTML = renderContactView();
                     break;
+                case 'order-confirmation':
+                    container.innerHTML = renderOrderConfirmationView();
+                    break;
                 case 'account':
                     container.innerHTML = renderAccountView();
                     break;
@@ -157,6 +160,7 @@
                 home: ['Bali Trans | Bali Tours, Activities & Private Transport', defaultDescription],
                 about: ['About Bali Trans | Our Approach to Bali Travel', 'Learn about Bali Trans and how we help travellers explore Bali tours and arrange private transport.'],
                 contact: ['Contact Bali Trans | Plan Your Bali Trip', 'Contact Bali Trans to discuss Bali tours, private transport, pickup arrangements and trip details.'],
+                'order-confirmation': ['Order Confirmation | Bali Trans', 'Send your booking reference and contact details to request booking confirmation from Bali Trans.'],
                 account: ['Account Access | Bali Trans', 'Learn about account registration availability and continue browsing as a guest.'],
                 help: ['Help Centre | Bali Trans', 'Find practical answers about trips, bookings, payments, changes and cancellations.'],
                 'help-topic': ['Travel Help Guide | Bali Trans', 'Practical information about Bali Trans services and booking arrangements.'],
