@@ -104,7 +104,21 @@
           '<div class="bt-locale-control" id="localeControl"><button class="bt-locale" type="button" id="localeButton" aria-label="Choose language and currency" aria-controls="localeMenu" aria-expanded="false"><span class="bt-locale-flag" id="localeCurrentFlag" aria-hidden="true">🇮🇩</span><span id="localeCurrentCode" class="bt-locale-current-code">IDR</span><i class="fas fa-chevron-down"></i></button><div class="bt-locale-menu hidden" id="localeMenu">' + localeHTML + '</div></div>' +
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
-      '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-mobile-links" aria-label="Site menu">' + linkHTML + '</nav></div></div>';
+      '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-menu-category-rail" aria-label="Kategori navigasi">' +
+        '<a class="bt-menu-category" href="' + routes.contact + '"><i class="fas fa-headset" aria-hidden="true"></i><span>Kontak</span></a>' +
+        '<a class="bt-menu-category" href="./transport-service.html"><i class="fas fa-concierge-bell" aria-hidden="true"></i><span>Layanan</span></a>' +
+        '<a class="bt-menu-category" href="' + routes.confirmation + '"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span>Konfirmasi</span></a>' +
+        '<a class="bt-menu-category" href="' + routes.help + '"><i class="far fa-circle-question" aria-hidden="true"></i><span>Bantuan</span></a>' +
+      '</nav><div class="bt-menu-shortcuts">' +
+        '<button type="button" data-shell-action="wishlist"><i class="far fa-heart" aria-hidden="true"></i><span>Wishlist</span><small id="mobileWishlistCount">0</small></button>' +
+        '<a href="' + home + '?page=cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span>Keranjang</span></a>' +
+        '<button type="button" data-shell-action="recent"><i class="far fa-clock" aria-hidden="true"></i><span>Baru Dilihat</span></button>' +
+        '<a href="' + routes.account + '"><i class="far fa-user" aria-hidden="true"></i><span>Member Area</span></a>' +
+      '</div><section class="bt-mobile-account" id="mobileAccountPanel" aria-label="Akun">' +
+        '<a class="bt-mobile-account-primary" id="mobileLoginButton" href="' + routes.account + '">Masuk</a>' +
+        '<button class="bt-mobile-account-primary hidden" id="mobileLogoutButton" type="button">Keluar</button>' +
+        '<p class="bt-mobile-register-note" id="mobileRegisterNote">Belum memiliki akun? <a href="' + routes.account + '&amp;mode=register">Mendaftar</a></p>' +
+      '</section></div></div>';
   }
 
   const footer = document.createElement('footer');
