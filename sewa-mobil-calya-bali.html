@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/pages/private-transport.css?v=20261213-24">
 <link rel="stylesheet" href="./assets/css/global-shell.css?v=20261214-footer-credit-align-2">
-<link rel="stylesheet" href="./assets/css/pages/vehicle-landing.css?v=20261215-filter-labels-3">
+<link rel="stylesheet" href="./assets/css/pages/vehicle-landing.css?v=20261215-original-filter-layout-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,10 +68,10 @@
 <p id="vHeroIntro">Sewa Toyota Calya di Bali, tersedia lepas kunci atau dengan sopir Muslim untuk perjalanan yang lebih praktis.</p>
 <form class="bt-rental-search bt-v-availability-search" id="vAvailabilityForm">
 <div class="bt-v-date-time-grid">
-<label class="bt-v-date-field"><i class="fa-regular fa-calendar"></i><span>Tanggal mulai</span><input type="date" id="vStartDate" required aria-label="Tanggal mulai"></label>
-<label class="bt-v-date-field"><i class="fa-regular fa-clock"></i><span>Jam</span><input type="time" id="vStartTime" required aria-label="Jam mulai"></label>
-<label class="bt-v-date-field"><i class="fa-regular fa-calendar-check"></i><span>Tanggal selesai</span><input type="date" id="vEndDate" required aria-label="Tanggal selesai"></label>
-<label class="bt-v-date-field"><i class="fa-regular fa-clock"></i><span>Jam</span><input type="time" id="vEndTime" required aria-label="Jam selesai"></label>
+<label><i class="fa-regular fa-calendar"></i><input type="date" id="vStartDate" required aria-label="Tanggal mulai"></label>
+<label><i class="fa-regular fa-clock"></i><input type="time" id="vStartTime" aria-label="Jam" required></label>
+<label><i class="fa-regular fa-calendar-check"></i><input type="date" id="vEndDate" required aria-label="Tanggal selesai"></label>
+<label><i class="fa-regular fa-clock"></i><input type="time" id="vEndTime" aria-label="Jam" required></label>
 </div>
 <div class="bt-v-filter-actions">
 <label class="bt-v-driver-choice"><i class="fa-solid fa-user-tie" id="vDriverIcon"></i><select id="vDriverOption" required aria-label="Pilihan Layanan"><option value="" selected disabled>Pilih Layanan</option><option value="with_driver">Dengan Sopir</option><option value="without_driver">Tanpa Sopir</option></select></label>
