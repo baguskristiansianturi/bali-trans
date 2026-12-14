@@ -137,6 +137,11 @@
   margin-top:0!important;
   margin-bottom:0!important;
  }
+ /* Jarak pertama setelah hero dibuat sedikit lebih lega; ritme bagian berikutnya tetap rapat dan konsisten. */
+ .bt-vehicle-landing.bt-vehicle-landing > .bt-v-overview{
+  padding-top:30px!important;
+  padding-bottom:10px!important;
+ }
  .bt-vehicle-landing.bt-vehicle-landing > section:last-child{
   padding-bottom:20px!important;
  }
