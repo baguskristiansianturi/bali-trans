@@ -430,7 +430,12 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-links{gap:9px}
  .bt-site-footer .bt-payment-methods{align-items:flex-start;flex-direction:column;gap:10px;width:100%;padding:14px 0}
  .bt-site-footer .bt-payment-methods>div:first-child{width:100%}
- .bt-site-footer .bt-payment-logos{justify-content:flex-start;width:100%}
+ .bt-site-footer .bt-payment-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:6px;width:100%}
+ .bt-site-footer .bt-payment-logos>span{box-sizing:border-box;width:100%;min-width:0;height:29px;padding:0 2px;font-size:clamp(6px,1.8vw,8px)}
+ .bt-site-footer .bt-payment-logos .bt-pay-visa{min-width:0;font-size:12px}
+ .bt-site-footer .bt-payment-logos .bt-pay-master{font-size:clamp(5px,1.55vw,7px)}
+ .bt-site-footer .bt-payment-logos .bt-pay-qris{font-size:9px}
+ .bt-site-footer .bt-payment-logos .bt-pay-va,.bt-site-footer .bt-payment-logos .bt-pay-bank{font-size:clamp(5px,1.45vw,6.5px)}
  .bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px;padding-top:10px;font-size:9px}
  .bt-site-footer .bt-footer-bottom>span{width:auto;white-space:nowrap}
  .bt-site-footer .bt-footer-bottom>span:last-child{text-align:right}
