@@ -47,6 +47,13 @@
           ]}
         };
 
+        function renderSupportPageHero(title, description, currentLabel) {
+          return '<section class="bt-support-hero"><div class="bt-support-container bt-support-hero-inner">' +
+            '<nav class="bt-support-breadcrumb" aria-label="Breadcrumb"><a href="./index.html" onclick="event.preventDefault();navigateTo(\\'home\\')">Home</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span>' + currentLabel + '</span></nav>' +
+            '<div class="bt-support-hero-copy"><p class="bt-support-eyebrow">BALI TRANS · CUSTOMER CARE</p><h1>' + title + '</h1><p>' + description + '</p></div>' +
+            '</div></section>';
+        }
+
         function renderHelpCenterView() {
           const topics = [
             ['faq','Frequently asked questions','Answers to common planning questions','fa-circle-question'],
@@ -58,10 +65,16 @@
             ['tours','Tours and activities','Itinerary and activity information','fa-map-location-dot'],
             ['island-trip','Island trips','Transfers, departure times and activity preparation','fa-water']
           ];
-          return `<main class="min-h-screen bg-slate-50"><section class="bg-slate-900 text-white"><div class="mx-auto max-w-6xl px-4 py-12 sm:py-16"><p class="text-xs font-extrabold uppercase tracking-[.18em] text-teal-300">Bali Trans · Help centre</p><h1 class="mt-3 max-w-3xl text-3xl font-black tracking-tight sm:text-5xl">How can we help?</h1><p class="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">Browse clear answers about trips, bookings, payments and changes. If your question is specific to your plans, contact our team.</p><button onclick="navigateTo('contact')" class="mt-6 rounded-xl bg-teal-500 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-teal-400">Contact the team <i class="fas fa-arrow-right ml-2"></i></button></div></section><section class="mx-auto max-w-6xl px-4 py-10 sm:py-14"><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${topics.map(function(t){return '<a href="?view=help-topic&id='+t[0]+'" onclick="event.preventDefault();navigateTo(\'help-topic\',\''+t[0]+'\')" class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><i class="fas '+t[3]+'"></i></span><h2 class="mt-4 font-extrabold text-slate-900 group-hover:text-teal-800">'+t[1]+'</h2><p class="mt-2 text-sm leading-6 text-slate-600">'+t[2]+'</p><span class="mt-4 inline-flex items-center text-xs font-bold text-teal-700">Read guide <i class="fas fa-arrow-right ml-2"></i></span></a>';}).join('')}</div><div class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="text-xl font-black text-slate-900">Before you confirm a trip</h2><p class="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Always review the agreed price, service details, timing, pickup arrangements and cancellation terms. An enquiry by itself is not a confirmed booking.</p><div class="mt-4 flex flex-wrap gap-3"><button onclick="navigateTo('terms')" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700">Terms and conditions</button><button onclick="navigateTo('contact')" class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Ask a question</button></div></div></section></main>`;
+          return '<main class="bt-support-page bt-support-help">' +
+            renderSupportPageHero('How can we help?', 'Find practical guidance for planning your trip, managing a booking and understanding payment or cancellation steps.', 'Help centre') +
+            '<section class="bt-support-section"><div class="bt-support-container">' +
+              '<div class="bt-support-section-heading"><div><p class="bt-support-eyebrow">HELP & INFORMATION</p><h2>Explore help topics</h2><p>Choose a topic to find the information you need.</p></div></div>' +
+              '<div class="bt-help-grid">' + topics.map(function(t){return '<a href="?page=help-topic&item='+t[0]+'" onclick="event.preventDefault();navigateTo(\\'help-topic\\',\\''+t[0]+'\\')" class="bt-help-card"><span class="bt-help-icon"><i class="fas '+t[3]+'" aria-hidden="true"></i></span><span class="bt-help-card-copy"><strong>'+t[1]+'</strong><span>'+t[2]+'</span><em>Read guide <i class="fas fa-arrow-right" aria-hidden="true"></i></em></span></a>';}).join('') + '</div>' +
+              '<div class="bt-support-note"><span class="bt-support-note-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span><div><h2>Before you confirm a trip</h2><p>Review the agreed price, service details, timing, pickup arrangements and cancellation terms. An enquiry by itself is not a confirmed booking.</p><div class="bt-support-note-actions"><button type="button" class="bt-support-link-button" onclick="navigateTo(\\'terms\\')">Terms and conditions</button><button type="button" class="bt-support-primary-link" onclick="navigateTo(\\'contact\\')">Contact our team <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div></div>' +
+            '</div></section></main>';
         }
 
-        function renderHelpTopicView(slug) {
+                function renderHelpTopicView(slug) {
           const topic = BALI_HELP_TOPICS[String(slug || '')];
           if (!topic) return renderHelpCenterView();
           return `<main class="min-h-screen bg-slate-50"><section class="mx-auto max-w-4xl px-4 py-8 sm:py-12"><nav class="mb-6 text-xs text-slate-500"><button onclick="navigateTo('home')" class="hover:text-teal-700">Home</button><span class="mx-2">/</span><button onclick="navigateTo('help')" class="hover:text-teal-700">Help centre</button><span class="mx-2">/</span><span>${topic.title}</span></nav><p class="text-xs font-extrabold uppercase tracking-[.18em] text-teal-700">Help guide</p><h1 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">${topic.title}</h1><p class="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">${topic.intro}</p><div class="mt-8 space-y-4">${topic.sections.map(function(section,index){return '<article class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="font-extrabold text-slate-900">'+section[0]+'</h2><p class="mt-2 text-sm leading-7 text-slate-600">'+section[1]+'</p></article>';}).join('')}</div><div class="mt-8 rounded-2xl bg-teal-50 p-5 sm:p-6"><h2 class="font-extrabold text-slate-900">Still need help?</h2><p class="mt-2 text-sm leading-6 text-slate-600">Send the team your question and relevant trip details. Do not include passwords or full payment-card information.</p><div class="mt-4 flex flex-wrap gap-3"><button onclick="navigateTo('contact')" class="rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">Contact us</button><button onclick="navigateTo('help')" class="rounded-xl border border-teal-200 bg-white px-4 py-3 text-sm font-bold text-teal-800">All help topics</button></div></div></section></main>`;
@@ -191,41 +204,33 @@
 
         /* CONTACT PAGE */
         function renderContactView() {
-            return `
-              <section class="bg-slate-900 text-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-300 mb-4">Contact Bali Trans</p>
-                <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight max-w-3xl mb-5">Let’s talk about your Bali trip.</h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">Ask about a tour, private transport, pickup arrangements or trip details. Share a few details below so your enquiry is clear.</p>
-              </div></section>
-              <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16"><div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
-                <div class="lg:col-span-2"><h2 class="text-xl font-black text-slate-900 mb-4">How can we help?</h2><p class="text-sm text-slate-600 leading-relaxed mb-6">If you have already found a tour on this website, include its name so we understand which service you are asking about.</p>
-                  <div class="space-y-4">
-                    <div class="flex items-start gap-3"><div class="w-10 h-10 shrink-0 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></div><div><h3 class="font-bold text-slate-900 text-sm">Service area</h3><p class="text-sm text-slate-600 mt-1">Bali, Indonesia. Ask about your planned route and pickup area.</p></div></div>
-                    <div class="flex items-start gap-3"><div class="w-10 h-10 shrink-0 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center"><i class="fas fa-route"></i></div><div><h3 class="font-bold text-slate-900 text-sm">Tours & private transport</h3><p class="text-sm text-slate-600 mt-1">Share your date, group size and places you would like to visit.</p></div></div>
-                    <div class="flex items-start gap-3"><div class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center"><i class="fas fa-info-circle"></i></div><div><h3 class="font-bold text-slate-900 text-sm">Before you book</h3><p class="text-sm text-slate-600 mt-1">Confirm the final price, inclusions, availability and cancellation terms before paying.</p></div></div>
-                  </div>
-                </div>
-                <div class="lg:col-span-3 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm">
-                  <h2 class="text-xl font-black text-slate-900 mb-2">Send an enquiry</h2><p class="text-sm text-slate-500 mb-6">Fields marked * are required.</p>
-                  <form id="contactEnquiryForm" onsubmit="submitContactEnquiry(event)" class="space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div><label for="contactName" class="block text-sm font-bold text-slate-700 mb-2">Your name *</label><input id="contactName" name="name" required autocomplete="name" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-bali-orange" placeholder="Name"></div>
-                      <div><label for="contactEmail" class="block text-sm font-bold text-slate-700 mb-2">Email address *</label><input id="contactEmail" name="email" type="email" required autocomplete="email" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-bali-orange" placeholder="you@example.com"></div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div><label for="contactService" class="block text-sm font-bold text-slate-700 mb-2">What do you need? *</label><select id="contactService" name="service" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-bali-orange"><option value="">Choose a service</option><option>Day tour</option><option>Private transport</option><option>Airport transfer</option><option>Island trip</option><option>Other trip enquiry</option></select></div>
-                      <div><label for="contactDate" class="block text-sm font-bold text-slate-700 mb-2">Planned date</label><input id="contactDate" name="date" type="date" min="${(() => { const localDate = new Date(); localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset()); return localDate.toISOString().split('T')[0]; })()}" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-bali-orange"></div>
-                    </div>
-                    <div><label for="contactMessage" class="block text-sm font-bold text-slate-700 mb-2">Trip details *</label><textarea id="contactMessage" name="message" required rows="5" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-bali-orange" placeholder="Tell us your pickup area, group size, places you want to visit, and any questions."></textarea></div>
-                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-bali-orange hover:bg-bali-hover text-white font-extrabold px-6 py-3.5 rounded-xl transition">Prepare enquiry <i class="fas fa-arrow-right"></i></button>
-                    <p class="text-xs text-slate-500 leading-relaxed">Confirm service details and availability before making payment.</p>
-                  </form>
-                </div>
-              </div></section>
-            `;
+          const minDate = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().split('T')[0]; })();
+          return '<main class="bt-support-page bt-support-contact">' +
+            renderSupportPageHero('Let’s plan your Bali trip.', 'Tell us what you have in mind. Our team can help with tours, private transport, pickup arrangements and trip details.', 'Contact') +
+            '<section class="bt-support-section"><div class="bt-support-container bt-contact-layout">' +
+              '<aside class="bt-contact-aside"><div class="bt-support-section-heading"><div><p class="bt-support-eyebrow">GET IN TOUCH</p><h2>How can we help?</h2><p>Share a few trip details so we can understand your plans and guide you to the right service.</p></div></div>' +
+                '<div class="bt-contact-info-list">' +
+                  '<article class="bt-contact-info"><span class="bt-contact-info-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span><div><h3>Service area</h3><p>Bali, Indonesia. Tell us your preferred pickup area and destinations.</p></div></article>' +
+                  '<article class="bt-contact-info"><span class="bt-contact-info-icon"><i class="fas fa-route" aria-hidden="true"></i></span><div><h3>Tours & private transport</h3><p>Share your travel date, group size and places you would like to visit.</p></div></article>' +
+                  '<article class="bt-contact-info"><span class="bt-contact-info-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><div><h3>Before you book</h3><p>Confirm the final price, inclusions, availability and cancellation terms before paying.</p></div></article>' +
+                '</div>' +
+                '<div class="bt-contact-help-card"><span><i class="fas fa-circle-question" aria-hidden="true"></i></span><div><strong>Need a quick answer?</strong><p>Browse our help centre for booking and travel information.</p><button type="button" onclick="navigateTo(\\'help\\')">Visit help centre <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div>' +
+              '</aside>' +
+              '<section class="bt-contact-form-card"><div class="bt-contact-form-heading"><span class="bt-contact-form-mark"><i class="fas fa-paper-plane" aria-hidden="true"></i></span><div><h2>Send an enquiry</h2><p>Complete the form and continue securely to WhatsApp.</p></div></div>' +
+                '<form id="contactEnquiryForm" onsubmit="submitContactEnquiry(event)" class="bt-support-form">' +
+                  '<div class="bt-support-form-grid">' +
+                    '<label class="bt-support-field"><span>Your name <b>*</b></span><input id="contactName" name="name" required autocomplete="name" placeholder="Your full name"></label>' +
+                    '<label class="bt-support-field"><span>Email address <b>*</b></span><input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>' +
+                    '<label class="bt-support-field"><span>Service required <b>*</b></span><select id="contactService" name="service" required><option value="">Choose a service</option><option>Day tour</option><option>Private transport</option><option>Airport transfer</option><option>Island trip</option><option>Other trip enquiry</option></select></label>' +
+                    '<label class="bt-support-field"><span>Planned date</span><input id="contactDate" name="date" type="date" min="' + minDate + '"></label>' +
+                  '</div>' +
+                  '<label class="bt-support-field bt-support-message-field"><span>Trip details <b>*</b></span><textarea id="contactMessage" name="message" required rows="5" placeholder="Pickup area, group size, destinations and any questions..."></textarea></label>' +
+                  '<div class="bt-support-form-footer"><p><i class="fas fa-lock" aria-hidden="true"></i> Your details are used to respond to this enquiry.</p><button type="submit">Continue to WhatsApp <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>' +
+                '</form></section>' +
+            '</div></section></main>';
         }
 
-        function renderAccountView() {
+                function renderAccountView() {
             var mode = String(currentViewParams || new URLSearchParams(window.location.search).get('mode') || 'login').toLowerCase();
             var signedIn = false, user = {};
             try {
@@ -300,8 +305,24 @@ function submitAccountAccess(event, action) {
                 '<section class="bt-dashboard-section" id="dashboard-recent"><div class="bt-dashboard-section-head"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>' + recentHtml + '</section>' +
                 '<section class="bt-dashboard-support"><span><i class="fas fa-headset"></i></span><div><h2>Need help with a trip?</h2><p>Send our team your service, travel date and booking details so we can help.</p></div><button type="button" onclick="navigateTo(\'contact\')">Contact support</button></section></div></section></main>';
         }
-        function renderOrderConfirmationView(){return '<main class="min-h-screen bg-slate-50"><section class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12"><a href="./index.html" onclick="event.preventDefault();navigateTo(\'home\')" class="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 no-underline"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a><div class="grid gap-7 md:grid-cols-[1fr_1.1fr] md:items-start"><div><p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-sky-700">LAYANAN PELANGGAN</p><h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">Konfirmasi Pesanan</h1><p class="mt-3 max-w-md text-sm leading-6 text-slate-600">Kirim referensi pemesanan agar tim Bali Trans dapat membantu memeriksa status perjalanan Anda.</p><div class="mt-6 space-y-3 text-xs text-slate-600"><p><i class="fas fa-check-circle mr-2 text-sky-700"></i>Siapkan nomor referensi pesanan.</p><p><i class="fas fa-check-circle mr-2 text-sky-700"></i>Gunakan email atau nomor telepon saat pemesanan.</p></div></div><form id="btOrderConfirmationForm" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" onsubmit="submitOrderConfirmation(event)"><h2 class="text-lg font-extrabold text-slate-900">Detail pemesanan</h2><p class="mt-1 text-xs leading-5 text-slate-500">Isi informasi berikut untuk permintaan konfirmasi.</p><label class="mt-5 grid gap-2 text-xs font-bold text-slate-700">Nomor referensi pesanan<input name="reference" required placeholder="Contoh: BT-2026-0001" class="h-11 rounded-lg border border-slate-300 px-3 text-sm font-medium outline-none focus:border-sky-600"></label><label class="mt-4 grid gap-2 text-xs font-bold text-slate-700">Email atau nomor WhatsApp<input name="contact" required placeholder="Email / +62..." class="h-11 rounded-lg border border-slate-300 px-3 text-sm font-medium outline-none focus:border-sky-600"></label><div id="btOrderConfirmationNotice" class="mt-4 hidden rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-5 text-slate-600" role="status"></div><button type="submit" class="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 text-xs font-bold text-white">Kirim permintaan konfirmasi <i class="fas fa-arrow-right"></i></button><p class="mt-3 text-[10px] leading-5 text-slate-400">Form ini merupakan tampilan awal. Pengiriman dan pemeriksaan otomatis akan aktif setelah backend terhubung.</p></form></div></section></main>';}
-function submitOrderConfirmation(event){event.preventDefault();var form=event.currentTarget;if(!form||!form.reportValidity())return;var notice=document.getElementById('btOrderConfirmationNotice');if(!notice)return;notice.classList.remove('hidden');notice.textContent='Form konfirmasi sudah disiapkan, tetapi belum dikirim atau disimpan karena sistem backend belum terhubung. Silakan hubungi tim Bali Trans melalui halaman Kontak.';}
+        function renderOrderConfirmationView(){
+          return '<main class="bt-support-page bt-support-confirmation">' +
+            renderSupportPageHero('Konfirmasi Pesanan', 'Kirim referensi pemesanan agar tim Bali Trans dapat membantu memeriksa status perjalanan Anda.', 'Konfirmasi pesanan') +
+            '<section class="bt-support-section"><div class="bt-support-container bt-confirmation-layout">' +
+              '<div class="bt-confirmation-intro"><p class="bt-support-eyebrow">BOOKING ASSISTANCE</p><h2>Periksa informasi pesanan Anda.</h2><p>Siapkan detail yang digunakan saat melakukan pemesanan agar tim kami dapat menindaklanjuti permintaan dengan lebih mudah.</p>' +
+                '<div class="bt-confirmation-steps"><div><span><i class="fas fa-hashtag" aria-hidden="true"></i></span><p><strong>Nomor referensi</strong><small>Gunakan kode referensi pada pesan atau dokumen pemesanan.</small></p></div><div><span><i class="fas fa-address-card" aria-hidden="true"></i></span><p><strong>Kontak pemesan</strong><small>Masukkan email atau nomor WhatsApp yang digunakan saat memesan.</small></p></div><div><span><i class="fas fa-headset" aria-hidden="true"></i></span><p><strong>Tindak lanjut tim</strong><small>Tim Bali Trans akan membantu setelah permintaan diterima.</small></p></div></div>' +
+                '<div class="bt-confirmation-support"><i class="fas fa-circle-info" aria-hidden="true"></i><p>Belum memiliki nomor referensi? <button type="button" onclick="navigateTo(\\'contact\\')">Hubungi tim kami</button>.</p></div>' +
+              '</div>' +
+              '<form id="btOrderConfirmationForm" class="bt-confirmation-form" onsubmit="submitOrderConfirmation(event)"><span class="bt-confirmation-form-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span><h2>Detail pemesanan</h2><p class="bt-confirmation-form-intro">Isi informasi berikut untuk permintaan konfirmasi.</p>' +
+                '<label class="bt-support-field"><span>Nomor referensi pesanan <b>*</b></span><input name="reference" required placeholder="Contoh: BT-2026-0001" autocomplete="off"></label>' +
+                '<label class="bt-support-field"><span>Email atau nomor WhatsApp <b>*</b></span><input name="contact" required placeholder="Email / +62..." autocomplete="email"></label>' +
+                '<div id="btOrderConfirmationNotice" class="bt-confirmation-notice hidden" role="status" aria-live="polite"></div>' +
+                '<button type="submit" class="bt-confirmation-submit">Kirim permintaan konfirmasi <i class="fas fa-arrow-right" aria-hidden="true"></i></button>' +
+                '<p class="bt-confirmation-disclaimer"><i class="fas fa-info-circle" aria-hidden="true"></i> Form ini merupakan tampilan awal. Pengiriman dan pemeriksaan otomatis akan aktif setelah backend terhubung.</p>' +
+              '</form>' +
+            '</div></section></main>';
+        }
+        function submitOrderConfirmation(event){event.preventDefault();var form=event.currentTarget;if(!form||!form.reportValidity())return;var notice=document.getElementById('btOrderConfirmationNotice');if(!notice)return;notice.classList.remove('hidden');notice.textContent='Form konfirmasi sudah disiapkan, tetapi belum dikirim atau disimpan karena sistem backend belum terhubung. Silakan hubungi tim Bali Trans melalui halaman Kontak.';}
 function submitContactEnquiry(event) {
             event.preventDefault();
             const form = document.getElementById('contactEnquiryForm');
