@@ -257,7 +257,7 @@
       else if (action === 'register') {
         event.preventDefault();
         closePanels();
-        if (isHomePage && typeof window.showRegisterPrompt === 'function') window.showRegisterPrompt();
+        if (isHomePage && typeof window.navigateTo === 'function') window.navigateTo('account', 'register');
         else window.location.href = routes.account + '&mode=register';
       }
     });
@@ -267,8 +267,7 @@
       if (!isHomePage) return;
       event.preventDefault();
       closePanels();
-      if (typeof window.showRegisterPrompt === 'function') window.showRegisterPrompt();
-      else window.navigateTo?.('account', null);
+      if (typeof window.navigateTo === 'function') window.navigateTo('account', 'register');
     });
     mobileButton?.addEventListener('click', function (event) {
       event.stopPropagation();
