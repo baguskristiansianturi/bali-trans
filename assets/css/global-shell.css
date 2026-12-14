@@ -125,35 +125,6 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
 }
 
 
-/* Footer scale and spacing: compact, readable, and consistent on phones. */
-.bt-site-footer{margin-top:36px;font-size:12px;line-height:1.5}
-.bt-site-footer .bt-footer-inner{padding:30px 20px 14px}
-.bt-site-footer .bt-footer-grid{gap:24px;padding-bottom:22px}
-.bt-site-footer .bt-footer-brand{gap:8px;margin-bottom:8px}
-.bt-site-footer .bt-footer-brand .bt-brand-mark{width:30px;height:30px;font-size:16px}
-.bt-site-footer .bt-footer-brand .bt-brand-name{font-size:16px}
-.bt-site-footer .bt-footer-copy{max-width:280px;margin-bottom:10px;font-size:12px;line-height:1.55}
-.bt-site-footer .bt-footer-contact{font-size:12px}
-.bt-site-footer .bt-footer-links{gap:7px;min-width:0}
-.bt-site-footer .bt-footer-links h2{margin:1px 0 4px;font-size:10px;letter-spacing:.08em}
-.bt-site-footer .bt-footer-links a{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
-.bt-site-footer .bt-footer-bottom{padding-top:12px;font-size:10px;line-height:1.45}
-@media(max-width:700px){
- .bt-site-footer{margin-top:26px}
- .bt-site-footer .bt-footer-inner{padding:24px 14px 13px}
- .bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 14px;padding-bottom:18px}
- .bt-site-footer .bt-footer-intro{grid-column:1/-1}
- .bt-site-footer .bt-footer-links{gap:6px}
- .bt-site-footer .bt-footer-links h2{font-size:9.5px}
- .bt-site-footer .bt-footer-links a{font-size:11px;line-height:1.4}
- .bt-site-footer .bt-footer-bottom{flex-direction:row;align-items:flex-start;gap:8px;font-size:9.5px}
-}
-@media(max-width:360px){
- .bt-site-footer .bt-footer-inner{padding-inline:12px}
- .bt-site-footer .bt-footer-grid{column-gap:10px}
- .bt-site-footer .bt-footer-links a{font-size:10.5px}
-}
-
 /* Homepage header/footer match the approved Bali Trans destination-first design. */
 .bt-home-site-header{position:absolute!important;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(7px)}
 body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0!important;left:0!important;right:0!important;inset:0 0 auto!important;display:block!important;width:100%!important;opacity:1!important;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;background-image:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
@@ -238,28 +209,6 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
   body.bt-rental-page-shell .bt-home-header-actions{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0 0 0 auto!important}
   body.bt-rental-page-shell .bt-home-nav{display:none!important}
 }
-
-
-/* Compact customer footer and planned payment methods. */
-.bt-site-footer .bt-footer-tagline{max-width:220px;margin:0;color:#b5c9da;font-size:11px;line-height:1.55}
-.bt-site-footer .bt-footer-grid{grid-template-columns:1.15fr .85fr 1.05fr .7fr 1fr;gap:18px}
-.bt-site-footer .bt-payment-methods{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}
-.bt-site-footer .bt-payment-methods>div:first-child strong,.bt-site-footer .bt-payment-methods>div:first-child small{display:block}
-.bt-site-footer .bt-payment-methods>div:first-child strong{color:#fff;font-size:10px}
-.bt-site-footer .bt-payment-methods>div:first-child small{margin-top:3px;color:#b5c9da;font-size:8px}
-.bt-site-footer .bt-payment-logos{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
-.bt-site-footer .bt-payment-logos>span{display:inline-flex;min-width:48px;height:27px;align-items:center;justify-content:center;padding:0 8px;border:1px solid #ffffff30;border-radius:5px;background:#fff;color:#173b5a;font-size:9px;font-weight:850;letter-spacing:.02em}
-.bt-site-footer .bt-payment-logos .bt-pay-visa{font-size:13px;font-style:italic;color:#173b79}
-.bt-site-footer .bt-payment-logos .bt-pay-master{gap:0;color:#30343b;font-size:7px;letter-spacing:-.03em}
-.bt-site-footer .bt-payment-logos .bt-pay-master i{display:block;width:15px;height:15px;margin-right:-5px;border-radius:50%;background:#eb001b}
-.bt-site-footer .bt-payment-logos .bt-pay-master i:after{content:"";display:block;width:15px;height:15px;margin-left:8px;border-radius:50%;background:#f79e1b;mix-blend-mode:multiply}
-.bt-site-footer .bt-payment-logos .bt-pay-qris{color:#173b5a;font-size:11px}
-.bt-site-footer .bt-payment-logos .bt-pay-va,.bt-site-footer .bt-payment-logos .bt-pay-bank{font-size:7px;letter-spacing:0}
-.bt-site-footer .bt-footer-grid{padding-bottom:14px}
-@media(max-width:850px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bt-site-footer .bt-footer-intro{grid-column:1/-1}}
-@media(max-width:700px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}.bt-site-footer .bt-footer-intro{grid-column:1/-1}.bt-site-footer .bt-payment-methods{align-items:flex-start;flex-direction:column;gap:10px}.bt-site-footer .bt-payment-logos{justify-content:flex-start}.bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}}
-
-.bt-site-footer .bt-footer-links button{padding:0;border:0;background:transparent;color:#d2e0ec;font:inherit;font-size:13px;text-align:left;cursor:pointer}.bt-site-footer .bt-footer-links button:hover{color:#fff}
 
 
 /* Mobile hamburger: five compact category tiles in one responsive row, 2x2 shortcuts and account actions. */
