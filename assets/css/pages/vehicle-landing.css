@@ -194,3 +194,6 @@ body.bt-rental-page-shell .bt-home-site-header{
  .bt-vehicle-landing .bt-hero-copy>p{max-width:330px;font-size:11px}
  .bt-vehicle-landing .bt-hero .bt-v-availability-search{margin-top:13px}
 }
+
+/* Keep descriptive copy readable and consistent across the Calya page. */
+.bt-vehicle-landing p{font-size:11px}
