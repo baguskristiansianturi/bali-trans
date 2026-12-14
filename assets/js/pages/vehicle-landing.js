@@ -8,6 +8,24 @@ ertiga:{name:'Suzuki Ertiga',category:'REGULER',intro:'MPV keluarga untuk perjal
 rush:{name:'Toyota Rush',category:'REGULER',intro:'SUV keluarga untuk perjalanan pribadi dan menjelajahi berbagai area di Bali bersama sopir.',heading:'Toyota Rush untuk menjelajahi Bali',description:'Toyota Rush merupakan pilihan SUV keluarga untuk perjalanan pribadi dan kunjungan ke berbagai area di Bali. Posisi berkendara yang lebih tinggi menjadi salah satu karakter kendaraan jenis SUV. Sebelum menentukan pilihan, pertimbangkan jumlah penumpang, barang bawaan, serta rute perjalanan yang direncanakan. Tim Bali Trans dapat membantu mengonfirmasi ketersediaan unit dan detail layanan sesuai tanggal perjalanan Anda.',photo:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85'}
 };
 const car=cars[id]||cars.calya;
+
+// FAQ: keep the viewport equal to five collapsed question rows and allow the rest to scroll.
+const faqScroll=document.getElementById('vFaqScroll');
+if(faqScroll){
+ const faqItems=Array.from(faqScroll.querySelectorAll('details'));
+ const sizeFaqViewport=()=>{
+  const firstFive=faqItems.slice(0,5);
+  const height=firstFive.reduce((sum,item)=>sum+item.querySelector('summary').getBoundingClientRect().height+1,0);
+  faqScroll.style.setProperty('--bt-faq-viewport-height',Math.ceil(height)+'px');
+ };
+ faqItems.forEach(item=>item.addEventListener('toggle',()=>{
+  if(item.open)faqItems.forEach(other=>{if(other!==item)other.open=false;});
+ }));
+ sizeFaqViewport();
+ window.addEventListener('resize',sizeFaqViewport,{passive:true});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeFaqViewport);
+}
+
 document.title=id==='calya'?'Sewa Mobil Calya Bali – Lepas Kunci & Sopir Muslim | Bali Trans':'Sewa '+car.name+' di Bali | Bali Trans';
 const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=id==='calya'?'Sewa mobil Calya Bali mulai Rp250.000/24 jam. Pilih lepas kunci atau dengan sopir Muslim Rp350.000/12 jam, termasuk BBM, parkir, dan tol.':'Sewa '+car.name+' di Bali bersama Bali Trans. Lihat informasi kendaraan, pilih tanggal perjalanan, dan kirim permintaan pemesanan.';
 const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle&&id==='calya')ogTitle.content=document.title;
