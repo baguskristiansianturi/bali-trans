@@ -196,14 +196,14 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 .bt-site-footer .bt-footer-brand-copy strong{display:block;font-size:18px;line-height:1.1}
 .bt-site-footer .bt-footer-brand-copy small{display:block;margin-top:4px;color:#b5c9da;font-size:8px;white-space:nowrap}
 .bt-site-footer .bt-footer-links,.bt-site-footer .bt-footer-social,.bt-site-footer .bt-footer-news{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
-.bt-site-footer .bt-footer-links h2,.bt-site-footer .bt-footer-social h2,.bt-site-footer .bt-footer-news h2{margin:0 0 3px;color:#fff;font-size:10px;letter-spacing:0;text-transform:none}
-.bt-site-footer .bt-footer-links a{color:#d2e0ec;font-size:10px}
+.bt-site-footer .bt-footer-links h2,.bt-site-footer .bt-footer-social h2,.bt-site-footer .bt-footer-news h2{margin:0 0 3px;color:#fff;font-size:13px;letter-spacing:0;text-transform:none}
+.bt-site-footer .bt-footer-links a{color:#d2e0ec;font-size:13px}
 .bt-site-footer .bt-social-links{display:flex;gap:12px}
 .bt-site-footer .bt-social-links a{color:#fff;font-size:17px}
-.bt-site-footer .bt-footer-news p{margin:0;color:#b5c9da;font-size:9px;line-height:1.45}
-.bt-site-footer .bt-footer-news>a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:7px 9px;border-radius:6px;background:#fff;color:#34546d;text-decoration:none;font-size:10px;font-weight:700}
+.bt-site-footer .bt-footer-news p{margin:0;color:#b5c9da;font-size:11px;line-height:1.45}
+.bt-site-footer .bt-footer-news>a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:7px 9px;border-radius:6px;background:#fff;color:#34546d;text-decoration:none;font-size:13px;font-weight:700}
 .bt-site-footer .bt-footer-news>a i{padding:7px;margin:-7px -9px -7px 0;border-radius:0 6px 6px 0;background:#079bd5;color:#fff}
-.bt-site-footer .bt-footer-bottom{padding-top:10px;border-color:#ffffff2b;color:#c4d5e4;font-size:9px}
+.bt-site-footer .bt-footer-bottom{padding-top:10px;border-color:#ffffff2b;color:#c4d5e4;font-size:11px}
 @media(max-width:850px){
  .bt-home-site-header .bt-home-nav{gap:10px}
  .bt-home-site-header .bt-home-nav a{font-size:9px}
@@ -279,7 +279,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 
 
 /* Compact customer footer and planned payment methods. */
-.bt-site-footer .bt-footer-tagline{max-width:220px;margin:0;color:#b5c9da;font-size:9px;line-height:1.55}
+.bt-site-footer .bt-footer-tagline{max-width:220px;margin:0;color:#b5c9da;font-size:11px;line-height:1.55}
 .bt-site-footer .bt-footer-grid{grid-template-columns:1.15fr .85fr 1.05fr .7fr 1fr;gap:18px}
 .bt-site-footer .bt-payment-methods{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}
 .bt-site-footer .bt-payment-methods>div:first-child strong,.bt-site-footer .bt-payment-methods>div:first-child small{display:block}
@@ -297,7 +297,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 @media(max-width:850px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bt-site-footer .bt-footer-intro{grid-column:1/-1}}
 @media(max-width:700px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}.bt-site-footer .bt-footer-intro{grid-column:1/-1}.bt-site-footer .bt-payment-methods{align-items:flex-start;flex-direction:column;gap:10px}.bt-site-footer .bt-payment-logos{justify-content:flex-start}.bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}}
 
-.bt-site-footer .bt-footer-links button{padding:0;border:0;background:transparent;color:#d2e0ec;font:inherit;font-size:10px;text-align:left;cursor:pointer}.bt-site-footer .bt-footer-links button:hover{color:#fff}
+.bt-site-footer .bt-footer-links button{padding:0;border:0;background:transparent;color:#d2e0ec;font:inherit;font-size:13px;text-align:left;cursor:pointer}.bt-site-footer .bt-footer-links button:hover{color:#fff}
 
 
 /* Mobile hamburger: five compact category tiles in one responsive row, 2x2 shortcuts and account actions. */
@@ -463,3 +463,13 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 @media(max-width:900px){.bt-support-contact .bt-contact-layout{grid-template-columns:minmax(0,1fr);gap:30px}.bt-support-contact .bt-contact-intro{max-width:620px;margin-bottom:22px}.bt-support-contact .bt-contact-info-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:0}.bt-support-contact .bt-contact-info{display:block;padding:16px 14px;border:1px solid #e1e8ef;border-radius:12px;background:#fff}.bt-support-contact .bt-contact-info-number{margin-bottom:13px}.bt-support-contact .bt-contact-info h3{font-size:13px}.bt-support-contact .bt-contact-info p{font-size:12px}.bt-support-contact .bt-contact-help-card{margin-top:17px}}
 @media(max-width:700px){.bt-support-contact .bt-contact-layout{gap:27px}.bt-support-contact .bt-contact-intro{margin-bottom:19px}.bt-support-contact .bt-contact-intro h2{font-size:25px}.bt-support-contact .bt-contact-intro>p:last-child{font-size:13px;line-height:1.7}.bt-support-contact .bt-contact-info-list{gap:10px}.bt-support-contact .bt-contact-info{padding:14px 12px}.bt-support-contact .bt-contact-info-number{width:34px;height:34px;margin-bottom:10px;font-size:10px}.bt-support-contact .bt-contact-info h3{font-size:12px}.bt-support-contact .bt-contact-info p{font-size:11px;line-height:1.6}.bt-support-contact .bt-contact-help-card{padding:16px}.bt-support-contact .bt-contact-form-topline{padding:12px 18px}.bt-support-contact .bt-contact-form-heading{margin-inline:18px;padding:21px 0 18px}.bt-support-contact .bt-contact-form-heading h2{font-size:21px}.bt-support-contact .bt-support-form{padding:20px 18px 21px}.bt-support-contact .bt-support-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.bt-support-contact .bt-support-field{font-size:11px}.bt-support-contact .bt-support-field input,.bt-support-contact .bt-support-field select{min-height:46px}.bt-support-contact .bt-support-form-footer{align-items:stretch;flex-direction:column}.bt-support-contact .bt-support-form-footer p{max-width:none}.bt-support-contact .bt-support-form-footer button{width:100%}}
 @media(max-width:440px){.bt-support-contact .bt-contact-layout{gap:25px}.bt-support-contact .bt-contact-intro h2{font-size:23px}.bt-support-contact .bt-contact-info-list{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #e1e8ef}.bt-support-contact .bt-contact-info{display:flex;align-items:flex-start;gap:12px;padding:15px 0;border:0;border-bottom:1px solid #e1e8ef;border-radius:0;background:transparent}.bt-support-contact .bt-contact-info-number{flex-basis:34px;width:34px;height:34px;margin:0}.bt-support-contact .bt-contact-info h3{font-size:13px}.bt-support-contact .bt-contact-info p{font-size:12px}.bt-support-contact .bt-contact-help-card{margin-top:18px}.bt-support-contact .bt-contact-form-card{border-radius:13px}.bt-support-contact .bt-contact-form-topline{padding:11px 15px;font-size:9px}.bt-support-contact .bt-contact-form-heading{margin-inline:15px;padding:18px 0 16px}.bt-support-contact .bt-contact-form-heading h2{font-size:19px}.bt-support-contact .bt-contact-form-mark{flex-basis:36px;width:36px;height:36px;font-size:13px}.bt-support-contact .bt-support-form{padding:18px 15px}.bt-support-contact .bt-support-form-grid{grid-template-columns:minmax(0,1fr);gap:0}.bt-support-contact .bt-support-field{font-size:12px}.bt-support-contact .bt-support-field input,.bt-support-contact .bt-support-field select{min-height:48px}.bt-support-contact .bt-support-field textarea{min-height:108px}.bt-support-contact .bt-support-form-footer{gap:13px;padding-top:16px}.bt-support-contact .bt-support-form-footer button{min-height:49px}}
+
+
+/* Footer typography: readable mobile scale, one step larger on desktop. */
+@media(max-width:700px){
+ .bt-site-footer .bt-footer-links h2,.bt-site-footer .bt-footer-social h2,.bt-site-footer .bt-footer-news h2{font-size:12px}
+ .bt-site-footer .bt-footer-links a,.bt-site-footer .bt-footer-links button{font-size:12px}
+ .bt-site-footer .bt-footer-news>a{font-size:12px}
+ .bt-site-footer .bt-footer-copy,.bt-site-footer .bt-footer-tagline,.bt-site-footer .bt-footer-news p{font-size:10px}
+ .bt-site-footer .bt-footer-bottom{font-size:10px}
+}
