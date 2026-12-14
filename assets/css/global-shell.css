@@ -298,3 +298,22 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 @media(max-width:700px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}.bt-site-footer .bt-footer-intro{grid-column:1/-1}.bt-site-footer .bt-payment-methods{align-items:flex-start;flex-direction:column;gap:10px}.bt-site-footer .bt-payment-logos{justify-content:flex-start}.bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}}
 
 .bt-site-footer .bt-footer-links button{padding:0;border:0;background:transparent;color:#d2e0ec;font:inherit;font-size:10px;text-align:left;cursor:pointer}.bt-site-footer .bt-footer-links button:hover{color:#fff}
+
+
+/* Mobile hamburger: category carousel, compact 2x2 shortcuts and account actions. */
+.bt-home-site-header .bt-mobile-panel .bt-shell{width:100%;max-width:100%;min-width:0}
+.bt-menu-category-rail{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 1px 11px;margin:0 -1px 8px;scrollbar-width:none}
+.bt-menu-category-rail::-webkit-scrollbar{display:none}
+.bt-menu-category{box-sizing:border-box;flex:0 0 76px;min-width:76px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #e8edf2;border-radius:12px;background:#fff;color:#263b53;text-decoration:none;scroll-snap-align:start;font:650 11px/1.2 Inter,system-ui,sans-serif}
+.bt-menu-category i{font-size:17px;color:#2879a8}
+.bt-menu-category:active{background:#f5f8fa}
+.bt-menu-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bt-menu-shortcuts>a,.bt-menu-shortcuts>button{box-sizing:border-box;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e7ecf1;border-radius:11px;background:#fff;color:#33465c;text-decoration:none;text-align:left;font:650 12px/1.25 Inter,system-ui,sans-serif}
+.bt-menu-shortcuts>a i,.bt-menu-shortcuts>button i{width:17px;flex:0 0 17px;text-align:center;color:#52718d;font-size:15px}
+.bt-menu-shortcuts small{margin-left:auto;color:#8291a1;font-size:10px}
+.bt-menu-shortcuts>a:active,.bt-menu-shortcuts>button:active{background:#f5f8fa}
+.bt-home-site-header .bt-mobile-account{margin:12px 0 0;padding:0;border:0;border-radius:0;background:transparent;gap:8px}
+.bt-home-site-header .bt-mobile-account-primary{min-height:46px;border-radius:10px}
+.bt-home-site-header .bt-mobile-register-note{font-size:12px}
+@media(min-width:701px){.bt-home-site-header .bt-mobile-panel{display:none!important}}
+@media(max-width:380px){.bt-menu-category{flex-basis:70px;min-width:70px}.bt-menu-shortcuts>a,.bt-menu-shortcuts>button{padding:9px;gap:7px;font-size:11px}}
