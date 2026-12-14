@@ -301,8 +301,9 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 
 
 /* Mobile hamburger: five compact category tiles in one responsive row, 2x2 shortcuts and account actions. */
+.bt-home-site-header .bt-mobile-panel{padding:20px 0 20px}
 .bt-home-site-header .bt-mobile-panel .bt-shell{width:100%;max-width:100%;min-width:0}
-.bt-menu-category-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;min-width:0;padding:0;margin:0 0 8px;overflow:visible}
+.bt-menu-category-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;min-width:0;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid #e8edf2;overflow:visible}
 .bt-menu-category{box-sizing:border-box;display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;border:1px solid #e8edf2;border-radius:9px;background:#fff;color:#263b53;text-align:center;text-decoration:none;font:650 9px/1.1 Inter,system-ui,sans-serif}
 .bt-menu-category span{display:block;max-width:100%;overflow-wrap:anywhere}
 .bt-menu-category i{font-size:13px;line-height:1;color:#2879a8}
@@ -312,8 +313,11 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 .bt-menu-shortcuts>a i,.bt-menu-shortcuts>button i{width:17px;flex:0 0 17px;text-align:center;color:#52718d;font-size:15px}
 .bt-menu-shortcuts small{margin-left:auto;color:#8291a1;font-size:10px}
 .bt-menu-shortcuts>a:active,.bt-menu-shortcuts>button:active{background:#f5f8fa}
-.bt-home-site-header .bt-mobile-account{margin:12px 0 0;padding:0;border:0;border-radius:0;background:transparent;gap:8px}
+.bt-home-site-header .bt-mobile-account{margin:20px 0 0;padding:0 0 0;border:0;border-radius:0;background:transparent;gap:8px}
 .bt-home-site-header .bt-mobile-account-primary{min-height:46px;border-radius:10px}
 .bt-home-site-header .bt-mobile-register-note{font-size:12px}
 @media(min-width:701px){.bt-home-site-header .bt-mobile-panel{display:none!important}}
 @media(max-width:380px){.bt-menu-category{min-height:50px;padding:4px 1px;gap:3px;font-size:8px}.bt-menu-category i{font-size:12px}.bt-menu-shortcuts>a,.bt-menu-shortcuts>button{padding:9px;gap:7px;font-size:11px}}
+
+/* Dim and softly blur page content while the mobile menu is open; taps outside are intercepted and close it. */
+@media(max-width:700px){body.bt-mobile-menu-open:before{content:"";position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.16);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:auto}}
