@@ -92,6 +92,9 @@
                 case 'packages':
                     container.innerHTML = renderPackagesCatalogView();
                     break;
+                case 'promotions':
+                    container.innerHTML = renderPromoOffersView();
+                    break;
                 case 'destinations':
                     container.innerHTML = renderDestinationHubView();
                     initDestinationHub(params);
@@ -162,6 +165,7 @@
                 partners: ['Local Partners | Bali Trans', 'Information for local service providers interested in working with Bali Trans.'],
                 'service-info': ['Bali Travel Services | Bali Trans', 'Review service details and what to confirm before booking.'],
                 packages: ['Bali Tours & Activities | Bali Trans', 'Browse Bali tour packages, activities and private transport options. Check trip details before contacting the team.'],
+                promotions: ['Promo & Penawaran Bali | Bali Trans', 'Jelajahi penawaran pilihan untuk transportasi, paket tour dan aktivitas di Bali.'],
                 destinations: ['Bali Destinations | Bali Trans', 'Explore Bali beaches, temples, waterfalls, lakes and other destinations across the island.'],
                 discovery: ['Explore Bali Regions | Bali Trans', 'Discover destinations and travel experiences across Bali with Bali Trans.'],
                 detail: [currentDetailPackage ? currentDetailPackage.title + ' | Bali Trans' : 'Bali Tour Details | Bali Trans', currentDetailPackage ? 'Review the itinerary, highlights and important details for ' + currentDetailPackage.title + ' in Bali.' : defaultDescription],
