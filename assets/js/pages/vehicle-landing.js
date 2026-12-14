@@ -58,6 +58,11 @@ const tomorrow=tomorrowDate();
 startInput.min=tomorrow;
 startInput.value=tomorrow;
 endInput.min=tomorrow;
+const endDatePlaceholder=document.getElementById('vEndDatePlaceholder');
+const syncEndDatePlaceholder=()=>{if(endDatePlaceholder)endDatePlaceholder.hidden=Boolean(endInput.value);};
+syncEndDatePlaceholder();
+endInput.addEventListener('input',syncEndDatePlaceholder);
+endInput.addEventListener('change',syncEndDatePlaceholder);
 startInput.addEventListener('change',()=>{
  const earliestEnd=startInput.value||tomorrow;
  endInput.min=earliestEnd;
