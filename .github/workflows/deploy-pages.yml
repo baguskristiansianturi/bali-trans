@@ -1,4 +1,5 @@
 name: Deploy Bali Trans to GitHub Pages
+# Fresh deployment run: keep one Pages artifact per workflow run.
 
 on:
   push:
