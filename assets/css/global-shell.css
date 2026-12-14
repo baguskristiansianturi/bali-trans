@@ -185,7 +185,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 .bt-home-site-header .bt-locale .bt-locale-flag{font-size:15px!important}
 .bt-home-site-header .bt-locale .bt-locale-current-code{font-size:11px!important}
 .bt-home-site-header .bt-locale>i{font-size:8px;color:#637d91}
-.bt-home-site-header .bt-mobile-toggle{display:grid!important;width:34px;height:34px;border:0;background:transparent}
+.bt-home-site-header .bt-mobile-toggle{display:grid!important;box-sizing:border-box;width:34px;height:34px;border:1px solid #d7e5f0;border-radius:50%;background:transparent}
 .bt-home-site-header .bt-mobile-panel{background:#fff;box-shadow:0 15px 25px #102f4c20}
 .bt-site-footer{margin-top:0!important;background:#062d55!important;color:#e5f0fa!important;position:relative;overflow:hidden}
 .bt-site-footer:before{content:"";position:absolute;inset:auto 0 0;height:70px;background:radial-gradient(ellipse at 15% 100%,#0c5b8c66,transparent 55%),radial-gradient(ellipse at 85% 100%,#0c5b8c55,transparent 55%);pointer-events:none}
