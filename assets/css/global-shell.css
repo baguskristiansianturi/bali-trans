@@ -429,12 +429,13 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-intro{grid-column:1/-1}
  .bt-site-footer .bt-footer-column{gap:22px}
  .bt-site-footer .bt-footer-links{gap:9px}
- .bt-site-footer .bt-footer-meta{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:13px;width:100%;padding:14px 0 12px}
- .bt-site-footer .bt-payment-methods{display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:10px;width:100%;min-width:0;margin:0;padding:0}
- .bt-site-footer .bt-payment-methods>div:first-child{width:100%}
- .bt-site-footer .bt-payment-logos{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;width:100%;min-width:0;gap:7px}
- .bt-site-footer .bt-footer-bottom{display:flex;align-items:center;flex-direction:row;justify-content:space-between;flex-wrap:nowrap;gap:10px;width:100%;min-width:0;margin:0;padding:0}
- .bt-site-footer .bt-footer-bottom>span{width:auto;white-space:nowrap}
+ .bt-site-footer .bt-footer-meta{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;width:100%;min-width:0;padding:14px 0 12px}
+ .bt-site-footer .bt-payment-methods{display:flex;flex:0 0 auto;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:10px;width:100%;min-width:0;margin:0;padding:0}
+ .bt-site-footer .bt-payment-methods>div:first-child{display:block;flex:0 0 auto;width:100%;min-width:0}
+ .bt-site-footer .bt-payment-logos{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;align-content:flex-start;width:100%;min-width:0;gap:7px;flex-wrap:wrap}
+ .bt-site-footer .bt-payment-logos>span{flex:0 0 auto}
+ .bt-site-footer .bt-footer-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-content:stretch;gap:6px;width:100%;min-width:0;margin:0;padding:0;font-size:9px;line-height:1.4}
+ .bt-site-footer .bt-footer-bottom>span{display:block;width:auto;min-width:0;white-space:nowrap;overflow:visible;text-align:left}
  .bt-site-footer .bt-footer-bottom>span:last-child{text-align:right}
 }
 @media(max-width:380px){
@@ -443,4 +444,5 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-links a{font-size:11px}
  .bt-site-footer .bt-payment-logos{gap:6px}
  .bt-site-footer .bt-payment-logos>span{min-width:56px;padding-inline:7px;font-size:8px}
+ .bt-site-footer .bt-footer-bottom{gap:4px;font-size:8px;letter-spacing:-.02em}
 }
