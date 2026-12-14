@@ -321,3 +321,98 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 
 /* Dim and softly blur page content while the mobile menu is open; taps outside are intercepted and close it. */
 @media(max-width:700px){body.bt-mobile-menu-open:before{content:"";position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.16);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:auto}}
+
+
+/* Unified support pages: Contact, Help Centre and Order Confirmation. Shared shell remains untouched. */
+.bt-support-page{min-height:60vh;background:#f7f9fc;color:#172b4d;font-family:Inter,system-ui,sans-serif}
+.bt-support-container{width:min(1180px,100%);margin-inline:auto;padding-inline:24px}
+.bt-support-hero{min-height:252px;display:flex;align-items:center;background:linear-gradient(180deg,#f3f7fb 0%,#f8fafc 100%);border-bottom:1px solid #e6edf4}
+.bt-support-hero-inner{padding-block:25px 30px}
+.bt-support-breadcrumb{display:flex;align-items:center;gap:10px;min-height:18px;margin-bottom:27px;color:#78879a;font-size:11px;font-weight:600}
+.bt-support-breadcrumb a{color:#526982;text-decoration:none}
+.bt-support-breadcrumb a:hover{color:#4267a9}
+.bt-support-breadcrumb i{font-size:8px;color:#a8b4c2}
+.bt-support-breadcrumb span{color:#263d59}
+.bt-support-hero-copy{max-width:760px}
+.bt-support-eyebrow{margin:0 0 9px;color:#4267a9;font-size:10px;font-weight:800;letter-spacing:.16em;line-height:1.4}
+.bt-support-hero h1{margin:0;color:#172b4d;font-size:clamp(29px,3.5vw,39px);font-weight:800;letter-spacing:-.045em;line-height:1.16}
+.bt-support-hero-copy>p:last-child{max-width:690px;margin:12px 0 0;color:#63748a;font-size:14px;line-height:1.75}
+.bt-support-section{padding-block:30px 42px}
+.bt-support-section-heading{margin-bottom:25px}
+.bt-support-section-heading h2{margin:0;color:#172b4d;font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.bt-support-section-heading p:not(.bt-support-eyebrow){max-width:620px;margin:8px 0 0;color:#718096;font-size:13px;line-height:1.7}
+.bt-support-section-heading .bt-support-eyebrow{margin-bottom:7px}
+.bt-help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bt-help-card{display:flex;align-items:flex-start;gap:15px;min-width:0;min-height:148px;padding:21px 19px;border:1px solid #e3eaf1;border-radius:15px;background:#fff;color:inherit;text-decoration:none;transition:border-color .18s,box-shadow .18s,transform .18s}
+.bt-help-card:hover{transform:translateY(-2px);border-color:#c8d7e8;box-shadow:0 10px 26px rgba(23,43,77,.07)}
+.bt-help-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #e2eaf3;border-radius:12px;background:#f6f9fc;color:#4267a9;font-size:16px}
+.bt-help-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0}
+.bt-help-card-copy strong{color:#203752;font-size:14px;font-weight:750;line-height:1.4}
+.bt-help-card-copy>span{margin-top:6px;color:#718096;font-size:12px;line-height:1.6}
+.bt-help-card-copy em{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:#4267a9;font-size:11px;font-style:normal;font-weight:750}
+.bt-support-note{display:flex;align-items:flex-start;gap:17px;margin-top:30px;padding:22px 24px;border:1px solid #e2eaf2;border-radius:15px;background:#fff}
+.bt-support-note-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#f3f7fb;color:#4267a9;font-size:16px}
+.bt-support-note h2{margin:1px 0 0;color:#203752;font-size:15px;font-weight:800}
+.bt-support-note p{max-width:780px;margin:7px 0 0;color:#718096;font-size:12px;line-height:1.7}
+.bt-support-note-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:14px}
+.bt-support-link-button,.bt-support-primary-link{padding:0;border:0;background:transparent;color:#526982;font-size:11px;font-weight:700;cursor:pointer}
+.bt-support-primary-link{color:#4267a9}
+.bt-support-primary-link i{margin-left:5px;font-size:10px}
+.bt-contact-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:30px}
+.bt-contact-aside .bt-support-section-heading{margin-bottom:24px}
+.bt-contact-info-list{display:grid;gap:20px}
+.bt-contact-info{display:flex;align-items:flex-start;gap:13px}
+.bt-contact-info-icon{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border:1px solid #e2eaf2;border-radius:12px;background:#fff;color:#4267a9;font-size:14px}
+.bt-contact-info h3{margin:1px 0 0;color:#263d59;font-size:13px;font-weight:750}
+.bt-contact-info p{max-width:330px;margin:5px 0 0;color:#718096;font-size:12px;line-height:1.65}
+.bt-contact-help-card{display:flex;gap:13px;margin-top:28px;padding:17px;border:1px solid #e3eaf1;border-radius:14px;background:#fff}
+.bt-contact-help-card>span{color:#4267a9;font-size:17px}
+.bt-contact-help-card strong{color:#263d59;font-size:12px;font-weight:800}
+.bt-contact-help-card p{margin:5px 0 9px;color:#718096;font-size:11px;line-height:1.6}
+.bt-contact-help-card button{padding:0;border:0;background:transparent;color:#4267a9;font-size:11px;font-weight:750;cursor:pointer}
+.bt-contact-help-card button i{margin-left:5px;font-size:10px}
+.bt-contact-form-card,.bt-confirmation-form{min-width:0;padding:26px;border:1px solid #e2e9f0;border-radius:17px;background:#fff;box-shadow:0 8px 28px rgba(23,43,77,.045)}
+.bt-contact-form-heading{display:flex;align-items:center;gap:13px;padding-bottom:20px;border-bottom:1px solid #edf1f5}
+.bt-contact-form-mark,.bt-confirmation-form-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #e1eaf3;border-radius:13px;background:#f5f8fc;color:#4267a9;font-size:15px}
+.bt-contact-form-heading h2,.bt-confirmation-form h2{margin:0;color:#203752;font-size:18px;font-weight:800;letter-spacing:-.025em}
+.bt-contact-form-heading p,.bt-confirmation-form-intro{margin:5px 0 0;color:#7a899b;font-size:11px;line-height:1.6}
+.bt-support-form{padding-top:21px}
+.bt-support-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.bt-support-field{display:grid;gap:8px;min-width:0;margin:0 0 17px;color:#334b66;font-size:11px;font-weight:750}
+.bt-support-field>span b{color:#4267a9}
+.bt-support-field input,.bt-support-field select,.bt-support-field textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #dce4ec;border-radius:9px;background:#fff;padding:11px 12px;color:#203752;font:500 12px/1.45 Inter,system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.bt-support-field input,.bt-support-field select{min-height:43px}
+.bt-support-field textarea{min-height:112px;resize:vertical}
+.bt-support-field input::placeholder,.bt-support-field textarea::placeholder{color:#a0acb9;font-weight:400}
+.bt-support-field input:focus,.bt-support-field select:focus,.bt-support-field textarea:focus{border-color:#8da8ca;box-shadow:0 0 0 3px rgba(66,103,169,.1)}
+.bt-support-message-field{margin-top:1px}
+.bt-support-form-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:5px}
+.bt-support-form-footer p{display:flex;align-items:flex-start;gap:7px;margin:0;color:#8290a0;font-size:10px;line-height:1.6}
+.bt-support-form-footer p i{margin-top:2px;color:#7890ac}
+.bt-support-form-footer button,.bt-confirmation-submit{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:#172b4d;color:#fff;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .18s}
+.bt-support-form-footer button:hover,.bt-confirmation-submit:hover{background:#29466f}
+.bt-support-form-footer button i,.bt-confirmation-submit i{font-size:10px}
+.bt-confirmation-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);align-items:start;gap:30px}
+.bt-confirmation-intro{padding:7px 0}
+.bt-confirmation-intro h2{max-width:470px;margin:0;color:#172b4d;font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.bt-confirmation-intro>p:not(.bt-support-eyebrow){max-width:500px;margin:11px 0 0;color:#718096;font-size:13px;line-height:1.75}
+.bt-confirmation-steps{display:grid;gap:19px;margin-top:27px}
+.bt-confirmation-steps>div{display:flex;align-items:flex-start;gap:13px}
+.bt-confirmation-steps>div>span{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #e2eaf2;border-radius:11px;background:#fff;color:#4267a9;font-size:13px}
+.bt-confirmation-steps p{display:grid;gap:4px;margin:1px 0 0}
+.bt-confirmation-steps strong{color:#2b405a;font-size:12px;font-weight:750}
+.bt-confirmation-steps small{max-width:350px;color:#7b899a;font-size:11px;line-height:1.6}
+.bt-confirmation-support{display:flex;align-items:flex-start;gap:9px;margin-top:26px;padding-top:18px;border-top:1px solid #e4eaf1;color:#8290a0;font-size:11px;line-height:1.6}
+.bt-confirmation-support>i{margin-top:2px;color:#7890ac}
+.bt-confirmation-support p{margin:0}
+.bt-confirmation-support button{padding:0;border:0;background:transparent;color:#4267a9;font-size:11px;font-weight:750;cursor:pointer}
+.bt-confirmation-form{padding:27px}
+.bt-confirmation-form-icon{margin-bottom:16px}
+.bt-confirmation-form .bt-support-field:first-of-type{margin-top:22px}
+.bt-confirmation-notice{margin-top:3px;padding:12px 13px;border:1px solid #dce7f1;border-radius:9px;background:#f5f8fc;color:#526982;font-size:11px;line-height:1.65}
+.bt-confirmation-submit{width:100%;margin-top:4px}
+.bt-confirmation-disclaimer{display:flex;align-items:flex-start;gap:7px;margin:13px 0 0;color:#8794a3;font-size:10px;line-height:1.6}
+.bt-confirmation-disclaimer i{margin-top:2px;color:#7890ac}
+@media(max-width:900px){.bt-help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-contact-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.bt-contact-form-card{padding:22px}.bt-confirmation-layout{grid-template-columns:minmax(0,1fr) minmax(320px,.95fr)}}
+@media(max-width:700px){.bt-support-container{padding-inline:16px}.bt-support-hero{min-height:220px}.bt-support-hero-inner{padding-block:21px 25px}.bt-support-breadcrumb{margin-bottom:23px}.bt-support-hero h1{font-size:30px}.bt-support-hero-copy>p:last-child{margin-top:10px;font-size:13px;line-height:1.65}.bt-support-section{padding-block:27px 34px}.bt-support-section-heading h2{font-size:21px}.bt-help-grid{gap:12px}.bt-help-card{min-height:136px;padding:16px 14px;gap:11px}.bt-help-icon{flex-basis:36px;width:36px;height:36px;border-radius:10px;font-size:14px}.bt-help-card-copy strong{font-size:12px}.bt-help-card-copy>span{font-size:11px}.bt-help-card-copy em{margin-top:10px;font-size:10px}.bt-support-note{margin-top:25px;padding:17px;gap:12px}.bt-contact-layout,.bt-confirmation-layout{grid-template-columns:minmax(0,1fr);gap:27px}.bt-contact-aside .bt-support-section-heading{margin-bottom:20px}.bt-contact-info-list{gap:16px}.bt-contact-help-card{margin-top:22px}.bt-contact-form-card,.bt-confirmation-form{padding:20px;border-radius:15px}.bt-confirmation-intro{padding:0}.bt-confirmation-intro h2{font-size:23px}.bt-confirmation-steps{gap:16px;margin-top:22px}.bt-confirmation-support{margin-top:21px}}
+@media(max-width:440px){.bt-support-container{padding-inline:13px}.bt-support-hero{min-height:214px}.bt-support-hero-inner{padding-block:19px 23px}.bt-support-breadcrumb{gap:8px;margin-bottom:20px;font-size:10px}.bt-support-hero h1{font-size:27px}.bt-support-hero-copy>p:last-child{font-size:12px}.bt-support-section{padding-block:25px 30px}.bt-help-grid{grid-template-columns:minmax(0,1fr);gap:10px}.bt-help-card{min-height:0;padding:15px}.bt-help-card-copy em{margin-top:8px}.bt-support-note{padding:15px}.bt-support-note-icon{flex-basis:34px;width:34px;height:34px}.bt-support-note-actions{gap:14px}.bt-support-form-grid{grid-template-columns:minmax(0,1fr);gap:0}.bt-contact-form-card,.bt-confirmation-form{padding:17px}.bt-contact-form-heading h2,.bt-confirmation-form h2{font-size:16px}.bt-support-form-footer{align-items:stretch;flex-direction:column}.bt-support-form-footer button{width:100%}.bt-confirmation-layout{gap:23px}.bt-confirmation-intro h2{font-size:21px}}
