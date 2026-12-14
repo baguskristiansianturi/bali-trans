@@ -563,3 +563,24 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-extras .bt-footer-news{max-width:none}
  .bt-site-footer .bt-footer-extras .bt-footer-social{margin:0}
 }
+
+/* Footer community section: operating hours, social channels and editorial updates. */
+.bt-site-footer .bt-footer-community{padding:24px 0 22px;border-top:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
+.bt-site-footer .bt-footer-community-top{display:grid;grid-template-columns:minmax(220px,1.05fr) minmax(180px,.8fr) minmax(250px,1.15fr);gap:clamp(22px,3vw,38px);align-items:start}
+.bt-site-footer .bt-footer-community h2{margin:0 0 10px;color:#fff;font-size:13px;font-weight:650;letter-spacing:.01em}
+.bt-site-footer .bt-footer-hours-card{display:grid;gap:0;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.035)}
+.bt-site-footer .bt-footer-hours-card>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0}
+.bt-site-footer .bt-footer-hours-card>div+div{border-top:1px solid rgba(255,255,255,.12)}
+.bt-site-footer .bt-footer-hours-card span{color:#aebbc8;font-size:11px;line-height:1.5}
+.bt-site-footer .bt-footer-hours-card strong{color:#fff;font-size:11px;font-weight:600;text-align:right;white-space:nowrap}
+.bt-site-footer .bt-footer-contact-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#fff;text-decoration:none;font-size:12px;font-weight:600}
+.bt-site-footer .bt-footer-contact-link:hover{color:#c9e8f7}
+.bt-site-footer .bt-footer-community .bt-footer-social{margin:0}
+.bt-site-footer .bt-footer-community .bt-footer-social p,.bt-site-footer .bt-footer-subscribe p{margin:0 0 12px;color:#aebbc8;font-size:11px;line-height:1.7}
+.bt-site-footer .bt-footer-community .bt-social-links{display:flex;align-items:center;gap:10px}
+.bt-site-footer .bt-footer-community .bt-social-links span{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:#eaf3f8;font-size:14px}
+.bt-site-footer .bt-footer-subscribe-note{display:inline-block;margin:0 0 10px;padding:5px 9px;border:1px solid rgba(255,255,255,.17);border-radius:20px;color:#c7d4de;font-size:10px}
+.bt-site-footer .bt-footer-subscribe>a{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:11px;font-weight:600}
+.bt-site-footer .bt-payment-methods{border-top:0}
+@media(max-width:900px){.bt-site-footer .bt-footer-community-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.bt-site-footer .bt-footer-subscribe{grid-column:1/-1}}
+@media(max-width:600px){.bt-site-footer .bt-footer-community{padding:20px 0}.bt-site-footer .bt-footer-community-top{grid-template-columns:minmax(0,1fr);gap:22px}.bt-site-footer .bt-footer-subscribe{grid-column:auto}.bt-site-footer .bt-footer-hours-card>div{align-items:flex-start}}
