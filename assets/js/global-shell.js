@@ -126,11 +126,37 @@
   footer.className = 'bt-site-footer';
   footer.innerHTML =
     '<div class="bt-footer-inner"><div class="bt-footer-grid">' +
-      '<div class="bt-footer-intro"><a class="bt-footer-brand" href="' + routes.home + '" aria-label="' + brandName + ' home"><span class="bt-footer-mark"><i class="fas fa-water"></i></span><span class="bt-footer-brand-copy"><strong>Bali Trans</strong><small>Your Trusted Travel Partner in Bali</small></span></a><p class="bt-footer-tagline">Teman perjalanan Anda menjelajahi Bali.</p></div>' +
-      '<nav class="bt-footer-links" aria-label="Navigasi"><h2>Jelajahi</h2><a href="' + routes.destinations + '">Destinasi</a><a href="./bali-adventure-activities.html">Aktivitas</a><a href="' + routes.tours + '">Paket Tour</a><a href="./sewa-mobil-bali.html">Sewa Mobil</a><a href="' + routes.about + '">Tentang Kami</a><a href="' + routes.contact + '">Kontak</a></nav>' +
-      '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2><a href="' + routes.account + '">Member Area</a><a href="' + routes.confirmation + '">Konfirmasi Pesanan</a><a href="' + routes.help + '">Pusat Bantuan</a><a href="' + routes.terms + '">Syarat &amp; Ketentuan</a><a href="' + routes.privacy + '">Kebijakan Privasi</a></nav>' +
-      '<div class="bt-footer-social"><h2>Ikuti Kami</h2><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></div>' +
-      '<div class="bt-footer-news"><h2>Butuh bantuan?</h2><p>Tim kami siap membantu rencana perjalanan Anda.</p><a href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane"></i></a></div>' +
+      '<section class="bt-footer-intro" aria-label="Tentang Bali Trans">' +
+        '<a class="bt-footer-brand" href="' + routes.about + '" aria-label="Tentang Bali Trans">' +
+          '<span class="bt-footer-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38"><path d="M5 29c8-12 15-16 24-14 5 1 9 5 14 12-8-4-14-4-20 1-6 5-11 6-18 1Z" fill="#0799d4"/><path d="M5 35c8-7 15-9 23-5 5 2 9 2 15-1-7 9-15 12-24 8-5-2-9-2-14-2Z" fill="#0878bd"/><circle cx="29" cy="10" r="5" fill="#28b5e7"/></svg></span>' +
+          '<span class="bt-footer-brand-copy"><strong>Bali Trans</strong><small>Your Trusted Travel Partner in Bali</small></span>' +
+        '</a>' +
+        '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan tur, aktivitas, tiket atraksi, dan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda.</p>' +
+        '<a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya tentang kami <i class="fas fa-arrow-right" aria-hidden="true"></i></a>' +
+        '<div class="bt-footer-social"><h2>Ikuti Kami</h2><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></div>' +
+      '</section>' +
+      '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
+        '<a href="' + routes.destinations + '">Destinasi</a>' +
+        '<a href="./bali-adventure-activities.html">Atraksi</a>' +
+        '<a href="' + routes.tours + '">Tour</a>' +
+        '<a href="' + routes.destinations + '">Things to Do Bali</a>' +
+        '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
+      '</nav>' +
+      '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
+        '<a href="./bali-adventure-activities.html">Tiket Atraksi</a>' +
+        '<a href="./bali-private-day-tour.html">One Day Tour</a>' +
+        '<a href="' + routes.tours + '">Bali Tour Package</a>' +
+        '<a href="./private-transport.html">Private Transport</a>' +
+        '<a href="./transport-service.html">Car Rental &amp; Motorbike</a>' +
+      '</nav>' +
+      '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
+        '<a href="' + routes.help + '">Bantuan</a>' +
+        '<a href="' + routes.contact + '">Kontak Kami</a>' +
+        '<a href="' + routes.account + '">Member Area</a>' +
+        '<a href="' + routes.confirmation + '">Konfirmasi Pesanan</a>' +
+        '<a href="' + routes.terms + '">Syarat &amp; Ketentuan</a>' +
+        '<a href="' + routes.privacy + '">Kebijakan Privasi</a>' +
+      '</nav>' +
     '</div><div class="bt-payment-methods"><div><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
 
 
