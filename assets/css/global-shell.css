@@ -296,3 +296,5 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 .bt-site-footer .bt-footer-grid{padding-bottom:14px}
 @media(max-width:850px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bt-site-footer .bt-footer-intro{grid-column:1/-1}}
 @media(max-width:700px){.bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}.bt-site-footer .bt-footer-intro{grid-column:1/-1}.bt-site-footer .bt-payment-methods{align-items:flex-start;flex-direction:column;gap:10px}.bt-site-footer .bt-payment-logos{justify-content:flex-start}.bt-site-footer .bt-footer-bottom{flex-direction:row;justify-content:space-between;gap:7px}}
+
+.bt-site-footer .bt-footer-links button{padding:0;border:0;background:transparent;color:#d2e0ec;font:inherit;font-size:10px;text-align:left;cursor:pointer}.bt-site-footer .bt-footer-links button:hover{color:#fff}
