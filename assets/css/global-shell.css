@@ -445,6 +445,6 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-grid{column-gap:13px}
  .bt-site-footer .bt-footer-links a{font-size:11px}
  .bt-site-footer .bt-payment-logos{gap:6px}
- .bt-site-footer .bt-payment-logos>span{min-width:56px;padding-inline:7px;font-size:8px}
+ .bt-site-footer .bt-payment-logos>span{min-width:0;width:100%;padding-inline:2px;font-size:clamp(5px,1.7vw,7px)}
  .bt-site-footer .bt-footer-bottom{gap:5px;font-size:8.5px;letter-spacing:-.02em}
 }
