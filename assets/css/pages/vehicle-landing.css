@@ -215,3 +215,18 @@ body.bt-rental-page-shell .bt-home-site-header{
  .bt-vehicle-landing.bt-vehicle-landing > .bt-v-overview{margin-top:30px!important;padding-top:0!important}
  .bt-vehicle-landing.bt-vehicle-landing > .bt-v-booking-info{border-top:0!important}
 }
+
+
+/* Calya FAQ: show five question rows at a time; the remaining questions stay scrollable. */
+.bt-vehicle-landing .bt-faq-scroll{
+ height:var(--bt-faq-viewport-height, 280px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-color:#c5d4de transparent;
+ padding-right:7px;
+}
+.bt-vehicle-landing .bt-faq-scroll::-webkit-scrollbar{width:5px}
+.bt-vehicle-landing .bt-faq-scroll::-webkit-scrollbar-thumb{border-radius:8px;background:#c5d4de}
+.bt-vehicle-landing .bt-rental-faq .bt-faq-scroll summary{font-size:12px!important}
+.bt-vehicle-landing .bt-rental-faq .bt-faq-scroll details p{font-size:11px!important}
