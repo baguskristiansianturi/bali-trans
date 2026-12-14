@@ -52,12 +52,19 @@ if(whatsappLink){
 const startInput=document.getElementById('vStartDate'),startTimeInput=document.getElementById('vStartTime'),endInput=document.getElementById('vEndDate'),endTimeInput=document.getElementById('vEndTime'),driverInput=document.getElementById('vDriverOption'),availabilityForm=document.getElementById('vAvailabilityForm');
 const driverIcon=document.getElementById('vDriverIcon');
 driverInput.addEventListener('change',()=>{driverIcon.className=driverInput.value==='without_driver'?'fa-solid fa-key':'fa-solid fa-user-tie';});
-const todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
-const today=todayDate();
-startInput.min=today;endInput.min=today;
-[startInput,endInput].forEach(input=>input.addEventListener('blur',()=>{if(!input.value)input.type='text';}));
-startInput.addEventListener('change',()=>{startTimeInput.disabled=!startInput.value;if(!startInput.value)startTimeInput.value='';endInput.min=startInput.value||today;if(endInput.value&&endInput.value<startInput.value){endInput.value='';endTimeInput.value='';endTimeInput.disabled=true;}endTimeInput.setCustomValidity('');});
-endInput.addEventListener('change',()=>{endTimeInput.disabled=!endInput.value;if(!endInput.value)endTimeInput.value='';endTimeInput.setCustomValidity('');});
+const localDateString=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+const tomorrowDate=()=>{const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()+1);return localDateString(date);};
+const tomorrow=tomorrowDate();
+startInput.min=tomorrow;
+startInput.value=tomorrow;
+endInput.min=tomorrow;
+startInput.addEventListener('change',()=>{
+ const earliestEnd=startInput.value||tomorrow;
+ endInput.min=earliestEnd;
+ if(endInput.value&&endInput.value<earliestEnd)endInput.value='';
+ endTimeInput.setCustomValidity('');
+});
+endInput.addEventListener('change',()=>{endTimeInput.setCustomValidity('');});
 
 availabilityForm.addEventListener('submit',e=>{e.preventDefault();if(!startInput.value||!startTimeInput.value||!endInput.value||!endTimeInput.value||!driverInput.value)return;
 const startDateTime=startInput.value+'T'+startTimeInput.value,endDateTime=endInput.value+'T'+endTimeInput.value;
