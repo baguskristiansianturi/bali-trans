@@ -473,3 +473,33 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-site-footer .bt-footer-copy,.bt-site-footer .bt-footer-tagline,.bt-site-footer .bt-footer-news p{font-size:10px}
  .bt-site-footer .bt-footer-bottom{font-size:10px}
 }
+
+
+/* Footer navigation interactions: responsive hover, focus and tap feedback. */
+.bt-site-footer .bt-footer-links a,
+.bt-site-footer .bt-footer-links button{
+  position:relative;display:inline-flex;align-items:center;width:max-content;max-width:100%;
+  color:#d2e0ec;text-decoration:none;
+  transition:color .18s ease,transform .18s ease,opacity .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bt-site-footer .bt-footer-links a::after{
+  content:"";width:5px;height:5px;margin-left:0;border-top:1.5px solid currentColor;
+  border-right:1.5px solid currentColor;opacity:0;
+  transform:translateX(-4px) rotate(45deg);
+  transition:opacity .18s ease,transform .18s ease,margin-left .18s ease;
+}
+.bt-site-footer .bt-footer-links a:hover,
+.bt-site-footer .bt-footer-links button:hover,
+.bt-site-footer .bt-footer-links a:focus-visible,
+.bt-site-footer .bt-footer-links button:focus-visible{color:#fff;transform:translateX(2px)}
+.bt-site-footer .bt-footer-links a:hover::after,
+.bt-site-footer .bt-footer-links a:focus-visible::after{opacity:.9;margin-left:7px;transform:translateX(0) rotate(45deg)}
+.bt-site-footer .bt-footer-links a:focus-visible,
+.bt-site-footer .bt-footer-links button:focus-visible{outline:2px solid #8bc9e8;outline-offset:4px;border-radius:2px}
+.bt-site-footer .bt-footer-links a:active,
+.bt-site-footer .bt-footer-links button:active{opacity:.72;transform:translateX(1px)}
+@media(prefers-reduced-motion:reduce){
+ .bt-site-footer .bt-footer-links a,.bt-site-footer .bt-footer-links button,
+ .bt-site-footer .bt-footer-links a::after{transition:none}
+}
