@@ -44,7 +44,7 @@ book.addEventListener('click',e=>{
 const whatsappLink=document.querySelector('[data-whatsapp-link]');
 if(whatsappLink){
  const whatsappNumber=window.BALI_TRANS_WHATSAPP_NUMBER||'628218187917';
- const whatsappMessage='Halo Bali Trans, apakah mobil '+car.name+' tersedia untuk disewa pada tanggal ____ hingga tanggal ____? Terima kasih.';
+ const whatsappMessage='Hi Bali Trans! I’d like to ask if the '+car.name+' is available for rent from ____ to ____. Thank you!';
  whatsappLink.href='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(whatsappMessage);
  whatsappLink.target='_blank';
  whatsappLink.rel='noopener noreferrer';
