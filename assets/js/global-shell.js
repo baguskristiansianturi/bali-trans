@@ -165,10 +165,10 @@
       '<section class="bt-payment-methods" aria-label="Metode pembayaran">' +
         '<div class="bt-payment-heading"><strong>Metode Pembayaran</strong></div>' +
         '<div class="bt-payment-groups">' +
-          '<div class="bt-payment-group"><h3>Kartu</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/visa.png" alt="Visa" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/mastercard.png" alt="Mastercard" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/jcb.png" alt="JCB" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/american_express.png" alt="American Express" loading="lazy" decoding="async"></span></div></div>' +
-          '<div class="bt-payment-group"><h3>Transfer Bank / Virtual Account</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/bca.png" alt="BCA" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/bni.png" alt="BNI" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/bri.png" alt="BRI" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/permata_bank.png" alt="Permata Bank" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/mandiri.png" alt="Bank Mandiri" loading="lazy" decoding="async"></span></div></div>' +
-          '<div class="bt-payment-group"><h3>Dompet Digital</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/gopay.png" alt="GoPay" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/shopeepay.png" alt="ShopeePay" loading="lazy" decoding="async"></span></div></div>' +
-          '<div class="bt-payment-group"><h3>QRIS</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://cdn.jsdelivr.net/gh/veritrans/logo@master/logo/qris.png" alt="QRIS" loading="lazy" decoding="async"></span></div></div>' +
+          '<div class="bt-payment-group"><h3>Kartu</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="./assets/images/payment-logos/visa.svg" alt="Visa" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/jcb.svg" alt="JCB" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/american_express.svg" alt="American Express" loading="lazy" decoding="async"></span></div></div>' +
+          '<div class="bt-payment-group"><h3>Transfer Bank / Virtual Account</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="./assets/images/payment-logos/bca.svg" alt="BCA" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/bni.svg" alt="BNI" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/bri.svg" alt="BRI" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/permata_bank.svg" alt="Permata Bank" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/mandiri.svg" alt="Bank Mandiri" loading="lazy" decoding="async"></span></div></div>' +
+          '<div class="bt-payment-group"><h3>Dompet Digital</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="./assets/images/payment-logos/gopay.svg" alt="GoPay" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="./assets/images/payment-logos/shopeepay.svg" alt="ShopeePay" loading="lazy" decoding="async"></span></div></div>' +
+          '<div class="bt-payment-group"><h3>QRIS</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="./assets/images/payment-logos/qris.svg" alt="QRIS" loading="lazy" decoding="async"></span></div></div>' +
         '</div></section>' +
       '<div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div>' +
     '</div>';
@@ -191,17 +191,6 @@
       document.body.insertBefore(header, document.body.firstChild);
     }
     document.body.appendChild(footer);
-    // Keep payment tiles from appearing empty if a remote logo request fails.
-    footer.querySelectorAll('.bt-payment-card img').forEach(img => {
-      img.addEventListener('error', () => {
-        const fallback = document.createElement('span');
-        fallback.className = 'bt-payment-logo-fallback';
-        fallback.textContent = img.alt || 'Pembayaran';
-        fallback.setAttribute('aria-label', img.alt || 'Metode pembayaran');
-        img.replaceWith(fallback);
-      }, { once: true });
-    });
-
     const localeButton = document.getElementById('localeButton');
     const localeMenu = document.getElementById('localeMenu');
     const searchButton = document.getElementById('headerSearchButton');
