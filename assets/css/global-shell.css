@@ -376,72 +376,70 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 @media(max-width:440px){.bt-support-contact .bt-contact-layout{gap:25px}.bt-support-contact .bt-contact-intro h2{font-size:23px}.bt-support-contact .bt-contact-info-list{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #e1e8ef}.bt-support-contact .bt-contact-info{display:flex;align-items:flex-start;gap:12px;padding:15px 0;border:0;border-bottom:1px solid #e1e8ef;border-radius:0;background:transparent}.bt-support-contact .bt-contact-info-number{flex-basis:34px;width:34px;height:34px;margin:0}.bt-support-contact .bt-contact-info h3{font-size:13px}.bt-support-contact .bt-contact-info p{font-size:12px}.bt-support-contact .bt-contact-help-card{margin-top:18px}.bt-support-contact .bt-contact-form-card{border-radius:13px}.bt-support-contact .bt-contact-form-topline{padding:11px 15px;font-size:9px}.bt-support-contact .bt-contact-form-heading{margin-inline:15px;padding:18px 0 16px}.bt-support-contact .bt-contact-form-heading h2{font-size:19px}.bt-support-contact .bt-contact-form-mark{flex-basis:36px;width:36px;height:36px;font-size:13px}.bt-support-contact .bt-support-form{padding:18px 15px}.bt-support-contact .bt-support-form-grid{grid-template-columns:minmax(0,1fr);gap:0}.bt-support-contact .bt-support-field{font-size:12px}.bt-support-contact .bt-support-field input,.bt-support-contact .bt-support-field select{min-height:48px}.bt-support-contact .bt-support-field textarea{min-height:108px}.bt-support-contact .bt-support-form-footer{gap:13px;padding-top:16px}.bt-support-contact .bt-support-form-footer button{min-height:49px}}
 
 
-/* Shared Bali Trans footer — single responsive layout definition. */
-.bt-site-footer{margin:0;background:#062d55;color:#e5f0fa;position:relative;overflow:hidden;font:400 13px/1.55 Inter,system-ui,sans-serif}
-.bt-site-footer:before{content:"";position:absolute;inset:auto 0 0;height:70px;background:radial-gradient(ellipse at 15% 100%,#0c5b8c66,transparent 55%),radial-gradient(ellipse at 85% 100%,#0c5b8c55,transparent 55%);pointer-events:none}
-.bt-site-footer .bt-footer-inner{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto;padding:28px 24px 14px}
-.bt-site-footer .bt-footer-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.95fr);align-items:start;gap:28px;padding-bottom:22px}
-.bt-site-footer .bt-footer-intro{grid-column:1;min-width:0}
-.bt-site-footer .bt-footer-column{display:flex;flex-direction:column;align-items:stretch;gap:24px;min-width:0}
-.bt-site-footer .bt-footer-column-left{grid-column:2}
-.bt-site-footer .bt-footer-column-right{grid-column:3}
-.bt-site-footer .bt-footer-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;color:#fff;text-decoration:none}
-.bt-site-footer .bt-footer-mark{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#079bd5;color:#fff}
-.bt-site-footer .bt-footer-mark svg{display:block;width:38px;height:38px}
-.bt-site-footer .bt-footer-brand-copy{display:flex;flex-direction:column;gap:3px}
-.bt-site-footer .bt-footer-brand-copy strong{color:#fff;font-size:18px;line-height:1.15;font-weight:650}
-.bt-site-footer .bt-footer-brand-copy small{color:#b5c9da;font-size:9px;line-height:1.35}
-.bt-site-footer .bt-footer-tagline{max-width:340px;margin:0 0 12px;color:#b5c9da;font-size:12px;line-height:1.7}
-.bt-site-footer .bt-footer-about-link{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:12px;font-weight:600}
-.bt-site-footer .bt-footer-links,.bt-site-footer .bt-footer-social{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
-.bt-site-footer .bt-footer-links h2,.bt-site-footer .bt-footer-social h2{margin:0 0 3px;color:#fff;font-size:13px;font-weight:650;letter-spacing:0;text-transform:none}
-.bt-site-footer .bt-footer-links a{color:#d2e0ec;font-size:12px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
-.bt-site-footer .bt-footer-links a:hover,.bt-site-footer .bt-footer-links a:focus-visible{color:#fff}
-.bt-site-footer .bt-footer-social p{margin:0 0 8px;color:#b5c9da;font-size:11px;line-height:1.6}
-.bt-site-footer .bt-social-links{display:flex;align-items:center;gap:9px}
-.bt-site-footer .bt-social-links span{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff30;border-radius:50%;color:#fff;font-size:14px}
-.bt-site-footer .bt-payment-methods{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0;padding:14px 0;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}
-.bt-site-footer .bt-payment-methods>div:first-child{flex:0 0 auto;min-width:0}
-.bt-site-footer .bt-payment-methods>div:first-child strong,.bt-site-footer .bt-payment-methods>div:first-child small{display:block}
-.bt-site-footer .bt-payment-methods>div:first-child strong{color:#fff;font-size:10px;font-weight:650}
-.bt-site-footer .bt-payment-methods>div:first-child small{margin-top:3px;color:#b5c9da;font-size:8px}
-.bt-site-footer .bt-payment-logos{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;flex-wrap:wrap}
-.bt-site-footer .bt-payment-logos>span{display:inline-flex;min-width:48px;height:27px;align-items:center;justify-content:center;padding:0 8px;border:1px solid #ffffff30;border-radius:5px;background:#fff;color:#173b5a;font-size:9px;font-weight:850;letter-spacing:.02em;white-space:nowrap}
-.bt-site-footer .bt-payment-logos .bt-pay-visa{min-width:48px;color:#173b79;font-size:13px;font-style:italic}
-.bt-site-footer .bt-payment-logos .bt-pay-master{gap:0;color:#30343b;font-size:7px;letter-spacing:-.03em}
-.bt-site-footer .bt-payment-logos .bt-pay-master i{display:block;width:15px;height:15px;margin-right:-5px;border-radius:50%;background:#eb001b}
-.bt-site-footer .bt-payment-logos .bt-pay-master i:after{content:"";display:block;width:15px;height:15px;margin-left:8px;border-radius:50%;background:#f79e1b;mix-blend-mode:multiply}
-.bt-site-footer .bt-payment-logos .bt-pay-qris{color:#173b5a;font-size:11px}
-.bt-site-footer .bt-payment-logos .bt-pay-va,.bt-site-footer .bt-payment-logos .bt-pay-bank{font-size:7px;letter-spacing:0}
-.bt-site-footer .bt-footer-bottom{display:flex;align-items:center;flex-direction:row;justify-content:space-between;gap:12px;width:100%;margin:0;padding:10px 0 0;border-top:1px solid #ffffff24;border-bottom:0;color:#c4d5e4;font-size:9px;line-height:1.5;text-align:left}
-.bt-site-footer .bt-footer-bottom>span{display:block;flex:0 1 auto;width:auto;min-width:0;white-space:nowrap;text-align:left}
-.bt-site-footer .bt-footer-bottom>span:last-child{text-align:right}
-@media(max-width:900px){
- .bt-site-footer .bt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
- .bt-site-footer .bt-footer-intro{grid-column:1/-1}
- .bt-site-footer .bt-footer-column-left{grid-column:1}
- .bt-site-footer .bt-footer-column-right{grid-column:2}
+/* Bali Trans footer — rebuilt as one semantic layout. */
+.bt-site-footer{position:relative;isolation:isolate;overflow:hidden;margin:0;background:#062d55;color:#e5f0fa;font:400 13px/1.55 Inter,system-ui,sans-serif}
+.bt-site-footer:before{position:absolute;z-index:-1;inset:auto 0 0;height:76px;background:radial-gradient(ellipse at 15% 100%,#0c5b8c66,transparent 55%),radial-gradient(ellipse at 85% 100%,#0c5b8c55,transparent 55%);content:"";pointer-events:none}
+.bt-footer-inner{box-sizing:border-box;width:min(1180px,100%);margin:0 auto;padding:32px 24px 16px}
+.bt-footer-identity{max-width:760px;margin:0 0 30px}
+.bt-footer-brand{display:inline-flex;align-items:center;gap:11px;margin:0 0 12px;color:#fff;text-decoration:none}
+.bt-footer-mark{display:grid;flex:0 0 42px;width:42px;height:42px;place-items:center;border-radius:50%;background:#079bd5}
+.bt-footer-mark svg{display:block;width:38px;height:38px}
+.bt-footer-brand-copy{display:flex;flex-direction:column;gap:3px}
+.bt-footer-brand-copy strong{color:#fff;font-size:19px;font-weight:650;line-height:1.15}
+.bt-footer-brand-copy small{color:#b5c9da;font-size:10px;line-height:1.4}
+.bt-footer-tagline{max-width:590px;margin:0 0 11px;color:#c0d0de;font-size:12px;line-height:1.75}
+.bt-footer-about-link{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:600;text-decoration:none}
+.bt-footer-about-link:hover,.bt-footer-about-link:focus-visible{color:#9edcf4}
+.bt-footer-navigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:36px;padding:0 0 28px}
+.bt-footer-navigation-left,.bt-footer-navigation-right{display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:25px}
+.bt-footer-links,.bt-footer-social{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:9px}
+.bt-footer-links h2,.bt-footer-social h2{margin:0 0 3px;color:#fff;font-size:13px;font-weight:650;line-height:1.4}
+.bt-footer-links a{color:#d2e0ec;font-size:12px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
+.bt-footer-links a:hover,.bt-footer-links a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.bt-footer-social p{max-width:340px;margin:0 0 5px;color:#b5c9da;font-size:11px;line-height:1.65}
+.bt-social-links{display:flex;align-items:center;gap:9px}
+.bt-social-links span{display:grid;width:33px;height:33px;place-items:center;border:1px solid #ffffff38;border-radius:50%;color:#fff;font-size:14px}
+.bt-payment-methods{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin:0;padding:17px 0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26}
+.bt-payment-heading{flex:0 0 auto;min-width:0}
+.bt-payment-heading strong,.bt-payment-heading small{display:block}
+.bt-payment-heading strong{color:#fff;font-size:11px;font-weight:650}
+.bt-payment-heading small{margin-top:3px;color:#b5c9da;font-size:9px}
+.bt-payment-logos{display:flex;min-width:0;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.bt-payment-logos>span{box-sizing:border-box;display:inline-flex;min-width:55px;height:30px;align-items:center;justify-content:center;padding:0 8px;border:1px solid #ffffff30;border-radius:5px;background:#fff;color:#173b5a;font-size:9px;font-weight:850;letter-spacing:.02em;white-space:nowrap}
+.bt-payment-logos .bt-pay-visa{min-width:50px;color:#173b79;font-size:14px;font-style:italic}
+.bt-payment-logos .bt-pay-master{gap:0;color:#30343b;font-size:7px;letter-spacing:-.03em}
+.bt-payment-logos .bt-pay-master i{display:block;width:15px;height:15px;margin-right:-5px;border-radius:50%;background:#eb001b}
+.bt-payment-logos .bt-pay-master i:after{display:block;width:15px;height:15px;margin-left:8px;border-radius:50%;background:#f79e1b;content:"";mix-blend-mode:multiply}
+.bt-payment-logos .bt-pay-qris{font-size:11px}
+.bt-payment-logos .bt-pay-va,.bt-payment-logos .bt-pay-bank{font-size:7px;letter-spacing:0}
+.bt-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 0;color:#c4d5e4;font-size:10px;line-height:1.5}
+.bt-footer-bottom span{min-width:0}
+@media(max-width:760px){
+ .bt-footer-inner{padding:25px 14px 14px}
+ .bt-footer-identity{max-width:none;margin-bottom:25px}
+ .bt-footer-navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:22px}
+ .bt-footer-navigation-left,.bt-footer-navigation-right{gap:22px}
+ .bt-footer-links,.bt-footer-social{gap:8px}
+ .bt-footer-links h2,.bt-footer-social h2{font-size:12px}
+ .bt-footer-links a{font-size:11px;line-height:1.55}
+ .bt-footer-social p{font-size:10px;line-height:1.6}
+ .bt-social-links{gap:7px}
+ .bt-social-links span{width:30px;height:30px}
+ .bt-payment-methods{box-sizing:border-box;align-items:stretch;flex-direction:column;gap:11px;padding:14px 0}
+ .bt-payment-heading strong{font-size:11px}
+ .bt-payment-heading small{font-size:9px}
+ .bt-payment-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
+ .bt-payment-logos>span{width:100%;min-width:0;height:29px;padding:0 2px;font-size:clamp(5px,1.8vw,8px)}
+ .bt-payment-logos .bt-pay-visa{min-width:0;font-size:12px}
+ .bt-payment-logos .bt-pay-master{min-width:0;font-size:clamp(5px,1.5vw,7px)}
+ .bt-payment-logos .bt-pay-qris{font-size:9px}
+ .bt-payment-logos .bt-pay-va,.bt-payment-logos .bt-pay-bank{font-size:clamp(5px,1.4vw,6.5px)}
+ .bt-footer-bottom{align-items:flex-start;flex-direction:column;gap:4px;padding-top:10px;font-size:9px}
 }
-@media(max-width:700px){
- .bt-site-footer .bt-footer-inner{box-sizing:border-box;width:100%;padding:24px 14px 14px}
- .bt-site-footer .bt-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px 16px;width:100%;padding-bottom:18px}
- .bt-site-footer .bt-footer-intro{grid-column:1/-1;width:100%;min-width:0}
- .bt-site-footer .bt-footer-brand{margin-bottom:10px}
- .bt-site-footer .bt-footer-tagline{max-width:none;margin-bottom:10px}
- .bt-site-footer .bt-footer-column{display:flex;flex-direction:column;gap:22px;min-width:0}
- .bt-site-footer .bt-footer-column-left{grid-column:1}
- .bt-site-footer .bt-footer-column-right{grid-column:2}
- .bt-site-footer .bt-footer-links,.bt-site-footer .bt-footer-social{min-width:0;gap:9px}
- .bt-site-footer .bt-footer-links a{font-size:11px;line-height:1.5}
- .bt-site-footer .bt-payment-methods{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;width:100%;margin:0;padding:14px 0;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}
- .bt-site-footer .bt-payment-methods>div:first-child{display:block;width:100%;min-width:0}
- .bt-site-footer .bt-payment-methods>div:first-child strong,.bt-site-footer .bt-payment-methods>div:first-child small{display:block}
- .bt-site-footer .bt-payment-logos{box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:6px;width:100%;min-width:0}
- .bt-site-footer .bt-payment-logos>span{box-sizing:border-box;display:flex;width:100%;min-width:0;height:29px;justify-content:center;padding:0 2px;white-space:nowrap;font-size:clamp(5px,1.8vw,8px)}
- .bt-site-footer .bt-payment-logos .bt-pay-visa{min-width:0;font-size:12px}
- .bt-site-footer .bt-payment-logos .bt-pay-master{min-width:0;gap:0;font-size:clamp(5px,1.55vw,7px)}
- .bt-site-footer .bt-payment-logos .bt-pay-qris{font-size:9px}
- .bt-site-footer .bt-payment-logos .bt-pay-va,.bt-site-footer .bt-payment-logos .bt-pay-bank{font-size:clamp(5px,1.45vw,6.5px)}
- .bt-site-footer .bt-footer-bottom{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;width:100%;margin:0;padding:10px 0 0;border-top:1px solid #ffffff24;text-align:left;font-size:9px}
- .bt-site-footer .bt-footer-bottom>span,.bt-site-footer .bt-footer-bottom>span:last-child{display:block;width:100%;min-width:0;white-space:normal;text-align:left}
+@media(max-width:360px){
+ .bt-footer-inner{padding-right:11px;padding-left:11px}
+ .bt-footer-navigation{gap:12px}
+ .bt-footer-links a{font-size:10px}
+ .bt-payment-logos{gap:4px}
+ .bt-payment-logos>span{height:27px}
 }
