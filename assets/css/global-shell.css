@@ -388,9 +388,9 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 .bt-footer-brand-copy strong{color:#fff;font-size:19px;font-weight:650;line-height:1.15}
 .bt-footer-brand-copy small{color:#b5c9da;font-size:10px;line-height:1.4}
 .bt-footer-tagline{max-width:590px;margin:0 0 11px;color:#c0d0de;font-size:12px;line-height:1.75}
-.bt-footer-about-link{display:inline;color:inherit;font-size:12px;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+.bt-footer-about-link{display:inline-flex;align-items:center;gap:2px;color:inherit;font-size:12px;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;vertical-align:baseline}
 .bt-footer-about-link:hover,.bt-footer-about-link:focus-visible{color:inherit}
-.bt-footer-about-arrow{display:inline-block;margin-left:2px;vertical-align:-1px}
+.bt-footer-about-arrow{display:block;flex:0 0 10px;width:10px;height:10px}
 .bt-footer-navigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:36px;padding:0 0 28px}
 .bt-footer-navigation-left,.bt-footer-navigation-right{display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:25px}
 .bt-footer-links,.bt-footer-social{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:9px}
