@@ -181,6 +181,7 @@
       if (localeMenu) localeMenu.classList.add('hidden');
       if (searchPanel) searchPanel.classList.add('hidden');
       if (mobilePanel) mobilePanel.classList.add('hidden');
+      document.body.classList.remove('bt-mobile-menu-open');
       if (accountMenu) accountMenu.classList.add('hidden');
       accountButton?.setAttribute('aria-expanded', 'false');
       localeButton?.setAttribute('aria-expanded', 'false');
@@ -275,6 +276,7 @@
       closePanels();
       if (opening) {
         mobilePanel.classList.remove('hidden');
+        document.body.classList.add('bt-mobile-menu-open');
         mobileButton.setAttribute('aria-expanded', 'true');
         mobileButton.setAttribute('aria-label', 'Close menu');
         document.getElementById('mobileMenuIcon').innerHTML = '<path d="m6 6 12 12M18 6 6 18"></path>';
