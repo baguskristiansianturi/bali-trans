@@ -134,19 +134,13 @@
         '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan tur, aktivitas, tiket atraksi, dan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda.</p>' +
         '<a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya tentang kami <i class="fas fa-arrow-right" aria-hidden="true"></i></a>' +
       '</section>' +
+      '<div class="bt-footer-column bt-footer-column-left">' +
       '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
         '<a href="' + routes.destinations + '">Destinasi</a>' +
         '<a href="./bali-adventure-activities.html">Atraksi</a>' +
         '<a href="' + routes.tours + '">Tour</a>' +
         '<a href="' + routes.destinations + '">Things to Do Bali</a>' +
         '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
-      '</nav>' +
-      '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-        '<a href="./bali-adventure-activities.html">Tiket Atraksi</a>' +
-        '<a href="./bali-private-day-tour.html">One Day Tour</a>' +
-        '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-        '<a href="./private-transport.html">Private Transport</a>' +
-        '<a href="./transport-service.html">Car Rental &amp; Motorbike</a>' +
       '</nav>' +
       '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
         '<a href="' + routes.help + '">Bantuan</a>' +
@@ -156,7 +150,18 @@
         '<a href="' + routes.terms + '">Syarat &amp; Ketentuan</a>' +
         '<a href="' + routes.privacy + '">Kebijakan Privasi</a>' +
       '</nav>' +
-      '<section class="bt-footer-hours" aria-label="Jam Operasional"><h2>Jam Operasional</h2><div class="bt-footer-hours-card"><div><span>Layanan reguler</span><strong>06.00–23.00 WITA</strong></div><div><span>Customer Service</span><strong>24 jam setiap hari</strong></div></div></section><section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section><section class="bt-footer-subscribe" aria-label="Dapatkan Pembaruan"><h2>Dapatkan Pembaruan</h2><p>Jangan lewatkan artikel blog, inspirasi perjalanan, dan kabar terbaru dari Bali Trans.</p><span class="bt-footer-subscribe-note">Fitur berlangganan segera hadir.</span><a href="' + routes.guides + '">Baca artikel terbaru <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a class="bt-footer-contact-link" href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane" aria-hidden="true"></i></a></section></div><div class="bt-payment-methods"><div><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
+      '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
+      '</div>' +
+      '<div class="bt-footer-column bt-footer-column-right">' +
+      '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
+        '<a href="./bali-adventure-activities.html">Tiket Atraksi</a>' +
+        '<a href="./bali-private-day-tour.html">One Day Tour</a>' +
+        '<a href="' + routes.tours + '">Bali Tour Package</a>' +
+        '<a href="./private-transport.html">Private Transport</a>' +
+        '<a href="./transport-service.html">Car Rental &amp; Motorbike</a>' +
+      '</nav>' +
+      '<section class="bt-footer-hours" aria-label="Jam Operasional"><h2>Jam Operasional</h2><div class="bt-footer-hours-card"><div><span>Layanan reguler</span><strong>06.00–23.00 WITA</strong></div><div><span>Customer Service</span><strong>24 jam setiap hari</strong></div></div></section>' +
+      '<section class="bt-footer-subscribe" aria-label="Dapatkan Pembaruan"><h2>Dapatkan Pembaruan</h2><p>Jangan lewatkan artikel blog, inspirasi perjalanan, dan kabar terbaru dari Bali Trans.</p><span class="bt-footer-subscribe-note">Fitur berlangganan segera hadir.</span><a href="' + routes.guides + '">Baca artikel terbaru <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a class="bt-footer-contact-link" href="' + routes.contact + '">Hubungi Bali Trans <i class="fas fa-paper-plane" aria-hidden="true"></i></a></section></div><div class="bt-payment-methods"><div><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></div><div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div></div>';
 
 
   function init() {
