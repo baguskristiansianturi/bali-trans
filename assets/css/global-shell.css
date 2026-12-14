@@ -440,7 +440,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
 @media(max-width:360px){
  .bt-footer-inner{padding-right:11px;padding-left:11px}
  .bt-footer-navigation{gap:12px}
- .bt-footer-links a{font-size:10px}
+ .bt-footer-links a{font-size:11px;line-height:1.55}
  .bt-payment-logos{gap:3px}.bt-payment-card{height:29px;max-width:58px;padding:2px}.bt-payment-card img{max-width:54px;max-height:24px}.bt-payment-logo-fallback{font-size:7px}
  .bt-payment-logos>span{height:27px}
 }
