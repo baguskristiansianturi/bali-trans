@@ -151,7 +151,6 @@
             '<a href="' + routes.terms + '">Syarat &amp; Ketentuan</a>' +
             '<a href="' + routes.privacy + '">Kebijakan Privasi</a>' +
           '</nav>' +
-          '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
         '</div>' +
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
@@ -161,6 +160,7 @@
             '<a href="./private-transport.html">Private Transport</a>' +
             '<a href="./transport-service.html">Car Rental &amp; Motorbike</a>' +
           '</nav>' +
+          '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
         '</div>' +
       '</div>' +
       '<section class="bt-payment-methods" aria-label="Metode pembayaran"><div class="bt-payment-heading"><strong>Metode Pembayaran</strong><small>Pilihan pembayaran yang direncanakan</small></div><div class="bt-payment-logos" aria-label="Visa, Mastercard, QRIS, Virtual Account dan transfer bank"><span class="bt-pay-visa">VISA</span><span class="bt-pay-master"><i></i><b>mastercard</b></span><span class="bt-pay-qris">QRIS</span><span class="bt-pay-va">VIRTUAL ACCOUNT</span><span class="bt-pay-bank">BANK TRANSFER</span></div></section>' +
