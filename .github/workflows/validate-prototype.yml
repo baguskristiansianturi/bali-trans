@@ -102,7 +102,7 @@ jobs:
 
       - name: Run mobile browser smoke tests
         shell: bash
-        run: node scripts/browser-smoke.mjs
+        run: node scripts/package-page-smoke.mjs
 
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
