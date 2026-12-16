@@ -413,13 +413,13 @@ function renderFourDayPackageView() {
       <div class="bt4p-introduction-copy">
         <p class="bt4p-kicker">Liburan lengkap di Pulau Dewata</p>
         <h2 id="bt4p-intro-title">Empat hari untuk mengenal lebih banyak sisi Bali</h2>
-        <p>Paket wisata Bali 4 hari 3 malam ini dirancang untuk Anda yang ingin menikmati beragam pengalaman dalam satu perjalanan. Mulai dari panorama tebing dan senja di Uluwatu, kekayaan budaya Ubud, udara sejuk serta pemandangan Gunung Batur di Kintamani, hingga pesisir ikonik Nusa Penida. Setiap hari memiliki rute dan susunan kunjungan yang terencana, sehingga waktu liburan dapat dimanfaatkan dengan nyaman tanpa harus mengatur perjalanan sendiri. Perjalanan didampingi kendaraan pribadi dan supir Muslim, dengan penyeberangan serta kunjungan destinasi sesuai itinerary. Anda juga dapat memilih akomodasi mulai dari tanpa hotel, hotel bintang tiga, empat, lima, hingga vila pribadi. Pilih kategori yang sesuai dengan kebutuhan, lalu konsultasikan tanggal dan jumlah peserta kepada tim Bali Trans.</p>
+        <p>Paket wisata Bali 4 hari 3 malam ini dirancang untuk Anda yang ingin menikmati beragam pengalaman dalam satu perjalanan. Mulai dari panorama tebing dan senja di Uluwatu, kekayaan budaya Ubud, udara sejuk serta pemandangan Gunung Batur di Kintamani, hingga pesisir ikonik Nusa Penida. Setiap hari memiliki rute dan susunan kunjungan yang terencana, sehingga waktu liburan dapat dimanfaatkan dengan nyaman tanpa harus mengatur perjalanan sendiri. Perjalanan didampingi kendaraan pribadi dan supir Muslim, dengan penyeberangan serta kunjungan destinasi sesuai itinerari. Anda juga dapat memilih akomodasi mulai dari tanpa hotel, hotel bintang tiga, empat, lima, hingga vila pribadi. Pilih kategori yang sesuai dengan kebutuhan, lalu konsultasikan tanggal dan jumlah peserta kepada tim Bali Trans.</p>
       </div>
     </section>
     <div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan"><a class="is-active" href="#bt4-day-1" data-day="1">Hari 1</a><a href="#bt4-day-2" data-day="2">Hari 2</a><a href="#bt4-day-3" data-day="3">Hari 3</a><a href="#bt4-day-4" data-day="4">Hari 4</a></nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a><a href="#bt4-day-1-notes" data-subsection="notes">Catatan</a></nav></div></div>
     
     <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div></div>
-    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rencana perjalanan</p><h2>Perjalanan Anda, hari demi hari</h2><p>Setiap hari memiliki rute, susunan waktu, dan destinasi tersendiri.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
+    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Itinerari</p><h2>Itinerari Anda, hari demi hari</h2><p>Setiap hari dilengkapi deskripsi, itinerari terperinci, dan catatan kunjungan.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
       <div class="bt4p-booking-panel">
         <div class="bt4p-booking-intro"><span>PILIHAN PAKET & ESTIMASI HARGA</span><h3>Sesuaikan paket perjalanan Anda</h3><p>Pilih kategori akomodasi dan jumlah peserta untuk melihat estimasi biaya paket 4 hari 3 malam.</p></div>
@@ -441,23 +441,23 @@ function renderFourDayPackageView() {
     </section>
     <section class="bt4p-section bt-wrap" id="termasuk"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Kenyamanan perjalanan</p><h2>Sudah termasuk dalam paket</h2><p>Rincian layanan utama yang menemani perjalanan Anda selama di Bali.</p></div></div>
       <div class="bt4p-includes">
-        <div class="bt4p-include"><i class="fas fa-car-side"></i><div><strong>Kendaraan pribadi ber-AC</strong><span>Penggunaan kendaraan privat selama rangkaian tur di Bali sesuai itinerary.</span></div></div>
+        <div class="bt4p-include"><i class="fas fa-car-side"></i><div><strong>Kendaraan pribadi ber-AC</strong><span>Penggunaan kendaraan privat selama rangkaian tur di Bali sesuai itinerari.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-user-tie"></i><div><strong>Supir Muslim</strong><span>Pendamping perjalanan yang ramah dan profesional.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-gas-pump"></i><div><strong>BBM, parkir dan tol</strong><span>Biaya operasional kendaraan selama perjalanan.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-ship"></i><div><strong>Fast boat pulang-pergi</strong><span>Tiket kapal cepat Sanur–Nusa Penida.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-ticket-alt"></i><div><strong>Tiket masuk destinasi</strong><span>Sesuai tempat wisata dalam itinerary.</span></div></div>
+        <div class="bt4p-include"><i class="fas fa-ticket-alt"></i><div><strong>Tiket masuk destinasi</strong><span>Sesuai tempat wisata dalam itinerari.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-utensils"></i><div><strong>Makan dan air mineral</strong><span>2 kali makan siang, 1 makan malam Jimbaran, dan air mineral.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-hotel"></i><div><strong>Akomodasi pilihan</strong><span>3 malam dan sarapan untuk paket dengan hotel.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-car"></i><div><strong>Kendaraan di Nusa Penida</strong><span>Transportasi darat selama tur di pulau.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-plane-arrival"></i><div><strong>Antar-jemput bandara</strong><span>Penjemputan kedatangan dan transfer kepulangan.</span></div></div>
       </div>
-      <p class="bt4p-note">Tiket pesawat, pengeluaran pribadi, dan aktivitas di luar itinerary tidak termasuk. Paket tanpa hotel tidak mencakup akomodasi dan sarapan.</p>
+      <p class="bt4p-note">Tiket pesawat, pengeluaran pribadi, dan aktivitas di luar itinerari tidak termasuk. Paket tanpa hotel tidak mencakup akomodasi dan sarapan.</p>
     </section>
     <section class="bt4p-section bt-wrap" id="cara-pesan"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Pemesanan mudah</p><h2>Cara memesan paket wisata</h2><p>Rencanakan tanggal perjalanan dan konfirmasikan kebutuhan Anda bersama tim Bali Trans.</p></div></div>
       <div class="bt4p-booking-steps">
         <div><span>01</span><i class="far fa-calendar-check"></i><h3>Tentukan tanggal</h3><p>Pilih tanggal keberangkatan, jumlah peserta, serta kategori hotel yang diinginkan.</p></div>
         <div><span>02</span><i class="fab fa-whatsapp"></i><h3>Minta penawaran</h3><p>Kirim pilihan paket melalui WhatsApp. Tim kami membantu mengecek hotel, kendaraan, dan ketersediaan layanan.</p></div>
-        <div><span>03</span><i class="far fa-check-circle"></i><h3>Konfirmasi pesanan</h3><p>Periksa rincian itinerary dan penawaran. Pemesanan dilanjutkan setelah detail serta ketentuan disepakati.</p></div>
+        <div><span>03</span><i class="far fa-check-circle"></i><h3>Konfirmasi pesanan</h3><p>Periksa rincian itinerari dan penawaran. Pemesanan dilanjutkan setelah detail serta ketentuan disepakati.</p></div>
       </div>
     </section>
     <section class="bt4p-section bt-wrap" id="faq"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Informasi perjalanan</p><h2>Pertanyaan yang sering diajukan</h2></div></div><div class="bt4p-faq">
