@@ -302,12 +302,12 @@ function renderFourDayPackageView() {
 
   
   /* Destinations are a separate section, not nested inside the itinerary block. */
-  .bt4p-day-destinations{margin:8px 0 30px;padding:0;border:0;background:transparent}
+  .bt4p-day-destinations{margin:8px 0 30px;padding:0;border:0!important;outline:0;box-shadow:none;background:transparent}
   .bt4p-day-dest-head{margin-bottom:16px}
-  .bt4p-place-carousel{display:flex;gap:18px;overflow-x:auto;padding:0 0 12px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-  .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible}
+  .bt4p-place-carousel{display:flex;gap:18px;overflow-x:auto;padding:0 0 12px;border:0!important;outline:0;box-shadow:none;background:transparent;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start;border:0!important;border-radius:6px!important;box-shadow:none!important;background:transparent!important;overflow:hidden}
   .bt4p-place-carousel .bt4p-place:hover{transform:none;box-shadow:none}
-  .bt4p-place-carousel .bt4p-place img{display:block;width:100%;height:150px;object-fit:cover;border:0;border-radius:0}
+  .bt4p-place-carousel .bt4p-place img{display:block;width:100%;height:150px;object-fit:cover;border:0;border-radius:6px 6px 0 0}
   .bt4p-place-carousel .bt4p-place>div{padding:12px 0 8px}
   @media(max-width:760px){
     .bt4p-day-destinations{margin:4px 0 26px;padding:0}
