@@ -1,91 +1,69 @@
-/* Bali Trans tour catalog landing pages — shared, scoped styles */
-.bt-tour-catalog{--tc-ink:#172b4d;--tc-muted:#64748b;--tc-line:#e5eaf0;--tc-blue:#4267a9;font-family:Inter,system-ui,sans-serif;color:var(--tc-ink);background:#fff;min-height:70vh}
-.bt-tour-catalog *{box-sizing:border-box}
-.bt-tour-catalog a{text-decoration:none}
-.bt-tour-catalog .tc-wrap{width:min(1180px,calc(100% - 32px));margin-inline:auto}
-.bt-tour-catalog .tc-hero{position:relative;min-height:270px;display:flex;align-items:center;overflow:hidden;background:#e9f0f7}
-.bt-tour-catalog .tc-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,55,.78),rgba(12,31,55,.38) 58%,rgba(12,31,55,.12))}
-.bt-tour-catalog .tc-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bt-tour-catalog .tc-hero-copy{position:relative;z-index:1;padding:48px 0;color:#fff;max-width:680px}
-.bt-tour-catalog .tc-eyebrow{display:block;font-size:10px;letter-spacing:1.6px;font-weight:750;color:#dbeafe;text-transform:uppercase}
-.bt-tour-catalog h1{font-size:clamp(29px,4.2vw,46px);line-height:1.12;letter-spacing:-1.2px;font-weight:700;margin:10px 0 12px}
-.bt-tour-catalog .tc-hero p{max-width:570px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.92);margin:0}
-.bt-tour-catalog .tc-section{padding:34px 0 54px}
-.bt-tour-catalog .tc-heading{margin-bottom:20px}
-.bt-tour-catalog .tc-heading .tc-eyebrow{color:var(--tc-blue)}
-.bt-tour-catalog h2{font-size:clamp(22px,3vw,29px);line-height:1.25;letter-spacing:-.5px;font-weight:650;margin:7px 0;color:var(--tc-ink)}
-.bt-tour-catalog .tc-heading p{font-size:13px;line-height:1.65;color:var(--tc-muted);margin:0;max-width:680px}
-.bt-tour-catalog .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.bt-tour-catalog .tc-card{min-width:0;overflow:hidden;border:1px solid var(--tc-line);border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(23,43,77,.055);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.bt-tour-catalog .tc-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(23,43,77,.1)}
-.bt-tour-catalog .tc-photo{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#edf2f7}
-.bt-tour-catalog .tc-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.bt-tour-catalog .tc-card:hover .tc-photo img{transform:scale(1.04)}
-.bt-tour-catalog .tc-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:#334155;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:650}
-.bt-tour-catalog .tc-card-body{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
-.bt-tour-catalog .tc-location{font-size:10px;line-height:1.45;color:#64748b;margin-bottom:6px}
-.bt-tour-catalog h3{font-size:16px;line-height:1.35;font-weight:650;color:var(--tc-ink);margin:0 0 7px}
-.bt-tour-catalog .tc-card-body p{font-size:12px;line-height:1.6;color:var(--tc-muted);margin:0 0 14px}
-.bt-tour-catalog .tc-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;align-self:flex-start;color:var(--tc-blue);font-size:12px;font-weight:700;padding-top:10px}
-.bt-tour-catalog .tc-link i{font-size:11px;transition:transform .2s}
-.bt-tour-catalog .tc-link:hover i{transform:translateX(3px)}
-.bt-tour-catalog .tc-empty-note{margin-top:22px;padding:14px 16px;border-radius:11px;background:#f6f8fb;color:#64748b;font-size:11px;line-height:1.6}
-.bt-tour-catalog .tc-bottom{background:#f6f8fb;padding:28px 0}
-.bt-tour-catalog .tc-bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.bt-tour-catalog .tc-bottom h2{font-size:19px;margin:0 0 5px}
-.bt-tour-catalog .tc-bottom p{font-size:12px;color:var(--tc-muted);margin:0;line-height:1.6}
-.bt-tour-catalog .tc-contact{flex:none;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--tc-blue);color:#fff;font-size:12px;font-weight:700}
-
-/* Responsive layout and clear space below the shared overlay header */
-.bt-tour-catalog .tc-hero{
-  min-height:340px;
-  padding-top:68px;
-  box-sizing:border-box;
+/* Bali Trans tour catalogue pages. Uses the existing shared site header and footer. */
+body.bt-tour-catalog-page{margin:0;min-width:320px;background:#fff}
+body.bt-tour-catalog-page>.bt-home-site-header{
+  position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
+  width:100%!important;max-width:100%!important;transform:none!important;
 }
-.bt-tour-catalog .tc-hero-copy{padding:42px 0 38px}
-.bt-tour-catalog .tc-section{padding:clamp(30px,4vw,48px) 0 clamp(42px,5vw,60px)}
-.bt-tour-catalog .tc-heading{max-width:760px;margin-bottom:24px}
-.bt-tour-catalog .tc-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
-.bt-tour-catalog .tc-card{height:100%;min-width:0}
-.bt-tour-catalog .tc-photo{aspect-ratio:16/10}
-.bt-tour-catalog .tc-card-body{padding:17px 18px 18px}
-.bt-tour-catalog .tc-card-body p{font-size:13px;line-height:1.65}
-.bt-tour-catalog .tc-bottom-inner{flex-wrap:wrap}
+.bt-tour-catalog{--tc-ink:#172b4d;--tc-muted:#64748b;--tc-line:#e5eaf0;--tc-blue:#4267a9;
+  width:100%;min-width:0;overflow-x:clip;background:#fff;color:var(--tc-ink);
+  font-family:Inter,system-ui,sans-serif}
+.bt-tour-catalog,.bt-tour-catalog *{box-sizing:border-box}
+.bt-tour-catalog img{max-width:100%}
+.bt-tour-catalog a{text-decoration:none}
+.bt-tour-catalog .tc-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.bt-tour-catalog .tc-hero{position:relative;isolation:isolate;min-height:350px;display:flex;align-items:center;overflow:hidden;background:#17324c}
+.bt-tour-catalog .tc-hero:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(10,29,49,.76) 0%,rgba(10,29,49,.48) 58%,rgba(10,29,49,.2) 100%)}
+.bt-tour-catalog .tc-hero>img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover}
+.bt-tour-catalog .tc-hero-copy{position:relative;z-index:1;width:100%;max-width:690px;padding:54px 0;color:#fff}
+.bt-tour-catalog .tc-eyebrow{display:block;font-size:10px;line-height:1.4;letter-spacing:1.5px;font-weight:650;color:#dce8f3;text-transform:uppercase}
+.bt-tour-catalog h1{margin:10px 0 12px;font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-1px;font-weight:600;color:#fff}
+.bt-tour-catalog .tc-hero p{max-width:570px;margin:0;color:rgba(255,255,255,.94);font-size:14px;line-height:1.7;font-weight:400}
+.bt-tour-catalog .tc-section{padding:44px 0 58px}
+.bt-tour-catalog .tc-heading{max-width:760px;margin:0 0 24px}
+.bt-tour-catalog .tc-heading .tc-eyebrow{color:var(--tc-blue)}
+.bt-tour-catalog h2{margin:7px 0;color:var(--tc-ink);font-size:clamp(23px,2.8vw,29px);line-height:1.25;letter-spacing:-.4px;font-weight:600}
+.bt-tour-catalog .tc-heading p{max-width:680px;margin:0;color:var(--tc-muted);font-size:13px;line-height:1.7}
+.bt-tour-catalog .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
+.bt-tour-catalog .tc-card{display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden;border:1px solid var(--tc-line);border-radius:13px;background:#fff;box-shadow:0 3px 13px rgba(23,43,77,.055)}
+.bt-tour-catalog .tc-photo{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#edf2f7}
+.bt-tour-catalog .tc-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.bt-tour-catalog .tc-tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);padding:5px 9px;border-radius:20px;background:rgba(255,255,255,.95);color:#334155;font-size:10px;line-height:1.3;font-weight:600}
+.bt-tour-catalog .tc-card-body{display:flex;flex:1;flex-direction:column;min-width:0;padding:16px 17px 17px}
+.bt-tour-catalog .tc-location{display:block;margin:0 0 7px;color:#64748b;font-size:10px;line-height:1.5}
+.bt-tour-catalog h3{margin:0 0 8px;color:var(--tc-ink);font-size:16px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.bt-tour-catalog .tc-card-body p{margin:0 0 14px;color:var(--tc-muted);font-size:12px;line-height:1.65;font-weight:400}
+.bt-tour-catalog .tc-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;padding-top:10px;color:var(--tc-blue);font-size:12px;line-height:1.4;font-weight:650}
+.bt-tour-catalog .tc-empty-note{margin:22px 0 0;padding:14px 16px;border-radius:10px;background:#f6f8fb;color:#64748b;font-size:11px;line-height:1.65}
+.bt-tour-catalog .tc-bottom{padding:28px 0;background:#f6f8fb}
+.bt-tour-catalog .tc-bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.bt-tour-catalog .tc-bottom h2{margin:0 0 5px;font-size:19px;line-height:1.35}
+.bt-tour-catalog .tc-bottom p{margin:0;color:var(--tc-muted);font-size:12px;line-height:1.6}
+.bt-tour-catalog .tc-contact{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 17px;border-radius:999px;background:var(--tc-blue);color:#fff;font-size:12px;line-height:1.3;font-weight:650}
 @media(max-width:900px){
-  .bt-tour-catalog .tc-wrap{width:calc(100% - 36px)}
-  .bt-tour-catalog .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .bt-tour-catalog .tc-wrap{width:calc(100% - 40px)}
+ .bt-tour-catalog .tc-hero{min-height:320px}
+ .bt-tour-catalog .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .bt-tour-catalog .tc-card-body{padding:15px}
 }
 @media(max-width:600px){
-  .bt-tour-catalog .tc-wrap{width:calc(100% - 28px)}
-  .bt-tour-catalog .tc-hero{min-height:300px;padding-top:62px}
-  .bt-tour-catalog .tc-hero-copy{padding:30px 0 28px;max-width:100%}
-  .bt-tour-catalog .tc-eyebrow{font-size:9px;letter-spacing:1.35px}
-  .bt-tour-catalog h1{font-size:clamp(28px,8vw,36px);line-height:1.12;letter-spacing:-.8px;margin:9px 0 10px}
-  .bt-tour-catalog .tc-hero p{font-size:13px;line-height:1.6}
-  .bt-tour-catalog .tc-section{padding:28px 0 38px}
-  .bt-tour-catalog .tc-heading{margin-bottom:18px}
-  .bt-tour-catalog h2{font-size:22px;line-height:1.25}
-  .bt-tour-catalog .tc-heading p{font-size:12px;line-height:1.6}
-  .bt-tour-catalog .tc-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .bt-tour-catalog .tc-photo{aspect-ratio:16/9}
-  .bt-tour-catalog .tc-card-body{padding:14px 15px 15px}
-  .bt-tour-catalog .tc-location{font-size:10px}
-  .bt-tour-catalog h3{font-size:16px}
-  .bt-tour-catalog .tc-card-body p{font-size:12px;line-height:1.6}
-  .bt-tour-catalog .tc-link{font-size:12px}
-  .bt-tour-catalog .tc-bottom{padding:24px 0}
-  .bt-tour-catalog .tc-bottom-inner{align-items:flex-start;flex-direction:column;gap:14px}
-  .bt-tour-catalog .tc-bottom h2{font-size:18px}
-  .bt-tour-catalog .tc-bottom p{font-size:12px}
-  .bt-tour-catalog .tc-contact{align-self:stretch;justify-content:center}
+ .bt-tour-catalog .tc-wrap{width:calc(100% - 28px)}
+ .bt-tour-catalog .tc-hero{min-height:270px}
+ .bt-tour-catalog .tc-hero-copy{padding:38px 0}
+ .bt-tour-catalog .tc-eyebrow{font-size:9px;letter-spacing:1.2px}
+ .bt-tour-catalog h1{max-width:100%;margin:9px 0 10px;font-size:clamp(29px,8vw,35px);line-height:1.13;letter-spacing:-.6px}
+ .bt-tour-catalog .tc-hero p{max-width:100%;font-size:12px;line-height:1.65}
+ .bt-tour-catalog .tc-section{padding:29px 0 38px}
+ .bt-tour-catalog .tc-heading{margin-bottom:18px}
+ .bt-tour-catalog h2{font-size:22px;line-height:1.28}
+ .bt-tour-catalog .tc-heading p{font-size:12px;line-height:1.65}
+ .bt-tour-catalog .tc-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .bt-tour-catalog .tc-photo{aspect-ratio:16/9}
+ .bt-tour-catalog .tc-card-body{padding:14px 15px 15px}
+ .bt-tour-catalog h3{font-size:16px}
+ .bt-tour-catalog .tc-card-body p{font-size:12px;line-height:1.6}
+ .bt-tour-catalog .tc-bottom{padding:23px 0}
+ .bt-tour-catalog .tc-bottom-inner{align-items:stretch;flex-direction:column;gap:13px}
+ .bt-tour-catalog .tc-bottom h2{font-size:18px}
+ .bt-tour-catalog .tc-contact{width:100%}
 }
-@media(min-width:601px) and (max-width:900px){
-  .bt-tour-catalog .tc-hero{min-height:320px;padding-top:66px}
-  .bt-tour-catalog .tc-hero-copy{padding:36px 0}
-  .bt-tour-catalog .tc-card-body{padding:14px}
-  .bt-tour-catalog h3{font-size:15px}
-  .bt-tour-catalog .tc-card-body p{font-size:12px}
-}
-@media(prefers-reduced-motion:reduce){
-  .bt-tour-catalog *{scroll-behavior:auto!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){.bt-tour-catalog *{scroll-behavior:auto!important;transition:none!important}}
