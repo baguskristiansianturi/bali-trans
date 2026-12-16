@@ -102,7 +102,7 @@ try {
   await page.locator('#rentalBookingForm button[type="submit"]').click();
   await page.waitForSelector('#summaryStage.is-visible');
   if (!(await page.locator('#bookingTotal').innerText()).includes('900.000')) throw new Error('Rental checkout must calculate a two-day total from the selected vehicle rate');
-  await page.locator('input[name="paymentMethod"][value="qris"]').check({ force: true });
+  await page.locator('input[name="paymentMethod"][value="qris"]').locator('..').click();
   await page.locator('#toTerms').click();
   await page.waitForSelector('#termsStage.is-visible');
   await page.locator('#acceptTerms').check();
@@ -146,6 +146,33 @@ try {
   if (!(await page.locator('#successTitle').innerText()).includes('Pemesanan berhasil')) throw new Error('Pay-at-location flow must end on the simulated booking success screen');
   if (!(await page.locator('#successPayment').innerText()).includes('Tanpa deposit')) throw new Error('Pay-at-location flow must show no-deposit payment status');
   console.log('PASS car rental pay-at-location checkout and simulated success');
+  await checkRoute('package-4-hari-3-malam', '?page=package-4-hari-3-malam', 'Paket Wisata Bali');
+  for (const width of [360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.waitForTimeout(150);
+    const audit = await page.evaluate(() => {
+      const root = document.querySelector('.bt4p');
+      const viewport = document.documentElement.clientWidth;
+      const overflow = [...root.querySelectorAll('*')].map(el => {
+        const r = el.getBoundingClientRect();
+        return { tag: el.tagName, cls: typeof el.className === 'string' ? el.className : '', left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width) };
+      }).filter(x => x.width && (x.left < -1 || x.right > viewport + 1));
+      const images = [...root.querySelectorAll('img')].map(img => {
+        const r = img.getBoundingClientRect();
+        return { alt: img.alt, left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width) };
+      });
+      return { viewport, documentWidth: document.documentElement.scrollWidth, rootWidth: Math.round(root.getBoundingClientRect().width), overflow: overflow.slice(0, 12), images };
+    });
+    console.log('PACKAGE MOBILE AUDIT ' + JSON.stringify({ width, ...audit }));
+    if (audit.documentWidth > width + 2) throw new Error('Package page horizontal overflow at ' + width + 'px: ' + JSON.stringify(audit.overflow));
+    if (audit.images.some(img => img.left < -1 || img.right > width + 1)) throw new Error('Package image leaves viewport at ' + width + 'px');
+  }
+  await page.setViewportSize({ width: 360, height: 844 });
+  await page.locator('[data-day="4"]').click();
+  await page.waitForTimeout(350);
+  if (!(await page.locator('#bt4p-sticky-navigation').isVisible())) throw new Error('Package day navigation must remain visible while navigating to day 4');
+  if (!(await page.locator('[data-subsection="description"]').isVisible())) throw new Error('Package subsection navigation must remain visible on day 4');
+  console.log('PASS package 4D3N mobile overflow, image bounds and day navigation at 360/390/430px');
   await checkRoute('homepage', '', 'Jelajahi Keindahan');
   await page.waitForSelector('.bt-site-header[data-ready="true"]');
   await page.waitForSelector('.bt-site-footer');
