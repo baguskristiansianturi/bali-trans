@@ -36,14 +36,18 @@ function renderFourDayPackageView() {
   const dayMarkup=days.map(d=>{
     const dayPlaces=places.filter(p=>p[0].startsWith('HARI '+Number(d.n)));
     return `
-    <article class="bt4p-day" id="bt4-day-${Number(d.n)}">
-      <div class="bt4p-day-image"><img src="${d.image}" alt="${d.alt}" loading="lazy"><span>HARI ${d.n}</span></div>
-      <div class="bt4p-day-content">
-        <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><div class="bt4p-day-description" id="bt4-day-${Number(d.n)}-description"><p class="bt4p-day-desc">${d.desc}</p></div>
-        <div class="bt4p-day-plan" id="bt4-day-${Number(d.n)}-itinerary"><h4>Itinerary hari ${Number(d.n)}</h4>${d.schedule.map(x=>'<div class="bt4p-plan-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}</div><div class="bt4p-day-notes" id="bt4-day-${Number(d.n)}-notes"><h4>Catatan hari ${Number(d.n)}</h4><p>${d.note}</p></div>
-      </div>
-    </article>
-    ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}`
+    <div class="bt4p-day-panel" data-day-panel="${Number(d.n)}">
+      <article class="bt4p-day" id="bt4-day-${Number(d.n)}">
+        <div class="bt4p-day-image"><img src="${d.image}" alt="${d.alt}" loading="lazy"><span>HARI ${d.n}</span></div>
+        <div class="bt4p-day-content">
+          <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3>
+          <div class="bt4p-day-description" data-subsection-panel="description" id="bt4-day-${Number(d.n)}-description"><p class="bt4p-day-desc">${d.desc}</p></div>
+          <div class="bt4p-day-plan" data-subsection-panel="itinerary" id="bt4-day-${Number(d.n)}-itinerary" hidden><h4>Itinerary hari ${Number(d.n)}</h4>${d.schedule.map(x=>'<div class="bt4p-plan-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}</div>
+          <div class="bt4p-day-notes" data-subsection-panel="notes" id="bt4-day-${Number(d.n)}-notes" hidden><h4>Catatan hari ${Number(d.n)}</h4><p>${d.note}</p></div>
+        </div>
+      </article>
+      ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}
+    </div>`
   }).join('');
   const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran Paket Wisata Bali 4 Hari 3 Malam.');
   window.setTimeout(function(){
@@ -56,62 +60,65 @@ function renderFourDayPackageView() {
     const navSpacer=document.createElement('div');
     navSpacer.className='bt4p-nav-spacer';
     nav.parentNode.insertBefore(navSpacer,nav);
+    const dayLinks=[...nav.querySelectorAll('[data-day]')];
+    const subLinks=[...nav.querySelectorAll('[data-subsection]')];
+    const dayPanels=[...root.querySelectorAll('[data-day-panel]')];
+    let activeDay='1';
+    let activeSubsection='description';
+    function setDay(day,subsection){
+      activeDay=String(day);
+      activeSubsection=subsection||'description';
+      dayLinks.forEach(a=>{
+        const active=a.dataset.day===activeDay;
+        a.classList.toggle('is-active',active);
+        a.setAttribute('aria-selected',String(active));
+      });
+      dayPanels.forEach(panel=>{panel.hidden=panel.dataset.dayPanel!==activeDay;});
+      subLinks.forEach(a=>{
+        const active=a.dataset.subsection===activeSubsection;
+        a.href='#bt4-day-'+activeDay+'-'+a.dataset.subsection;
+        a.classList.toggle('is-active',active);
+        a.setAttribute('aria-selected',String(active));
+      });
+      const panel=dayPanels.find(item=>item.dataset.dayPanel===activeDay);
+      if(panel)panel.querySelectorAll('[data-subsection-panel]').forEach(section=>{
+        section.hidden=section.dataset.subsectionPanel!==activeSubsection;
+      });
+    }
     function syncNavPosition(){
       const shouldFix=navSpacer.getBoundingClientRect().top<=0;
       nav.classList.toggle('bt4p-nav-fixed',shouldFix);
       navSpacer.style.height=shouldFix?nav.offsetHeight+'px':'0px';
+      if(header)header.classList.toggle('bt-header-yielded',shouldFix);
     }
-    const dayLinks=[...nav.querySelectorAll('[data-day]')];
-    const subLinks=[...nav.querySelectorAll('[data-subsection]')];
-    function setDay(day, subsection){
-      dayLinks.forEach(a=>a.classList.toggle('is-active',a.dataset.day===String(day)));
-      subLinks.forEach(a=>{
-        a.href='#bt4-day-'+day+'-'+a.dataset.subsection;
-        a.classList.toggle('is-active',a.dataset.subsection===(subsection||'description'));
-      });
+    function scrollToPanel(day){
+      const panel=dayPanels.find(item=>item.dataset.dayPanel===String(day));
+      if(!panel)return;
+      const top=panel.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-12;
+      window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
     }
-    function goToSection(day, subsection){
+    function scrollToSubsection(day,subsection){
       const target=root.querySelector('#bt4-day-'+day+'-'+subsection);
       if(!target)return;
-      setDay(day,subsection);
-      const navHeight=nav.getBoundingClientRect().height;
-      const top=target.getBoundingClientRect().top+window.pageYOffset-navHeight-14;
-      window.history.replaceState(null,'','#bt4-day-'+day+'-'+subsection);
+      const top=target.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-12;
       window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
     }
     dayLinks.forEach(a=>a.addEventListener('click',event=>{
       event.preventDefault();
-      goToSection(a.dataset.day,'description');
+      setDay(a.dataset.day,'description');
+      window.history.replaceState(null,'','#bt4-day-'+a.dataset.day);
+      scrollToPanel(a.dataset.day);
     }));
     subLinks.forEach(a=>a.addEventListener('click',event=>{
       event.preventDefault();
-      const active=dayLinks.find(x=>x.classList.contains('is-active'))||dayLinks[0];
-      goToSection(active.dataset.day,a.dataset.subsection);
+      setDay(activeDay,a.dataset.subsection);
+      window.history.replaceState(null,'','#bt4-day-'+activeDay+'-'+a.dataset.subsection);
+      scrollToSubsection(activeDay,a.dataset.subsection);
     }));
-    const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
-    let scrollSpyQueued=false;
-    function syncActiveFromScroll(){
-      scrollSpyQueued=false;
-      const activationLine=nav.getBoundingClientRect().bottom+24;
-      let current=sectionTargets[0];
-      for(const section of sectionTargets){
-        if(section.getBoundingClientRect().top<=activationLine)current=section;
-        else break;
-      }
-      if(current){
-        const match=current.id.match(/^bt4-day-(\d+)-(description|itinerary|notes)$/);
-        if(match)setDay(match[1],match[2]);
-      }
-    }
-    function requestScrollSpy(){
-      if(scrollSpyQueued)return;
-      scrollSpyQueued=true;
-      window.requestAnimationFrame(syncActiveFromScroll);
-    }
-    function syncHeader(){if(!header)return;const takeover=nav.classList.contains('bt4p-nav-fixed');header.classList.toggle('bt-header-yielded',takeover);}
-    window.addEventListener('scroll',()=>{syncNavPosition();syncHeader();requestScrollSpy();},{passive:true});
-    window.addEventListener('resize',()=>{syncNavPosition();syncHeader();requestScrollSpy();});
-    syncNavPosition();syncHeader();requestScrollSpy();
+    window.addEventListener('scroll',syncNavPosition,{passive:true});
+    window.addEventListener('resize',syncNavPosition);
+    setDay('1','description');
+    syncNavPosition();
   },80);
   return `
   
