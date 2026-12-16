@@ -296,3 +296,37 @@
   .bt4p .bt4p-place-carousel .bt4p-place{flex:0 0 min(78vw,270px);width:min(78vw,270px);height:auto;scroll-snap-align:start}
   .bt4p .bt4p-place-carousel .bt4p-place img{height:150px;aspect-ratio:16/10}
 }
+
+
+/* Constrain the day panels to the phone viewport so wide destination content
+   scrolls inside its own carousel instead of stretching the entire page. */
+@media(max-width:760px){
+  .bt4p,
+  .bt4p .bt-wrap,
+  .bt4p .bt4p-days,
+  .bt4p .bt4p-day-panel,
+  .bt4p .bt4p-day,
+  .bt4p .bt4p-day-content,
+  .bt4p .bt4p-day-destinations,
+  .bt4p .bt4p-day-dest-head,
+  .bt4p .bt4p-place-carousel{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  .bt4p .bt4p-day-panel,
+  .bt4p .bt4p-day,
+  .bt4p .bt4p-day-destinations{overflow-x:clip}
+  .bt4p .bt4p-place-carousel{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+  }
+  .bt4p .bt4p-place-carousel .bt4p-place{
+    flex:0 0 min(78vw,270px);
+    width:min(78vw,270px);
+    min-width:0;
+  }
+}
