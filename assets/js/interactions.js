@@ -828,6 +828,8 @@
            image/font/external resource, making the header and footer appear
            before the main view on slower mobile connections. */
         function readRouteFromUrl() {
+            const path = window.location.pathname.replace(/\\/+$/, '');
+            if (path.endsWith('/paket-wisata-bali-4-hari-3-malam')) return { view: 'package-4-hari-3-malam', params: null };
             const query = new URLSearchParams(window.location.search);
             if (query.get('preview') === 'dolphin-tour') return { view: 'detail', params: 'dolphin-tour-preview' };
             const requestedTour = query.get('tour');
