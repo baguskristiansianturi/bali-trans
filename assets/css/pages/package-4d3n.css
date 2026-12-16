@@ -281,48 +281,88 @@
   }
 
 
-  /* Mobile overflow correction only — preserve original layout and visual design */
-  .bt4p{width:100%;max-width:100%;min-width:0;overflow-x:clip}
-  .bt4p .bt-wrap{max-width:100%;min-width:0}
-  .bt4p img{max-width:100%}
-  .bt4p .bt4p-day,.bt4p .bt4p-day-content,.bt4p .bt4p-place,.bt4p .bt4p-place-carousel,.bt4p .bt4p-plan-row{min-width:0}
-  .bt4p .bt4p-plan-row span{overflow-wrap:anywhere}
 
-/* Mobile overflow correction only; retain original layout rules above. */
+/* Final responsive system for the 4D3N package page */
+.bt4p,
+.bt4p *{box-sizing:border-box}
 .bt4p{width:100%;max-width:100%;min-width:0;overflow-x:clip}
-.bt4p .bt-wrap{max-width:100%;min-width:0}
-.bt4p img{max-width:100%}
-.bt4p .bt4p-day,.bt4p .bt4p-day-content,.bt4p .bt4p-place,.bt4p .bt4p-place-carousel,.bt4p .bt4p-plan-row{min-width:0}
-.bt4p .bt4p-plan-row span{overflow-wrap:anywhere}
-
-
-/* Keep the 4D3N day content within the mobile viewport. Wide destination
-   cards scroll inside their carousel rather than stretching the page. */
+.bt4p .bt-wrap{width:min(1200px,calc(100% - 32px));max-width:100%;min-width:0;margin-inline:auto}
+.bt4p img{display:block;max-width:100%}
+.bt4p .bt4p-day-nav-wrap{
+  position:sticky;top:0;z-index:30;width:100%;max-width:100%;
+  margin:0 0 20px;padding:0 10px;background:rgba(255,255,255,.98);
+  border:0;border-bottom:1px solid #e8edf0;box-shadow:0 4px 12px rgba(25,54,72,.06);
+  backdrop-filter:blur(12px)
+}
+.bt4p .bt4p-day-nav-wrap.bt4p-nav-fixed{position:sticky;top:0;left:auto;right:auto}
+.bt4p .bt4p-day-nav-wrap.bt4p-nav-after{visibility:hidden;pointer-events:none}
+.bt4p .bt4p-day-nav{display:flex;align-items:center;gap:8px;min-width:0;min-height:54px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap}
+.bt4p .bt4p-day-nav a{flex:0 0 auto;min-width:78px;height:38px;padding:0 13px;font-size:14px}
+.bt4p .bt4p-subnav{display:flex;align-items:center;gap:22px;min-width:0;min-height:42px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap}
+.bt4p .bt4p-subnav a{flex:0 0 auto;height:42px;font-size:13px}
+.bt4p .bt4p-day{width:100%;max-width:100%;min-width:0}
+.bt4p .bt4p-day-image{width:100%;max-width:100%;overflow:hidden}
+.bt4p .bt4p-day-image img{width:100%;height:100%;object-fit:cover}
+.bt4p .bt4p-day-content{width:100%;max-width:100%;min-width:0;padding:22px 0 28px}
+.bt4p .bt4p-day-description,.bt4p .bt4p-day-plan,.bt4p .bt4p-day-notes{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.bt4p .bt4p-day-desc,.bt4p .bt4p-plan-row span,.bt4p .bt4p-day-notes p{overflow-wrap:anywhere;word-break:normal}
+.bt4p .bt4p-plan-row{display:grid;grid-template-columns:minmax(105px,145px) minmax(0,1fr);min-width:0}
+.bt4p .bt4p-plan-row>*{min-width:0}
+.bt4p .bt4p-day-destinations{width:100%;max-width:100%;min-width:0;overflow:hidden}
+.bt4p .bt4p-day-dest-head{display:flex;min-width:0;max-width:100%;flex-wrap:wrap}
+.bt4p .bt4p-place-carousel{
+  display:flex;flex-wrap:nowrap;gap:16px;width:100%;max-width:100%;min-width:0;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory
+}
+.bt4p .bt4p-place-carousel .bt4p-place{flex:0 0 245px;width:245px;max-width:82%;min-width:0;scroll-snap-align:start}
+.bt4p .bt4p-place-carousel .bt4p-place img{width:100%;height:150px;object-fit:cover}
+.bt4p .bt4p-booking-panel,.bt4p .bt4p-booking-panel *{min-width:0}
+.bt4p .bt4p-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.bt4p .bt4p-config-field,.bt4p .bt4p-config-field select{width:100%;max-width:100%;min-width:0}
+.bt4p .bt4p-calc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0}
+.bt4p .bt4p-calc-result strong{overflow-wrap:anywhere}
+.bt4p .bt4p-calc .bt4p-primary{max-width:100%;white-space:normal;text-align:center}
+.bt4p .bt4p-price-disclaimer{overflow-wrap:anywhere}
 @media(max-width:760px){
-  .bt4p,
-  .bt4p .bt-wrap,
-  .bt4p .bt4p-days,
-  .bt4p .bt4p-day-panel,
-  .bt4p .bt4p-day,
-  .bt4p .bt4p-day-content,
-  .bt4p .bt4p-day-destinations,
-  .bt4p .bt4p-day-dest-head,
-  .bt4p .bt4p-place-carousel{
-    width:100%;
-    max-width:100%;
-    min-width:0;
-  }
-  .bt4p .bt4p-place-carousel{
-    display:flex;
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    overflow-y:hidden;
-    overscroll-behavior-x:contain;
-    -webkit-overflow-scrolling:touch;
-  }
-  .bt4p .bt4p-place-carousel .bt4p-place{
-    flex:0 0 min(78vw,270px);
-    width:min(78vw,270px);
-    min-width:0;
-  }
+  .bt4p .bt-wrap{width:calc(100% - 30px);max-width:100%}
+  .bt4p .bt4p-section{padding-top:38px}
+  .bt4p .bt4p-day-nav-wrap{padding:0 10px;margin-bottom:16px}
+  .bt4p .bt4p-day-nav{min-height:48px;gap:5px}
+  .bt4p .bt4p-day-nav a{min-width:0;flex:1 1 0;height:36px;padding:0 5px;font-size:13px}
+  .bt4p .bt4p-subnav{min-height:42px;gap:clamp(15px,5vw,25px)}
+  .bt4p .bt4p-subnav a{height:42px;font-size:13px}
+  .bt4p .bt4p-day-image{height:auto;min-height:0;aspect-ratio:16/9}
+  .bt4p .bt4p-day-content{padding:18px 0 24px}
+  .bt4p .bt4p-day h3{font-size:23px;line-height:1.3}
+  .bt4p .bt4p-day-desc{font-size:15px;line-height:1.75}
+  .bt4p .bt4p-plan-row{grid-template-columns:minmax(78px,27%) minmax(0,1fr);gap:10px;padding:11px 0;font-size:14px;line-height:1.65}
+  .bt4p .bt4p-plan-row b{overflow-wrap:anywhere}
+  .bt4p .bt4p-plan-row span{font-size:14px}
+  .bt4p .bt4p-day-plan h4,.bt4p .bt4p-day-dest-head h4{font-size:17px;line-height:1.4}
+  .bt4p .bt4p-place-carousel{gap:13px;padding-bottom:10px}
+  .bt4p .bt4p-place-carousel .bt4p-place{flex:0 0 min(78vw,285px);width:min(78vw,285px);max-width:82%}
+  .bt4p .bt4p-place-carousel .bt4p-place img{height:145px}
+  .bt4p .bt4p-place-carousel .bt4p-place h3{font-size:16px}
+  .bt4p .bt4p-place-carousel .bt4p-place p{font-size:13px;line-height:1.6}
+  .bt4p .bt4p-config{grid-template-columns:minmax(0,1fr);gap:14px;padding:8px 15px 18px}
+  .bt4p .bt4p-config-field label{font-size:14px}
+  .bt4p .bt4p-config-field select{height:49px;font-size:14px}
+  .bt4p .bt4p-booking-panel .bt4p-calc{grid-template-columns:minmax(0,1fr);gap:14px;margin:0 15px;padding-top:16px}
+  .bt4p .bt4p-calc-result strong{font-size:27px}
+  .bt4p .bt4p-booking-panel .bt4p-calc .bt4p-primary{grid-column:auto;width:100%;min-height:48px}
+  .bt4p .bt4p-price-disclaimer{margin:17px 15px 20px;font-size:12px;line-height:1.65}
+  .bt4p .bt4p-includes{grid-template-columns:minmax(0,1fr);gap:17px}
+  .bt4p .bt4p-include strong{font-size:15px}
+  .bt4p .bt4p-include span{font-size:14px;line-height:1.65}
+  .bt4p .bt4p-note{font-size:13px}
+}
+@media(max-width:390px){
+  .bt4p .bt-wrap{width:calc(100% - 24px)}
+  .bt4p .bt4p-day-nav-wrap{padding:0 6px}
+  .bt4p .bt4p-day-nav a{font-size:12px}
+  .bt4p .bt4p-subnav{gap:14px}
+  .bt4p .bt4p-subnav a{font-size:12px}
+  .bt4p .bt4p-day h3{font-size:21px}
+  .bt4p .bt4p-plan-row{grid-template-columns:minmax(70px,25%) minmax(0,1fr);gap:8px}
 }
