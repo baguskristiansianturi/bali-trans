@@ -1,0 +1,105 @@
+/* Bali Trans — 4 Hari 3 Malam package landing page */
+function renderFourDayPackageView() {
+    const wa = 'https://wa.me/628218187917?text=' + encodeURIComponent('Halo Bali Trans, saya ingin bertanya tentang Paket Wisata Bali 4 Hari 3 Malam.');
+    const days = [
+        {day:'Hari 1',title:'Menikmati pesona Bali Selatan',desc:'Penjemputan di bandara, mengunjungi kawasan Uluwatu dan menikmati Tari Kecak, kemudian bersantai dan makan malam di Jimbaran.',places:['Bandara','Uluwatu','Tari Kecak','Jimbaran'],image:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85'},
+        {day:'Hari 2',title:'Budaya, alam, dan panorama Ubud',desc:'Mengenal budaya Bali melalui pertunjukan Barong, Monkey Forest, kawasan Kintamani, sawah terasering Tegalalang, dan Tirta Empul.',places:['Tari Barong','Monkey Forest','Kintamani','Tegalalang','Tirta Empul'],image:'https://images.unsplash.com/photo-1532186651327-6ac23687d189?auto=format&fit=crop&w=1000&q=85'},
+        {day:'Hari 3',title:'Jelajahi keindahan Nusa Penida',desc:'Menyeberang ke Nusa Penida untuk menikmati tebing dan pantai ikonik di pulau ini, dengan urutan kunjungan menyesuaikan kondisi perjalanan.',places:['Kelingking Beach','Angel’s Billabong','Broken Beach','Crystal Bay'],image:'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1000&q=85'},
+        {day:'Hari 4',title:'Waktu santai dan perjalanan pulang',desc:'Menikmati sarapan, check-out hotel, lalu diantar menuju bandara sesuai jadwal penerbangan.',places:['Sarapan','Check-out','Transfer bandara'],image:'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85'}
+    ];
+    const dayCards = days.map((d,i)=>`
+        <article class="bt-4d-day">
+            <div class="bt-4d-day-copy">
+                <span class="bt-4d-day-number">0${i+1}</span>
+                <div><p class="bt-4d-kicker">${d.day}</p><h3>${d.title}</h3><p>${d.desc}</p>
+                <div class="bt-4d-tags">${d.places.map(p=>'<span>'+p+'</span>').join('')}</div></div>
+            </div>
+            <img src="${d.image}" alt="${d.title} dalam paket wisata Bali 4 hari 3 malam" loading="lazy">
+        </article>`).join('');
+    return `
+    <style>
+    .bt-4d{--bt4-ink:#102c4c;--bt4-blue:#087fbd;--bt4-muted:#64748b;color:#24364b;background:#fff;font-family:Inter,Arial,sans-serif}
+    .bt-4d *{box-sizing:border-box}.bt-4d a{text-decoration:none}.bt-4d .bt4-wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    .bt-4d-hero{min-height:490px;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,rgba(6,28,49,.78),rgba(6,28,49,.35) 58%,rgba(6,28,49,.08)),url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2000&q=88') center 48%/cover;color:#fff}
+    .bt-4d-hero-inner{padding:78px 0 86px}.bt-4d-eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#c9eaff;margin:0 0 18px}
+    .bt-4d-hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.035em;max-width:700px;margin:0 0 18px;font-weight:650}
+    .bt-4d-hero .bt4-lead{font-size:17px;line-height:1.7;max-width:600px;color:rgba(255,255,255,.92);margin:0 0 24px}
+    .bt4-hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 28px;font-size:14px;color:#fff}.bt4-hero-meta span{display:flex;align-items:center;gap:8px}
+    .bt4-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border-radius:9px;background:#0788c9;color:#fff;font-size:14px;font-weight:600;box-shadow:0 8px 22px #001b3330}
+    .bt4-overview{position:relative;margin-top:-38px;z-index:2}.bt4-overview-card{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #e7edf2;border-radius:13px;box-shadow:0 12px 35px #0b2c4812;padding:22px 10px}
+    .bt4-overview-item{display:flex;justify-content:center;align-items:center;gap:13px;padding:4px 15px;border-right:1px solid #e5ebf0}.bt4-overview-item:last-child{border:0}
+    .bt4-overview-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#edf7fc;color:#087fbd;font-size:19px}
+    .bt4-overview-item strong{display:block;color:var(--bt4-ink);font-size:15px;font-weight:650}.bt4-overview-item small{display:block;color:var(--bt4-muted);font-size:12px;margin-top:3px}
+    .bt4-section{padding:76px 0 0}.bt4-section-head{max-width:720px;margin:0 auto 30px;text-align:center}.bt4-kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#0785c2;font-weight:650;margin:0 0 10px}
+    .bt4-section h2{font-size:clamp(27px,3vw,36px);line-height:1.2;color:var(--bt4-ink);font-weight:650;letter-spacing:-.025em;margin:0 0 12px}.bt4-section-head>p:last-child{font-size:15px;line-height:1.7;color:var(--bt4-muted);margin:0}
+    .bt4-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.bt4-highlight{position:relative;height:235px;border-radius:12px;overflow:hidden;background:#dce7ed}
+    .bt4-highlight img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}.bt4-highlight:hover img{transform:scale(1.04)}
+    .bt4-highlight:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(4,22,39,.78))}
+    .bt4-highlight span{position:absolute;z-index:1;left:18px;bottom:17px;color:white;font-size:17px;font-weight:600}
+    .bt4-itinerary{display:grid;gap:15px}.bt-4d-day{display:grid;grid-template-columns:1fr 34%;min-height:205px;border:1px solid #e7edf2;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 4px 14px #0b2c4808}
+    .bt-4d-day-copy{display:flex;gap:17px;padding:25px 25px 22px}.bt-4d-day-number{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#edf7fc;color:#0785c2;font-size:16px;font-weight:650}
+    .bt-4d-kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#0785c2;font-weight:650;margin:0 0 7px}.bt-4d-day h3{font-size:19px;line-height:1.3;color:var(--bt4-ink);font-weight:650;margin:0 0 8px}
+    .bt-4d-day-copy p:not(.bt-4d-kicker){font-size:14px;line-height:1.65;color:#607184;margin:0;max-width:650px}.bt-4d-day>img{width:100%;height:100%;min-height:205px;object-fit:cover}
+    .bt4-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.bt4-tags span{font-size:11px;color:#536579;background:#f3f6f8;border-radius:20px;padding:6px 9px}
+    .bt4-stay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bt4-stay{height:220px;border-radius:12px;overflow:hidden;position:relative;color:white}
+    .bt4-stay img{width:100%;height:100%;object-fit:cover}.bt4-stay:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(4,22,39,.72))}
+    .bt4-stay strong{position:absolute;z-index:1;left:20px;bottom:18px;font-size:18px;font-weight:600}
+    .bt4-includes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px}.bt4-include{display:flex;gap:12px;align-items:flex-start}.bt4-include i{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#edf7fc;color:#087fbd;font-size:15px}.bt4-include strong{display:block;font-size:13px;color:var(--bt4-ink);font-weight:600;margin:2px 0 4px}.bt4-include small{display:block;color:var(--bt4-muted);font-size:12px;line-height:1.5}
+    .bt4-note{margin-top:20px;padding:15px 17px;background:#f7fafc;border-radius:9px;color:#68798a;font-size:12px;line-height:1.6}
+    .bt4-faq{max-width:850px;margin:auto;border-top:1px solid #e6edf2}.bt4-faq details{border-bottom:1px solid #e6edf2;padding:17px 2px}.bt4-faq summary{cursor:pointer;list-style:none;color:var(--bt4-ink);font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:16px}.bt4-faq summary:after{content:"+";color:#0785c2;font-size:19px;font-weight:400}.bt4-faq details[open] summary:after{content:"−"}.bt4-faq details p{font-size:13px;line-height:1.7;color:var(--bt4-muted);margin:12px 28px 0 0}
+    .bt4-cta{margin:70px auto 76px;border-radius:14px;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px 20px;color:white;background:linear-gradient(#082d4b99,#082d4bcc),url('https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1500&q=85') center/cover}
+    .bt4-cta h2{font-size:clamp(24px,3vw,32px);font-weight:650;margin:0 0 17px}.bt4-cta .bt4-primary{background:#0788c9}
+    @media(max-width:767px){.bt-4d .bt4-wrap{width:calc(100% - 28px)}.bt-4d-hero{min-height:440px;background-position:58% center}.bt-4d-hero-inner{padding:65px 0 72px}.bt-4d-hero h1{font-size:36px;max-width:420px}.bt-4d-hero .bt4-lead{font-size:14px;line-height:1.65;max-width:440px}.bt4-hero-meta{font-size:12px;gap:9px 14px}.bt4-overview{margin-top:-25px}.bt4-overview-card{padding:14px 5px;grid-template-columns:repeat(3,1fr)}.bt4-overview-item{gap:7px;padding:3px 5px;flex-direction:column;text-align:center;border-right:1px solid #e5ebf0}.bt4-overview-icon{width:34px;height:34px;font-size:15px}.bt4-overview-item strong{font-size:12px}.bt4-overview-item small{font-size:10px}.bt4-section{padding-top:54px}.bt4-section-head{margin-bottom:22px;text-align:left}.bt4-section h2{font-size:26px}.bt4-section-head>p:last-child{font-size:13px}.bt4-highlights{grid-template-columns:1fr;gap:12px}.bt4-highlight{height:190px}.bt4-highlight span{font-size:15px;left:15px;bottom:14px}.bt-4d-day{grid-template-columns:1fr;min-height:0}.bt-4d-day-copy{padding:18px 15px;gap:12px}.bt-4d-day-number{width:34px;height:34px;flex-basis:34px;font-size:13px}.bt-4d-day h3{font-size:16px}.bt-4d-day-copy p:not(.bt-4d-kicker){font-size:12px;line-height:1.65}.bt-4d-day>img{height:160px;min-height:160px;grid-row:1}.bt4-tags{gap:5px;margin-top:11px}.bt4-tags span{font-size:10px;padding:5px 8px}.bt4-stay-grid{grid-template-columns:1fr;gap:12px}.bt4-stay{height:180px}.bt4-includes{grid-template-columns:repeat(2,1fr);gap:18px 12px}.bt4-include{gap:8px}.bt4-include i{width:32px;height:32px;flex-basis:32px;font-size:13px}.bt4-include strong{font-size:11px}.bt4-include small{font-size:10px}.bt4-note{font-size:11px}.bt4-cta{margin:52px auto 55px;min-height:175px}.bt4-cta h2{font-size:23px}}
+    @media(min-width:768px) and (max-width:1023px){.bt4-highlights{grid-template-columns:repeat(3,1fr)}.bt4-includes{grid-template-columns:repeat(2,1fr)}}
+    </style>
+    <div class="bt-4d">
+      <section class="bt-4d-hero"><div class="bt4-wrap bt-4d-hero-inner">
+        <p class="bt-4d-eyebrow">Paket wisata Bali · 4 hari 3 malam</p>
+        <h1>Paket Wisata Bali 4 Hari 3 Malam</h1>
+        <p class="bt4-lead">Jelajahi pantai, budaya, dan keindahan Nusa Penida dalam satu perjalanan yang dirancang lebih nyaman bersama supir Muslim profesional.</p>
+        <div class="bt4-hero-meta"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span><span><i class="fas fa-car"></i> Perjalanan privat</span></div>
+        <a class="bt4-primary" href="${wa}">Konsultasikan perjalanan <i class="fas fa-arrow-right"></i></a>
+      </div></section>
+      <div class="bt4-wrap bt4-overview"><div class="bt4-overview-card">
+        <div class="bt4-overview-item"><span class="bt4-overview-icon"><i class="far fa-calendar"></i></span><span><strong>4 hari</strong><small>Menjelajahi Bali</small></span></div>
+        <div class="bt4-overview-item"><span class="bt4-overview-icon"><i class="fas fa-bed"></i></span><span><strong>3 malam</strong><small>Pilihan menginap</small></span></div>
+        <div class="bt4-overview-item"><span class="bt4-overview-icon"><i class="fas fa-user-shield"></i></span><span><strong>Supir Muslim</strong><small>Profesional dan ramah</small></span></div>
+      </div></div>
+      <section class="bt4-section bt4-wrap"><div class="bt4-section-head"><p class="bt4-kicker">Sorotan perjalanan</p><h2>Empat hari, banyak cerita dari Bali</h2><p>Dari pesona Bali Selatan hingga lanskap Nusa Penida, nikmati ragam pengalaman dalam satu rangkaian liburan.</p></div>
+        <div class="bt4-highlights">
+          <div class="bt4-highlight"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85" alt="Pura dan pemandangan Bali" loading="lazy"><span>Pesona Bali Selatan</span></div>
+          <div class="bt4-highlight"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85" alt="Pemandangan alam dan sawah Bali" loading="lazy"><span>Budaya dan alam Ubud</span></div>
+          <div class="bt4-highlight"><img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=85" alt="Pantai dan tebing Nusa Penida" loading="lazy"><span>Eksplorasi Nusa Penida</span></div>
+        </div>
+      </section>
+      <section class="bt4-section bt4-wrap"><div class="bt4-section-head"><p class="bt4-kicker">Rencana perjalanan</p><h2>Itinerary 4 hari 3 malam</h2><p>Gambaran perjalanan dari kedatangan hingga waktu kembali ke bandara.</p></div><div class="bt4-itinerary">${dayCards}</div></section>
+      <section class="bt4-section bt4-wrap"><div class="bt4-section-head"><p class="bt4-kicker">Akomodasi</p><h2>Pilihan menginap sesuai kebutuhan</h2><p>Perjalanan dapat dibicarakan dengan pilihan penginapan atau tanpa penginapan.</p></div>
+        <div class="bt4-stay-grid">
+          <div class="bt4-stay"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85" alt="Hotel dan kolam renang di Bali" loading="lazy"><strong>Paket dengan hotel</strong></div>
+          <div class="bt4-stay"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85" alt="Akomodasi tropis di Bali" loading="lazy"><strong>Paket tanpa hotel</strong></div>
+        </div>
+      </section>
+      <section class="bt4-section bt4-wrap"><div class="bt4-section-head"><p class="bt4-kicker">Fasilitas perjalanan</p><h2>Hal penting untuk perjalanan Anda</h2><p>Rincian layanan dibahas sebelum perjalanan agar sesuai dengan kebutuhan rombongan.</p></div>
+        <div class="bt4-includes">
+          <div class="bt4-include"><i class="fas fa-car"></i><span><strong>Transportasi pribadi</strong><small>Kendaraan ber-AC selama perjalanan di Bali.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-user-tie"></i><span><strong>Supir Muslim profesional</strong><small>Pelayanan ramah dan membantu perjalanan.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-gas-pump"></i><span><strong>BBM dan parkir</strong><small>Untuk rute perjalanan sesuai kesepakatan.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-ship"></i><span><strong>Penyeberangan Nusa Penida</strong><small>Tiket kapal cepat perlu dikonfirmasi pada rincian paket.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-ticket-alt"></i><span><strong>Tiket destinasi</strong><small>Daftar tiket yang termasuk dikonfirmasi sebelum pemesanan.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-hotel"></i><span><strong>Pilihan akomodasi</strong><small>Paket tersedia dengan atau tanpa hotel.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-plane-arrival"></i><span><strong>Transfer bandara</strong><small>Penjemputan dan pengantaran sesuai jadwal.</small></span></div>
+          <div class="bt4-include"><i class="fas fa-utensils"></i><span><strong>Pengaturan makan</strong><small>Menu dan jumlah makan dibicarakan saat konsultasi.</small></span></div>
+        </div>
+        <div class="bt4-note">Itinerary, ketersediaan, tiket, akomodasi, dan rincian fasilitas akan disesuaikan dengan tanggal perjalanan, jumlah peserta, cuaca, serta kondisi operasional di lapangan.</div>
+      </section>
+      <section class="bt4-section bt4-wrap"><div class="bt4-section-head"><p class="bt4-kicker">Informasi perjalanan</p><h2>Pertanyaan yang sering diajukan</h2></div>
+        <div class="bt4-faq">
+          <details><summary>Apakah paket ini sudah termasuk hotel?</summary><p>Tersedia pilihan paket dengan hotel maupun tanpa hotel. Pilihan akomodasi dapat dibicarakan saat konsultasi.</p></details>
+          <details><summary>Apakah perjalanan menggunakan kendaraan pribadi?</summary><p>Konsep perjalanan menggunakan transportasi pribadi di Bali. Jenis kendaraan disesuaikan dengan jumlah peserta dan kebutuhan bagasi.</p></details>
+          <details><summary>Apakah itinerary bisa disesuaikan?</summary><p>Rute dan urutan kunjungan dapat dibahas berdasarkan waktu kedatangan, jadwal kapal, kondisi cuaca, dan kebutuhan perjalanan.</p></details>
+          <details><summary>Apakah harga sudah termasuk tiket dan makan?</summary><p>Rincian tiket masuk, penyeberangan, dan konsumsi perlu dikonfirmasi dalam penawaran berdasarkan tanggal dan jumlah peserta.</p></details>
+        </div>
+      </section>
+      <section class="bt4-wrap"><div class="bt4-cta"><div><h2>Rencanakan liburan Anda di Bali</h2><a class="bt4-primary" href="${wa}"><i class="fab fa-whatsapp"></i> Tanya paket melalui WhatsApp</a></div></div></section>
+    </div>`;
+}
