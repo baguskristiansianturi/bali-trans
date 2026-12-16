@@ -162,6 +162,7 @@ function renderFourDayPackageView() {
   .bt4p-hero-banner{position:relative;display:flex;align-items:center;min-height:510px;padding:0;overflow:hidden;background:#19394c}
   .bt4p-hero-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
   .bt4p-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,28,42,.78) 0%,rgba(9,28,42,.53) 48%,rgba(9,28,42,.12) 100%)}
+  .bt4p-duration-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 17px;padding:9px 13px;border-radius:4px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:650;letter-spacing:.025em}.bt4p-duration-badge i{font-size:13px;color:#d6edf5}
   .bt4p-hero-inner{position:relative;z-index:1;padding-top:76px;padding-bottom:76px}
   .bt4p-hero-inner .bt4p-kicker{color:#d4eaf1;font-size:10px}
   .bt4p-hero-inner h1{max-width:690px;margin:0 0 17px;color:#fff;font-size:clamp(42px,5.5vw,68px);line-height:1.04;font-weight:600;letter-spacing:-.045em}
@@ -197,6 +198,7 @@ function renderFourDayPackageView() {
     .bt4p-hero-banner{min-height:490px;align-items:end}
     .bt4p-hero-background{object-position:58% center}
     .bt4p-hero-shade{background:linear-gradient(0deg,rgba(8,28,43,.82) 0%,rgba(8,28,43,.48) 58%,rgba(8,28,43,.14) 100%)}
+    .bt4p-duration-badge{margin-bottom:13px;padding:8px 11px;font-size:12px}
     .bt4p-hero-inner{padding-top:125px;padding-bottom:35px}
     .bt4p-hero-inner h1{font-size:39px;line-height:1.08;margin-bottom:13px}
     .bt4p-hero-inner .bt4p-hero-lead{font-size:12px;line-height:1.65;margin-bottom:16px}
@@ -323,9 +325,10 @@ function renderFourDayPackageView() {
       <div class="bt4p-hero-shade"></div>
       <div class="bt-wrap bt4p-hero-inner">
         <p class="bt4p-kicker">BALI TRANS · PAKET WISATA PILIHAN</p>
-        <h1>Paket Wisata Bali<br>4 Hari 3 Malam</h1>
+        <div class="bt4p-duration-badge"><i class="far fa-calendar-check"></i><span>4 Hari 3 Malam</span></div>
+        <h1>Paket Wisata Bali</h1>
         <p class="bt4p-hero-lead">Jelajahi Bali Selatan, Ubud, Kintamani, hingga pesona Nusa Penida dalam satu perjalanan yang tertata.</p>
-        <div class="bt4p-hero-points"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span><span><i class="fas fa-map-marker-alt"></i> 12 destinasi pilihan</span></div>
+        <div class="bt4p-hero-points"><span><i class="fas fa-map-marker-alt"></i> 12 destinasi pilihan</span><span><i class="fas fa-route"></i> Bali & Nusa Penida</span></div>
         <a class="bt4p-primary" href="#harga">Lihat harga paket <i class="fas fa-arrow-right"></i></a>
       </div>
     </section>
@@ -337,7 +340,7 @@ function renderFourDayPackageView() {
       </div>
     </section>
     <div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan"><a class="is-active" href="#bt4-day-1" data-day="1">Hari 1</a><a href="#bt4-day-2" data-day="2">Hari 2</a><a href="#bt4-day-3" data-day="3">Hari 3</a><a href="#bt4-day-4" data-day="4">Hari 4</a></nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a></nav></div></div>
-    <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div></div>
+    
     <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rencana perjalanan</p><h2>Perjalanan Anda, hari demi hari</h2><p>Setiap hari memiliki rute, susunan waktu, dan destinasi tersendiri.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
       <div class="bt4p-booking-panel">
