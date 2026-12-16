@@ -36,7 +36,7 @@ function renderFourDayPackageView() {
   const dayMarkup=days.map(d=>{
     const dayPlaces=places.filter(p=>p[0].startsWith('HARI '+Number(d.n)));
     return `
-    <article class="bt4p-day">
+    <article class="bt4p-day" id="bt4-day-${Number(d.n)}">
       <div class="bt4p-day-image"><img src="${d.image}" alt="${d.alt}" loading="lazy"><span>HARI ${d.n}</span></div>
       <div class="bt4p-day-content">
         <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><p class="bt4p-day-desc">${d.desc}</p>
@@ -139,18 +139,75 @@ function renderFourDayPackageView() {
     .bt4p-place-carousel .bt4p-place h3{font-size:12px}
     .bt4p-place-carousel .bt4p-place p{font-size:10px}
   }
+
+  /* Hero utama dan navigasi hari yang selalu mudah dijangkau */
+  .bt4p-hero-banner{position:relative;display:flex;align-items:center;min-height:510px;padding:0;overflow:hidden;background:#19394c}
+  .bt4p-hero-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+  .bt4p-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,28,42,.78) 0%,rgba(9,28,42,.53) 48%,rgba(9,28,42,.12) 100%)}
+  .bt4p-hero-inner{position:relative;z-index:1;padding-top:76px;padding-bottom:76px}
+  .bt4p-hero-inner .bt4p-kicker{color:#d4eaf1;font-size:10px}
+  .bt4p-hero-inner h1{max-width:690px;margin:0 0 17px;color:#fff;font-size:clamp(42px,5.5vw,68px);line-height:1.04;font-weight:600;letter-spacing:-.045em}
+  .bt4p-hero-inner .bt4p-hero-lead{max-width:550px;color:#f0f5f7;font-size:15px;line-height:1.8}
+  .bt4p-hero-inner .bt4p-hero-points{color:#fff}
+  .bt4p-hero-inner .bt4p-hero-points i{color:#d6edf5}
+  .bt4p-day-nav-wrap{position:sticky;top:70px;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--bt-line);box-shadow:0 5px 16px rgba(25,54,72,.055);backdrop-filter:blur(12px)}
+  .bt4p-day-nav{display:flex;align-items:center;gap:8px;min-height:68px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .bt4p-day-nav::-webkit-scrollbar{display:none}
+  .bt4p-day-nav-label{margin-right:10px;color:#82919a;font-size:9px;font-weight:700;letter-spacing:.12em}
+  .bt4p-day-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:38px;padding:0 15px;border:1px solid #e1e8ec;border-radius:4px;color:#536b7a;font-size:11px;font-weight:600;transition:.2s}
+  .bt4p-day-nav a:hover,.bt4p-day-nav a:focus{border-color:#167da5;background:#edf5f7;color:#126c8e}
+  .bt4p-day{scroll-margin-top:158px}
+  .bt4p-summary{grid-template-columns:repeat(3,1fr)}
+  .bt4p-booking-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .bt4p-booking-steps>div{position:relative;min-height:185px;padding:23px 22px;border:1px solid var(--bt-line);border-radius:6px;background:#fff}
+  .bt4p-booking-steps>div>span{position:absolute;right:17px;top:15px;color:#d4e0e6;font-size:24px;font-weight:600}
+  .bt4p-booking-steps i{display:grid;place-items:center;width:37px;height:37px;margin-bottom:17px;border-radius:50%;background:#edf4f6;color:var(--bt-sea);font-size:15px}
+  .bt4p-booking-steps h3{margin:0 0 8px;color:var(--bt-ink);font-size:14px;font-weight:650}
+  .bt4p-booking-steps p{margin:0;color:var(--bt-muted);font-size:11px;line-height:1.7}
+  @media(max-width:760px){
+    .bt4p-hero-banner{min-height:490px;align-items:end}
+    .bt4p-hero-background{object-position:58% center}
+    .bt4p-hero-shade{background:linear-gradient(0deg,rgba(8,28,43,.82) 0%,rgba(8,28,43,.48) 58%,rgba(8,28,43,.14) 100%)}
+    .bt4p-hero-inner{padding-top:125px;padding-bottom:35px}
+    .bt4p-hero-inner h1{font-size:39px;line-height:1.08;margin-bottom:13px}
+    .bt4p-hero-inner .bt4p-hero-lead{font-size:12px;line-height:1.65;margin-bottom:16px}
+    .bt4p-hero-inner .bt4p-hero-points{gap:8px 12px;font-size:9px;margin-bottom:17px}
+    .bt4p-day-nav-wrap{top:60px}
+    .bt4p-day-nav{min-height:59px;gap:7px}
+    .bt4p-day-nav-label{display:none}
+    .bt4p-day-nav a{min-width:68px;height:36px;padding:0 12px;font-size:10px}
+    .bt4p-day{scroll-margin-top:132px}
+    .bt4p-summary{grid-template-columns:repeat(3,1fr)}
+    .bt4p-summary div{padding:9px 6px}
+    .bt4p-summary div:first-child{padding-left:6px}
+    .bt4p-summary div:nth-child(odd){border-right:1px solid var(--bt-line)}
+    .bt4p-summary div:nth-child(3){border-right:0}
+    .bt4p-summary small{font-size:7px;letter-spacing:.06em}
+    .bt4p-summary strong{font-size:9px;line-height:1.4}
+    .bt4p-booking-steps{grid-template-columns:1fr;gap:10px}
+    .bt4p-booking-steps>div{min-height:0;padding:17px 16px 17px 62px}
+    .bt4p-booking-steps i{position:absolute;left:15px;top:18px;width:34px;height:34px;margin:0}
+    .bt4p-booking-steps h3{font-size:12px}
+    .bt4p-booking-steps p{font-size:10px}
+  }
   </style>
   <div class="bt4p">
-    <section class="bt4p-hero"><div class="bt-wrap bt4p-hero-layout">
-      <div class="bt4p-hero-copy"><p class="bt4p-kicker">Bali Trans · Paket perjalanan pilihan</p><h1>Paket Wisata Bali 4 Hari 3 Malam</h1><p class="bt4p-hero-lead">Jelajahi pesona Bali Selatan, kawasan Ubud dan Kintamani, hingga lanskap ikonik Nusa Penida dalam satu perjalanan.</p>
-        <div class="bt4p-hero-points"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span></div>
-        <a class="bt4p-primary" href="#harga">Lihat pilihan dan harga <i class="fas fa-arrow-right"></i></a>
+    <section class="bt4p-hero bt4p-hero-banner">
+      <img class="bt4p-hero-background" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=2000" alt="Panorama Kelingking Beach Nusa Penida Bali" fetchpriority="high">
+      <div class="bt4p-hero-shade"></div>
+      <div class="bt-wrap bt4p-hero-inner">
+        <p class="bt4p-kicker">BALI TRANS · PAKET WISATA PILIHAN</p>
+        <h1>Paket Wisata Bali<br>4 Hari 3 Malam</h1>
+        <p class="bt4p-hero-lead">Jelajahi Bali Selatan, Ubud, Kintamani, hingga pesona Nusa Penida dalam satu perjalanan yang tertata.</p>
+        <div class="bt4p-hero-points"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span><span><i class="fas fa-map-marker-alt"></i> 12 destinasi pilihan</span></div>
+        <a class="bt4p-primary" href="#harga">Lihat harga paket <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div class="bt4p-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1800" alt="Panorama tebing dan laut Kelingking Beach Nusa Penida" fetchpriority="high"><span class="bt4p-photo-caption">Bali Selatan · Ubud · Nusa Penida</span></div>
-    </div></section>
-    <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div>
-      <nav class="bt4p-anchor" aria-label="Navigasi paket"><a href="#itinerary">Rencana perjalanan</a><a href="#itinerary">Destinasi</a><a href="#harga">Pilihan & harga</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
-    </div>
+    </section>
+    <div class="bt4p-day-nav-wrap"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan">
+      <span class="bt4p-day-nav-label">JELAJAHI PER HARI</span>
+      <a href="#bt4-day-1">Hari 1</a><a href="#bt4-day-2">Hari 2</a><a href="#bt4-day-3">Hari 3</a><a href="#bt4-day-4">Hari 4</a>
+    </nav></div></div>
+    <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div></div>
     <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rencana perjalanan</p><h2>Perjalanan Anda, hari demi hari</h2><p>Setiap hari memiliki rute, susunan waktu, dan destinasi tersendiri.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
       <div class="bt4p-booking-panel">
@@ -185,9 +242,16 @@ function renderFourDayPackageView() {
       </div>
       <p class="bt4p-note">Tiket pesawat, pengeluaran pribadi, dan aktivitas di luar itinerary tidak termasuk. Paket tanpa hotel tidak mencakup akomodasi dan sarapan.</p>
     </section>
+    <section class="bt4p-section bt-wrap" id="cara-pesan"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Pemesanan mudah</p><h2>Cara memesan paket wisata</h2><p>Rencanakan tanggal perjalanan dan konfirmasikan kebutuhan Anda bersama tim Bali Trans.</p></div></div>
+      <div class="bt4p-booking-steps">
+        <div><span>01</span><i class="far fa-calendar-check"></i><h3>Tentukan tanggal</h3><p>Pilih tanggal keberangkatan, jumlah peserta, serta kategori hotel yang diinginkan.</p></div>
+        <div><span>02</span><i class="fab fa-whatsapp"></i><h3>Minta penawaran</h3><p>Kirim pilihan paket melalui WhatsApp. Tim kami membantu mengecek hotel, kendaraan, dan ketersediaan layanan.</p></div>
+        <div><span>03</span><i class="far fa-check-circle"></i><h3>Konfirmasi pesanan</h3><p>Periksa rincian itinerary dan penawaran. Pemesanan dilanjutkan setelah detail serta ketentuan disepakati.</p></div>
+      </div>
+    </section>
     <section class="bt4p-section bt-wrap" id="faq"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Informasi perjalanan</p><h2>Pertanyaan yang sering diajukan</h2></div></div><div class="bt4p-faq">
       <details><summary>Apakah tersedia pilihan paket tanpa hotel?</summary><p>Ya. Anda dapat memilih paket tanpa hotel jika sudah memiliki akomodasi sendiri di Bali.</p></details>
-      <details><summary>Apakah saya dapat memilih jenis kendaraan?</summary><p>Ya. Pilih Avanza, Innova, Innova Reborn, atau Innova Zenix pada bagian pilihan kendaraan. Ketersediaan unit akan dikonfirmasi saat pemesanan.</p></details>
+      <details><summary>Apakah kendaraan selama tur bersifat privat?</summary><p>Ya. Perjalanan darat di Bali menggunakan kendaraan pribadi sesuai kapasitas peserta dan ketersediaan unit. Detail kendaraan dikonfirmasi saat penawaran.</p></details>
       <details><summary>Apakah jadwal perjalanan dapat disesuaikan?</summary><p>Urutan kunjungan dapat dibicarakan. Perjalanan ke Nusa Penida mengikuti jadwal kapal, cuaca, dan kondisi laut.</p></details>
       <details><summary>Apakah harga yang tampil merupakan harga final?</summary><p>Harga yang tampil merupakan estimasi awal. Penawaran akhir dikonfirmasi berdasarkan tanggal perjalanan, ketersediaan hotel, kendaraan, dan jumlah peserta.</p></details>
     </div></section>
