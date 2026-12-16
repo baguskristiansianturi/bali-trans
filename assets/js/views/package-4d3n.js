@@ -81,16 +81,12 @@ function renderFourDayPackageView() {
   .bt4p-stay-promise{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 28px 26px;padding:17px;background:#f5f8f9;border-radius:5px}
   .bt4p-stay-promise>div{display:grid;grid-template-columns:25px 1fr;column-gap:9px;align-content:start}.bt4p-stay-promise i{grid-row:span 2;color:var(--bt-sea);font-size:14px;padding-top:2px}.bt4p-stay-promise strong{color:var(--bt-ink);font-size:11px;font-weight:650}.bt4p-stay-promise span{margin-top:4px;color:var(--bt-muted);font-size:9px;line-height:1.5}
   .bt4p-vehicle-intro{padding-top:12px}.bt4p-vehicle-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 28px 25px}.bt4p-vehicle-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bt4p-vehicle-facts>div{padding:11px 13px;background:#f5f8f9;border-radius:4px}.bt4p-vehicle-facts small{display:block;color:#85939c;font-size:8px;text-transform:uppercase;letter-spacing:.1em}.bt4p-vehicle-facts strong{display:block;margin-top:5px;color:var(--bt-ink);font-size:11px;font-weight:600}
-  .bt4p-booking-panel .bt4p-calc{margin:0 28px;padding:20px 0 0;border-top:1px solid var(--bt-line);grid-template-columns:160px 1fr auto}
+  .bt4p-booking-panel .bt4p-calc{margin:0 28px;padding:20px 0 0;border-top:1px solid var(--bt-line);grid-template-columns:minmax(0,1fr) auto}
   .bt4p-price-disclaimer{margin:20px 28px 26px;padding-top:13px;border-top:1px solid var(--bt-line);color:#85939c;font-size:9px;line-height:1.6}
   .bt4p-section#termasuk{padding-top:68px}
   @media(max-width:760px){
     .bt4p-booking-intro{padding:21px 15px 14px}.bt4p-booking-intro h3{font-size:18px}.bt4p-booking-intro p{font-size:11px}
     .bt4p-booking-panel .bt4p-config{padding:5px 15px 18px;gap:13px}
-    .bt4p-choice-detail{min-height:0;font-size:9px}
-    .bt4p-stay-promise{grid-template-columns:1fr;gap:13px;margin:0 15px 20px;padding:14px}
-    .bt4p-vehicle-layout{grid-template-columns:1fr;gap:12px;padding:0 15px 20px}
-    .bt4p-vehicle-facts{gap:7px}.bt4p-vehicle-facts>div{padding:9px}
     .bt4p-booking-panel .bt4p-calc{margin:0 15px;padding-top:16px;grid-template-columns:1fr 1fr;gap:12px}
     .bt4p-booking-panel .bt4p-calc .bt4p-primary{grid-column:1/-1;width:100%}
     .bt4p-price-disclaimer{margin:17px 15px 20px;font-size:9px}
