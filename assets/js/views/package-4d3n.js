@@ -24,19 +24,19 @@ function renderFourDayPackageView() {
   const hotelRates={3:3750000,4:4450000,5:5350000,villa:6250000};
   const baseFare=2750000;
   const money=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
-  const bookingUrl=(fare,guests,label)=>'./booking-form.html?service=full-day-tour&tourName='+encodeURIComponent('Paket Wisata Bali 4 Hari 3 Malam')+'&fare='+fare+'&adults='+guests+'&duration='+encodeURIComponent('4 hari 3 malam')+'&packageLabel='+encodeURIComponent(label)+'&vehicle=avanza&back='+encodeURIComponent('./?page=package-4-hari-3-malam');
+  const bookingUrl=(fare,guests,label,vehicle)=>'./booking-form.html?service=full-day-tour&tourName='+encodeURIComponent('Paket Wisata Bali 4 Hari 3 Malam')+'&fare='+fare+'&adults='+guests+'&duration='+encodeURIComponent('4 hari 3 malam')+'&packageLabel='+encodeURIComponent(label)+'&vehicle='+encodeURIComponent(vehicle.value)+'&vehicleName='+encodeURIComponent(vehicle.options[vehicle.selectedIndex].text.split(' · ')[0])+'&back='+encodeURIComponent('./?page=package-4-hari-3-malam');
   window.updateBt4Pricing=function(){
     const root=document.querySelector('.bt4p');if(!root)return;
-    const toggle=root.querySelector('#bt4-with-hotel'),hotel=root.querySelector('#bt4-hotel'),guests=root.querySelector('#bt4-guests');
+    const toggle=root.querySelector('#bt4-with-hotel'),hotel=root.querySelector('#bt4-hotel'),guests=root.querySelector('#bt4-guests'),vehicle=root.querySelector('#bt4-vehicle');
     const total=root.querySelector('#bt4-total'),perPerson=root.querySelector('#bt4-per-person'),breakdown=root.querySelector('#bt4-breakdown'),book=root.querySelector('#bt4-book');
-    if(!toggle||!guests||!total||!book)return;
+    if(!toggle||!guests||!vehicle||!total||!book)return;
     const count=Number(guests.value),hasHotel=toggle.checked,per=hasHotel?(hotelRates[hotel.value]||baseFare):baseFare,sum=per*count;
     total.textContent=money(sum);perPerson.textContent=money(per)+' / orang';
     breakdown.textContent=count+' peserta × '+money(per)+' per orang'+(hasHotel?' · termasuk akomodasi':' · paket tanpa hotel');
     root.querySelector('.bt4p-hotel-options').hidden=!hasHotel;
     root.querySelector('.bt4p-hotel-summary').textContent=hasHotel?hotel.options[hotel.selectedIndex].text:'Akomodasi tidak termasuk';
     root.querySelector('#bt4-hotel-switch-label').textContent=hasHotel?'Dengan hotel':'Tanpa hotel';
-    book.href=bookingUrl(per,count,hasHotel?hotel.options[hotel.selectedIndex].text:'Tanpa hotel');
+    book.href=bookingUrl(per,count,hasHotel?hotel.options[hotel.selectedIndex].text:'Tanpa hotel',vehicle);
   };
   const placeCard = p => `<a class="bt4p-place" href="${p[4]}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${p[3]}?width=900" alt="${p[1]}" loading="lazy"><div><h3>${p[1]}</h3><p>${p[2]}</p><span class="bt4p-place-link">Lihat destinasi <i class="fas fa-arrow-right"></i></span></div></a>`;
   const dayMarkup=days.map(d=>{
@@ -130,6 +130,13 @@ function renderFourDayPackageView() {
         <a class="bt4p-primary" href="#harga">Lihat harga paket <i class="fas fa-arrow-right"></i></a>
       </div>
     </section>
+    <section class="bt4p-quick-offer bt-wrap" aria-label="Ringkasan harga paket">
+      <div class="bt4p-quick-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=900" alt="Pemandangan Kelingking Beach Nusa Penida dalam paket wisata Bali empat hari tiga malam" loading="eager"></div>
+      <div class="bt4p-quick-content"><p class="bt4p-kicker">HARGA PAKET · TANPA HOTEL</p><h2>Mulai <strong>Rp2.750.000</strong> <small>/ orang</small></h2><p>Harga dasar untuk perjalanan 4 hari 3 malam dengan kendaraan pribadi pilihan.</p>
+        <div class="bt4p-quick-specs"><span><i class="far fa-calendar-check"></i> 4 hari 3 malam</span><span><i class="fas fa-map-marked-alt"></i> 12 destinasi pilihan</span><span><i class="fas fa-user-tie"></i> Supir Muslim</span><span><i class="fas fa-ship"></i> Fast boat Nusa Penida</span></div>
+        <a href="#harga" class="bt4p-quick-cta">Sesuaikan paket & kendaraan <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
     <section class="bt4p-introduction bt-wrap" aria-labelledby="bt4p-intro-title">
       <div class="bt4p-introduction-copy">
         <p class="bt4p-kicker">Liburan lengkap di Pulau Dewata</p>
@@ -144,7 +151,10 @@ function renderFourDayPackageView() {
         <div class="bt4p-booking-intro"><span><i class="fas fa-tags"></i> PILIHAN PAKET & ESTIMASI HARGA</span><h3>Rancang paket perjalanan Anda</h3><p>Pilih paket tanpa hotel atau tambahkan akomodasi sesuai kebutuhan.</p></div>
         <div class="bt4p-hotel-switch"><div><strong>Akomodasi hotel</strong><small>Pilih apakah Anda memerlukan hotel selama 3 malam.</small></div><label class="bt4p-switch" for="bt4-with-hotel"><input id="bt4-with-hotel" type="checkbox" onchange="updateBt4Pricing()"><span aria-hidden="true"></span><b id="bt4-hotel-switch-label">Tanpa hotel</b></label></div>
         <div class="bt4p-hotel-options" hidden><label class="bt4p-config-field" for="bt4-hotel"><span><i class="fas fa-hotel"></i> Pilih kategori akomodasi</span><select id="bt4-hotel" onchange="updateBt4Pricing()"><option value="3">Hotel bintang 3 · Rp3.750.000 / orang</option><option value="4">Hotel bintang 4 · Rp4.450.000 / orang</option><option value="5">Hotel bintang 5 · Rp5.350.000 / orang</option><option value="villa">Vila pribadi · Rp6.250.000 / orang</option></select><small>3 malam menginap termasuk sarapan. Nama hotel dikonfirmasi berdasarkan tanggal dan ketersediaan.</small></label></div>
-        <div class="bt4p-config"><label class="bt4p-config-field" for="bt4-guests"><span><i class="fas fa-users"></i> Jumlah peserta</span><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></label></div>
+        <div class="bt4p-config bt4p-config-options">
+          <label class="bt4p-config-field" for="bt4-guests"><span><i class="fas fa-users"></i> Jumlah peserta</span><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></label>
+          <label class="bt4p-config-field" for="bt4-vehicle"><span><i class="fas fa-car-side"></i> Pilihan kendaraan</span><select id="bt4-vehicle" onchange="updateBt4Pricing()"><option value="avanza">Toyota Avanza · Reguler</option><option value="innova-reborn">Toyota Innova Reborn · Premium</option><option value="zenix">Toyota Innova Zenix · Premium</option><option value="fortuner">Toyota Fortuner · Luxury</option><option value="alphard">Toyota Alphard · Luxury</option></select><small>Pilih kendaraan sesuai kenyamanan dan preferensi. Harga akhir kendaraan dikonfirmasi sebelum pemesanan.</small></label>
+        </div>
         <div class="bt4p-calc"><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp5.500.000</strong><small id="bt4-per-person">Rp2.750.000 / orang</small><small id="bt4-breakdown">2 peserta × Rp2.750.000 per orang</small></div><div class="bt4p-hotel-summary">Akomodasi tidak termasuk</div><a class="bt4p-primary" id="bt4-book" href="./booking-form.html?service=full-day-tour&tourName=Paket%20Wisata%20Bali%204%20Hari%203%20Malam&fare=2750000&adults=2&duration=4%20hari%203%20malam&packageLabel=Tanpa%20hotel"><i class="fas fa-calendar-check"></i> Booking paket ini</a></div>
         <p class="bt4p-price-disclaimer">Harga merupakan estimasi per orang berdasarkan jumlah peserta. Paket tanpa hotel tidak mencakup akomodasi dan sarapan. Harga akhir mengikuti tanggal perjalanan serta ketersediaan layanan.</p>
       </div>
