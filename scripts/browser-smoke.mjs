@@ -137,10 +137,12 @@ try {
   await page.locator('#customerName').fill('Browser Test Guest');
   await page.locator('#customerPhone').fill('+628123456789');
   await page.locator('#rentalBookingForm button[type="submit"]').click();
-  await page.locator('input[name="paymentMethod"][value="qris"]').locator('..').click();
+  await page.waitForSelector('#summaryStage.is-visible');
   await page.locator('#toTerms').click();
+  await page.waitForSelector('#termsStage.is-visible');
   await page.locator('#acceptTerms').check();
   await page.locator('#continuePayment').click();
+  await page.waitForSelector('#paymentStage.is-visible');
   await page.locator('#finishBooking').click();
   await page.waitForSelector('#successStage.is-visible');
   if (!(await page.locator('#successTitle').innerText()).includes('Pemesanan berhasil')) throw new Error('Pay-at-location flow must end on the simulated booking success screen');
