@@ -21,7 +21,6 @@ function renderFourDayPackageView() {
     ['HARI 3 · NUSA PENIDA','Wisata Broken Beach Pasih Uug','Lengkungan tebing yang mengitari teluk.','Pasih_Uug_Broken_Beach_Nusa_Penida.jpg','wisata-broken-beach-pasih-uug-nusa-penida.html'],
     ['HARI 3 · NUSA PENIDA','Wisata Crystal Bay Nusa Penida','Pantai untuk menikmati suasana pesisir.','Crystal_Bay_Nusa_Penida.jpg','wisata-crystal-bay-nusa-penida-bali.html']
   ];
-  const money = n => 'Rp' + new Intl.NumberFormat('id-ID').format(n);
   const hotelRates={3:3750000,4:4450000,5:5350000,villa:6250000};
   const baseFare=2750000;
   const money=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
