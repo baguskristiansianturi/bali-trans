@@ -39,17 +39,35 @@ function renderFourDayPackageView() {
     <article class="bt4p-day" id="bt4-day-${Number(d.n)}">
       <div class="bt4p-day-image"><img src="${d.image}" alt="${d.alt}" loading="lazy"><span>HARI ${d.n}</span></div>
       <div class="bt4p-day-content">
-        <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><p class="bt4p-day-desc">${d.desc}</p>
-        <div class="bt4p-day-plan"><h4>Itinerary hari ${Number(d.n)}</h4>${d.schedule.map(x=>'<div class="bt4p-plan-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}</div>
+        <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><div class="bt4p-day-description" id="bt4-day-${Number(d.n)}-description"><p class="bt4p-day-desc">${d.desc}</p></div>
+        <div class="bt4p-day-plan" id="bt4-day-${Number(d.n)}-itinerary"><h4>Itinerary hari ${Number(d.n)}</h4>${d.schedule.map(x=>'<div class="bt4p-plan-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}</div>
         ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}
       </div>
     </article>`;
   }).join('');
   const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran Paket Wisata Bali 4 Hari 3 Malam.');
+  window.setTimeout(function(){
+    const root=document.querySelector('.bt4p');
+    if(!root||root.dataset.dayNavigationReady)return;
+    root.dataset.dayNavigationReady='true';
+    const header=document.querySelector('.bt-site-header');
+    const nav=root.querySelector('#bt4p-sticky-navigation');
+    if(!nav)return;
+    const dayLinks=[...nav.querySelectorAll('[data-day]')];
+    const subLinks=[...nav.querySelectorAll('[data-subsection]')];
+    function setDay(day){dayLinks.forEach(a=>a.classList.toggle('is-active',a.dataset.day===day));subLinks.forEach(a=>{a.href='#bt4-day-'+day+'-'+a.dataset.subsection;});}
+    dayLinks.forEach(a=>a.addEventListener('click',()=>setDay(a.dataset.day)));
+    subLinks.forEach(a=>a.addEventListener('click',()=>subLinks.forEach(x=>x.classList.toggle('is-active',x===a))));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const day=entry.target.id.replace('bt4-day-','');if(/^\\d+$/.test(day))setDay(day);}}),{rootMargin:'-125px 0px -65% 0px',threshold:0});
+    root.querySelectorAll('.bt4p-day[id^="bt4-day-"]').forEach(el=>observer.observe(el));
+    function syncHeader(){if(!header)return;const navTop=nav.getBoundingClientRect().top;const takeover=navTop<=1&&window.scrollY>root.getBoundingClientRect().top+window.scrollY;header.classList.toggle('bt-header-yielded',takeover);}
+    window.addEventListener('scroll',syncHeader,{passive:true});window.addEventListener('resize',syncHeader);syncHeader();
+  },80);
   return `
   <style>
   .bt4p{--bt-ink:#18364b;--bt-muted:#687987;--bt-line:#e4eaee;--bt-sea:#167da5;--bt-soft:#f4f7f8;background:#fff;color:#314654;font-family:Inter,Arial,sans-serif}
-  .bt4p *{box-sizing:border-box}.bt4p a{text-decoration:none}.bt4p .bt-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+  .bt4p *{box-sizing:border-box}.bt4p a{text-decoration:none}.bt4p .bt-wrap{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+  @media(max-width:760px){.bt4p .bt-wrap{width:calc(100% - 20px)}}
   .bt4p-hero{padding:42px 0 34px}.bt4p-hero-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:42px;align-items:center}
   .bt4p-hero-copy{padding:18px 0}.bt4p-kicker{margin:0 0 13px;color:var(--bt-sea);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
   .bt4p-hero h1{max-width:520px;margin:0 0 18px;color:var(--bt-ink);font-size:clamp(36px,4.4vw,58px);font-weight:600;line-height:1.06;letter-spacing:-.045em}
@@ -101,9 +119,9 @@ function renderFourDayPackageView() {
   @media(max-width:370px){.bt4p-hero h1{font-size:32px}.bt4p-places{gap:8px}.bt4p-place img{height:112px}.bt4p-place>div{padding:8px}.bt4p-includes{grid-template-columns:1fr}}
   /* Day-by-day itinerary with an independent destination carousel for each day */
   .bt4p-days{gap:26px}
-  .bt4p-day{display:block;min-height:0;border-radius:8px}
+  .bt4p-day{display:block;min-height:0;border:0;border-radius:0;overflow:visible;background:transparent}
   .bt4p-day-image{height:270px;min-height:270px}
-  .bt4p-day-content{padding:27px 30px 30px}
+  .bt4p-day-content{padding:22px 0 28px}
   .bt4p-day h3{font-size:24px}
   .bt4p-day-plan{margin-top:22px;padding-top:17px;border-top:1px solid var(--bt-line)}
   .bt4p-day-plan h4,.bt4p-day-dest-head h4{margin:0 0 11px;color:var(--bt-ink);font-size:15px;font-weight:600}
@@ -121,9 +139,9 @@ function renderFourDayPackageView() {
   .bt4p-place-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--bt-sea);font-size:10px;font-weight:650}
   @media(max-width:760px){
     .bt4p-days{gap:22px}
-    .bt4p-day{border-radius:7px}
+    .bt4p-day{border-radius:0}
     .bt4p-day-image{height:205px;min-height:205px}
-    .bt4p-day-content{padding:19px 14px 18px}
+    .bt4p-day-content{padding:17px 0 22px}
     .bt4p-day h3{font-size:20px;margin-bottom:8px}
     .bt4p-day-desc{font-size:12px;line-height:1.65}
     .bt4p-day-plan{margin-top:18px;padding-top:14px}
@@ -150,22 +168,24 @@ function renderFourDayPackageView() {
   .bt4p-hero-inner .bt4p-hero-lead{max-width:550px;color:#f0f5f7;font-size:15px;line-height:1.8}
   .bt4p-hero-inner .bt4p-hero-points{color:#fff}
   .bt4p-hero-inner .bt4p-hero-points i{color:#d6edf5}
-  /* Pengantar paket dan navigasi hari yang mengikuti alur baca, bukan sticky */ 
-  .bt4p-introduction{padding-top:42px;padding-bottom:30px}
-  .bt4p-introduction-copy{max-width:850px;margin:0 auto}
-  .bt4p-introduction-copy h2{margin:0 0 14px;color:var(--bt-ink);font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.03em}
-  .bt4p-introduction-copy>p:last-child{margin:0;color:#60727e;font-size:14px;line-height:1.9}
-  .bt4p-day-nav-wrap{position:relative;top:auto;z-index:1;background:#f7f9fa;border-block:1px solid var(--bt-line);box-shadow:none;backdrop-filter:none}
-  .bt4p-day-nav{min-height:62px;gap:9px;justify-content:flex-start}
-  .bt4p-day-nav-label{margin-right:12px}
-  .bt4p-day-nav a{min-width:88px;height:39px;border-radius:3px;background:#fff}
-  .bt4p-day-nav a:focus-visible{outline:2px solid var(--bt-sea);outline-offset:2px}
-  .bt4p-day-nav{display:flex;align-items:center;gap:8px;min-height:68px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-  .bt4p-day-nav::-webkit-scrollbar{display:none}
-  .bt4p-day-nav-label{margin-right:10px;color:#82919a;font-size:9px;font-weight:700;letter-spacing:.12em}
-  .bt4p-day-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:38px;padding:0 15px;border:1px solid #e1e8ec;border-radius:4px;color:#536b7a;font-size:11px;font-weight:600;transition:.2s}
-  .bt4p-day-nav a:hover,.bt4p-day-nav a:focus{border-color:#167da5;background:#edf5f7;color:#126c8e}
-  .bt4p-day{scroll-margin-top:158px}
+  /* Pengantar terbuka dan navigasi bertingkat untuk perjalanan harian */
+  .bt4p-introduction{padding:34px 0 28px}
+  .bt4p-introduction-copy{max-width:none;margin:0}
+  .bt4p-introduction-copy h2{margin:0 0 12px;color:var(--bt-ink);font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.03em}
+  .bt4p-introduction-copy>p:last-child{margin:0;color:#60727e;font-size:14px;line-height:1.85}
+  .bt4p-day-nav-wrap{position:sticky;top:0;z-index:990;background:rgba(255,255,255,.98);border:0;border-bottom:1px solid #e8edf0;box-shadow:0 5px 14px rgba(25,54,72,.06);backdrop-filter:blur(12px)}
+  .bt4p-day-nav{display:flex;align-items:center;gap:7px;min-height:54px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .bt4p-day-nav::-webkit-scrollbar,.bt4p-subnav::-webkit-scrollbar{display:none}
+  .bt4p-day-nav a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:78px;height:35px;padding:0 14px;border:0;border-radius:3px;background:transparent;color:#657784;font-size:12px;font-weight:600}
+  .bt4p-day-nav a.is-active{background:#edf4f6;color:#176f91}
+  .bt4p-subnav{display:flex;align-items:center;gap:22px;min-height:40px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;border-top:1px solid #f0f3f5}
+  .bt4p-subnav a{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;height:40px;color:#7a8992;font-size:11px;font-weight:500}
+  .bt4p-subnav a.is-active{color:#176f91;font-weight:650}
+  .bt4p-subnav a.is-active:after{position:absolute;right:0;bottom:0;left:0;height:2px;background:#167da5;content:""}
+  .bt4p-day-description,.bt4p-day-plan{scroll-margin-top:112px}
+  .bt4p-day-nav-wrap .bt-wrap{width:min(1200px,calc(100% - 32px))}
+  .bt4p-day{scroll-margin-top:112px}
+  .bt4p-day{scroll-margin-top:112px}
   .bt4p-summary{grid-template-columns:repeat(3,1fr)}
   .bt4p-booking-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .bt4p-booking-steps>div{position:relative;min-height:185px;padding:23px 22px;border:1px solid var(--bt-line);border-radius:6px;background:#fff}
@@ -181,13 +201,16 @@ function renderFourDayPackageView() {
     .bt4p-hero-inner h1{font-size:39px;line-height:1.08;margin-bottom:13px}
     .bt4p-hero-inner .bt4p-hero-lead{font-size:12px;line-height:1.65;margin-bottom:16px}
     .bt4p-hero-inner .bt4p-hero-points{gap:8px 12px;font-size:9px;margin-bottom:17px}
-    .bt4p-introduction{padding-top:27px;padding-bottom:22px}
+    .bt4p-introduction{padding:24px 0 20px}
     .bt4p-introduction-copy h2{font-size:24px;margin-bottom:10px}
     .bt4p-introduction-copy>p:last-child{font-size:12px;line-height:1.8}
-    .bt4p-day-nav{min-height:56px;gap:7px}
-    .bt4p-day-nav-label{display:none}
-    .bt4p-day-nav a{min-width:68px;height:35px;padding:0 11px;font-size:10px}
-    .bt4p-day{scroll-margin-top:132px}
+    .bt4p-day-nav{min-height:49px;gap:5px}
+    
+    .bt4p-day-nav a{min-width:65px;height:33px;padding:0 10px;font-size:11px}
+    .bt4p-subnav{min-height:37px;gap:20px}
+    .bt4p-subnav a{height:37px;font-size:10px}
+    .bt4p-day-nav-wrap .bt-wrap{width:calc(100% - 20px)}
+    .bt4p-day,.bt4p-day-description,.bt4p-day-plan{scroll-margin-top:98px}
     .bt4p-summary{grid-template-columns:repeat(3,1fr)}
     .bt4p-summary div{padding:9px 6px}
     .bt4p-summary div:first-child{padding-left:6px}
@@ -221,10 +244,7 @@ function renderFourDayPackageView() {
         <p>Paket wisata Bali 4 hari 3 malam ini dirancang untuk Anda yang ingin menikmati beragam pengalaman dalam satu perjalanan. Mulai dari panorama tebing dan senja di Uluwatu, kekayaan budaya Ubud, udara sejuk serta pemandangan Gunung Batur di Kintamani, hingga pesisir ikonik Nusa Penida. Setiap hari memiliki rute dan susunan kunjungan yang terencana, sehingga waktu liburan dapat dimanfaatkan dengan nyaman tanpa harus mengatur perjalanan sendiri. Perjalanan didampingi kendaraan pribadi dan supir Muslim, dengan penyeberangan serta kunjungan destinasi sesuai itinerary. Anda juga dapat memilih akomodasi mulai dari tanpa hotel, hotel bintang tiga, empat, lima, hingga vila pribadi. Pilih kategori yang sesuai dengan kebutuhan, lalu konsultasikan tanggal dan jumlah peserta kepada tim Bali Trans.</p>
       </div>
     </section>
-    <div class="bt4p-day-nav-wrap"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan">
-      <span class="bt4p-day-nav-label">JELAJAHI PER HARI</span>
-      <a href="#bt4-day-1">Hari 1</a><a href="#bt4-day-2">Hari 2</a><a href="#bt4-day-3">Hari 3</a><a href="#bt4-day-4">Hari 4</a>
-    </nav></div></div>
+    <div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan"><a class="is-active" href="#bt4-day-1" data-day="1">Hari 1</a><a href="#bt4-day-2" data-day="2">Hari 2</a><a href="#bt4-day-3" data-day="3">Hari 3</a><a href="#bt4-day-4" data-day="4">Hari 4</a></nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a></nav></div></div>
     <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div></div>
     <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rencana perjalanan</p><h2>Perjalanan Anda, hari demi hari</h2><p>Setiap hari memiliki rute, susunan waktu, dan destinasi tersendiri.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
