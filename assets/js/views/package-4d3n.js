@@ -301,21 +301,33 @@ function renderFourDayPackageView() {
   }
 
   
-  /* Destinations are a separate section, not nested inside the itinerary block. */
-  .bt4p-day-destinations{margin:8px 0 30px;padding:0;border:0!important;outline:0;box-shadow:none;background:transparent}
-  .bt4p-day-dest-head{margin-bottom:16px}
-  .bt4p-place-carousel{display:flex;gap:18px;overflow-x:auto;padding:0 0 12px;border:0!important;outline:0;box-shadow:none;background:transparent;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-  .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start;border:0!important;border-radius:6px!important;box-shadow:none!important;background:transparent!important;overflow:hidden}
-  .bt4p-place-carousel .bt4p-place:hover{transform:none;box-shadow:none}
-  .bt4p-place-carousel .bt4p-place img{display:block;width:100%;height:150px;object-fit:cover;border:0;border-radius:6px 6px 0 0}
-  .bt4p-place-carousel .bt4p-place>div{padding:12px 0 8px}
+  /* Destination cards: no extra border or frame around the carousel or cards. Keep the cards' existing rounded corners. */
+  .bt4p .bt4p-day-destinations,
+  .bt4p .bt4p-day-destinations::before,
+  .bt4p .bt4p-day-destinations::after,
+  .bt4p .bt4p-place-carousel,
+  .bt4p .bt4p-place-carousel::before,
+  .bt4p .bt4p-place-carousel::after,
+  .bt4p .bt4p-place-carousel .bt4p-place,
+  .bt4p .bt4p-place-carousel .bt4p-place::before,
+  .bt4p .bt4p-place-carousel .bt4p-place::after,
+  .bt4p .bt4p-place-carousel .bt4p-place img{
+    border:0!important;border-style:none!important;outline:0!important;box-shadow:none!important
+  }
+  .bt4p .bt4p-day-destinations{margin:8px 0 30px;padding:0;background:transparent}
+  .bt4p .bt4p-day-dest-head{margin-bottom:16px}
+  .bt4p .bt4p-place-carousel{display:flex;gap:18px;overflow-x:auto;padding:0 0 12px;background:transparent;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .bt4p .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start;border-radius:6px!important;background:transparent!important;overflow:hidden}
+  .bt4p .bt4p-place-carousel .bt4p-place:hover{transform:none}
+  .bt4p .bt4p-place-carousel .bt4p-place img{display:block;width:100%;height:150px;object-fit:cover;border-radius:6px 6px 0 0}
+  .bt4p .bt4p-place-carousel .bt4p-place>div{padding:12px 0 8px}
   @media(max-width:760px){
-    .bt4p-day-destinations{margin:4px 0 26px;padding:0}
-    .bt4p-day-dest-head{margin-bottom:12px}
-    .bt4p-place-carousel{gap:14px;margin:0;padding:0 0 10px}
-    .bt4p-place-carousel .bt4p-place{flex-basis:205px}
-    .bt4p-place-carousel .bt4p-place img{height:132px}
-    .bt4p-place-carousel .bt4p-place>div{padding:10px 0 6px}
+    .bt4p .bt4p-day-destinations{margin:4px 0 26px;padding:0}
+    .bt4p .bt4p-day-dest-head{margin-bottom:12px}
+    .bt4p .bt4p-place-carousel{gap:14px;margin:0;padding:0 0 10px}
+    .bt4p .bt4p-place-carousel .bt4p-place{flex-basis:205px}
+    .bt4p .bt4p-place-carousel .bt4p-place img{height:132px}
+    .bt4p .bt4p-place-carousel .bt4p-place>div{padding:10px 0 6px}
   }
 
 </style>
