@@ -82,7 +82,7 @@ function renderFourDayPackageView() {
     }));
     const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
-      const match=entry.target.id.match(/^bt4-day-(\\d+)-(description|itinerary)$/);
+      const match=entry.target.id.match(/^bt4-day-(\d+)-(description|itinerary)$/);
       if(match)setDay(match[1],match[2]);
     }),{rootMargin:'-120px 0px -55% 0px',threshold:0});
     root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id]').forEach(el=>sectionObserver.observe(el));
