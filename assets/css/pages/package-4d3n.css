@@ -423,3 +423,43 @@
   .bt4p .bt4p-pricing-card .bt4p-price-disclaimer{margin:14px 16px 0}
   .bt4p .bt4p-pricing-card .bt4p-calc-result strong{font-size:28px}
 }
+
+
+/* Package page: at-a-glance offer, soft note panels and vehicle choice */
+.bt4p .bt4p-quick-offer{display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1.4fr);gap:0;margin-top:24px;margin-bottom:22px;overflow:hidden;border:1px solid #e1e9ed;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(24,55,72,.07)}
+.bt4p .bt4p-quick-image{min-height:245px;overflow:hidden;background:#e8eef0}
+.bt4p .bt4p-quick-image img{display:block;width:100%;height:100%;min-height:245px;object-fit:cover}
+.bt4p .bt4p-quick-content{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 28px;min-width:0}
+.bt4p .bt4p-quick-content>.bt4p-kicker{margin:0 0 8px;color:#287d91;font-size:11px;font-weight:700;letter-spacing:.1em}
+.bt4p .bt4p-quick-content h2{margin:0;color:#173b4b;font-size:clamp(24px,3vw,34px);line-height:1.2;font-weight:600}
+.bt4p .bt4p-quick-content h2 strong{font-weight:700;white-space:nowrap}
+.bt4p .bt4p-quick-content h2 small{font-size:14px;font-weight:500;color:#637680}
+.bt4p .bt4p-quick-content>p:not(.bt4p-kicker){margin:9px 0 14px;color:#687983;font-size:14px;line-height:1.6}
+.bt4p .bt4p-quick-specs{display:flex;flex-wrap:wrap;gap:9px 18px;margin:0 0 17px}
+.bt4p .bt4p-quick-specs span{display:inline-flex;align-items:center;gap:7px;color:#425c68;font-size:13px}
+.bt4p .bt4p-quick-specs i{color:#287d91}
+.bt4p .bt4p-quick-cta{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px;border-radius:7px;background:#173b4b;color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.bt4p .bt4p-day-notes{padding:18px 20px 20px;background:#f0f5f7;border:1px solid #e1eaee;border-radius:10px;border-top:1px solid #e1eaee}
+.bt4p .bt4p-day-notes>h4{display:flex;align-items:center;gap:9px;color:#244b5b}
+.bt4p .bt4p-day-notes>h4:before{content:"";display:block;width:4px;height:19px;border-radius:4px;background:#4b91a3}
+.bt4p .bt4p-note-item+.bt4p-note-item{border-color:#dbe5e9}
+.bt4p .bt4p-note-icon{background:#e0edf1;color:#287d91}
+.bt4p .bt4p-note-item h5{color:#254b5a}
+.bt4p .bt4p-note-item p{color:#596e78}
+.bt4p .bt4p-config-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bt4p .bt4p-config-options .bt4p-config-field{min-width:0}
+.bt4p .bt4p-config-options .bt4p-config-field small{font-size:12px;line-height:1.55;color:#687983}
+.bt4p #bt4-vehicle{width:100%;height:50px;min-width:0;padding:0 14px;border:1px solid #d8e1e5;border-radius:8px;background:#fff;color:var(--bt-ink);font:inherit;font-size:14px}
+@media(max-width:760px){
+ .bt4p .bt4p-quick-offer{grid-template-columns:minmax(0,1fr);margin-top:15px;margin-bottom:18px;border-radius:11px}
+ .bt4p .bt4p-quick-image{height:142px;min-height:0}
+ .bt4p .bt4p-quick-image img{height:142px;min-height:0}
+ .bt4p .bt4p-quick-content{padding:17px 16px 18px}
+ .bt4p .bt4p-quick-content h2{font-size:25px}
+ .bt4p .bt4p-quick-content h2 strong{white-space:normal}
+ .bt4p .bt4p-quick-specs{gap:9px 13px}
+ .bt4p .bt4p-quick-specs span{font-size:12px}
+ .bt4p .bt4p-quick-cta{width:100%;justify-content:center}
+ .bt4p .bt4p-day-notes{padding:15px 14px 16px}
+ .bt4p .bt4p-config-options{grid-template-columns:minmax(0,1fr);gap:14px}
+}
