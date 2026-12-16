@@ -32,12 +32,19 @@ function renderFourDayPackageView() {
     breakdown.textContent=count+' peserta × '+money(per)+' per orang';
     link.href=waBase+encodeURIComponent('Halo Bali Trans, saya ingin penawaran Paket Wisata Bali 4 Hari 3 Malam. Pilihan paket: '+hotel.options[hotel.selectedIndex].text+'. Jumlah peserta: '+count+' orang. Estimasi total: '+money(sum)+'. Mohon kirimkan rincian paket dan pilihan akomodasi yang tersedia.');
   };
-  const dayMarkup=days.map(d=>`
+  const placeCard = p => `<a class="bt4p-place" href="${p[4]}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${p[3]}?width=900" alt="${p[1]}" loading="lazy"><div><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p><span class="bt4p-place-link">Lihat destinasi <i class="fas fa-arrow-right"></i></span></div></a>`;
+  const dayMarkup=days.map(d=>{
+    const dayPlaces=places.filter(p=>p[0].startsWith('HARI '+Number(d.n)));
+    return `
     <article class="bt4p-day">
       <div class="bt4p-day-image"><img src="${d.image}" alt="${d.alt}" loading="lazy"><span>HARI ${d.n}</span></div>
-      <div class="bt4p-day-content"><p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><p class="bt4p-day-desc">${d.desc}</p><div class="bt4p-tags">${d.stops.map(x=>'<span>'+x+'</span>').join('')}</div><details class="bt4p-timeline"><summary>Lihat susunan perjalanan</summary><div>${d.schedule.map(x=>'<p><b>'+x[0]+'</b><span>'+x[1]+'</span></p>').join('')}</div></details></div>
-    </article>`).join('');
-  const placeMarkup=places.map((p,i)=>`<a class="bt4p-place" href="${p[4]}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${p[3]}?width=900" alt="${p[1]}" loading="lazy"><div><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p></div></a>`).join('');
+      <div class="bt4p-day-content">
+        <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><p class="bt4p-day-desc">${d.desc}</p>
+        <div class="bt4p-day-plan"><h4>Itinerary hari ${Number(d.n)}</h4>${d.schedule.map(x=>'<div class="bt4p-plan-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}</div>
+        ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}
+      </div>
+    </article>`;
+  }).join('');
   const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran Paket Wisata Bali 4 Hari 3 Malam.');
   return `
   <style>
@@ -92,6 +99,46 @@ function renderFourDayPackageView() {
     .bt4p-price-disclaimer{margin:17px 15px 20px;font-size:9px}
   }
   @media(max-width:370px){.bt4p-hero h1{font-size:32px}.bt4p-places{gap:8px}.bt4p-place img{height:112px}.bt4p-place>div{padding:8px}.bt4p-includes{grid-template-columns:1fr}}
+  /* Day-by-day itinerary with an independent destination carousel for each day */
+  .bt4p-days{gap:26px}
+  .bt4p-day{display:block;min-height:0;border-radius:8px}
+  .bt4p-day-image{height:270px;min-height:270px}
+  .bt4p-day-content{padding:27px 30px 30px}
+  .bt4p-day h3{font-size:24px}
+  .bt4p-day-plan{margin-top:22px;padding-top:17px;border-top:1px solid var(--bt-line)}
+  .bt4p-day-plan h4,.bt4p-day-dest-head h4{margin:0 0 11px;color:var(--bt-ink);font-size:15px;font-weight:600}
+  .bt4p-plan-row{display:grid;grid-template-columns:145px minmax(0,1fr);gap:15px;padding:11px 0;border-bottom:1px solid #f0f3f5;font-size:12px;line-height:1.6}
+  .bt4p-plan-row b{color:var(--bt-ink);font-weight:600}
+  .bt4p-plan-row span{color:var(--bt-muted)}
+  .bt4p-day-destinations{margin-top:24px;padding-top:20px;border-top:1px solid var(--bt-line)}
+  .bt4p-day-dest-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+  .bt4p-day-dest-head .bt4p-kicker{margin-bottom:5px}
+  .bt4p-day-dest-head h4{margin:0}
+  .bt4p-day-dest-head>span{color:#83919a;font-size:10px;white-space:nowrap}
+  .bt4p-place-carousel{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start}
+  .bt4p-place-carousel .bt4p-place img{height:145px}
+  .bt4p-place-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--bt-sea);font-size:10px;font-weight:650}
+  @media(max-width:760px){
+    .bt4p-days{gap:22px}
+    .bt4p-day{border-radius:7px}
+    .bt4p-day-image{height:205px;min-height:205px}
+    .bt4p-day-content{padding:19px 14px 18px}
+    .bt4p-day h3{font-size:20px;margin-bottom:8px}
+    .bt4p-day-desc{font-size:12px;line-height:1.65}
+    .bt4p-day-plan{margin-top:18px;padding-top:14px}
+    .bt4p-day-plan h4{font-size:14px;margin-bottom:7px}
+    .bt4p-plan-row{grid-template-columns:88px minmax(0,1fr);gap:9px;padding:10px 0;font-size:11px;line-height:1.55}
+    .bt4p-day-destinations{margin-top:19px;padding-top:16px}
+    .bt4p-day-dest-head{align-items:center;margin-bottom:10px}
+    .bt4p-day-dest-head h4{font-size:14px}
+    .bt4p-place-carousel{gap:10px;margin-right:-14px;padding-right:14px}
+    .bt4p-place-carousel .bt4p-place{flex-basis:205px}
+    .bt4p-place-carousel .bt4p-place img{height:122px}
+    .bt4p-place-carousel .bt4p-place>div{padding:11px}
+    .bt4p-place-carousel .bt4p-place h3{font-size:12px}
+    .bt4p-place-carousel .bt4p-place p{font-size:10px}
+  }
   </style>
   <div class="bt4p">
     <section class="bt4p-hero"><div class="bt-wrap bt4p-hero-layout">
@@ -104,8 +151,7 @@ function renderFourDayPackageView() {
     <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div>
       <nav class="bt4p-anchor" aria-label="Navigasi paket"><a href="#itinerary">Rencana perjalanan</a><a href="#destinasi">Destinasi</a><a href="#harga">Pilihan & harga</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
     </div>
-    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Perjalanan dari hari ke hari</p><h2>Empat hari menjelajahi Bali</h2><p>Rute perjalanan disusun agar Anda dapat menikmati setiap kawasan dengan nyaman.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
-    <section class="bt4p-section bt-wrap" id="destinasi"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h2>Kenali destinasi dalam perjalanan</h2><p>Pilih destinasi untuk melihat informasi lebih lanjut.</p></div></div><div class="bt4p-places">${placeMarkup}</div></section>
+    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rencana perjalanan</p><h2>Perjalanan Anda, hari demi hari</h2><p>Setiap hari memiliki rute, susunan waktu, dan destinasi tersendiri.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
       <div class="bt4p-booking-panel">
         <div class="bt4p-booking-intro"><span>PILIHAN PAKET & ESTIMASI HARGA</span><h3>Sesuaikan paket perjalanan Anda</h3><p>Pilih kategori akomodasi dan jumlah peserta untuk melihat estimasi biaya paket 4 hari 3 malam.</p></div>
