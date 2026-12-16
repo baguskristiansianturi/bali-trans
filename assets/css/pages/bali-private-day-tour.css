@@ -161,11 +161,8 @@
 .pt-choose-grid strong{font-size:13px;color:#244b72}
 .pt-choose-grid p{font-size:13px;line-height:1.7;color:#637b91;margin:6px 0 0}
 .pt-choose-grid b{color:#244b72}
-.pt-option-body p{font-size:13px;line-height:1.7}
 @media(max-width:640px){
  .pt-hero p{font-size:13px;line-height:1.65}
- .pt-option-body p{font-size:12px;line-height:1.65}
- .pt-option-body h3{font-size:16px}
  .pt-detail-item{grid-template-columns:26px minmax(0,1fr);gap:12px;padding:25px 0}
  .pt-detail-copy h3{font-size:20px}
  .pt-detail-copy p{font-size:13px;line-height:1.75}
