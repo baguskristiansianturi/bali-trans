@@ -68,8 +68,8 @@ async function checkRoute(label, query, expectedHeading) {
 }
 
 try {
-  await page.goto('http://127.0.0.1:4173/sewa-mobil-bali.html', { waitUntil: 'networkidle' });
-  await page.waitForSelector('.bt-site-header[data-ready="true"]');
+  await page.goto('http://127.0.0.1:4173/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 20000 });
   for (const width of [360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
     await page.waitForTimeout(100);
@@ -171,7 +171,17 @@ try {
   await page.locator('[data-day="4"]').click();
   await page.waitForTimeout(350);
   if (!(await page.locator('#bt4p-sticky-navigation').isVisible())) throw new Error('Package day navigation must remain visible while navigating to day 4');
-  if (!(await page.locator('[data-subsection="description"]').isVisible())) throw new Error('Package subsection navigation must remain visible on day 4');
+  if (await page.locator('[data-day-panel]:visible').count() !== 1) throw new Error('Selecting a day must show exactly one day panel');
+  if (!(await page.locator('[data-day-panel="4"] h3').innerText()).includes('Bandara')) throw new Error('Hari 4 tab did not reveal its matching itinerary panel');
+  if (!(await page.locator('#bt4-day-4-description').isVisible()) || await page.locator('#bt4-day-4-itinerary').isVisible() || await page.locator('#bt4-day-4-notes').isVisible()) throw new Error('Description tab must show only the description panel');
+  await page.locator('[data-subsection="itinerary"]').click();
+  if (!(await page.locator('#bt4-day-4-itinerary').isVisible()) || await page.locator('#bt4-day-4-description').isVisible() || await page.locator('#bt4-day-4-notes').isVisible()) throw new Error('Itinerary tab must show only its matching panel');
+  await page.locator('[data-subsection="notes"]').click();
+  if (!(await page.locator('#bt4-day-4-notes').isVisible()) || await page.locator('#bt4-day-4-description').isVisible() || await page.locator('#bt4-day-4-itinerary').isVisible()) throw new Error('Notes tab must show only its matching panel');
+  await page.locator('[data-day="2"]').click();
+  if (!(await page.locator('[data-day-panel="2"]').isVisible()) || await page.locator('[data-day-panel="4"]').isVisible()) throw new Error('Changing day must switch to the selected day panel');
+  const carousel = await page.locator('[data-day-panel="2"] .bt4p-place-carousel').evaluate(el => ({display:getComputedStyle(el).display,wrap:getComputedStyle(el).flexWrap,overflow:getComputedStyle(el).overflowX,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+  if (carousel.display !== 'flex' || carousel.wrap !== 'nowrap' || carousel.overflow === 'visible' || carousel.scrollWidth <= carousel.clientWidth) throw new Error('Mobile destination cards must remain a horizontal, scrollable carousel: '+JSON.stringify(carousel));
   console.log('PASS package 4D3N mobile overflow, image bounds and day navigation at 360/390/430px');
   await checkRoute('homepage', '', 'Jelajahi Keindahan');
   await page.waitForSelector('.bt-site-header[data-ready="true"]');
