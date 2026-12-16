@@ -150,7 +150,16 @@ function renderFourDayPackageView() {
   .bt4p-hero-inner .bt4p-hero-lead{max-width:550px;color:#f0f5f7;font-size:15px;line-height:1.8}
   .bt4p-hero-inner .bt4p-hero-points{color:#fff}
   .bt4p-hero-inner .bt4p-hero-points i{color:#d6edf5}
-  .bt4p-day-nav-wrap{position:sticky;top:70px;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--bt-line);box-shadow:0 5px 16px rgba(25,54,72,.055);backdrop-filter:blur(12px)}
+  /* Pengantar paket dan navigasi hari yang mengikuti alur baca, bukan sticky */ 
+  .bt4p-introduction{padding-top:42px;padding-bottom:30px}
+  .bt4p-introduction-copy{max-width:850px;margin:0 auto}
+  .bt4p-introduction-copy h2{margin:0 0 14px;color:var(--bt-ink);font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.03em}
+  .bt4p-introduction-copy>p:last-child{margin:0;color:#60727e;font-size:14px;line-height:1.9}
+  .bt4p-day-nav-wrap{position:relative;top:auto;z-index:1;background:#f7f9fa;border-block:1px solid var(--bt-line);box-shadow:none;backdrop-filter:none}
+  .bt4p-day-nav{min-height:62px;gap:9px;justify-content:flex-start}
+  .bt4p-day-nav-label{margin-right:12px}
+  .bt4p-day-nav a{min-width:88px;height:39px;border-radius:3px;background:#fff}
+  .bt4p-day-nav a:focus-visible{outline:2px solid var(--bt-sea);outline-offset:2px}
   .bt4p-day-nav{display:flex;align-items:center;gap:8px;min-height:68px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
   .bt4p-day-nav::-webkit-scrollbar{display:none}
   .bt4p-day-nav-label{margin-right:10px;color:#82919a;font-size:9px;font-weight:700;letter-spacing:.12em}
@@ -172,10 +181,12 @@ function renderFourDayPackageView() {
     .bt4p-hero-inner h1{font-size:39px;line-height:1.08;margin-bottom:13px}
     .bt4p-hero-inner .bt4p-hero-lead{font-size:12px;line-height:1.65;margin-bottom:16px}
     .bt4p-hero-inner .bt4p-hero-points{gap:8px 12px;font-size:9px;margin-bottom:17px}
-    .bt4p-day-nav-wrap{top:60px}
-    .bt4p-day-nav{min-height:59px;gap:7px}
+    .bt4p-introduction{padding-top:27px;padding-bottom:22px}
+    .bt4p-introduction-copy h2{font-size:24px;margin-bottom:10px}
+    .bt4p-introduction-copy>p:last-child{font-size:12px;line-height:1.8}
+    .bt4p-day-nav{min-height:56px;gap:7px}
     .bt4p-day-nav-label{display:none}
-    .bt4p-day-nav a{min-width:68px;height:36px;padding:0 12px;font-size:10px}
+    .bt4p-day-nav a{min-width:68px;height:35px;padding:0 11px;font-size:10px}
     .bt4p-day{scroll-margin-top:132px}
     .bt4p-summary{grid-template-columns:repeat(3,1fr)}
     .bt4p-summary div{padding:9px 6px}
@@ -201,6 +212,13 @@ function renderFourDayPackageView() {
         <p class="bt4p-hero-lead">Jelajahi Bali Selatan, Ubud, Kintamani, hingga pesona Nusa Penida dalam satu perjalanan yang tertata.</p>
         <div class="bt4p-hero-points"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span><span><i class="fas fa-map-marker-alt"></i> 12 destinasi pilihan</span></div>
         <a class="bt4p-primary" href="#harga">Lihat harga paket <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+    <section class="bt4p-introduction bt-wrap" aria-labelledby="bt4p-intro-title">
+      <div class="bt4p-introduction-copy">
+        <p class="bt4p-kicker">Liburan lengkap di Pulau Dewata</p>
+        <h2 id="bt4p-intro-title">Empat hari untuk mengenal lebih banyak sisi Bali</h2>
+        <p>Paket wisata Bali 4 hari 3 malam ini dirancang untuk Anda yang ingin menikmati beragam pengalaman dalam satu perjalanan. Mulai dari panorama tebing dan senja di Uluwatu, kekayaan budaya Ubud, udara sejuk serta pemandangan Gunung Batur di Kintamani, hingga pesisir ikonik Nusa Penida. Setiap hari memiliki rute dan susunan kunjungan yang terencana, sehingga waktu liburan dapat dimanfaatkan dengan nyaman tanpa harus mengatur perjalanan sendiri. Perjalanan didampingi kendaraan pribadi dan supir Muslim, dengan penyeberangan serta kunjungan destinasi sesuai itinerary. Anda juga dapat memilih akomodasi mulai dari tanpa hotel, hotel bintang tiga, empat, lima, hingga vila pribadi. Pilih kategori yang sesuai dengan kebutuhan, lalu konsultasikan tanggal dan jumlah peserta kepada tim Bali Trans.</p>
       </div>
     </section>
     <div class="bt4p-day-nav-wrap"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan">
