@@ -17,7 +17,7 @@ try{
   if(dims.scroll>dims.viewport+2)throw Error('Package page overflow at '+width+': '+JSON.stringify(dims));
   const toggle=page.locator('#bt4-with-hotel'),total=page.locator('#bt4-total'),booking=page.locator('#bt4-book');
   if((await total.innerText()).trim()!=='Rp5.500.000')throw Error('Incorrect default no-hotel total: '+await total.innerText());
-  await toggle.check();
+  await page.locator('.bt4p-switch').click();
   await page.locator('#bt4-hotel').selectOption('4');
   if((await total.innerText()).trim()!=='Rp8.900.000')throw Error('Incorrect hotel total: '+await total.innerText());
   const href=await booking.getAttribute('href');
