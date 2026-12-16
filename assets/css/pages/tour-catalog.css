@@ -18,7 +18,7 @@
 .bt-tour-catalog .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .bt-tour-catalog .tc-card{min-width:0;overflow:hidden;border:1px solid var(--tc-line);border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(23,43,77,.055);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .bt-tour-catalog .tc-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(23,43,77,.1)}
-.bt-tour-catalog .tc-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#edf2f7}
+.bt-tour-catalog .tc-photo{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#edf2f7}
 .bt-tour-catalog .tc-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .bt-tour-catalog .tc-card:hover .tc-photo img{transform:scale(1.04)}
 .bt-tour-catalog .tc-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:#334155;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:650}
