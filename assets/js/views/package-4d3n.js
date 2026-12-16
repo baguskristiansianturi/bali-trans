@@ -149,7 +149,7 @@ function renderFourDayPackageView() {
       <div class="bt4p-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1800" alt="Panorama tebing dan laut Kelingking Beach Nusa Penida" fetchpriority="high"><span class="bt4p-photo-caption">Bali Selatan · Ubud · Nusa Penida</span></div>
     </div></section>
     <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div>
-      <nav class="bt4p-anchor" aria-label="Navigasi paket"><a href="#itinerary">Rencana perjalanan</a><a href="#destinasi">Destinasi</a><a href="#harga">Pilihan & harga</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
+      <nav class="bt4p-anchor" aria-label="Navigasi paket"><a href="#itinerary">Rencana perjalanan</a><a href="#itinerary">Destinasi</a><a href="#harga">Pilihan & harga</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
     </div>
     <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rencana perjalanan</p><h2>Perjalanan Anda, hari demi hari</h2><p>Setiap hari memiliki rute, susunan waktu, dan destinasi tersendiri.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
