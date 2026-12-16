@@ -55,11 +55,35 @@ function renderFourDayPackageView() {
     if(!nav)return;
     const dayLinks=[...nav.querySelectorAll('[data-day]')];
     const subLinks=[...nav.querySelectorAll('[data-subsection]')];
-    function setDay(day){dayLinks.forEach(a=>a.classList.toggle('is-active',a.dataset.day===day));subLinks.forEach(a=>{a.href='#bt4-day-'+day+'-'+a.dataset.subsection;});}
-    dayLinks.forEach(a=>a.addEventListener('click',()=>setDay(a.dataset.day)));
-    subLinks.forEach(a=>a.addEventListener('click',()=>subLinks.forEach(x=>x.classList.toggle('is-active',x===a))));
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const day=entry.target.id.replace('bt4-day-','');if(/^\\d+$/.test(day))setDay(day);}}),{rootMargin:'-125px 0px -65% 0px',threshold:0});
-    root.querySelectorAll('.bt4p-day[id^="bt4-day-"]').forEach(el=>observer.observe(el));
+    function setDay(day, subsection){
+      dayLinks.forEach(a=>a.classList.toggle('is-active',a.dataset.day===String(day)));
+      subLinks.forEach(a=>{
+        a.href='#bt4-day-'+day+'-'+a.dataset.subsection;
+        a.classList.toggle('is-active',a.dataset.subsection===(subsection||'description'));
+      });
+    }
+    function goToSection(target, day, subsection){
+      if(!target)return;
+      setDay(day,subsection);
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    dayLinks.forEach(a=>a.addEventListener('click',event=>{
+      event.preventDefault();
+      const day=a.dataset.day;
+      goToSection(root.querySelector('#bt4-day-'+day+'-description'),day,'description');
+    }));
+    subLinks.forEach(a=>a.addEventListener('click',event=>{
+      event.preventDefault();
+      const day=(dayLinks.find(x=>x.classList.contains('is-active'))||dayLinks[0]).dataset.day;
+      const subsection=a.dataset.subsection;
+      goToSection(root.querySelector('#bt4-day-'+day+'-'+subsection),day,subsection);
+    }));
+    const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const match=entry.target.id.match(/^bt4-day-(\\d+)-(description|itinerary)$/);
+      if(match)setDay(match[1],match[2]);
+    }),{rootMargin:'-115px 0px -58% 0px',threshold:0});
+    root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id]').forEach(el=>sectionObserver.observe(el));
     function syncHeader(){if(!header)return;const navTop=nav.getBoundingClientRect().top;const takeover=navTop<=1&&window.scrollY>root.getBoundingClientRect().top+window.scrollY;header.classList.toggle('bt-header-yielded',takeover);}
     window.addEventListener('scroll',syncHeader,{passive:true});window.addEventListener('resize',syncHeader);syncHeader();
   },80);
