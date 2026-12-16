@@ -62,27 +62,29 @@ function renderFourDayPackageView() {
         a.classList.toggle('is-active',a.dataset.subsection===(subsection||'description'));
       });
     }
-    function goToSection(target, day, subsection){
+    function goToSection(day, subsection){
+      const target=root.querySelector('#bt4-day-'+day+'-'+subsection);
       if(!target)return;
       setDay(day,subsection);
-      target.scrollIntoView({behavior:'smooth',block:'start'});
+      const navHeight=nav.getBoundingClientRect().height;
+      const top=target.getBoundingClientRect().top+window.pageYOffset-navHeight-14;
+      window.history.replaceState(null,'','#bt4-day-'+day+'-'+subsection);
+      window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
     }
     dayLinks.forEach(a=>a.addEventListener('click',event=>{
       event.preventDefault();
-      const day=a.dataset.day;
-      goToSection(root.querySelector('#bt4-day-'+day+'-description'),day,'description');
+      goToSection(a.dataset.day,'description');
     }));
     subLinks.forEach(a=>a.addEventListener('click',event=>{
       event.preventDefault();
-      const day=(dayLinks.find(x=>x.classList.contains('is-active'))||dayLinks[0]).dataset.day;
-      const subsection=a.dataset.subsection;
-      goToSection(root.querySelector('#bt4-day-'+day+'-'+subsection),day,subsection);
+      const active=dayLinks.find(x=>x.classList.contains('is-active'))||dayLinks[0];
+      goToSection(active.dataset.day,a.dataset.subsection);
     }));
     const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
       const match=entry.target.id.match(/^bt4-day-(\\d+)-(description|itinerary)$/);
       if(match)setDay(match[1],match[2]);
-    }),{rootMargin:'-115px 0px -58% 0px',threshold:0});
+    }),{rootMargin:'-120px 0px -55% 0px',threshold:0});
     root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id]').forEach(el=>sectionObserver.observe(el));
     function syncHeader(){if(!header)return;const navTop=nav.getBoundingClientRect().top;const takeover=navTop<=1&&window.scrollY>root.getBoundingClientRect().top+window.scrollY;header.classList.toggle('bt-header-yielded',takeover);}
     window.addEventListener('scroll',syncHeader,{passive:true});window.addEventListener('resize',syncHeader);syncHeader();
