@@ -12,6 +12,7 @@ function renderFourDayPackageView() {
             <div class="bt-4d-day-copy">
                 <span class="bt-4d-day-number">0${i+1}</span>
                 <div><p class="bt-4d-kicker">${d.day}</p><h3>${d.title}</h3><p>${d.desc}</p>
+                <div class="bt4-day-schedule">${(d.schedule||[]).map(item=>'<div class="bt4-schedule-row"><strong>'+item[0]+'</strong><span>'+item[1]+'</span></div>').join('')}</div>
                 <div class="bt-4d-tags">${d.places.map(p=>'<span>'+p+'</span>').join('')}</div></div>
             </div>
             <img src="${d.image}" alt="${d.title} dalam paket wisata Bali 4 hari 3 malam" loading="lazy">
