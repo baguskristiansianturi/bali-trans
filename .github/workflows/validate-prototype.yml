@@ -100,9 +100,9 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
-      - name: Run mobile browser smoke tests
+      - name: Run 4D3N package page browser tests
         shell: bash
-        run: node scripts/browser-smoke.mjs
+        run: node scripts/package-page-smoke.mjs
 
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
