@@ -137,7 +137,7 @@ try {
   await page.locator('#customerName').fill('Browser Test Guest');
   await page.locator('#customerPhone').fill('+628123456789');
   await page.locator('#rentalBookingForm button[type="submit"]').click();
-  await page.locator('input[name="paymentMethod"][value="qris"]').check({ force: true });
+  await page.locator('input[name="paymentMethod"][value="qris"]').locator('..').click();
   await page.locator('#toTerms').click();
   await page.locator('#acceptTerms').check();
   await page.locator('#continuePayment').click();
@@ -172,7 +172,7 @@ try {
   await page.waitForTimeout(350);
   if (!(await page.locator('#bt4p-sticky-navigation').isVisible())) throw new Error('Package day navigation must remain visible while navigating to day 4');
   if (await page.locator('[data-day-panel]:visible').count() !== 1) throw new Error('Selecting a day must show exactly one day panel');
-  if (!(await page.locator('[data-day-panel="4"] h3').innerText()).includes('Bandara')) throw new Error('Hari 4 tab did not reveal its matching itinerary panel');
+  if (!(await page.locator('[data-day-panel="4"] h3').innerText()).includes('Perjalanan pulang')) throw new Error('Hari 4 tab did not reveal its matching itinerary panel');
   if (!(await page.locator('#bt4-day-4-description').isVisible()) || await page.locator('#bt4-day-4-itinerary').isVisible() || await page.locator('#bt4-day-4-notes').isVisible()) throw new Error('Description tab must show only the description panel');
   await page.locator('[data-subsection="itinerary"]').click();
   if (!(await page.locator('#bt4-day-4-itinerary').isVisible()) || await page.locator('#bt4-day-4-description').isVisible() || await page.locator('#bt4-day-4-notes').isVisible()) throw new Error('Itinerary tab must show only its matching panel');
