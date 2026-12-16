@@ -2,7 +2,7 @@ name: Validate Bali Trans source structure
 
 on:
   push:
-    branches: [main, fix/package-itinerary-tabs-verified]
+    branches: [main, fix/package-itinerary-tabs-verified, refine/package-4d3n-experience]
   workflow_dispatch:
 
 permissions:
@@ -102,7 +102,7 @@ jobs:
 
       - name: Run mobile browser smoke tests
         shell: bash
-        run: node scripts/browser-smoke.mjs
+        run: node scripts/package-page-smoke.mjs
 
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash

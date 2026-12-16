@@ -227,12 +227,10 @@
     .bt4p .bt4p-calc-result strong{font-size:25px}
     .bt4p .bt4p-calc-result span{font-size:13px}
     .bt4p .bt4p-calc-result small{font-size:12px}
-    .bt4p .bt4p-price-disclaimer,.bt4p .bt4p-note{font-size:12px;line-height:1.7}
     .bt4p .bt4p-includes{grid-template-columns:1fr;gap:17px}
     .bt4p .bt4p-include{gap:11px}
     .bt4p .bt4p-include i{width:32px;height:32px;flex-basis:32px;font-size:13px}
     .bt4p .bt4p-include strong{font-size:14px}
-    .bt4p .bt4p-include span{font-size:13px;line-height:1.65}
     .bt4p .bt4p-faq summary{font-size:14px}
     .bt4p .bt4p-faq p{font-size:13px;line-height:1.7}
     .bt4p .bt4p-booking-steps h3{font-size:14px}
@@ -335,7 +333,6 @@
   .bt4p .bt4p-day-image{height:auto;min-height:0;aspect-ratio:16/9}
   .bt4p .bt4p-day-content{padding:18px 0 24px}
   .bt4p .bt4p-day h3{font-size:23px;line-height:1.3}
-  .bt4p .bt4p-day-desc{font-size:15px;line-height:1.75}
   .bt4p .bt4p-plan-row{grid-template-columns:minmax(78px,27%) minmax(0,1fr);gap:10px;padding:11px 0;font-size:14px;line-height:1.65}
   .bt4p .bt4p-plan-row b{overflow-wrap:anywhere}
   .bt4p .bt4p-plan-row span{font-size:14px}
@@ -365,4 +362,64 @@
   .bt4p .bt4p-subnav a{font-size:12px}
   .bt4p .bt4p-day h3{font-size:21px}
   .bt4p .bt4p-plan-row{grid-template-columns:minmax(70px,25%) minmax(0,1fr);gap:8px}
+}
+
+
+/* Refined 4D3N content hierarchy and package price selector */
+.bt4p .bt4p-description-copy{margin-top:12px;min-width:0}
+.bt4p .bt4p-description-copy h4{margin:0 0 10px;color:var(--bt-ink);font-size:16px;font-weight:600}
+.bt4p .bt4p-description-copy .bt4p-day-desc{display:grid;gap:10px;margin:0}
+.bt4p .bt4p-description-copy .bt4p-day-desc span{display:block}
+.bt4p .bt4p-day-notes{padding:18px 0;background:transparent;border-radius:0;border-top:1px solid #e6ebee}
+.bt4p .bt4p-day-notes>h4{margin:0 0 14px;font-size:18px}
+.bt4p .bt4p-note-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bt4p .bt4p-note-item{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:0 14px 0 0}
+.bt4p .bt4p-note-item+.bt4p-note-item{border-left:1px solid #e6ebee;padding-left:16px}
+.bt4p .bt4p-note-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#eef4f5;color:#287d91;font-size:13px}
+.bt4p .bt4p-note-item h5{margin:1px 0 5px;color:var(--bt-ink);font-size:14px;font-weight:600}
+.bt4p .bt4p-note-item p{margin:0;color:var(--bt-muted);font-size:13px;line-height:1.65}
+.bt4p .bt4p-pricing-card{padding:0 0 20px;overflow:hidden;background:#f3f7f8;border:1px solid #e3eaed;border-radius:12px}
+.bt4p .bt4p-pricing-card .bt4p-booking-intro{padding:24px 24px 18px}
+.bt4p .bt4p-pricing-card .bt4p-booking-intro>span{display:inline-flex;align-items:center;gap:8px;color:#287d91;font-size:11px;font-weight:700;letter-spacing:.09em}
+.bt4p .bt4p-pricing-card .bt4p-booking-intro h3{margin:9px 0 7px;font-size:23px;line-height:1.3}
+.bt4p .bt4p-hotel-switch{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 24px;padding:16px 0;border-top:1px solid #dfe7ea;border-bottom:1px solid #dfe7ea}
+.bt4p .bt4p-hotel-switch>div{display:grid;gap:4px}
+.bt4p .bt4p-hotel-switch strong{font-size:15px;color:var(--bt-ink)}
+.bt4p .bt4p-hotel-switch small{font-size:12px;line-height:1.5;color:var(--bt-muted)}
+.bt4p .bt4p-switch{display:flex;align-items:center;gap:9px;flex:0 0 auto;cursor:pointer}
+.bt4p .bt4p-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.bt4p .bt4p-switch>span{position:relative;width:44px;height:25px;border-radius:20px;background:#aebbc1;transition:background .2s}
+.bt4p .bt4p-switch>span:after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .2s}
+.bt4p .bt4p-switch input:checked+span{background:#287d91}
+.bt4p .bt4p-switch input:checked+span:after{transform:translateX(19px)}
+.bt4p .bt4p-switch input:focus-visible+span{outline:3px solid #287d9144;outline-offset:2px}
+.bt4p .bt4p-switch b{font-size:12px;color:var(--bt-ink);white-space:nowrap}
+.bt4p .bt4p-hotel-options{margin:16px 24px 0;padding:16px;background:#fff;border:1px solid #e0e8eb;border-radius:9px}
+.bt4p .bt4p-hotel-options[hidden]{display:none!important}
+.bt4p .bt4p-hotel-options .bt4p-config-field{display:grid;gap:9px}
+.bt4p .bt4p-hotel-options .bt4p-config-field>span,.bt4p .bt4p-config-field>span{font-size:14px;font-weight:600;color:var(--bt-ink)}
+.bt4p .bt4p-config-field>span i{margin-right:7px;color:#287d91}
+.bt4p .bt4p-hotel-options select,.bt4p #bt4-guests{width:100%;min-width:0;height:50px;padding:0 14px;border:1px solid #d8e1e5;border-radius:8px;background:#fff;color:var(--bt-ink);font:inherit;font-size:14px}
+.bt4p .bt4p-hotel-options small{font-size:12px;line-height:1.55;color:var(--bt-muted)}
+.bt4p .bt4p-pricing-card .bt4p-config{padding:18px 24px 8px}
+.bt4p .bt4p-pricing-card .bt4p-config-field{display:grid;gap:9px}
+.bt4p .bt4p-hotel-summary{grid-column:1/-1;padding:10px 13px;border-left:3px solid #287d91;background:#e8f0f2;color:#345563;font-size:13px}
+.bt4p .bt4p-pricing-card .bt4p-calc{margin:8px 24px 0;padding:18px;background:#173b4b;border-radius:10px;color:#fff}
+.bt4p .bt4p-pricing-card .bt4p-calc-result span,.bt4p .bt4p-pricing-card .bt4p-calc-result small{color:#d5e2e7}
+.bt4p .bt4p-pricing-card .bt4p-calc-result strong{display:block;margin:6px 0;font-size:30px;line-height:1.2;color:#fff}
+.bt4p .bt4p-pricing-card .bt4p-calc .bt4p-primary{background:#fff;color:#173b4b;border-radius:7px}
+.bt4p .bt4p-pricing-card .bt4p-price-disclaimer{margin:15px 24px 0}
+@media(max-width:760px){
+  .bt4p .bt4p-note-list{grid-template-columns:minmax(0,1fr);gap:0}
+  .bt4p .bt4p-note-item{padding:13px 0}
+  .bt4p .bt4p-note-item+.bt4p-note-item{border-left:0;border-top:1px solid #e6ebee;padding:13px 0}
+  .bt4p .bt4p-day-notes>h4{font-size:17px}
+  .bt4p .bt4p-note-item p{font-size:14px}
+  .bt4p .bt4p-pricing-card .bt4p-booking-intro{padding:20px 16px 16px}
+  .bt4p .bt4p-hotel-switch{margin:0 16px;align-items:flex-start;flex-wrap:wrap}
+  .bt4p .bt4p-hotel-options{margin:14px 16px 0;padding:13px}
+  .bt4p .bt4p-pricing-card .bt4p-config{padding:16px}
+  .bt4p .bt4p-pricing-card .bt4p-calc{margin:8px 16px 0;padding:16px}
+  .bt4p .bt4p-pricing-card .bt4p-price-disclaimer{margin:14px 16px 0}
+  .bt4p .bt4p-pricing-card .bt4p-calc-result strong{font-size:28px}
 }
