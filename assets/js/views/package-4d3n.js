@@ -80,14 +80,31 @@ function renderFourDayPackageView() {
       const active=dayLinks.find(x=>x.classList.contains('is-active'))||dayLinks[0];
       goToSection(active.dataset.day,a.dataset.subsection);
     }));
-    const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(!entry.isIntersecting)return;
-      const match=entry.target.id.match(/^bt4-day-(\d+)-(description|itinerary|notes)$/);
-      if(match)setDay(match[1],match[2]);
-    }),{rootMargin:'-120px 0px -55% 0px',threshold:0});
-    root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]').forEach(el=>sectionObserver.observe(el));
+    const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
+    let scrollSpyQueued=false;
+    function syncActiveFromScroll(){
+      scrollSpyQueued=false;
+      const activationLine=nav.getBoundingClientRect().bottom+24;
+      let current=sectionTargets[0];
+      for(const section of sectionTargets){
+        if(section.getBoundingClientRect().top<=activationLine)current=section;
+        else break;
+      }
+      if(current){
+        const match=current.id.match(/^bt4-day-(\d+)-(description|itinerary|notes)$/);
+        if(match)setDay(match[1],match[2]);
+      }
+    }
+    function requestScrollSpy(){
+      if(scrollSpyQueued)return;
+      scrollSpyQueued=true;
+      window.requestAnimationFrame(syncActiveFromScroll);
+    }
     function syncHeader(){if(!header)return;const navTop=nav.getBoundingClientRect().top;const takeover=navTop<=1&&window.scrollY>root.getBoundingClientRect().top+window.scrollY;header.classList.toggle('bt-header-yielded',takeover);}
-    window.addEventListener('scroll',syncHeader,{passive:true});window.addEventListener('resize',syncHeader);syncHeader();
+    window.addEventListener('scroll',requestScrollSpy,{passive:true});
+    window.addEventListener('scroll',syncHeader,{passive:true});
+    window.addEventListener('resize',()=>{syncHeader();requestScrollSpy();});
+    syncHeader();requestScrollSpy();
   },80);
   return `
   <style>
