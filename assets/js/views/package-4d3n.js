@@ -85,7 +85,7 @@ function renderFourDayPackageView() {
       queued=false;
       const itineraryRect=itinerary.getBoundingClientRect();
       const navShouldStick=itineraryRect.top<=0&&itineraryRect.bottom>nav.offsetHeight;
-      nav.classList.toggle('bt4p-nav-inactive',!navShouldStick);
+      nav.classList.toggle('bt4p-nav-after',itineraryRect.bottom<=nav.offsetHeight);
       const line=navShouldStick?nav.getBoundingClientRect().bottom+18:Math.max(90,window.innerHeight*.22);
       let activeDay=dayArticles[0];
       for(const article of dayArticles){
