@@ -32,7 +32,7 @@ function renderFourDayPackageView() {
     breakdown.textContent=count+' peserta × '+money(per)+' per orang';
     link.href=waBase+encodeURIComponent('Halo Bali Trans, saya ingin penawaran Paket Wisata Bali 4 Hari 3 Malam. Pilihan paket: '+hotel.options[hotel.selectedIndex].text+'. Jumlah peserta: '+count+' orang. Estimasi total: '+money(sum)+'. Mohon kirimkan rincian paket dan pilihan akomodasi yang tersedia.');
   };
-  const placeCard = p => `<a class="bt4p-place" href="${p[4]}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${p[3]}?width=900" alt="${p[1]}" loading="lazy"><div><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p><span class="bt4p-place-link">Lihat destinasi <i class="fas fa-arrow-right"></i></span></div></a>`;
+  const placeCard = p => `<a class="bt4p-place" href="${p[4]}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${p[3]}?width=900" alt="${p[1]}" loading="lazy"><div><h3>${p[1]}</h3><p>${p[2]}</p><span class="bt4p-place-link">Lihat destinasi <i class="fas fa-arrow-right"></i></span></div></a>`;
   const dayMarkup=days.map(d=>{
     const dayPlaces=places.filter(p=>p[0].startsWith('HARI '+Number(d.n)));
     return `
@@ -142,6 +142,7 @@ function renderFourDayPackageView() {
     .bt4p-booking-panel .bt4p-calc .bt4p-primary{grid-column:1/-1;width:100%}
     .bt4p-price-disclaimer{margin:17px 15px 20px;font-size:9px}
   }
+  @media(max-width:560px){.bt4p-place-carousel{grid-template-columns:1fr;gap:13px}.bt4p-place-carousel .bt4p-place img{aspect-ratio:16/9}.bt4p-place-carousel .bt4p-place>div{padding:13px 14px 15px}.bt4p-place-carousel .bt4p-place h3{font-size:16px}.bt4p-place-carousel .bt4p-place p{font-size:13px}}
   @media(max-width:370px){.bt4p-hero h1{font-size:32px}.bt4p-places{gap:8px}.bt4p-place img{height:112px}.bt4p-place>div{padding:8px}.bt4p-includes{grid-template-columns:1fr}}
   /* Day-by-day itinerary with an independent destination carousel for each day */
   .bt4p-days{gap:26px}
@@ -159,10 +160,15 @@ function renderFourDayPackageView() {
   .bt4p-day-dest-head .bt4p-kicker{margin-bottom:5px}
   .bt4p-day-dest-head h4{margin:0}
   .bt4p-day-dest-head>span{color:#83919a;font-size:10px;white-space:nowrap}
-  .bt4p-place-carousel{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
-  .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start}
-  .bt4p-place-carousel .bt4p-place img{height:145px}
+  .bt4p-place-carousel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:2px 0 12px;overflow:visible}
+  .bt4p-place-carousel .bt4p-place{min-width:0;width:100%;height:100%;display:flex;flex-direction:column}
+  .bt4p-place-carousel .bt4p-place img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .bt4p-place-carousel .bt4p-place>div{display:flex;flex:1;flex-direction:column;padding:15px 16px 17px}
+  .bt4p-place-carousel .bt4p-place h3{font-size:15px;margin:0 0 7px}
+  .bt4p-place-carousel .bt4p-place p{font-size:12px;line-height:1.65}
+  .bt4p-place-carousel .bt4p-place-link{margin-top:auto;padding-top:14px}
   .bt4p-place-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--bt-sea);font-size:10px;font-weight:650}
+  @media(max-width:900px){.bt4p-place-carousel{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
   @media(max-width:760px){
     .bt4p-days{gap:22px}
     .bt4p-day{border-radius:0}
