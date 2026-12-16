@@ -132,6 +132,16 @@ function renderFourDayPackageView() {
     .bt4-day h3{font-size:18px}
     .bt4p-section{padding-top:48px}
   }
+\n
+  .bt4p-destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .bt4p-destination-card{display:block;min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;color:inherit;transition:transform .2s,box-shadow .2s}
+  .bt4p-destination-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17364b14}
+  .bt4p-destination-card img{display:block;width:100%;height:205px;object-fit:cover;background:#edf1f3}
+  .bt4p-destination-card>div{padding:15px 16px 17px}
+  .bt4p-destination-card small{font-size:9px;letter-spacing:.12em;color:var(--sea);font-weight:650}
+  .bt4p-destination-card h3{font-size:16px;line-height:1.3;color:var(--ink);font-weight:600;margin:7px 0 5px}
+  .bt4p-destination-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+  @media(max-width:760px){.bt4p-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt4p-destination-card img{height:138px}.bt4p-destination-card>div{padding:11px 10px 13px}.bt4p-destination-card h3{font-size:13px}.bt4p-destination-card p{font-size:10px;line-height:1.45}.bt4p-destination-card small{font-size:8px}}
 \n  </style>
   <div class="bt4p">
     <section class="bt4p-hero"><div class="wrap bt4p-hero-inner">
@@ -144,17 +154,24 @@ function renderFourDayPackageView() {
     <div class="wrap bt4p-facts"><div class="bt4p-facts-inner">
       <div class="bt4p-fact"><small>Durasi</small><strong>4 hari 3 malam</strong></div><div class="bt4p-fact"><small>Wilayah</small><strong>Bali Selatan & Ubud</strong></div><div class="bt4p-fact"><small>Eksplorasi</small><strong>Nusa Penida</strong></div><div class="bt4p-fact"><small>Perjalanan</small><strong>Dengan supir Muslim</strong></div>
     </div></div>
-    <nav class="wrap bt4p-nav" aria-label="Navigasi paket"><a href="#gambaran">Galeri</a><a href="#itinerary">Itinerary</a><a href="#harga">Harga</a><a href="#pilihan">Hotel</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
-    <section class="bt4p-section wrap" id="gambaran">
-      <div class="bt4p-heading"><p class="bt4p-kicker">4 hari · 3 malam</p><h2>Lihat perjalanan yang akan Anda nikmati</h2></div>
-      <div class="bt4p-visual-grid">
-        <a href="#hari-01"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1200" alt="Tebing Pura Uluwatu Bali" loading="lazy"><span><b>HARI 1</b> Uluwatu & Jimbaran</span></a>
-        <a href="#hari-02"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1200" alt="Tegallalang Rice Terrace Ubud" loading="lazy"><span><b>HARI 2</b> Ubud & Kintamani</span></a>
-        <a href="#hari-03"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1200" alt="Kelingking Beach Nusa Penida" loading="lazy"><span><b>HARI 3</b> Nusa Penida</span></a>
-        <a href="#hari-04"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85" alt="Pesawat untuk perjalanan pulang" loading="lazy"><span><b>HARI 4</b> Waktu kepulangan</span></a>
+    <nav class="wrap bt4p-nav" aria-label="Navigasi paket"><a href="#destinasi">Destinasi</a><a href="#harga">Harga</a><a href="#pilihan">Hotel</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
+    <section class="bt4p-section wrap" id="destinasi">
+      <div class="bt4p-heading"><p class="bt4p-kicker">Destinasi pilihan</p><h2>Tempat istimewa dalam perjalanan ini</h2><p>Lihat sekilas tempat yang akan Anda kunjungi.</p></div>
+      <div class="bt4p-destination-grid">
+        <a class="bt4p-destination-card" href="destinasi/pura-luhur-uluwatu.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1000" alt="Pura Luhur Uluwatu di atas tebing Bali" loading="lazy"><div><small>HARI 1 · BALI SELATAN</small><h3>Pura Luhur Uluwatu</h3><p>Pura di atas tebing dengan panorama Samudra Hindia.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/tari-kecak-uluwatu.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kecak_dance_performance_at_Uluwatu,_Bali.jpg?width=1000" alt="Pertunjukan Tari Kecak di Uluwatu" loading="lazy"><div><small>HARI 1 · BALI SELATAN</small><h3>Tari Kecak</h3><p>Pertunjukan tari dan api saat matahari terbenam.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/pantai-jimbaran.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jimbaran_Beach_Bali.jpg?width=1000" alt="Pantai Jimbaran Bali" loading="lazy"><div><small>HARI 1 · JIMBARAN</small><h3>Pantai Jimbaran</h3><p>Makan malam seafood di tepi pantai.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/tari-barong-bali.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barong_dance_Bali.jpg?width=1000" alt="Pertunjukan Tari Barong Bali" loading="lazy"><div><small>HARI 2 · UBUD</small><h3>Tari Barong</h3><p>Mengenal seni pertunjukan tradisional Bali.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/pura-tirta-empul.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tirta_Empul_Temple_Bali.jpg?width=1000" alt="Pura Tirta Empul Tampaksiring" loading="lazy"><div><small>HARI 2 · TAMPAKSIRING</small><h3>Pura Tirta Empul</h3><p>Kompleks pura dengan mata air suci.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/kintamani-gunung-batur.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Batur_and_Lake_Batur.jpg?width=1000" alt="Gunung Batur dan Danau Batur Kintamani" loading="lazy"><div><small>HARI 2 · KINTAMANI</small><h3>Kintamani</h3><p>Panorama Gunung Batur dan Danau Batur.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/tegallalang-rice-terrace.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1000" alt="Tegallalang Rice Terrace Ubud" loading="lazy"><div><small>HARI 2 · UBUD</small><h3>Tegallalang Rice Terrace</h3><p>Sawah berundak dengan lanskap hijau.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/monkey-forest-ubud.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ubud_Monkey_Forest.jpg?width=1000" alt="Hutan tropis Monkey Forest Ubud" loading="lazy"><div><small>HARI 2 · UBUD</small><h3>Monkey Forest Ubud</h3><p>Hutan tropis, pura, dan habitat kera.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/kelingking-beach.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1000" alt="Tebing Kelingking Beach Nusa Penida" loading="lazy"><div><small>HARI 3 · NUSA PENIDA</small><h3>Kelingking Beach</h3><p>Tebing ikonik menghadap laut biru.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/angels-billabong.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Angel's_Billabong_Nusa_Penida.jpg?width=1000" alt="Angel's Billabong Nusa Penida" loading="lazy"><div><small>HARI 3 · NUSA PENIDA</small><h3>Angel’s Billabong</h3><p>Kolam alami di antara formasi karang.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/broken-beach.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pasih_Uug_Broken_Beach_Nusa_Penida.jpg?width=1000" alt="Broken Beach Pasih Uug Nusa Penida" loading="lazy"><div><small>HARI 3 · NUSA PENIDA</small><h3>Broken Beach</h3><p>Lengkungan tebing yang mengitari teluk.</p></div></a>
+        <a class="bt4p-destination-card" href="destinasi/crystal-bay.html"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crystal_Bay_Nusa_Penida.jpg?width=1000" alt="Crystal Bay Nusa Penida" loading="lazy"><div><small>HARI 3 · NUSA PENIDA</small><h3>Crystal Bay</h3><p>Pantai tenang untuk menikmati pesisir.</p></div></a>
       </div>
     </section>
-    <section class="bt4p-section wrap" id="itinerary"><div class="bt4p-heading"><p class="bt4p-kicker">Rencana perjalanan</p><h2>Empat hari dalam satu pandangan</h2><p>Geser dan lihat destinasi utama setiap hari.</p></div><div class="bt4p-itinerary">${itinerary}</div></section>
 
     <section class="bt4p-section wrap" id="harga"><div class="bt4p-heading"><p class="bt4p-kicker">Pilihan menginap</p><h2>Pilih hotel sesuai kenyamanan Anda</h2></div>
       <div class="bt4p-upgrade">
