@@ -102,4 +102,5 @@ function renderFourDayPackageView() {
       </section>
       <section class="bt4-wrap"><div class="bt4-cta"><div><h2>Rencanakan liburan Anda di Bali</h2><a class="bt4-primary" href="${wa}"><i class="fab fa-whatsapp"></i> Tanya paket melalui WhatsApp</a></div></div></section>
     </div>`;
-}
+}<div class="bt4-day-schedule">${(d.schedule||[]).map(item=>'<div class="bt4-schedule-row"><strong>'+item[0]+'</strong><span>'+item[1]+'</span></div>').join('')}</div>
+                
