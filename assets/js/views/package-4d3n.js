@@ -224,6 +224,80 @@ function renderFourDayPackageView() {
     .bt4p-booking-steps h3{font-size:12px}
     .bt4p-booking-steps p{font-size:10px}
   }
+  
+  /* Mobile-first typography: match the readable scale of the Bali Trans homepage. */
+  .bt4p .bt4p-hero-inner .bt4p-kicker{font-size:11px;line-height:1.5}
+  .bt4p .bt4p-hero-inner .bt4p-hero-lead{font-size:15px;line-height:1.75}
+  .bt4p .bt4p-hero-inner .bt4p-hero-points{font-size:12px;line-height:1.5}
+  .bt4p .bt4p-introduction-copy>p:last-child{font-size:15px;line-height:1.85}
+  .bt4p .bt4p-day-nav a{font-size:13px}
+  .bt4p .bt4p-subnav a{font-size:12px}
+  .bt4p .bt4p-summary small{font-size:10px}
+  .bt4p .bt4p-summary strong{font-size:13px;line-height:1.45}
+  .bt4p .bt4p-day-desc{font-size:15px;line-height:1.75}
+  .bt4p .bt4p-plan-row{font-size:14px;line-height:1.7}
+  .bt4p .bt4p-day-plan h4,.bt4p .bt4p-day-dest-head h4{font-size:16px}
+  .bt4p .bt4p-day-dest-head>span{font-size:12px}
+  .bt4p .bt4p-place small{font-size:10px}
+  .bt4p .bt4p-place h3,.bt4p .bt4p-place-carousel .bt4p-place h3{font-size:15px;line-height:1.4}
+  .bt4p .bt4p-place p,.bt4p .bt4p-place-carousel .bt4p-place p{font-size:13px;line-height:1.6}
+  .bt4p .bt4p-place-link{font-size:12px}
+  .bt4p .bt4p-config-field label{font-size:14px}
+  .bt4p .bt4p-config-field select,.bt4p .bt4p-calc-field select{font-size:14px}
+  .bt4p .bt4p-calc-result span{font-size:13px}
+  .bt4p .bt4p-calc-result small{font-size:12px}
+  .bt4p .bt4p-price-disclaimer,.bt4p .bt4p-note{font-size:12px;line-height:1.7}
+  .bt4p .bt4p-include strong{font-size:14px;line-height:1.45}
+  .bt4p .bt4p-include span{font-size:13px;line-height:1.65}
+  .bt4p .bt4p-faq summary{font-size:15px;line-height:1.5}
+  .bt4p .bt4p-faq p{font-size:14px;line-height:1.75}
+  .bt4p .bt4p-booking-steps h3{font-size:15px}
+  .bt4p .bt4p-booking-steps p{font-size:13px;line-height:1.7}
+  .bt4p .bt4p-final p{font-size:14px;line-height:1.7}
+  @media(max-width:760px){
+    .bt4p .bt4p-hero-inner{padding-top:118px;padding-bottom:30px}
+    .bt4p .bt4p-hero-inner h1{font-size:36px;line-height:1.1}
+    .bt4p .bt4p-hero-inner .bt4p-hero-lead{font-size:14px;line-height:1.7}
+    .bt4p .bt4p-hero-inner .bt4p-hero-points{font-size:11px;gap:9px 12px}
+    .bt4p .bt4p-introduction-copy h2{font-size:25px}
+    .bt4p .bt4p-introduction-copy>p:last-child{font-size:14px;line-height:1.8}
+    .bt4p .bt4p-day-nav{min-height:51px}
+    .bt4p .bt4p-day-nav a{min-width:70px;height:36px;font-size:13px}
+    .bt4p .bt4p-subnav a{height:39px;font-size:12px}
+    .bt4p .bt4p-summary small{font-size:9px}
+    .bt4p .bt4p-summary strong{font-size:12px}
+    .bt4p .bt4p-day-content{padding:18px 0}
+    .bt4p .bt4p-day h3{font-size:21px;line-height:1.3}
+    .bt4p .bt4p-day-desc{font-size:14px;line-height:1.7}
+    .bt4p .bt4p-plan-row{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:11px 0;font-size:13px;line-height:1.65}
+    .bt4p .bt4p-day-plan h4,.bt4p .bt4p-day-dest-head h4{font-size:15px}
+    .bt4p .bt4p-day-dest-head>span{font-size:11px}
+    .bt4p .bt4p-place-carousel{grid-auto-columns:minmax(190px,72%)}
+    .bt4p .bt4p-place img{height:138px}
+    .bt4p .bt4p-place>div{padding:12px}
+    .bt4p .bt4p-place small{font-size:10px}
+    .bt4p .bt4p-place-carousel .bt4p-place h3{font-size:14px;line-height:1.4}
+    .bt4p .bt4p-place-carousel .bt4p-place p{font-size:12px;line-height:1.55}
+    .bt4p .bt4p-config{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .bt4p .bt4p-config-field label{font-size:13px}
+    .bt4p .bt4p-config-field select{height:48px;font-size:14px}
+    .bt4p .bt4p-calc{grid-template-columns:1fr;gap:12px}
+    .bt4p .bt4p-calc-result strong{font-size:25px}
+    .bt4p .bt4p-calc-result span{font-size:13px}
+    .bt4p .bt4p-calc-result small{font-size:12px}
+    .bt4p .bt4p-price-disclaimer,.bt4p .bt4p-note{font-size:12px;line-height:1.7}
+    .bt4p .bt4p-includes{grid-template-columns:1fr;gap:17px}
+    .bt4p .bt4p-include{gap:11px}
+    .bt4p .bt4p-include i{width:32px;height:32px;flex-basis:32px;font-size:13px}
+    .bt4p .bt4p-include strong{font-size:14px}
+    .bt4p .bt4p-include span{font-size:13px;line-height:1.65}
+    .bt4p .bt4p-faq summary{font-size:14px}
+    .bt4p .bt4p-faq p{font-size:13px;line-height:1.7}
+    .bt4p .bt4p-booking-steps h3{font-size:14px}
+    .bt4p .bt4p-booking-steps p{font-size:13px;line-height:1.65}
+    .bt4p .bt4p-final p{font-size:13px}
+  }
+
   </style>
   <div class="bt4p">
     <section class="bt4p-hero bt4p-hero-banner">
