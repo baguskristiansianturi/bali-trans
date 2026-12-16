@@ -50,19 +50,13 @@ function renderFourDayPackageView() {
     const root=document.querySelector('.bt4p');
     if(!root||root.dataset.dayNavigationReady)return;
     root.dataset.dayNavigationReady='true';
-    const header=document.querySelector('.bt-site-header');
     const nav=root.querySelector('#bt4p-sticky-navigation');
-    if(!nav)return;
-    const navSpacer=document.createElement('div');
-    navSpacer.className='bt4p-nav-spacer';
-    nav.parentNode.insertBefore(navSpacer,nav);
-    function syncNavPosition(){
-      const shouldFix=navSpacer.getBoundingClientRect().top<=0;
-      nav.classList.toggle('bt4p-nav-fixed',shouldFix);
-      navSpacer.style.height=shouldFix?nav.offsetHeight+'px':'0px';
-    }
+    const itinerary=root.querySelector('#itinerary');
+    if(!nav||!itinerary)return;
     const dayLinks=[...nav.querySelectorAll('[data-day]')];
     const subLinks=[...nav.querySelectorAll('[data-subsection]')];
+    const dayArticles=[...root.querySelectorAll('.bt4p-day[id]')];
+    const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
     function setDay(day, subsection){
       dayLinks.forEach(a=>a.classList.toggle('is-active',a.dataset.day===String(day)));
       subLinks.forEach(a=>{
@@ -74,44 +68,46 @@ function renderFourDayPackageView() {
       const target=root.querySelector('#bt4-day-'+day+'-'+subsection);
       if(!target)return;
       setDay(day,subsection);
-      const navHeight=nav.getBoundingClientRect().height;
-      const top=target.getBoundingClientRect().top+window.pageYOffset-navHeight-14;
+      const top=target.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-12;
       window.history.replaceState(null,'','#bt4-day-'+day+'-'+subsection);
       window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
     }
     dayLinks.forEach(a=>a.addEventListener('click',event=>{
-      event.preventDefault();
-      goToSection(a.dataset.day,'description');
+      event.preventDefault();goToSection(a.dataset.day,'description');
     }));
     subLinks.forEach(a=>a.addEventListener('click',event=>{
       event.preventDefault();
       const active=dayLinks.find(x=>x.classList.contains('is-active'))||dayLinks[0];
       goToSection(active.dataset.day,a.dataset.subsection);
     }));
-    const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
-    let scrollSpyQueued=false;
+    let queued=false;
     function syncActiveFromScroll(){
-      scrollSpyQueued=false;
-      const activationLine=nav.getBoundingClientRect().bottom+24;
-      let current=sectionTargets[0];
-      for(const section of sectionTargets){
-        if(section.getBoundingClientRect().top<=activationLine)current=section;
+      queued=false;
+      const itineraryRect=itinerary.getBoundingClientRect();
+      const navShouldStick=itineraryRect.top<=0&&itineraryRect.bottom>nav.offsetHeight;
+      nav.classList.toggle('bt4p-nav-inactive',!navShouldStick);
+      const line=navShouldStick?nav.getBoundingClientRect().bottom+18:Math.max(90,window.innerHeight*.22);
+      let activeDay=dayArticles[0];
+      for(const article of dayArticles){
+        if(article.getBoundingClientRect().top<=line)activeDay=article;
         else break;
       }
-      if(current){
-        const match=current.id.match(/^bt4-day-(\d+)-(description|itinerary|notes)$/);
-        if(match)setDay(match[1],match[2]);
+      if(!activeDay)return;
+      const day=activeDay.id.replace('bt4-day-','');
+      let activeSection='description';
+      for(const section of sectionTargets){
+        if(!section.id.startsWith('bt4-day-'+day+'-'))continue;
+        if(section.getBoundingClientRect().top<=line)activeSection=section.id.split('-').pop();
       }
+      setDay(day,activeSection);
     }
-    function requestScrollSpy(){
-      if(scrollSpyQueued)return;
-      scrollSpyQueued=true;
-      window.requestAnimationFrame(syncActiveFromScroll);
+    function requestSync(){
+      if(queued)return;
+      queued=true;window.requestAnimationFrame(syncActiveFromScroll);
     }
-    function syncHeader(){if(!header)return;const takeover=nav.classList.contains('bt4p-nav-fixed');header.classList.toggle('bt-header-yielded',takeover);}
-    window.addEventListener('scroll',()=>{syncNavPosition();syncHeader();requestScrollSpy();},{passive:true});
-    window.addEventListener('resize',()=>{syncNavPosition();syncHeader();requestScrollSpy();});
-    syncNavPosition();syncHeader();requestScrollSpy();
+    window.addEventListener('scroll',requestSync,{passive:true});
+    window.addEventListener('resize',requestSync);
+    requestSync();
   },80);
   return `
   
@@ -134,10 +130,8 @@ function renderFourDayPackageView() {
         <p>Paket wisata Bali 4 hari 3 malam ini dirancang untuk Anda yang ingin menikmati beragam pengalaman dalam satu perjalanan. Mulai dari panorama tebing dan senja di Uluwatu, kekayaan budaya Ubud, udara sejuk serta pemandangan Gunung Batur di Kintamani, hingga pesisir ikonik Nusa Penida. Setiap hari memiliki rute dan susunan kunjungan yang terencana, sehingga waktu liburan dapat dimanfaatkan dengan nyaman tanpa harus mengatur perjalanan sendiri. Perjalanan didampingi kendaraan pribadi dan supir Muslim, dengan penyeberangan serta kunjungan destinasi sesuai itinerari. Anda juga dapat memilih akomodasi mulai dari tanpa hotel, hotel bintang tiga, empat, lima, hingga vila pribadi. Pilih kategori yang sesuai dengan kebutuhan, lalu konsultasikan tanggal dan jumlah peserta kepada tim Bali Trans.</p>
       </div>
     </section>
-    <div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><div class="bt-wrap"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan"><a class="is-active" href="#bt4-day-1" data-day="1">Hari 1</a><a href="#bt4-day-2" data-day="2">Hari 2</a><a href="#bt4-day-3" data-day="3">Hari 3</a><a href="#bt4-day-4" data-day="4">Hari 4</a></nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a><a href="#bt4-day-1-notes" data-subsection="notes">Catatan</a></nav></div></div>
-    
     <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div></div>
-    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Itinerari</p><h2>Itinerari Anda, hari demi hari</h2><p>Setiap hari dilengkapi deskripsi, itinerari terperinci, dan catatan kunjungan.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
+    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Itinerari</p><h2>Itinerari Anda, hari demi hari</h2><p>Setiap hari dilengkapi deskripsi, itinerari terperinci, dan catatan kunjungan.</p></div></div><div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan"><a class="is-active" href="#bt4-day-1" data-day="1">Hari 1</a><a href="#bt4-day-2" data-day="2">Hari 2</a><a href="#bt4-day-3" data-day="3">Hari 3</a><a href="#bt4-day-4" data-day="4">Hari 4</a></nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a><a href="#bt4-day-1-notes" data-subsection="notes">Catatan</a></nav></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
       <div class="bt4p-booking-panel">
         <div class="bt4p-booking-intro"><span>PILIHAN PAKET & ESTIMASI HARGA</span><h3>Sesuaikan paket perjalanan Anda</h3><p>Pilih kategori akomodasi dan jumlah peserta untuk melihat estimasi biaya paket 4 hari 3 malam.</p></div>
