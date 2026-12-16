@@ -41,9 +41,9 @@ function renderFourDayPackageView() {
       <div class="bt4p-day-content">
         <p class="bt4p-eyebrow-dark">${d.area}</p><h3>${d.title}</h3><div class="bt4p-day-description" id="bt4-day-${Number(d.n)}-description"><p class="bt4p-day-desc">${d.desc}</p></div>
         <div class="bt4p-day-plan" id="bt4-day-${Number(d.n)}-itinerary"><h4>Itinerary hari ${Number(d.n)}</h4>${d.schedule.map(x=>'<div class="bt4p-plan-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')}</div>
-        ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}
       </div>
-    </article>`;
+    </article>
+    ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}
   }).join('');
   const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran Paket Wisata Bali 4 Hari 3 Malam.');
   window.setTimeout(function(){
@@ -298,7 +298,25 @@ function renderFourDayPackageView() {
     .bt4p .bt4p-final p{font-size:13px}
   }
 
-  </style>
+  
+  /* Destinations are a separate section, not nested inside the itinerary block. */
+  .bt4p-day-destinations{margin:8px 0 30px;padding:0;border:0;background:transparent}
+  .bt4p-day-dest-head{margin-bottom:16px}
+  .bt4p-place-carousel{display:flex;gap:18px;overflow-x:auto;padding:0 0 12px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .bt4p-place-carousel .bt4p-place{flex:0 0 245px;scroll-snap-align:start;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible}
+  .bt4p-place-carousel .bt4p-place:hover{transform:none;box-shadow:none}
+  .bt4p-place-carousel .bt4p-place img{display:block;width:100%;height:150px;object-fit:cover;border:0;border-radius:0}
+  .bt4p-place-carousel .bt4p-place>div{padding:12px 0 8px}
+  @media(max-width:760px){
+    .bt4p-day-destinations{margin:4px 0 26px;padding:0}
+    .bt4p-day-dest-head{margin-bottom:12px}
+    .bt4p-place-carousel{gap:14px;margin:0;padding:0 0 10px}
+    .bt4p-place-carousel .bt4p-place{flex-basis:205px}
+    .bt4p-place-carousel .bt4p-place img{height:132px}
+    .bt4p-place-carousel .bt4p-place>div{padding:10px 0 6px}
+  }
+
+</style>
   <div class="bt4p">
     <section class="bt4p-hero bt4p-hero-banner">
       <img class="bt4p-hero-background" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=2000" alt="Panorama Kelingking Beach Nusa Penida Bali" fetchpriority="high">
