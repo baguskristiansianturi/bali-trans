@@ -95,6 +95,9 @@
                 case 'packages':
                     container.innerHTML = renderPackagesCatalogView();
                     break;
+                case 'package-4-hari-3-malam':
+                    container.innerHTML = renderFourDayPackageView();
+                    break;
                 case 'promotions':
                     container.innerHTML = renderPromoOffersView();
                     break;
@@ -169,6 +172,7 @@
                 partners: ['Local Partners | Bali Trans', 'Information for local service providers interested in working with Bali Trans.'],
                 'service-info': ['Bali Travel Services | Bali Trans', 'Review service details and what to confirm before booking.'],
                 packages: ['Bali Tours & Activities | Bali Trans', 'Browse Bali tour packages, activities and private transport options. Check trip details before contacting the team.'],
+                'package-4-hari-3-malam': ['Paket Wisata Bali 4 Hari 3 Malam | Bali Trans', 'Jelajahi Bali Selatan, Ubud dan Nusa Penida dalam paket wisata Bali 4 hari 3 malam bersama Bali Trans dan supir Muslim profesional.'],
                 promotions: ['Promo & Penawaran Bali | Bali Trans', 'Jelajahi penawaran pilihan untuk transportasi, paket tour dan aktivitas di Bali.'],
                 destinations: ['Bali Destinations | Bali Trans', 'Explore Bali beaches, temples, waterfalls, lakes and other destinations across the island.'],
                 discovery: ['Explore Bali Regions | Bali Trans', 'Discover destinations and travel experiences across Bali with Bali Trans.'],
