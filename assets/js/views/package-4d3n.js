@@ -43,7 +43,13 @@ function renderFourDayPackageView() {
   .bt4p-cta{margin:80px auto 75px;padding:55px 28px;text-align:center;color:#fff;border-radius:10px;background:linear-gradient(90deg,#102e46d9,#102e466b),url('https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1600&q=85') center/cover}.bt4p-cta h2{font-size:clamp(25px,3vw,34px);font-weight:600;margin:0 0 12px}.bt4p-cta p{font-size:13px;color:#e7eef2;margin:0 0 23px}
 
 
-  .bt4p-hotels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+  .bt4p-upgrade{max-width:1000px;margin:auto;border:1px solid var(--line);border-radius:12px;padding:28px;background:#fff;box-shadow:0 16px 40px #18364b0b}
+  .bt4p-upgrade-intro{margin-bottom:22px}.bt4p-upgrade-intro .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);font-weight:650}.bt4p-upgrade-intro h3{font-size:21px;color:var(--ink);font-weight:600;margin:9px 0}.bt4p-upgrade-intro p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+  .bt4p-tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.bt4p-tier{display:flex;flex-direction:column;gap:8px;padding:17px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0;transition:border-color .2s,background .2s}.bt4p-tier.selected,.bt4p-tier:has(input:checked){border-color:#6da7bc;background:#f4f9fb}.bt4p-tier input{accent-color:#167da5;align-self:flex-start;margin:0 0 3px}.bt4p-tier .tier-name{font-size:12px;color:#526878;font-weight:600}.bt4p-tier strong{font-size:19px;color:var(--ink);font-weight:650;letter-spacing:-.03em}.bt4p-tier small{font-size:10px;line-height:1.5;color:#7a8994}.bt4p-tier em{font-style:normal;font-size:10px;color:var(--sea);font-weight:600}
+  .bt4p-calc{display:grid;grid-template-columns:160px 1fr auto;align-items:center;gap:20px;padding:20px 0 0;margin-top:20px;border-top:1px solid var(--line)}.bt4p-calc-field label,.bt4p-calc-result span{display:block;font-size:10px;color:#7b8a95;margin-bottom:7px}.bt4p-calc-field select{width:100%;padding:11px;border:1px solid #dce5e9;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.bt4p-calc-result strong{display:block;font-size:27px;line-height:1.2;color:var(--ink);font-weight:650}.bt4p-calc-result small{display:block;margin-top:5px;color:#758590;font-size:10px}
+  @media(max-width:760px){.bt4p-upgrade{padding:18px 14px}.bt4p-tier-grid{grid-template-columns:1fr 1fr;gap:8px}.bt4p-tier{padding:13px 11px;gap:6px}.bt4p-tier strong{font-size:16px}.bt4p-calc{grid-template-columns:1fr 1fr;gap:14px}.bt4p-calc-result strong{font-size:22px}.bt4p-calc .bt4p-btn{grid-column:1/-1;width:100%}}
+\n  .bt4p-hotels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .bt4p-hotel{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
   .bt4p-hotel img{display:block;width:100%;height:205px;object-fit:cover}
   .bt4p-hotel-body{padding:19px}
@@ -123,13 +129,18 @@ function renderFourDayPackageView() {
     </section>
     <section class="bt4p-section wrap" id="itinerary"><div class="bt4p-heading"><p class="bt4p-kicker">Rencana perjalanan</p><h2>Itinerary Bali 4 Hari 3 Malam</h2><p>Urutan kegiatan memberi gambaran perjalanan. Waktu kunjungan dapat menyesuaikan jam kedatangan, kondisi lalu lintas, cuaca, dan jadwal kapal.</p></div><div class="bt4p-itinerary">${itinerary}</div></section>
 
-    <section class="bt4p-section wrap" id="harga"><div class="bt4p-heading"><p class="bt4p-kicker">Harga paket per orang</p><h2>Pilih kategori hotel, tentukan gaya liburan</h2><p>Semua pilihan berdurasi 4 hari 3 malam. Harga contoh ini ditampilkan sebagai rancangan awal halaman penjualan dan dapat disesuaikan saat finalisasi tarif Bali Trans.</p></div>
-      <div class="bt4p-prices">
-        <article class="bt4p-price"><span class="tag">Hotel bintang 3</span><h3>Nyaman dan praktis</h3><div class="amount">Rp3.750.000</div><div class="per">per orang · minimum 2 peserta</div><p>Akomodasi nyaman dengan fasilitas esensial dan lokasi strategis untuk beristirahat setelah berwisata.</p><ul><li>3 malam hotel bintang 3</li><li>Sarapan harian</li><li>Transportasi dan supir Muslim</li><li>Rangkaian tur sesuai itinerary</li></ul><a class="bt4p-btn" href="${wa}">Pilih hotel bintang 3</a></article>
-        <article class="bt4p-price primary"><span class="tag">Hotel bintang 4 · populer</span><h3>Lebih banyak kenyamanan</h3><div class="amount">Rp4.650.000</div><div class="per">per orang · minimum 2 peserta</div><p>Pilihan hotel dengan fasilitas lebih lengkap, area kolam renang, dan suasana liburan resort.</p><ul><li>3 malam hotel bintang 4</li><li>Sarapan harian</li><li>Transportasi dan supir Muslim</li><li>Rangkaian tur sesuai itinerary</li></ul><a class="bt4p-btn" href="${wa}">Pilih hotel bintang 4</a></article>
-        <article class="bt4p-price"><span class="tag">Hotel bintang 5</span><h3>Pengalaman premium</h3><div class="amount">Rp6.250.000</div><div class="per">per orang · minimum 2 peserta</div><p>Resort premium dengan pilihan fasilitas dan pengalaman menginap yang lebih istimewa.</p><ul><li>3 malam hotel bintang 5</li><li>Sarapan harian</li><li>Transportasi dan supir Muslim</li><li>Rangkaian tur sesuai itinerary</li></ul><a class="bt4p-btn" href="${wa}">Pilih hotel bintang 5</a></article>
-        <article class="bt4p-price"><span class="tag">Tanpa hotel</span><h3>Atur akomodasi sendiri</h3><div class="amount">Rp2.750.000</div><div class="per">per orang · minimum 2 peserta</div><p>Untuk Anda yang sudah memiliki hotel atau ingin memilih tempat menginap sendiri.</p><ul><li>Tidak termasuk hotel dan sarapan</li><li>Transportasi dan supir Muslim</li><li>Rangkaian tur sesuai itinerary</li><li>Penjemputan dan transfer bandara</li></ul><a class="bt4p-btn" href="${wa}">Pilih paket tanpa hotel</a></article>
-      </div><p class="bt4p-pricing-note">Harga pada halaman ini adalah harga contoh untuk penyusunan front-end, bukan tarif final yang telah disahkan. Harga dihitung per orang dengan minimum 2 peserta. Rincian layanan, ketersediaan hotel, dan biaya akhir dikonfirmasi sebelum pemesanan.</p>
+    <section class="bt4p-section wrap" id="harga"><div class="bt4p-heading"><p class="bt4p-kicker">Pilih paket dan upgrade hotel</p><h2>Mulai dari paket dasar, tingkatkan kenyamanan menginap</h2><p>Rangkaian perjalanan empat hari tetap sama. Pilih akomodasi yang diinginkan dan lihat estimasi total secara langsung.</p></div>
+      <div class="bt4p-upgrade">
+        <div class="bt4p-upgrade-intro"><span class="tag">Paket 4 hari 3 malam</span><h3>Pilih kategori akomodasi</h3><p>Paket dasar menggunakan hotel bintang tiga. Anda dapat memilih upgrade ke hotel bintang empat atau lima, atau mengambil paket tanpa hotel.</p></div>
+        <div class="bt4p-tier-grid">
+          <label class="bt4p-tier"><input type="radio" name="bt4-hotel-tier" value="2750000"><span class="tier-name">Tanpa hotel</span><strong>Rp2.750.000</strong><small>Per orang · akomodasi sendiri</small></label>
+          <label class="bt4p-tier"><input type="radio" name="bt4-hotel-tier" value="3750000" checked><span class="tier-name">Hotel bintang 3</span><strong>Rp3.750.000</strong><small>Per orang · paket dasar</small><em>3 malam dan sarapan</em></label>
+          <label class="bt4p-tier"><input type="radio" name="bt4-hotel-tier" value="4450000"><span class="tier-name">Upgrade bintang 4</span><strong>Rp4.450.000</strong><small>Per orang · upgrade Rp700.000</small><em>3 malam dan sarapan</em></label>
+          <label class="bt4p-tier"><input type="radio" name="bt4-hotel-tier" value="5350000"><span class="tier-name">Upgrade bintang 5</span><strong>Rp5.350.000</strong><small>Per orang · upgrade Rp1.600.000</small><em>3 malam dan sarapan</em></label>
+        </div>
+        <div class="bt4p-calc"><div class="bt4p-calc-field"><label for="bt4-guests">Jumlah peserta</label><select id="bt4-guests"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></div><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp7.500.000</strong><small id="bt4-breakdown">2 peserta × Rp3.750.000 per orang</small></div><a class="bt4p-btn" id="bt4-quote" href="${wa}"><i class="fab fa-whatsapp"></i> Minta penawaran</a></div>
+        <p class="bt4p-pricing-note">Harga ini merupakan simulasi untuk rancangan front-end dan kalkulasi otomatis, belum menjadi tarif penjualan. Pilihan upgrade mengubah kategori hotel, bukan itinerary perjalanan.</p>
+      </div>
     </section>
     <section class="bt4p-section wrap" id="pilihan"><div class="bt4p-heading"><p class="bt4p-kicker">Pilihan hotel</p><h2>Lihat contoh hotel untuk setiap kategori</h2><p>Pilih suasana menginap yang paling cocok. Hotel berikut merupakan contoh properti untuk memperlihatkan pilihan kategori; ketersediaan dan hotel pengganti setara dikonfirmasi sebelum pemesanan.</p></div>
       <div class="bt4p-hotels">
@@ -158,5 +169,24 @@ function renderFourDayPackageView() {
       </div>
     </section>
     <section class="wrap"><div class="bt4p-cta"><h2>Mulai rencanakan liburan Anda di Bali</h2><p>Sampaikan tanggal perjalanan dan jumlah peserta untuk mendapatkan penawaran yang sesuai.</p><a class="bt4p-btn" href="${wa}"><i class="fab fa-whatsapp"></i> Minta penawaran melalui WhatsApp</a></div></section>
+  <script>
+  (function(){
+    const root=document.querySelector('.bt4p');
+    if(!root||root.dataset.priceCalcReady)return;
+    root.dataset.priceCalcReady='1';
+    const money=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
+    const update=()=>{
+      const selected=root.querySelector('input[name="bt4-hotel-tier"]:checked'),guests=root.querySelector('#bt4-guests'),total=root.querySelector('#bt4-total'),breakdown=root.querySelector('#bt4-breakdown'),link=root.querySelector('#bt4-quote');
+      if(!selected||!guests||!total)return;
+      const per=Number(selected.value),count=Number(guests.value),sum=per*count;
+      total.textContent=money(sum);breakdown.textContent=count+' peserta × '+money(per)+' per orang';
+      root.querySelectorAll('.bt4p-tier').forEach(label=>label.classList.toggle('selected',label.querySelector('input').checked));
+      const tier=selected.parentElement.querySelector('.tier-name').textContent;
+      link.href='https://wa.me/628218187917?text='+encodeURIComponent('Halo Bali Trans, saya ingin penawaran Paket Wisata Bali 4 Hari 3 Malam. Pilihan: '+tier+'. Jumlah peserta: '+count+' orang. Estimasi total: '+money(sum)+'.');
+    };
+    root.addEventListener('change',e=>{if(e.target.matches('input[name="bt4-hotel-tier"],#bt4-guests'))update()});
+    update();
+  })();
+  </script>
   </div>`;
 }
