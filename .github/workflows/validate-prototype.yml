@@ -2,7 +2,7 @@ name: Validate Bali Trans source structure
 
 on:
   push:
-    branches: [main, fix/package-itinerary-tabs-verified]
+    branches: [main, fix/package-itinerary-tabs-verified, refine/package-4d3n-experience]
   workflow_dispatch:
 
 permissions:
