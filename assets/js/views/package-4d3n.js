@@ -25,11 +25,17 @@ function renderFourDayPackageView() {
   window.updateBt4Pricing = function(){
     const root=document.querySelector('.bt4p'); if(!root)return;
     const hotel=root.querySelector('#bt4-hotel'),vehicle=root.querySelector('#bt4-vehicle'),guests=root.querySelector('#bt4-guests');
+    const area=root.querySelector('#bt4-area'),room=root.querySelector('#bt4-room');
     const total=root.querySelector('#bt4-total'),breakdown=root.querySelector('#bt4-breakdown'),link=root.querySelector('#bt4-quote');
+    const hotelInfo=root.querySelector('#bt4-hotel-info'),vehicleInfo=root.querySelector('#bt4-vehicle-info');
     if(!hotel||!vehicle||!guests||!total||!link)return;
     const count=Number(guests.value),per=Number(hotel.value)+Number(vehicle.value),sum=per*count;
     total.textContent=money(sum); breakdown.textContent=count+' peserta × '+money(per)+' per orang';
-    link.href=waBase+encodeURIComponent('Halo Bali Trans, saya ingin penawaran Paket Wisata Bali 4 Hari 3 Malam. Akomodasi: '+hotel.options[hotel.selectedIndex].text+'. Kendaraan: '+vehicle.options[vehicle.selectedIndex].text+'. Jumlah peserta: '+count+' orang. Estimasi total: '+money(sum)+'.');
+    if(hotelInfo)hotelInfo.textContent=hotel.options[hotel.selectedIndex].dataset.detail||'Pilihan akomodasi akan dikonfirmasi berdasarkan ketersediaan.';
+    if(vehicleInfo)vehicleInfo.textContent=vehicle.options[vehicle.selectedIndex].dataset.detail||'Jenis kendaraan akan dikonfirmasi berdasarkan jumlah peserta dan bagasi.';
+    const hotelArea=area?area.options[area.selectedIndex].text:'Area hotel fleksibel';
+    const roomPref=room?room.options[room.selectedIndex].text:'Tipe kamar menyesuaikan';
+    link.href=waBase+encodeURIComponent('Halo Bali Trans, saya ingin penawaran Paket Wisata Bali 4 Hari 3 Malam. Akomodasi: '+hotel.options[hotel.selectedIndex].text+'. Area menginap: '+hotelArea+'. Preferensi kamar: '+roomPref+'. Kendaraan: '+vehicle.options[vehicle.selectedIndex].text+'. Jumlah peserta: '+count+' orang. Estimasi total: '+money(sum)+'. Mohon kirimkan pilihan hotel dan rincian fasilitasnya.');
   };
   const dayMarkup=days.map(d=>`
     <article class="bt4p-day">
@@ -72,6 +78,28 @@ function renderFourDayPackageView() {
     .bt4p-includes{grid-template-columns:1fr 1fr;gap:19px 12px}.bt4p-include{gap:8px}.bt4p-include i{width:29px;height:29px;flex-basis:29px;font-size:11px}.bt4p-include strong{font-size:10px}.bt4p-include span{font-size:9px}.bt4p-note{font-size:9px}
     .bt4p-final{display:block;margin:50px auto 45px;padding:23px 17px}.bt4p-final h2{font-size:20px}.bt4p-final p{font-size:11px;margin-bottom:16px}.bt4p-final .bt4p-primary{width:100%}
   }
+
+  .bt4p-booking-panel{border:1px solid var(--bt-line);border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 14px 38px #18364b0b}
+  .bt4p-booking-intro{padding:27px 28px 18px}.bt4p-booking-intro>span{display:block;margin-bottom:9px;color:var(--bt-sea);font-size:9px;font-weight:750;letter-spacing:.16em}.bt4p-booking-intro h3{margin:0 0 8px;color:var(--bt-ink);font-size:21px;font-weight:600;letter-spacing:-.025em}.bt4p-booking-intro p{max-width:760px;margin:0;color:var(--bt-muted);font-size:12px;line-height:1.75}
+  .bt4p-booking-panel .bt4p-config{border:0;border-radius:0;box-shadow:none;padding:8px 28px 24px;gap:16px 20px}
+  .bt4p-choice-detail{min-height:48px;margin:9px 0 0;padding:10px 12px;background:#f4f7f8;border-left:2px solid #8ab8c9;color:#5e7180;font-size:10px;line-height:1.65}
+  .bt4p-stay-promise{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 28px 26px;padding:17px;background:#f5f8f9;border-radius:5px}
+  .bt4p-stay-promise>div{display:grid;grid-template-columns:25px 1fr;column-gap:9px;align-content:start}.bt4p-stay-promise i{grid-row:span 2;color:var(--bt-sea);font-size:14px;padding-top:2px}.bt4p-stay-promise strong{color:var(--bt-ink);font-size:11px;font-weight:650}.bt4p-stay-promise span{margin-top:4px;color:var(--bt-muted);font-size:9px;line-height:1.5}
+  .bt4p-vehicle-intro{padding-top:12px}.bt4p-vehicle-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 28px 25px}.bt4p-vehicle-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bt4p-vehicle-facts>div{padding:11px 13px;background:#f5f8f9;border-radius:4px}.bt4p-vehicle-facts small{display:block;color:#85939c;font-size:8px;text-transform:uppercase;letter-spacing:.1em}.bt4p-vehicle-facts strong{display:block;margin-top:5px;color:var(--bt-ink);font-size:11px;font-weight:600}
+  .bt4p-booking-panel .bt4p-calc{margin:0 28px;padding:20px 0 0;border-top:1px solid var(--bt-line);grid-template-columns:160px 1fr auto}
+  .bt4p-price-disclaimer{margin:20px 28px 26px;padding-top:13px;border-top:1px solid var(--bt-line);color:#85939c;font-size:9px;line-height:1.6}
+  .bt4p-section#termasuk{padding-top:68px}
+  @media(max-width:760px){
+    .bt4p-booking-intro{padding:21px 15px 14px}.bt4p-booking-intro h3{font-size:18px}.bt4p-booking-intro p{font-size:11px}
+    .bt4p-booking-panel .bt4p-config{padding:5px 15px 18px;gap:13px}
+    .bt4p-choice-detail{min-height:0;font-size:9px}
+    .bt4p-stay-promise{grid-template-columns:1fr;gap:13px;margin:0 15px 20px;padding:14px}
+    .bt4p-vehicle-layout{grid-template-columns:1fr;gap:12px;padding:0 15px 20px}
+    .bt4p-vehicle-facts{gap:7px}.bt4p-vehicle-facts>div{padding:9px}
+    .bt4p-booking-panel .bt4p-calc{margin:0 15px;padding-top:16px;grid-template-columns:1fr 1fr;gap:12px}
+    .bt4p-booking-panel .bt4p-calc .bt4p-primary{grid-column:1/-1;width:100%}
+    .bt4p-price-disclaimer{margin:17px 15px 20px;font-size:9px}
+  }
   @media(max-width:370px){.bt4p-hero h1{font-size:32px}.bt4p-places{gap:8px}.bt4p-place img{height:112px}.bt4p-place>div{padding:8px}.bt4p-includes{grid-template-columns:1fr}}
   </style>
   <div class="bt4p">
@@ -88,15 +116,39 @@ function renderFourDayPackageView() {
     <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Perjalanan dari hari ke hari</p><h2>Empat hari menjelajahi Bali</h2><p>Rute perjalanan disusun agar Anda dapat menikmati setiap kawasan dengan nyaman.</p></div></div><div class="bt4p-days">${dayMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="destinasi"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h2>Kenali destinasi dalam perjalanan</h2><p>Pilih destinasi untuk melihat informasi lebih lanjut.</p></div></div><div class="bt4p-places">${placeMarkup}</div></section>
     <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan kendaraan</h2><p>Sesuaikan pilihan menginap, kendaraan, dan jumlah peserta untuk melihat estimasi biaya.</p></div></div>
-      <div class="bt4p-config">
-        <div class="bt4p-config-field"><label for="bt4-hotel">Akomodasi untuk 3 malam</label><select id="bt4-hotel" onchange="updateBt4Pricing()"><option value="3350000">Hotel bintang 2 — Rp3.350.000 / orang</option><option value="3750000" selected>Hotel bintang 3 — Rp3.750.000 / orang</option><option value="4450000">Hotel bintang 4 — Rp4.450.000 / orang</option><option value="5350000">Hotel bintang 5 — Rp5.350.000 / orang</option><option value="6250000">Vila pribadi — Rp6.250.000 / orang</option><option value="2750000">Tanpa hotel — Rp2.750.000 / orang</option></select><small>Harga paket per orang. Pilihan tanpa hotel tidak mencakup akomodasi dan sarapan.</small></div>
-        <div class="bt4p-config-field"><label for="bt4-vehicle">Kendaraan selama perjalanan</label><select id="bt4-vehicle" onchange="updateBt4Pricing()"><option value="0" selected>Toyota Avanza — termasuk harga dasar</option><option value="150000">Toyota Innova — tambah Rp150.000 / orang</option><option value="250000">Innova Reborn — tambah Rp250.000 / orang</option><option value="450000">Toyota Innova Zenix — tambah Rp450.000 / orang</option></select><small>Kendaraan privat ber-AC. Ketersediaan unit dikonfirmasi saat pemesanan.</small></div>
-        <div class="bt4p-calc"><div class="bt4p-calc-field"><label for="bt4-guests">Jumlah peserta</label><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></div><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp7.500.000</strong><small id="bt4-breakdown">2 peserta × Rp3.750.000 per orang</small></div><a class="bt4p-primary" id="bt4-quote" href="${wa}"><i class="fab fa-whatsapp"></i> Minta penawaran</a></div>
+      <div class="bt4p-booking-panel">
+        <div class="bt4p-booking-intro"><span>01 / AKOMODASI</span><h3>Tentukan hotel tempat Anda beristirahat</h3><p>Tiga malam menginap dengan pilihan kelas hotel hingga vila pribadi. Kami akan mengirimkan nama properti, foto kamar, lokasi, dan fasilitas sebelum pemesanan dikonfirmasi.</p></div>
+        <div class="bt4p-config">
+          <div class="bt4p-config-field"><label for="bt4-hotel">Kelas akomodasi</label><select id="bt4-hotel" onchange="updateBt4Pricing()">
+            <option value="3350000" data-detail="Hotel bintang 2: pilihan ekonomis untuk beristirahat, kamar pribadi, kamar mandi dalam, dan sarapan sesuai properti. Nama hotel dikonfirmasi sebelum pembayaran.">Hotel bintang 2 — Rp3.350.000 / orang</option>
+            <option value="3750000" selected data-detail="Hotel bintang 3: kenyamanan lebih lengkap, kamar ber-AC, kamar mandi dalam, fasilitas hotel, dan sarapan. Properti dipilih sesuai area dan ketersediaan.">Hotel bintang 3 — Rp3.750.000 / orang</option>
+            <option value="4450000" data-detail="Hotel bintang 4: pengalaman menginap lebih premium dengan fasilitas hotel yang lebih lengkap, pilihan kolam renang, restoran, dan sarapan sesuai properti.">Hotel bintang 4 — Rp4.450.000 / orang</option>
+            <option value="5350000" data-detail="Hotel bintang 5: pilihan akomodasi premium dengan layanan dan fasilitas kelas atas. Nama properti dan tipe kamar diajukan untuk persetujuan Anda.">Hotel bintang 5 — Rp5.350.000 / orang</option>
+            <option value="6250000" data-detail="Vila pribadi: suasana lebih privat untuk keluarga atau rombongan, dengan konfigurasi kamar dan fasilitas mengikuti vila yang tersedia.">Vila pribadi — Rp6.250.000 / orang</option>
+            <option value="2750000" data-detail="Tanpa hotel: Anda mengatur akomodasi sendiri. Harga paket tidak mencakup hotel maupun sarapan.">Tanpa hotel — Rp2.750.000 / orang</option>
+          </select><p class="bt4p-choice-detail" id="bt4-hotel-info">Hotel bintang 3: kenyamanan lebih lengkap, kamar ber-AC, kamar mandi dalam, fasilitas hotel, dan sarapan. Properti dipilih sesuai area dan ketersediaan.</p></div>
+          <div class="bt4p-config-field"><label for="bt4-area">Area menginap yang diinginkan</label><select id="bt4-area" onchange="updateBt4Pricing()"><option>Kuta / Legian</option><option>Seminyak</option><option>Nusa Dua</option><option>Sanur</option><option>Ubud</option><option>Fleksibel — rekomendasikan lokasi terbaik</option></select><small>Lokasi hotel akan dipertimbangkan agar perjalanan dan waktu penjemputan lebih nyaman.</small></div>
+          <div class="bt4p-config-field"><label for="bt4-room">Preferensi kamar</label><select id="bt4-room" onchange="updateBt4Pricing()"><option>1 kamar untuk 2 orang — double bed</option><option>1 kamar untuk 2 orang — twin bed</option><option>2 kamar terpisah</option><option>Kamar keluarga / konfigurasi keluarga</option><option>Mohon rekomendasikan sesuai peserta</option></select><small>Tipe tempat tidur dan jumlah kamar mengikuti komposisi peserta serta ketersediaan hotel.</small></div>
+        </div>
+        <div class="bt4p-stay-promise"><div><i class="fas fa-bed"></i><strong>3 malam menginap</strong><span>Check-in dan check-out diatur mengikuti jadwal penerbangan.</span></div><div><i class="fas fa-coffee"></i><strong>Sarapan hotel</strong><span>Termasuk untuk paket dengan akomodasi.</span></div><div><i class="fas fa-map-marker-alt"></i><strong>Area pilihan</strong><span>Lokasi menginap dapat Anda tentukan.</span></div></div>
+        <div class="bt4p-booking-intro bt4p-vehicle-intro"><span>02 / TRANSPORTASI</span><h3>Pilih kendaraan untuk perjalanan Anda</h3><p>Perjalanan di Bali menggunakan kendaraan pribadi ber-AC dengan supir. Pilih kendaraan berdasarkan kenyamanan rombongan dan kebutuhan bagasi.</p></div>
+        <div class="bt4p-vehicle-layout">
+          <div class="bt4p-config-field"><label for="bt4-vehicle">Jenis kendaraan</label><select id="bt4-vehicle" onchange="updateBt4Pricing()">
+            <option value="0" selected data-detail="Toyota Avanza — pilihan praktis untuk perjalanan privat bersama keluarga kecil atau pasangan.">Toyota Avanza — termasuk harga dasar</option>
+            <option value="150000" data-detail="Toyota Innova — kabin lebih lega untuk perjalanan antardestinasi dengan kenyamanan tambahan. Tambahan Rp150.000 per orang.">Toyota Innova — tambah Rp150.000 / orang</option>
+            <option value="250000" data-detail="Innova Reborn — kabin lapang dan kenyamanan lebih untuk perjalanan keluarga. Tambahan Rp250.000 per orang.">Innova Reborn — tambah Rp250.000 / orang</option>
+            <option value="450000" data-detail="Toyota Innova Zenix — pilihan MPV modern dengan kabin nyaman untuk perjalanan panjang. Tambahan Rp450.000 per orang.">Toyota Innova Zenix — tambah Rp450.000 / orang</option>
+          </select><p class="bt4p-choice-detail" id="bt4-vehicle-info">Toyota Avanza — pilihan praktis untuk perjalanan privat bersama keluarga kecil atau pasangan.</p></div>
+          <div class="bt4p-vehicle-facts"><div><small>Jenis layanan</small><strong>Private car</strong></div><div><small>Pengemudi</small><strong>Supir Muslim</strong></div><div><small>Operasional</small><strong>BBM & parkir</strong></div><div><small>Rute</small><strong>Bali & transfer bandara</strong></div></div>
+        </div>
+        <div class="bt4p-booking-intro bt4p-vehicle-intro"><span>03 / RINCIAN PESERTA & HARGA</span><h3>Lihat estimasi biaya perjalanan</h3><p>Harga dihitung berdasarkan pilihan akomodasi, kendaraan, dan jumlah peserta.</p></div>
+        <div class="bt4p-calc"><div class="bt4p-calc-field"><label for="bt4-guests">Jumlah peserta</label><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></div><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp7.500.000</strong><small id="bt4-breakdown">2 peserta × Rp3.750.000 per orang</small></div><a class="bt4p-primary" id="bt4-quote" href="${wa}"><i class="fab fa-whatsapp"></i> Minta rincian & penawaran</a></div>
+        <p class="bt4p-price-disclaimer">Harga pada halaman ini merupakan estimasi awal. Nama hotel, tipe kamar, unit kendaraan, dan ketersediaan akhir akan dikirimkan untuk persetujuan sebelum pemesanan.</p>
       </div>
     </section>
     <section class="bt4p-section bt-wrap" id="termasuk"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Kenyamanan perjalanan</p><h2>Sudah termasuk dalam paket</h2><p>Rincian layanan utama yang menemani perjalanan Anda selama di Bali.</p></div></div>
       <div class="bt4p-includes">
-        <div class="bt4p-include"><i class="fas fa-car-side"></i><div><strong>Kendaraan pribadi ber-AC</strong><span>Transportasi wisata di Bali sesuai rute empat hari.</span></div></div>
+        <div class="bt4p-include"><i class="fas fa-car-side"></i><div><strong>Kendaraan pribadi ber-AC</strong><span>Penggunaan kendaraan privat selama rangkaian tur di Bali sesuai itinerary.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-user-tie"></i><div><strong>Supir Muslim</strong><span>Pendamping perjalanan yang ramah dan profesional.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-gas-pump"></i><div><strong>BBM, parkir dan tol</strong><span>Biaya operasional kendaraan selama perjalanan.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-ship"></i><div><strong>Fast boat pulang-pergi</strong><span>Tiket kapal cepat Sanur–Nusa Penida.</span></div></div>
