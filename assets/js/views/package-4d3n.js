@@ -10,9 +10,8 @@ function renderFourDayPackageView() {
   const itinerary = days.map(d=>`
     <article class="bt4-day" id="hari-${d.n}">
       <div class="bt4-day-photo"><img src="${d.img}" alt="${d.title} — paket wisata Bali 4 hari 3 malam" loading="lazy"><span>HARI ${d.n}</span></div>
-      <div class="bt4-day-body"><div class="bt4-day-overline">${d.name}</div><h3>${d.title}</h3><p class="bt4-day-copy">${d.copy}</p>
+      <div class="bt4-day-body"><div class="bt4-day-overline">${d.name}</div><h3>${d.title}</h3>
         <div class="bt4-stop-list">${d.stops.map(x=>'<span>'+x+'</span>').join('')}</div>
-        <details class="bt4-schedule" open><summary>Jadwal kegiatan dan perkiraan waktu</summary><div>${d.time.map(x=>'<p><b>'+x[0]+'</b><span>'+x[1]+'</span></p>').join('')}</div></details>
       </div>
     </article>`).join('');
   window.updateBt4Pricing = function(){
@@ -100,47 +99,64 @@ function renderFourDayPackageView() {
     .bt4p-cta{margin:55px auto;padding:40px 18px}.bt4p-cta p{font-size:12px}.bt4p-prices{grid-template-columns:1fr;gap:12px}.bt4p-hotels{grid-template-columns:1fr}.bt4p-hotel img{height:190px}.bt4p-hotel p{min-height:0}.bt4p-price{padding:21px}.bt4p-places{grid-template-columns:1fr 1fr;gap:10px}.bt4p-place img{height:135px}.bt4p-place-body{padding:13px}.bt4p-place h3{font-size:14px}.bt4p-place p{font-size:11px}.bt4p-place .experience{font-size:10px}
   }
   @media(max-width:370px){.bt4p-hero h1{font-size:34px}.bt4p-meta{display:grid}.bt4p-fact{padding:9px 7px}.bt4p-includes{grid-template-columns:1fr}}
-  </style>
+ 
+  /* Visual-first package layout */
+  .bt4p-visual-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+  .bt4p-visual-grid a{position:relative;display:block;overflow:hidden;border-radius:10px;background:#e8eef1}
+  .bt4p-visual-grid a:first-child{grid-row:span 2}
+  .bt4p-visual-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .bt4p-visual-grid a:hover img{transform:scale(1.04)}
+  .bt4p-visual-grid a:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071d30bd)}
+  .bt4p-visual-grid span{position:absolute;z-index:1;left:18px;bottom:17px;color:#fff;font-size:16px;font-weight:600}
+  .bt4p-visual-grid b{display:block;font-size:9px;letter-spacing:.14em;margin-bottom:5px;color:#d8edf4}
+  .bt4p-itinerary{gap:14px}
+  .bt4-day{grid-template-columns:52% 1fr;border:0;background:#f7f9fa}
+  .bt4-day-photo{min-height:300px}
+  .bt4-day-body{padding:24px}
+  .bt4-day h3{font-size:21px;margin-bottom:15px}
+  .bt4-day-copy,.bt4-schedule{display:none!important}
+  .bt4-stop-list{margin:0;gap:7px}
+  .bt4-stop-list span{font-size:11px;background:#fff}
+  .bt4p-section{padding-top:64px}
+  .bt4p-heading{margin-bottom:25px}
+  .bt4p-heading p:last-child{max-width:550px;margin-inline:auto}
+  .bt4p-upgrade-intro p{display:none}
+  .bt4p-option,.bt4p-faq{display:none}
+  @media(max-width:760px){
+    .bt4p-visual-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 145px 145px;gap:8px}
+    .bt4p-visual-grid a:first-child{grid-row:auto;grid-column:span 2}
+    .bt4p-visual-grid span{left:12px;bottom:12px;font-size:13px}
+    .bt4-day{grid-template-columns:1fr}
+    .bt4-day-photo{height:220px;min-height:220px}
+    .bt4-day-body{padding:16px}
+    .bt4-day h3{font-size:18px}
+    .bt4p-section{padding-top:48px}
+  }
+\n  </style>
   <div class="bt4p">
     <section class="bt4p-hero"><div class="wrap bt4p-hero-inner">
       <p class="bt4p-eyebrow">Perjalanan pilihan · Bali Trans</p>
       <h1>Paket Wisata Bali 4 Hari 3 Malam</h1>
-      <p class="bt4p-lead">Jelajahi pura di atas tebing, sawah berundak Ubud, panorama Gunung Batur, dan pesisir Nusa Penida dalam perjalanan empat hari bersama supir Muslim.</p>
+      <p class="bt4p-lead">Uluwatu, Ubud, Kintamani, dan Nusa Penida — empat hari menikmati sisi terbaik Bali.</p>
       <div class="bt4p-meta"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span><span><i class="fas fa-car-side"></i> Transportasi pribadi</span></div>
       <a class="bt4p-btn" href="${wa}">Konsultasikan perjalanan <i class="fas fa-arrow-right"></i></a>
     </div></section>
     <div class="wrap bt4p-facts"><div class="bt4p-facts-inner">
       <div class="bt4p-fact"><small>Durasi</small><strong>4 hari 3 malam</strong></div><div class="bt4p-fact"><small>Wilayah</small><strong>Bali Selatan & Ubud</strong></div><div class="bt4p-fact"><small>Eksplorasi</small><strong>Nusa Penida</strong></div><div class="bt4p-fact"><small>Perjalanan</small><strong>Dengan supir Muslim</strong></div>
     </div></div>
-    <nav class="wrap bt4p-nav" aria-label="Navigasi paket"><a href="#gambaran">Gambaran</a><a href="#sorotan">Sorotan</a><a href="#destinasi">Destinasi</a><a href="#itinerary">Itinerary</a><a href="#harga">Harga</a><a href="#pilihan">Hotel</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
-    <section class="bt4p-section wrap" id="gambaran"><div class="bt4p-heading"><p class="bt4p-kicker">Empat hari menjelajah</p><h2>Satu perjalanan, beragam pengalaman Bali</h2><p>Rute dirancang untuk memadukan landmark budaya, panorama alam, waktu bersantai, dan pengalaman menyeberang ke Nusa Penida.</p></div>
-      <div class="bt4p-route"><div><b>01</b><strong>Bali Selatan</strong><small>Uluwatu & Jimbaran</small></div><div><b>02</b><strong>Ubud & Kintamani</strong><small>Budaya dan alam</small></div><div><b>03</b><strong>Nusa Penida</strong><small>Pantai dan tebing</small></div><div><b>04</b><strong>Kepulangan</strong><small>Transfer bandara</small></div></div>
-    </section>
-    <section class="bt4p-section wrap" id="sorotan"><div class="bt4p-heading"><p class="bt4p-kicker">Sorotan perjalanan</p><h2>Tempat-tempat yang membuat Bali istimewa</h2><p>Dari pemandangan laut lepas hingga lanskap hijau dan tradisi yang hidup di tengah masyarakat.</p></div>
-      <div class="bt4p-highlights">
-        <div class="bt4p-highlight"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1100&q=85" alt="Pemandangan pura dan alam Bali" loading="lazy"><strong>Pesona Bali Selatan</strong></div>
-        <div class="bt4p-highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1000" alt="Lanskap hijau Ubud Bali" loading="lazy"><strong>Budaya & alam Ubud</strong></div>
-        <div class="bt4p-highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1000" alt="Tebing dan pantai Nusa Penida" loading="lazy"><strong>Nusa Penida</strong></div>
-        <div class="bt4p-highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Batur_and_Lake_Batur.jpg?width=1000" alt="Keindahan alam dan persawahan Bali" loading="lazy"><strong>Panorama Kintamani</strong></div>
-        <div class="bt4p-highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ubud_Monkey_Forest.jpg?width=1000" alt="Akomodasi bernuansa tropis di Bali" loading="lazy"><strong>Waktu beristirahat</strong></div>
+    <nav class="wrap bt4p-nav" aria-label="Navigasi paket"><a href="#gambaran">Gambaran</a><a href="#itinerary">Itinerary</a><a href="#harga">Harga</a><a href="#pilihan">Hotel</a><a href="#termasuk">Fasilitas</a><a href="#faq">FAQ</a></nav>
+    <section class="bt4p-section wrap" id="gambaran">
+      <div class="bt4p-heading"><p class="bt4p-kicker">4 hari · 3 malam</p><h2>Lihat perjalanan yang akan Anda nikmati</h2></div>
+      <div class="bt4p-visual-grid">
+        <a href="#hari-01"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1200" alt="Tebing Pura Uluwatu Bali" loading="lazy"><span><b>HARI 1</b> Uluwatu & Jimbaran</span></a>
+        <a href="#hari-02"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1200" alt="Tegallalang Rice Terrace Ubud" loading="lazy"><span><b>HARI 2</b> Ubud & Kintamani</span></a>
+        <a href="#hari-03"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1200" alt="Kelingking Beach Nusa Penida" loading="lazy"><span><b>HARI 3</b> Nusa Penida</span></a>
+        <a href="#hari-04"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85" alt="Pesawat untuk perjalanan pulang" loading="lazy"><span><b>HARI 4</b> Waktu kepulangan</span></a>
       </div>
     </section>
+    <section class="bt4p-section wrap" id="itinerary"><div class="bt4p-heading"><p class="bt4p-kicker">Rencana perjalanan</p><h2>Empat hari dalam satu pandangan</h2><p>Geser dan lihat destinasi utama setiap hari.</p></div><div class="bt4p-itinerary">${itinerary}</div></section>
 
-    <section class="bt4p-section wrap" id="destinasi"><div class="bt4p-heading"><p class="bt4p-kicker">Kenali tempat yang akan dikunjungi</p><h2>Bukan sekadar nama destinasi — ini pengalaman yang menanti Anda</h2><p>Lihat gambaran setiap tempat sebelum memilih perjalanan. Foto dan penjelasan membantu Anda mengetahui apa yang akan dilihat dan dilakukan di sana.</p></div>
-      <div class="bt4p-places">
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1000" alt="Pura Luhur Uluwatu dan pesisir Bali" loading="lazy"><div class="bt4p-place-body"><small>Bali Selatan · Hari 1</small><h3>Pura Luhur Uluwatu</h3><p>Pura laut yang berdiri di atas tebing kapur tinggi menghadap Samudra Hindia. Pengunjung dapat menyusuri jalur tebing, melihat ombak dari ketinggian, dan menikmati pemandangan matahari terbenam.</p><div class="experience">Yang dinikmati: panorama tebing, pura, dan sunset.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1000" alt="Teras sawah hijau Tegallalang Ubud" loading="lazy"><div class="bt4p-place-body"><small>Ubud · Hari 2</small><h3>Tegallalang Rice Terrace</h3><p>Sawah berundak yang mengikuti kontur lembah, dengan lapisan tanaman padi hijau dan jalur setapak di antara petak sawah. Tempat ini terkenal untuk menikmati lanskap pedesaan dan fotografi.</p><div class="experience">Yang dinikmati: sawah berundak dan pemandangan lembah.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Batur_and_Lake_Batur.jpg?width=1000" alt="Panorama Gunung Batur dan Danau Batur Kintamani" loading="lazy"><div class="bt4p-place-body"><small>Kintamani · Hari 2</small><h3>Gunung & Danau Batur</h3><p>Dari kawasan dataran tinggi Kintamani, Anda dapat melihat kaldera luas dengan Gunung Batur dan Danau Batur sebagai latar. Udara pegunungan dan panorama terbuka menjadi kontras dari kawasan pantai.</p><div class="experience">Yang dinikmati: panorama gunung berapi dan danau kaldera.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ubud_Monkey_Forest.jpg?width=1000" alt="Suasana hutan tropis Ubud Monkey Forest" loading="lazy"><div class="bt4p-place-body"><small>Ubud · Hari 2</small><h3>Monkey Forest Ubud</h3><p>Kawasan hutan tropis dengan pepohonan rindang, jalur pejalan kaki, patung, dan pura. Area ini juga menjadi habitat kera ekor panjang yang hidup bebas di dalam kawasan hutan.</p><div class="experience">Yang dinikmati: suasana hutan, pura, dan satwa liar.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1000" alt="Pemandangan tebing Kelingking Beach Nusa Penida" loading="lazy"><div class="bt4p-place-body"><small>Nusa Penida · Hari 3</small><h3>Kelingking Beach</h3><p>Tebing batu kapur yang menjorok ke laut dengan bentuk menyerupai siluet dinosaurus. Dari titik pandang atas, pengunjung melihat kontras tebing hijau, pasir putih, dan laut biru.</p><div class="experience">Yang dinikmati: panorama tebing ikonik dan laut lepas.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1000" alt="Pesisir karang dan laguna alami Nusa Penida" loading="lazy"><div class="bt4p-place-body"><small>Nusa Penida · Hari 3</small><h3>Angel’s Billabong & Broken Beach</h3><p>Angel’s Billabong dikenal dengan cekungan batu karang yang membentuk kolam alami. Tak jauh dari sana, Broken Beach memiliki lengkungan batu besar yang mengitari teluk kecil dengan air laut masuk melalui bukaan tebing.</p><div class="experience">Yang dinikmati: formasi karang dan laguna alami dari tepi tebing.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1000" alt="Pantai Crystal Bay Nusa Penida" loading="lazy"><div class="bt4p-place-body"><small>Nusa Penida · Hari 3</small><h3>Crystal Bay</h3><p>Pantai dengan garis pasir yang dibatasi perbukitan dan deretan pohon kelapa. Suasananya lebih santai untuk beristirahat setelah menjelajahi tebing-tebing di sisi barat pulau.</p><div class="experience">Yang dinikmati: pantai, laut, dan waktu bersantai.</div></div></article>
-        <article class="bt4p-place"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1000" alt="Pura Tirta Empul Tampaksiring Bali" loading="lazy"><div class="bt4p-place-body"><small>Tampaksiring · Hari 2</small><h3>Pura Tirta Empul</h3><p>Kompleks pura yang terkenal dengan mata air suci dan kolam pancuran untuk ritual melukat. Pengunjung dapat mengenal tradisi spiritual Bali dengan tetap menghormati area ibadah dan aturan berpakaian.</p><div class="experience">Yang dinikmati: arsitektur pura dan tradisi mata air suci.</div></div></article>
-      </div>
-    </section>
-    <section class="bt4p-section wrap" id="itinerary"><div class="bt4p-heading"><p class="bt4p-kicker">Rencana perjalanan</p><h2>Itinerary Bali 4 Hari 3 Malam</h2><p>Urutan kegiatan memberi gambaran perjalanan. Waktu kunjungan dapat menyesuaikan jam kedatangan, kondisi lalu lintas, cuaca, dan jadwal kapal.</p></div><div class="bt4p-itinerary">${itinerary}</div></section>
-
-    <section class="bt4p-section wrap" id="harga"><div class="bt4p-heading"><p class="bt4p-kicker">Pilih paket dan upgrade hotel</p><h2>Mulai dari paket dasar, tingkatkan kenyamanan menginap</h2><p>Rangkaian perjalanan empat hari tetap sama. Pilih akomodasi yang diinginkan dan lihat estimasi total secara langsung.</p></div>
+    <section class="bt4p-section wrap" id="harga"><div class="bt4p-heading"><p class="bt4p-kicker">Pilihan menginap</p><h2>Pilih hotel sesuai kenyamanan Anda</h2></div>
       <div class="bt4p-upgrade">
         <div class="bt4p-upgrade-intro"><span class="tag">Paket 4 hari 3 malam</span><h3>Pilih kategori akomodasi</h3><p>Paket dasar menggunakan hotel bintang tiga. Anda dapat memilih upgrade ke hotel bintang empat atau lima, atau mengambil paket tanpa hotel.</p></div>
         <div class="bt4p-tier-grid">
@@ -150,17 +166,17 @@ function renderFourDayPackageView() {
           <label class="bt4p-tier"><input type="radio" name="bt4-hotel-tier" value="5350000" onchange="updateBt4Pricing()"><span class="tier-name">Upgrade bintang 5</span><strong>Rp5.350.000</strong><small>Per orang · upgrade Rp1.600.000</small><em>3 malam dan sarapan</em></label>
         </div>
         <div class="bt4p-calc"><div class="bt4p-calc-field"><label for="bt4-guests">Jumlah peserta</label><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></div><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp7.500.000</strong><small id="bt4-breakdown">2 peserta × Rp3.750.000 per orang</small></div><a class="bt4p-btn" id="bt4-quote" href="${wa}"><i class="fab fa-whatsapp"></i> Minta penawaran</a></div>
-        <p class="bt4p-pricing-note">Harga ini merupakan simulasi untuk rancangan front-end dan kalkulasi otomatis, belum menjadi tarif penjualan. Pilihan upgrade mengubah kategori hotel, bukan itinerary perjalanan.</p>
+        <p class="bt4p-pricing-note">Pilih kategori hotel. Estimasi total langsung menyesuaikan jumlah peserta.</p>
       </div>
     </section>
-    <section class="bt4p-section wrap" id="pilihan"><div class="bt4p-heading"><p class="bt4p-kicker">Pilihan hotel</p><h2>Lihat contoh hotel untuk setiap kategori</h2><p>Pilih suasana menginap yang paling cocok. Hotel berikut merupakan contoh properti untuk memperlihatkan pilihan kategori; ketersediaan dan hotel pengganti setara dikonfirmasi sebelum pemesanan.</p></div>
+    <section class="bt4p-section wrap" id="pilihan"><div class="bt4p-heading"><p class="bt4p-kicker">Contoh akomodasi</p><h2>Pilihan hotel bintang 3, 4, dan 5</h2></div>
       <div class="bt4p-hotels">
         <article class="bt4p-hotel"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Kolam renang hotel tropis kategori bintang tiga di Bali" loading="lazy"><div class="bt4p-hotel-body"><div class="bt4p-hotel-rating">★ ★ ★ <span>BINTANG 3</span></div><h3>Grandmas Plus Hotel Legian</h3><p>Hotel bergaya modern di kawasan Legian, cocok untuk wisatawan yang mengutamakan lokasi praktis dekat area makan dan pantai.</p><div class="bt4p-hotel-facilities">Kamar nyaman · Wi-Fi · Restoran · Lokasi strategis</div><a href="https://www.grandmas-plus.com/" target="_blank" rel="noopener">Lihat hotel</a></div></article>
         <article class="bt4p-hotel"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85" alt="Resort dengan kolam renang kategori bintang empat di Bali" loading="lazy"><div class="bt4p-hotel-body"><div class="bt4p-hotel-rating">★ ★ ★ ★ <span>BINTANG 4</span></div><h3>Mercure Bali Legian</h3><p>Hotel dengan fasilitas resort dan kolam renang di area Legian, memberi keseimbangan antara kenyamanan dan akses ke kawasan wisata.</p><div class="bt4p-hotel-facilities">Kolam renang · Restoran · Spa · Area strategis</div><a href="https://all.accor.com/hotel/9075/index.en.shtml" target="_blank" rel="noopener">Lihat hotel</a></div></article>
         <article class="bt4p-hotel"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85" alt="Resort mewah kategori bintang lima di Bali" loading="lazy"><div class="bt4p-hotel-body"><div class="bt4p-hotel-rating">★ ★ ★ ★ ★ <span>BINTANG 5</span></div><h3>The Anvaya Beach Resort Bali</h3><p>Resort premium di kawasan Kartika Plaza dengan suasana tropis, pilihan kolam renang, dan akses mudah ke area pantai.</p><div class="bt4p-hotel-facilities">Resort · Beberapa kolam renang · Restoran · Spa</div><a href="https://www.theanvayabali.com/" target="_blank" rel="noopener">Lihat hotel</a></div></article>
       </div>
     </section>
-    <section class="bt4p-section wrap" id="termasuk"><div class="bt4p-heading"><p class="bt4p-kicker">Rincian layanan</p><h2>Hal penting untuk perjalanan yang lebih nyaman</h2><p>Setiap penawaran akan memuat rincian layanan agar Anda mengetahui apa yang disiapkan dan apa yang perlu diperhitungkan sendiri.</p></div>
+    <section class="bt4p-section wrap" id="termasuk"><div class="bt4p-heading"><p class="bt4p-kicker">Sudah termasuk</p><h2>Yang Anda dapatkan</h2></div>
       <div class="bt4p-includes">
         <div class="bt4p-include"><i class="fas fa-car-side"></i><div><strong>Kendaraan pribadi ber-AC</strong><span>Transportasi wisata di Bali sesuai rute empat hari.</span></div></div>
         <div class="bt4p-include"><i class="fas fa-user-tie"></i><div><strong>Supir Muslim</strong><span>Pendamping perjalanan yang ramah dan profesional.</span></div></div>
