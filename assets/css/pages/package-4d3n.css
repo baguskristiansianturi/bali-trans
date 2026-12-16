@@ -288,9 +288,11 @@
   .bt4p .bt4p-day,.bt4p .bt4p-day-content,.bt4p .bt4p-place,.bt4p .bt4p-place-carousel,.bt4p .bt4p-plan-row{min-width:0}
   .bt4p .bt4p-plan-row span{overflow-wrap:anywhere}
 
-/* Mobile overflow correction only; retain original layout rules above. */
-.bt4p{width:100%;max-width:100%;min-width:0;overflow-x:clip}
-.bt4p .bt-wrap{max-width:100%;min-width:0}
-.bt4p img{max-width:100%}
-.bt4p .bt4p-day,.bt4p .bt4p-day-content,.bt4p .bt4p-place,.bt4p .bt4p-place-carousel,.bt4p .bt4p-plan-row{min-width:0}
-.bt4p .bt4p-plan-row span{overflow-wrap:anywhere}
+
+/* The day and subsection controls are real tabs: only the selected panel is shown. */
+.bt4p [hidden]{display:none!important}
+@media(max-width:760px){
+  .bt4p .bt4p-place-carousel{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;overflow-y:hidden;margin-right:-10px;padding:2px 10px 14px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .bt4p .bt4p-place-carousel .bt4p-place{flex:0 0 min(78vw,270px);width:min(78vw,270px);height:auto;scroll-snap-align:start}
+  .bt4p .bt4p-place-carousel .bt4p-place img{height:150px;aspect-ratio:16/10}
+}
