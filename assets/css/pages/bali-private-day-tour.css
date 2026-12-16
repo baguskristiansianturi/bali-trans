@@ -174,3 +174,17 @@
  .pt-choose-grid p{font-size:14px}
  .pt-choose>.pt-primary{width:100%}
 }
+
+/* Card typography: consistently two levels below surrounding section copy */
+.pt-option-body h3{font-size:16px}
+.pt-option-body p{font-size:13px}
+.pt-option-body .pt-text-link{font-size:12px}
+.pt-option-grid-four .pt-option-body h3{font-size:14px}
+.pt-option-grid-four .pt-option-body p{font-size:13px;line-height:1.6}
+@media(max-width:640px){
+ .pt-option-body h3{font-size:14px}
+ .pt-option-body p{font-size:13px;line-height:1.55}
+ .pt-option-body .pt-text-link{font-size:12px;white-space:nowrap}
+ .pt-option-grid-four .pt-option-body h3{font-size:14px}
+ .pt-option-grid-four .pt-option-body p{font-size:13px;line-height:1.55}
+}
