@@ -31,7 +31,7 @@ function renderFourDayPackageView() {
     const toggle=root.querySelector('#bt4-with-hotel'),hotel=root.querySelector('#bt4-hotel'),guests=root.querySelector('#bt4-guests');
     const total=root.querySelector('#bt4-total'),perPerson=root.querySelector('#bt4-per-person'),breakdown=root.querySelector('#bt4-breakdown'),book=root.querySelector('#bt4-book');
     if(!toggle||!guests||!total||!book)return;
-    const count=Number(guests.value),hasHotel=toggle.checked,per=baseFare+(hasHotel?(hotelRates[hotel.value]||0):0),sum=per*count;
+    const count=Number(guests.value),hasHotel=toggle.checked,per=hasHotel?(hotelRates[hotel.value]||baseFare):baseFare,sum=per*count;
     total.textContent=money(sum);perPerson.textContent=money(per)+' / orang';
     breakdown.textContent=count+' peserta × '+money(per)+' per orang'+(hasHotel?' · termasuk akomodasi':' · paket tanpa hotel');
     root.querySelector('.bt4p-hotel-options').hidden=!hasHotel;
@@ -53,6 +53,7 @@ function renderFourDayPackageView() {
     ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}`
   }).join('');
   const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran Paket Wisata Bali 4 Hari 3 Malam.');
+  window.setTimeout(function(){ if(window.updateBt4Pricing)window.updateBt4Pricing(); },120);
   window.setTimeout(function(){
     const root=document.querySelector('.bt4p');
     if(!root||root.dataset.dayNavigationReady)return;
@@ -143,7 +144,7 @@ function renderFourDayPackageView() {
       <div class="bt4p-booking-panel bt4p-pricing-card">
         <div class="bt4p-booking-intro"><span><i class="fas fa-tags"></i> PILIHAN PAKET & ESTIMASI HARGA</span><h3>Rancang paket perjalanan Anda</h3><p>Pilih paket tanpa hotel atau tambahkan akomodasi sesuai kebutuhan.</p></div>
         <div class="bt4p-hotel-switch"><div><strong>Akomodasi hotel</strong><small>Pilih apakah Anda memerlukan hotel selama 3 malam.</small></div><label class="bt4p-switch" for="bt4-with-hotel"><input id="bt4-with-hotel" type="checkbox" onchange="updateBt4Pricing()"><span aria-hidden="true"></span><b id="bt4-hotel-switch-label">Tanpa hotel</b></label></div>
-        <div class="bt4p-hotel-options" hidden><label class="bt4p-config-field" for="bt4-hotel"><span><i class="fas fa-hotel"></i> Pilih kategori akomodasi</span><select id="bt4-hotel" onchange="updateBt4Pricing()"><option value="3">Hotel bintang 3 · +Rp3.750.000 / orang</option><option value="4">Hotel bintang 4 · +Rp4.450.000 / orang</option><option value="5">Hotel bintang 5 · +Rp5.350.000 / orang</option><option value="villa">Vila pribadi · +Rp6.250.000 / orang</option></select><small>3 malam menginap termasuk sarapan. Nama hotel dikonfirmasi berdasarkan tanggal dan ketersediaan.</small></label></div>
+        <div class="bt4p-hotel-options" hidden><label class="bt4p-config-field" for="bt4-hotel"><span><i class="fas fa-hotel"></i> Pilih kategori akomodasi</span><select id="bt4-hotel" onchange="updateBt4Pricing()"><option value="3">Hotel bintang 3 · Rp3.750.000 / orang</option><option value="4">Hotel bintang 4 · Rp4.450.000 / orang</option><option value="5">Hotel bintang 5 · Rp5.350.000 / orang</option><option value="villa">Vila pribadi · Rp6.250.000 / orang</option></select><small>3 malam menginap termasuk sarapan. Nama hotel dikonfirmasi berdasarkan tanggal dan ketersediaan.</small></label></div>
         <div class="bt4p-config"><label class="bt4p-config-field" for="bt4-guests"><span><i class="fas fa-users"></i> Jumlah peserta</span><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></label></div>
         <div class="bt4p-calc"><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp5.500.000</strong><small id="bt4-per-person">Rp2.750.000 / orang</small><small id="bt4-breakdown">2 peserta × Rp2.750.000 per orang</small></div><div class="bt4p-hotel-summary">Akomodasi tidak termasuk</div><a class="bt4p-primary" id="bt4-book" href="./booking-form.html?service=full-day-tour&tourName=Paket%20Wisata%20Bali%204%20Hari%203%20Malam&fare=2750000&adults=2&duration=4%20hari%203%20malam&packageLabel=Tanpa%20hotel"><i class="fas fa-calendar-check"></i> Booking paket ini</a></div>
         <p class="bt4p-price-disclaimer">Harga merupakan estimasi per orang berdasarkan jumlah peserta. Paket tanpa hotel tidak mencakup akomodasi dan sarapan. Harga akhir mengikuti tanggal perjalanan serta ketersediaan layanan.</p>
