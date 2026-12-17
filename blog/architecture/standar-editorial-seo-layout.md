@@ -1,7 +1,7 @@
 # Standar Editorial, SEO, dan Desain Blog Bali Trans
 
 **Status: PEDOMAN UTAMA — berlaku untuk seluruh artikel dan halaman editorial**  
-**Versi:** 1.1 · **Pembaruan:** 17 Desember 2026
+**Versi:** 1.2 · **Pembaruan:** 17 Desember 2026
 
 Dokumen ini adalah sumber aturan utama. Sebelum membuat atau mengubah artikel, baca dokumen ini dan periksa contoh visual di `/blog/pustaka-blok/`. Jika ada perubahan yang disetujui kemudian, perbarui dokumen ini; versi terbaru yang tersimpan menjadi acuan.
 
@@ -110,7 +110,9 @@ Gunakan blok yang tersedia di Pustaka Blok:
 - Catatan informasi: hanya untuk tips/peringatan/konteks penting.
 - Kartu destinasi/fitur: gambar, judul, dan deskripsi dengan hierarki yang rapi.
 - Tabel dan harga: hanya bila perbandingan lebih mudah dipahami dalam bentuk tabel; bungkus tabel lebar dengan scroll horizontal khusus.
-- Daftar bullet/nomor: pilih bentuk sesuai urutan atau tingkat kepentingan.
+- Daftar bullet/nomor: pilih bentuk sesuai urutan atau tingkat kepentingan. Marker menggunakan bulatan sage yang ringan; daftar bernomor memakai angka di dalam bulatan.
+- Pada daftar dengan judul dan uraian, judul poin wajib berada pada baris tersendiri dan uraian tepat di bawahnya. Beri jarak antarpoin yang cukup agar tiap butir mudah dipindai di layar ponsel; setelah daftar, sisakan ruang sebelum paragraf atau komponen berikutnya.
+- Gunakan struktur semantik `ul` untuk butir tanpa urutan dan `ol` untuk langkah berurutan. Pertahankan pembungkusan teks yang aman agar uraian panjang tidak bertabrakan dengan marker.
 
 Jangan menyalin gaya blok secara terpisah ke setiap artikel. Gunakan class dan stylesheet pustaka yang sama, atau salin markup yang ditentukan sambil mempertahankan class-nya.
 
