@@ -28,7 +28,7 @@ Dokumen indeks internal. Standar lengkap berada di `standar-editorial-seo-layout
 - Baca `standar-editorial-seo-layout.md` sebelum menggunakan atau mengubah blok.
 - Gunakan blok hanya jika sesuai dengan kebutuhan isi artikel.
 - Pertahankan class, struktur, ukuran, tipografi, warna, dan jarak dari contoh pustaka.
-- Untuk BLK-08, judul setiap butir harus tebal (700) pada baris sendiri; uraian di bawahnya normal (400). Samakan line-height judul dan uraian tanpa jarak tambahan khusus di antaranya. Posisikan daftar sedikit lebih sempit dan di tengah kolom artikel, dengan jeda yang jelas antarpoin. Gunakan marker bulat sage; daftar berurutan menampilkan angka di dalam lingkaran.
+- Untuk BLK-08, judul setiap butir harus tebal (700) pada baris sendiri; uraian di bawahnya normal (400). Samakan line-height judul dan uraian tanpa jarak tambahan khusus di antaranya. Posisikan daftar sedikit lebih sempit dan di tengah kolom artikel, dengan jeda yang jelas antarpoin. Pastikan marker bullet sejajar vertikal dengan baris judul poin pertama, bukan dengan uraian. Daftar berurutan menampilkan angka di dalam lingkaran.
 - Ganti seluruh contoh teks, gambar, alt text, harga, tanggal, dan tautan dengan informasi artikel yang benar.
 - Placeholder pada pustaka bukan konten publik dan tidak boleh disalin apa adanya.
 - Perubahan pustaka hanya boleh menyentuh file relevan di dalam folder `blog/`.
