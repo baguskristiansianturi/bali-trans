@@ -55,6 +55,19 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .inspiration-tile span{position:absolute;z-index:1;right:15px;bottom:17px;left:15px;color:white}
 .inspiration-tile small,.destination-caption small{display:block;margin-bottom:5px;font-size:8px;font-weight:700;letter-spacing:1.4px}
 .inspiration-tile strong{font-family:'Playfair Display',Georgia,serif;font-size:23px;font-weight:600}
+.group-travel-section{padding-top:54px}
+.group-travel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.group-travel-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e9edef;border-radius:4px;background:#fff;transition:box-shadow .2s ease,transform .2s ease}
+.group-travel-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(24,48,68,.08)}
+.group-travel-photo{height:185px;overflow:hidden;background:#edf1ef}
+.group-travel-photo img{transition:transform .5s}
+.group-travel-card:hover .group-travel-photo img{transform:scale(1.035)}
+.group-travel-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:17px 17px 18px}
+.group-travel-copy>span:first-child{margin-bottom:8px;color:#6d9297;font-size:8px;font-weight:700;letter-spacing:1.2px}
+.group-travel-copy h3{margin:0 0 8px;font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:600;line-height:1.3}
+.group-travel-copy p{margin:0 0 17px;color:#7b888d;font-size:11px;line-height:1.7}
+.group-travel-link{margin-top:auto;color:#315c65;font-size:10px;font-weight:700}
+.group-travel-link i{padding-left:7px}
 .destinations-section{padding-top:58px}
 .section-more{white-space:nowrap;padding-bottom:4px}
 .destination-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:245px;gap:13px}
@@ -139,6 +152,15 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
  .inspiration-tile span{right:10px;bottom:11px;left:10px}
  .inspiration-tile small{font-size:7px;letter-spacing:1px}
  .inspiration-tile strong{font-size:20px}
+ .group-travel-section{padding-top:35px}
+ .group-travel-grid{grid-template-columns:1fr;gap:11px}
+ .group-travel-card{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:stretch}
+ .group-travel-photo{height:100%;min-height:132px}
+ .group-travel-copy{padding:11px 12px}
+ .group-travel-copy>span:first-child{margin-bottom:5px;font-size:7px;letter-spacing:.9px}
+ .group-travel-copy h3{margin-bottom:5px;font-size:16px;line-height:1.25}
+ .group-travel-copy p{margin-bottom:8px;font-size:9px;line-height:1.5}
+ .group-travel-link{font-size:9px}
  .destination-grid{grid-template-rows:185px 145px;gap:9px}
  .destination-caption{right:11px;bottom:11px;left:11px}
  .destination-caption small{font-size:7px}
