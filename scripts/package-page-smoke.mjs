@@ -23,8 +23,8 @@ try{
   await page.locator('#bt4-vehicle').selectOption('zenix');
   const href=await booking.getAttribute('href');
   if(!href.includes('service=full-day-tour')||!href.includes('fare=4450000')||!href.includes('vehicle=zenix')||!href.includes('vehicleName=Toyota%20Innova%20Zenix'))throw Error('Booking URL missing selected fare: '+href);
-  if(await page.locator('.bt4p-quick-offer').count()!==1)throw Error('Top price summary missing');
-  if(await page.locator('.bt4p-quick-offer').evaluate(el=>el.compareDocumentPosition(document.querySelector('#itinerary'))&Node.DOCUMENT_POSITION_FOLLOWING)===0)throw Error('Top price summary should appear before itinerary');
+  if(await page.locator('.bt4p-quick-offer').count()!==0)throw Error('Removed top price card should stay absent');
+  if(await page.locator('.bt4p-hero + .bt4p-introduction').count()!==1)throw Error('Introduction should follow hero directly after removing top price card');
   const noteCount=await page.locator('.bt4p-note-item').count();
   if(noteCount!==12)throw Error('Expected 3 structured notes for each day, got '+noteCount);
   const badTimes=await page.locator('.bt4p-plan-row b').allTextContents();
