@@ -68,3 +68,29 @@
 .bt-editorial-ending{margin-top:36px;padding-top:24px}.bt-editorial-ending h2{font-size:25px}.bt-editorial-ending p{font-size:16px;line-height:1.75}
 .bt-editorial-back{margin-top:33px;padding-top:16px}.bt-editorial-back a{font-size:12px}}
 @media(max-width:380px){.bt-library-page .bt-article{padding-inline:14px}.bt-editorial-header h1{font-size:33px}.bt-editorial-deck{font-size:16px}.bt-editorial-body h2{font-size:25px}.bt-editorial-body p{font-size:16px}.bt-editorial-toc{margin-right:-14px;margin-left:-14px;padding-right:14px;padding-left:14px}}
+
+/* Article sharing and editorial byline at the end of the story. */
+.bt-article-share{max-width:760px;margin:42px auto 0;padding:24px 0 22px;border-top:1px solid var(--line)}
+.bt-article-share h2{margin:0 0 14px;color:#294237;font-size:18px;font-weight:600;line-height:1.35}
+.bt-article-share-actions{display:flex;flex-wrap:wrap;gap:9px}
+.bt-article-share-actions button,.bt-article-share-actions a{display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid #dfe7e2;border-radius:3px;background:#fff;color:#456457;font:inherit;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+.bt-article-share-actions button:hover,.bt-article-share-actions a:hover{border-color:#a9bdb1;background:#f8faf8}
+.bt-article-share-actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bt-share-feedback{min-height:18px;margin:9px 0 0;color:#6c8275;font-size:12px;line-height:1.5}
+.bt-article-author{display:flex;align-items:center;gap:13px;max-width:760px;margin:0 auto;padding:20px 0 0;border-top:1px solid var(--line)}
+.bt-author-avatar{display:grid;width:46px;height:46px;flex:0 0 46px;place-items:center;border-radius:50%;background:#eef3ef;color:#648777}
+.bt-author-avatar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bt-author-details{display:flex;min-width:0;flex-direction:column;gap:2px}
+.bt-author-label{color:#849188;font-size:11px;line-height:1.35}
+.bt-author-details strong{color:#2d473b;font-size:15px;font-weight:650;line-height:1.35}
+.bt-author-details time{color:#7d8982;font-size:12px;line-height:1.5}
+@media(max-width:680px){
+ .bt-article-share{margin-top:32px;padding:20px 0 17px}
+ .bt-article-share h2{font-size:17px}
+ .bt-article-share-actions{gap:7px}
+ .bt-article-share-actions button,.bt-article-share-actions a{min-height:39px;padding:0 11px;font-size:12px}
+ .bt-article-author{gap:11px;padding-top:17px}
+ .bt-author-avatar{width:42px;height:42px;flex-basis:42px}
+ .bt-author-details strong{font-size:14px}
+ .bt-author-details time{font-size:11px}
+}
