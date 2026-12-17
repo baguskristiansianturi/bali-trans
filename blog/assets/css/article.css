@@ -706,7 +706,7 @@ body.bt-article-page .bt-editorial-header{
   padding:17px 16px 13px;
   border:1px solid #e6efeb;
   border-radius:8px;
-  background:linear-gradient(145deg,#f7fcfa 0%,#eef7f3 100%);
+  background:transparent;
   box-shadow:0 5px 18px rgba(42,75,62,.055);
 }
 .bt-editorial-toc>p{
@@ -775,7 +775,7 @@ body.bt-article-page .bt-editorial-header{
     row-gap:2px;
     padding:13px 12px 11px;
     border-radius:7px;
-    background:linear-gradient(145deg,#f8fcfa 0%,#edf6f1 100%);
+    background:transparent;
   }
   .bt-editorial-toc>p{
     grid-column:1/-1;
