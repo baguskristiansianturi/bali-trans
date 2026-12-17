@@ -80,7 +80,7 @@
         const BALI_BLOGS = [
             {
                 id: 'pantai-kuta-bali',
-                title: 'Pantai Kuta Bali: Informasi Wisata, Aktivitas, dan Tips Berkunjung',
+                title: 'Pantai Kuta Bali: Surfing, Sunset, dan Serunya Liburan di Tepi Laut',
                 category: 'Destinasi',
                 date: 'Destinasi · Pantai',
                 image: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Sunset_in_Kuta.jpg',
