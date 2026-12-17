@@ -62,7 +62,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-body section>ol>li{
   position:relative;
   min-width:0;
-  padding:0 0 0 30px;
+  padding:0 0 0 26px;
   color:#52636a;
   font-size:16px;
   line-height:1.85;
@@ -118,8 +118,8 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
   .bt-editorial-body section>ul:not(.bt-editorial-checklist),
   .bt-editorial-body section>ol{gap:22px;margin:20px auto 30px}
   .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li,
-  .bt-editorial-body section>ol>li{padding-left:28px;font-size:15px;line-height:1.8}
-  .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li::before{top:.55em;width:12px;height:12px}
+  .bt-editorial-body section>ol>li{padding-left:24px;font-size:15px;line-height:1.8}
+  .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li::before{top:calc((1.8em - 12px)/2);width:12px;height:12px}
   .bt-editorial-body section>ol>li::before{width:20px;height:20px;font-size:10px}
   .bt-editorial-body section>ul:not(.bt-editorial-checklist)+p,
   .bt-editorial-body section>ol+p{margin-top:24px}
