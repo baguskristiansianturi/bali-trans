@@ -15,7 +15,7 @@
       "n": "01",
       "area": "Penjemputan bandara dan waktu istirahat",
       "title": "Penjemputan bandara dan waktu istirahat",
-      "desc": "Penjemputan bandara dan waktu istirahat. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara, Hotel sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Penjemputan bandara dan waktu istirahat. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara, Hotel sesuai kondisi perjalanan. Supir Muslim Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1400",
       "alt": "Penjemputan bandara dan waktu istirahat dalam paket wisata Bali 9 hari 8 malam",
       "schedule": [
