@@ -15,7 +15,7 @@
       "n": "01",
       "area": "Penjemputan bandara dan check-in hotel",
       "title": "Penjemputan bandara dan check-in hotel",
-      "desc": "Penjemputan bandara dan check-in hotel. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara, Hotel sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Penjemputan bandara dan check-in hotel. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara, Hotel sesuai kondisi perjalanan. Supir Muslim Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1400",
       "alt": "Penjemputan bandara dan check-in hotel dalam paket wisata Bali 10 hari 9 malam",
       "schedule": [
