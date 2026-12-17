@@ -1,4 +1,4 @@
-/* Data paket 6 Hari 5 Malam — adaptasi konten produk Bali Golden Tour untuk Bali Trans. */
+/* Data paket 6 Hari 5 Malam — adaptasi itinerary Bali Golden Tour untuk Bali Trans. */
 (function(){window.BALI_TOUR_LONG_PACKAGES=window.BALI_TOUR_LONG_PACKAGES||{};window.BALI_TOUR_LONG_PACKAGES["6-hari-5-malam"]={
   "id": "6-hari-5-malam",
   "days": 6,
@@ -15,29 +15,29 @@
       "n": "01",
       "area": "Penjemputan bandara",
       "title": "Penjemputan bandara, Uluwatu, Tari Kecak dan Jimbaran",
-      "desc": "Penjemputan bandara, Uluwatu, Tari Kecak dan Jimbaran. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara, Uluwatu, Tari Kecak, Jimbaran sesuai kondisi perjalanan. Supir Muslim Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Perjalanan dimulai dengan penjemputan di Bandara Ngurah Rai dan pengantaran ke hotel atau langsung menuju kawasan Bali Selatan sesuai jam kedatangan. Nikmati panorama Pura Luhur Uluwatu di atas tebing Samudra Hindia, dilanjutkan pertunjukan Tari Kecak saat senja. Jika waktu kedatangan memungkinkan, hari ditutup dengan makan malam seafood di Pantai Jimbaran sebelum kembali ke hotel.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1400",
       "alt": "Penjemputan bandara, Uluwatu, Tari Kecak dan Jimbaran dalam paket wisata Bali 6 hari 5 malam",
       "schedule": [
         [
-          "Sesuai kedatangan",
-          "Penjemputan di Bandara Ngurah Rai. Waktu check-in atau memulai tur disesuaikan dengan jadwal penerbangan."
+          "Pagi hari",
+          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
         ],
         [
-          "09.00–12.00",
-          "Kunjungan destinasi utama sesuai urutan rute dan kondisi perjalanan."
+          "Pagi hari",
+          "Kunjungan ke Uluwatu; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "12.00–13.30",
-          "Istirahat dan makan siang di restoran setempat."
+          "Menjelang siang",
+          "Kunjungan ke Kecak; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "13.30–17.30",
-          "Melanjutkan kunjungan ke destinasi berikutnya sesuai itinerary."
+          "Siang hari",
+          "Kunjungan ke Jimbaran; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "Sore hari",
-          "Kembali ke hotel atau melanjutkan perjalanan ke kawasan menginap."
+          "Akhir perjalanan",
+          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
         ]
       ],
       "note": [
@@ -59,29 +59,33 @@
       "n": "02",
       "area": "Bedugul",
       "title": "Bedugul, Wanagiri, Handara Gate, Ulun Danu Beratan dan Tanah Lot",
-      "desc": "Bedugul, Wanagiri, Handara Gate, Ulun Danu Beratan dan Tanah Lot. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Wanagiri, Handara Gate, Ulun Danu Beratan, Tanah Lot sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Jelajahi dataran tinggi Bedugul dengan panorama Danau Buyan dan Tamblingan dari Wanagiri Hidden Hill. Perjalanan dilanjutkan ke Handara Gate dan Pura Ulun Danu Beratan yang berdiri di tepi danau. Setelah istirahat dan makan siang, kunjungan berlanjut ke Pura Tanah Lot untuk menikmati suasana pesisir dan panorama matahari terbenam.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ulun_Danu_Beratan_Temple.jpg?width=1400",
       "alt": "Bedugul, Wanagiri, Handara Gate, Ulun Danu Beratan dan Tanah Lot dalam paket wisata Bali 6 hari 5 malam",
       "schedule": [
         [
-          "08.00",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata hari ini."
+          "Pagi hari",
+          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
         ],
         [
-          "09.00–12.00",
-          "Kunjungan destinasi utama sesuai urutan rute dan kondisi perjalanan."
+          "Pagi hari",
+          "Kunjungan ke Bedugul; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "12.00–13.30",
-          "Istirahat dan makan siang di restoran setempat."
+          "Menjelang siang",
+          "Kunjungan ke Wanagiri; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "13.30–17.30",
-          "Melanjutkan kunjungan ke destinasi berikutnya sesuai itinerary."
+          "Siang hari",
+          "Kunjungan ke Handara; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
           "Sore hari",
-          "Kembali ke hotel atau melanjutkan perjalanan ke kawasan menginap."
+          "Kunjungan ke Ulun Danu; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+        ],
+        [
+          "Akhir perjalanan",
+          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
         ]
       ],
       "note": [
@@ -103,29 +107,21 @@
       "n": "03",
       "area": "Wisata sehari di Nusa Penida",
       "title": "Wisata sehari di Nusa Penida",
-      "desc": "Wisata sehari di Nusa Penida. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Kelingking Beach, Angel’s Billabong, Broken Beach, Crystal Bay sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Menyeberang dari Pelabuhan Sanur menuju Nusa Penida dengan fast boat. Jelajahi pesisir barat pulau, termasuk Angel’s Billabong dan Broken Beach dengan formasi karang alaminya, serta Kelingking Beach yang terkenal dengan bentuk tebing menyerupai T-Rex. Crystal Bay menjadi pilihan kunjungan pantai sebelum kembali ke Sanur sesuai jadwal kapal.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1400",
       "alt": "Wisata sehari di Nusa Penida dalam paket wisata Bali 6 hari 5 malam",
       "schedule": [
         [
-          "08.00",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata hari ini."
+          "Pagi hari",
+          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
         ],
         [
-          "09.00–12.00",
-          "Kunjungan destinasi utama sesuai urutan rute dan kondisi perjalanan."
+          "Pagi hari",
+          "Kunjungan ke Nusa Penida; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "12.00–13.30",
-          "Istirahat dan makan siang di restoran setempat."
-        ],
-        [
-          "13.30–17.30",
-          "Melanjutkan kunjungan ke destinasi berikutnya sesuai itinerary."
-        ],
-        [
-          "Sore hari",
-          "Kembali ke hotel atau melanjutkan perjalanan ke kawasan menginap."
+          "Akhir perjalanan",
+          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
         ]
       ],
       "note": [
@@ -147,29 +143,33 @@
       "n": "04",
       "area": "Ubud",
       "title": "Ubud, Barong, Kintamani dan Tegallalang",
-      "desc": "Ubud, Barong, Kintamani dan Tegallalang. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Tari Barong, Monkey Forest, Kintamani, Tegallalang, Tirta Empul sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Kenali sisi budaya dan alam Ubud melalui pertunjukan Tari Barong, kunjungan ke Monkey Forest, serta suasana pasar seni dan desa kerajinan. Rute dapat mencakup Desa Celuk yang dikenal dengan kerajinan perak dan Air Terjun Tegenungan. Urutan kunjungan disesuaikan dengan waktu pertunjukan serta kondisi perjalanan.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1400",
       "alt": "Ubud, Barong, Kintamani dan Tegallalang dalam paket wisata Bali 6 hari 5 malam",
       "schedule": [
         [
-          "08.00",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata hari ini."
+          "Pagi hari",
+          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
         ],
         [
-          "09.00–12.00",
-          "Kunjungan destinasi utama sesuai urutan rute dan kondisi perjalanan."
+          "Pagi hari",
+          "Kunjungan ke Ubud; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "12.00–13.30",
-          "Istirahat dan makan siang di restoran setempat."
+          "Menjelang siang",
+          "Kunjungan ke Barong; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "13.30–17.30",
-          "Melanjutkan kunjungan ke destinasi berikutnya sesuai itinerary."
+          "Siang hari",
+          "Kunjungan ke Kintamani; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
           "Sore hari",
-          "Kembali ke hotel atau melanjutkan perjalanan ke kawasan menginap."
+          "Kunjungan ke Tegallalang; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+        ],
+        [
+          "Akhir perjalanan",
+          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
         ]
       ],
       "note": [
@@ -191,29 +191,25 @@
       "n": "05",
       "area": "Gate of Heaven",
       "title": "Gate of Heaven, Tirta Gangga, Taman Ujung dan pantai Bali Timur",
-      "desc": "Gate of Heaven, Tirta Gangga, Taman Ujung dan pantai Bali Timur. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Pura Lempuyang, Tirta Gangga, Taman Ujung, Pantai pasir putih sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Jelajahi Bali Timur dengan kunjungan ke Pura Lempuyang yang dikenal melalui gerbang ikonik Gate of Heaven. Perjalanan dapat dilanjutkan ke taman air kerajaan Tirta Gangga dan Taman Ujung, lalu beristirahat di kawasan pantai seperti Virgin Beach. Waktu kunjungan mengikuti kondisi lalu lintas, antrean, dan jam operasional.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1400",
       "alt": "Gate of Heaven, Tirta Gangga, Taman Ujung dan pantai Bali Timur dalam paket wisata Bali 6 hari 5 malam",
       "schedule": [
         [
-          "08.00",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata hari ini."
+          "Pagi hari",
+          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
         ],
         [
-          "09.00–12.00",
-          "Kunjungan destinasi utama sesuai urutan rute dan kondisi perjalanan."
+          "Pagi hari",
+          "Kunjungan ke Tirta Gangga; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "12.00–13.30",
-          "Istirahat dan makan siang di restoran setempat."
+          "Menjelang siang",
+          "Kunjungan ke Taman Ujung; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
         ],
         [
-          "13.30–17.30",
-          "Melanjutkan kunjungan ke destinasi berikutnya sesuai itinerary."
-        ],
-        [
-          "Sore hari",
-          "Kembali ke hotel atau melanjutkan perjalanan ke kawasan menginap."
+          "Akhir perjalanan",
+          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
         ]
       ],
       "note": [
@@ -235,7 +231,7 @@
       "n": "06",
       "area": "Waktu bebas",
       "title": "Waktu bebas, check-out dan transfer bandara",
-      "desc": "Waktu bebas, check-out dan transfer bandara. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Hotel, Bandara sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Hari ini disiapkan untuk kedatangan atau kepulangan. Tim akan menjemput di Bandara Ngurah Rai atau hotel sesuai jadwal penerbangan, membantu koordinasi bagasi, dan mengantar menuju akomodasi atau terminal keberangkatan. Waktu perjalanan dikonfirmasi berdasarkan jam penerbangan dan kondisi lalu lintas.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tirta_Gangga_Bali.jpg?width=1400",
       "alt": "Waktu bebas, check-out dan transfer bandara dalam paket wisata Bali 6 hari 5 malam",
       "schedule": [
