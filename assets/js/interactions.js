@@ -663,8 +663,8 @@
             if (container) container.innerHTML = renderCheckoutStepContent(step, grandTotal);
         }
 
-        function handleGlobalSearch(query) {
-            const dropdown = document.getElementById('searchResultsDropdown');
+        function handleGlobalSearch(query, targetId) {
+            const dropdown = document.getElementById(targetId || 'searchResultsDropdown');
             if (!dropdown) return;
             const term = String(query || '').trim().toLocaleLowerCase();
             if (!term) {
@@ -719,15 +719,22 @@
             ];
             const packageMatches = BALI_PACKAGES.filter(p => [p.title,p.location,p.categoryName,p.category,...(p.highlights||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(term)).slice(0,5);
             const destinationMatches = destinations.filter(d => (d.title+' '+d.location+' '+d.terms).toLocaleLowerCase().includes(term)).sort((a,b) => Number(String(b.key || '').startsWith('place:')) - Number(String(a.key || '').startsWith('place:'))).slice(0,5);
+            const blogMatches = (typeof BALI_BLOGS !== 'undefined' ? BALI_BLOGS : []).filter(b => (!b.publicationStatus || b.publicationStatus === 'PUBLISHED') && [b.title,b.category,b.destinationName,b.destinationDisplayName,b.location,b.snippet].filter(Boolean).join(' ').toLocaleLowerCase().includes(term)).slice(0,4);
+            const serviceMatches = [
+              {title:'Rental Mobil Bali',location:'Sewa mobil untuk perjalanan di Bali',terms:'rental mobil sewa mobil car rental rent car kendaraan mobil',url:'./sewa-mobil-bali.html'},
+              {title:'Private Transport Bali',location:'Kendaraan pribadi dengan supir',terms:'private transport transport supir driver charter mobil',url:'./private-tour-bali.html'}
+            ].filter(x => (x.title+' '+x.location+' '+x.terms).toLocaleLowerCase().includes(term));
             const results = [
                 ...packageMatches.map(p => ({title:p.title,location:p.location,image:p.heroImage,action:`navigateTo('detail','${String(p.id).replace(/[^a-zA-Z0-9_-]/g,'')}'); closeHeaderSearch();`})),
+                ...blogMatches.map(b => ({title:b.title,location:'Artikel · '+(b.category||'Blog Bali Trans'),image:b.image||'',action:`navigateTo('blog-read','${String(b.id).replace(/[^a-zA-Z0-9_-]/g,'')}'); closeHeaderSearch();`})),
+                ...serviceMatches.map(x => ({title:x.title,location:x.location,image:'',action:`window.location.href='${x.url}'`})),
                 ...destinationMatches.map(d => ({title:d.title,location:d.location,image:'',action:d.articleId ? `navigateTo('blog-read','${d.articleId}'); closeHeaderSearch();` : `navigateTo('discovery','${d.key}'); closeHeaderSearch();`}))
-            ].slice(0,8);
+            ].slice(0,10);
             dropdown.classList.remove('hidden');
             if (results.length) {
                 dropdown.innerHTML = results.map(item => `<button type="button" onclick="${item.action}" class="w-full text-left p-2.5 hover:bg-slate-50 rounded-xl cursor-pointer flex items-center gap-3">${item.image ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy" class="w-10 h-10 object-cover rounded-lg">` : '<span class="w-10 h-10 shrink-0 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></span>'}<span class="min-w-0"><span class="block text-xs font-extrabold text-slate-900 line-clamp-1">${escapeHtml(item.title)}</span><span class="block text-[10px] text-slate-500">${escapeHtml(item.location)}</span></span></button>`).join('');
             } else {
-                dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">No destinations or experiences found for “${escapeHtml(term)}”</div>`;
+                dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Belum ada hasil untuk “${escapeHtml(term)}”. Coba kata kunci lain.</div>`;
             }
         }
 
