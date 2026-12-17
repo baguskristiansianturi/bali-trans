@@ -1,7 +1,7 @@
 # Standar Editorial, SEO, dan Desain Blog Bali Trans
 
 **Status: PEDOMAN UTAMA — berlaku untuk seluruh artikel dan halaman editorial**  
-**Versi:** 1.5 · **Pembaruan:** 17 Desember 2026
+**Versi:** 1.6 · **Pembaruan:** 17 Desember 2026
 
 Dokumen ini adalah sumber aturan utama. Sebelum membuat atau mengubah artikel, baca dokumen ini dan periksa contoh visual di `/blog/pustaka-blok/`. Jika ada perubahan yang disetujui kemudian, perbarui dokumen ini; versi terbaru yang tersimpan menjadi acuan.
 
@@ -94,10 +94,14 @@ Tidak semua artikel harus memakai semua elemen. Jangan menambahkan elemen yang t
 
 ## 7. Gambar dan media
 
-- Gambar konten harus responsif: `width:100%; height:auto` atau rasio yang ditentukan dengan `object-fit:cover`.
-- Semua gambar informatif wajib memiliki alt text spesifik yang menjelaskan isi gambar; jangan gunakan alt generik.
-- Gunakan caption hanya jika memberi konteks tambahan.
-- Beri ukuran/rasio agar layout stabil saat gambar dimuat; gunakan lazy loading untuk gambar di bawah lipatan.
+- Semua foto publik wajib disimpan sebagai aset lokal di `blog/assets/images/`; jangan hotlink dari Wikimedia, Unsplash, CDN, atau layanan render gambar eksternal.
+- Utamakan AVIF/WebP dengan varian ukuran yang benar-benar dipakai (misalnya 640, 960, 1600 px) serta `srcset`/`sizes`; jangan mengirim gambar desktop berukuran besar ke ponsel.
+- Optimalkan ukuran file tanpa mengorbankan detail dan ketajaman. Target awal: cover sekitar 250 KB atau kurang; inline/kartu sekitar 160 KB atau kurang. Jangan mengejar angka dengan kompresi yang membuat gambar pecah.
+- Jika foto belum tersedia, gunakan `blog/assets/images/editorial-image-placeholder.svg` di dalam `<figure>`. Pertahankan slot, rasio, dimensi, alt yang menjelaskan foto yang direncanakan, dan caption yang relevan. Jangan menghilangkan area gambar atau memakai foto acak.
+- Cover wajib memiliki `width`, `height`, `fetchpriority="high"`, `decoding="async"`, dan tidak memakai `loading="lazy"`. Gambar bawah lipatan wajib memiliki dimensi dan memakai `loading="lazy"` serta `decoding="async"` bila sesuai.
+- Gunakan `sizes` yang sesuai dengan lebar kolom. Dimensi intrinsik atau rasio CSS harus mencegah layout shift (CLS).
+- Alt text menjelaskan foto secara spesifik. Saat placeholder digunakan, jelaskan bahwa area foto belum tersedia tanpa keyword stuffing.
+- `og:image`, `twitter:image`, dan JSON-LD harus memakai URL absolut aset lokal yang sama dengan cover; ganti placeholder dengan foto lokal saat aset final tersedia.
 - Jangan biarkan gambar, tabel, atau media menyebabkan halaman melebar secara horizontal.
 
 ## 8. Aturan komponen / blok
@@ -123,6 +127,9 @@ Jangan menyalin gaya blok secara terpisah ke setiap artikel. Gunakan class dan s
 - Overflow horizontal hanya boleh terjadi pada pembungkus tabel atau galeri yang memang dirancang untuk digeser.
 - Galeri horizontal menggunakan `overflow-x:auto`, `overscroll-behavior-x:contain`, dan scroll-snap.
 - Hindari dependensi JavaScript besar untuk interaksi sederhana.
+- Jangan memuat font dari Google Fonts/CDN pada artikel; gunakan system font stack agar teks langsung tampil tanpa menunggu font eksternal.
+- Kurangi request eksternal yang tidak diperlukan dan pastikan CSS/JS artikel hanya dimuat satu kali.
+- Audit ukuran aset, sumber lokal, rasio, atribut loading, dan font eksternal. Ukur LCP, CLS, dan INP pada halaman live bila alat pengukuran tersedia; audit HTML saja bukan bukti Core Web Vitals.
 - Pastikan kontrol memiliki target sentuh yang memadai dan tautan anchor tidak tertutup header.
 - Hindari duplikasi CSS/JS dan penambahan patch yang saling bertentangan. Rapikan aturan sumber saat melakukan perubahan.
 
