@@ -76,5 +76,16 @@
             ]
         };
 
-        // Legacy SPA blog records removed. Public articles are served from /blog/ using the canonical LDP template.
-        const BALI_BLOGS = [];
+        // Public editorial catalogue: canonical standalone LDP URLs only.
+        const BALI_BLOGS = [
+            {
+                id: 'pantai-kuta-bali',
+                title: 'Pantai Kuta Bali: Informasi Wisata, Aktivitas, dan Tips Berkunjung',
+                category: 'Pantai',
+                date: 'Destinasi · Pantai',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Sunset_in_Kuta.jpg',
+                url: '/bali-trans/blog/pantai-kuta-bali/',
+                publicationStatus: 'PUBLISHED',
+                keywords: 'pantai kuta pantaikuta kuta beach sunset surfing bali wisata destinasi'
+            }
+        ];
