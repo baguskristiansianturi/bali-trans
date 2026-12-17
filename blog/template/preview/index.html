@@ -21,7 +21,7 @@
     dateModified, author, publisher, mainEntityOfPage, inLanguage) serta BreadcrumbList yang
     identik dengan breadcrumb visual. Data harus cocok dengan konten yang benar-benar terlihat.
     Cover: setelah H1/deck, URL publik, alt deskriptif, width/height asli, fetchpriority=high,
-    decoding=async, tanpa loading=lazy. Gambar bawah lipatan: alt/dimensi asli dan lazy/async bila sesuai.
+    decoding=async, tanpa loading=lazy. Semua foto disimpan lokal di blog/assets/images/; jika belum tersedia, gunakan editorial-image-placeholder.svg dengan rasio dan dimensi tetap. Gambar bawah lipatan: alt/dimensi asli, sizes, dan lazy/async bila sesuai.
     Struktur komponen utama: breadcrumb → editorial header → cover → layout (TOC + body/lead)
     → section isi → ending → kategori → share → byline → related.
     Blok isi (quote, itinerary, checklist, tabel, FAQ) hanya dipakai bila relevan.
@@ -54,7 +54,7 @@
 
       <!-- STRUKTUR SEO GAMBAR: cover relevan, setelah H1/deck; alt deskriptif; dimensi asli; eager/high priority. -->
       <figure class="bt-editorial-cover">
-        <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Area foto utama artikel Bali; foto belum tersedia" width="1600" height="820" fetchpriority="high" decoding="async">
+        <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Area foto utama artikel Bali; foto belum tersedia" width="1600" height="820" fetchpriority="high" decoding="async" sizes="(max-width: 680px) calc(100vw - 32px), 1040px">
         <figcaption>Keindahan Bali dapat dinikmati dengan perjalanan yang direncanakan sesuai kebutuhan.</figcaption>
       </figure>
 
@@ -90,7 +90,7 @@
             <p>Ubud dapat dipertimbangkan jika Anda ingin lebih dekat dengan alam, persawahan, seni, dan budaya. Untuk perjalanan singkat, memilih satu kawasan sebagai titik menginap biasanya lebih praktis daripada berpindah hotel setiap malam.</p>
             <!-- STRUKTUR SEO GAMBAR: letakkan dalam section relevan, dekat paragraf yang memberi konteks. -->
             <figure class="bt-editorial-inline-image">
-              <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Area foto pendukung artikel Bali; foto belum tersedia" width="1200" height="675" loading="lazy" decoding="async">
+              <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Area foto pendukung artikel Bali; foto belum tersedia" width="1200" height="675" loading="lazy" decoding="async" sizes="(max-width: 680px) calc(100vw - 32px), 720px">
               <figcaption>Suasana pedesaan dan persawahan menjadi salah satu daya tarik kawasan Ubud.</figcaption>
             </figure>
             <p>Periksa lokasi penginapan melalui peta sebelum memesan. Hotel yang berada dalam kawasan yang sama belum tentu memiliki akses jalan dan waktu tempuh yang serupa.</p>
@@ -195,7 +195,7 @@
           </div>
           <div class="bt-related-list">
             <a class="bt-related-card" href="blog/?kategori=tips#cerita-terbaru">
-              <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Area foto pendukung perjalanan di Bali; foto belum tersedia" loading="lazy" width="640" height="420">
+              <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Area foto pendukung perjalanan di Bali; foto belum tersedia" loading="lazy" decoding="async" sizes="(max-width: 680px) calc(100vw - 48px), 190px" width="640" height="420">
               <span class="bt-related-copy">
                 <strong>Waktu terbaik untuk menjelajahi berbagai sisi Bali</strong>
                 <span>Kenali suasana tiap musim dan pilih waktu yang sesuai dengan rencana Anda.</span>
