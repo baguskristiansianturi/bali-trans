@@ -24,7 +24,7 @@ function renderFourDayPackageView(dataOverride) {
     root.querySelector('#bt4-hotel-switch-label').textContent=hasHotel?'Dengan hotel':'Tanpa hotel';
     book.href=bookingUrl(per,count,hasHotel?hotel.options[hotel.selectedIndex].text:'Tanpa hotel',vehicle);
   };
-  const placeCard = p => {const src=String(p[3]||'');const image=src.startsWith('http')?src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+src+'?width=900';const body='<img src="'+image+'" alt="'+p[1]+'" loading="lazy" onerror="this.onerror=null;this.src=\''+heroImage+'\'"><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p>'+(p[4]?'<span class="bt4p-place-link">Lihat destinasi <i class="fas fa-arrow-right"></i></span>':'')+'</div>';return p[4]?'<a class="bt4p-place" href="'+p[4]+'">'+body+'</a>':'<article class="bt4p-place">'+body+'</article>';};
+  const placeCard = p => {const src=String(p[3]||'');const image=src.startsWith('http')?src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+src+'?width=900';const body='<img src="'+image+'" alt="'+p[1]+'" loading="lazy" onerror="this.onerror=null;this.src=\''+heroImage+'\'"><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p>'+'<span class="bt4p-place-link">Lihat destinasi <i class="fas fa-arrow-right"></i></span>'+'</div>';return p[4]?'<a class="bt4p-place" href="'+p[4]+'">'+body+'</a>':'<article class="bt4p-place">'+body+'</article>';};
   const dayMarkup=days.map(d=>{
     const dayPlaces=places.filter(p=>p[0].startsWith('HARI '+Number(d.n)));
     return `
