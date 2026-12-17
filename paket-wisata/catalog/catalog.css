@@ -27,3 +27,8 @@
  .btpw-card-body{padding:16px}
  .btpw-card-description{min-height:0}
 }
+
+/* Harga awal paket agar pengunjung dapat membandingkan pilihan sejak katalog. */
+.btpw-card-price-label{margin:12px 0 2px;color:#84929a;font-size:12px}
+.btpw-card-price{display:block;margin:0 0 8px;color:#173b4b;font-size:21px;font-weight:650;line-height:1.25}
+.btpw-card-price small{font-size:12px;font-weight:500;color:#71818b}
