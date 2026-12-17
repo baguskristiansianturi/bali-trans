@@ -1,20 +1,46 @@
 # Paket Wisata Bali
 
-Modul ini menjadi batas isolasi untuk seluruh halaman Paket Wisata Bali.
+Folder ini adalah ruang kerja terisolasi untuk katalog dan seluruh halaman detail Paket Wisata Bali. Pengembangan di sini tidak boleh mengubah tampilan homepage, rental mobil, atau layanan lain.
 
-## Struktur
+## Struktur tetap
 
-- `template/template.js`: renderer/layout utama. Perubahan desain dan perilaku tampilan dilakukan di sini satu kali.
-- `template/template.css`: seluruh style khusus halaman paket wisata; tidak dicampur dengan CSS halaman rental, homepage, atau modul lain.
-- `packages/4-hari-3-malam/package.js`: data paket 4 hari 3 malam (destinasi, jadwal, catatan, tarif).
-- `packages/3-hari-2-malam/` sampai `packages/10-hari-9-malam/`: folder data mandiri untuk paket berikutnya.
+```
+paket-wisata/
+├── template/                 # Template landing page detail semua durasi
+│   ├── template.js           # Struktur dan interaksi halaman detail
+│   ├── template.css          # Seluruh gaya khusus halaman detail
+│   └── three-day-page.js     # Adapter halaman 3 Hari 2 Malam saat ini
+├── catalog/                  # Katalog semua paket yang sudah siap tayang
+│   ├── catalog.js             # Daftar paket terbit dan pembentuk kartu katalog
+│   └── catalog.css            # Gaya khusus katalog
+└── packages/                 # Daftar/folder halaman per durasi
+    ├── 3-hari-2-malam/
+    ├── 4-hari-3-malam/
+    ├── 5-hari-4-malam/
+    ├── 6-hari-5-malam/
+    ├── 7-hari-6-malam/
+    ├── 8-hari-7-malam/
+    ├── 9-hari-8-malam/
+    └── 10-hari-9-malam/
+```
 
-## Aturan pengembangan
+## Fungsi setiap bagian
 
-1. Template adalah sumber tunggal untuk layout dan komponen visual seluruh paket.
-2. File dalam `packages/<durasi>/` hanya menyimpan data/konfigurasi paket, bukan salinan CSS/layout.
-3. Mengubah data satu paket tidak boleh mengubah paket lain.
-4. Mengubah template berlaku ke semua paket yang memakai renderer tersebut.
-5. Semua aset dan style khusus paket berada di dalam folder ini; jangan menambahkan aturan paket ke stylesheet global.
+1. **Template landing page** — pusat pengembangan layout, komponen, responsivitas, dan interaksi halaman detail. Perbaikan desain dilakukan satu kali di folder `template/`, lalu diterapkan ke halaman paket yang menggunakan template ini.
+2. **Katalog paket** — halaman publik `paket-wisata-bali.html`. Kartu paket dibentuk dari daftar terbit di `catalog/catalog.js`; hanya paket yang sudah memiliki konten dan siap dipublikasikan yang dimasukkan ke daftar tersebut.
+3. **Daftar halaman paket** — setiap durasi memiliki folder mandiri di `packages/`. Konten, itinerary, destinasi, catatan, harga, fasilitas, dan pengaturan pemesanan disimpan di folder durasi masing-masing.
 
-Saat ini paket 4 hari 3 malam sudah dipisahkan menjadi data dan renderer. Paket durasi lain ditambahkan sebagai konfigurasi data yang menggunakan template yang sama.
+## Aturan kerja
+
+- Jangan menyalin template atau CSS ke folder paket.
+- Konten satu durasi hanya boleh diedit di folder durasi itu.
+- Perubahan desain bersama dilakukan di `template/`, bukan di file paket.
+- Paket baru dibuat di folder durasinya, diuji, lalu didaftarkan di `catalog/catalog.js` agar tampil di katalog publik.
+- Folder 5–10 hari sudah disiapkan sebagai ruang kerja; jangan tampilkan sebagai paket tersedia sebelum konten detailnya selesai.
+- Semua perubahan harus tetap berada dalam modul ini kecuali perubahan rute atau pemanggilan yang memang diperlukan.
+
+## Status saat ini
+
+- 3 Hari 2 Malam: data paket tersedia.
+- 4 Hari 3 Malam: data paket tersedia.
+- 5 Hari 4 Malam sampai 10 Hari 9 Malam: folder kerja tersedia, konten paket belum disiapkan.
