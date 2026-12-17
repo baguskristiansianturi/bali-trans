@@ -699,3 +699,98 @@ body.bt-article-page .bt-editorial-header{
   .bt-editorial-category-footer{margin:21px 0 17px}
   .bt-article-discovery .bt-related-view-all{margin-top:16px;font-size:11px}
 }
+
+
+/* Refined, interactive table of contents. */
+.bt-editorial-toc{
+  padding:17px 16px 13px;
+  border:1px solid #e6efeb;
+  border-radius:8px;
+  background:linear-gradient(145deg,#f7fcfa 0%,#eef7f3 100%);
+  box-shadow:0 5px 18px rgba(42,75,62,.055);
+}
+.bt-editorial-toc>p{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 12px;
+  padding:0 0 12px;
+  border-bottom:1px solid #deebe4;
+  color:#476b5b;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.8px;
+}
+.bt-editorial-toc>p svg{
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+}
+.bt-editorial-toc a{
+  position:relative;
+  display:block;
+  margin:1px 0;
+  padding:9px 10px;
+  border:0;
+  border-radius:5px;
+  color:#526b60;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.5;
+  transition:background .18s ease,color .18s ease;
+  scroll-margin-top:80px;
+}
+.bt-editorial-toc a:hover,
+.bt-editorial-toc a:focus-visible{
+  outline:none;
+  background:#e2f0e9;
+  color:#294f3e;
+}
+.bt-editorial-toc a[aria-current="location"]{
+  background:#dfefe6;
+  color:#28543f;
+  font-weight:650;
+}
+.bt-editorial-toc a[aria-current="location"]::before{
+  position:absolute;
+  top:9px;
+  bottom:9px;
+  left:0;
+  width:3px;
+  border-radius:3px;
+  background:#6e9a80;
+  content:"";
+}
+html:has(.bt-editorial-toc){scroll-behavior:smooth}
+@media(max-width:680px){
+  .bt-editorial-toc{
+    column-gap:10px;
+    padding:15px 13px 12px;
+    border-radius:7px;
+    background:linear-gradient(145deg,#f8fcfa 0%,#edf6f1 100%);
+  }
+  .bt-editorial-toc>p{
+    gap:8px;
+    margin-bottom:9px;
+    padding-bottom:10px;
+    font-size:10px;
+  }
+  .bt-editorial-toc>p svg{width:16px;height:16px;flex-basis:16px}
+  .bt-editorial-toc a{
+    padding:8px 8px;
+    font-size:12px;
+    line-height:1.45;
+  }
+  .bt-editorial-toc a[aria-current="location"]::before{
+    top:8px;
+    bottom:8px;
+  }
+}
+@media(max-width:380px){
+  .bt-editorial-toc{column-gap:8px;padding-inline:10px}
+  .bt-editorial-toc a{padding-inline:7px;font-size:11px}
+}
