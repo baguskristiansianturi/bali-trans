@@ -33,4 +33,19 @@ try{
   console.log('PASS 4D3N mobile '+width+'px; pricing toggle, hotel dropdown, direct booking, 12 notes and hourly itinerary');
   await page.close();
  }
+ const page=await browser.newPage({viewport:{width:390,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:4173/?page=package-3-hari-2-malam',{waitUntil:'domcontentloaded'});
+ await page.waitForSelector('.bt4p #cara-pesan',{timeout:20000});
+ await page.waitForTimeout(250);
+ const title=(await page.locator('.bt4p-hero h1').innerText()).replace(/\\s+/g,' ').trim();
+ if(title!=='Paket Wisata Bali 3 Hari 2 Malam')throw Error('Unexpected 3D2N hero title: '+title);
+ if(await page.locator('.bt4p-day').count()!==3)throw Error('3D2N must render exactly three itinerary days');
+ if(await page.locator('.bt4p-day-nav [data-day="4"]').count()!==0)throw Error('3D2N navigation must not show day four');
+ if(await page.locator('.bt4p-place').count()!==8)throw Error('3D2N should show eight destination cards');
+ if(!(await page.locator('.bt4p').innerText()).includes('Tirta Empul')||!(await page.locator('.bt4p').innerText()).includes('Tanah Lot'))throw Error('3D2N destinations are incomplete');
+ if(!(await page.locator('#harga').innerText()).includes('Minta penawaran harga'))throw Error('3D2N price inquiry CTA missing');
+ if(errors.length)throw Error('3D2N JS errors: '+errors.join('; '));
+ console.log('PASS 3D2N mobile 390px; shared template, three itinerary days, eight destinations and quote CTA');
+ await page.close();
 }finally{await browser.close();server.close();}
