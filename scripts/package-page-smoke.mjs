@@ -60,7 +60,7 @@ try{
   if(await page.locator('.bt4p-long').count()!==0)throw Error(days+'D page still uses a separate long-stay layout');
   const count=await root.locator('.bt4p-day').count();
   if(count!==days)throw Error(days+'D page should render '+days+' days, got '+count);
-  const title=(await root.locator('.bt4p-hero h1').innerText()).replace(/\\s+/g,' ').trim();
+  const title=(await root.locator('.bt4p-hero h1').innerText()).replace(/\s+/g,' ').trim();
   if(title!=='Paket Wisata Bali '+days+' Hari '+nights+' Malam')throw Error('Unexpected '+days+'D title: '+title);
   const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   if(dims.scroll>dims.viewport+2)throw Error(days+'D mobile overflow: '+JSON.stringify(dims));
