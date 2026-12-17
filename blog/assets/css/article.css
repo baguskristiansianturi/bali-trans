@@ -667,3 +667,7 @@ body.bt-article-page .bt-editorial-header{
 @media(max-width:680px){
   .bt-editorial-category-link{margin-top:13px;padding:7px 10px;font-size:10px}
 }
+
+
+/* Give itinerary subheadings a clearer weight than their descriptions. */
+.bt-editorial-itinerary h3{font-weight:700}
