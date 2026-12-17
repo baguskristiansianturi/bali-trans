@@ -835,7 +835,7 @@
             const requestedTour = query.get('tour');
             if (requestedTour === 'lovina-dolphin-tour') return { view: 'detail', params: requestedTour };
             const view = query.get('page') || 'home';
-            const supportedViews = ['home','about','contact','help','help-topic','terms','privacy','partners','service-info','account','packages','package-3-hari-2-malam','package-4-hari-3-malam','destinations','discovery','detail','blog','blog-read','cart','checkout','image-credits','not-found'];
+            const supportedViews = ['home','about','contact','help','help-topic','terms','privacy','partners','service-info','account','packages','package-3-hari-2-malam','package-4-hari-3-malam','package-5-hari-4-malam','package-6-hari-5-malam','package-7-hari-6-malam','package-8-hari-7-malam','package-9-hari-8-malam','package-10-hari-9-malam','destinations','discovery','detail','blog','blog-read','cart','checkout','image-credits','not-found'];
             return {
                 view: supportedViews.includes(view) ? view : 'not-found',
                 params: query.get('item') || (view === 'discovery' ? 'region:south' : null)
