@@ -485,7 +485,7 @@
       ]
     },
     {
-      "n": "05",
+      "n": "08",
       "area": "Bali Timur",
       "title": "Gate of Heaven, Tirta Gangga, Taman Ujung dan Virgin Beach",
       "desc": "Jelajahi pesona Bali Timur dengan mengunjungi Pura Lempuyang yang dikenal melalui gerbang Gate of Heaven. Lanjutkan perjalanan ke taman air Tirta Gangga dan Taman Ujung, dua peninggalan kerajaan dengan kolam, taman, dan arsitektur khas. Jika waktu dan kondisi perjalanan memungkinkan, nikmati suasana pesisir Virgin Beach sebelum kembali ke hotel.",
