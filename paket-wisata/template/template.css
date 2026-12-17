@@ -289,3 +289,35 @@
 .bt4p-long .bt4p-long-stop-time{display:block;margin-bottom:9px;color:#287d91;font-size:12px;font-weight:650}
 .bt4p-long .bt4p-long-stop p{margin:0;color:#687987;font-size:13px;line-height:1.65}
 @media(min-width:761px){.bt4p-long .bt4p-long-stop{flex-basis:260px}}
+
+
+/* Navigasi hari konsisten: semua durasi memakai tab horizontal yang dapat digeser. */
+.bt4p .bt4p-day-nav{
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.bt4p .bt4p-day-nav::-webkit-scrollbar{display:none}
+.bt4p .bt4p-day-nav a{
+  flex:0 0 auto;
+  min-width:78px;
+  scroll-snap-align:center;
+}
+.bt4p .bt4p-subnav{
+  display:flex;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:640px){
+  .bt4p .bt4p-day-nav{min-height:48px;gap:5px}
+  .bt4p .bt4p-day-nav a{min-width:76px;padding:0 12px}
+}
