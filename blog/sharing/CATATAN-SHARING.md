@@ -4,24 +4,49 @@ Folder ini khusus untuk sharing yang berkaitan dengan pekerjaan blog. Sharing un
 
 ## Fungsi dan alur
 
-Sharing adalah tahap awal dan ruang percakapan aktif. Di sinilah arahan, ide, pertanyaan, analisis, koreksi, dan penemuan dibahas. Hasil sharing yang berguna kemudian disaring dan dipindahkan ke New Project.
+Sharing adalah tahap awal dan ruang percakapan aktif. Di sinilah arahan, ide, pertanyaan, analisis, koreksi, riset, dan penemuan dibahas. Hasil sharing yang berguna kemudian disaring dan dipindahkan ke New Project.
 
 **Sharing menampung proses diskusi; New Project menampung hasil olahan diskusi menjadi bahan dan struktur artikel.** Keduanya saling terkait, tetapi bukan tempat penyimpanan permanen.
 
 ## Aturan pemakaian
 
-1. Mulai pekerjaan artikel dengan sharing: pahami tujuan, bahas ide, lakukan riset, uji temuan, dan diskusikan kemungkinan sudut pandang.
+1. Mulai pekerjaan artikel dengan sharing: pahami tujuan, bahas ide, pertanyaan, target pembaca, strategi kata kunci, riset, dan kemungkinan sudut pandang.
 2. Catat konteks penting, arahan, penemuan, sumber, koreksi, keputusan, serta hal yang masih terbuka di dokumen ini.
-3. Pindahkan setiap hasil sharing yang relevan ke `../new-project/PROYEK-AKTIF.md`. Jangan sekadar menyalin percakapan mentah; olah menjadi insight, fakta terverifikasi, pertanyaan, ide bagian, atau bahan kerangka.
-4. New Project dikembangkan bertahap: bahan sharing dan riset → gagasan utama → kerangka → naskah → evaluasi dan revisi → naskah final.
-5. Jangan menganggap diskusi atau kerangka sebagai persetujuan untuk menerbitkan artikel.
+3. Pindahkan setiap hasil sharing yang relevan ke `../new-project/PROYEK-AKTIF.md`. Jangan sekadar menyalin percakapan mentah; olah menjadi insight, fakta terverifikasi, pertanyaan, strategi, ide bagian, atau bahan kerangka.
+4. New Project dikembangkan bertahap mengikuti delapan tahap kerja di bawah.
+5. Jangan menganggap diskusi, riset, atau kerangka sebagai persetujuan untuk menerbitkan artikel.
 6. Artikel hanya di-upload setelah naskah final dievaluasi dan disetujui pengguna.
-7. Setelah artikel selesai di-upload dan hasil publikasinya diverifikasi, kosongkan catatan sharing dan New Project agar siap dipakai untuk artikel berikutnya.
+7. Setelah artikel selesai di-upload dan hasil publikasinya diverifikasi, kosongkan catatan aktif Sharing dan New Project. Pertahankan panduan serta template generiknya.
+
+## Delapan tahap alur kerja artikel
+
+1. **Sharing dan eksplorasi** — diskusi arahan, tujuan, target pasar/pembaca, strategi kata kunci, pertanyaan, riset Google/SERP, temuan, dan kemungkinan sudut editorial.
+2. **Pengolahan bahan** — saring hasil sharing dan riset ke New Project sebagai fakta terverifikasi, insight, kebutuhan pembaca, peluang, sumber, dan bahan tulisan. Jangan memindahkan percakapan mentah tanpa diolah.
+3. **Penyusunan kerangka** — tetapkan gagasan utama, maksud pencarian, janji/nilai bagi pembaca, urutan cerita, subjudul, serta penempatan informasi.
+4. **Pengembangan naskah** — kembangkan kerangka menjadi artikel utuh dengan alur dan kedalaman yang jelas.
+5. **Evaluasi dan revisi** — periksa kekuatan ide, kebaruan, kedalaman, akurasi, sumber, alur, repetisi, manfaat pembaca, bahasa, strategi kata kunci, dan SEO; revisi sampai matang.
+6. **Finalisasi** — tampilkan naskah final di chat untuk diperiksa dan memperoleh persetujuan pengguna. Belum ada persetujuan berarti belum boleh publikasi.
+7. **Publikasi** — setelah disetujui, terapkan naskah ke halaman artikel dengan menyalin struktur master LDP secara utuh dan mengikuti semua aturan blog.
+8. **Verifikasi dan reset ruang kerja** — periksa hasil deploy dan halaman publik. Setelah pekerjaan dinyatakan tuntas, kosongkan catatan proyek aktif di New Project dan catatan sharing aktif di dokumen ini. Pertahankan folder, panduan, aturan, dan template kosong; jangan menghapus artikel yang sudah diterbitkan.
+
+## Instruksi kesinambungan untuk chat baru
+
+Jika pengguna meminta melanjutkan pekerjaan blog di folder New Project, chat baru wajib:
+
+1. Membuka dan membaca seluruh `blog/new-project/PROYEK-AKTIF.md` terlebih dahulu.
+2. Membuka dan membaca seluruh dokumen ini, `blog/sharing/CATATAN-SHARING.md`, untuk mengambil konteks diskusi sebelumnya.
+3. Membaca arahan, koreksi, riset, sumber, keputusan, hipotesis, pertanyaan terbuka, dan status terakhir; jangan hanya membaca judul atau ringkasan singkat.
+4. Melanjutkan dari tahap terakhir yang tercatat. Jangan memulai ulang, mengulang pertanyaan yang sudah dijawab, atau menganggap hipotesis sebagai keputusan final.
+5. Jika ada hasil sharing baru yang penting, tanyakan kepada pengguna apakah perlu dicatat dan rekomendasikan bagian yang memang layak dicatat. Setelah disetujui, catat dan olah hasilnya ke New Project.
+6. Jangan mengubah artikel publik atau master LDP sebelum ada instruksi dan persetujuan yang sesuai dari pengguna.
+
+Perintah singkat pengguna seperti **“Lanjutkan New Project di folder blog”** sudah cukup untuk memicu pembacaan kedua dokumen dan penyambungan konteks ini.
 
 ## Prinsip editorial blog
 
 - Artikel ditulis untuk manusia; SEO mendukung penemuan, bukan menggantikan kualitas bacaan.
-- Riset Google digunakan untuk memetakan kejenuhan, kebutuhan pembaca, dan peluang editorial. Jangan memparafrasekan artikel pesaing.
+- Riset Google/SERP digunakan untuk memetakan kejenuhan, kebutuhan pembaca, target pasar, maksud pencarian, kompetitor, dan peluang editorial. Jangan memparafrasekan artikel pesaing.
+- Strategi kata kunci harus mengikuti topik dan kebutuhan pembaca; hindari keyword stuffing.
 - Cari sudut pandang segar, gagasan utama kuat, alur yang hidup, dan alasan nyata untuk dibaca.
 - Hindari informasi generik yang basi jika tidak memberi nilai baru.
 - Jangan mengarang pengalaman, wawancara, pengamatan, atau data.
@@ -66,6 +91,7 @@ Isu abrasi/penanganan pesisir, kondisi pedestrian, cerita pelaku usaha surfing, 
 ### [Tanggal] — [Topik]
 - **Arahan pengguna:**
 - **Ide dan pertanyaan:**
+- **Target pembaca/pasar dan strategi kata kunci:**
 - **Riset/temuan dan sumber:**
 - **Koreksi atau evaluasi:**
 - **Keputusan sementara/final:**
