@@ -215,3 +215,21 @@
   .bt-editorial-itinerary p{font-size:14px}
   .bt-editorial-checklist li{font-size:15px}
 }
+
+
+/* Keep the article introduction and body paragraphs on one consistent type size. */
+.bt-editorial-body>p.bt-editorial-lead{
+  font-size:16px;
+  line-height:1.85;
+  font-weight:400;
+}
+@media(max-width:680px){
+  .bt-editorial-body>p.bt-editorial-lead{
+    font-size:16px;
+    line-height:1.85;
+    font-weight:400;
+  }
+}
+@media(max-width:380px){
+  .bt-editorial-body>p.bt-editorial-lead{font-size:15px;line-height:1.85}
+}
