@@ -1,0 +1,26 @@
+/* Isolated Blog Bali Trans route-test styles. All selectors are scoped. */
+.bt-blog{width:min(1080px,100%);margin:0 auto;padding:28px 16px 56px;color:#172b4d;font-family:Inter,system-ui,sans-serif}
+.bt-blog-route-check{padding:24px 0 20px}
+.bt-blog-eyebrow{margin:0 0 9px;color:#64748b;font-size:11px;font-weight:700;letter-spacing:.09em}
+.bt-blog h1{margin:0 0 12px;font-size:clamp(27px,6vw,40px);line-height:1.15;font-weight:650;letter-spacing:-.035em}
+.bt-blog h2{margin:0 0 14px;font-size:21px;font-weight:650}
+.bt-blog h3{margin:0 0 8px;font-size:18px;font-weight:650}
+.bt-blog p{color:#64748b;font-size:14px;line-height:1.7}
+.bt-blog-search{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:620px;margin-top:22px}
+.bt-blog-search label{grid-column:1/-1;color:#334155;font-size:12px;font-weight:600}
+.bt-blog-search input{min-width:0;min-height:46px;padding:0 13px;border:1px solid #dbe2ea;border-radius:10px;font:inherit}
+.bt-blog-search button{min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#172b4d;color:white;font:600 13px Inter,system-ui,sans-serif}
+.bt-blog-categories{display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px;scrollbar-width:none}
+.bt-blog-categories::-webkit-scrollbar{display:none}
+.bt-blog-categories a{flex:none;padding:9px 13px;border:1px solid #e2e8f0;border-radius:999px;color:#475569;text-decoration:none;font-size:12px}
+.bt-blog-categories a[aria-current="page"]{border-color:#172b4d;background:#172b4d;color:white}
+.bt-blog-articles{padding-top:16px}
+.bt-blog-route-note{margin:0 0 16px}
+.bt-blog-test-card{max-width:560px;padding:18px;border:1px solid #e2e8f0;border-radius:14px}
+.bt-blog-test-card p{margin:8px 0}
+.bt-blog-test-card h3 a,.bt-blog-breadcrumb a,.bt-blog-test-link{color:#31558d;text-decoration:none}
+.bt-blog-test-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:650}
+.bt-blog-empty{padding:14px;border-radius:10px;background:#f1f5f9}
+.bt-blog-breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;color:#64748b;font-size:12px}
+.bt-blog-article-test{min-height:48vh;padding-top:38px}
+@media(max-width:480px){.bt-blog{padding:20px 12px 40px}.bt-blog-route-check{padding-top:18px}.bt-blog-search button{padding-inline:14px}}
