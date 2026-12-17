@@ -6,7 +6,9 @@
 Modul blog terpisah. Tahap ini menyediakan route uji pada `/blog/` dan `/blog/contoh-artikel/` agar navigasi mobile dapat diperiksa sebelum desain final dibuat.
 
 - Homepage katalog sementara: `index.html`
-- Artikel uji: `contoh-artikel/index.html`
+- Artikel uji navigasi: `contoh-artikel/index.html`
+- Pratinjau template LDP: `template/preview/index.html` (khusus pengembangan, `noindex,nofollow,noarchive`)
+- Template LDP bersama: `assets/css/article.css`
 - CSS dan JS khusus blog: `assets/css/`, `assets/js/`
 - Shell global: menggunakan `assets/js/global-shell.js` dan `assets/css/global-shell.css`
 - Semua selector isi blog di-scope; tidak ada perubahan desain halaman layanan.
