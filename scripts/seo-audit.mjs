@@ -148,6 +148,27 @@ for (const file of htmlFiles) {
     for (const img of images) {
       if (!/\balt=["'][^"']*["']/i.test(img)) add('error', file, 'image-alt', 'Gambar tidak memiliki atribut alt.');
       if (!/\bwidth=["']\d+["']/i.test(img) || !/\bheight=["']\d+["']/i.test(img)) add('error', file, 'image-dimensions', 'Gambar harus memiliki width dan height asli.');
+      const imageSrc = attr(img, 'src');
+      if (!imageSrc || /^(?:https?:)?\/\//i.test(imageSrc)) {
+        add('error', file, 'image-not-local', 'Gambar artikel harus berasal dari aset lokal repository: ' + (imageSrc || '(src kosong)'));
+      } else {
+        try {
+          const resolvedImage = new URL(imageSrc, siteBase);
+          const prefix = siteBase.pathname.endsWith('/') ? siteBase.pathname : siteBase.pathname + '/';
+          const relativeImage = decodeURIComponent(resolvedImage.pathname.startsWith(prefix) ? resolvedImage.pathname.slice(prefix.length) : '');
+          const imagePath = path.join(root, relativeImage);
+          if (resolvedImage.origin !== siteBase.origin || !relativeImage || !fs.existsSync(imagePath)) {
+            add('error', file, 'missing-local-image', 'Aset gambar lokal tidak ditemukan: ' + imageSrc);
+          } else if (fs.statSync(imagePath).size > 250 * 1024) {
+            add('warning', file, 'large-image-asset', 'Aset gambar lebih dari 250 KB: ' + imageSrc);
+          }
+        } catch {
+          add('error', file, 'invalid-local-image', 'URL aset gambar tidak valid: ' + imageSrc);
+        }
+      }
+    }
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(source)) {
+      add('error', file, 'external-font', 'Artikel tidak boleh memuat font eksternal; gunakan system font stack.');
     }
     const cover = body.match(/<figure\b[^>]*class=["'][^"']*bt-editorial-cover[^"']*["'][^>]*>([\s\S]*?)<\/figure>/i)?.[1] || '';
     const coverImg = cover.match(/<img\b[^>]*>/i)?.[0] || '';
@@ -231,8 +252,8 @@ const lines = [
   '## Findings', '',
   ...(issues.length ? issues.map(issue => '- **' + issue.severity.toUpperCase() + ' / ' + issue.code + '** — ' + issue.file + ': ' + issue.message) : ['No findings.']), '',
   '## Scope and limitations', '',
-  'Automated checks cover source metadata, LDP component order, headings, IDs/TOC, images, JSON-LD, local references, and sitemap membership.',
-  'They do not verify Google rankings/indexing, live HTTP status of every external asset, factual accuracy, image licensing, originality, visual quality, Core Web Vitals, or Search Console state.',
+  'Automated checks cover source metadata, LDP component order, headings, IDs/TOC, local image assets and file sizes, external font dependencies, JSON-LD, local references, and sitemap membership.',
+  'They do not verify Google rankings/indexing, factual accuracy, image licensing, originality, visual quality, live Core Web Vitals (LCP/CLS/INP), or Search Console state.',
   'Noindex findings are informational for preview/internal pages and must remain excluded from the sitemap.', ''
 ];
 const report = lines.join('\n');
