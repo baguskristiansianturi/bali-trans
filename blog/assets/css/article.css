@@ -203,7 +203,8 @@
   .bt-editorial-body h2{font-size:24px;line-height:1.35}
   .bt-editorial-itinerary h3{font-size:16px}
   .bt-editorial-itinerary p{font-size:14px;line-height:1.75}
-  .bt-editorial-checklist li{font-size:15px;line-height:1.7}
+  .bt-editorial-checklist{margin-inline:8px}
+  .bt-editorial-checklist li{font-size:14px;line-height:1.7}
   .bt-article-byline-bottom .bt-author-label{font-size:10px;line-height:1.3}
   .bt-article-byline-bottom .bt-author-details strong{font-size:16px;font-weight:600;line-height:1.35}
   .bt-article-byline-bottom .bt-author-details time{font-size:10px;line-height:1.4}
@@ -213,7 +214,8 @@
   .bt-editorial-body > p.bt-editorial-lead{font-size:17px}
   .bt-editorial-body h2{font-size:22px}
   .bt-editorial-itinerary p{font-size:14px}
-  .bt-editorial-checklist li{font-size:15px}
+  .bt-editorial-checklist{margin-inline:8px}
+  .bt-editorial-checklist li{font-size:14px}
 }
 
 
