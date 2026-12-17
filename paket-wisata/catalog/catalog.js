@@ -5,7 +5,7 @@
   const packages=[
     {
       id:'3-hari-2-malam',title:'Paket Wisata Bali 3 Hari 2 Malam',
-      duration:'3 Hari 2 Malam',days:'3 hari',nights:'2 malam',
+      duration:'3 Hari 2 Malam',days:'3 hari',nights:'2 malam',price:2000000,
       image:'https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1100',
       alt:'Pura Luhur Uluwatu di tebing Bali',
       description:'Nikmati Uluwatu, pertunjukan seni Bali, Kintamani, Tirta Empul, Tegallalang, dan senja Tanah Lot dalam perjalanan tiga hari.',
@@ -13,7 +13,7 @@
     },
     {
       id:'4-hari-3-malam',title:'Paket Wisata Bali 4 Hari 3 Malam',
-      duration:'4 Hari 3 Malam',days:'4 hari',nights:'3 malam',
+      duration:'4 Hari 3 Malam',days:'4 hari',nights:'3 malam',price:2750000,
       image:'https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1100',
       alt:'Pemandangan Kelingking Beach Nusa Penida',
       description:'Jelajahi Bali Selatan, Ubud, Kintamani, dan Nusa Penida dalam rangkaian perjalanan empat hari.',
@@ -75,14 +75,19 @@
     <article class="btpw-card">
       <a class="btpw-card-photo" href="${pkg.href}" aria-label="Lihat ${pkg.title}">
         <img src="${pkg.image}" alt="${pkg.alt}" loading="lazy">
-        <span class="btpw-card-duration">${pkg.duration}</span>
+        <span class="btpw-card-photo-shade"></span>
+        <span class="btpw-card-duration"><i class="far fa-clock"></i> ${pkg.duration}</span>
+        <span class="btpw-card-photo-label">PRIVATE TOUR</span>
       </a>
       <div class="btpw-card-body">
-        <p class="btpw-card-kicker">BALI · PAKET WISATA</p>
+        <p class="btpw-card-kicker"><span></span> BALI · PAKET WISATA</p>
         <h3>${pkg.title}</h3>
-        ${pkg.price?`<p class="btpw-card-price-label">Mulai dari</p><strong class="btpw-card-price">Rp${new Intl.NumberFormat("id-ID").format(pkg.price)} <small>/ orang</small></strong>`:""}<p class="btpw-card-description">${pkg.description}</p>
+        <p class="btpw-card-description">${pkg.description}</p>
         <div class="btpw-card-meta"><span><i class="far fa-calendar"></i> ${pkg.days}</span><span><i class="fas fa-moon"></i> ${pkg.nights}</span></div>
-        <a class="btpw-card-link" href="${pkg.href}">Lihat detail paket <i class="fas fa-arrow-right"></i></a>
+        <div class="btpw-card-offer">
+          <div class="btpw-card-price-wrap"><span class="btpw-card-price-prefix">Mulai dari</span><strong class="btpw-card-price">Rp${new Intl.NumberFormat("id-ID").format(pkg.price)}<small>/orang</small></strong></div>
+          <a class="btpw-card-link" href="${pkg.href}" aria-label="Lihat detail ${pkg.title}">Lihat detail <i class="fas fa-arrow-right"></i></a>
+        </div>
       </div>
     </article>`).join('');
   root.innerHTML=cards;
