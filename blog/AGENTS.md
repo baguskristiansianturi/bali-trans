@@ -50,3 +50,20 @@ A page is **not** considered cloned because it imports the master CSS/JS or reus
 ## Reporting rule
 
 In the handoff, state which master sources were read, what article data was replaced, what structural comparison and tests passed, the exact deployed commit, and whether public-page verification actually succeeded. Never claim visual verification or successful deployment based only on a queued/running workflow.
+
+
+## Mandatory SEO structure review
+
+For every public article creation, migration, or structural SEO review, apply section 10 of `architecture/standar-editorial-seo-layout.md` as a publication gate. Do not treat SEO as visual styling. Preserve the master design while validating the HTML information structure and metadata.
+
+Before commit, verify:
+- unique title, description, H1, canonical, robots, Open Graph, and Twitter metadata;
+- one H1 and a logical H2/H3 hierarchy;
+- semantic article/header/nav/section/figure/list markup and working section IDs;
+- cover placement after title/deck, inline images adjacent to relevant text, descriptive alt, real width/height, and correct loading priority;
+- absolute and crawlable image URLs in social metadata and JSON-LD;
+- BlogPosting/Article and BreadcrumbList JSON-LD consistent with visible content;
+- valid internal/external links and breadcrumb hierarchy;
+- sitemap includes the public canonical article and excludes all noindex/internal pages.
+
+A successful visual comparison does not replace this SEO structure check. Do not change CSS, JS, typography, spacing, colors, or component layout when the task is an SEO structure correction unless separately requested.

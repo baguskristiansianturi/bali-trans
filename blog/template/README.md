@@ -14,3 +14,8 @@ Folder ini menyimpan template master artikel Bali Trans. Halaman contoh **Pandua
 6. Preview memakai `noindex,nofollow,noarchive` dan tidak masuk sitemap.
 
 Dokumentasi lengkap aturan font, ukuran, bobot, warna, grid, spacing, breakpoint, komponen, struktur HTML, dan perilaku JavaScript ada di [`ACUAN-DESAIN.md`](ACUAN-DESAIN.md).
+
+
+## Gerbang SEO sebelum publikasi
+
+Template preview adalah contoh struktur dan tetap noindex. Saat membuat artikel publik, lengkapi metadata canonical/Open Graph/Twitter, JSON-LD BlogPosting dan BreadcrumbList, serta data gambar sesuai standar SEO bagian 10. Pastikan satu H1, urutan H2/H3, posisi gambar yang kontekstual, alt dan dimensi asli, tautan valid, dan sitemap. Jangan mengubah desain visual untuk memenuhi aturan struktur ini.

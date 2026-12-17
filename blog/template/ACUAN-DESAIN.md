@@ -99,3 +99,20 @@ Breakpoint master: 900px, 680px, dan 380px. Pertahankan breakpoint ini agar hasi
 ## Catatan pemeliharaan
 
 File CSS master mempertahankan seluruh aturan yang sudah membentuk tampilan contoh saat ini, termasuk aturan penyesuaian di bagian akhir stylesheet. Jangan menghapus atau merapikan aturan override secara selektif tanpa membandingkan hasil visual terhadap halaman preview. Bila suatu saat CSS dikonsolidasikan, hasil akhirnya wajib identik pada desktop dan mobile.
+
+
+## Standar struktur SEO (wajib untuk seluruh artikel publik)
+
+Bagian ini adalah spesifikasi struktur HTML dan metadata, bukan instruksi mengubah tampilan. Artikel tetap memakai seluruh komponen dan desain master di atas.
+
+1. **Head halaman:** isi `title`, meta description, canonical absolut, robots index/follow, Open Graph article, dan Twitter summary large image. Semua URL dan deskripsi harus konsisten dengan artikel yang tampil.
+2. **Dokumen:** pertahankan `html lang="id"`, satu `main`, satu `article`, breadcrumb semantik, header editorial, satu H1, cover figure, isi artikel, section ber-ID, penutup, dan komponen penulis/related sesuai urutan master.
+3. **Heading:** satu H1; H2 untuk topik utama; H3 untuk rincian di bawah H2. Jangan memilih level berdasarkan ukuran visual.
+4. **Gambar:** cover tepat setelah header H1/deck. Gambar inline ditempatkan di section yang membahasnya, dekat paragraf relevan. Pakai figure, alt spesifik, dimensi asli width/height, cover priority tinggi tanpa lazy, dan lazy/async untuk media bawah lipatan. Metadata sosial dan schema memakai URL gambar absolut yang sama dan dapat dirayapi.
+5. **Isi:** lead menjawab kebutuhan inti; tiap H2 punya pembahasan substantif; daftar, tabel, itinerary, dan FAQ dipakai sesuai fungsi, bukan sebagai dekorasi atau cara menambah keyword.
+6. **Tautan:** breadcrumb, TOC, kategori, internal link, sumber eksternal, dan rekomendasi harus menuju tujuan valid dengan anchor text deskriptif.
+7. **Structured data:** artikel publik memakai JSON-LD BlogPosting/Article dan BreadcrumbList. Data harus sama dengan konten terlihat, canonical, tanggal publikasi/perubahan, penulis, penerbit, dan gambar artikel.
+8. **Indeksasi:** artikel publik masuk sitemap dengan canonical URL dan lastmod akurat. Preview dan pustaka blok tetap noindex dan tidak masuk sitemap.
+9. **Validasi:** periksa HTML publik setelah deploy, metadata, heading, gambar, tautan, JSON-LD, dan sitemap. Gunakan Rich Results Test/URL Inspection bila tersedia.
+
+Detail dan checklist mengikat ada pada `../architecture/standar-editorial-seo-layout.md` bagian 10. Jika ada perbedaan, dokumen standar tersebut menjadi acuan tertinggi.

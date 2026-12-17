@@ -1,7 +1,7 @@
 # Standar Editorial, SEO, dan Desain Blog Bali Trans
 
 **Status: PEDOMAN UTAMA — berlaku untuk seluruh artikel dan halaman editorial**  
-**Versi:** 1.2 · **Pembaruan:** 17 Desember 2026
+**Versi:** 1.3 · **Pembaruan:** 17 Desember 2026
 
 Dokumen ini adalah sumber aturan utama. Sebelum membuat atau mengubah artikel, baca dokumen ini dan periksa contoh visual di `/blog/pustaka-blok/`. Jika ada perubahan yang disetujui kemudian, perbarui dokumen ini; versi terbaru yang tersimpan menjadi acuan.
 
@@ -126,15 +126,110 @@ Jangan menyalin gaya blok secara terpisah ke setiap artikel. Gunakan class dan s
 - Pastikan kontrol memiliki target sentuh yang memadai dan tautan anchor tidak tertutup header.
 - Hindari duplikasi CSS/JS dan penambahan patch yang saling bertentangan. Rapikan aturan sumber saat melakukan perubahan.
 
-## 10. SEO artikel publik
+## 10. Standar SEO struktural artikel publik
 
-- Setiap artikel publik memiliki title, meta description, H1, URL slug, canonical, dan metadata sosial yang sesuai.
-- Satu H1 utama per artikel; struktur H2/H3 berurutan.
-- Slug singkat, deskriptif, huruf kecil, dan menggunakan tanda hubung.
-- Internal link harus menuju halaman yang benar dan relevan.
-- Gambar memiliki nama file dan alt text deskriptif.
-- Jangan memasukkan halaman contoh, preview, pustaka blok, atau halaman internal ke sitemap, kategori, pencarian blog, maupun schema artikel publik.
-- Halaman preview dan Pustaka Blok wajib menggunakan `noindex,nofollow,noarchive` serta `googlebot` noindex.
+Bagian ini mengatur struktur informasi dan sinyal yang dibaca mesin pencari. **Aturan ini tidak mengubah desain visual, skala tipografi, warna, jarak, atau layout.** Semua artikel publik wajib melewati aturan ini.
+
+### 10.1 Identitas halaman dan metadata
+
+Setiap artikel publik wajib memiliki:
+- `<title>` yang unik, akurat, ringkas, dan sesuai isi; jangan menjejalkan variasi kata kunci.
+- Satu `meta name="description"` yang unik, berupa ringkasan spesifik artikel, bukan daftar keyword. Meta description membantu Google memahami ringkasan, tetapi Google dapat memilih cuplikan dari isi halaman.
+- Satu URL slug pendek, deskriptif, huruf kecil, dipisahkan tanda hubung, dan stabil setelah publikasi.
+- Satu `<link rel="canonical">` absolut yang menunjuk ke URL final artikel itu sendiri. Jangan canonical ke homepage, kategori, preview, atau URL parameter.
+- Meta robots dan googlebot yang mengizinkan indeks untuk artikel publik (`index,follow` atau tidak membatasi secara eksplisit). Halaman preview/pustaka tetap noindex.
+- Open Graph: `og:type=article`, `og:site_name`, `og:url`, `og:title`, `og:description`, `og:image`, dan `og:image:alt`.
+- Twitter Card: `twitter:card=summary_large_image`, title, description, dan image yang konsisten dengan metadata sosial.
+- Bahasa dokumen `<html lang="id">` dan URL canonical, OG URL, schema, serta sitemap harus menunjuk ke URL yang sama.
+- Title, H1, deskripsi, dan OG boleh dirumuskan berbeda sesuai fungsinya, tetapi harus menggambarkan topik dan maksud pencarian yang sama. Jangan membuat janji yang tidak dijawab isi artikel.
+
+### 10.2 Hierarki heading dan struktur dokumen
+
+- Satu `<h1>` untuk judul utama artikel. Jangan memakai heading hanya karena ukuran atau ketebalan visual.
+- H2 membagi topik utama menjadi bagian yang dapat dipahami secara mandiri; H3 hanya menjadi subbagian dari H2 terkait. H4 hanya jika benar-benar diperlukan di bawah H3.
+- Jangan melompati level heading untuk mengejar tampilan (misalnya H2 langsung ke H4). Jangan memakai H1 berulang untuk judul komponen.
+- Setiap H2/H3 harus menjelaskan isi setelahnya. Hindari heading generik seperti “Informasi lainnya” jika ada judul yang lebih spesifik.
+- Gunakan `<article>` untuk konten utama, `<header>` untuk pengantar, `<section>` untuk kelompok topik, `<nav aria-label="Breadcrumb">` untuk breadcrumb, `<figure>` dan `<figcaption>` untuk media berketerangan, serta elemen daftar asli `<ul>`/`<ol>` untuk daftar.
+- ID section harus unik, stabil, deskriptif, dan sesuai tautan daftar isi. Setiap tautan daftar isi wajib menuju tepat satu elemen yang ada; daftar isi hanya dibuat bila membantu navigasi artikel.
+- Teks penting harus tersedia sebagai teks HTML yang dapat dirayapi, bukan hanya tertanam di gambar, canvas, atau interaksi JavaScript.
+
+### 10.3 Urutan informasi dan isi artikel
+
+Urutan informasi kanonis:
+1. Breadcrumb yang terlihat dan mengarah ke halaman induk/kategori yang benar.
+2. Header artikel berisi satu H1 dan deck yang menjelaskan manfaat atau cakupan artikel.
+3. Gambar cover yang benar-benar mewakili topik artikel.
+4. Lead yang langsung menjawab konteks atau kebutuhan utama pembaca.
+5. Bagian H2 sesuai alur pertanyaan/maksud pencarian; gunakan H3 untuk rincian yang masih berada di bawah H2.
+6. Blok pendukung (daftar, tabel, itinerary, quote, kartu, FAQ) hanya jika format tersebut membuat informasi lebih mudah dipahami.
+7. Penutup yang merangkum atau memberi langkah lanjutan yang relevan.
+8. Kategori, berbagi, identitas penulis/tanggal, serta rekomendasi artikel terkait sesuai master.
+
+Aturan isi:
+- Tentukan satu topik utama dan maksud pencarian sebelum menulis. Artikel harus menjawab kebutuhan itu secara menyeluruh, bukan sekadar mengulang keyword.
+- Lead harus memberi jawaban atau orientasi paling penting sejak awal. Jangan menyembunyikan jawaban inti di bagian paling bawah.
+- Setiap H2 harus memiliki isi substantif. Jangan membuat banyak heading tipis yang hanya berisi satu kalimat, atau mengulang paragraf yang sama pada beberapa bagian.
+- Berikan fakta, konteks, batasan, langkah, atau contoh yang berguna. Klaim faktual sensitif terhadap waktu harus diperiksa dan diberi konteks tanggal bila relevan.
+- Gunakan variasi istilah secara alami. Tidak ada kepadatan keyword atau jumlah kata wajib yang menjamin peringkat.
+- FAQ boleh dipakai untuk pertanyaan nyata yang belum dijawab jelas di bagian lain. Jangan menambahkan pertanyaan hanya untuk mengejar rich result.
+
+### 10.4 Standar gambar dan media
+
+Gambar adalah bagian struktur konten, bukan sekadar dekorasi. Terapkan aturan berikut pada cover, gambar inline, dan gambar kartu:
+- Cover diletakkan setelah H1 dan deck, sebelum isi utama. Cover harus relevan langsung dengan topik utama dan menjadi gambar representatif artikel.
+- Gambar inline diletakkan di dalam section yang membahas subjek gambar. Tempatkan dekat paragraf yang memberi konteks; jangan mengumpulkan gambar di akhir artikel atau menyisipkannya jauh dari pembahasan terkait.
+- Gunakan `<figure>` untuk gambar editorial. `<figcaption>` hanya jika menambah konteks, lokasi, kredit, lisensi, atau informasi yang tidak sudah jelas dari paragraf. Kredit sumber wajib dipertahankan jika memakai gambar berlisensi.
+- Setiap gambar informatif wajib memiliki alt text yang singkat, spesifik, dan menggambarkan isi/fungsi gambar dalam konteks artikel. Jangan menjejalkan keyword, menulis “gambar dari”, atau memakai alt generik. Gambar dekoratif yang tidak menambah informasi memakai `alt=""`.
+- Nama file harus deskriptif, huruf kecil, dan menggunakan tanda hubung; hindari nama kamera/angka acak jika file dikelola sendiri. Jangan mengganti nama file sampai merusak atribusi atau URL sumber pihak ketiga.
+- Gunakan gambar tajam, relevan, legal digunakan, dan dapat diakses crawler tanpa login. Utamakan aset milik sendiri atau sumber berlisensi yang jelas. Hindari gambar yang hanya menjadi latar CSS untuk menyampaikan informasi.
+- Cantumkan atribut `width` dan `height` sesuai dimensi asli agar browser dapat menyediakan ruang sebelum gambar selesai dimuat. Jangan mengarang dimensi. Gambar harus tetap responsif melalui CSS master.
+- Gambar cover yang tampil di area awal halaman menggunakan prioritas muat tinggi (`fetchpriority="high"`); jangan diberi `loading="lazy"`. Gambar inline/kartu di bawah lipatan memakai `loading="lazy"` dan `decoding="async"` bila sesuai. Jangan menerapkan lazy loading pada semua gambar tanpa membedakan posisi.
+- Bila tersedia beberapa ukuran file, gunakan `srcset` dan `sizes` yang sesuai agar perangkat tidak mengunduh gambar terlalu besar. Jangan membuat URL transformasi yang tidak didukung sumber gambar.
+- URL gambar yang dipakai pada metadata sosial dan schema harus URL absolut, stabil, dapat diakses publik, dan menunjuk gambar yang sama/relevan dengan cover. Untuk hasil Article yang lebih baik, siapkan variasi resolusi/rasio representatif (1:1, 4:3, 16:9) jika aset memang tersedia; jangan memaksakan crop yang menyesatkan.
+- Jangan menaruh teks penting hanya di dalam gambar. Konteks gambar harus juga dijelaskan melalui teks artikel.
+
+### 10.5 Tautan dan hubungan antarhalaman
+
+- Internal link harus mengarah ke halaman publik yang relevan dan benar-benar tersedia. Gunakan anchor text deskriptif yang menjelaskan halaman tujuan, bukan “klik di sini” berulang.
+- Hubungkan artikel dengan kategori dan artikel terkait yang benar. Jangan membuat tautan kategori/rekomendasi yang hanya terlihat aktif tetapi mengarah ke tujuan generik atau salah.
+- External link dipakai untuk sumber atau rujukan yang kredibel dan relevan. Tautan sumber harus dapat dibuka dan mendukung klaim yang dirujuk.
+- Jangan membuat tautan berlebihan atau mengulang anchor keyword secara tidak alami. Tautan berbayar/afiliasi harus memakai atribut yang sesuai kebijakan mesin pencari.
+- Breadcrumb visual harus mencerminkan hierarki situs yang nyata; jangan mengarang tingkat kategori yang tidak ada.
+
+### 10.6 Structured data (JSON-LD)
+
+Setiap artikel publik wajib memiliki JSON-LD yang valid dan sesuai konten:
+- `BlogPosting` (atau `Article`) dengan `headline`, `description`, `image`, `datePublished`, `dateModified`, `author`, `publisher`, `mainEntityOfPage`, dan `inLanguage`.
+- `datePublished` adalah tanggal publikasi pertama dan tidak berubah saat artikel diperbarui. `dateModified` hanya berubah ketika isi artikel benar-benar diperbarui. Gunakan format ISO 8601; sertakan zona waktu bila memakai tanggal dan waktu.
+- `author` harus mencerminkan penulis sebenarnya (Person atau Organization), dan `publisher` harus konsisten sebagai Bali Trans. Jangan menciptakan nama penulis atau profil yang tidak ada.
+- `image` harus menunjuk gambar artikel yang relevan dan dapat dirayapi, bukan logo/avatar. Gunakan URL absolut.
+- `mainEntityOfPage` harus sama dengan canonical. Isi schema harus cocok dengan informasi yang benar-benar terlihat di halaman; jangan menambahkan rating, review, FAQ, harga, atau fakta tersembunyi yang tidak ditampilkan.
+- Tambahkan `BreadcrumbList` terpisah jika breadcrumb visual tersedia; urutan dan nama item harus sama dengan breadcrumb yang terlihat.
+- JSON-LD bukan pengganti konten HTML. Semua informasi inti tetap harus terbaca pada halaman.
+- Structured data membantu mesin pencari memahami halaman, tetapi tidak menjamin rich result atau peringkat. Jangan menambahkan schema yang tidak didukung atau tidak sesuai jenis konten.
+
+### 10.7 Indeksasi, sitemap, dan pemeriksaan publikasi
+
+- Artikel publik yang boleh diindeks harus masuk sitemap XML dengan URL canonical final dan `lastmod` yang diperbarui hanya ketika konten substantif berubah.
+- Sitemap tidak boleh memuat preview, pustaka blok, halaman internal, redirect, URL parameter, atau halaman noindex.
+- Periksa bahwa robots.txt tidak memblokir artikel atau aset gambar yang diperlukan crawler. Jangan mengandalkan sitemap sebagai pengganti internal link.
+- Pastikan canonical tidak bertentangan dengan robots, redirect, sitemap, atau metadata sosial.
+- Setelah deploy, periksa URL publik dan sumber HTML yang benar-benar dipublikasikan. Jika tersedia, jalankan Rich Results Test untuk Article/Breadcrumb dan URL Inspection di Search Console. Lulus validator bukan jaminan Google mengindeks halaman.
+
+### 10.8 Checklist SEO wajib sebelum artikel diterbitkan
+
+- [ ] Title, description, H1, slug, canonical, robots, Open Graph, dan Twitter metadata unik serta konsisten.
+- [ ] Satu H1; H2/H3 logis dan tidak melompati tingkat.
+- [ ] Lead menjawab kebutuhan utama; setiap section punya isi substantif.
+- [ ] Breadcrumb dan semua anchor daftar isi mengarah ke tujuan yang benar.
+- [ ] Cover berada setelah H1/deck; gambar inline berada dekat pembahasan yang relevan.
+- [ ] Semua gambar memiliki alt sesuai fungsi, dimensi asli, perilaku loading, dan URL publik yang benar.
+- [ ] Kredit/lisensi gambar dan sumber klaim dipertahankan.
+- [ ] Internal link, kategori, dan artikel terkait valid serta deskriptif.
+- [ ] JSON-LD BlogPosting/Article dan BreadcrumbList sesuai konten terlihat dan canonical.
+- [ ] Artikel masuk sitemap; halaman noindex tidak masuk sitemap.
+- [ ] Tidak ada konten inti yang hanya tersedia melalui JavaScript atau gambar.
+- [ ] Sumber HTML publik dan hasil validasi diperiksa setelah deploy.
 
 ## 11. Isolasi teknis
 
@@ -146,7 +241,7 @@ Jangan menyalin gaya blok secara terpisah ke setiap artikel. Gunakan class dan s
 
 ## 12. Pemeriksaan sebelum selesai
 
-- [ ] Aturan ini sudah dibaca dan dipatuhi.
+- [ ] Aturan editorial, desain, dan SEO struktural versi terbaru sudah dibaca dan dipatuhi.
 - [ ] Tampilan sesuai Pustaka Blok dan template artikel.
 - [ ] Semua anchor, kategori, dan tautan bekerja.
 - [ ] Teks, ukuran, warna, dan jarak terbaca di ponsel.
