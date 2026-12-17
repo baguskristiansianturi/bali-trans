@@ -38,7 +38,7 @@ try{
  await page.goto('http://127.0.0.1:4173/?page=package-3-hari-2-malam',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('.bt4p #cara-pesan',{timeout:20000});
  await page.waitForTimeout(250);
- const title=(await page.locator('.bt4p-hero h1').innerText()).replace(/\\s+/g,' ').trim();
+ const title=(await page.locator('.bt4p-hero h1').innerText()).replace(/\s+/g,' ').trim();
  if(title!=='Paket Wisata Bali 3 Hari 2 Malam')throw Error('Unexpected 3D2N hero title: '+title);
  if(await page.locator('.bt4p-day').count()!==3)throw Error('3D2N must render exactly three itinerary days');
  if(await page.locator('.bt4p-day-nav [data-day="4"]').count()!==0)throw Error('3D2N navigation must not show day four');
