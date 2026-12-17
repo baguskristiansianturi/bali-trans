@@ -40,7 +40,7 @@
 
       <div class="bt-editorial-layout">
         <aside class="bt-editorial-toc" aria-label="Daftar isi">
-          <p>DALAM ARTIKEL INI</p>
+          <p><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>DALAM ARTIKEL INI</span></p>
           <a href="#rencana">Mulai menyusun rencana</a>
           <a href="#kawasan">Memilih kawasan menginap</a>
           <a href="#destinasi">Menentukan destinasi</a>
@@ -214,6 +214,29 @@
       });
       const whatsapp = document.querySelector('.bt-share-whatsapp');
       if (whatsapp) whatsapp.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(articleTitle + ' ' + window.location.href);
+      const toc = document.querySelector('.bt-editorial-toc');
+      if (toc) {
+        const tocLinks = [...toc.querySelectorAll('a[href^="#"]')];
+        const tocSections = tocLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+        const setActiveToc = id => {
+          tocLinks.forEach(link => {
+            const active = link.hash === '#' + id;
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        };
+        tocLinks.forEach(link => link.addEventListener('click', () => setActiveToc(link.hash.slice(1))));
+        if ('IntersectionObserver' in window) {
+          const tocObserver = new IntersectionObserver(entries => {
+            const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+            if (visible) setActiveToc(visible.target.id);
+          }, { rootMargin: '-15% 0px -70% 0px', threshold: [0, .15, .35, .6] });
+          tocSections.forEach(section => tocObserver.observe(section));
+        }
+        if (window.location.hash && tocSections.some(section => '#' + section.id === window.location.hash)) {
+          setActiveToc(window.location.hash.slice(1));
+        } else if (tocSections[0]) setActiveToc(tocSections[0].id);
+      }
       const published = document.querySelector('.bt-article-published time');
       const authorDate = document.querySelector('.bt-author-date');
       const modifiedDate = document.querySelector('meta[property="article:modified_time"]')?.content;
