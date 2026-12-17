@@ -16,7 +16,9 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .blog-intro-copy{max-width:560px;margin-bottom:24px;color:#6f7d85;font-size:15px;line-height:1.8}
 .blog-search{display:flex;align-items:center;gap:12px;width:min(100%,540px);height:52px;padding:5px 6px 5px 17px;border:1px solid #e4e9e9;border-radius:5px;background:#fff;box-shadow:0 7px 22px #203d4a0a}
 .blog-search i{color:#829397;font-size:14px}
-.blog-search input{flex:1;min-width:0;border:0;outline:0;color:var(--ink);font:inherit;font-size:13px}
+.blog-search input[type="search"]{flex:1;min-width:0;min-height:0;margin:0;padding:0;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--ink);font:inherit;font-size:13px;-webkit-appearance:none;appearance:none;color-scheme:light}
+.blog-search input[type="search"]::placeholder{color:#98a5a8;opacity:1}
+.blog-search input[type="search"]::-webkit-search-decoration,.blog-search input[type="search"]::-webkit-search-cancel-button,.blog-search input[type="search"]::-webkit-search-results-button,.blog-search input[type="search"]::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none}
 .blog-search button{height:40px;padding:0 22px;border:0;border-radius:3px;background:#294d59;color:white;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .blog-featured{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:46px;padding:14px 0 54px}
 .feature-image{display:block;min-width:0;height:410px;overflow:hidden;border-radius:4px;background:#e8eeee}
@@ -124,7 +126,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
  .blog-intro h1{max-width:440px;margin-bottom:10px;font-size:34px;line-height:1.16;letter-spacing:-.5px}
  .blog-intro-copy{margin-bottom:17px;font-size:12px;line-height:1.7}
  .blog-search{height:46px;gap:9px;padding-left:12px}
- .blog-search input{font-size:11px}
+ .blog-search input[type="search"]{font-size:11px}
  .blog-search button{height:34px;padding-inline:15px;font-size:10px}
  .blog-featured{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 23px}
  .feature-image{height:auto;aspect-ratio:1.48}
