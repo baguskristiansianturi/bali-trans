@@ -632,3 +632,36 @@ body.bt-article-page .bt-editorial-header{
   .bt-editorial-body p{font-size:15px}
   .bt-editorial-body>p.bt-editorial-lead{font-size:16px}
 }
+
+
+/* Article category tag: quiet, clickable editorial label. */
+.bt-editorial-category-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:17px;
+  padding:7px 11px;
+  border:1px solid #dce8e1;
+  border-radius:999px;
+  background:#f3f7f4;
+  color:#587466;
+  font-size:11px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:.15px;
+  text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.bt-editorial-category-link span{font-size:12px;line-height:1}
+.bt-editorial-category-link:hover{
+  border-color:#c7d9ce;
+  background:#eaf2ed;
+  color:#365b49;
+}
+.bt-editorial-category-link:focus-visible{
+  outline:2px solid #8eaa9a;
+  outline-offset:3px;
+}
+@media(max-width:680px){
+  .bt-editorial-category-link{margin-top:13px;padding:7px 10px;font-size:10px}
+}
