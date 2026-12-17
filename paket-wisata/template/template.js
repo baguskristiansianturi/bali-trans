@@ -42,13 +42,15 @@ function renderFourDayPackageView() {
     const subLinks=[...nav.querySelectorAll('[data-subsection]')];
     const dayArticles=[...root.querySelectorAll('.bt4p-day[id]')];
     const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
+    let lastCenteredDay='';
     function setDay(day, subsection){
       const activeLink=dayLinks.find(a=>a.dataset.day===String(day));
       dayLinks.forEach(a=>a.classList.toggle('is-active',a===activeLink));
-      if(activeLink){
+      if(activeLink && lastCenteredDay!==String(day)){
         const strip=activeLink.parentElement;
         const targetLeft=activeLink.offsetLeft-(strip.clientWidth-activeLink.offsetWidth)/2;
         strip.scrollTo({left:Math.max(0,targetLeft),behavior:'smooth'});
+        lastCenteredDay=String(day);
       }
       subLinks.forEach(a=>{
         a.href='#bt4-day-'+day+'-'+a.dataset.subsection;
