@@ -149,3 +149,48 @@
 .bt-article-byline-bottom{margin-top:50px;padding-top:0;border-top:0}
 .bt-article-byline-bottom .bt-article-author{padding:0;border:0}
 @media(max-width:680px){.bt-article-byline-bottom{margin-top:50px;padding-top:0}}
+
+
+/* Compact article ending: one publication date and a clear transition to footer. */
+@media(max-width:680px){
+  .bt-library-page .bt-article{padding-bottom:28px}
+  .bt-editorial-body > .bt-article-share{
+    margin:28px 0 0;
+    padding:18px 0 0;
+  }
+  .bt-editorial-body > .bt-article-share h2{
+    margin-bottom:12px;
+    font-size:16px;
+    font-weight:550;
+  }
+  .bt-article-share-actions{gap:7px}
+  .bt-article-share-actions button,
+  .bt-article-share-actions a{
+    min-height:40px;
+    padding-inline:10px;
+    font-size:12px;
+    font-weight:500;
+  }
+  .bt-share-feedback:empty{display:none}
+  .bt-editorial-body > .bt-article-byline-bottom{
+    display:block;
+    margin:27px 0 0;
+    padding:0;
+    border:0;
+  }
+  .bt-editorial-body > .bt-article-byline-bottom .bt-article-author{
+    max-width:none;
+    gap:12px;
+    padding:0;
+    border:0;
+  }
+  .bt-article-byline-bottom .bt-author-avatar{
+    width:42px;
+    height:42px;
+    flex-basis:42px;
+  }
+  .bt-article-byline-bottom .bt-author-details{gap:3px}
+  .bt-article-byline-bottom .bt-author-label{font-size:11px}
+  .bt-article-byline-bottom .bt-author-details strong{font-size:15px;font-weight:600}
+  .bt-article-byline-bottom .bt-author-details time{font-size:12px}
+}
