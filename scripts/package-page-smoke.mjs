@@ -73,7 +73,7 @@ try{
   const nav10=page.locator('.bt4p-day-nav [data-day="'+days+'"]');
   await nav10.click();
   if(!(await nav10.evaluate(el=>el.classList.contains('is-active'))))throw Error(days+'D final day tab did not become active');
-  await page.locator('#bt4-with-hotel').check();
+  await page.locator('.bt4p-switch').click();
   await page.locator('#bt4-hotel').selectOption('3');
   await page.locator('#bt4-guests').selectOption('3');
   const total=(await page.locator('#bt4-total').innerText()).trim();
