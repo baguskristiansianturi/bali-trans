@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Area foto artikel</title>
+  <desc id="desc">Kerangka foto editorial yang menandakan gambar belum tersedia.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9f8"/>
+      <stop offset="1" stop-color="#edf2ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="820" fill="url(#surface)"/>
+  <rect x="2" y="2" width="1596" height="816" fill="none" stroke="#e2e9e5" stroke-width="4"/>
+  <g transform="translate(800 365)" fill="none" stroke="#9aaba3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-66" y="-54" width="132" height="108" rx="13"/>
+    <circle cx="37" cy="-20" r="10"/>
+    <path d="m-48 33 35-38 24 24 17-17 22 31"/>
+  </g>
+  <rect x="650" y="455" width="300" height="13" rx="6.5" fill="#d7e0db"/>
+  <rect x="710" y="480" width="180" height="9" rx="4.5" fill="#e0e7e3"/>
+</svg>
