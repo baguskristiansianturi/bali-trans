@@ -254,3 +254,59 @@ Urutan naratif yang harus diterapkan:
 
 ### Perubahan Project Preview
 Pada 18 Desember 2026, pembukaan preview dikoreksi agar dimulai dari pertanyaan “Mengapa Pantai Kuta Tetap Menarik untuk Dikunjungi?”, dilanjutkan lapisan emosional “Dari layar ke pantai Kuta”, kemudian “Satu pantai, pengalaman berbeda”, sebelum masuk ke kehidupan dan pekerjaan di sekitar pantai. Commit preview: `9fee55a08b26ca5fd232de604a31567712df13d5`.
+
+
+## Koreksi alur kerja dan kerangka awal — 18 Desember 2026
+
+Bagian ini adalah status terbaru dan **menggantikan catatan lama yang menyebut sudut editorial belum dipilih tanpa mempertimbangkan hasil sharing terbaru**.
+
+### Hubungan New Project dan Project Preview
+
+New Project adalah sumber kebenaran editorial: gagasan, strategi, outline, fungsi tiap bagian, bahan, status verifikasi, dan naskah dikembangkan serta diputuskan di sini. Project Preview adalah representasi visual dari hasil New Project, bukan ruang untuk menentukan isi secara mandiri.
+
+Penerapan berlangsung bertahap:
+1. Hasil sharing diolah ke New Project.
+2. Kerangka atau bagian yang sudah dibahas dan disetujui dicatat di New Project.
+3. Bagian yang telah disetujui itu segera diterapkan ke Project Preview, sehingga pengguna dapat menilai alur dan tampilan sejak awal.
+4. Koreksi dari review Preview dibawa kembali ke Sharing/New Project sebagai bahan revisi; setelah diputuskan, Preview diselaraskan lagi.
+5. Bagian yang belum disepakati tidak boleh diperlakukan sebagai isi final atau dikembangkan sepihak di Preview.
+6. Halaman artikel publik, katalog, master LDP, dan sitemap tidak disentuh dalam tahap ini. Project Preview tetap noindex dan di luar katalog/sitemap.
+
+Dengan demikian, deployment bertahap berarti **deployment perkembangan editorial yang telah disetujui**, bukan publikasi artikel ke halaman publik. Preview boleh tumbuh sedikit demi sedikit, tetapi setiap perubahan harus dapat ditelusuri ke keputusan/bahan di New Project.
+
+### Rumusan editorial sementara
+
+**Gagasan inti:** Pantai Kuta memiliki daya tarik yang membuat orang ingin datang, tetapi maknanya tidak berhenti pada pengalaman wisata. Pantai yang sama terhubung dengan kenangan, harapan, pekerjaan, penghidupan, dan rutinitas orang-orang yang berbeda.
+
+**Arah pembukaan yang sudah ditetapkan:** mulai dari daya tarik dan karakter Pantai Kuta; jangan membuka dengan pekerja atau kehidupan lokal, dan jangan memakai frasa “masih layak dikunjungi”.
+
+**Benang emosional untuk digali:** sebagian orang mengenal Bali/Kuta melalui televisi, foto, atau surat kabar sebelum internet menjadi bagian dari keseharian; keinginan berkunjung dapat tersimpan lama hingga akhirnya terwujud. Ini bahan penggalian cerita autentik, bukan klaim bahwa semua pengunjung memiliki pengalaman yang sama.
+
+### Kerangka awal untuk dibahas — belum disetujui sebagai outline final
+
+| Urutan | Bagian/arah bahasan | Fungsi editorial | Bahan yang diperlukan | Status |
+|---|---|---|---|---|
+| Pembukaan | Mengapa Pantai Kuta menarik untuk dikunjungi | Menarik pembaca melalui karakter dan daya tarik pantai yang spesifik, bukan pujian umum | Fakta lokasi/kondisi, pengamatan, dokumentasi aktual, pembeda Kuta | Arah disepakati; isi perlu riset |
+| 1 | Karakter Pantai Kuta yang membuat orang ingin datang | Memperlihatkan apa yang benar-benar dapat dilihat, dirasakan, dan dipahami tentang Kuta | Data dan pengamatan yang relevan; hindari daftar aktivitas generik | Usulan struktur |
+| 2 | Dari layar dan ingatan menuju pengalaman langsung | Menghadirkan lapisan emosional tentang keinginan lama untuk melihat Bali/Kuta | Cerita pengunjung nyata, izin penggunaan cerita/kutipan | Arah emosional disepakati; bahan belum ada |
+| 3 | Satu pantai, pengalaman yang berbeda | Menjadi jembatan dari pengalaman pengunjung menuju hubungan orang lain dengan pantai | Perspektif beragam yang dikumpulkan secara autentik | Usulan struktur |
+| 4 | Pantai sebagai ruang kerja dan penghidupan | Menunjukkan bahwa Kuta juga merupakan ruang ekonomi dan pekerjaan | Cerita/observasi pedagang, pekerja pantai, penyedia jasa; konteks yang terverifikasi | Topik disepakati; susunan perlu dibahas |
+| 5 | Kuta dalam keseharian dan perjalanan orang-orang | Memperluas perspektif melalui warga, pengemudi, dan perubahan suasana/waktu jika memang memperkuat alur | Cerita warga/pengemudi, dokumentasi, data pendukung | Usulan; jangan dipaksakan |
+| Penutup | Pantai Kuta Bukan Hanya Milik Wisatawan | Menyatukan makna artikel secara ringkas tanpa mengulang uraian | Sintesis seluruh bagian | Judul penutup sudah ditetapkan |
+
+Urutan dan nama bagian di atas adalah **draf kerja untuk dibahas**, bukan persetujuan otomatis. Bagian dapat digabung, dipecah, dipindahkan, atau dihilangkan setelah kita menilai alur dan bahan yang tersedia. Tidak perlu mempertahankan bagian hanya demi memenuhi jumlah kata.
+
+### Tahapan penerapan bertahap ke Preview
+
+- **Tahap A — fondasi:** setelah outline disepakati, sinkronkan H1/deck, urutan bagian, daftar isi, dan slot visual ke Preview.
+- **Tahap B — pengembangan bagian:** setiap bagian yang sudah disusun dan disetujui di New Project diterapkan ke Preview; bagian yang belum matang ditandai sebagai ruang kerja internal dan tidak disajikan seolah-olah fakta final.
+- **Tahap C — pematangan:** masukkan dokumentasi, sumber, tautan, dan komponen visual setelah bahan tersedia dan diverifikasi.
+- **Tahap D — finalisasi:** audit isi, SEO, tampilan, dan konsistensi; setelah naskah serta visual disetujui, barulah siapkan publikasi ke halaman artikel utama.
+
+### Status terkini setelah koreksi
+
+- Sharing sudah menghasilkan arah pembukaan dan benang emosional yang jelas.
+- New Project kini memuat kerangka awal untuk dibahas; strategi kata kunci, target pembaca, audit SERP, bukti, dan cerita autentik masih harus dikerjakan.
+- Outline di atas belum disetujui final dan belum menjadi izin untuk menulis seluruh artikel.
+- Project Preview yang telanjur berisi susunan naratif sebelumnya berstatus **provisional / belum diselaraskan dengan outline New Project yang disetujui**. Jangan menganggap isi Preview itu sebagai keputusan editorial.
+- Langkah berikutnya adalah membahas dan menyepakati outline di New Project. Setelah itu, sinkronkan fondasi Preview dan lanjutkan penerapan per bagian berdasarkan persetujuan.
