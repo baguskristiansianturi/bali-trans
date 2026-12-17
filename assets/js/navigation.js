@@ -271,12 +271,6 @@
                 };
                 selected = destinationMetadata[params] || metadata['not-found'];
             }
-            if (viewName === 'blog-read') {
-                const article = BALI_BLOGS.find(item => item.id === params);
-                selected = article
-                    ? [article.title + ' | Bali Travel Guides | Bali Trans', article.snippet || defaultDescription]
-                    : metadata['not-found'];
-            }
             if (viewName === 'detail' && !BALI_PACKAGES.some(pkg => pkg.id === params)) {
                 selected = metadata['not-found'];
             }
