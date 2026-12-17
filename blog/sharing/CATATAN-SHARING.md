@@ -97,3 +97,38 @@ Isu abrasi/penanganan pesisir, kondisi pedestrian, cerita pelaku usaha surfing, 
 - **Keputusan sementara/final:**
 - **Hal yang belum pasti:**
 - **Ringkasan yang dipindahkan ke New Project:**
+
+
+## Tambahan sharing — 18 Desember 2026, sesi lanjutan
+
+### Alur kerja yang disepakati untuk setiap artikel baru
+Pengguna menegaskan bahwa proses harus berjalan bertahap dan setiap hasil penting langsung disimpan, bukan menunggu percakapan panjang selesai atau artikel final terbentuk.
+
+- **Sharing** tetap menjadi ruang diskusi dan penampung bahan mentah: ide, pertanyaan, arahan, hasil pencarian, temuan riset, pengalaman, koreksi, serta tambahan baru.
+- **New Project** menjadi kerangka kerja editorial yang terus diperbarui. Hasil sharing diolah dan dimasukkan ke bagian yang sesuai; bukan hanya disimpan sebagai transkrip.
+- **Project Preview** menjadi halaman artikel visual di GitHub Pages, menggunakan desain LDP artikel yang sama dengan artikel Bali Trans. Preview dibangun sejak tahap awal dan diperbarui mengikuti perkembangan kerangka/naskah.
+- Pengguna meninjau tampilan langsung: hero, foto pendukung, posisi gambar, caption, tipografi, jarak paragraf, subjudul, tautan, serta alur baca.
+- Revisi dapat berlangsung berkali-kali. Bahan baru dari sharing dapat mengubah kerangka dan halaman preview yang sudah ada.
+- Artikel baru dipindahkan ke katalog/website utama hanya setelah naskah dan visual disetujui. Project Preview bukan artikel publik dan tidak masuk katalog/sitemap.
+- Setelah artikel resmi diterbitkan dan diverifikasi, ruang kerja aktif dapat dibersihkan sesuai prosedur reset; template dan panduan generik tetap dipertahankan.
+
+### Penamaan
+Nama ruang preview adalah **Project Preview** (bukan BDM Trans, bukan Project Review). Rute yang sebelumnya dibahas sebagai target ialah `/project-preview/`; deployment belum terverifikasi pada sesi ini.
+
+### Catatan akses
+GitHub Pages standar menyajikan halaman sebagai situs publik. URL yang tidak ditautkan dari katalog dan diberi noindex tidak sama dengan perlindungan akses. Jangan mengklaim preview benar-benar privat atau menyimpan materi rahasia di sana sebelum mekanisme aksesnya dipastikan. Jangan pernah memasukkan preview ke katalog publik.
+
+### Arah artikel Pantai Kuta yang sudah dibahas
+- Artikel harus mengangkat Pantai Kuta sebagai ruang yang memiliki banyak kehidupan, bukan hanya destinasi wisata: warga sekitar, pekerja pantai, pedagang, penyedia jasa, pengunjung yang menabung lama untuk datang, dan pengemudi yang mengantar tamu.
+- Perbedaan hubungan orang-orang dengan pantai yang sama menjadi salah satu benang cerita. Jangan meromantisasi atau mengasihani pekerja; gambarkan manusia dengan hormat dan kompleksitas.
+- Cerita manusia harus autentik. Jangan menciptakan kesaksian, dialog, pengalaman pengemudi, atau pengamatan seolah-olah nyata tanpa sumber/konfirmasi.
+- Nuansa BDM Trans menggabungkan storytelling, informasi berguna, perspektif editorial, pengalaman pelanggan yang nyata, dan dokumentasi asli. SEO membantu pembaca menemukan artikel, tetapi tidak boleh membuat tulisan generik.
+- Hindari daftar aktivitas wisata yang dangkal, pengulangan ide, kalimat pengisi, pertanyaan retoris klise, dan narator yang menjadikan dirinya tokoh utama.
+- Target panjang kerja: **minimal 2.000 kata**, tetapi jumlah kata harus lahir dari kedalaman dan kebutuhan cerita, bukan pengulangan atau penggelembungan.
+- Penutup wajib memakai heading **“Pantai Kuta Bukan Hanya Milik Wisatawan”** sebagai pengganti bagian “Kesimpulan”; tidak boleh ada heading kesimpulan terpisah. Penutupnya ringkas dan menyatukan benang cerita tanpa mengulang uraian panjang.
+- Internal link layanan hanya boleh disisipkan secara alami jika konteks narasinya benar-benar mendukung. Contoh “supir Muslim kami” sebelumnya adalah ilustrasi strategi, bukan instruksi untuk memasukkan tautan sebelum ada kisah nyata yang mendukungnya.
+
+### Status setelah sesi ini
+- Kerangka artikel dan naskah masih berkembang; belum final.
+- Project Preview belum berhasil dibuat/deploy pada sesi ini.
+- Perubahan dokumen kerja harus langsung diterapkan saat ada hasil sharing/keputusan baru yang relevan.
