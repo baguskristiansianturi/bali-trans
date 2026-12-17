@@ -194,7 +194,7 @@ Gambar adalah bagian struktur konten, bukan sekadar dekorasi. Terapkan aturan be
 
 ### 10.5 Tautan dan hubungan antarhalaman
 
-- Internal link harus mengarah ke halaman publik yang relevan dan benar-benar tersedia. Gunakan anchor text deskriptif yang menjelaskan halaman tujuan, bukan “klik di sini” berulang.
+- Internal link harus mengarah ke halaman publik yang relevan dan benar-benar tersedia. Gunakan anchor text deskriptif yang menjelaskan halaman tujuan, bukan “klik di sini” berulang. Karena halaman blog memakai `<base href="/bali-trans/">`, periksa resolusi setiap tautan relatif terhadap base tersebut; jangan memakai `../blog/` jika tujuan yang dimaksud adalah `/bali-trans/blog/`.
 - Hubungkan artikel dengan kategori dan artikel terkait yang benar. Jangan membuat tautan kategori/rekomendasi yang hanya terlihat aktif tetapi mengarah ke tujuan generik atau salah.
 - External link dipakai untuk sumber atau rujukan yang kredibel dan relevan. Tautan sumber harus dapat dibuka dan mendukung klaim yang dirujuk.
 - Jangan membuat tautan berlebihan atau mengulang anchor keyword secara tidak alami. Tautan berbayar/afiliasi harus memakai atribut yang sesuai kebijakan mesin pencari.

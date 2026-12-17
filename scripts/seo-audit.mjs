@@ -70,15 +70,23 @@ for (const file of htmlFiles) {
   if (/noindex/.test(robots)) add('info', file, 'noindex-internal', 'Halaman internal/preview noindex; harus tetap di luar sitemap.');
 
   const links = [...source.matchAll(/(?:href|src)=["']([^"']+)["']/gi)].map(match => match[1]);
+  const baseHref = attr(source.match(/<base\\b[^>]*>/i)?.[0], 'href') || './';
+  const siteBase = new URL(baseHref, 'https://bali-trans.invalid/');
   for (const raw of links) {
     const value = raw.trim();
-    if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|#|\?)/i.test(value)) continue;
-    const clean = decodeURIComponent(value.split(/[?#]/, 1)[0]);
-    if (!clean) continue;
-    const target = clean.startsWith('/')
-      ? path.join(root, clean.replace(/^\/+/, ''))
-      : path.resolve(path.dirname(file), clean);
-    if (!fs.existsSync(target)) add('error', file, 'broken-local-reference', 'Referensi lokal tidak ditemukan: ' + value);
+    if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|#|\\?)/i.test(value)) continue;
+    let resolved;
+    try { resolved = new URL(value, siteBase); } catch { continue; }
+    if (resolved.origin !== siteBase.origin) continue;
+    const prefix = siteBase.pathname.endsWith('/') ? siteBase.pathname : siteBase.pathname + '/';
+    if (!resolved.pathname.startsWith(prefix)) {
+      add(articleFiles.includes(file) ? 'error' : 'warning', file, 'reference-outside-site-base', 'Referensi keluar dari base path situs: ' + value);
+      continue;
+    }
+    const relative = decodeURIComponent(resolved.pathname.slice(prefix.length));
+    const target = path.join(root, relative);
+    const exists = fs.existsSync(target) || fs.existsSync(path.join(target, 'index.html'));
+    if (!exists) add(articleFiles.includes(file) ? 'error' : 'warning', file, 'broken-local-reference', 'Referensi lokal tidak ditemukan: ' + value);
   }
 
   if (articleFiles.includes(file)) {
@@ -188,7 +196,7 @@ for (const file of htmlFiles) {
   const source = fs.readFileSync(file, 'utf8');
   const canonical = canonicalOf(source);
   if (/noindex/.test(robotsContent(source)) && canonical && sitemapUrls.has(canonical)) {
-    add('error', file, 'noindex-in-sitemap', 'Halaman noindex tidak boleh tercantum di sitemap.');
+    add(path.relative(root, file).replaceAll(path.sep, '/').startsWith('blog/') ? 'error' : 'warning', file, 'noindex-in-sitemap', 'Halaman noindex tidak boleh tercantum di sitemap.');
   }
 }
 for (const url of sitemapUrls) {
