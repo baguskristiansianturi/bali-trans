@@ -63,6 +63,8 @@ try{
   const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   if(dims.scroll>dims.viewport+2)throw Error(days+'D mobile overflow: '+JSON.stringify(dims));
   if(await page.locator('.bt4p-long .bt4p-day-nav [data-day]').count()!==days)throw Error(days+'D day navigation count mismatch');
+  if(await page.locator('.bt4p-long .bt4p-day-destinations .bt4p-place').count()!==days)throw Error(days+'D destination image-card count mismatch');
+  if(await page.locator('.bt4p-long .bt4p-day-destinations .bt4p-place img[alt]').count()!==days)throw Error(days+'D destination image alt text mismatch');
   if(await page.locator('.bt4p-long .bt4p-note-item').count()!==days*3)throw Error(days+'D structured notes count mismatch');
   if(!(await page.locator('#harga').innerText()).includes('Harga acuan'))throw Error(days+'D source price note missing');
   await page.locator('#bt-long-hotel').selectOption('yes');
