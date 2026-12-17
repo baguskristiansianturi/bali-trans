@@ -671,3 +671,31 @@ body.bt-article-page .bt-editorial-header{
 
 /* Give itinerary subheadings a clearer weight than their descriptions. */
 .bt-editorial-itinerary h3{font-weight:700}
+
+
+/* Category label sits at the end of the article, immediately before sharing. */
+.bt-editorial-category-footer{
+  display:flex;
+  justify-content:flex-start;
+  margin:25px 0 19px;
+}
+.bt-editorial-category-footer .bt-editorial-category-link{margin:0}
+.bt-article-discovery .bt-related-list{display:grid;gap:3px}
+.bt-article-discovery .bt-related-view-all{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  color:#527466;
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+}
+.bt-article-discovery .bt-related-view-all:hover{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+@media(max-width:680px){
+  .bt-editorial-category-footer{margin:21px 0 17px}
+  .bt-article-discovery .bt-related-view-all{margin-top:16px;font-size:11px}
+}
