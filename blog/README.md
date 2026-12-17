@@ -1,6 +1,6 @@
 # Blog Bali Trans
 
-Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini. Standar aktif saat ini: versi 1.5 (17 Desember 2026).
+Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini. Standar aktif saat ini: versi 1.6 (17 Desember 2026).
 
 ## Gerbang wajib sebelum mengerjakan artikel
 
@@ -23,6 +23,7 @@ Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar edito
 - `architecture/` — standar editorial, SEO, desain, dan arsitektur.
 - `components/` — dokumentasi komponen blog.
 - `assets/css/` dan `assets/js/` — aset khusus blog.
+- `assets/images/` — foto editorial lokal dan placeholder gambar; hindari sumber gambar eksternal saat halaman dirender.
 
 ## Aturan halaman internal
 
