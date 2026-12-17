@@ -753,7 +753,7 @@
                     url:'/bali-trans/index.html?page=destinations'
                 }));
             }
-            const articles = (typeof BALI_BLOGS !== 'undefined' ? BALI_BLOGS : []).filter(b => !b.publicationStatus || b.publicationStatus === 'PUBLISHED').map(b => ({
+            const articles = (typeof BALI_BLOGS !== 'undefined' ? BALI_BLOGS : []).filter(b => b.publicationStatus === 'PUBLISHED').map(b => ({
                 title:b.title,location:'Artikel · Blog Bali Trans · '+(b.category||'Panduan'),category:b.category,
                 terms:[b.title,b.category,b.keywords,b.snippet].filter(Boolean).join(' '),
                 image:b.image||'',url:b.url||('/bali-trans/blog/'+encodeURIComponent(b.id)+'/')
@@ -771,11 +771,15 @@
                 {title:'Paket Tour Bali',location:'Paket perjalanan dan itinerary privat',terms:'paket tour wisata tur perjalanan itinerary private tour',url:'./paket-wisata-bali.html'},
                 {title:'Aktivitas & Tiket Atraksi',location:'Watersport, petualangan dan tiket wisata',terms:'aktivitas activities adventure watersport tiket atraksi',url:'./bali-adventure-activities.html'}
             ];
-            const packages = (typeof BALI_PACKAGES !== 'undefined' ? BALI_PACKAGES : []).map(p => ({
-                title:p.title,location:p.location||p.categoryName||'Paket Tour Bali',
-                terms:[p.title,p.location,p.categoryName,p.category,...(p.highlights||[])].filter(Boolean).join(' '),
-                action:"navigateTo('detail','"+String(p.id).replace(/[^a-zA-Z0-9_-]/g,'')+"'); closeHeaderSearch();"
-            }));
+            const packages = (typeof BALI_PACKAGES !== 'undefined' ? BALI_PACKAGES : []).map(p => {
+                const itineraryTerms=(p.itinerary||[]).flatMap(stop=>[stop.title,stop.desc,stop.time]);
+                const optionTerms=(p.options||[]).flatMap(option=>[option.name,option.desc,...(option.includes||[]),...(option.excludes||[])]);
+                return {
+                    title:p.title,location:p.location||p.categoryName||'Paket Tour Bali',
+                    terms:[p.title,p.location,p.categoryName,p.category,...(p.highlights||[]),...itineraryTerms,...optionTerms].filter(Boolean).join(' '),
+                    action:"navigateTo('detail','"+String(p.id).replace(/[^a-zA-Z0-9_-]/g,'')+"'); closeHeaderSearch();"
+                };
+            });
             const destinationsAsItems = destinations.map(d => ({
                 title:d.title,location:d.location||'Destinasi Bali',terms:d.terms||d.title,
                 action:d.url ? "window.location.href='"+d.url+"'" : "navigateTo('discovery','"+String(d.key||'').replace(/[^a-zA-Z0-9:_-]/g,'')+"'); closeHeaderSearch();"
