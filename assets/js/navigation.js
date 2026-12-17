@@ -101,6 +101,24 @@
                 case 'package-4-hari-3-malam':
                     container.innerHTML = renderFourDayPackageView();
                     break;
+                case 'package-5-hari-4-malam':
+                    container.innerHTML = renderLongStayPackageView('5-hari-4-malam');
+                    break;
+                case 'package-6-hari-5-malam':
+                    container.innerHTML = renderLongStayPackageView('6-hari-5-malam');
+                    break;
+                case 'package-7-hari-6-malam':
+                    container.innerHTML = renderLongStayPackageView('7-hari-6-malam');
+                    break;
+                case 'package-8-hari-7-malam':
+                    container.innerHTML = renderLongStayPackageView('8-hari-7-malam');
+                    break;
+                case 'package-9-hari-8-malam':
+                    container.innerHTML = renderLongStayPackageView('9-hari-8-malam');
+                    break;
+                case 'package-10-hari-9-malam':
+                    container.innerHTML = renderLongStayPackageView('10-hari-9-malam');
+                    break;
                 case 'promotions':
                     container.innerHTML = renderPromoOffersView();
                     break;
@@ -177,6 +195,12 @@
                 packages: ['Bali Tours & Activities | Bali Trans', 'Browse Bali tour packages, activities and private transport options. Check trip details before contacting the team.'],
                 'package-3-hari-2-malam': ['Paket Wisata Bali 3 Hari 2 Malam | Bali Trans', 'Nikmati perjalanan Bali selama 3 hari 2 malam, dari Uluwatu dan Jimbaran hingga Kintamani, Tirta Empul, Tegalalang dan Tanah Lot bersama Bali Trans.'],
                 'package-4-hari-3-malam': ['Paket Wisata Bali 4 Hari 3 Malam | Bali Trans', 'Jelajahi Bali Selatan, Ubud dan Nusa Penida dalam paket wisata Bali 4 hari 3 malam bersama Bali Trans dan supir Muslim profesional.'],
+                'package-5-hari-4-malam': ['Paket Wisata Bali 5 Hari 4 Malam | Bali Trans', 'Jelajahi Bali dalam paket wisata 5 hari 4 malam bersama Bali Trans. Lihat itinerary dan pilihan perjalanan.'],
+                'package-6-hari-5-malam': ['Paket Wisata Bali 6 Hari 5 Malam | Bali Trans', 'Jelajahi Bali dalam paket wisata 6 hari 5 malam bersama Bali Trans. Lihat itinerary dan pilihan perjalanan.'],
+                'package-7-hari-6-malam': ['Paket Wisata Bali 7 Hari 6 Malam | Bali Trans', 'Jelajahi Bali dalam paket wisata 7 hari 6 malam bersama Bali Trans. Lihat itinerary dan pilihan perjalanan.'],
+                'package-8-hari-7-malam': ['Paket Wisata Bali 8 Hari 7 Malam | Bali Trans', 'Jelajahi Bali dalam paket wisata 8 hari 7 malam bersama Bali Trans. Lihat itinerary dan pilihan perjalanan.'],
+                'package-9-hari-8-malam': ['Paket Wisata Bali 9 Hari 8 Malam | Bali Trans', 'Jelajahi Bali dalam paket wisata 9 hari 8 malam bersama Bali Trans. Lihat itinerary dan pilihan perjalanan.'],
+                'package-10-hari-9-malam': ['Paket Wisata Bali 10 Hari 9 Malam | Bali Trans', 'Jelajahi Bali dalam paket wisata 10 hari 9 malam bersama Bali Trans. Lihat itinerary dan pilihan perjalanan.'],
                 promotions: ['Promo & Penawaran Bali | Bali Trans', 'Jelajahi penawaran pilihan untuk transportasi, paket tour dan aktivitas di Bali.'],
                 destinations: ['Bali Destinations | Bali Trans', 'Explore Bali beaches, temples, waterfalls, lakes and other destinations across the island.'],
                 discovery: ['Explore Bali Regions | Bali Trans', 'Discover destinations and travel experiences across Bali with Bali Trans.'],
