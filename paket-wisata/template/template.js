@@ -43,7 +43,13 @@ function renderFourDayPackageView() {
     const dayArticles=[...root.querySelectorAll('.bt4p-day[id]')];
     const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
     function setDay(day, subsection){
-      dayLinks.forEach(a=>a.classList.toggle('is-active',a.dataset.day===String(day)));
+      const activeLink=dayLinks.find(a=>a.dataset.day===String(day));
+      dayLinks.forEach(a=>a.classList.toggle('is-active',a===activeLink));
+      if(activeLink){
+        const strip=activeLink.parentElement;
+        const targetLeft=activeLink.offsetLeft-(strip.clientWidth-activeLink.offsetWidth)/2;
+        strip.scrollTo({left:Math.max(0,targetLeft),behavior:'smooth'});
+      }
       subLinks.forEach(a=>{
         a.href='#bt4-day-'+day+'-'+a.dataset.subsection;
         a.classList.toggle('is-active',a.dataset.subsection===(subsection||'description'));
