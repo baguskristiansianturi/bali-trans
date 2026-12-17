@@ -48,4 +48,28 @@ try{
  if(errors.length)throw Error('3D2N JS errors: '+errors.join('; '));
  console.log('PASS 3D2N mobile 390px; shared template, three itinerary days, eight destinations and quote CTA');
  await page.close();
+
+ for(const days of [5,6,7,8,9,10]){
+  const nights=days-1,id=days+'-hari-'+nights+'-malam';
+  const page=await browser.newPage({viewport:{width:390,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:4173/?page=package-'+id,{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('.bt4p-long #bt-long-total',{timeout:20000});
+  await page.waitForTimeout(100);
+  const count=await page.locator('.bt4p-long .bt4p-day').count();
+  if(count!==days)throw Error(days+'D page should render '+days+' days, got '+count);
+  const title=(await page.locator('.bt4p-long .bt4p-hero h1').innerText()).replace(/\\s+/g,' ').trim();
+  if(title!=='Paket Wisata Bali '+days+' Hari '+nights+' Malam')throw Error('Unexpected '+days+'D title: '+title);
+  const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
+  if(dims.scroll>dims.viewport+2)throw Error(days+'D mobile overflow: '+JSON.stringify(dims));
+  if(await page.locator('.bt4p-long .bt4p-day-nav [data-day]').count()!==days)throw Error(days+'D day navigation count mismatch');
+  if(await page.locator('.bt4p-long .bt4p-note-item').count()!==days*3)throw Error(days+'D structured notes count mismatch');
+  if(!(await page.locator('#harga').innerText()).includes('Harga acuan'))throw Error(days+'D source price note missing');
+  await page.locator('#bt-long-hotel').selectOption('yes');
+  await page.locator('#bt-long-guests').selectOption('3');
+  if(!(await page.locator('#bt-long-total').innerText()).startsWith('Rp'))throw Error(days+'D price calculator did not update');
+  if(errors.length)throw Error(days+'D JS errors: '+errors.join('; '));
+  console.log('PASS '+days+'D'+nights+'N mobile 390px; '+days+' itinerary days, navigation, notes and live pricing');
+  await page.close();
+ }
 }finally{await browser.close();server.close();}
