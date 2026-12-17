@@ -113,7 +113,7 @@ Pengguna menegaskan bahwa proses harus berjalan bertahap dan setiap hasil pentin
 - Setelah artikel resmi diterbitkan dan diverifikasi, ruang kerja aktif dapat dibersihkan sesuai prosedur reset; template dan panduan generik tetap dipertahankan.
 
 ### Penamaan
-Nama ruang preview adalah **Project Preview** (bukan BDM Trans, bukan Project Review). Rute yang sebelumnya dibahas sebagai target ialah `/project-preview/`; deployment belum terverifikasi pada sesi ini.
+Nama ruang preview adalah **Project Preview** (bukan BDM Trans, bukan Project Review). Rute aktif: `/bali-trans/project-preview/`, langsung di repo Bali Trans pada `project-preview/index.html`; tidak memakai repo terpisah.
 
 ### Catatan akses
 GitHub Pages standar menyajikan halaman sebagai situs publik. URL yang tidak ditautkan dari katalog dan diberi noindex tidak sama dengan perlindungan akses. Jangan mengklaim preview benar-benar privat atau menyimpan materi rahasia di sana sebelum mekanisme aksesnya dipastikan. Jangan pernah memasukkan preview ke katalog publik.
@@ -130,5 +130,5 @@ GitHub Pages standar menyajikan halaman sebagai situs publik. URL yang tidak dit
 
 ### Status setelah sesi ini
 - Kerangka artikel dan naskah masih berkembang; belum final.
-- Project Preview belum berhasil dibuat/deploy pada sesi ini.
+- Project Preview Pantai Kuta sudah ditempatkan di repo Bali Trans. Halaman memiliki `noindex,nofollow,noarchive` untuk robots dan Googlebot, tidak tercantum di `sitemap.xml`, tidak dimasukkan ke katalog, dan tidak ada di data pencarian global `assets/js/data.js`. Commit: `b86489c`. URL: `https://baguskristiansianturi.github.io/bali-trans/project-preview/`. Tampilan live belum bisa diverifikasi lewat browser internal.
 - Perubahan dokumen kerja harus langsung diterapkan saat ada hasil sharing/keputusan baru yang relevan.
