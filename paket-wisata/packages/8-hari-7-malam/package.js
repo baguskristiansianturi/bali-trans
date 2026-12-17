@@ -350,14 +350,16 @@
   ],
   "includes": [
     "Kendaraan pribadi ber-AC selama program",
-    "Supir Bali Trans",
+    "Supir Muslim Bali Trans",
     "BBM dan biaya parkir",
     "Tiket masuk destinasi sesuai itinerary",
     "Air mineral selama perjalanan",
     "Antar-jemput Bandara Ngurah Rai",
-    "Fast boat pulang-pergi Nusa Penida untuk hari kunjungan pulau",
+    "Makan siang 6 kali sesuai susunan program",
+    "Makan malam seafood di Jimbaran satu kali",
     "Aktivitas watersport Tanjung Benoa sesuai program",
-    "Wisata dolphin Lovina sesuai program"
+    "Wisata dolphin Lovina menggunakan perahu tradisional sesuai program",
+    "Fast boat pulang-pergi Nusa Penida untuk hari kunjungan pulau"
   ],
   "notes": [
     "Harga acuan Bali Golden Tour per orang untuk minimal 2 peserta; konfirmasi ulang harga dan ketersediaan sebelum pemesanan.",
