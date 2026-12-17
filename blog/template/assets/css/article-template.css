@@ -722,3 +722,29 @@ body.bt-article-page .bt-editorial-header{
 }
 @media(max-width:380px){.bt-editorial-toc{column-gap:6px;padding-inline:6px}.bt-editorial-toc a{min-height:32px;padding:5px 7px;padding-right:12px;font-size:11px;line-height:1.3}}
 @media(prefers-reduced-motion:reduce){.bt-editorial-toc a,.bt-editorial-toc a::after{transition:none}}
+
+
+/* Standalone article page reset: remove the browser's default 8px body margin.
+   Keep the shared header and footer flush to the viewport on every screen size. */
+html,
+body.bt-blog-page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0!important;
+  overflow-x:clip;
+}
+body.bt-article-page{
+  position:relative;
+  padding:0!important;
+}
+body.bt-article-page>.bt-home-site-header,
+body.bt-article-page>.bt-site-footer{
+  width:100%;
+  max-width:100%;
+  margin-inline:0!important;
+}
+body.bt-article-page .bt-site-footer{
+  display:block;
+  box-sizing:border-box;
+}
