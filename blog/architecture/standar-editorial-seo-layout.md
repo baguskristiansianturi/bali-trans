@@ -111,7 +111,7 @@ Gunakan blok yang tersedia di Pustaka Blok:
 - Kartu destinasi/fitur: gambar, judul, dan deskripsi dengan hierarki yang rapi.
 - Tabel dan harga: hanya bila perbandingan lebih mudah dipahami dalam bentuk tabel; bungkus tabel lebar dengan scroll horizontal khusus.
 - Daftar bullet/nomor: pilih bentuk sesuai urutan atau tingkat kepentingan. Marker menggunakan bulatan sage yang ringan; daftar bernomor memakai angka di dalam bulatan.
-- Pada daftar dengan judul dan uraian, judul poin wajib berada pada baris tersendiri dan uraian tepat di bawahnya. Beri jarak antarpoin yang cukup agar tiap butir mudah dipindai di layar ponsel; setelah daftar, sisakan ruang sebelum paragraf atau komponen berikutnya.
+- Pada daftar dengan judul dan uraian, judul poin wajib berada pada baris tersendiri dengan bobot tebal (700), sedangkan uraian di bawahnya memakai bobot normal (400). Keduanya memakai line-height yang sama tanpa jarak tambahan khusus di antara judul dan uraian. Beri jeda yang jelas antarpoin dan setelah daftar. Lebar daftar dibuat sedikit lebih sempit daripada kolom artikel serta diposisikan di tengah.
 - Gunakan struktur semantik `ul` untuk butir tanpa urutan dan `ol` untuk langkah berurutan. Pertahankan pembungkusan teks yang aman agar uraian panjang tidak bertabrakan dengan marker.
 
 Jangan menyalin gaya blok secara terpisah ke setiap artikel. Gunakan class dan stylesheet pustaka yang sama, atau salin markup yang ditentukan sambil mempertahankan class-nya.
