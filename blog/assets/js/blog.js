@@ -6,7 +6,9 @@
   const cards=[...root.querySelectorAll('.latest-card')];
   const chips=[...root.querySelectorAll('.filter-chip')];
   const empty=root.querySelector('#blogEmpty');
-  let active='semua';
+  const params=new URLSearchParams(window.location.search);
+  const requestedCategory=params.get('kategori');
+  let active=['cerita','destinasi','tips'].includes(requestedCategory)?requestedCategory:'semua';
   let query='';
   function applyFilters(){
     let visible=0;
@@ -19,6 +21,15 @@
       if(show)visible++;
     });
     empty.hidden=visible>0;
+  }
+  chips.forEach(chip=>{
+    const selected=chip.dataset.filter===active;
+    chip.classList.toggle('is-active',selected);
+    chip.setAttribute('aria-pressed',String(selected));
+  });
+  if(active!=='semua'){
+    const selectedChip=chips.find(chip=>chip.dataset.filter===active);
+    if(selectedChip) selectedChip.click();
   }
   chips.forEach(chip=>chip.addEventListener('click',()=>{
     active=chip.dataset.filter;
