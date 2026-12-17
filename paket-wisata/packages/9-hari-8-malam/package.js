@@ -195,7 +195,7 @@
       ]
     },
     {
-      "n": "03",
+      "n": "04",
       "area": "Nusa Penida Barat",
       "title": "Jelajah pesisir Nusa Penida: Angel’s Billabong, Broken Beach, Kelingking dan Crystal Bay",
       "desc": "Menyeberang dari Pelabuhan Sanur menuju Nusa Penida menggunakan fast boat. Setibanya di pulau, jelajahi bentang pesisir barat yang terkenal dengan kolam alami Angel’s Billabong, lengkungan karang Broken Beach, dan panorama tebing Kelingking. Jika waktu serta kondisi perjalanan memungkinkan, kunjungan dilanjutkan ke Crystal Bay sebelum kembali ke Bali.",
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "n": "04",
+      "n": "05",
       "area": "Ubud",
       "title": "Air Terjun Tegenungan, Tari Barong, Celuk dan wisata budaya Ubud",
       "desc": "Jelajahi sisi budaya dan alam Ubud melalui kunjungan ke Air Terjun Tegenungan, pertunjukan Tari Barong, serta Desa Celuk yang dikenal dengan kerajinan peraknya. Waktu berikutnya dapat digunakan untuk menikmati suasana Monkey Forest dan pasar seni Ubud. Urutan kegiatan disesuaikan dengan jadwal pertunjukan dan kondisi perjalanan.",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "n": "05",
+      "n": "06",
       "area": "Tampaksiring, Kintamani & Bangli",
       "title": "Tirta Empul, Tegallalang, Kintamani dan Desa Penglipuran",
       "desc": "Perjalanan hari ini menggabungkan warisan budaya dan panorama dataran tinggi. Kunjungi Pura Tirta Empul dan Teras Sawah Tegallalang sebelum menikmati pemandangan Gunung Batur dari Kintamani. Rute dilanjutkan ke Desa Penglipuran yang dikenal dengan tata ruang tradisionalnya, serta kebun kopi bila waktu kunjungan memungkinkan.",
@@ -410,7 +410,7 @@
       ]
     },
     {
-      "n": "06",
+      "n": "07",
       "area": "Lovina & Dataran Tinggi Utara",
       "title": "Dolphin Lovina, Wanagiri, Danau Tamblingan dan Handara Gate",
       "desc": "Mulai hari lebih awal untuk mengikuti perjalanan perahu menyaksikan lumba-lumba di perairan Lovina. Setelah kembali ke darat, perjalanan berlanjut ke dataran tinggi Bali Utara dengan panorama Danau Tamblingan dari Wanagiri, kemudian singgah di Handara Gate dan Pura Ulun Danu Beratan. Rute ini menggabungkan pengalaman pesisir pagi dan udara sejuk pegunungan.",
