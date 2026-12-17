@@ -19,3 +19,8 @@ Dokumentasi lengkap aturan font, ukuran, bobot, warna, grid, spacing, breakpoint
 ## Gerbang SEO sebelum publikasi
 
 Template preview adalah contoh struktur dan tetap noindex. Saat membuat artikel publik, lengkapi metadata canonical/Open Graph/Twitter, JSON-LD BlogPosting dan BreadcrumbList, serta data gambar sesuai standar SEO bagian 10. Pastikan satu H1, urutan H2/H3, posisi gambar yang kontekstual, alt dan dimensi asli, tautan valid, dan sitemap. Jangan mengubah desain visual untuk memenuhi aturan struktur ini.
+
+
+## Alur naskah selesai → artikel siap publikasi
+
+Setiap kali naskah tulisan sudah selesai dan akan dipublikasikan, buka `PANDUAN-PENULISAN-SEO.md` terlebih dahulu. Dokumen itu adalah lembar kerja wajib untuk menilai naskah, menyusun struktur heading, menentukan penempatan dan atribut gambar, mengisi metadata, membuat data terstruktur, serta memeriksa sitemap. Setelah semua data siap, masukkan konten ke salinan utuh `preview/index.html`. Jangan menganggap preview sebagai halaman publik; preview tetap noindex dan hanya menjadi master struktur.

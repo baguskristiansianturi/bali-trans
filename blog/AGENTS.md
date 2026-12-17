@@ -13,7 +13,8 @@ Before planning an implementation or editing any blog file, read all of the foll
 5. `blog/template/README.md`
 6. `blog/template/ACUAN-DESAIN.md`
 7. The complete canonical HTML: `blog/template/preview/index.html`
-8. The canonical article CSS and JS: `blog/template/assets/css/article-template.css` and `blog/template/assets/js/article-template.js`
+8. The publication authoring guide `blog/template/PANDUAN-PENULISAN-SEO.md`.
+9. The canonical article CSS and JS: `blog/template/assets/css/article-template.css` and `blog/template/assets/js/article-template.js`
 
 Do not rely on memory, previous chat summaries, old article pages, screenshots alone, or assumptions about class names. Re-read the current files for each new article task because the rules and master can change.
 
@@ -23,7 +24,7 @@ If any required source cannot be read, **stop and report exactly which source is
 
 For every new article or migration of an existing article:
 
-1. Start from the complete `blog/template/preview/index.html` document. Duplicate its full HTML structure as the article basis.
+1. Start from the complete `blog/template/preview/index.html` document and follow `blog/template/PANDUAN-PENULISAN-SEO.md` from manuscript review through publication checklist. Duplicate its full HTML structure as the article basis.
 2. Preserve the master DOM structure and component order exactly. Do not rebuild the page from memory, recreate it from CSS class names, or assemble a similar-looking approximation.
 3. Preserve every master element, class, ID pattern where applicable, SVG path, icon, button, accessibility attribute, data attribute, wrapper, and component structure. This includes breadcrumb, editorial header, cover, TOC, article body, closing section, category link, share controls, author/byline, related articles, and all reusable blocks that are present in the master.
 4. Replace only article-specific content and values: title, deck, cover image/caption/alt, TOC labels and matching section IDs, lead and body copy, relevant content blocks, category destination, article URL/canonical/social metadata, publication data, and related-article data.
@@ -67,3 +68,10 @@ Before commit, verify:
 - sitemap includes the public canonical article and excludes all noindex/internal pages.
 
 A successful visual comparison does not replace this SEO structure check. Do not change CSS, JS, typography, spacing, colors, or component layout when the task is an SEO structure correction unless separately requested.
+
+
+## Manuscript-to-publication workflow — mandatory
+
+When the user says a manuscript is ready to publish, do not publish directly from raw prose. First use `blog/template/PANDUAN-PENULISAN-SEO.md` as the editorial intake and publication worksheet. Check search intent, title/H1/deck, section outline, image plan and image metadata, internal references, publication dates, category, canonical URL, social metadata, JSON-LD, and sitemap entry. Then place the approved manuscript into the canonical master HTML structure. Keep all master components and visual behavior unchanged; only article-specific content and data may vary.
+
+The SEO guide is part of the LDP master system, not optional background reading. Read it for every new article and every article publication/migration.

@@ -116,3 +116,10 @@ Bagian ini adalah spesifikasi struktur HTML dan metadata, bukan instruksi mengub
 9. **Validasi:** periksa HTML publik setelah deploy, metadata, heading, gambar, tautan, JSON-LD, dan sitemap. Gunakan Rich Results Test/URL Inspection bila tersedia.
 
 Detail dan checklist mengikat ada pada `../architecture/standar-editorial-seo-layout.md` bagian 10. Jika ada perbedaan, dokumen standar tersebut menjadi acuan tertinggi.
+
+
+## Catatan penggunaan LDP saat naskah siap diterbitkan
+
+LDP bukan hanya contoh tampilan. File `preview/index.html` adalah master DOM; `PANDUAN-PENULISAN-SEO.md` adalah catatan kerja wajib untuk mengubah naskah final menjadi artikel publik. Setiap publikasi harus melalui panduan tersebut sebelum HTML artikel dibuat. Aturan SEO struktural dari `../architecture/standar-editorial-seo-layout.md` bagian 10 tetap menjadi standar teknis tertinggi. Tidak boleh ada perubahan desain untuk memenuhi aturan SEO; struktur HTML dan metadata yang disesuaikan.
+
+Urutan keputusan: naskah final → telaah search intent dan kelengkapan → peta H2/H3 → rencana gambar → metadata dan tautan → salin master LDP → JSON-LD dan sitemap → validasi → deploy dan cek halaman publik.

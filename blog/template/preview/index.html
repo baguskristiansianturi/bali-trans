@@ -11,6 +11,20 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="googlebot" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!--
+    LDP / CATATAN SEO UNTUK ARTIKEL PUBLIK
+    File ini adalah PREVIEW master, bukan halaman artikel publik. Pertahankan noindex di preview.
+    Saat membuat artikel publik, isi metadata unik: title, meta description, canonical absolut,
+    robots index/follow, Open Graph article (type, site_name, url, title, description, image, image:alt),
+    dan Twitter summary_large_image (title, description, image). Samakan URL canonical, og:url,
+    mainEntityOfPage, breadcrumb, dan sitemap.
+    Tambahkan JSON-LD BlogPosting/Article dan BreadcrumbList yang cocok dengan konten yang terlihat.
+    Contoh properti BlogPosting wajib: headline, description, image, datePublished, dateModified,
+    author, publisher, mainEntityOfPage, inLanguage. Gunakan URL gambar absolut; image schema
+    harus gambar artikel, bukan avatar/logo. Jangan salin metadata preview ke artikel publik.
+    Lihat ../PANDUAN-PENULISAN-SEO.md dan ../../architecture/standar-editorial-seo-layout.md bagian 10.
+  -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
@@ -22,6 +36,7 @@
 <body class="bt-blog-page bt-article-page bt-library-page bt-use-home-header">
   <main class="bt-article bt-library" id="top">
     <article class="bt-editorial-article">
+      <!-- STRUKTUR SEO: breadcrumb harus sesuai hierarki situs dan URL kategori yang benar. -->
       <nav class="bt-article-breadcrumb" aria-label="Breadcrumb">
         <a href="../../../">Beranda</a>
         <span aria-hidden="true">/</span>
@@ -29,17 +44,20 @@
         <span aria-hidden="true">/</span>
         <span aria-current="page">Panduan Liburan ke Bali</span>
       </nav>
+      <!-- STRUKTUR SEO: tepat satu H1; deck menjelaskan cakupan/manfaat artikel. -->
       <header class="bt-editorial-header">
         <h1>Panduan Liburan ke Bali: Menyusun Perjalanan 4 Hari 3 Malam yang Nyaman</h1>
         <p class="bt-editorial-deck">Bali menawarkan banyak pengalaman dalam satu pulau. Agar waktu liburan terasa lebih leluasa, mulailah dengan memilih kawasan yang tepat, mengatur rute yang searah, dan menyisakan waktu untuk menikmati setiap tempat.</p>
       </header>
 
+      <!-- STRUKTUR SEO GAMBAR: cover relevan, setelah H1/deck; alt deskriptif; dimensi asli; eager/high priority. -->
       <figure class="bt-editorial-cover">
-        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85" alt="Pemandangan pura dan alam tropis di Bali" fetchpriority="high">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85" alt="Pemandangan pura dan alam tropis di Bali" width="1600" height="820" fetchpriority="high" decoding="async">
         <figcaption>Keindahan Bali dapat dinikmati dengan perjalanan yang direncanakan sesuai kebutuhan.</figcaption>
       </figure>
 
       <div class="bt-editorial-layout">
+        <!-- STRUKTUR SEO: setiap tautan TOC wajib cocok dengan satu ID section yang unik. -->
         <aside class="bt-editorial-toc" aria-label="Daftar isi">
           <p><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h8"/></svg><span>DALAM ARTIKEL INI</span></p>
           <a href="#rencana">Mulai menyusun rencana</a>
@@ -53,8 +71,10 @@
         </aside>
 
         <div class="bt-editorial-body">
+          <!-- STRUKTUR SEO: lead menjawab kebutuhan utama pembaca secara langsung. -->
           <p class="bt-editorial-lead">Liburan singkat tetap bisa terasa lengkap tanpa harus mengunjungi semua tempat sekaligus. Empat hari tiga malam memberi cukup waktu untuk menikmati beberapa sisi Bali, selama agenda disusun dengan jarak dan waktu tempuh yang realistis.</p>
 
+          <!-- STRUKTUR SEO ISI: H2 = topik utama; H3 = subtopik H2; jangan melompati tingkat heading. -->
           <section id="rencana">
             <h2>Mulai dengan menentukan jenis liburan</h2>
             <p>Sebelum memilih tempat wisata, tentukan pengalaman seperti apa yang ingin Anda nikmati. Sebagian orang datang untuk bersantai di pantai, sebagian lainnya ingin mengenal budaya lokal, menjelajahi alam, atau mencoba berbagai kuliner.</p>
@@ -66,8 +86,9 @@
             <h2>Pilih kawasan menginap sesuai rencana</h2>
             <p>Setiap kawasan di Bali memiliki suasana dan karakter yang berbeda. Seminyak dan Canggu dikenal dengan pilihan tempat makan serta suasana yang dinamis. Kuta dan Legian menawarkan akses ke berbagai fasilitas wisata, sedangkan Jimbaran dan Nusa Dua cocok bagi wisatawan yang ingin menikmati kawasan pesisir dan resor.</p>
             <p>Ubud dapat dipertimbangkan jika Anda ingin lebih dekat dengan alam, persawahan, seni, dan budaya. Untuk perjalanan singkat, memilih satu kawasan sebagai titik menginap biasanya lebih praktis daripada berpindah hotel setiap malam.</p>
+            <!-- STRUKTUR SEO GAMBAR: letakkan dalam section relevan, dekat paragraf yang memberi konteks. -->
             <figure class="bt-editorial-inline-image">
-              <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80" alt="Hamparan sawah hijau di kawasan pedesaan Bali" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80" alt="Hamparan sawah hijau di kawasan pedesaan Bali" width="1200" height="675" loading="lazy" decoding="async">
               <figcaption>Suasana pedesaan dan persawahan menjadi salah satu daya tarik kawasan Ubud.</figcaption>
             </figure>
             <p>Periksa lokasi penginapan melalui peta sebelum memesan. Hotel yang berada dalam kawasan yang sama belum tentu memiliki akses jalan dan waktu tempuh yang serupa.</p>

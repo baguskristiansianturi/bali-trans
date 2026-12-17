@@ -1,7 +1,7 @@
 # Standar Editorial, SEO, dan Desain Blog Bali Trans
 
 **Status: PEDOMAN UTAMA — berlaku untuk seluruh artikel dan halaman editorial**  
-**Versi:** 1.3 · **Pembaruan:** 17 Desember 2026
+**Versi:** 1.4 · **Pembaruan:** 17 Desember 2026
 
 Dokumen ini adalah sumber aturan utama. Sebelum membuat atau mengubah artikel, baca dokumen ini dan periksa contoh visual di `/blog/pustaka-blok/`. Jika ada perubahan yang disetujui kemudian, perbarui dokumen ini; versi terbaru yang tersimpan menjadi acuan.
 
@@ -251,3 +251,21 @@ Setiap artikel publik wajib memiliki JSON-LD yang valid dan sesuai konten:
 - [ ] Halaman internal/preview tetap noindex dan tidak masuk sitemap.
 - [ ] Perubahan hanya menyentuh file yang relevan.
 - [ ] Build dan deploy berhasil serta URL publik diperiksa.
+
+
+## 13. Alur penggunaan LDP dari naskah hingga publikasi
+
+LDP (master template artikel) dan panduan penulisan SEO merupakan satu sistem. Standar pada bagian 10 adalah aturan teknis yang mengikat; `blog/template/PANDUAN-PENULISAN-SEO.md` adalah lembar kerja yang wajib digunakan ketika naskah sudah selesai dan akan dimasukkan ke LDP.
+
+Alur wajib:
+1. Telaah naskah final terhadap topik utama, maksud pencarian, kebutuhan pembaca, akurasi, dan kelengkapan jawaban.
+2. Tetapkan title SEO, H1, deck, meta description, slug, canonical, kategori, penulis, tanggal publikasi/perubahan, dan gambar utama.
+3. Susun urutan H2/H3 berdasarkan pertanyaan dan alur informasi; jangan mengubah level heading demi tampilan.
+4. Buat rencana gambar: cover dan gambar inline, konteks penempatan, sumber/lisensi, alt, caption, dimensi asli, format/ukuran, dan prioritas loading.
+5. Petakan internal link, sumber eksternal, breadcrumb, daftar isi, dan ID section.
+6. Masukkan naskah dan data ke salinan struktur HTML LDP; pertahankan seluruh DOM, komponen, ikon, CSS, JS, dan urutan master.
+7. Lengkapi metadata sosial, JSON-LD, dan sitemap menggunakan data yang sama dengan konten yang tampil.
+8. Jalankan checklist publikasi pada panduan SEO, validasi source HTML dan tautan, bandingkan DOM terhadap master, lalu deploy dan verifikasi URL publik.
+9. Catat tanggal publikasi pertama secara permanen. Ubah tanggal modifikasi hanya ketika ada perubahan substantif.
+
+Tidak ada artikel yang boleh melewati langkah ini hanya karena naskahnya sudah selesai atau tampilannya sudah benar. SEO struktural harus diperiksa sebelum publikasi. Aturan ini tidak mengubah desain visual LDP.
