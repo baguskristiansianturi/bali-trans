@@ -61,22 +61,34 @@ Buat inventaris untuk cover dan setiap gambar inline:
 |---|---|
 | Fungsi | Cover representatif atau gambar pendukung section tertentu |
 | Posisi | Cover setelah H1/deck; gambar inline dekat paragraf relevan di section-nya |
-| Sumber | Aset sendiri atau sumber dengan izin/lisensi penggunaan yang jelas |
+| Sumber | Foto final disimpan sebagai aset lokal repository; lisensi/sumber dicatat dengan benar |
 | Nama file | Deskriptif, huruf kecil, dipisahkan tanda hubung jika aset dikelola sendiri |
 | Alt | Menjelaskan isi/fungsi gambar secara spesifik; tanpa keyword stuffing |
 | Caption | Tambahkan hanya jika memberi konteks, lokasi, kredit, atau lisensi |
 | Dimensi | Isi width dan height sesuai dimensi file yang benar; jangan menebak |
-| URL | Stabil, absolut untuk metadata/schema, publik, dan dapat diakses crawler |
-| Loading | Cover di awal: eager/default dan fetchpriority high, tanpa lazy; gambar bawah lipatan: lazy dan decoding async bila sesuai |
-| Responsif | Gunakan ukuran gambar yang sesuai; srcset/sizes bila tersedia beberapa varian |
+| URL | URL publik menunjuk aset lokal repository; URL absolut yang sama dipakai metadata/schema |
+| Loading | Cover: fetchpriority high, decoding async, tanpa lazy; gambar bawah lipatan: lazy dan decoding async |
+| Responsif | Simpan varian AVIF/WebP yang relevan; gunakan srcset/sizes agar ponsel tidak mengunduh gambar desktop |
 
 Jangan:
+- memuat gambar dari URL eksternal/CDN/render saat halaman dibuka;
+- menghapus ruang figure saat foto belum tersedia; gunakan placeholder lokal dengan rasio tetap;
 - mengumpulkan seluruh gambar di akhir artikel;
 - menempatkan gambar jauh dari pembahasan yang terkait;
 - menggunakan alt generik seperti “gambar Bali” bila objeknya dapat dijelaskan lebih spesifik;
 - memakai gambar dekoratif untuk menyampaikan informasi penting;
 - memakai logo/avatar sebagai gambar utama artikel di schema;
 - mengarang dimensi, kredit, atau lisensi.
+
+## E. Performa dan keterbacaan
+
+- [ ] Tidak ada font eksternal Google Fonts; gunakan system font stack agar teks langsung tampil.
+- [ ] Semua gambar tampilan artikel berasal dari `blog/assets/images/`.
+- [ ] Cover mempunyai prioritas tinggi; gambar bawah lipatan lazy-load.
+- [ ] Ukuran file dan varian gambar sesuai perangkat; detail tetap tajam dan tidak pecah.
+- [ ] Placeholder lokal dipakai jika foto belum tersedia; rasio dan ruang gambar tetap stabil.
+- [ ] Uji teks, kontras, line-height, dan lebar paragraf pada ponsel.
+- [ ] Periksa LCP, CLS, dan INP pada halaman live jika alat pengukuran tersedia.
 
 ## E. Tautan dan navigasi
 
