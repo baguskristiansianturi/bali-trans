@@ -168,9 +168,9 @@ function renderFourDayPackageView() {
     </section>
     <section class="bt4p-section bt-wrap" id="cara-pesan"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Pemesanan mudah</p><h2>Cara memesan paket wisata</h2><p>Rencanakan tanggal perjalanan dan konfirmasikan kebutuhan Anda bersama tim Bali Trans.</p></div></div>
       <div class="bt4p-booking-steps">
-        <div><span>01</span><i class="far fa-calendar-check"></i><h3>Tentukan tanggal</h3><p>Pilih tanggal keberangkatan, jumlah peserta, serta kategori hotel yang diinginkan.</p></div>
-        <div><span>02</span><i class="fab fa-whatsapp"></i><h3>Minta penawaran</h3><p>Kirim pilihan paket melalui WhatsApp. Tim kami membantu mengecek hotel, kendaraan, dan ketersediaan layanan.</p></div>
-        <div><span>03</span><i class="far fa-check-circle"></i><h3>Konfirmasi pesanan</h3><p>Periksa rincian itinerari dan penawaran. Pemesanan dilanjutkan setelah detail serta ketentuan disepakati.</p></div>
+        <div><span>01</span><div class="bt4p-step-heading"><i class="far fa-calendar-check"></i><h3>Tentukan tanggal</h3></div><p>Pilih tanggal keberangkatan, jumlah peserta, serta kategori hotel yang diinginkan.</p></div>
+        <div><span>02</span><div class="bt4p-step-heading"><i class="fab fa-whatsapp"></i><h3>Minta penawaran</h3></div><p>Kirim pilihan paket melalui WhatsApp. Tim kami membantu mengecek hotel, kendaraan, dan ketersediaan layanan.</p></div>
+        <div><span>03</span><div class="bt4p-step-heading"><i class="far fa-check-circle"></i><h3>Konfirmasi pesanan</h3></div><p>Periksa rincian itinerari dan penawaran. Pemesanan dilanjutkan setelah detail serta ketentuan disepakati.</p></div>
       </div>
     </section>
     <section class="bt4p-section bt-wrap" id="faq"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Informasi perjalanan</p><h2>Pertanyaan yang sering diajukan</h2></div></div><div class="bt4p-faq">
