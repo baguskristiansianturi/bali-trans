@@ -8,12 +8,12 @@
   const empty=root.querySelector('#blogEmpty');
   const params=new URLSearchParams(window.location.search);
   const requestedCategory=params.get('kategori');
-  let active=['cerita','destinasi','tips'].includes(requestedCategory)?requestedCategory:'semua';
+  let active=['cerita','destinasi','pantai','tips'].includes(requestedCategory)?requestedCategory:'semua';
   let query='';
   function applyFilters(){
     let visible=0;
     cards.forEach(card=>{
-      const categoryMatch=active==='semua'||card.dataset.category===active;
+      const categoryMatch=active==='semua'||card.dataset.category===active||(active==='destinasi'&&card.dataset.parentCategory===active);
       const text=(card.dataset.search||'')+' '+card.textContent;
       const queryMatch=!query||text.toLocaleLowerCase('id').includes(query);
       const show=categoryMatch&&queryMatch;
