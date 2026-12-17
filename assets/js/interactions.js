@@ -666,13 +666,43 @@
         function handleGlobalSearch(query, targetId) {
             const dropdown = document.getElementById(targetId || 'searchResultsDropdown');
             if (!dropdown) return;
-            const term = String(query || '').trim().toLocaleLowerCase();
-            if (!term) {
-                dropdown.classList.add('hidden');
-                dropdown.innerHTML = '';
-                return;
-            }
+            const rawTerm = String(query || '').trim();
+            const normalize = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase().replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, ' ').trim();
+            const compact = value => normalize(value).replace(/\\s+/g, '');
             const escapeHtml = value => String(value || '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+            const editDistance = (a, b) => {
+                if (a === b) return 0;
+                if (!a || !b) return Math.max(a.length, b.length);
+                if (Math.abs(a.length - b.length) > 2) return 3;
+                let prev = Array.from({length:b.length+1}, (_,i)=>i);
+                for (let i=1;i<=a.length;i++) {
+                    const row=[i];
+                    for(let j=1;j<=b.length;j++) row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+                    prev=row;
+                }
+                return prev[b.length];
+            };
+            const term = normalize(rawTerm);
+            const queryTokens = term.split(/\\s+/).filter(Boolean);
+            const scoreItem = item => {
+                const hay = normalize([item.title,item.location,item.terms,item.category,item.keywords,item.description].filter(Boolean).join(' '));
+                const hayCompact = hay.replace(/\\s+/g,'');
+                const qCompact = compact(rawTerm);
+                if (!term) return 0;
+                if (hay === term) return 120;
+                if (hay.startsWith(term) || hay.includes(' '+term)) return 110;
+                if (qCompact.length >= 4 && hayCompact.includes(qCompact)) return 108;
+                let score=0, matched=0;
+                const words=hay.split(' ').filter(Boolean);
+                for(const token of queryTokens){
+                    if(words.some(word=>word===token)){score+=24;matched++;continue;}
+                    if(words.some(word=>word.startsWith(token))){score+=19;matched++;continue;}
+                    if(token.length>=4 && words.some(word=>Math.min(token.length>=8?2:1,editDistance(token,word))===editDistance(token,word))){score+=12;matched++;continue;}
+                    if(token.length>=4 && words.some(word=>word.includes(token))){score+=10;matched++;continue;}
+                }
+                if(matched===queryTokens.length) score+=18;
+                return score;
+            };
             const destinations = [
                 {title:'North Bali',location:'Lovina · Singaraja · Buleleng',key:'region:north',terms:'north bali bali utara buleleng singaraja'},
                 {title:'Private Driver in Bali',location:'Private transport · Flexible itinerary',key:'service:private-driver',terms:'private driver private transport sopir pribadi driver charter'},
@@ -712,29 +742,61 @@
                 {title:'Perancak Fishing Village',location:'West Bali · Coastal village',key:'place:perancak',terms:'perancak fishing village'},
                 {title:'Gilimanuk Bay',location:'West Bali · Coast, ferry gateway',key:'place:gilimanuk',terms:'gilimanuk bay ferry'},
                 {title:'West Bali National Park',location:'West Bali · Nature, wildlife',key:'place:west-bali-national-park',terms:'west bali national park'},
-                
                 {title:'Nusa Lembongan & Mangrove Forest',location:'Nusa Lembongan · Island, nature',key:'place:nusa-lembongan',terms:'nusa lembongan mangrove'},
                 {title:'Nusa Ceningan & Yellow Bridge',location:'Nusa Ceningan · Island',key:'place:nusa-ceningan',terms:'nusa ceningan yellow bridge'},
                 {title:'Nusa Islands Snorkelling & Diving',location:'Nusa Islands · Marine activities',key:'place:island-snorkelling-diving',terms:'nusa snorkelling diving'}
             ];
-            const packageMatches = BALI_PACKAGES.filter(p => [p.title,p.location,p.categoryName,p.category,...(p.highlights||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(term)).slice(0,5);
-            const destinationMatches = destinations.filter(d => (d.title+' '+d.location+' '+d.terms).toLocaleLowerCase().includes(term)).sort((a,b) => Number(String(b.key || '').startsWith('place:')) - Number(String(a.key || '').startsWith('place:'))).slice(0,5);
-            const blogMatches = [{title:'Pantai Kuta Bali: Informasi Wisata, Aktivitas, dan Tips Berkunjung',category:'Destinasi · Pantai',destinationName:'Pantai Kuta',location:'Artikel · Blog Bali Trans',image:'https://upload.wikimedia.org/wikipedia/commons/0/00/Sunset_in_Kuta.jpg',url:'/bali-trans/blog/pantai-kuta-bali/'}].filter(b => [b.title,b.category,b.destinationName,b.location].join(' ').toLocaleLowerCase().includes(term)).slice(0,4);
-            const serviceMatches = [
-              {title:'Rental Mobil Bali',location:'Sewa mobil untuk perjalanan di Bali',terms:'rental mobil sewa mobil car rental rent car kendaraan mobil',url:'./sewa-mobil-bali.html'},
-              {title:'Private Transport Bali',location:'Kendaraan pribadi dengan supir',terms:'private transport transport supir driver charter mobil',url:'./private-tour-bali.html'}
-            ].filter(x => (x.title+' '+x.location+' '+x.terms).toLocaleLowerCase().includes(term));
-            const results = [
-                ...packageMatches.map(p => ({title:p.title,location:p.location,image:p.heroImage,action:`navigateTo('detail','${String(p.id).replace(/[^a-zA-Z0-9_-]/g,'')}'); closeHeaderSearch();`})),
-                ...blogMatches.map(b => ({title:b.title,location:b.location,image:b.image||'',action:`window.location.href='${b.url}'`})),
-                ...serviceMatches.map(x => ({title:x.title,location:x.location,image:'',action:`window.location.href='${x.url}'`})),
-                ...destinationMatches.map(d => ({title:d.title,location:d.location,image:'',action:d.articleId ? `navigateTo('blog-read','${d.articleId}'); closeHeaderSearch();` : `navigateTo('discovery','${d.key}'); closeHeaderSearch();`}))
-            ].slice(0,10);
+            if (typeof BALI_ADDITIONAL_DESTINATIONS !== 'undefined' && Array.isArray(BALI_ADDITIONAL_DESTINATIONS)) {
+                BALI_ADDITIONAL_DESTINATIONS.forEach(d => destinations.push({
+                    title:d.title,location:d.area+' · '+d.type,key:'place:'+d.slug,
+                    terms:[d.title,d.area,d.type,d.regionLabel,d.regionSlug,d.summary,...(d.highlights||[])].filter(Boolean).join(' '),
+                    url:'/bali-trans/index.html?page=destinations'
+                }));
+            }
+            const articles = (typeof BALI_BLOGS !== 'undefined' ? BALI_BLOGS : []).filter(b => !b.publicationStatus || b.publicationStatus === 'PUBLISHED').map(b => ({
+                title:b.title,location:'Artikel · Blog Bali Trans · '+(b.category||'Panduan'),category:b.category,
+                terms:[b.title,b.category,b.keywords,b.snippet].filter(Boolean).join(' '),
+                image:b.image||'',url:b.url||('/bali-trans/blog/'+encodeURIComponent(b.id)+'/')
+            }));
+            const categories = [
+                {title:'Blog Bali Trans',location:'Semua artikel dan panduan perjalanan',terms:'blog artikel articles journal cerita panduan',url:'/bali-trans/blog/'},
+                {title:'Kategori: Pantai',location:'Artikel pantai dan pesisir Bali',terms:'pantai beach pesisir sunset surfing',url:'/bali-trans/blog/?kategori=pantai'},
+                {title:'Kategori: Destinasi',location:'Panduan tempat wisata di Bali',terms:'destinasi destination tempat wisata atraksi',url:'/bali-trans/blog/?kategori=destinasi'},
+                {title:'Kategori: Tips & Panduan',location:'Tips perjalanan dan persiapan liburan',terms:'tips panduan persiapan itinerary travel',url:'/bali-trans/blog/?kategori=tips'},
+                {title:'Kategori: Cerita',location:'Cerita dan inspirasi perjalanan',terms:'cerita inspirasi kisah travel',url:'/bali-trans/blog/?kategori=cerita'}
+            ];
+            const services = [
+                {title:'Rental Mobil Bali',location:'Sewa mobil untuk perjalanan di Bali',terms:'rental mobil sewa mobil car rental rent car kendaraan mobil',url:'./sewa-mobil-bali.html'},
+                {title:'Private Transport Bali',location:'Kendaraan pribadi dengan supir',terms:'private transport transport supir driver charter mobil',url:'./private-tour-bali.html'},
+                {title:'Paket Tour Bali',location:'Paket perjalanan dan itinerary privat',terms:'paket tour wisata tur perjalanan itinerary private tour',url:'./paket-wisata-bali.html'},
+                {title:'Aktivitas & Tiket Atraksi',location:'Watersport, petualangan dan tiket wisata',terms:'aktivitas activities adventure watersport tiket atraksi',url:'./bali-adventure-activities.html'}
+            ];
+            const packages = (typeof BALI_PACKAGES !== 'undefined' ? BALI_PACKAGES : []).map(p => ({
+                title:p.title,location:p.location||p.categoryName||'Paket Tour Bali',
+                terms:[p.title,p.location,p.categoryName,p.category,...(p.highlights||[])].filter(Boolean).join(' '),
+                action:"navigateTo('detail','"+String(p.id).replace(/[^a-zA-Z0-9_-]/g,'')+"'); closeHeaderSearch();"
+            }));
+            const destinationsAsItems = destinations.map(d => ({
+                title:d.title,location:d.location||'Destinasi Bali',terms:d.terms||d.title,
+                action:d.url ? "window.location.href='"+d.url+"'" : "navigateTo('discovery','"+String(d.key||'').replace(/[^a-zA-Z0-9:_-]/g,'')+"'); closeHeaderSearch();"
+            }));
+            const articleItems = articles.map(b => ({...b,action:"window.location.href='"+b.url+"'"}));
+            const categoryItems = categories.map(c => ({...c,action:"window.location.href='"+c.url+"'"}));
+            const serviceItems = services.map(s => ({...s,action:"window.location.href='"+s.url+"'"}));
+            const allItems = [...articleItems,...categoryItems,...packages,...serviceItems,...destinationsAsItems];
+            let results;
+            if (!term) {
+                const preferred = ['Pantai Kuta Bali: Informasi Wisata, Aktivitas, dan Tips Berkunjung','Paket Tour Bali','Rental Mobil Bali','Ubud','Blog Bali Trans'];
+                results = preferred.map(name => allItems.find(item => item.title===name || item.title.startsWith(name))).filter(Boolean);
+            } else {
+                results = allItems.map(item => ({item,score:scoreItem(item)})).filter(x=>x.score>0)
+                    .sort((a,b)=>b.score-a.score).slice(0,10).map(x=>x.item);
+            }
             dropdown.classList.remove('hidden');
             if (results.length) {
-                dropdown.innerHTML = results.map(item => `<button type="button" onclick="${item.action}" class="w-full text-left p-2.5 hover:bg-slate-50 rounded-xl cursor-pointer flex items-center gap-3">${item.image ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy" class="w-10 h-10 object-cover rounded-lg">` : '<span class="w-10 h-10 shrink-0 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></span>'}<span class="min-w-0"><span class="block text-xs font-extrabold text-slate-900 line-clamp-1">${escapeHtml(item.title)}</span><span class="block text-[10px] text-slate-500">${escapeHtml(item.location)}</span></span></button>`).join('');
+                dropdown.innerHTML = results.slice(0,10).map(item => `<button type="button" onclick="${item.action}" class="w-full text-left p-2.5 hover:bg-slate-50 rounded-xl cursor-pointer flex items-center gap-3">${item.image ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy" class="w-10 h-10 object-cover rounded-lg">` : '<span class="w-10 h-10 shrink-0 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></span>'}<span class="min-w-0"><span class="block text-xs font-extrabold text-slate-900 line-clamp-1">${escapeHtml(item.title)}</span><span class="block text-[10px] text-slate-500">${escapeHtml(item.location||'Jelajahi Bali Trans')}</span></span></button>`).join('');
             } else {
-                dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Belum ada hasil untuk “${escapeHtml(term)}”. Coba kata kunci lain.</div>`;
+                dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Belum ada hasil untuk “${escapeHtml(rawTerm)}”. Coba kata kunci lain.</div>`;
             }
         }
 
