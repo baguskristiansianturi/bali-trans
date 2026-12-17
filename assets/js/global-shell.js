@@ -11,7 +11,7 @@
     home,
     destinations: home + '?page=destinations',
     tours: home + '?page=packages',
-    guides: 'blog/',
+    guides: '/bali-trans/blog/',
     about: home + '?page=about',
     contact: home + '?page=contact',
     confirmation: home + '?page=order-confirmation',
