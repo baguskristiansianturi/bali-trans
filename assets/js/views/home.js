@@ -1,6 +1,6 @@
 /* Bali Trans homepage — approved reference implementation */
 function renderHomeView(){
- const blogs=(typeof BALI_BLOGS!=='undefined'?BALI_BLOGS:[]).filter(b=>!b.publicationStatus||b.publicationStatus==='PUBLISHED').slice(0,4);
+ const blogs=(typeof BALI_BLOGS!=='undefined'?BALI_BLOGS:[]).filter(b=>b.publicationStatus==='PUBLISHED').slice(0,4);
  const destinations=[
  ['Seminyak','20+ aktivitas seru','https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85','region:south'],
  ['Canggu','20+ aktivitas seru','https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85','region:south'],
