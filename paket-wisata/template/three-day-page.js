@@ -4,6 +4,7 @@ function renderThreeDayPackageView(){
  window.BALI_TOUR_PACKAGE_DATA=window.BALI_TOUR_PACKAGE_3D_DATA;
  let markup=renderFourDayPackageView();
  window.BALI_TOUR_PACKAGE_DATA=previous;
+ markup=markup.replace('https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=2000','https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=2000');
  markup=markup.replace('Paket Wisata Bali<br>4 Hari 3 Malam','Paket Wisata Bali<br>3 Hari 2 Malam')
  .replace('Jelajahi Bali Selatan, Ubud, Kintamani, hingga pesona Nusa Penida dalam satu perjalanan yang tertata.','Nikmati Uluwatu, budaya Bali, panorama Kintamani, dan senja Tanah Lot dalam tiga hari perjalanan.')
  .replace('4 hari perjalanan','3 hari perjalanan').replace('3 malam menginap','2 malam menginap').replace('12 destinasi pilihan','8 destinasi pilihan')
