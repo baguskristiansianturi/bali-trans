@@ -170,3 +170,65 @@ Hanya setelah artikel selesai di-upload, hasil publikasi diverifikasi, dan peker
 2. Kosongkan catatan sharing aktif di `../sharing/CATATAN-SHARING.md`, sisakan panduan, aturan, dan template sharing kosong.
 3. Jangan menghapus folder, panduan kerja, aturan editorial, template master, atau artikel publik yang sudah diterbitkan.
 4. Jangan menumpuk arsip artikel lama di dua ruang kerja aktif ini.
+
+
+## Pembaruan alur kerja — 18 Desember 2026
+
+### Prinsip sinkronisasi tiga ruang kerja
+Pekerjaan artikel berjalan sebagai satu siklus yang terus diperbarui, bukan tahapan yang menunggu naskah selesai:
+
+1. **Sharing (bahan mentah):** simpan arahan, percakapan penting, ide, pertanyaan, hasil pencarian, temuan, sumber, pengalaman, koreksi, dan tambahan baru.
+2. **New Project (kerangka/editorial workspace):** olah hasil sharing menjadi insight, fakta yang sudah diverifikasi, hipotesis yang masih perlu diuji, strategi pembaca/keyword, struktur bagian, kebutuhan dokumentasi, dan status naskah. Perbarui segera setelah ada keputusan atau bahan penting.
+3. **Project Preview (halaman visual):** sejak tahap kerangka awal, tampilkan artikel menggunakan desain LDP yang sama dengan halaman artikel Bali Trans. Preview harus diperbarui seiring perubahan kerangka dan naskah, sehingga peninjauan isi dan visual berlangsung bersamaan.
+4. **Review berulang:** pengguna memeriksa halaman preview; hasil review kembali ke Sharing/New Project, lalu diterapkan lagi ke Preview.
+5. **Persetujuan dan publikasi:** hanya setelah artikel dan tampilan disetujui, pindahkan ke struktur katalog/website utama melalui master LDP. Preview tidak masuk katalog atau sitemap publik.
+6. **Reset:** setelah publikasi dan verifikasi selesai, kosongkan catatan proyek aktif sesuai panduan, tetapi pertahankan template dan aturan generik.
+
+Setiap bahan atau keputusan penting harus segera dicatat. Jangan menunggu akhir sesi atau berpindah chat untuk menyimpannya. Pada akhir sesi, periksa apakah Sharing dan New Project sudah mencerminkan perkembangan terakhir.
+
+### Project Preview
+- **Nama resmi:** Project Preview.
+- **Fungsi:** halaman review visual yang terus hidup selama pengembangan artikel.
+- **Desain:** salinan struktur master LDP artikel, bukan desain demo atau Markdown.
+- **Isi visual:** hero/cover, gambar inline, caption, tipografi, jarak, heading, daftar isi, tautan internal, penutup, dan komponen LDP yang relevan.
+- **Aset sementara:** placeholder visual boleh digunakan pada tahap awal; slot dan rasio gambar dipertahankan agar foto asli dapat menggantikannya kelak tanpa merombak struktur.
+- **Status:** belum dibuat/deploy; jangan mengklaim URL aktif sampai deployment dan halaman live benar-benar diverifikasi.
+- **Akses:** jangan menyebutnya private secara teknis jika hanya mengandalkan URL yang tidak dibagikan/noindex. GitHub Pages standar bersifat publik; jangan menaruh data rahasia di preview.
+- **Rute target yang pernah dibahas:** `/project-preview/`, masih menunggu implementasi dan verifikasi.
+
+## Artikel aktif: Pantai Kuta Bali — pembaruan editorial
+
+### Tujuan dan target panjang
+- Target panjang pengembangan: **minimal 2.000 kata**.
+- Panjang bukan kuota yang dipenuhi dengan repetisi. Setiap bagian harus menambah cerita, konteks, fakta, perspektif, atau nilai yang berbeda.
+- Artikel dikembangkan sedikit demi sedikit; tidak harus lengkap sebelum dibuat preview.
+
+### Gagasan inti sementara
+Pantai Kuta bukan hanya destinasi wisata, tetapi juga ruang hidup, tempat bekerja, sumber penghidupan, dan lingkungan sehari-hari bagi banyak orang. Satu pantai dapat memiliki arti berbeda bagi warga, pekerja, pedagang, pengunjung, dan pengemudi.
+
+### Benang cerita yang perlu dikembangkan
+- Warga sekitar yang menjadikan pantai bagian dari rutinitas.
+- Pedagang dan pekerja pantai: pemijat, penata rambut, penyewaan kursi pantai, dan pekerja lainnya.
+- Pengunjung yang menabung lama untuk akhirnya datang ke Kuta.
+- Pengemudi yang berkali-kali mengantar tamu dan menyaksikan reaksi pengunjung terhadap tempat yang mungkin sudah akrab baginya.
+- Perbedaan hubungan orang-orang dengan ruang yang sama, dapat bergerak melalui waktu pagi, siang, dan sore tanpa berubah menjadi daftar aktivitas wisata.
+- Semua cerita spesifik harus dikumpulkan dan diverifikasi; jangan membuat kutipan atau pengalaman rekaan.
+
+### Karakter tulisan
+- Narator tidak menjadikan dirinya tokoh atau menulis curhat.
+- Tulisan terasa tentang banyak orang dan terbuka bagi pembaca; tidak menggurui, memaksa emosi, atau menyuruh pembaca mengambil kesimpulan.
+- Emosi muncul dari substansi dan detail autentik, bukan melodrama.
+- Hindari pembukaan klise, frasa pengisi, pengulangan kata/ide, dan paparan generik.
+- Gabungkan cerita, informasi yang berguna, perspektif, pengalaman autentik, dan dokumentasi nyata secara organik.
+- SEO adalah jalur penemuan, bukan pengarah tunggal isi artikel. Utamakan diferensiasi dan pembaca setia.
+
+### Keputusan struktur penutup
+Heading penutup final yang ditetapkan: **Pantai Kuta Bukan Hanya Milik Wisatawan**. Heading ini menggantikan “Kesimpulan” sepenuhnya. Tidak ada subjudul kesimpulan lain. Isi penutup singkat, merangkum dan menyatukan benang cerita tanpa mengulang seluruh artikel.
+
+### Status terbaru
+- Fondasi editorial dan gagasan inti sudah dibahas.
+- Target minimal 2.000 kata sudah ditetapkan sebagai arah pengembangan.
+- Kerangka lengkap masih perlu disusun dan diperkaya dengan riset serta bahan autentik.
+- Naskah 500 kata sebelumnya hanya uji komposisi, bukan naskah final atau outline yang disetujui.
+- Project Preview belum dibuat/deploy.
+- Halaman publik dan master LDP tidak boleh diubah selama tahap pengembangan.
