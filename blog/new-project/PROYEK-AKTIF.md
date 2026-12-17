@@ -1,38 +1,62 @@
 # New Project — Membuat Artikel Blog
 
+> **PETUNJUK WAJIB UNTUK SETIAP CHAT BARU**
+>
+> Dokumen ini adalah titik masuk utama untuk melanjutkan proyek artikel blog. Jika pengguna mengatakan **“Lanjutkan New Project di folder blog”** atau meminta melanjutkan pekerjaan artikel, jangan langsung bertanya atau menebak dari percakapan terbaru. Baca dokumen ini secara menyeluruh, lalu baca juga seluruh `../sharing/CATATAN-SHARING.md`.
+>
+> Setelah membaca keduanya:
+> 1. Pahami artikel yang sedang dibangun, tujuan tulisan, target pembaca, strategi kata kunci, riset, temuan, sumber, arahan, koreksi, keputusan, dan hal yang belum selesai.
+> 2. Cocokkan status terakhir di kedua dokumen. New Project menjadi status kerja utama; Sharing menjadi rekam proses diskusi dan konteks yang melatarbelakanginya.
+> 3. Lanjutkan tepat dari tahap terakhir. Jangan mengulang pertanyaan yang sudah terjawab, jangan meminta pengguna mengulangi arahan, dan jangan mengubah hipotesis menjadi keputusan tanpa persetujuan.
+> 4. Jika ada perbedaan atau informasi yang belum jelas di antara kedua dokumen, jelaskan secara singkat dan tanyakan hanya hal yang benar-benar diperlukan.
+> 5. Jangan mengubah halaman artikel publik, master LDP, CSS, JS, homepage, atau aset lain sebelum ada instruksi dan persetujuan pengguna yang sesuai.
+>
+> **Perintah untuk asisten:** baca `blog/new-project/PROYEK-AKTIF.md` dan `blog/sharing/CATATAN-SHARING.md` dari repository saat ini sebelum melanjutkan. Jangan hanya mengandalkan ingatan, ringkasan chat, atau catatan lama di luar repository.
+
 Ruang kerja generik untuk mengembangkan **satu artikel blog dalam satu waktu**. Folder ini bukan milik artikel tertentu; judul artikel aktif dicatat di dalam dokumen ini.
 
-New Project menerima hasil sharing dan riset yang sudah disaring. Isinya berkembang dari kumpulan bahan menjadi kerangka, lalu naskah, evaluasi, revisi, dan naskah final. Artikel tidak di-upload sebelum naskah final disetujui pengguna.
+New Project menerima hasil sharing dan riset yang sudah disaring. Isinya berkembang dari kumpulan bahan menjadi strategi dan rumusan artikel, kerangka, naskah, evaluasi, revisi, dan naskah final. Artikel tidak di-upload sebelum naskah final disetujui pengguna.
 
-Setelah artikel selesai di-upload dan hasil publikasinya diverifikasi, ruang kerja ini dan Sharing Blog dikosongkan kembali untuk proyek artikel berikutnya.
+Setelah artikel selesai di-upload dan hasil publikasinya diverifikasi, ruang kerja ini dan Sharing Blog dikosongkan kembali untuk proyek artikel berikutnya. Yang dikosongkan hanya catatan proyek aktif; folder, petunjuk kerja, aturan, dan template generik tetap dipertahankan. Artikel yang sudah diterbitkan tidak dihapus.
 
 ## Cara melanjutkan dari chat baru
 
-1. Baca dokumen ini untuk mengetahui tahap dan bahan artikel aktif.
-2. Baca `../sharing/CATATAN-SHARING.md` untuk memahami diskusi, arahan, dan konteks penemuan.
-3. Lanjutkan dari status terakhir; jangan mengulang pertanyaan yang sudah terjawab atau menganggap sesuatu telah disetujui.
-4. Sebelum publikasi, ikuti instruksi blog dan seluruh standar master LDP.
+1. Baca seluruh dokumen ini dari awal sampai akhir.
+2. Baca seluruh `../sharing/CATATAN-SHARING.md` dari awal sampai akhir untuk menyambung diskusi sebelumnya.
+3. Baca instruksi wajib blog dan sumber LDP sebelum mengerjakan artikel atau publikasi.
+4. Cocokkan status kedua dokumen, lalu lanjutkan dari pekerjaan terakhir yang benar-benar sudah dilakukan.
+5. Jangan mengulang pertanyaan yang sudah terjawab, menganggap hipotesis sebagai keputusan, atau menganggap diskusi sebagai persetujuan publikasi.
+
+## Apa yang sedang dibangun
+
+- **Jenis pekerjaan:** Satu artikel blog Bali Trans, dikembangkan melalui proses sharing, riset, strategi editorial, kerangka, naskah, evaluasi, dan publikasi setelah disetujui.
+- **Artikel aktif:** Pantai Kuta Bali.
+- **Tujuan editorial:** Menghasilkan artikel yang segar, kuat gagasannya, akurat, menyenangkan dibaca, dan memberi nilai bahkan kepada pembaca yang tidak sedang merencanakan kunjungan.
+- **Masalah yang hendak dihindari:** Artikel generik, repetitif, mengulang informasi yang sudah jenuh, sekadar memparafrasekan kompetitor, atau mengarang pengalaman pribadi.
+- **Status gagasan:** Sudut editorial belum dipilih; perlu riset Google/SERP dan verifikasi sumber sebelum menentukan arah final.
 
 ## Identitas proyek aktif
 
 - **Jenis proyek:** Membuat artikel blog.
 - **Artikel aktif:** Pantai Kuta Bali.
 - **Tahap saat ini:** Eksplorasi sudut editorial melalui sharing dan riset.
+- **Status strategi kata kunci dan target pembaca:** Belum ditetapkan; harus dibahas dan diteliti sebelum outline.
+- **Status peta SERP/kompetitor:** Belum diaudit sistematis.
 - **Status kerangka:** Belum disusun.
 - **Status naskah:** Belum dibuat.
 - **Persetujuan final:** Belum ada.
 - **Halaman publik:** Jangan diubah sebelum naskah final disetujui.
 
-## Alur kerja proyek
+## Alur kerja proyek — delapan tahap
 
-<escape>1.</escape> **Sharing dan eksplorasi** — diskusi arahan, ide, pertanyaan, riset, dan temuan.
-<escape>2.</escape> **Pengolahan bahan** — pindahkan hasil sharing yang relevan ke dokumen ini sebagai fakta, insight, peluang, dan bahan tulisan.
-<escape>3.</escape> **Penyusunan kerangka** — rumuskan gagasan utama, janji kepada pembaca, urutan cerita, subjudul, dan penempatan informasi.
-<escape>4.</escape> **Pengembangan naskah** — kembangkan kerangka menjadi artikel utuh.
-<escape>5.</escape> **Evaluasi dan revisi** — periksa kekuatan ide, kedalaman, akurasi, alur, repetisi, manfaat pembaca, bahasa, dan SEO; revisi sampai matang.
-<escape>6.</escape> **Finalisasi** — tampilkan naskah final untuk persetujuan pengguna.
-<escape>7.</escape> **Publikasi** — setelah disetujui, terapkan ke halaman artikel dengan master LDP.
-<escape>8.</escape> **Verifikasi dan reset** — cek deployment dan tampilan publik; setelah tuntas, kosongkan New Project dan Sharing Blog.
+1. **Sharing dan eksplorasi** — diskusi arahan, tujuan, target pasar/pembaca, strategi kata kunci, pertanyaan, riset Google/SERP, temuan, dan kemungkinan sudut editorial.
+2. **Pengolahan bahan** — pindahkan hasil sharing yang relevan ke dokumen ini sebagai fakta terverifikasi, insight, kebutuhan pembaca, peluang, sumber, dan bahan tulisan. Jangan sekadar menyalin percakapan mentah.
+3. **Penyusunan kerangka** — rumuskan gagasan utama, maksud pencarian, janji/nilai bagi pembaca, urutan cerita, subjudul, dan penempatan informasi.
+4. **Pengembangan naskah** — kembangkan kerangka menjadi artikel utuh.
+5. **Evaluasi dan revisi** — periksa kekuatan ide, kebaruan, kedalaman, akurasi, sumber, alur, repetisi, manfaat pembaca, bahasa, strategi kata kunci, dan SEO; revisi sampai matang.
+6. **Finalisasi** — tampilkan naskah final di chat untuk persetujuan pengguna.
+7. **Publikasi** — setelah disetujui, terapkan ke halaman artikel dengan menyalin struktur master LDP secara utuh dan mengikuti seluruh aturan blog.
+8. **Verifikasi dan reset ruang kerja** — periksa deployment dan tampilan publik. Setelah pekerjaan dinyatakan tuntas, kosongkan catatan aktif New Project dan Sharing. Pertahankan folder, panduan, aturan, dan template; jangan menghapus artikel yang sudah diterbitkan.
 
 ## Bahan hasil sharing dan riset — Pantai Kuta
 
@@ -44,12 +68,22 @@ Terlalu umum, berputar-putar, dan mengulang topik yang sudah basi. Tidak cukup m
 - Apa yang dicari atau ingin dipahami pembaca, tetapi belum dijawab dengan baik?
 - Adakah perubahan, kontras, cerita manusia, atau dinamika khas Kuta yang punya dasar faktual?
 - Apa gagasan yang membuat orang ingin membaca meskipun tidak sedang merencanakan kunjungan?
+- Siapa target pembaca utama dan apa kebutuhan informasi mereka?
+- Kata kunci apa yang mencerminkan maksud pencarian, dan bagaimana persaingan serta kejenuhan hasil pencariannya?
 
-### Peta kejenuhan dan peluang editorial
+### Peta strategi, kejenuhan, dan peluang editorial
 
-| Sudut/topik umum | Bukti hasil pencarian | Kebutuhan yang belum terjawab | Peluang editorial |
-|---|---|---|---|
-| Belum diaudit sistematis | Belum dikumpulkan | Belum ditentukan | Belum ditentukan |
+| Elemen | Hasil saat ini |
+|---|---|
+| Target pasar/pembaca | Belum ditentukan |
+| Kebutuhan dan pertanyaan pembaca | Belum diteliti |
+| Kata kunci utama | Belum ditentukan |
+| Kata kunci pendukung | Belum ditentukan |
+| Search intent | Belum ditentukan |
+| Peta SERP dan kompetitor | Belum diaudit |
+| Topik yang sudah jenuh | Belum dipetakan |
+| Celah informasi dan peluang editorial | Belum ditentukan |
+| Posisi/gagasan pembeda artikel | Belum diputuskan |
 
 ### Hipotesis awal — belum dipilih
 - Perubahan pengalaman di Pantai Kuta dari waktu ke waktu.
@@ -67,6 +101,9 @@ Isu abrasi/penanganan pesisir, pedestrian, pelaku usaha surfing, persepsi kepada
 - **Pertanyaan utama yang dijawab:**
 - **Gagasan utama:**
 - **Janji/nilai bagi pembaca:**
+- **Target pembaca:**
+- **Search intent:**
+- **Kata kunci utama dan pendukung:**
 - **Sudut pandang terpilih:**
 - **Mengapa sudut ini segar dan layak dibaca:**
 - **Bukti dan sumber pendukung:**
@@ -97,7 +134,7 @@ Naskah lengkap dikembangkan dari kerangka yang sudah matang. Jangan mengisi deng
 - **Alur dan transisi:**
 - **Repetisi atau bagian yang perlu dipangkas:**
 - **Kualitas bahasa dan daya tarik:**
-- **Kesesuaian SEO tanpa keyword stuffing:**
+- **Kesesuaian strategi kata kunci dan SEO tanpa keyword stuffing:**
 - **Catatan revisi:**
 - **Status persetujuan pengguna:**
 
@@ -107,12 +144,15 @@ Naskah lengkap dikembangkan dari kerangka yang sudah matang. Jangan mengisi deng
 - **Ringkasan hasil sharing:**
 - **Temuan yang sudah diverifikasi:**
 - **Insight atau peluang:**
+- **Strategi/keyword/target pembaca yang terpengaruh:**
 - **Bagian kerangka yang terpengaruh:**
 - **Tindak lanjut:**
 
 ## Gerbang sebelum upload
 
 - [ ] Hasil sharing dan riset penting sudah diolah ke New Project.
+- [ ] Target pembaca, search intent, dan strategi kata kunci sudah ditetapkan berdasarkan riset.
+- [ ] Peta SERP, kompetitor, kejenuhan, dan peluang editorial sudah ditelaah.
 - [ ] Sudut dan gagasan utama sudah kuat.
 - [ ] Kerangka artikel sudah matang.
 - [ ] Naskah lengkap sudah dikembangkan dari kerangka.
@@ -126,6 +166,7 @@ Naskah lengkap dikembangkan dari kerangka yang sudah matang. Jangan mengisi deng
 ## Reset setelah proyek selesai
 
 Hanya setelah artikel selesai di-upload, hasil publikasi diverifikasi, dan pekerjaan dinyatakan tuntas:
-1. Kosongkan catatan proyek aktif di dokumen ini, sisakan panduan serta template generik.
-2. Kosongkan catatan sharing aktif di `../sharing/CATATAN-SHARING.md`, sisakan panduan serta template sharing kosong.
-3. Jangan menumpuk arsip artikel yang sudah selesai di dua ruang kerja ini.
+1. Kosongkan catatan proyek aktif di dokumen ini, sisakan petunjuk kesinambungan, panduan, dan template generik.
+2. Kosongkan catatan sharing aktif di `../sharing/CATATAN-SHARING.md`, sisakan panduan, aturan, dan template sharing kosong.
+3. Jangan menghapus folder, panduan kerja, aturan editorial, template master, atau artikel publik yang sudah diterbitkan.
+4. Jangan menumpuk arsip artikel lama di dua ruang kerja aktif ini.
