@@ -33,7 +33,7 @@ Setelah artikel selesai di-upload dan hasil publikasinya diverifikasi, ruang ker
 - **Artikel aktif:** Pantai Kuta Bali.
 - **Tujuan editorial:** Menghasilkan artikel yang segar, kuat gagasannya, akurat, menyenangkan dibaca, dan memberi nilai bahkan kepada pembaca yang tidak sedang merencanakan kunjungan.
 - **Masalah yang hendak dihindari:** Artikel generik, repetitif, mengulang informasi yang sudah jenuh, sekadar memparafrasekan kompetitor, atau mengarang pengalaman pribadi.
-- **Status gagasan:** Sudut editorial belum dipilih; perlu riset Google/SERP dan verifikasi sumber sebelum menentukan arah final.
+- **Status gagasan:** Arah editorial awal sudah terbentuk dan dicatat pada kerangka aktif di bawah; riset Google/SERP dan verifikasi sumber tetap diperlukan untuk mematangkan isi.
 
 ## Identitas proyek aktif
 
@@ -271,7 +271,7 @@ Penerapan berlangsung bertahap:
 2. Kerangka atau bagian yang sudah dibahas dan disetujui dicatat di New Project.
 3. Bagian yang telah disetujui itu segera diterapkan ke Project Preview, sehingga pengguna dapat menilai alur dan tampilan sejak awal.
 4. Koreksi dari review Preview dibawa kembali ke Sharing/New Project sebagai bahan revisi; setelah diputuskan, Preview diselaraskan lagi.
-5. Bagian yang belum disepakati tidak boleh diperlakukan sebagai isi final atau dikembangkan sepihak di Preview.
+5. Preview mengikuti isi dan status terbaru di New Project; usulan tetap diberi penanda draf dan tidak disajikan sebagai fakta final.
 6. Halaman artikel publik, katalog, master LDP, dan sitemap tidak disentuh dalam tahap ini. Project Preview tetap noindex dan di luar katalog/sitemap.
 
 Dengan demikian, deployment bertahap berarti **deployment perkembangan editorial yang telah disetujui**, bukan publikasi artikel ke halaman publik. Preview boleh tumbuh sedikit demi sedikit, tetapi setiap perubahan harus dapat ditelusuri ke keputusan/bahan di New Project.
@@ -288,7 +288,7 @@ Dengan demikian, deployment bertahap berarti **deployment perkembangan editorial
 
 Kerangka ini menjadi acuan isi dan urutan Project Preview saat ini. Statusnya tetap draf dan dapat berubah ketika hasil sharing, riset, atau review menambah/mengoreksi arah. Setiap perubahan pada kerangka, urutan, judul, fungsi bagian, atau status di dokumen ini harus langsung disinkronkan ke Project Preview pada rangkaian perubahan yang sama; jangan menunggu seluruh artikel selesai dan jangan mengharuskan pengguna meminta sinkronisasi terpisah.
 
-### Kerangka awal untuk dibahas — belum disetujui sebagai outline final
+### Kerangka aktif — struktur draf yang saat ini dicerminkan Project Preview
 
 | Urutan | Bagian/arah bahasan | Fungsi editorial | Bahan yang diperlukan | Status |
 |---|---|---|---|---|
@@ -315,4 +315,4 @@ Urutan dan nama bagian di atas adalah **draf kerja untuk dibahas**, bukan perset
 - New Project kini memuat kerangka awal untuk dibahas; strategi kata kunci, target pembaca, audit SERP, bukti, dan cerita autentik masih harus dikerjakan.
 - Outline di atas belum disetujui final dan belum menjadi izin untuk menulis seluruh artikel.
 - Project Preview yang telanjur berisi susunan naratif sebelumnya berstatus **provisional / belum diselaraskan dengan outline New Project yang disetujui**. Jangan menganggap isi Preview itu sebagai keputusan editorial.
-- Langkah berikutnya adalah membahas dan menyepakati outline di New Project. Setelah itu, sinkronkan fondasi Preview dan lanjutkan penerapan per bagian berdasarkan persetujuan.
+- Langkah berikutnya adalah membahas dan menyepakati outline di New Project. Setiap revisi berikutnya pada New Project langsung disinkronkan ke Preview dalam rangkaian perubahan yang sama.
