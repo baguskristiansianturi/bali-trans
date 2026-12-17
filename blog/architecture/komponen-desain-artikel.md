@@ -1,46 +1,58 @@
-# Komponen Desain Artikel Bali Trans
+# Pustaka Desain Artikel Bali Trans
 
-Dokumen internal untuk menjaga konsistensi semua halaman artikel. Jangan tampilkan isi dokumen ini kepada pengunjung.
+Dokumen panduan internal untuk menjaga konsistensi seluruh artikel. Tidak ditampilkan kepada pengunjung.
 
-## Prinsip visual
-- Gunakan font Inter untuk isi, metadata, label, tabel, dan kontrol.
-- Gunakan Playfair Display untuk judul utama dan heading bagian agar karakter editorial terasa hangat dan elegan.
-- Warna dasar: navy kehijauan untuk teks utama, sea-green lembut untuk aksen, abu-abu hangat untuk teks pendukung, dan latar putih.
-- Hindari kotak berwarna mencolok, border berlebihan, ikon kartun, serta teks yang terlalu tebal.
-- Mobile-first. Isi artikel nyaman dibaca pada layar kecil; ukuran isi sekitar 13.5–15 px dengan line-height lega.
-- Semua komponen artikel berada dalam namespace `.bt-article-*` agar tidak mengubah halaman utama atau homepage blog.
+## Tujuan
+- Halaman `blog/template/preview/` menjadi pustaka contoh tata letak, bukan artikel cerita.
+- Penulis dapat membuka daftar isi dan memilih contoh yang dibutuhkan: tipografi, paragraf, kutipan, catatan, gambar, kartu destinasi, fitur, itinerary, harga, tabel, daftar, penutup, dan artikel terkait.
+- Setiap contoh menunjukkan pola penyajian yang dapat dipilih dan disesuaikan dengan kebutuhan tulisan.
+- Halaman pustaka wajib tetap noindex dan tidak dimasukkan ke sitemap, daftar artikel, kategori, atau pencarian internal.
 
-## Komponen siap pakai
-1. **Tipografi**: judul artikel, deck/ringkasan, lead paragraph, H2/H3, body, metadata, caption, quote.
-2. **Catatan**: `.bt-article-note`, variasi `.bt-note-tip` dan `.bt-note-info`.
-3. **Galeri horizontal**: `.bt-gallery-wrap`, `.bt-gallery-track`; tombol geser dihubungkan oleh `blog/assets/js/article.js`.
-4. **Kartu destinasi**: `.bt-place-grid`, `.bt-place-card`.
-5. **Ikon fasilitas/fitur**: `.bt-feature-list`, `.bt-feature-item`, `.bt-feature-icon`; gunakan SVG garis sederhana dengan ukuran konsisten.
-6. **Itinerary/timeline**: `.bt-itinerary`, `.bt-itinerary-row`, `.bt-day`.
-7. **Kartu harga/pilihan**: `.bt-price-grid`, `.bt-price-card`, variasi sorotan `.bt-price-featured`.
-8. **Tabel perbandingan**: `.bt-table-wrap`, `.bt-compare-table`; pembungkus mendukung scroll horizontal di layar kecil.
-9. **Kutipan**: `.bt-article-quote`.
-10. **Daftar checklist**: `.bt-check-list`.
-11. **Daftar isi dan artikel terkait**: `.bt-article-toc`, `.bt-article-related`.
+## Prinsip tampilan
+- Gunakan Inter untuk isi, metadata, label, tabel, dan kontrol; Playfair Display untuk judul editorial.
+- Warna dasar putih, navy kehijauan, sea-green lembut, dan abu-abu hangat.
+- Hindari border berlebihan, warna mencolok, ikon kartun, dan teks yang terlalu tebal.
+- Mobile-first; isi nyaman dibaca pada layar kecil dengan ukuran sekitar 12–15 px dan jarak baris lega.
+- Semua selector halaman pustaka berada dalam lingkup `.bt-library-page` agar tidak mengubah halaman lain.
 
-## Cara menggunakan
-- Jadikan `blog/template/preview/index.html` sebagai referensi visual dan struktur komponen.
-- Setiap artikel baru menggunakan `blog/assets/css/article.css` dan `blog/assets/js/article.js`, bukan membuat gaya atau script serupa dari awal.
-- Ambil hanya komponen yang diperlukan oleh topik artikel. Jangan memaksakan kartu harga, tabel, galeri, atau itinerary bila tidak membantu pembaca.
-- Ubah konten, foto, alt text, data, dan tautan sesuai artikel. Jangan menyalin contoh harga atau informasi contoh sebagai fakta.
-- Untuk galeri, pertahankan tombol geser dan scroll-snap; pastikan dapat digeser dengan sentuhan.
-- Untuk tabel lebar, gunakan pembungkus scroll horizontal dan jangan mengecilkan teks sampai sulit dibaca.
-- Untuk harga, jelaskan satuan, cakupan, durasi, dan syarat harga dengan jelas. Jangan menampilkan angka yang belum diverifikasi.
-- Gunakan ikon SVG garis sederhana, satu gaya dan ukuran; ikon harus dekoratif atau disertai label teks yang jelas.
+## Aturan responsif wajib
+- Semua elemen grid menggunakan kolom `minmax(0,1fr)`; anak grid/flex diberi `min-width:0`.
+- Semua gambar, video, dan SVG dibatasi `max-width:100%`; gambar konten menggunakan `width:100%; height:auto` atau rasio gambar yang eksplisit.
+- Tidak boleh ada gambar dengan lebar intrinsik yang membuat viewport melebar.
+- Halaman utama tidak boleh mengalami overflow horizontal. Overflow horizontal hanya diperbolehkan pada galeri dan pembungkus tabel masing-masing.
+- Galeri menggunakan `overflow-x:auto`, `overscroll-behavior-x:contain`, dan scroll-snap.
+- Tabel lebar dibungkus elemen tersendiri dengan `overflow-x:auto`; jangan memaksa seluruh halaman melebar.
+- Pada layar kecil, kartu, kolom harga, fitur, dan daftar terkait harus turun menjadi satu atau dua kolom sesuai keterbacaan.
+- Periksa pada lebar 360 px, 390 px, 430 px, tablet, dan desktop sebelum menyatakan tampilan responsif.
+
+## Pola tata letak
+1. Tipografi: judul utama, deck, H2/H3, metadata, caption.
+2. Paragraf: pembuka, informatif, penekanan.
+3. Kutipan: sederhana, aksen, bidang lembut.
+4. Catatan: tips, informasi, catatan singkat.
+5. Gambar: gambar lebar, dua gambar, galeri geser.
+6. Kartu destinasi: kartu foto dan kartu horizontal.
+7. Fitur: ikon dan keunggulan, daftar bernomor.
+8. Urutan: timeline harian dan langkah.
+9. Harga: kartu pilihan dan daftar harga.
+10. Tabel: tabel perbandingan dan rincian.
+11. Daftar: bullet, bernomor, checklist.
+12. Penutup: ringkasan, ajakan, artikel terkait.
+
+## Penggunaan dalam artikel
+- Gunakan hanya pola yang mendukung isi artikel; tidak perlu memasukkan semua pola ke setiap artikel.
+- Ganti semua teks contoh, foto, alt text, angka, tanggal, dan tautan dengan data artikel yang benar.
+- Contoh harga pada pustaka hanya contoh tampilan, bukan harga resmi.
+- Setiap foto informatif wajib memiliki alt text deskriptif.
+- Jangan menggunakan tautan placeholder atau data yang belum diverifikasi pada artikel publik.
+- Pertahankan heading berurutan dan teks yang mudah dipindai.
 
 ## JavaScript
-Script artikel hanya menangani interaksi yang diperlukan oleh komponen artikel. Saat ini `article.js` mengendalikan tombol geser galeri. Tambahkan fungsi hanya jika ada kebutuhan nyata, gunakan event listener yang ringan, dan jangan memuat library besar untuk interaksi sederhana.
+- `blog/assets/js/article.js` hanya menangani tombol galeri.
+- Setiap galeri harus memiliki targetnya sendiri melalui atribut `data-gallery-target`.
+- Tidak menggunakan library besar untuk interaksi sederhana.
 
-## SEO dan aksesibilitas
-- Halaman pengembangan ini wajib tetap memakai `noindex,nofollow,noarchive` dan tidak boleh masuk sitemap, daftar artikel, kategori, atau pencarian internal.
-- Artikel publik harus memiliki metadata SEO dan structured data sesuai standar editorial blog.
-- Semua gambar informatif wajib memiliki alt text deskriptif; gambar dekoratif gunakan alt kosong.
-- Gunakan heading berurutan, tabel dengan header, tombol berlabel, dan kontras yang memadai.
-
-## Perubahan
-Jika komponen diperbarui, periksa tampilan desktop dan mobile, seluruh komponen di halaman referensi, serta artikel yang sudah menggunakan komponen tersebut. Perubahan yang disetujui menjadi acuan terbaru untuk artikel berikutnya.
+## Isolasi dan perubahan
+- Perubahan pada pustaka hanya boleh menyentuh file di folder blog yang relevan.
+- Jangan mengubah homepage atau halaman layanan saat memperbaiki pustaka.
+- Saat memperbarui pola desain, periksa halaman artikel yang sudah menggunakan pola tersebut.
