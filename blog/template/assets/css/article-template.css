@@ -50,9 +50,9 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-ending p{margin:0;color:#64747a;font-size:16px;line-height:1.8}
 .bt-editorial-back{display:flex;justify-content:space-between;gap:15px;max-width:987px;margin:42px auto 0;padding-top:18px;border-top:1px solid #e8edeb}
 .bt-editorial-back a{color:#547a78;font-size:12px;text-decoration:none}
-@media(max-width:900px){
+@media(max-width:1040px){
  .bt-library-page .bt-article{padding-inline:22px}
- .bt-editorial-layout{grid-template-columns:175px minmax(0,680px);gap:34px}
+ .bt-editorial-layout{grid-template-columns:175px minmax(0,1fr);gap:34px}
  .bt-editorial-header h1{font-size:42px}
 }
 @media(max-width:680px){
