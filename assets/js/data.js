@@ -86,6 +86,10 @@
                 image: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Sunset_in_Kuta.jpg',
                 url: '/bali-trans/blog/pantai-kuta-bali/',
                 publicationStatus: 'PUBLISHED',
-                keywords: 'pantai kuta pantaikuta kuta beach sunset surfing bali wisata destinasi'
+                keywords: 'pantai kuta pantaikuta kuta beach sunset surfing bali wisata destinasi',
+                sources: [
+                    'https://www.indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/pantai-kuta',
+                    'https://sita.badungkab.go.id/destinasi/pantai-kuta-pantai-berpasir-putih-dengan-matahari-terbenam-yang-memukau'
+                ]
             }
         ];
