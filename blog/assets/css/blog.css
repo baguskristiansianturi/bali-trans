@@ -281,3 +281,27 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 @media(max-width:600px){
   .card-category.card-category-overlay{left:8px;bottom:7px;font-size:9px;letter-spacing:.5px}
 }
+
+
+/* Compact inspiration captions and restrained card descriptions. */
+.inspiration-tile span{min-width:0}
+.inspiration-tile small{font-size:8px;line-height:1.25;letter-spacing:.65px}
+.inspiration-tile strong{display:block;font-size:17px;line-height:1.2}
+.editor-excerpt,.guide-excerpt,.latest-excerpt{
+  display:-webkit-box;min-width:0;overflow:hidden;
+  -webkit-box-orient:vertical;-webkit-line-clamp:2;
+  margin:0 0 9px;color:#78868b;font-size:12px;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.editor-card .editor-excerpt{max-width:320px}
+.latest-copy{min-width:0}
+.latest-copy h3,.latest-copy h3 a,.guide-card h3,.editor-card h3{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .inspiration-tile small{font-size:7px;letter-spacing:.55px}
+  .inspiration-tile strong{font-size:14px;line-height:1.2}
+  .editor-excerpt,.guide-excerpt,.latest-excerpt{
+    -webkit-line-clamp:2;margin:0 0 6px;font-size:10px;line-height:1.4;
+  }
+  .editor-card .editor-excerpt{max-width:100%}
+  .latest-copy{min-height:0}
+}
