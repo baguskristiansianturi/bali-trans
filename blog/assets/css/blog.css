@@ -207,3 +207,57 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
  .blog-search-dock .blog-search{width:100%;height:42px;box-shadow:none;background:#f7f9f8}
  .blog-search-dock .blog-search button{height:32px}
 }
+
+
+/* Mobile editorial rhythm: consistent card proportions and compact typography. */
+.bt-blog img{image-rendering:auto}
+@media(max-width:600px){
+  .editor-card,.guide-card,.latest-card,.group-travel-card{min-width:0}
+  .editor-card h3{
+    display:-webkit-box;min-height:2.7em;overflow:hidden;
+    -webkit-box-orient:vertical;-webkit-line-clamp:2;
+    font-size:13px;line-height:1.35;font-weight:600;
+  }
+  .editor-card .card-category,.guide-card .card-category,.latest-copy .card-category{
+    min-height:1.2em;font-size:10px;line-height:1.2;
+  }
+  .editor-card .card-meta,.guide-card .card-meta,.latest-copy .card-meta{
+    font-size:10px;line-height:1.35;
+  }
+  .group-travel-copy{min-height:132px}
+  .group-travel-copy h3{
+    display:-webkit-box;min-height:2.6em;overflow:hidden;
+    -webkit-box-orient:vertical;-webkit-line-clamp:2;
+    font-size:13px;line-height:1.3;font-weight:600;
+  }
+  .group-travel-copy p{
+    display:-webkit-box;min-height:3em;overflow:hidden;
+    -webkit-box-orient:vertical;-webkit-line-clamp:2;
+    margin:0 0 7px;font-size:11px;line-height:1.45;
+  }
+  .group-travel-link{font-size:10px}
+  .guide-card{min-height:96px;grid-template-columns:112px minmax(0,1fr);gap:12px}
+  .guide-thumb{height:96px}
+  .guide-card h3{
+    display:-webkit-box;min-height:2.7em;overflow:hidden;
+    -webkit-box-orient:vertical;-webkit-line-clamp:2;
+    margin:0 0 7px;font-size:13px;line-height:1.35;font-weight:600;
+  }
+  .latest-card{display:flex;flex-direction:column}
+  .latest-photo{width:100%;aspect-ratio:1.35;flex:0 0 auto}
+  .latest-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+  .latest-copy .card-category{margin:8px 0 5px}
+  .latest-copy h3{
+    display:-webkit-box;min-height:4.05em;overflow:hidden;
+    -webkit-box-orient:vertical;-webkit-line-clamp:3;
+    margin:0 0 7px;font-size:13px;line-height:1.35;font-weight:600;
+  }
+  .latest-copy .card-meta{margin-top:auto;padding-top:2px}
+  .guide-excerpt,.latest-excerpt{display:none!important}
+}
+@media(max-width:380px){
+  .guide-card{grid-template-columns:100px minmax(0,1fr);gap:10px}
+  .guide-thumb{height:92px}
+  .editor-card h3,.guide-card h3,.latest-copy h3,.group-travel-copy h3{font-size:12px}
+  .group-travel-copy p{font-size:11px}
+}
