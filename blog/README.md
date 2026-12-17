@@ -2,11 +2,15 @@
 
 Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini. Standar aktif saat ini: versi 1.1 (17 Desember 2026).
 
+## Gerbang wajib sebelum mengerjakan artikel
+
+**Baca `blog/AGENTS.md` terlebih dahulu.** File tersebut adalah instruksi wajib untuk setiap pembuatan, migrasi, dan perubahan artikel; pekerjaan tidak boleh dimulai sebelum seluruh sumber acuan dibaca.
+
 ## Acuan wajib sebelum mengerjakan artikel
 
 1. Baca `architecture/standar-editorial-seo-layout.md` sebagai pedoman utama ukuran, font, warna, layout, jarak, penulisan, SEO, responsif, dan isolasi.
 2. Periksa contoh visual dan nama blok di [Pustaka Blok](/bali-trans/blog/pustaka-blok.html).
-3. Gunakan template artikel bersama di `template/`; jangan membuat sistem layout baru untuk setiap artikel.
+3. Duplikasi seluruh struktur HTML dari `template/preview/index.html` sebagai basis; pertahankan semua komponen, ikon SVG, atribut, dan urutannya. Ganti hanya konten/data artikel. Ikuti prosedur wajib di `AGENTS.md` dan `template/README.md`.
 4. Jika ada aturan baru yang disetujui, perbarui dokumen standar terlebih dahulu. Versi terbaru menjadi acuan.
 
 ## Struktur
