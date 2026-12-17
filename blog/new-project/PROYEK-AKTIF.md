@@ -194,7 +194,7 @@ Setiap bahan atau keputusan penting harus segera dicatat. Jangan menunggu akhir 
 - **Aset sementara:** placeholder visual boleh digunakan pada tahap awal; slot dan rasio gambar dipertahankan agar foto asli dapat menggantikannya kelak tanpa merombak struktur.
 - **Status:** belum dibuat/deploy; jangan mengklaim URL aktif sampai deployment dan halaman live benar-benar diverifikasi.
 - **Akses:** jangan menyebutnya private secara teknis jika hanya mengandalkan URL yang tidak dibagikan/noindex. GitHub Pages standar bersifat publik; jangan menaruh data rahasia di preview.
-- **Rute target yang pernah dibahas:** `/project-preview/`, masih menunggu implementasi dan verifikasi.
+- **Rute aktif:** `/bali-trans/project-preview/` (file `project-preview/index.html` di repo `baguskristiansianturi/bali-trans`).
 
 ## Artikel aktif: Pantai Kuta Bali — pembaruan editorial
 
@@ -230,5 +230,5 @@ Heading penutup final yang ditetapkan: **Pantai Kuta Bukan Hanya Milik Wisatawan
 - Target minimal 2.000 kata sudah ditetapkan sebagai arah pengembangan.
 - Kerangka lengkap masih perlu disusun dan diperkaya dengan riset serta bahan autentik.
 - Naskah 500 kata sebelumnya hanya uji komposisi, bukan naskah final atau outline yang disetujui.
-- Project Preview belum dibuat/deploy.
+- Project Preview Pantai Kuta sudah ditempatkan langsung di repo Bali Trans pada `project-preview/index.html`; halaman memakai `noindex,nofollow,noarchive` dan `googlebot noindex`. Rute ini tidak dimasukkan ke katalog, data pencarian (`assets/js/data.js`), atau `sitemap.xml`. Commit: `b86489c`. URL: `https://baguskristiansianturi.github.io/bali-trans/project-preview/`. Live rendering masih perlu diperiksa melalui browser pengguna.
 - Halaman publik dan master LDP tidak boleh diubah selama tahap pengembangan.
