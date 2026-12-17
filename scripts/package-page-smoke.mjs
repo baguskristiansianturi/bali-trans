@@ -43,6 +43,7 @@ try{
  if(await page.locator('.bt4p-day').count()!==3)throw Error('3D2N must render exactly three itinerary days');
  if(await page.locator('.bt4p-day-nav [data-day="4"]').count()!==0)throw Error('3D2N navigation must not show day four');
  if(await page.locator('.bt4p-place').count()!==8)throw Error('3D2N should show eight destination cards');
+  const cardAudit=await page.locator('.bt4p-place').evaluateAll(cards=>cards.map(card=>({children:[...card.children].map(x=>x.tagName),content:[...card.children[1].children].map(x=>x.tagName),cta:!!card.querySelector('.bt4p-place-link'),display:getComputedStyle(card).display,borderRadius:getComputedStyle(card).borderRadius})));if(cardAudit.some(x=>x.children.join(',')!=='IMG,DIV'||x.content.join(',')!=='H3,P,SPAN'||!x.cta||x.display!=='flex'||x.borderRadius!=='9px'))throw Error('Short package destination card structure/design mismatch: '+JSON.stringify(cardAudit));
  if(!(await page.locator('.bt4p').innerText()).includes('Tirta Empul')||!(await page.locator('.bt4p').innerText()).includes('Tanah Lot'))throw Error('3D2N destinations are incomplete');
  if(!(await page.locator('#harga').innerText()).includes('Minta penawaran harga'))throw Error('3D2N price inquiry CTA missing');
  if(errors.length)throw Error('3D2N JS errors: '+errors.join('; '));
@@ -69,6 +70,7 @@ try{
   const expectedCards=await page.evaluate(()=>Array.from(document.querySelectorAll('.bt4p-day-destinations .bt4p-place')).length);
   if(expectedCards<days)throw Error(days+'D destination card count is too low: '+expectedCards);
   if(await root.locator('.bt4p-day-destinations .bt4p-place img[alt]').count()!==expectedCards)throw Error(days+'D destination image alt text mismatch');
+  const cardAudit=await root.locator('.bt4p-day-destinations .bt4p-place').evaluateAll(cards=>cards.map(card=>({children:[...card.children].map(x=>x.tagName),content:[...card.children[1].children].map(x=>x.tagName),cta:!!card.querySelector('.bt4p-place-link'),display:getComputedStyle(card).display,borderRadius:getComputedStyle(card).borderRadius})));if(cardAudit.some(x=>x.children.join(',')!=='IMG,DIV'||x.content.join(',')!=='H3,P,SPAN'||!x.cta||x.display!=='flex'||x.borderRadius!=='9px'))throw Error(days+'D destination card structure/design mismatch: '+JSON.stringify(cardAudit));
   if(await root.locator('.bt4p-note-item').count()!==days*3)throw Error(days+'D structured notes count mismatch');
   const nav10=page.locator('.bt4p-day-nav [data-day="'+days+'"]');
   await nav10.click();
