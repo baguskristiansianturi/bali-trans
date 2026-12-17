@@ -22,6 +22,8 @@ Dokumen indeks internal. Standar lengkap berada di `standar-editorial-seo-layout
 | BLK-07 | Kartu ringkasan harga | Perbandingan pilihan dan harga |
 | BLK-08 | Daftar editorial bullet/bernomor | Poin dengan judul terpisah, uraian di bawah, dan marker bulat sage |
 | BLK-09 | Penutup artikel | Ringkasan akhir artikel |
+| BLK-10 | Tanya jawab artikel | Pertanyaan umum dan jawaban ringkas yang relevan |
+| BLK-11 | Label kategori | Navigasi ke kategori dan subkategori artikel |
 
 ## Aturan penggunaan
 
@@ -29,6 +31,8 @@ Dokumen indeks internal. Standar lengkap berada di `standar-editorial-seo-layout
 - Gunakan blok hanya jika sesuai dengan kebutuhan isi artikel.
 - Pertahankan class, struktur, ukuran, tipografi, warna, dan jarak dari contoh pustaka.
 - Untuk BLK-08, judul setiap butir harus tebal (700) pada baris sendiri; uraian di bawahnya normal (400). Samakan line-height judul dan uraian tanpa jarak tambahan khusus di antaranya. Posisikan daftar sedikit lebih sempit dan di tengah kolom artikel, dengan jeda yang jelas antarpoin. Pastikan marker bullet sejajar vertikal dengan baris judul poin pertama, bukan dengan uraian. Daftar berurutan menampilkan angka di dalam lingkaran.
+- Untuk BLK-10, gunakan pertanyaan yang relevan dengan kebutuhan pembaca dan jawaban ringkas yang dapat dipertanggungjawabkan.
+- Untuk BLK-11, beri jarak antarpill dan pastikan setiap label menuju kategori yang sesuai.
 - Ganti seluruh contoh teks, gambar, alt text, harga, tanggal, dan tautan dengan informasi artikel yang benar.
 - Placeholder pada pustaka bukan konten publik dan tidak boleh disalin apa adanya.
 - Perubahan pustaka hanya boleh menyentuh file relevan di dalam folder `blog/`.

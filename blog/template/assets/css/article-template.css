@@ -34,6 +34,22 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-body section{margin:0 0 38px;scroll-margin-top:28px}
 .bt-editorial-body h2{margin:0 0 15px;color:#20343d;font-family:Inter,Arial,sans-serif;font-size:27px;font-weight:650;letter-spacing:-.55px;line-height:1.3}
 .bt-editorial-body p{margin:0 0 16px;color:#52636a;font-size:16px;line-height:1.9;font-weight:400}
+.bt-editorial-body a{
+  color:#527466;
+  text-decoration-color:#c2d0c8;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.bt-editorial-body a:hover{
+  color:#365b49;
+  text-decoration-color:#8fa99a;
+}
+.bt-editorial-body a:focus-visible{
+  outline:2px solid #8eaa9a;
+  outline-offset:3px;
+  border-radius:2px;
+}
+
 .bt-editorial-inline-image{margin:25px 0 24px}
 .bt-editorial-inline-image img{width:100%;height:auto;max-height:380px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 .bt-editorial-quote{margin:26px 0;padding:5px 0 5px 22px;border-left:3px solid #8eaaa5;color:#38535a;font-size:20px;font-weight:500;line-height:1.65}
@@ -766,6 +782,8 @@ body.bt-article-page .bt-editorial-header{
 /* Category label sits at the end of the article, immediately before sharing. */
 .bt-editorial-category-footer{
   display:flex;
+  flex-wrap:wrap;
+  gap:10px;
   justify-content:flex-start;
   margin:25px 0 19px;
 }
