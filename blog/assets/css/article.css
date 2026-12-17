@@ -765,7 +765,6 @@ body.bt-article-page .bt-editorial-header{
   background:#6e9a80;
   content:"";
 }
-html:has(.bt-editorial-toc){scroll-behavior:smooth}
 @media(max-width:680px){
   .bt-editorial-toc{
     column-gap:10px;
@@ -794,3 +793,6 @@ html:has(.bt-editorial-toc){scroll-behavior:smooth}
   .bt-editorial-toc{column-gap:8px;padding-inline:10px}
   .bt-editorial-toc a{padding-inline:7px;font-size:11px}
 }
+
+.bt-editorial-body section{scroll-margin-top:82px}
+@media(max-width:680px){.bt-editorial-body section{scroll-margin-top:18px}}
