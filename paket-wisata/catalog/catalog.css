@@ -28,7 +28,45 @@
  .btpw-card-description{min-height:0}
 }
 
-/* Harga awal paket agar pengunjung dapat membandingkan pilihan sejak katalog. */
-.btpw-card-price-label{margin:12px 0 2px;color:#84929a;font-size:12px}
-.btpw-card-price{display:block;margin:0 0 8px;color:#173b4b;font-size:21px;font-weight:650;line-height:1.25}
-.btpw-card-price small{font-size:12px;font-weight:500;color:#71818b}
+
+/* Refined premium catalog cards */
+.btpw-catalog .tc-grid{align-items:stretch;gap:24px}
+.btpw-card{display:flex;flex-direction:column;border:1px solid #e8edf0;border-radius:16px;box-shadow:0 5px 20px rgba(23,53,69,.045);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.btpw-card:hover{transform:translateY(-5px);border-color:#d7e2e7;box-shadow:0 16px 36px rgba(23,53,69,.12)}
+.btpw-card-photo{height:auto;aspect-ratio:16/10;border-radius:15px 15px 0 0}
+.btpw-card-photo img{display:block}
+.btpw-card-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,38,.16) 0%,transparent 38%,rgba(9,28,38,.42) 100%);pointer-events:none}
+.btpw-card-duration{left:15px;bottom:14px;padding:8px 11px;border-radius:7px;background:rgba(255,255,255,.96);font-size:11px;font-weight:650;letter-spacing:.01em}
+.btpw-card-duration i{margin-right:5px;color:#3c8192}
+.btpw-card-photo-label{position:absolute;top:14px;right:14px;padding:6px 9px;border:1px solid rgba(255,255,255,.55);border-radius:5px;background:rgba(19,48,62,.58);color:#fff;font-size:9px;font-weight:650;letter-spacing:.12em}
+.btpw-card-body{display:flex;flex:1;flex-direction:column;padding:19px 20px 0}
+.btpw-card-kicker{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:#78909b;font-size:10px;font-weight:650;letter-spacing:.12em}
+.btpw-card-kicker span{width:6px;height:6px;border-radius:50%;background:#68a0a9}
+.btpw-card-body h3{margin:0 0 9px;color:#19394b;font-size:18px;line-height:1.35;font-weight:620;letter-spacing:-.015em}
+.btpw-card-description{min-height:66px;margin:0;color:#6d7e88;font-size:13px;line-height:1.65}
+.btpw-card-meta{gap:18px;padding:14px 0;margin-top:auto;border:0;color:#637782;font-size:12px}
+.btpw-card-meta span{gap:7px}
+.btpw-card-meta i{color:#6595a0}
+.btpw-card-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -20px;padding:15px 20px 17px;border-top:1px solid #edf1f3;background:#f8fafb;border-radius:0 0 15px 15px}
+.btpw-card-price-wrap{min-width:0}
+.btpw-card-price-prefix{display:block;margin:0 0 3px;color:#82919a;font-size:11px;font-weight:500}
+.btpw-card-price{display:block;margin:0;color:#173b4b;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.035em;white-space:nowrap}
+.btpw-card-price small{margin-left:4px;color:#74848d;font-size:11px;font-weight:500;letter-spacing:0}
+.btpw-card-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:0 0 auto;padding:11px 13px;border:1px solid #dce7eb;border-radius:8px;background:#fff;color:#286c80;font-size:12px;font-weight:650;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.btpw-card-link:hover{border-color:#2c7184;background:#2c7184;color:#fff}
+.btpw-card-link i{transition:transform .2s ease}
+.btpw-card-link:hover i{transform:translateX(3px)}
+@media(max-width:900px){.btpw-catalog .tc-grid{gap:18px}.btpw-card-body{padding:17px 17px 0}.btpw-card-offer{margin-inline:-17px;padding-inline:17px}.btpw-card-price{font-size:20px}}
+@media(max-width:600px){
+ .btpw-catalog .tc-wrap{width:calc(100% - 24px)}
+ .btpw-catalog .tc-grid{grid-template-columns:1fr;gap:17px}
+ .btpw-card{border-radius:14px}
+ .btpw-card-photo{aspect-ratio:16/9;border-radius:13px 13px 0 0}
+ .btpw-card-body{padding:16px 16px 0}
+ .btpw-card-description{min-height:0;font-size:13px}
+ .btpw-card-meta{padding:12px 0}
+ .btpw-card-offer{margin-inline:-16px;padding:13px 16px 15px;border-radius:0 0 13px 13px}
+ .btpw-card-price{font-size:22px}
+ .btpw-card-link{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.btpw-card,.btpw-card-photo img,.btpw-card-link,.btpw-card-link i{transition:none}}
