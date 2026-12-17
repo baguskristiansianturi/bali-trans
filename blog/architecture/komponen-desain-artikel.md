@@ -20,7 +20,7 @@ Dokumen indeks internal. Standar lengkap berada di `standar-editorial-seo-layout
 | BLK-05 | Catatan informasi | Tips dan informasi penting |
 | BLK-06 | Kartu destinasi | Ringkasan tempat atau pengalaman |
 | BLK-07 | Kartu ringkasan harga | Perbandingan pilihan dan harga |
-| BLK-08 | Daftar bullet/bernomor | Informasi berurutan atau tidak berurutan |
+| BLK-08 | Daftar editorial bullet/bernomor | Poin dengan judul terpisah, uraian di bawah, dan marker bulat sage |
 | BLK-09 | Penutup artikel | Ringkasan akhir artikel |
 
 ## Aturan penggunaan
@@ -28,6 +28,7 @@ Dokumen indeks internal. Standar lengkap berada di `standar-editorial-seo-layout
 - Baca `standar-editorial-seo-layout.md` sebelum menggunakan atau mengubah blok.
 - Gunakan blok hanya jika sesuai dengan kebutuhan isi artikel.
 - Pertahankan class, struktur, ukuran, tipografi, warna, dan jarak dari contoh pustaka.
+- Untuk BLK-08, letakkan judul setiap butir pada baris sendiri, uraian di bawahnya, dan gunakan jeda antarpoin yang cukup. Gunakan marker bulat sage; daftar berurutan menampilkan angka di dalam lingkaran.
 - Ganti seluruh contoh teks, gambar, alt text, harga, tanggal, dan tautan dengan informasi artikel yang benar.
 - Placeholder pada pustaka bukan konten publik dan tidak boleh disalin apa adanya.
 - Perubahan pustaka hanya boleh menyentuh file relevan di dalam folder `blog/`.
