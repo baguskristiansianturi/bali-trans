@@ -29,9 +29,16 @@ function renderLongStayPackageView(packageId){
     const update=()=>{const count=Number(guests.value),per=hotel.value==='yes'?pkg.priceWithHotel:pkg.priceWithoutHotel,total=per*count;root.querySelector('#bt-long-total').textContent=money(total);root.querySelector('#bt-long-per').textContent=money(per)+' / orang';root.querySelector('#bt-long-breakdown').textContent=count+' peserta × '+money(per);const msg='Halo Bali Trans, saya ingin meminta penawaran '+pkg.title+' untuk '+count+' orang, '+(hotel.value==='yes'?'dengan hotel bintang 3':'tanpa hotel')+'.';root.querySelector('#bt-long-book').href='https://wa.me/628218187917?text='+encodeURIComponent(msg);};
     hotel.addEventListener('change',update);guests.addEventListener('change',update);update();
     const nav=root.querySelector('#bt4p-sticky-navigation'),links=[...nav.querySelectorAll('[data-day]')],subs=[...nav.querySelectorAll('[data-subsection]')];
-    function go(day,sub){links.forEach(a=>a.classList.toggle('is-active',a.dataset.day===String(day)));subs.forEach(a=>{a.href='#bt4-day-'+day+'-'+a.dataset.subsection;a.classList.toggle('is-active',a.dataset.subsection===sub)});const el=root.querySelector('#bt4-day-'+day+'-'+sub);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-12,behavior:'smooth'});}
+    const dayArticles=[...root.querySelectorAll('.bt4p-day[id]')];
+    const sectionTargets=[...root.querySelectorAll('.bt4p-day-description[id],.bt4p-day-plan[id],.bt4p-day-notes[id]')];
+    function setDay(day,sub,centerTab){const strip=nav.querySelector('.bt4p-day-nav');links.forEach(a=>{const active=a.dataset.day===String(day);a.classList.toggle('is-active',active);if(active&&centerTab)strip.scrollTo({left:a.offsetLeft-strip.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});});subs.forEach(a=>{a.href='#bt4-day-'+day+'-'+a.dataset.subsection;a.classList.toggle('is-active',a.dataset.subsection===sub)});}
+    function go(day,sub){setDay(day,sub,true);const el=root.querySelector('#bt4-day-'+day+'-'+sub);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-12,behavior:'smooth'});}
     links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.day,'description')}));
     subs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const active=links.find(x=>x.classList.contains('is-active'))||links[0];go(active.dataset.day,a.dataset.subsection)}));
+    let queued=false;
+    function syncFromScroll(){queued=false;const rect=root.querySelector('#itinerary').getBoundingClientRect();const line=rect.top<=0&&rect.bottom>nav.offsetHeight?nav.getBoundingClientRect().bottom+Math.min(150,window.innerHeight*.14):Math.max(90,window.innerHeight*.22);let active=dayArticles[0];for(const article of dayArticles){if(article.getBoundingClientRect().top<=line)active=article;else break;}if(!active)return;const day=active.id.replace('bt4-day-','');let subsection='description';for(const section of sectionTargets){if(section.id.startsWith('bt4-day-'+day+'-')&&section.getBoundingClientRect().top<=line)subsection=section.id.split('-').pop();}setDay(day,subsection,false);}
+    function queueSync(){if(queued)return;queued=true;window.requestAnimationFrame(syncFromScroll);}
+    window.addEventListener('scroll',queueSync,{passive:true});window.addEventListener('resize',queueSync);queueSync();
   },0);
   return html;
 }
