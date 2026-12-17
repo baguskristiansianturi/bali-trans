@@ -22,19 +22,7 @@
     account: home + '?page=account',
     partners: home + '?page=partners'
   };
-  const links = [
-    ['Home', routes.home],
-    ['Destinations', routes.destinations],
-    ['Tours', routes.tours],
-    ['Transport service', './transport-service.html'],
-    ['Travel guides', routes.guides],
-    ['About', routes.about],
-    ['Contact', routes.contact]
-  ];
-  const linkHTML = links.map(([label, url]) => '<a href="' + url.replace(/&/g, '&amp;') + '">' + label + '</a>').join('');
   const isHomePage = !!document.querySelector('#appContainer');
-  const useHomeHeader = isHomePage || document.body.classList.contains('bt-use-home-header');
-  const hasLiveChatBar = !!document.getElementById('topLiveChatState');
   const localeOptions = [
     { code: 'id', flag: '🇮🇩', name: 'Bahasa Indonesia', detail: 'IDR · Indonesian Rupiah', check: 'localeCheckId' },
     { code: 'en', flag: '🇺🇸', name: 'English', detail: 'USD · US Dollar', check: 'localeCheckEn' }
@@ -46,48 +34,9 @@
       '<span id="' + option.check + '" class="bt-locale-check hidden" aria-hidden="true">✓</span>' +
     '</button>'
   ).join('');
-  const mobileExtraHTML =
-    '<section class="bt-mobile-account" id="mobileAccountPanel" aria-label="Your account">' +
-      '<a class="bt-mobile-account-primary" id="mobileLoginButton" href="' + routes.account + '">Log in</a>' +
-      '<button class="bt-mobile-account-primary hidden" id="mobileLogoutButton" type="button">Keluar</button>' +
-      '<p class="bt-mobile-register-note" id="mobileRegisterNote">Belum memiliki akun? <a href="' + routes.account + '&amp;mode=register">Mendaftar</a></p>' +
-    '</section>' +
-    (isHomePage ? '<div class="bt-mobile-extras">' +
-        '<button type="button" data-shell-action="help">Help</button>' +
-        '<button type="button" data-shell-action="wishlist">Wishlist <span id="mobileWishlistCount">(0)</span></button>' +
-        '<button type="button" data-shell-action="recent">Recently viewed</button>' +
-      '</div>' : '');
-  let header = document.createElement('header');
-  header.className = 'bt-site-header';
+  const header = document.createElement('header');
+  header.className = 'bt-site-header bt-home-site-header';
   header.innerHTML =
-    '<div class="bt-shell"><div class="bt-header-row">' +
-      '<a class="bt-brand" href="' + routes.home + '" aria-label="' + brandName + ' home">' +
-        '<span class="bt-brand-mark">' + brandName.charAt(0) + '</span><span class="bt-brand-copy"><span class="bt-brand-name">' + brandName + '</span></span>' +
-      '</a><div class="bt-actions">' +
-        '<button class="bt-action" type="button" id="headerSearchButton" aria-label="Search" title="Search" aria-controls="headerSearchPanel" aria-expanded="false"><svg id="headerSearchIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>' +
-        '<a class="bt-desktop-link bt-help-link" href="' + routes.help + '" aria-label="Help" title="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9a2.5 2.5 0 0 1 4.8.9c0 1.8-2.4 2.1-2.4 3.8M12 17h.01"></path></svg><span>Help</span></a>' +
-        '<a class="bt-desktop-link bt-blog-link" href="' + routes.guides + '" aria-label="Blog" title="Blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11h8M8 14h5"></path></svg><span>Blog</span></a>' +
-        '<button class="bt-desktop-link bt-recent-action" type="button" data-shell-action="recent" aria-label="Recently viewed" title="Recently viewed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Recently viewed</span></button>' +
-        '<div class="bt-account-control"><button class="bt-action" type="button" id="accountMenuButton" aria-label="Account" title="Account" aria-controls="accountMenu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.6-3.3 3-5 7-5s6.4 1.7 7 5"></path></svg></button><div class="bt-account-menu hidden" id="accountMenu"><a href="' + routes.account + '" data-account-action="login">Log in</a><a href="' + routes.account + '&amp;mode=register" data-account-action="register">Create account</a><button type="button" data-account-action="logout" class="hidden">Log out</button></div></div>' +
-        '<div class="bt-locale-control" id="localeControl">' +
-          '<button class="bt-locale" type="button" id="localeButton" aria-label="Language and currency" aria-controls="localeMenu" aria-expanded="false"><span class="bt-locale-flag" id="localeCurrentFlag" aria-hidden="true">🇮🇩</span><span id="localeCurrentCode" class="bt-locale-current-code">IDR</span></button>' +
-          '<div class="bt-locale-menu hidden" id="localeMenu">' + localeHTML + '</div>' +
-        '</div>' +
-                '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
-        (hasLiveChatBar ? '' : '<a class="bt-live-chat" href="' + routes.contact + '" aria-label="Live Chat status: offline"><span class="bt-live-dot" aria-hidden="true"></span><span><strong>Live Chat</strong><small>Offline</small></span></a>') +
-      '</div>' +
-    '</div></div>' +
-    '<div class="bt-search-panel hidden" id="headerSearchPanel"><div class="bt-shell">' +
-      '<form id="btHeaderSearchForm" role="search"><label class="bt-search-label" for="headerSearchInput">Search ' + brandName + ' tours and services</label>' +
-      '<input class="bt-search-input" type="search" id="headerSearchInput" placeholder="Search tours, activities or places..." aria-label="Search tours, activities or places">' +
-      '<div class="bt-search-results hidden" id="searchResultsDropdown"></div></form>' +
-    '</div></div>' +
-    '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell">' +
-      '<nav class="bt-mobile-links" aria-label="Mobile navigation">' + linkHTML + '</nav>' + mobileExtraHTML +
-    '</div></div>';
-  if (useHomeHeader) {
-    header.classList.add('bt-home-site-header');
-    header.innerHTML =
       '<div class="bt-shell"><div class="bt-header-row">' +
         '<a class="bt-brand bt-home-brand" href="' + routes.home + '" aria-label="' + brandName + ' home">' +
           '<span class="bt-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42"><path d="M5 29c8-12 15-16 24-14 5 1 9 5 14 12-8-4-14-4-20 1-6 5-11 6-18 1Z" fill="#0799d4"/><path d="M5 35c8-7 15-9 23-5 5 2 9 2 15-1-7 9-15 12-24 8-5-2-9-2-14-2Z" fill="#0878bd"/><circle cx="29" cy="10" r="5" fill="#28b5e7"/></svg></span><span class="bt-brand-copy"><span class="bt-brand-name">Bali Trans</span></span>' +
@@ -120,7 +69,6 @@
         '<button class="bt-mobile-account-primary hidden" id="mobileLogoutButton" type="button">Keluar</button>' +
         '<p class="bt-mobile-register-note" id="mobileRegisterNote">Belum memiliki akun? <a href="' + routes.account + '&amp;mode=register">Mendaftar</a></p>' +
       '</section></div></div>';
-  }
 
   const footer = document.createElement('footer');
   footer.className = 'bt-site-footer';
