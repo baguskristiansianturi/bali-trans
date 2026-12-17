@@ -1,43 +1,31 @@
-/* Isolated responsive styles for Blog Bali Trans. Keep every content rule scoped. */
-body.bt-blog-page{margin:0;min-width:0;overflow-x:hidden;background:#fff}
-body.bt-blog-page,body.bt-blog-page *{box-sizing:border-box}
-.bt-blog{display:block;width:100%;max-width:1112px;min-width:0;margin:0 auto;padding:clamp(20px,3.2vw,36px) clamp(12px,2.2vw,24px) 56px;color:#172b4d;font-family:Inter,system-ui,sans-serif}
-.bt-blog img,.bt-blog video,.bt-blog iframe{max-width:100%;height:auto}
-.bt-blog-route-check{width:100%;min-width:0;padding:clamp(16px,3vw,28px) 0 20px}
-.bt-blog-eyebrow{margin:0 0 9px;color:#64748b;font-size:11px;font-weight:700;letter-spacing:.09em;line-height:1.5}
-.bt-blog h1{max-width:100%;margin:0 0 12px;font-size:clamp(27px,5vw,40px);line-height:1.15;font-weight:650;letter-spacing:-.035em;overflow-wrap:anywhere}
-.bt-blog h2{margin:0 0 14px;font-size:clamp(19px,2.5vw,22px);line-height:1.3;font-weight:650}
-.bt-blog h3{margin:0 0 8px;font-size:18px;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
-.bt-blog p{max-width:100%;margin:0 0 12px;color:#64748b;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
-.bt-blog-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;max-width:620px;margin-top:22px}
-.bt-blog-search label{grid-column:1/-1;color:#334155;font-size:12px;font-weight:600}
-.bt-blog-search input{display:block;width:100%;min-width:0;min-height:46px;padding:0 13px;border:1px solid #dbe2ea;border-radius:10px;background:#fff;color:#172b4d;font:400 14px Inter,system-ui,sans-serif}
-.bt-blog-search button{min-width:76px;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#172b4d;color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
-.bt-blog-categories{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;min-width:0;margin:0;padding:12px 0 18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.bt-blog-categories::-webkit-scrollbar{display:none}
-.bt-blog-categories a{flex:0 0 auto;white-space:nowrap;padding:9px 13px;border:1px solid #e2e8f0;border-radius:999px;color:#475569;text-decoration:none;font-size:12px;line-height:1.2}
-.bt-blog-categories a[aria-current="page"]{border-color:#172b4d;background:#172b4d;color:#fff}
-.bt-blog-articles{width:100%;min-width:0;padding-top:16px}
-.bt-blog-route-note{margin:0 0 16px}
-.bt-blog-test-card{width:100%;max-width:560px;min-width:0;padding:clamp(14px,2.5vw,20px);border:1px solid #e2e8f0;border-radius:14px;background:#fff;overflow-wrap:anywhere}
-.bt-blog-test-card p{margin:8px 0}
-.bt-blog-test-card h3 a,.bt-blog-breadcrumb a,.bt-blog-test-link{color:#31558d;text-decoration:none}
-.bt-blog-test-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:650}
-.bt-blog-empty{padding:14px;border-radius:10px;background:#f1f5f9}
-.bt-blog-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px;color:#64748b;font-size:12px}
-.bt-blog-article-test{min-height:48vh;padding-top:38px}
-@media(max-width:480px){
- .bt-blog{padding:18px 12px 40px}
- .bt-blog-route-check{padding-top:14px}
- .bt-blog-search{grid-template-columns:minmax(0,1fr) 72px;gap:7px;margin-top:18px}
- .bt-blog-search input{padding-inline:10px;font-size:13px}
+/* Mobile alignment and homepage-shell integration for the isolated Blog area. */
+html,body.bt-blog-page{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
+body.bt-blog-page{position:relative}
+body.bt-blog-page .bt-site-header.bt-home-site-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;max-width:100%!important;transform:none!important}
+body.bt-blog-page .bt-site-header .bt-shell,
+body.bt-blog-page .bt-site-header .bt-header-row{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
+body.bt-blog-page .bt-site-header .bt-header-row{margin:0}
+.bt-blog{box-sizing:border-box;display:block;width:100%;max-width:1280px;min-width:0;margin:0 auto;padding:24px 16px 56px}
+.bt-blog,.bt-blog *{box-sizing:border-box}
+.bt-blog-route-check,.bt-blog-articles,.bt-blog-test-card,.bt-blog-search{min-width:0;max-width:100%}
+.bt-blog h1,.bt-blog h2,.bt-blog h3,.bt-blog p,.bt-blog a{overflow-wrap:anywhere}
+.bt-blog-search{grid-template-columns:minmax(0,1fr) auto}
+.bt-blog-search input{width:100%;min-width:0}
+.bt-blog-categories{width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain}
+.bt-blog-test-card{width:100%}
+.bt-site-footer{width:100%;max-width:100%;min-width:0}
+@media(max-width:700px){
+ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:12px}
+ body.bt-blog-page .bt-site-header .bt-header-row{padding-inline:0}
+ .bt-blog{padding:20px 12px 40px}
+ .bt-blog-search{grid-template-columns:minmax(0,1fr) 72px}
  .bt-blog-search button{min-width:0;padding-inline:8px}
- .bt-blog-categories{margin-inline:-12px;width:calc(100% + 24px);padding:12px 12px 18px}
- .bt-blog-test-card{max-width:none}
+ .bt-blog-categories{margin-inline:-12px;width:calc(100% + 24px);padding-inline:12px}
 }
-@media(max-width:340px){
+@media(max-width:380px){
+ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:10px}
  .bt-blog{padding-inline:10px}
  .bt-blog-search{grid-template-columns:minmax(0,1fr) 64px}
- .bt-blog-search input{font-size:12px}
  .bt-blog-categories{margin-inline:-10px;width:calc(100% + 20px);padding-inline:10px}
 }
