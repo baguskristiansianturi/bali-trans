@@ -748,3 +748,111 @@ body.bt-article-page .bt-site-footer{
   display:block;
   box-sizing:border-box;
 }
+
+
+/* Responsive correction: keep the editorial grid within the available viewport,
+   including medium-width phones and portrait tablets. */
+@media (min-width:681px) and (max-width:1000px){
+  .bt-library-page .bt-article{
+    width:100%;
+    max-width:100%;
+    padding-inline:clamp(16px,3vw,28px);
+  }
+  .bt-editorial-layout{
+    width:100%;
+    grid-template-columns:minmax(145px,.34fr) minmax(0,1fr);
+    gap:clamp(18px,3vw,30px);
+  }
+  .bt-editorial-body,
+  .bt-editorial-header,
+  .bt-editorial-cover,
+  .bt-article-discovery{
+    min-width:0;
+    max-width:100%;
+  }
+}
+@media (max-width:680px){
+  html,body.bt-blog-page,body.bt-article-page{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:hidden;
+  }
+  body.bt-article-page #top,
+  body.bt-article-page .bt-article,
+  body.bt-article-page .bt-editorial-article,
+  body.bt-article-page .bt-editorial-layout,
+  body.bt-article-page .bt-editorial-body,
+  body.bt-article-page .bt-article-discovery{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  .bt-library-page .bt-article{
+    margin:0;
+    padding:17px 16px 30px;
+  }
+  .bt-editorial-layout{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:24px;
+  }
+  .bt-editorial-toc{
+    position:static;
+    width:100%;
+    min-width:0;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .bt-editorial-body,
+  .bt-editorial-body>*,
+  .bt-editorial-body section,
+  .bt-editorial-cover,
+  .bt-editorial-cover img,
+  .bt-editorial-inline-image,
+  .bt-editorial-inline-image img,
+  .bt-related-list,
+  .bt-related-card{
+    min-width:0;
+    max-width:100%;
+  }
+  .bt-editorial-header h1{
+    font-size:clamp(27px,7.2vw,34px);
+    overflow-wrap:break-word;
+  }
+  .bt-editorial-deck,
+  .bt-editorial-body p,
+  .bt-editorial-body li,
+  .bt-related-copy{
+    overflow-wrap:anywhere;
+  }
+  /* Avoid 100vw breakout on mobile; it creates horizontal overflow on some browsers. */
+  .bt-article-byline-bottom{
+    width:100%;
+    max-width:100%;
+    margin:28px 0 0!important;
+    padding:17px 12px!important;
+  }
+  .bt-article-byline-bottom .bt-article-author{
+    width:100%;
+    min-width:0;
+  }
+  .bt-article-discovery{
+    margin-top:28px;
+    padding:0;
+  }
+  .bt-related-card{
+    grid-template-columns:minmax(88px,32%) minmax(0,1fr);
+  }
+  body.bt-article-page>.bt-site-footer{
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding-inline:0;
+  }
+}
+@media (max-width:380px){
+  .bt-library-page .bt-article{padding-inline:12px}
+  .bt-editorial-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-related-card{grid-template-columns:minmax(78px,30%) minmax(0,1fr);gap:9px}
+}
