@@ -590,3 +590,45 @@ body.bt-article-page .bt-editorial-header{
   }
   .bt-article-discovery{margin-top:28px}
 }
+
+
+/* Editorial refinement: full-bleed author band and more readable article typography. */
+.bt-article-byline-bottom{
+  width:100vw;
+  max-width:none!important;
+  margin:34px 0 0 calc(50% - 50vw)!important;
+  padding:20px max(18px,calc((100vw - 850px)/2))!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#f1f6f3!important;
+}
+.bt-article-byline-bottom .bt-article-author{
+  max-width:850px;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+}
+.bt-article-byline-bottom .bt-author-details strong{
+  font-size:13px!important;
+  font-weight:650!important;
+  line-height:1.4;
+}
+.bt-editorial-body h2{font-size:29px}
+.bt-editorial-itinerary h3{font-size:18px}
+.bt-editorial-body p{font-size:17px}
+.bt-editorial-body>p.bt-editorial-lead{font-size:17px}
+@media(max-width:680px){
+  .bt-article-byline-bottom{
+    margin-top:28px!important;
+    padding:17px 16px!important;
+  }
+  .bt-editorial-body h2{font-size:25px}
+  .bt-editorial-itinerary h3{font-size:16px}
+  .bt-editorial-body p{font-size:16px}
+  .bt-editorial-body>p.bt-editorial-lead{font-size:17px}
+}
+@media(max-width:380px){
+  .bt-editorial-body h2{font-size:23px}
+  .bt-editorial-body p{font-size:15px}
+  .bt-editorial-body>p.bt-editorial-lead{font-size:16px}
+}
