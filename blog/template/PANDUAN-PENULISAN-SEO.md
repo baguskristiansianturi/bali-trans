@@ -86,6 +86,8 @@ Jangan:
 - [ ] Semua gambar tampilan artikel berasal dari `blog/assets/images/`.
 - [ ] Cover mempunyai prioritas tinggi; gambar bawah lipatan lazy-load.
 - [ ] Ukuran file dan varian gambar sesuai perangkat; detail tetap tajam dan tidak pecah.
+- [ ] Pencahayaan seimbang, warna natural, kontras cukup, dan detail utama tajam; tidak terlalu gelap, terlalu terang, atau oversharpened.
+- [ ] Foto diuji pada layar ponsel agar tetap jelas tanpa harus mengunduh file desktop yang terlalu besar.
 - [ ] Placeholder lokal dipakai jika foto belum tersedia; rasio dan ruang gambar tetap stabil.
 - [ ] Uji teks, kontras, line-height, dan lebar paragraf pada ponsel.
 - [ ] Periksa LCP, CLS, dan INP pada halaman live jika alat pengukuran tersedia.
