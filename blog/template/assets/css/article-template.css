@@ -6,7 +6,7 @@ body.bt-blog-page .bt-site-header .bt-shell,body.bt-blog-page .bt-site-header .b
 body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 
 /* Tata letak editorial artikel — ringan, konsisten, dan mobile-first. */
-.bt-library-page{background:#fff;color:#273943;overflow-x:hidden}
+.bt-library-page{background:#fff;color:#273943;overflow-x:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .bt-library-page,.bt-library-page *{box-sizing:border-box}
 .bt-library-page img{display:block;max-width:100%}
 .bt-library-page .bt-article{width:min(1180px,calc(100% - clamp(24px,5vw,52px)));max-width:1180px;min-width:0;margin:0 auto;padding:22px 0 72px}
@@ -16,7 +16,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-article{width:100%;min-width:0}
 .bt-editorial-header{max-width:850px;margin:0 auto 28px}
 .bt-editorial-category{margin:0 0 15px;color:#668b8a;font-size:11px;font-weight:650;letter-spacing:1.35px}
-.bt-editorial-header h1{max-width:830px;margin:0 0 18px;color:#1c3039;font-family:Inter,Arial,sans-serif;font-size:clamp(36px,4.2vw,52px);font-weight:650;letter-spacing:-1.65px;line-height:1.13;text-wrap:balance}
+.bt-editorial-header h1{max-width:830px;margin:0 0 18px;color:#1c3039;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:clamp(36px,4.2vw,52px);font-weight:650;letter-spacing:-1.65px;line-height:1.13;text-wrap:balance}
 .bt-editorial-deck{max-width:760px;margin:0 0 20px;color:#63737a;font-size:18px;line-height:1.75;font-weight:400}
 .bt-editorial-byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#879297;font-size:12px;line-height:1.5}
 .bt-editorial-byline span:first-child{color:#425860;font-weight:600}
@@ -32,7 +32,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-body{min-width:0;color:#43545b}
 .bt-editorial-body>p.bt-editorial-lead{margin:0 0 30px;color:#354a52;font-size:19px;line-height:1.85;font-weight:450}
 .bt-editorial-body section{margin:0 0 38px;scroll-margin-top:28px}
-.bt-editorial-body h2{margin:0 0 15px;color:#20343d;font-family:Inter,Arial,sans-serif;font-size:27px;font-weight:650;letter-spacing:-.55px;line-height:1.3}
+.bt-editorial-body h2{margin:0 0 15px;color:#20343d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:27px;font-weight:650;letter-spacing:-.55px;line-height:1.3}
 .bt-editorial-body p{margin:0 0 16px;color:#52636a;font-size:16px;line-height:1.9;font-weight:400}
 .bt-editorial-body a{
   color:#527466;
@@ -399,7 +399,7 @@ body.bt-article-page .bt-editorial-header{
 .bt-article-recommendations h2{
   margin:0 0 8px;
   color:#20343d;
-  font-family:Inter,Arial,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   font-size:22px;
   font-weight:600;
   letter-spacing:-.35px;
@@ -555,7 +555,7 @@ body.bt-article-page .bt-editorial-header{
 .bt-article-discovery .bt-article-recommendations h2{
   margin:0;
   color:#263b3d;
-  font-family:Inter,Arial,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   font-size:19px;
   font-weight:600;
   line-height:1.4;
@@ -843,3 +843,10 @@ body.bt-article-page .bt-editorial-header{
   fill:none;
   stroke:none;
 }
+
+
+/* Local editorial image frames: reserve final aspect ratios and keep missing-photo states intentional. */
+.bt-editorial-cover img,.bt-editorial-inline-image img,.bt-related-card>img{display:block;background:#f1f5f2;object-fit:cover;image-rendering:auto}
+.bt-editorial-cover img{aspect-ratio:16/8.2}
+.bt-editorial-inline-image img{aspect-ratio:16/9}
+.bt-related-card>img{aspect-ratio:16/11}
