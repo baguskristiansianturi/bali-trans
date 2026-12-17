@@ -302,6 +302,19 @@ Kerangka ini menjadi acuan isi dan urutan Project Preview saat ini. Statusnya te
 
 Urutan dan nama bagian di atas adalah **draf kerja untuk dibahas**, bukan persetujuan otomatis. Bagian dapat digabung, dipecah, dipindahkan, atau dihilangkan setelah kita menilai alur dan bahan yang tersedia. Tidak perlu mempertahankan bagian hanya demi memenuhi jumlah kata.
 
+### DNA storytelling dan nuansa emosional yang wajib dijaga
+
+Kerangka bukan daftar topik yang boleh menghilangkan rasa dan aliran cerita. Project Preview harus menerjemahkan fungsi tiap bagian menjadi narasi yang mengalir, bukan menampilkan catatan kerja atau instruksi editorial sebagai paragraf artikel.
+
+- **Rasa pembuka:** ada tempat yang lebih dahulu hidup dalam ingatan sebelum seseorang benar-benar tiba. Bangun rasa ingin tahu tentang daya tarik dan karakter Pantai Kuta, bukan pembukaan ensiklopedis atau promosi.
+- **Benang emosional:** bagi sebagian orang, Bali/Kuta dikenal melalui televisi, foto, majalah, atau surat kabar pada masa sebelum internet seperti sekarang. Keinginan berkunjung dapat tersimpan lama; ada yang menunggu kesempatan dan menyisihkan uang sampai perjalanan mungkin diwujudkan. Jarak antara gambar dan pengalaman langsung menjadi inti emosi, bukan klaim bahwa semua pengunjung mengalami hal yang sama.
+- **Peralihan cerita:** setelah pembaca merasakan daya tarik Kuta dan perjalanan batin menuju pantai, barulah cerita membuka perspektif bahwa pantai yang sama memiliki arti berbeda bagi pengunjung, warga, pekerja, pedagang, dan pengemudi.
+- **Martabat manusia:** jangan jadikan warga/pekerja dekorasi, objek kasihan, atau karakter tempelan. Jangan mengasumsikan perasaan, kesulitan, atau kejenuhan mereka. Tampilkan manusia sebagai individu dengan pekerjaan, pilihan, keterampilan, dan suara sendiri.
+- **Kehadiran pengemudi:** perjalanan menuju pantai dapat menjadi jembatan antara harapan pengunjung dan rutinitas orang yang mengantar. Jangan menciptakan dialog, testimoni, atau reaksi pelanggan/pengemudi.
+- **Gaya:** naratif, hangat, observasional, punya ritme dan jeda; tidak melodramatis, tidak menggurui, tidak berbentuk daftar aktivitas wisata, dan tidak mengulang gagasan dengan kata berbeda.
+- **Disiplin fakta:** emosi boleh dibangun lewat refleksi dan kontras yang jujur, tetapi detail lokasi, suasana, kondisi pantai, dan kisah individu harus didukung riset, observasi, dokumentasi, atau izin cerita nyata.
+- **Larangan di badan artikel Preview:** jangan tampilkan kalimat dapur seperti “bagian ini perlu dikembangkan”, “slot cerita”, “menunggu bahan”, atau instruksi kepada penulis. Kekosongan riset dicatat di New Project, bukan disamarkan sebagai prosa artikel.
+
 ### Tahapan penerapan bertahap ke Preview
 
 - **Tahap A — fondasi:** setelah outline disepakati, sinkronkan H1/deck, urutan bagian, daftar isi, dan slot visual ke Preview.
