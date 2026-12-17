@@ -58,7 +58,7 @@ try{
   await page.waitForTimeout(100);
   const count=await page.locator('.bt4p-long .bt4p-day').count();
   if(count!==days)throw Error(days+'D page should render '+days+' days, got '+count);
-  const title=(await page.locator('.bt4p-long .bt4p-hero h1').innerText()).replace(/\\s+/g,' ').trim();
+  const title=(await page.locator('.bt4p-long .bt4p-hero h1').innerText()).replace(/\s+/g,' ').trim();
   if(title!=='Paket Wisata Bali '+days+' Hari '+nights+' Malam')throw Error('Unexpected '+days+'D title: '+title);
   const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   if(dims.scroll>dims.viewport+2)throw Error(days+'D mobile overflow: '+JSON.stringify(dims));
