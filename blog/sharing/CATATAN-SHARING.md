@@ -143,3 +143,10 @@ Pengguna menegaskan bahwa artikel dan Project Preview harus mengikuti bahan ment
 - Gagasan “satu pantai, pengalaman berbeda” menjadi jembatan setelah pembaca lebih dahulu mengenal daya tarik Kuta. Perspektif warga, pekerja, pedagang, pengunjung, dan pengemudi diperkenalkan bertahap, bukan menjadi pembuka.
 - Kisah penantian atau pengalaman pengunjung adalah arah penggalian emosional, bukan kesaksian yang boleh dikarang. Kumpulkan cerita nyata dan izin sebelum mengatribusikan pengalaman kepada seseorang.
 - Project Preview telah dikoreksi agar urutan ini tercermin. Jangan mengembalikan pembuka lama yang langsung menonjolkan kehidupan lokal.
+
+
+### Penegasan alur bertahap — 18 Desember 2026
+
+New Project adalah sumber utama kerangka, strategi, keputusan editorial, dan naskah. Project Preview hanya menampilkan perkembangan yang sudah diolah dan disepakati di New Project. Hasilnya diterapkan sedikit demi sedikit: outline yang disetujui menjadi fondasi Preview, lalu setiap bagian yang sudah dibahas dan disetujui di New Project disinkronkan ke Preview. Preview tidak boleh menentukan atau mengembangkan isi sendiri. Perubahan dari review Preview dibawa kembali ke Sharing/New Project, diputuskan di sana, lalu diterapkan lagi. Ini adalah deployment bertahap untuk review editorial, bukan publikasi ke halaman artikel publik. Preview tetap noindex dan tidak masuk katalog maupun sitemap.
+
+Kerangka awal Pantai Kuta kini disusun di New Project sebagai draf untuk dibahas, belum sebagai outline final. Arah pembukaan yang sudah ditetapkan tetap: daya tarik dan karakter Pantai Kuta lebih dahulu; kemudian benang emosional tentang orang yang mengenal Bali/Kuta melalui media sebelum internet seperti sekarang; setelah itu baru perluasan ke pengalaman berbeda, kehidupan, pekerjaan, dan keseharian di sekitar pantai. Nama dan urutan subbagian selain arah pembukaan dan judul penutup masih terbuka untuk pembahasan.
