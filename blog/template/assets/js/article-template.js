@@ -21,7 +21,7 @@
       if (whatsapp) whatsapp.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(articleTitle + ' ' + window.location.href);
       const toc = document.querySelector('.bt-editorial-toc');
       if (toc) {
-        const tocLinks = [...toc.querySelectorAll('a[href*="/blog/template/preview/#"]')];
+        const tocLinks = [...toc.querySelectorAll('a[href^="#"]')];
         const tocSections = tocLinks.map(link => document.getElementById(new URL(link.href, window.location.href).hash.slice(1))).filter(Boolean);
         const setActiveToc = id => {
           tocLinks.forEach(link => {
