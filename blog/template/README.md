@@ -1,11 +1,14 @@
-# Template LDP Artikel
+# Template Artikel
 
-Folder ini menjadi acuan layout landing page artikel. Satu template bersama dipakai untuk artikel-artikel berikutnya; konten artikel dipisahkan dari struktur dan styling template. Jangan menyalin layout baru untuk setiap artikel jika hanya kontennya yang berbeda.
+Folder ini menyimpan template master artikel Bali Trans. Halaman contoh **Panduan Liburan ke Bali** adalah acuan desain dan implementasi untuk seluruh artikel berikutnya.
 
-## Sebelum membuat atau mengubah artikel
+## Acuan wajib
 
-1. Baca `../architecture/standar-editorial-seo-layout.md`.
-2. Lihat contoh komponen di `../pustaka-blok/` (URL: `/blog/pustaka-blok/`).
-3. Gunakan struktur dan stylesheet artikel yang sudah ada; jangan menambahkan CSS/JS duplikat.
-4. Preview template tetap menggunakan `noindex,nofollow,noarchive` dan tidak boleh masuk sitemap atau pencarian blog.
-5. Ganti semua contoh konten dengan materi artikel yang benar sebelum publikasi.
+1. Gunakan struktur HTML dari `preview/index.html`.
+2. Gunakan CSS master `assets/css/article-template.css`.
+3. Gunakan JavaScript master `assets/js/article-template.js`.
+4. Header dan footer tetap memakai global shell situs; jangan menduplikasi CSS/JS shell.
+5. Jangan membuat desain baru, stylesheet per artikel, script inline, atau override tambahan. Ganti konten artikel saja.
+6. Preview memakai `noindex,nofollow,noarchive` dan tidak masuk sitemap.
+
+Dokumentasi lengkap aturan font, ukuran, bobot, warna, grid, spacing, breakpoint, komponen, struktur HTML, dan perilaku JavaScript ada di [`ACUAN-DESAIN.md`](ACUAN-DESAIN.md).
