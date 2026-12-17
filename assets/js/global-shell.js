@@ -78,7 +78,7 @@
       '</div>' +
     '</div></div>' +
     '<div class="bt-search-panel hidden" id="headerSearchPanel"><div class="bt-shell">' +
-      '<form id="btSearchForm" role="search"><label class="bt-search-label" for="headerSearchInput">Search ' + brandName + ' tours and services</label>' +
+      '<form id="btHeaderSearchForm" role="search"><label class="bt-search-label" for="headerSearchInput">Search ' + brandName + ' tours and services</label>' +
       '<input class="bt-search-input" type="search" id="headerSearchInput" placeholder="Search tours, activities or places..." aria-label="Search tours, activities or places">' +
       '<div class="bt-search-results hidden" id="searchResultsDropdown"></div></form>' +
     '</div></div>' +
@@ -196,7 +196,9 @@
     const searchButton = document.getElementById('headerSearchButton');
     const searchPanel = document.getElementById('headerSearchPanel');
     const searchInput = document.getElementById('headerSearchInput');
-    const searchForm = document.getElementById('btSearchForm');
+    const searchForm = document.getElementById('btHeaderSearchForm');
+    const homeSearchForm = document.getElementById('btSearchForm');
+    const homeSearchInput = document.getElementById('btSearchQuery');
     const mobileButton = document.getElementById('mobileMenuButton');
     const mobilePanel = document.getElementById('mobileMenuPanel');
     const accountButton = document.getElementById('accountMenuButton');
@@ -322,6 +324,15 @@
 
     searchInput?.addEventListener('input', function () {
       if (typeof window.handleGlobalSearch === 'function') window.handleGlobalSearch(searchInput.value);
+    });
+    homeSearchInput?.addEventListener('input', function () {
+      if (typeof window.handleGlobalSearch === 'function') window.handleGlobalSearch(homeSearchInput.value, 'btHomeSearchResults');
+    });
+    homeSearchForm?.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const query = String(homeSearchInput?.value || '').trim();
+      if (!query) { homeSearchInput?.focus(); return; }
+      if (typeof window.handleGlobalSearch === 'function') window.handleGlobalSearch(query, 'btHomeSearchResults');
     });
     searchForm?.addEventListener('submit', function (event) {
       event.preventDefault();
