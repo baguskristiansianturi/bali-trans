@@ -70,11 +70,11 @@ for (const file of htmlFiles) {
   if (/noindex/.test(robots)) add('info', file, 'noindex-internal', 'Halaman internal/preview noindex; harus tetap di luar sitemap.');
 
   const links = [...source.matchAll(/(?:href|src)=["']([^"']+)["']/gi)].map(match => match[1]);
-  const baseHref = attr(source.match(/<base\\b[^>]*>/i)?.[0], 'href') || './';
+  const baseHref = attr(source.match(/<base\b[^>]*>/i)?.[0], 'href') || './';
   const siteBase = new URL(baseHref, 'https://bali-trans.invalid/');
   for (const raw of links) {
     const value = raw.trim();
-    if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|#|\\?)/i.test(value)) continue;
+    if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|#|\?)/i.test(value)) continue;
     let resolved;
     try { resolved = new URL(value, siteBase); } catch { continue; }
     if (resolved.origin !== siteBase.origin) continue;
