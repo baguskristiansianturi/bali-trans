@@ -4,7 +4,7 @@
   "days": 9,
   "nights": 8,
   "title": "Paket Wisata Bali 9 Hari 8 Malam",
-  "summary": "Jelajahi Bali Selatan, Jatiluwih, Nusa Penida, Ubud, Kintamani, Lovina dan kawasan timur Bali.",
+  "summary": "Rute lengkap Bali Selatan, Jatiluwih, Nusa Penida, Ubud, Kintamani, Lovina dan Bali Timur.",
   "priceWithHotel": 9500000,
   "priceWithoutHotel": 7150000,
   "minGuests": 2,
@@ -13,404 +13,634 @@
   "daysData": [
     {
       "n": "01",
-      "area": "Penjemputan bandara dan waktu istirahat",
-      "title": "Penjemputan bandara dan waktu istirahat",
-      "desc": "Hari ini disiapkan untuk kedatangan atau kepulangan. Tim akan menjemput di Bandara Ngurah Rai atau hotel sesuai jadwal penerbangan, membantu koordinasi bagasi, dan mengantar menuju akomodasi atau terminal keberangkatan. Waktu perjalanan dikonfirmasi berdasarkan jam penerbangan dan kondisi lalu lintas.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1400",
-      "alt": "Penjemputan bandara dan waktu istirahat dalam paket wisata Bali 9 hari 8 malam",
+      "area": "Kedatangan",
+      "title": "Penjemputan bandara dan check-in hotel",
+      "desc": "Setibanya di Bali, pengemudi menjemput Anda di Bandara Ngurah Rai dan mengantar menuju hotel untuk check-in serta beristirahat sebelum rangkaian wisata dimulai.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airplane_at_airport.jpg?width=1400",
+      "alt": "Penjemputan bandara dan check-in hotel dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
           "Sesuai kedatangan",
-          "Penjemputan di Bandara Ngurah Rai. Waktu check-in atau memulai tur disesuaikan dengan jadwal penerbangan."
+          "Penjemputan di Bandara Ngurah Rai."
         ],
         [
-          "09.00–12.00",
-          "Kunjungan destinasi utama sesuai urutan rute dan kondisi perjalanan."
-        ],
-        [
-          "12.00–13.30",
-          "Istirahat dan makan siang di restoran setempat."
-        ],
-        [
-          "13.30–17.30",
-          "Melanjutkan kunjungan ke destinasi berikutnya sesuai itinerary."
-        ],
-        [
-          "Sore hari",
-          "Kembali ke hotel atau melanjutkan perjalanan ke kawasan menginap."
+          "Setelah tiba",
+          "Transfer menuju hotel dan proses check-in."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Jadwal penerbangan",
+          "Waktu penjemputan dan transfer mengikuti detail penerbangan serta lokasi hotel."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Persiapan perjalanan",
+          "Pastikan nama hotel, nomor WhatsApp aktif, dan detail penerbangan sudah dibagikan sebelum kedatangan."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Waktu check-in",
+          "Jika tiba terlalu malam, kegiatan wisata sore dapat disesuaikan dengan tim Bali Trans."
         ]
+      ],
+      "places": [
+        {
+          "name": "Bandara Internasional Ngurah Rai",
+          "description": "Titik kedatangan dan awal perjalanan Anda di Bali.",
+          "imageFile": "Airplane_at_airport.jpg"
+        }
       ]
     },
     {
       "n": "02",
-      "area": "Watersport Tanjung Benoa",
-      "title": "Watersport Tanjung Benoa, GWK, Uluwatu, Tari Kecak dan Jimbaran",
-      "desc": "Perjalanan dimulai dengan penjemputan di Bandara Ngurah Rai dan pengantaran ke hotel atau langsung menuju kawasan Bali Selatan sesuai jam kedatangan. Nikmati panorama Pura Luhur Uluwatu di atas tebing Samudra Hindia, dilanjutkan pertunjukan Tari Kecak saat senja. Jika waktu kedatangan memungkinkan, hari ditutup dengan makan malam seafood di Pantai Jimbaran sebelum kembali ke hotel.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tirta_Gangga_Bali.jpg?width=1400",
-      "alt": "Watersport Tanjung Benoa, GWK, Uluwatu, Tari Kecak dan Jimbaran dalam paket wisata Bali 9 hari 8 malam",
+      "area": "Tanjung Benoa & Bali Selatan",
+      "title": "Watersport, Garuda Wisnu Kencana, Uluwatu dan Tari Kecak",
+      "desc": "Isi hari dengan aktivitas bahari di Tanjung Benoa, seperti banana boat, jet ski, dan parasailing sesuai pilihan paket. Setelah makan siang, kunjungi kawasan budaya Garuda Wisnu Kencana sebelum menuju Pura Luhur Uluwatu. Nikmati panorama tebing Samudra Hindia dan pertunjukan Tari Kecak menjelang malam.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garuda_Wisnu_Kencana_Bali.jpg?width=1400",
+      "alt": "Watersport, Garuda Wisnu Kencana, Uluwatu dan Tari Kecak dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
-          "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
+          "09.30",
+          "Penjemputan dari hotel."
         ],
         [
-          "Pagi hari",
-          "Kunjungan ke Watersport; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "10.00",
+          "Aktivitas watersport di Tanjung Benoa sesuai paket."
         ],
         [
-          "Menjelang siang",
-          "Kunjungan ke Tanjung Benoa; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "12.30",
+          "Makan siang."
         ],
         [
-          "Siang hari",
-          "Kunjungan ke GWK; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "14.00",
+          "Mengunjungi kawasan Garuda Wisnu Kencana."
         ],
         [
-          "Sore hari",
-          "Kunjungan ke Uluwatu; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "17.00",
+          "Mengunjungi Pura Luhur Uluwatu."
         ],
         [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
+          "18.00",
+          "Menyaksikan pertunjukan Tari Kecak sesuai jadwal."
+        ],
+        [
+          "19.00–20.00",
+          "Kembali dan tiba di hotel."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Aktivitas air",
+          "Kegiatan watersport mengikuti cuaca, batas usia, kondisi kesehatan, dan aturan operator."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "GWK",
+          "Durasi kunjungan menyesuaikan area yang ingin dijelajahi dan jadwal pertunjukan."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Tari Kecak",
+          "Ketersediaan tiket dan jam pertunjukan perlu dikonfirmasi sebelumnya."
         ]
+      ],
+      "places": [
+        {
+          "name": "Watersport Tanjung Benoa",
+          "description": "Pilihan aktivitas banana boat, jet ski, dan parasailing.",
+          "imageFile": "Banana_Boat_Bali.jpg"
+        },
+        {
+          "name": "Garuda Wisnu Kencana",
+          "description": "Taman budaya dengan monumen ikonik Bali.",
+          "imageFile": "Garuda_Wisnu_Kencana_Bali.jpg"
+        },
+        {
+          "name": "Pura Luhur Uluwatu",
+          "description": "Pura di atas tebing yang menghadap Samudra Hindia.",
+          "imageFile": "Cliff_at_Uluwatu_temple,_Bali.jpg"
+        },
+        {
+          "name": "Tari Kecak Uluwatu",
+          "description": "Pertunjukan tradisional dengan latar pesisir selatan.",
+          "imageFile": "Kecak_dance_performance_at_Uluwatu,_Bali.jpg"
+        }
       ]
     },
     {
       "n": "03",
-      "area": "Taman Ayun",
-      "title": "Taman Ayun, Ulun Danu Beratan, Jatiluwih dan Tanah Lot",
-      "desc": "Jelajahi dataran tinggi Bedugul dengan panorama Danau Buyan dan Tamblingan dari Wanagiri Hidden Hill. Perjalanan dilanjutkan ke Handara Gate dan Pura Ulun Danu Beratan yang berdiri di tepi danau. Setelah istirahat dan makan siang, kunjungan berlanjut ke Pura Tanah Lot untuk menikmati suasana pesisir dan panorama matahari terbenam.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tirta_Gangga_Bali.jpg?width=1400",
-      "alt": "Taman Ayun, Ulun Danu Beratan, Jatiluwih dan Tanah Lot dalam paket wisata Bali 9 hari 8 malam",
+      "area": "Mengwi, Bedugul & Tabanan",
+      "title": "Taman Ayun, Ulun Danu Beratan, Jatiluwih dan sunset Tanah Lot",
+      "desc": "Susuri kawasan Tabanan dan dataran tinggi Bedugul melalui Pura Taman Ayun, Pura Ulun Danu Beratan, serta hamparan sawah berundak Jatiluwih. Setelah menikmati suasana pedesaan dan lanskap persawahan, perjalanan dilanjutkan ke Pura Tanah Lot untuk menikmati panorama pesisir menjelang senja.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jatiluwih_Rice_Terrace_Bali.jpg?width=1400",
+      "alt": "Taman Ayun, Ulun Danu Beratan, Jatiluwih dan sunset Tanah Lot dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
-          "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
+          "08.30",
+          "Penjemputan dari hotel."
         ],
         [
           "Pagi hari",
-          "Kunjungan ke Ulun Danu; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Mengunjungi Pura Taman Ayun di Mengwi."
         ],
         [
           "Menjelang siang",
-          "Kunjungan ke Jatiluwih; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Mengunjungi Pura Ulun Danu Beratan di kawasan Bedugul."
         ],
         [
           "Siang hari",
-          "Kunjungan ke Tanah Lot; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Menjelajahi kawasan persawahan Jatiluwih dan makan siang."
         ],
         [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
+          "Sore hari",
+          "Mengunjungi Pura Tanah Lot untuk menikmati suasana senja."
+        ],
+        [
+          "Sore menjelang malam",
+          "Kembali ke hotel."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Cuaca pegunungan",
+          "Kawasan Bedugul dan Jatiluwih dapat lebih sejuk atau berkabut."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Area persawahan",
+          "Tetap berada di jalur kunjungan dan hormati aktivitas petani."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Pakaian pura",
+          "Gunakan pakaian sopan saat memasuki kompleks pura."
         ]
+      ],
+      "places": [
+        {
+          "name": "Pura Taman Ayun",
+          "description": "Kompleks pura kerajaan dengan taman dan kolam.",
+          "imageFile": "Taman_Ayun_Temple_Bali.jpg"
+        },
+        {
+          "name": "Pura Ulun Danu Beratan",
+          "description": "Pura di tepi Danau Beratan, Bedugul.",
+          "imageFile": "Ulun_Danu_Beratan_Temple.jpg"
+        },
+        {
+          "name": "Sawah Jatiluwih",
+          "description": "Lanskap sawah berundak yang luas di kawasan Tabanan.",
+          "imageFile": "Jatiluwih_Rice_Terrace_Bali.jpg"
+        },
+        {
+          "name": "Pura Tanah Lot",
+          "description": "Pura laut yang terkenal dengan panorama senja.",
+          "imageFile": "Tanah_Lot_temple_Bali.jpg"
+        }
+      ]
+    },
+    {
+      "n": "03",
+      "area": "Nusa Penida Barat",
+      "title": "Jelajah pesisir Nusa Penida: Angel’s Billabong, Broken Beach, Kelingking dan Crystal Bay",
+      "desc": "Menyeberang dari Pelabuhan Sanur menuju Nusa Penida menggunakan fast boat. Setibanya di pulau, jelajahi bentang pesisir barat yang terkenal dengan kolam alami Angel’s Billabong, lengkungan karang Broken Beach, dan panorama tebing Kelingking. Jika waktu serta kondisi perjalanan memungkinkan, kunjungan dilanjutkan ke Crystal Bay sebelum kembali ke Bali.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1400",
+      "alt": "Jelajah pesisir Nusa Penida: Angel’s Billabong, Broken Beach, Kelingking dan Crystal Bay dalam paket wisata Bali bersama Bali Trans",
+      "schedule": [
+        [
+          "06.30",
+          "Penjemputan dari hotel menuju Pelabuhan Sanur."
+        ],
+        [
+          "Pagi hari",
+          "Check-in dan penyeberangan fast boat mengikuti jadwal tiket."
+        ],
+        [
+          "Setelah tiba",
+          "Memulai perjalanan darat di Nusa Penida dan mengunjungi Angel’s Billabong serta Broken Beach."
+        ],
+        [
+          "Siang hari",
+          "Makan siang dan melanjutkan kunjungan ke Kelingking Beach."
+        ],
+        [
+          "Sore hari",
+          "Singgah di Crystal Bay jika waktu dan kondisi akses memungkinkan."
+        ],
+        [
+          "Sesuai jadwal kapal",
+          "Kembali ke Sanur dan transfer menuju hotel."
+        ]
+      ],
+      "note": [
+        [
+          "Jadwal kapal",
+          "Waktu penyeberangan mengikuti tiket, kondisi laut, dan operasional fast boat."
+        ],
+        [
+          "Akses destinasi",
+          "Beberapa titik memiliki jalan menanjak, tangga, atau jalur berbatu. Gunakan alas kaki yang nyaman."
+        ],
+        [
+          "Keselamatan pesisir",
+          "Jangan turun ke area tebing atau kolam alami saat ombak dan kondisi akses tidak aman."
+        ]
+      ],
+      "places": [
+        {
+          "name": "Angel’s Billabong",
+          "description": "Kolam alami di antara formasi batu karang pesisir.",
+          "imageFile": "Angel%27s_Billabong_Nusa_Penida.jpg"
+        },
+        {
+          "name": "Broken Beach",
+          "description": "Lengkungan batu karang yang membentuk teluk alami.",
+          "imageFile": "Pasih_Uug_Broken_Beach_Nusa_Penida.jpg"
+        },
+        {
+          "name": "Kelingking Beach",
+          "description": "Panorama tebing ikonik yang menghadap Samudra Hindia.",
+          "imageFile": "Kelingking_Beach,_Nusa_Penida.jpg"
+        },
+        {
+          "name": "Crystal Bay",
+          "description": "Pantai dengan suasana teluk dan garis pesisir yang indah.",
+          "imageFile": "Crystal_Bay_Nusa_Penida.jpg"
+        }
       ]
     },
     {
       "n": "04",
-      "area": "Wisata sehari di Nusa Penida",
-      "title": "Wisata sehari di Nusa Penida",
-      "desc": "Menyeberang dari Pelabuhan Sanur menuju Nusa Penida dengan fast boat. Jelajahi pesisir barat pulau, termasuk Angel’s Billabong dan Broken Beach dengan formasi karang alaminya, serta Kelingking Beach yang terkenal dengan bentuk tebing menyerupai T-Rex. Crystal Bay menjadi pilihan kunjungan pantai sebelum kembali ke Sanur sesuai jadwal kapal.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1400",
-      "alt": "Wisata sehari di Nusa Penida dalam paket wisata Bali 9 hari 8 malam",
+      "area": "Ubud",
+      "title": "Air Terjun Tegenungan, Tari Barong, Celuk dan wisata budaya Ubud",
+      "desc": "Jelajahi sisi budaya dan alam Ubud melalui kunjungan ke Air Terjun Tegenungan, pertunjukan Tari Barong, serta Desa Celuk yang dikenal dengan kerajinan peraknya. Waktu berikutnya dapat digunakan untuk menikmati suasana Monkey Forest dan pasar seni Ubud. Urutan kegiatan disesuaikan dengan jadwal pertunjukan dan kondisi perjalanan.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegenungan_Waterfall_Bali.jpg?width=1400",
+      "alt": "Air Terjun Tegenungan, Tari Barong, Celuk dan wisata budaya Ubud dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
-          "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
+          "08.30",
+          "Penjemputan dari hotel."
         ],
         [
           "Pagi hari",
-          "Kunjungan ke Nusa Penida; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Mengunjungi Air Terjun Tegenungan."
         ],
         [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
+          "Menjelang siang",
+          "Menyaksikan pertunjukan Tari Barong sesuai jadwal."
+        ],
+        [
+          "Siang hari",
+          "Mengunjungi Desa Celuk dan menikmati waktu makan siang."
+        ],
+        [
+          "Sore hari",
+          "Menjelajahi Monkey Forest dan pasar seni Ubud sesuai waktu yang tersedia."
+        ],
+        [
+          "Sore menjelang malam",
+          "Kembali ke hotel."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Akses air terjun",
+          "Jalur menuju air terjun dapat memiliki tangga dan permukaan licin."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Jadwal Barong",
+          "Waktu pertunjukan mengikuti jadwal pementasan yang tersedia."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Satwa di Monkey Forest",
+          "Jaga barang pribadi dan ikuti aturan pengelola saat berada di area habitat kera."
         ]
+      ],
+      "places": [
+        {
+          "name": "Air Terjun Tegenungan",
+          "description": "Air terjun di kawasan Gianyar dengan aliran sungai dan tebing hijau.",
+          "imageFile": "Tegenungan_Waterfall_Bali.jpg"
+        },
+        {
+          "name": "Tari Barong",
+          "description": "Pertunjukan seni tradisional Bali.",
+          "imageFile": "Barong_dance_Bali.jpg"
+        },
+        {
+          "name": "Desa Celuk",
+          "description": "Kawasan kerajinan perak dan perhiasan.",
+          "imageFile": "Celuk_Silver_Village_Bali.jpg"
+        },
+        {
+          "name": "Monkey Forest Ubud",
+          "description": "Hutan tropis dan kompleks pura di Ubud.",
+          "imageFile": "Ubud_Monkey_Forest.jpg"
+        }
       ]
     },
     {
       "n": "05",
-      "area": "Air Terjun Tegenungan",
-      "title": "Air Terjun Tegenungan, Barong, Desa Celuk dan pasar seni Ubud",
-      "desc": "Kenali sisi budaya dan alam Ubud melalui pertunjukan Tari Barong, kunjungan ke Monkey Forest, serta suasana pasar seni dan desa kerajinan. Rute dapat mencakup Desa Celuk yang dikenal dengan kerajinan perak dan Air Terjun Tegenungan. Urutan kunjungan disesuaikan dengan waktu pertunjukan serta kondisi perjalanan.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1400",
-      "alt": "Air Terjun Tegenungan, Barong, Desa Celuk dan pasar seni Ubud dalam paket wisata Bali 9 hari 8 malam",
+      "area": "Tampaksiring, Kintamani & Bangli",
+      "title": "Tirta Empul, Tegallalang, Kintamani dan Desa Penglipuran",
+      "desc": "Perjalanan hari ini menggabungkan warisan budaya dan panorama dataran tinggi. Kunjungi Pura Tirta Empul dan Teras Sawah Tegallalang sebelum menikmati pemandangan Gunung Batur dari Kintamani. Rute dilanjutkan ke Desa Penglipuran yang dikenal dengan tata ruang tradisionalnya, serta kebun kopi bila waktu kunjungan memungkinkan.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Batur_and_Lake_Batur.jpg?width=1400",
+      "alt": "Tirta Empul, Tegallalang, Kintamani dan Desa Penglipuran dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
-          "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
+          "08.30",
+          "Penjemputan dari hotel."
         ],
         [
           "Pagi hari",
-          "Kunjungan ke Tegenungan; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Mengunjungi Pura Tirta Empul di Tampaksiring."
         ],
         [
           "Menjelang siang",
-          "Kunjungan ke Barong; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Mengunjungi Teras Sawah Tegallalang."
         ],
         [
           "Siang hari",
-          "Kunjungan ke Ubud; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Makan siang sambil menikmati panorama Gunung Batur di Kintamani."
         ],
         [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
+          "Sore hari",
+          "Menjelajahi Desa Penglipuran dan kebun kopi jika waktu memungkinkan."
+        ],
+        [
+          "Sore menjelang malam",
+          "Kembali menuju hotel."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Area pura",
+          "Gunakan pakaian sopan dan ikuti arahan petugas di Tirta Empul."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Kondisi dataran tinggi",
+          "Cuaca Kintamani dapat lebih sejuk dan berubah. Siapkan pakaian tambahan."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Kunjungan desa",
+          "Hormati lingkungan dan aktivitas warga saat berada di Desa Penglipuran."
         ]
+      ],
+      "places": [
+        {
+          "name": "Pura Tirta Empul",
+          "description": "Pura dengan mata air suci di Tampaksiring.",
+          "imageFile": "Tirta_Empul_Temple_Bali.jpg"
+        },
+        {
+          "name": "Teras Sawah Tegallalang",
+          "description": "Sawah berundak yang menjadi lanskap khas Ubud.",
+          "imageFile": "Tegallalang_Rice_Terrace.jpg"
+        },
+        {
+          "name": "Kintamani & Gunung Batur",
+          "description": "Pemandangan gunung berapi dan danau kaldera.",
+          "imageFile": "Mount_Batur_and_Lake_Batur.jpg"
+        },
+        {
+          "name": "Desa Penglipuran",
+          "description": "Desa tradisional dengan tata ruang dan suasana khas Bali.",
+          "imageFile": "Penglipuran_Village_Bali.jpg"
+        },
+        {
+          "name": "Kebun Kopi Bali",
+          "description": "Tempat mengenal tanaman dan proses pengolahan kopi lokal.",
+          "imageFile": "Bali_Coffee_Plantation.jpg"
+        }
       ]
     },
     {
       "n": "06",
-      "area": "Tirta Empul",
-      "title": "Tirta Empul, Tegallalang, Kintamani, Penglipuran dan kebun kopi",
-      "desc": "Perjalanan menuju kawasan Tampaksiring dan Kintamani menghadirkan perpaduan budaya serta panorama alam. Kunjungi Pura Tirta Empul dan sawah terasering Tegallalang, kemudian nikmati pemandangan Gunung Batur dan Danau Batur dari dataran tinggi Kintamani. Rute dapat dilanjutkan ke Desa Penglipuran dan kebun kopi sesuai waktu yang tersedia.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1400",
-      "alt": "Tirta Empul, Tegallalang, Kintamani, Penglipuran dan kebun kopi dalam paket wisata Bali 9 hari 8 malam",
-      "schedule": [
-        [
-          "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
-        ],
-        [
-          "Pagi hari",
-          "Kunjungan ke Tirta Empul; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
-        ],
-        [
-          "Menjelang siang",
-          "Kunjungan ke Tegallalang; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
-        ],
-        [
-          "Siang hari",
-          "Kunjungan ke Kintamani; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
-        ],
-        [
-          "Sore hari",
-          "Kunjungan ke Penglipuran; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
-        ],
-        [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
-        ]
-      ],
-      "note": [
-        [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
-        ],
-        [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
-        ],
-        [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
-        ]
-      ]
-    },
-    {
-      "n": "07",
-      "area": "Dolphin Lovina",
+      "area": "Lovina & Dataran Tinggi Utara",
       "title": "Dolphin Lovina, Wanagiri, Danau Tamblingan dan Handara Gate",
-      "desc": "Jelajahi dataran tinggi Bedugul dengan panorama Danau Buyan dan Tamblingan dari Wanagiri Hidden Hill. Perjalanan dilanjutkan ke Handara Gate dan Pura Ulun Danu Beratan yang berdiri di tepi danau. Setelah istirahat dan makan siang, kunjungan berlanjut ke Pura Tanah Lot untuk menikmati suasana pesisir dan panorama matahari terbenam.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ulun_Danu_Beratan_Temple.jpg?width=1400",
-      "alt": "Dolphin Lovina, Wanagiri, Danau Tamblingan dan Handara Gate dalam paket wisata Bali 9 hari 8 malam",
+      "desc": "Mulai hari lebih awal untuk mengikuti perjalanan perahu menyaksikan lumba-lumba di perairan Lovina. Setelah kembali ke darat, perjalanan berlanjut ke dataran tinggi Bali Utara dengan panorama Danau Tamblingan dari Wanagiri, kemudian singgah di Handara Gate dan Pura Ulun Danu Beratan. Rute ini menggabungkan pengalaman pesisir pagi dan udara sejuk pegunungan.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lovina_Dolphin_Watching_Bali.jpg?width=1400",
+      "alt": "Dolphin Lovina, Wanagiri, Danau Tamblingan dan Handara Gate dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
-          "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
+          "Dini hari",
+          "Penjemputan di hotel kawasan Lovina atau pengaturan keberangkatan dari hotel sesuai lokasi menginap."
         ],
         [
           "Pagi hari",
-          "Kunjungan ke Dolphin; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Mengikuti perjalanan perahu dolphin watching di Lovina sesuai kondisi laut."
+        ],
+        [
+          "Setelah kembali",
+          "Sarapan atau istirahat sesuai pengaturan akomodasi."
         ],
         [
           "Menjelang siang",
-          "Kunjungan ke Lovina; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Menikmati panorama Danau Tamblingan dari kawasan Wanagiri."
         ],
         [
           "Siang hari",
-          "Kunjungan ke Wanagiri; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Singgah di Handara Gate dan Pura Ulun Danu Beratan."
         ],
         [
           "Sore hari",
-          "Kunjungan ke Handara; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
-        ],
-        [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
+          "Kembali menuju hotel atau lokasi menginap berikutnya."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Pengamatan lumba-lumba",
+          "Lumba-lumba merupakan satwa liar sehingga kemunculannya tidak dapat dijamin."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Keberangkatan dini hari",
+          "Siapkan pakaian hangat dan ikuti waktu penjemputan yang telah dikonfirmasi."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Kondisi laut",
+          "Perjalanan perahu dapat berubah mengikuti cuaca dan arahan operator setempat."
         ]
+      ],
+      "places": [
+        {
+          "name": "Dolphin Watching Lovina",
+          "description": "Pengalaman berperahu pagi untuk mengamati lumba-lumba di habitat alaminya.",
+          "imageFile": "Lovina_Dolphin_Watching_Bali.jpg"
+        },
+        {
+          "name": "Wanagiri Hidden Hill",
+          "description": "Titik pandang ke arah danau kembar di Bali Utara.",
+          "imageFile": "Wanagiri_Hidden_Hill_Bali.jpg"
+        },
+        {
+          "name": "Danau Tamblingan",
+          "description": "Danau pegunungan dengan suasana alam yang tenang.",
+          "imageFile": "Lake_Tamblingan_Bali.jpg"
+        },
+        {
+          "name": "Handara Gate",
+          "description": "Gerbang ikonik di kawasan dataran tinggi Bedugul.",
+          "imageFile": "Handara_Gate_Bali.jpg"
+        },
+        {
+          "name": "Pura Ulun Danu Beratan",
+          "description": "Pura tepi danau yang menjadi ikon Bedugul.",
+          "imageFile": "Ulun_Danu_Beratan_Temple.jpg"
+        }
       ]
     },
     {
-      "n": "08",
-      "area": "Gate of Heaven",
+      "n": "05",
+      "area": "Bali Timur",
       "title": "Gate of Heaven, Tirta Gangga, Taman Ujung dan Virgin Beach",
-      "desc": "Jelajahi Bali Timur dengan kunjungan ke Pura Lempuyang yang dikenal melalui gerbang ikonik Gate of Heaven. Perjalanan dapat dilanjutkan ke taman air kerajaan Tirta Gangga dan Taman Ujung, lalu beristirahat di kawasan pantai seperti Virgin Beach. Waktu kunjungan mengikuti kondisi lalu lintas, antrean, dan jam operasional.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegallalang_Rice_Terrace.jpg?width=1400",
-      "alt": "Gate of Heaven, Tirta Gangga, Taman Ujung dan Virgin Beach dalam paket wisata Bali 9 hari 8 malam",
+      "desc": "Jelajahi pesona Bali Timur dengan mengunjungi Pura Lempuyang yang dikenal melalui gerbang Gate of Heaven. Lanjutkan perjalanan ke taman air Tirta Gangga dan Taman Ujung, dua peninggalan kerajaan dengan kolam, taman, dan arsitektur khas. Jika waktu dan kondisi perjalanan memungkinkan, nikmati suasana pesisir Virgin Beach sebelum kembali ke hotel.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lempuyang_Temple_Bali.jpg?width=1400",
+      "alt": "Gate of Heaven, Tirta Gangga, Taman Ujung dan Virgin Beach dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
           "Pagi hari",
-          "Penjemputan di hotel dan perjalanan menuju kawasan wisata sesuai itinerary."
+          "Penjemputan dari hotel dan perjalanan menuju kawasan Karangasem."
         ],
         [
-          "Pagi hari",
-          "Kunjungan ke Tirta Gangga; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Pagi menjelang siang",
+          "Mengunjungi Pura Lempuyang dan area Gate of Heaven sesuai antrean serta aturan kunjungan."
         ],
         [
-          "Menjelang siang",
-          "Kunjungan ke Taman Ujung; waktu kunjungan menyesuaikan kondisi operasional dan perjalanan."
+          "Siang hari",
+          "Mengunjungi taman air Tirta Gangga."
         ],
         [
-          "Akhir perjalanan",
-          "Kembali ke hotel atau melanjutkan ke titik pengantaran yang disepakati."
+          "Sore hari",
+          "Singgah di Taman Ujung dan Virgin Beach jika waktu memungkinkan."
+        ],
+        [
+          "Sore menjelang malam",
+          "Kembali menuju hotel."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Antrean Lempuyang",
+          "Waktu kunjungan Gate of Heaven dapat berubah mengikuti antrean dan ketentuan pengelola."
         ],
         [
-          "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Pakaian pura",
+          "Gunakan pakaian sopan dan ikuti aturan kunjungan tempat ibadah."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Perjalanan jauh",
+          "Bali Timur memiliki jarak tempuh cukup panjang. Siapkan air minum dan kebutuhan pribadi."
         ]
+      ],
+      "places": [
+        {
+          "name": "Pura Lempuyang – Gate of Heaven",
+          "description": "Kompleks pura dengan gerbang ikonik berlatar Gunung Agung.",
+          "imageFile": "Lempuyang_Temple_Bali.jpg"
+        },
+        {
+          "name": "Tirta Gangga",
+          "description": "Taman air kerajaan dengan kolam dan ornamen batu.",
+          "imageFile": "Tirta_Gangga_Bali.jpg"
+        },
+        {
+          "name": "Taman Ujung",
+          "description": "Kompleks taman air bersejarah di Karangasem.",
+          "imageFile": "Taman_Ujung_Bali.jpg"
+        },
+        {
+          "name": "Virgin Beach",
+          "description": "Pantai berpasir terang di kawasan Bali Timur.",
+          "imageFile": "Virgin_Beach_Bali.jpg"
+        }
       ]
     },
     {
       "n": "09",
-      "area": "Waktu bebas",
-      "title": "Waktu bebas, check-out dan transfer bandara",
-      "desc": "Hari ini disiapkan untuk kedatangan atau kepulangan. Tim akan menjemput di Bandara Ngurah Rai atau hotel sesuai jadwal penerbangan, membantu koordinasi bagasi, dan mengantar menuju akomodasi atau terminal keberangkatan. Waktu perjalanan dikonfirmasi berdasarkan jam penerbangan dan kondisi lalu lintas.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tirta_Gangga_Bali.jpg?width=1400",
-      "alt": "Waktu bebas, check-out dan transfer bandara dalam paket wisata Bali 9 hari 8 malam",
+      "area": "Check-out & Bandara",
+      "title": "Sarapan, check-out dan transfer menuju Bandara Ngurah Rai",
+      "desc": "Setelah sarapan dan menyelesaikan check-out, pengemudi Bali Trans menjemput Anda di lobi hotel sesuai waktu yang disepakati. Perjalanan menuju Bandara Ngurah Rai disesuaikan dengan jadwal penerbangan, lokasi akomodasi, dan kondisi lalu lintas agar Anda memiliki waktu yang cukup untuk proses keberangkatan.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airplane_at_airport.jpg?width=1400",
+      "alt": "Sarapan, check-out dan transfer menuju Bandara Ngurah Rai dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
-          "Pagi",
+          "Pagi hari",
           "Sarapan dan persiapan check-out."
         ],
         [
-          "Menyesuaikan penerbangan",
-          "Check-out hotel dan transfer pribadi menuju Bandara Ngurah Rai. Waktu jemput dikonfirmasi berdasarkan jadwal penerbangan."
+          "Sesuai jadwal penerbangan",
+          "Penjemputan di hotel dan transfer menuju Bandara Ngurah Rai."
+        ],
+        [
+          "Menjelang keberangkatan",
+          "Tiba di bandara dengan waktu yang cukup untuk proses check-in."
         ]
       ],
       "note": [
         [
-          "Rencana perjalanan",
-          "Urutan kunjungan dapat disesuaikan dengan kondisi lalu lintas, cuaca, jam operasional, dan waktu tempuh."
+          "Waktu tiba di bandara",
+          "Disarankan tiba 2 jam sebelum penerbangan domestik atau 3 jam sebelum penerbangan internasional."
         ],
         [
           "Persiapan",
-          "Gunakan pakaian dan alas kaki yang nyaman. Bawa perlindungan matahari, air minum, serta kebutuhan pribadi."
+          "Periksa kembali barang bawaan, identitas, dan dokumen penerbangan."
         ],
         [
-          "Catatan kunjungan",
-          "Untuk aktivitas berjadwal, penyeberangan, atau pertunjukan, waktu mengikuti tiket dan ketersediaan penyelenggara."
+          "Koordinasi",
+          "Konfirmasikan waktu penjemputan dengan tim Bali Trans sehari sebelum keberangkatan."
         ]
+      ],
+      "places": [
+        {
+          "name": "Transfer Bandara Ngurah Rai",
+          "description": "Pengantaran privat dari hotel menuju terminal keberangkatan.",
+          "imageFile": "Airplane_at_airport.jpg"
+        }
       ]
     }
   ],
   "includes": [
-    "Kendaraan pribadi ber-AC selama program",
-    "Supir Muslim Bali Trans",
-    "BBM dan biaya parkir",
-    "Tiket masuk destinasi sesuai itinerary",
-    "Air mineral selama perjalanan",
-    "Antar-jemput Bandara Ngurah Rai",
-    "Makan siang 7 kali sesuai susunan program",
-    "Aktivitas watersport Tanjung Benoa sesuai program",
-    "Wisata dolphin Lovina menggunakan perahu tradisional sesuai program",
-    "Fast boat pulang-pergi Nusa Penida untuk hari kunjungan pulau"
+    [
+      "Kendaraan pribadi ber-AC",
+      "Transportasi privat selama perjalanan darat.",
+      "fa-car-side"
+    ],
+    [
+      "Supir Muslim Bali Trans",
+      "Pendamping perjalanan selama tur di Bali.",
+      "fa-user-tie"
+    ],
+    [
+      "BBM dan parkir",
+      "Biaya operasional kendaraan sesuai rute.",
+      "fa-gas-pump"
+    ],
+    [
+      "Tiket destinasi",
+      "Tiket objek wisata sesuai itinerary.",
+      "fa-ticket-alt"
+    ],
+    [
+      "Aktivitas watersport",
+      "Aktivitas bahari sesuai pilihan paket.",
+      "fa-water"
+    ],
+    [
+      "Fast boat Nusa Penida",
+      "Tiket penyeberangan pulang-pergi untuk hari kunjungan pulau.",
+      "fa-ship"
+    ],
+    [
+      "Dolphin watching Lovina",
+      "Perjalanan perahu untuk pengamatan lumba-lumba sesuai kondisi laut.",
+      "fa-fish"
+    ],
+    [
+      "Makan dan air mineral",
+      "Sesuai susunan program perjalanan.",
+      "fa-utensils"
+    ]
   ],
   "notes": [
-    "Harga acuan Bali Golden Tour per orang untuk minimal 2 peserta; konfirmasi ulang harga dan ketersediaan sebelum pemesanan.",
-    "Harga dengan hotel dan tanpa hotel merupakan dua pilihan terpisah. Paket dengan hotel mengikuti tipe akomodasi dan ketersediaan saat konfirmasi.",
-    "Rute dan jam kunjungan merupakan adaptasi itinerary sumber; detail operasional final dikonfirmasi bersama tim Bali Trans."
-  ]
+    "Harga acuan per orang untuk minimal 2 peserta; penawaran akhir mengikuti tanggal, jumlah peserta, dan ketersediaan.",
+    "Pilihan hotel dan paket tanpa hotel merupakan opsi terpisah. Akomodasi dikonfirmasi berdasarkan ketersediaan.",
+    "Urutan dan waktu kunjungan dapat menyesuaikan cuaca, kondisi jalan, jam operasional, jadwal kapal, serta keselamatan wisatawan."
+  ],
+  "intro": "Nikmati perjalanan privat yang menggabungkan alam, budaya, pesisir, dan pengalaman khas Bali. Setiap hari disusun dengan deskripsi perjalanan, urutan kunjungan, serta catatan penting agar Anda dapat merencanakan waktu liburan bersama Bali Trans.",
+  "regionLabel": "Bali & Nusa Penida"
 };})();
