@@ -1,5 +1,8 @@
 # Blog Bali Trans
 
+> **ATURAN WAJIB AI/PENGEMBANG:** Sebelum membuat atau memperbarui artikel, baca [Standar Editorial, SEO, dan Layout](architecture/standar-editorial-seo-layout.md). Standar versi terbaru yang berstatus **FINAL BERLAKU** wajib diikuti.
+
+
 Modul blog terpisah. Tahap ini menyediakan route uji pada `/blog/` dan `/blog/contoh-artikel/` agar navigasi mobile dapat diperiksa sebelum desain final dibuat.
 
 - Homepage katalog sementara: `index.html`
