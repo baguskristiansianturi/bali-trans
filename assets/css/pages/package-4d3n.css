@@ -280,3 +280,12 @@
   .bt4p-plan-row span{font-size:12px}
   .bt4p-place-carousel .bt4p-place{flex-basis:82vw;width:82vw}
 }
+
+/* Swipeable itinerary tabs and horizontal activity cards for long packages. */
+.bt4p-long .bt4p-day-nav{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none}
+.bt4p-long .bt4p-day-nav a{flex:0 0 auto;min-width:78px;scroll-snap-align:center}
+.bt4p-long .bt4p-long-stop-carousel{align-items:stretch}
+.bt4p-long .bt4p-long-stop{display:flex;flex:0 0 min(285px,78vw);flex-direction:column;min-height:142px;padding:16px;border:1px solid #e4eaee;border-radius:8px;background:#fff;scroll-snap-align:start}
+.bt4p-long .bt4p-long-stop-time{display:block;margin-bottom:9px;color:#287d91;font-size:12px;font-weight:650}
+.bt4p-long .bt4p-long-stop p{margin:0;color:#687987;font-size:13px;line-height:1.65}
+@media(min-width:761px){.bt4p-long .bt4p-long-stop{flex-basis:260px}}
