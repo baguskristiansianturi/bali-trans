@@ -667,8 +667,8 @@
             const dropdown = document.getElementById(targetId || 'searchResultsDropdown');
             if (!dropdown) return;
             const rawTerm = String(query || '').trim();
-            const normalize = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase().replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, ' ').trim();
-            const compact = value => normalize(value).replace(/\\s+/g, '');
+            const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, ' ').trim();
+            const compact = value => normalize(value).replace(/\s+/g, '');
             const escapeHtml = value => String(value || '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
             const editDistance = (a, b) => {
                 if (a === b) return 0;
@@ -683,10 +683,10 @@
                 return prev[b.length];
             };
             const term = normalize(rawTerm);
-            const queryTokens = term.split(/\\s+/).filter(Boolean);
+            const queryTokens = term.split(/\s+/).filter(Boolean);
             const scoreItem = item => {
                 const hay = normalize([item.title,item.location,item.terms,item.category,item.keywords,item.description].filter(Boolean).join(' '));
-                const hayCompact = hay.replace(/\\s+/g,'');
+                const hayCompact = hay.replace(/\s+/g,'');
                 const qCompact = compact(rawTerm);
                 if (!term) return 0;
                 if (hay === term) return 120;
