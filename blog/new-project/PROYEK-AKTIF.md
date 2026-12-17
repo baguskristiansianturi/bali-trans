@@ -232,3 +232,25 @@ Heading penutup final yang ditetapkan: **Pantai Kuta Bukan Hanya Milik Wisatawan
 - Naskah 500 kata sebelumnya hanya uji komposisi, bukan naskah final atau outline yang disetujui.
 - Project Preview Pantai Kuta sudah ditempatkan langsung di repo Bali Trans pada `project-preview/index.html`; halaman memakai `noindex,nofollow,noarchive` dan `googlebot noindex`. Rute ini tidak dimasukkan ke katalog, data pencarian (`assets/js/data.js`), atau `sitemap.xml`. Commit: `b86489c`. URL: `https://baguskristiansianturi.github.io/bali-trans/project-preview/`. Live rendering masih perlu diperiksa melalui browser pengguna.
 - Halaman publik dan master LDP tidak boleh diubah selama tahap pengembangan.
+
+
+## Koreksi arah pembukaan dan nuansa emosional — 18 Desember 2026
+
+### Arah pembukaan yang ditetapkan pengguna
+Pembukaan artikel harus menjawab dan membangun rasa ingin tahu tentang **mengapa Pantai Kuta tetap menarik untuk dikunjungi**. Jangan gunakan frasa **“masih layak dikunjungi”**: kata “masih” menyiratkan keraguan atau penurunan daya tarik yang bukan sudut pandang artikel.
+
+Urutan naratif yang harus diterapkan:
+1. Kenalkan daya tarik dan karakter Pantai Kuta terlebih dahulu. Pembaca perlu tertarik pada pantainya sebelum diajak melihat lapisan makna yang lebih luas.
+2. Kembangkan nuansa emosional tentang orang-orang yang dahulu mengenal Bali/Pantai Kuta melalui televisi, foto, atau surat kabar ketika internet belum seperti sekarang; menyimpan keinginan untuk datang; dan akhirnya memperoleh kesempatan untuk melihatnya langsung.
+3. Jadikan jarak antara tempat yang dahulu hanya hadir di layar/ingatan dan pengalaman ketika akhirnya berada di sana sebagai salah satu benang emosional. Gali cerita nyata; jangan menciptakan tokoh, dialog, atau testimoni.
+4. Setelah fondasi daya tarik dan emosi terbentuk, perluas ke gagasan satu pantai dengan pengalaman berbeda.
+5. Baru kemudian hadirkan warga, pekerja pantai, pedagang, pengunjung, dan pengemudi secara bertahap dan autentik.
+
+### Batas editorial
+- Jangan membuka artikel dengan uraian tentang warga lokal, pekerja pantai, atau “satu pantai, banyak kehidupan”.
+- Jangan membingkai Kuta seolah-olah sedang diuji kelayakannya atau kehilangan daya tarik.
+- Jangan menganggap semua pengunjung memiliki pengalaman/penantian yang sama. Kisah lama mengenal Bali dari media dan impian yang akhirnya terwujud adalah bahan untuk digali, bukan klaim universal.
+- Preview harus mencerminkan urutan ini dan disinkronkan setiap kali arah editorial berubah.
+
+### Perubahan Project Preview
+Pada 18 Desember 2026, pembukaan preview dikoreksi agar dimulai dari pertanyaan “Mengapa Pantai Kuta Tetap Menarik untuk Dikunjungi?”, dilanjutkan lapisan emosional “Dari layar ke pantai Kuta”, kemudian “Satu pantai, pengalaman berbeda”, sebelum masuk ke kehidupan dan pekerjaan di sekitar pantai. Commit preview: `9fee55a08b26ca5fd232de604a31567712df13d5`.
