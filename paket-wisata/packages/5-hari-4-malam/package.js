@@ -15,7 +15,7 @@
       "n": "01",
       "area": "Penjemputan bandara",
       "title": "Penjemputan bandara, Uluwatu, Tari Kecak dan makan malam Jimbaran",
-      "desc": "Penjemputan bandara, Uluwatu, Tari Kecak dan makan malam Jimbaran. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara Ngurah Rai, Pura Uluwatu, Tari Kecak, Pantai Jimbaran sesuai kondisi perjalanan. Supir Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
+      "desc": "Penjemputan bandara, Uluwatu, Tari Kecak dan makan malam Jimbaran. Rangkaian perjalanan disusun mengikuti rute paket Bali Golden Tour dan diadaptasi untuk layanan Bali Trans. Anda akan mengunjungi Bandara Ngurah Rai, Pura Uluwatu, Tari Kecak, Pantai Jimbaran sesuai kondisi perjalanan. Supir Muslim Bali Trans membantu koordinasi perjalanan dan penyesuaian waktu kunjungan agar perjalanan tetap nyaman.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1400",
       "alt": "Penjemputan bandara, Uluwatu, Tari Kecak dan makan malam Jimbaran dalam paket wisata Bali 5 hari 4 malam",
       "schedule": [
