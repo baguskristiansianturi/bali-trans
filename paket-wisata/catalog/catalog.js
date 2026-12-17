@@ -18,6 +18,54 @@
       alt:'Pemandangan Kelingking Beach Nusa Penida',
       description:'Jelajahi Bali Selatan, Ubud, Kintamani, dan Nusa Penida dalam rangkaian perjalanan empat hari.',
       href:'./index.html?page=package-4-hari-3-malam'
+    },
+    {
+      id:'5-hari-4-malam',title:'Paket Wisata Bali 5 Hari 4 Malam',
+      duration:'5 Hari 4 Malam',days:'5 hari',nights:'4 malam',
+      price:3550000,image:'https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1100',
+      alt:'Destinasi wisata Bali dalam paket 5 hari 4 malam',
+      description:'Jelajahi Uluwatu, Bedugul, Nusa Penida, Ubud dan Kintamani dalam lima hari.',
+      href:'./index.html?page=package-5-hari-4-malam'
+    },
+    {
+      id:'6-hari-5-malam',title:'Paket Wisata Bali 6 Hari 5 Malam',
+      duration:'6 Hari 5 Malam',days:'6 hari',nights:'5 malam',
+      price:4500000,image:'https://commons.wikimedia.org/wiki/Special:FilePath/Tirta_Gangga_Bali.jpg?width=1100',
+      alt:'Destinasi wisata Bali dalam paket 6 hari 5 malam',
+      description:'Nikmati Bali Selatan, Nusa Penida, Ubud, Kintamani hingga Gate of Heaven di Bali Timur.',
+      href:'./index.html?page=package-6-hari-5-malam'
+    },
+    {
+      id:'7-hari-6-malam',title:'Paket Wisata Bali 7 Hari 6 Malam',
+      duration:'7 Hari 6 Malam',days:'7 hari',nights:'6 malam',
+      price:5750000,image:'https://commons.wikimedia.org/wiki/Special:FilePath/Ulun_Danu_Beratan_Temple.jpg?width=1100',
+      alt:'Destinasi wisata Bali dalam paket 7 hari 6 malam',
+      description:'Gabungkan watersport, Nusa Penida, budaya Ubud, dolphin Lovina dan Bali Timur.',
+      href:'./index.html?page=package-7-hari-6-malam'
+    },
+    {
+      id:'8-hari-7-malam',title:'Paket Wisata Bali 8 Hari 7 Malam',
+      duration:'8 Hari 7 Malam',days:'8 hari',nights:'7 malam',
+      price:6250000,image:'https://commons.wikimedia.org/wiki/Special:FilePath/Ulun_Danu_Beratan_Temple.jpg?width=1100',
+      alt:'Destinasi wisata Bali dalam paket 8 hari 7 malam',
+      description:'Rute lengkap dari Bali Selatan hingga Ubud, Kintamani, Lovina dan Gate of Heaven.',
+      href:'./index.html?page=package-8-hari-7-malam'
+    },
+    {
+      id:'9-hari-8-malam',title:'Paket Wisata Bali 9 Hari 8 Malam',
+      duration:'9 Hari 8 Malam',days:'9 hari',nights:'8 malam',
+      price:7150000,image:'https://commons.wikimedia.org/wiki/Special:FilePath/Jatiluwih_Rice_Terrace_Bali.jpg?width=1100',
+      alt:'Destinasi wisata Bali dalam paket 9 hari 8 malam',
+      description:'Jelajahi Jatiluwih, Nusa Penida, Ubud, Lovina dan pesona Bali Timur.',
+      href:'./index.html?page=package-9-hari-8-malam'
+    },
+    {
+      id:'10-hari-9-malam',title:'Paket Wisata Bali 10 Hari 9 Malam',
+      duration:'10 Hari 9 Malam',days:'10 hari',nights:'9 malam',
+      price:7850000,image:'https://commons.wikimedia.org/wiki/Special:FilePath/Diamond_Beach_Nusa_Penida.jpg?width=1100',
+      alt:'Destinasi wisata Bali dalam paket 10 hari 9 malam',
+      description:'Eksplorasi Bali dan menginap di Nusa Penida dalam perjalanan sepuluh hari.',
+      href:'./index.html?page=package-10-hari-9-malam'
     }
   ];
   window.BALI_TOUR_PACKAGE_CATALOG=packages;
@@ -32,7 +80,7 @@
       <div class="btpw-card-body">
         <p class="btpw-card-kicker">BALI · PAKET WISATA</p>
         <h3>${pkg.title}</h3>
-        <p class="btpw-card-description">${pkg.description}</p>
+        <p class="btpw-card-price-label">Mulai dari</p><strong class="btpw-card-price">Rp${new Intl.NumberFormat("id-ID").format(pkg.price||0)} <small>/ orang</small></strong><p class="btpw-card-description">${pkg.description}</p>
         <div class="btpw-card-meta"><span><i class="far fa-calendar"></i> ${pkg.days}</span><span><i class="fas fa-moon"></i> ${pkg.nights}</span></div>
         <a class="btpw-card-link" href="${pkg.href}">Lihat detail paket <i class="fas fa-arrow-right"></i></a>
       </div>
