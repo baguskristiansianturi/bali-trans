@@ -16,7 +16,7 @@
       "area": "Kedatangan",
       "title": "Penjemputan bandara dan check-in hotel",
       "desc": "Setibanya di Bali, pengemudi menjemput Anda di Bandara Ngurah Rai dan mengantar menuju hotel untuk check-in serta beristirahat sebelum rangkaian wisata dimulai.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airplane_at_airport.jpg?width=1400",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
       "alt": "Penjemputan bandara dan check-in hotel dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
@@ -46,7 +46,7 @@
         {
           "name": "Bandara Internasional Ngurah Rai",
           "description": "Titik kedatangan dan awal perjalanan Anda di Bali.",
-          "imageFile": "Airplane_at_airport.jpg"
+          "imageFile": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"
         }
       ]
     },
@@ -555,7 +555,7 @@
       "area": "Check-out & Bandara",
       "title": "Sarapan, check-out dan transfer menuju Bandara Ngurah Rai",
       "desc": "Setelah sarapan dan menyelesaikan check-out, pengemudi Bali Trans menjemput Anda di lobi hotel sesuai waktu yang disepakati. Perjalanan menuju Bandara Ngurah Rai disesuaikan dengan jadwal penerbangan, lokasi akomodasi, dan kondisi lalu lintas agar Anda memiliki waktu yang cukup untuk proses keberangkatan.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airplane_at_airport.jpg?width=1400",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
       "alt": "Sarapan, check-out dan transfer menuju Bandara Ngurah Rai dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
@@ -589,7 +589,7 @@
         {
           "name": "Transfer Bandara Ngurah Rai",
           "description": "Pengantaran privat dari hotel menuju terminal keberangkatan.",
-          "imageFile": "Airplane_at_airport.jpg"
+          "imageFile": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"
         }
       ]
     }
