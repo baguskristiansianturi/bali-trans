@@ -1,8 +1,16 @@
 /* Bali Trans — Paket Wisata Bali 4 Hari 3 Malam */
-function renderFourDayPackageView() {
-  const {waBase,days,places,hotelRates,baseFare}=window.BALI_TOUR_PACKAGE_DATA;
+function renderFourDayPackageView(dataOverride) {
+  const data=dataOverride||window.BALI_TOUR_PACKAGE_DATA;
+  const {waBase,days,places,hotelRates,baseFare}=data;
+  const dayCount=days.length,nightCount=data.nights===undefined?dayCount-1:data.nights;
+  const packageId=data.id||'4-hari-3-malam';
+  const packageTitle=data.title||('Paket Wisata Bali '+dayCount+' Hari '+nightCount+' Malam');
+  const packageSummary=data.summary||'Nikmati rangkaian destinasi pilihan Bali dalam perjalanan privat yang tertata bersama Bali Trans.';
+  const packageIntro=data.intro||packageSummary;
+  const heroImage=data.heroImage||(days[0]&&days[0].image)||'';
+  const quoteOnly=!!data.quoteOnly;
   const money=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
-  const bookingUrl=(fare,guests,label,vehicle)=>'./booking-form.html?service=full-day-tour&tourName='+encodeURIComponent('Paket Wisata Bali 4 Hari 3 Malam')+'&fare='+fare+'&adults='+guests+'&duration='+encodeURIComponent('4 hari 3 malam')+'&packageLabel='+encodeURIComponent(label)+'&vehicle='+encodeURIComponent(vehicle.value)+'&vehicleName='+encodeURIComponent(vehicle.options[vehicle.selectedIndex].text.split(' · ')[0])+'&back='+encodeURIComponent('./?page=package-4-hari-3-malam');
+  const bookingUrl=(fare,guests,label,vehicle)=>'./booking-form.html?service=full-day-tour&tourName='+encodeURIComponent(packageTitle)+'&fare='+fare+'&adults='+guests+'&duration='+encodeURIComponent(dayCount+' hari '+nightCount+' malam')+'&packageLabel='+encodeURIComponent(label)+'&vehicle='+encodeURIComponent(vehicle.value)+'&vehicleName='+encodeURIComponent(vehicle.options[vehicle.selectedIndex].text.split(' · ')[0])+'&back='+encodeURIComponent('./?page=package-'+packageId);
   window.updateBt4Pricing=function(){
     const root=document.querySelector('.bt4p');if(!root)return;
     const toggle=root.querySelector('#bt4-with-hotel'),hotel=root.querySelector('#bt4-hotel'),guests=root.querySelector('#bt4-guests'),vehicle=root.querySelector('#bt4-vehicle');
@@ -29,7 +37,15 @@ function renderFourDayPackageView() {
     </article>
     ${dayPlaces.length?`<div class="bt4p-day-destinations"><div class="bt4p-day-dest-head"><div><p class="bt4p-kicker">Tempat yang dikunjungi</p><h4>Jelajahi destinasi hari ${Number(d.n)}</h4></div><span>${dayPlaces.length} tempat</span></div><div class="bt4p-place-carousel" aria-label="Destinasi hari ${Number(d.n)}">${dayPlaces.map(placeCard).join('')}</div></div>`:''}`
   }).join('');
-  const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran Paket Wisata Bali 4 Hari 3 Malam.');
+  const wa=waBase+encodeURIComponent('Halo Bali Trans, saya ingin meminta penawaran '+packageTitle+'.');
+  const dayNav=days.map((d,i)=>'<a class="'+(i===0?'is-active':'')+'" href="#bt4-day-'+Number(d.n)+'" data-day="'+Number(d.n)+'">Hari '+Number(d.n)+'</a>').join('');
+  const hotelLabels={'3':'Hotel bintang 3','4':'Hotel bintang 4','5':'Hotel bintang 5','villa':'Vila pribadi'};
+  const hotelOptions=Object.entries(hotelRates||{}).map(([key,value])=>'<option value="'+key+'">'+(hotelLabels[key]||('Akomodasi '+key))+' · '+money(value)+' / orang</option>').join('');
+  const guestOptions=Array.from({length:9},(_,i)=>'<option value="'+(i+2)+'">'+(i+2)+' orang</option>').join('');
+  const priceSection=quoteOnly?'<section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Minta penawaran harga paket</h2><p>Harga disesuaikan dengan tanggal, jumlah peserta, pilihan hotel, dan kendaraan.</p></div></div><div class="bt4p-booking-panel bt4p-pricing-card"><div class="bt4p-booking-intro"><span><i class="fas fa-tags"></i> PENAWARAN PAKET</span><h3>Konsultasikan perjalanan Anda</h3><p>Tim Bali Trans akan menyiapkan penawaran berdasarkan kebutuhan perjalanan Anda.</p></div><a class="bt4p-primary" href="'+wa+'"><i class="fab fa-whatsapp"></i> Minta penawaran harga</a><p class="bt4p-price-disclaimer">Harga akhir dikonfirmasi berdasarkan tanggal perjalanan, jumlah peserta, dan ketersediaan layanan.</p></div></section>':'<section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan jumlah peserta</h2><p>Atur pilihan hotel dan jumlah peserta untuk melihat estimasi biaya perjalanan.</p></div></div><div class="bt4p-booking-panel bt4p-pricing-card"><div class="bt4p-booking-intro"><span><i class="fas fa-tags"></i> PILIHAN PAKET & ESTIMASI HARGA</span><h3>Rancang paket perjalanan Anda</h3><p>Pilih paket tanpa hotel atau tambahkan akomodasi sesuai kebutuhan.</p></div><div class="bt4p-hotel-switch"><div><strong>Akomodasi hotel</strong><small>Pilih apakah Anda memerlukan hotel selama '+nightCount+' malam.</small></div><label class="bt4p-switch" for="bt4-with-hotel"><input id="bt4-with-hotel" type="checkbox" onchange="updateBt4Pricing()"><span aria-hidden="true"></span><b id="bt4-hotel-switch-label">Tanpa hotel</b></label></div><div class="bt4p-hotel-options" hidden><label class="bt4p-config-field" for="bt4-hotel"><span><i class="fas fa-hotel"></i> Pilih kategori akomodasi</span><select id="bt4-hotel" onchange="updateBt4Pricing()">'+hotelOptions+'</select><small>'+nightCount+' malam menginap termasuk sarapan. Nama hotel dikonfirmasi berdasarkan tanggal dan ketersediaan.</small></label></div><div class="bt4p-config bt4p-config-options"><label class="bt4p-config-field" for="bt4-guests"><span><i class="fas fa-users"></i> Jumlah peserta</span><select id="bt4-guests" onchange="updateBt4Pricing()">'+guestOptions+'</select></label><label class="bt4p-config-field" for="bt4-vehicle"><span><i class="fas fa-car-side"></i> Pilihan kendaraan</span><select id="bt4-vehicle" onchange="updateBt4Pricing()"><option value="avanza">Toyota Avanza · Reguler</option><option value="innova-reborn">Toyota Innova Reborn · Premium</option><option value="zenix">Toyota Innova Zenix · Premium</option><option value="fortuner">Toyota Fortuner · Luxury</option><option value="alphard">Toyota Alphard · Luxury</option></select><small>Pilih kendaraan sesuai kenyamanan dan preferensi. Harga akhir kendaraan dikonfirmasi sebelum pemesanan.</small></label></div><div class="bt4p-calc"><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">'+money(baseFare*2)+'</strong><small id="bt4-per-person">'+money(baseFare)+' / orang</small><small id="bt4-breakdown">2 peserta × '+money(baseFare)+' per orang</small></div><div class="bt4p-hotel-summary">Akomodasi tidak termasuk</div><a class="bt4p-primary" id="bt4-book" href="'+wa+'"><i class="fas fa-calendar-check"></i> Booking paket ini</a></div><p class="bt4p-price-disclaimer">Harga merupakan estimasi per orang berdasarkan jumlah peserta. Paket tanpa hotel tidak mencakup akomodasi dan sarapan. Harga akhir mengikuti tanggal perjalanan serta ketersediaan layanan.</p></div></section>';
+  const defaultIncludes=[['Kendaraan pribadi ber-AC','Penggunaan kendaraan privat selama rangkaian tur sesuai itinerari.','fa-car-side'],['Supir Muslim','Pendamping perjalanan yang ramah dan profesional.','fa-user-tie'],['BBM dan parkir','Biaya operasional kendaraan selama perjalanan.','fa-gas-pump'],['Tiket destinasi','Tiket masuk objek wisata sesuai itinerari.','fa-ticket-alt'],['Air mineral','Air minum selama rangkaian perjalanan.','fa-tint'],['Antar-jemput bandara','Penjemputan kedatangan dan transfer kepulangan.','fa-plane-arrival']];
+  const includeItems=data.includes||defaultIncludes;
+  const includesMarkup=includeItems.map((item,i)=>{const entry=Array.isArray(item)?item:[item,'Termasuk sesuai susunan layanan dan konfirmasi pemesanan.', ['fa-car-side','fa-user-tie','fa-gas-pump','fa-ticket-alt','fa-tint','fa-plane-arrival','fa-ship'][i%7]];return '<div class="bt4p-include"><i class="fas '+(entry[2]||'fa-check')+'"></i><div><strong>'+entry[0]+'</strong><span>'+(entry[1]||'Termasuk sesuai susunan layanan dan konfirmasi pemesanan.')+'</span></div></div>';}).join('');
   window.setTimeout(function(){ if(window.updateBt4Pricing)window.updateBt4Pricing(); },120);
   window.setTimeout(function(){
     const root=document.querySelector('.bt4p');
@@ -106,50 +122,28 @@ function renderFourDayPackageView() {
   
   <div class="bt4p">
     <section class="bt4p-hero bt4p-hero-banner">
-      <img class="bt4p-hero-background" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=2000" alt="Panorama Kelingking Beach Nusa Penida Bali" fetchpriority="high">
+      <img class="bt4p-hero-background" src="${heroImage}" alt="${packageTitle}" fetchpriority="high">
       <div class="bt4p-hero-shade"></div>
       <div class="bt-wrap bt4p-hero-inner">
         <p class="bt4p-kicker">BALI TRANS · PAKET WISATA PILIHAN</p>
-        <h1>Paket Wisata Bali<br>4 Hari 3 Malam</h1>
-        <p class="bt4p-hero-lead">Jelajahi Bali Selatan, Ubud, Kintamani, hingga pesona Nusa Penida dalam satu perjalanan yang tertata.</p>
-        <div class="bt4p-hero-points"><span><i class="far fa-calendar"></i> 4 hari perjalanan</span><span><i class="fas fa-moon"></i> 3 malam menginap</span><span><i class="fas fa-map-marker-alt"></i> 12 destinasi pilihan</span></div>
+        <h1>${packageTitle}</h1>
+        <p class="bt4p-hero-lead">${packageSummary}</p>
+        <div class="bt4p-hero-points"><span><i class="far fa-calendar"></i> ${dayCount} hari perjalanan</span><span><i class="fas fa-moon"></i> ${nightCount} malam menginap</span><span><i class="fas fa-map-marker-alt"></i> ${places.length} destinasi pilihan</span></div>
         <a class="bt4p-primary" href="#harga">Lihat harga paket <i class="fas fa-arrow-right"></i></a>
       </div>
     </section>
     <section class="bt4p-introduction bt-wrap" aria-labelledby="bt4p-intro-title">
       <div class="bt4p-introduction-copy">
         <p class="bt4p-kicker">Liburan lengkap di Pulau Dewata</p>
-        <h2 id="bt4p-intro-title">Empat hari untuk mengenal lebih banyak sisi Bali</h2>
-        <p>Paket wisata Bali 4 hari 3 malam ini dirancang untuk Anda yang ingin menikmati beragam pengalaman dalam satu perjalanan. Mulai dari panorama tebing dan senja di Uluwatu, kekayaan budaya Ubud, udara sejuk serta pemandangan Gunung Batur di Kintamani, hingga pesisir ikonik Nusa Penida. Setiap hari memiliki rute dan susunan kunjungan yang terencana, sehingga waktu liburan dapat dimanfaatkan dengan nyaman tanpa harus mengatur perjalanan sendiri. Perjalanan didampingi kendaraan pribadi dan supir Muslim, dengan penyeberangan serta kunjungan destinasi sesuai itinerari. Anda juga dapat memilih akomodasi mulai dari tanpa hotel, hotel bintang tiga, empat, lima, hingga vila pribadi. Pilih kategori yang sesuai dengan kebutuhan, lalu konsultasikan tanggal dan jumlah peserta kepada tim Bali Trans.</p>
+        <h2 id="bt4p-intro-title">${dayCount} hari untuk mengenal lebih banyak sisi Bali</h2>
+        <p>${packageIntro}</p>
       </div>
     </section>
-    <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>4 hari 3 malam</strong></div><div><small>Destinasi</small><strong>12 tempat pilihan</strong></div><div><small>Perjalanan</small><strong>Bali & Nusa Penida</strong></div></div></div>
-    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Itinerari</p><h2>Itinerari Anda, hari demi hari</h2><p>Setiap hari dilengkapi deskripsi, itinerari terperinci, dan catatan kunjungan.</p></div></div><div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan"><a class="is-active" href="#bt4-day-1" data-day="1">Hari 1</a><a href="#bt4-day-2" data-day="2">Hari 2</a><a href="#bt4-day-3" data-day="3">Hari 3</a><a href="#bt4-day-4" data-day="4">Hari 4</a></nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a><a href="#bt4-day-1-notes" data-subsection="notes">Catatan</a></nav></div><div class="bt4p-days">${dayMarkup}</div></section>
-    <section class="bt4p-section bt-wrap" id="harga"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Rancang perjalanan Anda</p><h2>Pilih akomodasi dan jumlah peserta</h2><p>Atur pilihan hotel dan jumlah peserta untuk melihat estimasi biaya perjalanan.</p></div></div>
-      <div class="bt4p-booking-panel bt4p-pricing-card">
-        <div class="bt4p-booking-intro"><span><i class="fas fa-tags"></i> PILIHAN PAKET & ESTIMASI HARGA</span><h3>Rancang paket perjalanan Anda</h3><p>Pilih paket tanpa hotel atau tambahkan akomodasi sesuai kebutuhan.</p></div>
-        <div class="bt4p-hotel-switch"><div><strong>Akomodasi hotel</strong><small>Pilih apakah Anda memerlukan hotel selama 3 malam.</small></div><label class="bt4p-switch" for="bt4-with-hotel"><input id="bt4-with-hotel" type="checkbox" onchange="updateBt4Pricing()"><span aria-hidden="true"></span><b id="bt4-hotel-switch-label">Tanpa hotel</b></label></div>
-        <div class="bt4p-hotel-options" hidden><label class="bt4p-config-field" for="bt4-hotel"><span><i class="fas fa-hotel"></i> Pilih kategori akomodasi</span><select id="bt4-hotel" onchange="updateBt4Pricing()"><option value="3">Hotel bintang 3 · Rp3.750.000 / orang</option><option value="4">Hotel bintang 4 · Rp4.450.000 / orang</option><option value="5">Hotel bintang 5 · Rp5.350.000 / orang</option><option value="villa">Vila pribadi · Rp6.250.000 / orang</option></select><small>3 malam menginap termasuk sarapan. Nama hotel dikonfirmasi berdasarkan tanggal dan ketersediaan.</small></label></div>
-        <div class="bt4p-config bt4p-config-options">
-          <label class="bt4p-config-field" for="bt4-guests"><span><i class="fas fa-users"></i> Jumlah peserta</span><select id="bt4-guests" onchange="updateBt4Pricing()"><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option></select></label>
-          <label class="bt4p-config-field" for="bt4-vehicle"><span><i class="fas fa-car-side"></i> Pilihan kendaraan</span><select id="bt4-vehicle" onchange="updateBt4Pricing()"><option value="avanza">Toyota Avanza · Reguler</option><option value="innova-reborn">Toyota Innova Reborn · Premium</option><option value="zenix">Toyota Innova Zenix · Premium</option><option value="fortuner">Toyota Fortuner · Luxury</option><option value="alphard">Toyota Alphard · Luxury</option></select><small>Pilih kendaraan sesuai kenyamanan dan preferensi. Harga akhir kendaraan dikonfirmasi sebelum pemesanan.</small></label>
-        </div>
-        <div class="bt4p-calc"><div class="bt4p-calc-result"><span>Estimasi total paket</span><strong id="bt4-total">Rp5.500.000</strong><small id="bt4-per-person">Rp2.750.000 / orang</small><small id="bt4-breakdown">2 peserta × Rp2.750.000 per orang</small></div><div class="bt4p-hotel-summary">Akomodasi tidak termasuk</div><a class="bt4p-primary" id="bt4-book" href="./booking-form.html?service=full-day-tour&tourName=Paket%20Wisata%20Bali%204%20Hari%203%20Malam&fare=2750000&adults=2&duration=4%20hari%203%20malam&packageLabel=Tanpa%20hotel"><i class="fas fa-calendar-check"></i> Booking paket ini</a></div>
-        <p class="bt4p-price-disclaimer">Harga merupakan estimasi per orang berdasarkan jumlah peserta. Paket tanpa hotel tidak mencakup akomodasi dan sarapan. Harga akhir mengikuti tanggal perjalanan serta ketersediaan layanan.</p>
-      </div>
-    </section>
+    <div class="bt-wrap"><div class="bt4p-summary"><div><small>Durasi</small><strong>${dayCount} hari ${nightCount} malam</strong></div><div><small>Destinasi</small><strong>${places.length} tempat pilihan</strong></div><div><small>Perjalanan</small><strong>${data.regionLabel||'Bali & Nusa Penida'}</strong></div></div></div>
+    <section class="bt4p-section bt-wrap" id="itinerary"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Itinerari</p><h2>Itinerari Anda, hari demi hari</h2><p>Setiap hari dilengkapi deskripsi, itinerari terperinci, dan catatan kunjungan.</p></div></div><div class="bt4p-day-nav-wrap" id="bt4p-sticky-navigation"><nav class="bt4p-day-nav" aria-label="Pilih hari perjalanan">${dayNav}</nav><nav class="bt4p-subnav" aria-label="Bagian perjalanan"><a class="is-active" href="#bt4-day-1-description" data-subsection="description">Deskripsi</a><a href="#bt4-day-1-itinerary" data-subsection="itinerary">Itinerary</a><a href="#bt4-day-1-notes" data-subsection="notes">Catatan</a></nav></div><div class="bt4p-days">${dayMarkup}</div></section>
+    ${priceSection}
     <section class="bt4p-section bt-wrap" id="termasuk"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Kenyamanan perjalanan</p><h2>Sudah termasuk dalam paket</h2><p>Rincian layanan utama yang menemani perjalanan Anda selama di Bali.</p></div></div>
-      <div class="bt4p-includes">
-        <div class="bt4p-include"><i class="fas fa-car-side"></i><div><strong>Kendaraan pribadi ber-AC</strong><span>Penggunaan kendaraan privat selama rangkaian tur di Bali sesuai itinerari.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-user-tie"></i><div><strong>Supir Muslim</strong><span>Pendamping perjalanan yang ramah dan profesional.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-gas-pump"></i><div><strong>BBM, parkir dan tol</strong><span>Biaya operasional kendaraan selama perjalanan.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-ship"></i><div><strong>Fast boat pulang-pergi</strong><span>Tiket kapal cepat Sanur–Nusa Penida.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-ticket-alt"></i><div><strong>Tiket masuk destinasi</strong><span>Sesuai tempat wisata dalam itinerari.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-utensils"></i><div><strong>Makan dan air mineral</strong><span>2 kali makan siang, 1 makan malam Jimbaran, dan air mineral.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-hotel"></i><div><strong>Akomodasi pilihan</strong><span>3 malam dan sarapan untuk paket dengan hotel.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-car"></i><div><strong>Kendaraan di Nusa Penida</strong><span>Transportasi darat selama tur di pulau.</span></div></div>
-        <div class="bt4p-include"><i class="fas fa-plane-arrival"></i><div><strong>Antar-jemput bandara</strong><span>Penjemputan kedatangan dan transfer kepulangan.</span></div></div>
-      </div>
+      <div class="bt4p-includes">${includesMarkup}</div>
       <p class="bt4p-note">Tiket pesawat, pengeluaran pribadi, dan aktivitas di luar itinerari tidak termasuk. Paket tanpa hotel tidak mencakup akomodasi dan sarapan.</p>
     </section>
     <section class="bt4p-section bt-wrap" id="cara-pesan"><div class="bt4p-section-head"><div><p class="bt4p-kicker">Pemesanan mudah</p><h2>Cara memesan paket wisata</h2><p>Rencanakan tanggal perjalanan dan konfirmasikan kebutuhan Anda bersama tim Bali Trans.</p></div></div>
