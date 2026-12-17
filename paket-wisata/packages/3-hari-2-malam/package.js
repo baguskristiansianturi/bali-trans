@@ -16,5 +16,5 @@ const places=[
 ['HARI 2 · TEGALLALANG','Wisata Teras Sawah Tegallalang Bali','Lanskap persawahan berundak di kawasan Ubud.','Tegallalang_Rice_Terrace.jpg','wisata-sawah-terasering-tegallalang-ubud-bali.html'],
 ['HARI 2 · TABANAN','Wisata Pura Tanah Lot Bali','Pura pesisir dengan pemandangan laut dan senja.','Tanah_Lot_temple_Bali.jpg','wisata-pura-tanah-lot-bali.html']
 ];
-window.BALI_TOUR_PACKAGE_3D_DATA={waBase,days,places,hotelRates:{},baseFare:0};
+window.BALI_TOUR_PACKAGE_3D_DATA={waBase,days,places,hotelRates:{},baseFare:2000000};
 })();
