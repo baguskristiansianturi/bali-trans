@@ -262,11 +262,13 @@
   ],
   "includes": [
     "Kendaraan pribadi ber-AC selama program",
-    "Supir Bali Trans",
+    "Supir Muslim Bali Trans",
     "BBM dan biaya parkir",
     "Tiket masuk destinasi sesuai itinerary",
     "Air mineral selama perjalanan",
     "Antar-jemput Bandara Ngurah Rai",
+    "Makan siang 4 kali sesuai susunan program",
+    "Makan malam seafood di Jimbaran satu kali",
     "Fast boat pulang-pergi Nusa Penida untuk hari kunjungan pulau"
   ],
   "notes": [
