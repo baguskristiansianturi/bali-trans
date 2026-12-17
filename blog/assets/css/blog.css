@@ -261,3 +261,23 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
   .editor-card h3,.guide-card h3,.latest-copy h3,.group-travel-copy h3{font-size:12px}
   .group-travel-copy p{font-size:11px}
 }
+
+
+/* Article category labels sit over the lower-left edge of their card images. */
+.editor-photo,.guide-thumb,.latest-photo,.group-travel-photo{position:relative}
+.editor-photo:after,.guide-thumb:after,.latest-photo:after,.group-travel-photo:after{
+  position:absolute;inset:35% 0 0;z-index:1;pointer-events:none;content:"";
+  background:linear-gradient(0deg,rgba(5,20,27,.48) 0%,rgba(5,20,27,0) 100%);
+}
+.card-category.card-category-overlay{
+  position:absolute;z-index:3;left:10px;bottom:9px;
+  display:block;max-width:calc(100% - 20px);min-height:0;
+  margin:0;padding:0;border:0;background:transparent;
+  color:#fff;font-size:9px;font-weight:650;line-height:1.2;
+  letter-spacing:.65px;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 7px rgba(0,0,0,.45);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.editor-photo>span:not(.card-category-overlay){z-index:2}
+@media(max-width:600px){
+  .card-category.card-category-overlay{left:8px;bottom:7px;font-size:9px;letter-spacing:.5px}
+}
