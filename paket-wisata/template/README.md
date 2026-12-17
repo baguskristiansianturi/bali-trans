@@ -6,7 +6,8 @@ Folder ini adalah pusat tampilan untuk seluruh halaman detail paket, dari 3 Hari
 
 - `template.js` — markup, komponen halaman, navigasi itinerary, dan interaksi.
 - `template.css` — seluruh style khusus halaman detail, termasuk desktop dan mobile.
-- `three-day-page.js` — adapter khusus konten 3 Hari 2 Malam yang saat ini memakai renderer bersama.
+- `three-day-page.js` — adapter khusus konten 3 Hari 2 Malam.
+- `long-stay-template.js` — renderer generik untuk paket 5–10 hari; menerima data dari folder masing-masing paket.
 
 ## Ketentuan
 
