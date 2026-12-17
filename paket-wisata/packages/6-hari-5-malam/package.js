@@ -16,7 +16,7 @@
       "area": "Bali Selatan",
       "title": "Penjemputan bandara, Uluwatu, Tari Kecak dan makan malam Jimbaran",
       "desc": "Setelah tiba di Bandara Ngurah Rai, Anda dijemput dan diantar menuju hotel atau langsung memulai wisata sesuai jam kedatangan. Nikmati pemandangan Pura Luhur Uluwatu di atas tebing Samudra Hindia, kemudian saksikan Tari Kecak saat senja. Jika waktu memungkinkan, perjalanan ditutup dengan makan malam seafood di kawasan Pantai Jimbaran.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1400",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
       "alt": "Penjemputan bandara, Uluwatu, Tari Kecak dan makan malam Jimbaran dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
@@ -62,17 +62,17 @@
         {
           "name": "Pura Luhur Uluwatu",
           "description": "Pura di atas tebing dengan panorama Samudra Hindia.",
-          "imageFile": "Cliff_at_Uluwatu_temple,_Bali.jpg"
+          "imageFile": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"
         },
         {
           "name": "Tari Kecak Uluwatu",
           "description": "Pertunjukan seni tradisional dengan latar senja pesisir.",
-          "imageFile": "Kecak_dance_performance_at_Uluwatu,_Bali.jpg"
+          "imageFile": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"
         },
         {
           "name": "Pantai Jimbaran",
           "description": "Kawasan pesisir untuk menikmati makan malam seafood.",
-          "imageFile": "Jimbaran_Beach_Bali.jpg"
+          "imageFile": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"
         }
       ]
     },
@@ -379,7 +379,7 @@
       "area": "Check-out & Bandara",
       "title": "Sarapan, check-out dan transfer menuju Bandara Ngurah Rai",
       "desc": "Setelah sarapan dan menyelesaikan check-out, pengemudi Bali Trans menjemput Anda di lobi hotel sesuai waktu yang disepakati. Perjalanan menuju Bandara Ngurah Rai disesuaikan dengan jadwal penerbangan, lokasi akomodasi, dan kondisi lalu lintas agar Anda memiliki waktu yang cukup untuk proses keberangkatan.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airplane_at_airport.jpg?width=1400",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
       "alt": "Sarapan, check-out dan transfer menuju Bandara Ngurah Rai dalam paket wisata Bali bersama Bali Trans",
       "schedule": [
         [
@@ -413,7 +413,7 @@
         {
           "name": "Transfer Bandara Ngurah Rai",
           "description": "Pengantaran privat dari hotel menuju terminal keberangkatan.",
-          "imageFile": "Airplane_at_airport.jpg"
+          "imageFile": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"
         }
       ]
     }
