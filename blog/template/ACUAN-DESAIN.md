@@ -108,7 +108,7 @@ Bagian ini adalah spesifikasi struktur HTML dan metadata, bukan instruksi mengub
 1. **Head halaman:** isi `title`, meta description, canonical absolut, robots index/follow, Open Graph article, dan Twitter summary large image. Semua URL dan deskripsi harus konsisten dengan artikel yang tampil.
 2. **Dokumen:** pertahankan `html lang="id"`, satu `main`, satu `article`, breadcrumb semantik, header editorial, satu H1, cover figure, isi artikel, section ber-ID, penutup, dan komponen penulis/related sesuai urutan master.
 3. **Heading:** satu H1; H2 untuk topik utama; H3 untuk rincian di bawah H2. Jangan memilih level berdasarkan ukuran visual.
-4. **Gambar:** cover tepat setelah header H1/deck. Gambar inline ditempatkan di section yang membahasnya, dekat paragraf relevan. Pakai figure, alt spesifik, dimensi asli width/height, cover priority tinggi tanpa lazy, dan lazy/async untuk media bawah lipatan. Metadata sosial dan schema memakai URL gambar absolut yang sama dan dapat dirayapi.
+4. **Gambar:** cover tepat setelah header H1/deck. Semua foto publik disimpan di `blog/assets/images/`, bukan hotlink/CDN/render eksternal. Utamakan AVIF/WebP dengan varian `srcset`/`sizes`; optimalkan ukuran tanpa merusak ketajaman. Jika foto belum tersedia, gunakan `editorial-image-placeholder.svg` di dalam figure dengan rasio dan dimensi tetap. Pakai alt spesifik, cover priority tinggi tanpa lazy, serta lazy/async untuk media bawah lipatan. Metadata sosial dan schema memakai URL absolut aset lokal yang sama.
 5. **Isi:** lead menjawab kebutuhan inti; tiap H2 punya pembahasan substantif; daftar, tabel, itinerary, dan FAQ dipakai sesuai fungsi, bukan sebagai dekorasi atau cara menambah keyword.
 6. **Tautan:** breadcrumb, TOC, kategori, internal link, sumber eksternal, dan rekomendasi harus menuju tujuan valid dengan anchor text deskriptif.
 7. **Structured data:** artikel publik memakai JSON-LD BlogPosting/Article dan BreadcrumbList. Data harus sama dengan konten terlihat, canonical, tanggal publikasi/perubahan, penulis, penerbit, dan gambar artikel.
@@ -130,3 +130,8 @@ Urutan keputusan: naskah final → telaah search intent dan kelengkapan → peta
 LDP adalah sumber struktur untuk semua artikel. Saat master berubah, jangan berhenti pada preview. Audit dan terapkan perubahan struktur itu ke setiap artikel publik yang sudah ada tanpa mengubah isi editorialnya. Pertahankan teks, fakta, gambar, caption, tanggal publikasi, dan karakter artikel. Yang disesuaikan adalah DOM/wrapper/urutan komponen, metadata, JSON-LD, atribut aksesibilitas, dan tautan yang memang perlu diperbaiki.
 
 Komponen isi seperti itinerary, checklist, quote, tabel, dan FAQ bersifat opsional sesuai kebutuhan artikel. Jangan memaksakan contoh isi dari preview ke semua artikel. Komponen utama LDP dan urutannya wajib konsisten.
+
+
+## Performa gambar dan font
+
+Foto artikel wajib berada di `blog/assets/images/`. Foto yang belum ada memakai placeholder lokal agar ruang gambar tetap tampak dan layout tidak bergeser. Hindari hotlink, image CDN, dan font eksternal. Gunakan system font stack, varian gambar responsif, ukuran file terukur, serta atribut loading sesuai posisi gambar.
