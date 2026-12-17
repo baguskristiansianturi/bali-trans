@@ -80,7 +80,7 @@
       <div class="btpw-card-body">
         <p class="btpw-card-kicker">BALI · PAKET WISATA</p>
         <h3>${pkg.title}</h3>
-        <p class="btpw-card-price-label">Mulai dari</p><strong class="btpw-card-price">Rp${new Intl.NumberFormat("id-ID").format(pkg.price||0)} <small>/ orang</small></strong><p class="btpw-card-description">${pkg.description}</p>
+        ${pkg.price?`<p class="btpw-card-price-label">Mulai dari</p><strong class="btpw-card-price">Rp${new Intl.NumberFormat("id-ID").format(pkg.price)} <small>/ orang</small></strong>`:""}<p class="btpw-card-description">${pkg.description}</p>
         <div class="btpw-card-meta"><span><i class="far fa-calendar"></i> ${pkg.days}</span><span><i class="fas fa-moon"></i> ${pkg.nights}</span></div>
         <a class="btpw-card-link" href="${pkg.href}">Lihat detail paket <i class="fas fa-arrow-right"></i></a>
       </div>
