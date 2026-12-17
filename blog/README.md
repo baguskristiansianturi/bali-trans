@@ -1,6 +1,6 @@
 # Blog Bali Trans
 
-Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini.
+Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini. Standar aktif saat ini: versi 1.1 (17 Desember 2026).
 
 ## Acuan wajib sebelum mengerjakan artikel
 
