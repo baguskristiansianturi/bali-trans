@@ -12,17 +12,22 @@
   <meta name="googlebot" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!--
-    LDP / CATATAN SEO UNTUK ARTIKEL PUBLIK
+    LDP / MASTER STRUKTUR + AUDIT SEO
     File ini adalah PREVIEW master, bukan halaman artikel publik. Pertahankan noindex di preview.
-    Saat membuat artikel publik, isi metadata unik: title, meta description, canonical absolut,
-    robots index/follow, Open Graph article (type, site_name, url, title, description, image, image:alt),
-    dan Twitter summary_large_image (title, description, image). Samakan URL canonical, og:url,
-    mainEntityOfPage, breadcrumb, dan sitemap.
-    Tambahkan JSON-LD BlogPosting/Article dan BreadcrumbList yang cocok dengan konten yang terlihat.
-    Contoh properti BlogPosting wajib: headline, description, image, datePublished, dateModified,
-    author, publisher, mainEntityOfPage, inLanguage. Gunakan URL gambar absolut; image schema
-    harus gambar artikel, bukan avatar/logo. Jangan salin metadata preview ke artikel publik.
-    Lihat ../PANDUAN-PENULISAN-SEO.md dan ../../architecture/standar-editorial-seo-layout.md bagian 10.
+    Head publik wajib diisi unik: title, description, self-canonical absolut, robots index/follow,
+    OG article (type, site_name, locale, url, title, description, image, image:alt), dan Twitter
+    summary_large_image. URL canonical, og:url, mainEntityOfPage, breadcrumb, dan sitemap harus sama.
+    JSON-LD publik wajib memuat BlogPosting (headline, description, image, datePublished,
+    dateModified, author, publisher, mainEntityOfPage, inLanguage) serta BreadcrumbList yang
+    identik dengan breadcrumb visual. Data harus cocok dengan konten yang benar-benar terlihat.
+    Cover: setelah H1/deck, URL publik, alt deskriptif, width/height asli, fetchpriority=high,
+    decoding=async, tanpa loading=lazy. Gambar bawah lipatan: alt/dimensi asli dan lazy/async bila sesuai.
+    Struktur komponen utama: breadcrumb → editorial header → cover → layout (TOC + body/lead)
+    → section isi → ending → kategori → share → byline → related.
+    Blok isi (quote, itinerary, checklist, tabel, FAQ) hanya dipakai bila relevan.
+    Setelah master berubah, migrasikan struktur ke SEMUA artikel publik; pertahankan isi tulisan.
+    Jalankan scripts/seo-audit.mjs dan checklist di PANDUAN-PENULISAN-SEO.md.
+    Jangan salin metadata noindex/URL contoh dari preview ke artikel publik.
   -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">

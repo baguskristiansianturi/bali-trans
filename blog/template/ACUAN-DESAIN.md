@@ -1,6 +1,6 @@
 # Acuan Master Template Artikel — Bali Trans
 
-Status: **template kanonis**. Artikel contoh “Panduan Liburan ke Bali” adalah sumber desain yang harus diikuti untuk seluruh artikel berikutnya. Jangan membuat desain, skala tipografi, komponen, atau variasi layout baru tanpa instruksi langsung.
+Status: **template kanonis** · Struktur LDP versi 1.5. Artikel contoh “Panduan Liburan ke Bali” adalah sumber desain yang harus diikuti untuk seluruh artikel berikutnya. Jangan membuat desain, skala tipografi, komponen, atau variasi layout baru tanpa instruksi langsung.
 
 ## Sumber file yang wajib dipakai
 
@@ -123,3 +123,10 @@ Detail dan checklist mengikat ada pada `../architecture/standar-editorial-seo-la
 LDP bukan hanya contoh tampilan. File `preview/index.html` adalah master DOM; `PANDUAN-PENULISAN-SEO.md` adalah catatan kerja wajib untuk mengubah naskah final menjadi artikel publik. Setiap publikasi harus melalui panduan tersebut sebelum HTML artikel dibuat. Aturan SEO struktural dari `../architecture/standar-editorial-seo-layout.md` bagian 10 tetap menjadi standar teknis tertinggi. Tidak boleh ada perubahan desain untuk memenuhi aturan SEO; struktur HTML dan metadata yang disesuaikan.
 
 Urutan keputusan: naskah final → telaah search intent dan kelengkapan → peta H2/H3 → rencana gambar → metadata dan tautan → salin master LDP → JSON-LD dan sitemap → validasi → deploy dan cek halaman publik.
+
+
+## Prosedur pembaruan master dan migrasi seluruh artikel
+
+LDP adalah sumber struktur untuk semua artikel. Saat master berubah, jangan berhenti pada preview. Audit dan terapkan perubahan struktur itu ke setiap artikel publik yang sudah ada tanpa mengubah isi editorialnya. Pertahankan teks, fakta, gambar, caption, tanggal publikasi, dan karakter artikel. Yang disesuaikan adalah DOM/wrapper/urutan komponen, metadata, JSON-LD, atribut aksesibilitas, dan tautan yang memang perlu diperbaiki.
+
+Komponen isi seperti itinerary, checklist, quote, tabel, dan FAQ bersifat opsional sesuai kebutuhan artikel. Jangan memaksakan contoh isi dari preview ke semua artikel. Komponen utama LDP dan urutannya wajib konsisten.

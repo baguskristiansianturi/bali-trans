@@ -1,6 +1,6 @@
 # Blog Bali Trans
 
-Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini. Standar aktif saat ini: versi 1.4 (17 Desember 2026).
+Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar editorial dan desain yang tersimpan di folder ini. Standar aktif saat ini: versi 1.5 (17 Desember 2026).
 
 ## Gerbang wajib sebelum mengerjakan artikel
 
@@ -12,7 +12,7 @@ Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar edito
 2. Periksa contoh visual dan nama blok di [Pustaka Blok](/bali-trans/blog/pustaka-blok.html).
 3. Duplikasi seluruh struktur HTML dari `template/preview/index.html` sebagai basis; pertahankan semua komponen, ikon SVG, atribut, dan urutannya. Ganti hanya konten/data artikel. Ikuti prosedur wajib di `AGENTS.md` dan `template/README.md`.
 4. Untuk alur dari naskah selesai sampai publikasi, wajib gunakan `template/PANDUAN-PENULISAN-SEO.md` sebagai lembar kerja editorial dan checklist penerbitan.
-5. Jika ada aturan baru yang disetujui, perbarui dokumen standar terlebih dahulu. Versi terbaru menjadi acuan. Semua artikel publik wajib melewati checklist SEO struktural pada bagian 10 sebelum deploy.
+5. Jika ada aturan baru yang disetujui, perbarui dokumen standar terlebih dahulu. Versi terbaru menjadi acuan. Semua artikel publik wajib melewati checklist SEO struktural pada bagian 10 sebelum deploy. Setiap perubahan master wajib dimigrasikan ke seluruh artikel publik yang sudah terbit; isi tulisan dipertahankan dan hanya struktur template/SEO yang diperbarui. Validator otomatis berjalan melalui SEO Monitor.
 
 ## Struktur
 

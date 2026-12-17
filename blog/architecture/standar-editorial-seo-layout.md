@@ -1,7 +1,7 @@
 # Standar Editorial, SEO, dan Desain Blog Bali Trans
 
 **Status: PEDOMAN UTAMA — berlaku untuk seluruh artikel dan halaman editorial**  
-**Versi:** 1.4 · **Pembaruan:** 17 Desember 2026
+**Versi:** 1.5 · **Pembaruan:** 17 Desember 2026
 
 Dokumen ini adalah sumber aturan utama. Sebelum membuat atau mengubah artikel, baca dokumen ini dan periksa contoh visual di `/blog/pustaka-blok/`. Jika ada perubahan yang disetujui kemudian, perbarui dokumen ini; versi terbaru yang tersimpan menjadi acuan.
 
@@ -155,15 +155,19 @@ Setiap artikel publik wajib memiliki:
 
 ### 10.3 Urutan informasi dan isi artikel
 
-Urutan informasi kanonis:
-1. Breadcrumb yang terlihat dan mengarah ke halaman induk/kategori yang benar.
-2. Header artikel berisi satu H1 dan deck yang menjelaskan manfaat atau cakupan artikel.
-3. Gambar cover yang benar-benar mewakili topik artikel.
-4. Lead yang langsung menjawab konteks atau kebutuhan utama pembaca.
-5. Bagian H2 sesuai alur pertanyaan/maksud pencarian; gunakan H3 untuk rincian yang masih berada di bawah H2.
-6. Blok pendukung (daftar, tabel, itinerary, quote, kartu, FAQ) hanya jika format tersebut membuat informasi lebih mudah dipahami.
-7. Penutup yang merangkum atau memberi langkah lanjutan yang relevan.
-8. Kategori, berbagi, identitas penulis/tanggal, serta rekomendasi artikel terkait sesuai master.
+Urutan struktur LDP yang wajib dipertahankan:
+1. Breadcrumb Beranda / Blog / Judul Artikel yang mencerminkan hierarki URL sebenarnya.
+2. Header editorial berisi tepat satu H1 dan deck yang menjelaskan manfaat atau cakupan artikel.
+3. Gambar cover representatif, tepat setelah header editorial.
+4. Layout baca yang memuat daftar isi (bila artikel cukup panjang) dan badan artikel.
+5. Lead di awal badan artikel, sebelum section isi.
+6. Section H2 sesuai alur pertanyaan/maksud pencarian; H3 hanya untuk rincian di bawah H2 terkait.
+7. Blok pendukung (daftar, tabel, itinerary, quote, kartu, FAQ) hanya jika membantu pembaca; blok tidak relevan tidak perlu dipaksakan.
+8. Penutup artikel.
+9. Label kategori, kontrol berbagi/salin tautan, informasi penulis/tanggal, dan rekomendasi artikel sesuai urutan master.
+10. Footer situs dari global shell.
+
+Urutan di atas adalah struktur DOM LDP, bukan urutan wajib untuk menampilkan setiap jenis blok. Daftar isi berada di dalam layout baca sebelum badan artikel; CSS master mengatur susunan visual mobile tanpa mengubah DOM. Identitas penulis/tanggal berada di komponen byline master. Estimasi baca, label kategori di atas H1, dan blok FAQ bukan komponen wajib saat ini.
 
 Aturan isi:
 - Tentukan satu topik utama dan maksud pencarian sebelum menulis. Artikel harus menjawab kebutuhan itu secara menyeluruh, bukan sekadar mengulang keyword.
@@ -204,7 +208,10 @@ Setiap artikel publik wajib memiliki JSON-LD yang valid dan sesuai konten:
 - `author` harus mencerminkan penulis sebenarnya (Person atau Organization), dan `publisher` harus konsisten sebagai Bali Trans. Jangan menciptakan nama penulis atau profil yang tidak ada.
 - `image` harus menunjuk gambar artikel yang relevan dan dapat dirayapi, bukan logo/avatar. Gunakan URL absolut.
 - `mainEntityOfPage` harus sama dengan canonical. Isi schema harus cocok dengan informasi yang benar-benar terlihat di halaman; jangan menambahkan rating, review, FAQ, harga, atau fakta tersembunyi yang tidak ditampilkan.
-- Tambahkan `BreadcrumbList` terpisah jika breadcrumb visual tersedia; urutan dan nama item harus sama dengan breadcrumb yang terlihat.
+- Tambahkan `BreadcrumbList` terpisah; urutan dan nama item harus sama dengan breadcrumb yang terlihat.
+- Gunakan URL artikel yang sama untuk canonical, `og:url`, `mainEntityOfPage`, dan item breadcrumb artikel. Gunakan objek WebPage untuk `mainEntityOfPage` bila sesuai; jangan membuat URL alternatif.
+- `author` dan `publisher` harus merupakan entitas yang benar. Jangan mengarang profil, logo, alamat, atau tautan profil yang tidak tersedia.
+- Jangan menambahkan `FAQPage`, rating, review, harga, atau schema lain hanya untuk mengejar rich result. Gunakan hanya jika jenis konten dan kebijakan hasil kaya saat ini memang mendukungnya.
 - JSON-LD bukan pengganti konten HTML. Semua informasi inti tetap harus terbaca pada halaman.
 - Structured data membantu mesin pencari memahami halaman, tetapi tidak menjamin rich result atau peringkat. Jangan menambahkan schema yang tidak didukung atau tidak sesuai jenis konten.
 
@@ -214,6 +221,8 @@ Setiap artikel publik wajib memiliki JSON-LD yang valid dan sesuai konten:
 - Sitemap tidak boleh memuat preview, pustaka blok, halaman internal, redirect, URL parameter, atau halaman noindex.
 - Periksa bahwa robots.txt tidak memblokir artikel atau aset gambar yang diperlukan crawler. Jangan mengandalkan sitemap sebagai pengganti internal link.
 - Pastikan canonical tidak bertentangan dengan robots, redirect, sitemap, atau metadata sosial.
+- Repository menggunakan sitemap root `/sitemap.xml`; pastikan alamat yang diumumkan di `robots.txt` benar-benar tersedia.
+- Setiap URL publik harus dapat diakses (HTTP 200), tidak diblokir robots, tidak noindex, dan canonical-nya konsisten dengan sitemap. Redirect harus menuju URL final dan URL lama tidak dicantumkan sebagai URL artikel.
 - Setelah deploy, periksa URL publik dan sumber HTML yang benar-benar dipublikasikan. Jika tersedia, jalankan Rich Results Test untuk Article/Breadcrumb dan URL Inspection di Search Console. Lulus validator bukan jaminan Google mengindeks halaman.
 
 ### 10.8 Checklist SEO wajib sebelum artikel diterbitkan
@@ -230,6 +239,8 @@ Setiap artikel publik wajib memiliki JSON-LD yang valid dan sesuai konten:
 - [ ] Artikel masuk sitemap; halaman noindex tidak masuk sitemap.
 - [ ] Tidak ada konten inti yang hanya tersedia melalui JavaScript atau gambar.
 - [ ] Sumber HTML publik dan hasil validasi diperiksa setelah deploy.
+- [ ] Validator otomatis memeriksa metadata, heading, ID/TOC, gambar, JSON-LD, canonical, sitemap, dan komponen LDP.
+- [ ] Struktur artikel dibandingkan dengan master; perbedaan hanya berupa data/isi artikel dan blok opsional yang relevan.
 
 ## 11. Isolasi teknis
 
@@ -269,3 +280,23 @@ Alur wajib:
 9. Catat tanggal publikasi pertama secara permanen. Ubah tanggal modifikasi hanya ketika ada perubahan substantif.
 
 Tidak ada artikel yang boleh melewati langkah ini hanya karena naskahnya sudah selesai atau tampilannya sudah benar. SEO struktural harus diperiksa sebelum publikasi. Aturan ini tidak mengubah desain visual LDP.
+
+
+## 14. Audit struktur LDP dan migrasi artikel lama
+
+LDP adalah sumber struktur kanonis. Jika master, standar, CSS, JS, atau komponen berubah, perubahan itu tidak selesai hanya karena preview master diperbarui. **Semua artikel publik yang sudah ada wajib diaudit dan dimigrasikan ke struktur LDP terbaru.**
+
+Aturan migrasi:
+- Pertahankan isi artikel: judul editorial, deck, lead, paragraf, fakta, kutipan, gambar, caption, kredit/lisensi, kategori, dan maksud tulisan. Jangan menulis ulang atau menghapus substansi hanya untuk menyesuaikan struktur.
+- Perbarui kerangka HTML, urutan komponen, class, atribut aksesibilitas, metadata, structured data, dan tautan sesuai LDP terbaru.
+- Pertahankan URL/slug artikel yang sudah terbit kecuali ada keputusan migrasi URL tersendiri dengan redirect yang benar.
+- Jangan memaksakan blok contoh master (misalnya itinerary atau checklist) ke artikel yang tidak membutuhkannya. Struktur wajib adalah wrapper dan urutan komponen utama; blok isi bersifat kontekstual.
+- Jangan membuat kartu rekomendasi palsu. Jika belum ada artikel relevan lain, tautkan secara jujur ke halaman kategori yang benar dan beri label bahwa tujuan tautan adalah kategori.
+- Inventarisasi semua artikel publik dari sitemap dan repository; kecualikan katalog, halaman internal, contoh, pustaka blok, dan preview noindex.
+- Migrasikan seluruh artikel dalam satu gelombang kerja, jalankan audit otomatis untuk semuanya, lalu verifikasi URL publik. Satu artikel tertinggal berarti migrasi belum selesai.
+
+### Pemeriksaan struktur wajib otomatis
+
+Validator SEO repository harus memeriksa setiap artikel publik untuk: satu title/description/canonical/robots/H1; canonical absolut dan self-referencing; OG dan Twitter lengkap serta konsisten; satu cover dengan prioritas muat tinggi tanpa lazy-load; atribut alt dan dimensi gambar; heading berurutan; ID unik; setiap tautan TOC menemukan tepat satu target; komponen utama LDP hadir dan berurutan; JSON-LD BlogPosting dan BreadcrumbList valid; canonical artikel tercantum di sitemap; serta halaman noindex/internal tidak tercantum di sitemap.
+
+Validator otomatis tidak menggantikan pemeriksaan editorial, lisensi gambar, akurasi fakta, pengalaman visual, Core Web Vitals, Rich Results Test, atau URL Inspection.

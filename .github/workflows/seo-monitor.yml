@@ -28,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Run SEO and local-link audit
-        run: node scripts/seo-audit.mjs
+        run: node scripts/seo-audit.mjs --strict
 
       - name: Upload audit report
         uses: actions/upload-artifact@v4

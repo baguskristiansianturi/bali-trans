@@ -10,7 +10,7 @@ Dokumen ini adalah catatan kerja yang melekat pada LDP (master template artikel)
 - Standar teknis SEO tertinggi: `../architecture/standar-editorial-seo-layout.md`, khususnya bagian 10.
 - Instruksi kerja: `../AGENTS.md`.
 
-**Prinsip utama:** naskah boleh berbeda, tetapi struktur HTML, urutan komponen, desain, CSS, JS, ikon, dan perilaku semua artikel harus mengikuti satu LDP master. Jangan membuat kerangka artikel baru.
+**Prinsip utama:** naskah boleh berbeda, tetapi struktur HTML, urutan komponen utama, desain, CSS, JS, ikon, dan perilaku semua artikel harus mengikuti satu LDP master. Jangan membuat kerangka artikel baru. Setiap perubahan LDP wajib diterapkan ke seluruh artikel publik yang sudah terbit; isi tulisan tetap dipertahankan.
 
 ## A. Telaah naskah sebelum masuk LDP
 
@@ -119,8 +119,12 @@ Preview LDP dan Pustaka Blok tetap noindex. Jangan menyalin robots noindex dari 
 - [ ] TOC, breadcrumb, kategori, internal/external links valid.
 - [ ] Cover dan gambar inline berada di posisi kontekstual.
 - [ ] Alt, caption, dimensi asli, URL, lisensi, dan loading gambar benar.
-- [ ] BlogPosting/Article dan BreadcrumbList valid serta konsisten.
-- [ ] Sitemap memuat canonical artikel dan lastmod yang akurat.
+- [ ] BlogPosting/Article dan BreadcrumbList valid serta konsisten; JSON-LD dapat diparse tanpa error.
+- [ ] Canonical, og:url, mainEntityOfPage, dan URL breadcrumb artikel konsisten.
+- [ ] Sitemap root (`/sitemap.xml`) memuat canonical artikel dan lastmod yang akurat; alamat sitemap di robots.txt tersedia.
+- [ ] Halaman publik mengizinkan indeksasi; preview, pustaka blok, dan halaman internal noindex tidak masuk sitemap.
+- [ ] Semua tautan lokal, TOC, kategori, dan rekomendasi menuju tujuan yang benar.
+- [ ] Validator otomatis repository lulus untuk seluruh artikel publik.
 - [ ] Preview/pustaka noindex dan tidak masuk sitemap.
 - [ ] Tidak ada konten inti yang hanya muncul sebagai gambar atau bergantung pada interaksi JavaScript.
 - [ ] DOM artikel dibandingkan dengan LDP master.
@@ -129,3 +133,18 @@ Preview LDP dan Pustaka Blok tetap noindex. Jangan menyalin robots noindex dari 
 - [ ] Deploy selesai; URL publik dan commit yang terpasang diverifikasi.
 
 **Artikel belum boleh dinyatakan siap publikasi jika checklist wajib belum terpenuhi.** Jika ada informasi yang belum tersedia (misalnya dimensi gambar atau tanggal publikasi), cari dan verifikasi; jangan mengarang nilainya.
+
+
+## I. Migrasi artikel lama saat LDP diperbarui
+
+Bagian ini wajib dijalankan setiap kali master LDP atau standar SEO struktural berubah.
+
+1. Inventarisasi seluruh artikel publik yang telah terbit. Gunakan sitemap dan repository; jangan menghitung katalog blog, pustaka blok, contoh uji, atau preview noindex sebagai artikel.
+2. Catat URL, canonical, title, H1, deck, tanggal publikasi, tanggal modifikasi, kategori, gambar, serta komponen isi setiap artikel.
+3. Bandingkan struktur masing-masing artikel dengan LDP terbaru: head, breadcrumb, header editorial, cover, layout/TOC, body/lead, section, penutup, kategori, share, byline, rekomendasi, dan shell global.
+4. Pindahkan konten artikel ke struktur master terbaru. Pertahankan isi dan data editorial yang sudah benar; jangan menulis ulang paragraf, mengganti fakta, menghapus gambar, atau mengubah tanggal publikasi pertama hanya karena migrasi struktur.
+5. Perbarui metadata dan JSON-LD hanya jika ada ketidaksesuaian dengan isi/URL aktual. Tanggal modifikasi artikel hanya berubah jika konten substantif benar-benar diperbarui; perubahan struktur teknis saja tidak otomatis mengubahnya.
+6. Jalankan validator untuk seluruh artikel, bandingkan komponen master, periksa tautan dan sitemap, lalu verifikasi halaman publik setelah deploy.
+7. Catat daftar artikel yang sudah dimigrasikan dan hasil validasinya. Migrasi selesai hanya jika seluruh artikel publik dalam inventaris telah lulus.
+
+**Aturan perlindungan konten:** yang diperbarui adalah kerangka/template dan elemen SEO. Konten editorial tetap sama kecuali pengguna secara terpisah meminta revisi isi.
