@@ -236,3 +236,21 @@
  .bt-demo-related img{min-height:92px}
  .bt-library-end{flex-direction:column;gap:10px}
 }
+
+/* Halaman acuan: narasi artikel tetap menjadi isi utama, contoh layout menyatu di dalam alur. */
+.bt-library-intro .bt-library-deck{max-width:780px;margin:14px 0 16px;color:#687b83;font-size:clamp(14px,1.8vw,17px);line-height:1.8}
+.bt-library-hero-image{max-width:940px;margin:0 auto 28px}
+.bt-library-hero-image img{width:100%;max-width:100%;height:auto;max-height:470px;aspect-ratio:16/8;object-fit:cover;border-radius:9px}
+.bt-library-content>section>p{max-width:850px;margin:0 auto 15px;color:#64767b;font-size:14px;line-height:1.9}
+.bt-library-content>section>p.bt-demo-lead{margin-bottom:16px;color:#36545b;font-size:16px;line-height:1.85}
+.bt-library-content .bt-example{max-width:940px;margin:17px auto}
+.bt-library-content .bt-example-caption{line-height:1.65}
+.bt-library-content .bt-library-section-head{margin-bottom:18px}
+@media(max-width:520px){
+ .bt-library-intro .bt-library-deck{font-size:13px;line-height:1.75}
+ .bt-library-hero-image{margin-bottom:22px}
+ .bt-library-hero-image img{aspect-ratio:16/10;border-radius:7px}
+ .bt-library-content>section>p{margin-bottom:12px;font-size:12px;line-height:1.8}
+ .bt-library-content>section>p.bt-demo-lead{font-size:14px!important}
+ .bt-library-content .bt-example{margin:13px auto}
+}
