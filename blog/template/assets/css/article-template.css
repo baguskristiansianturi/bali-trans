@@ -50,8 +50,9 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-body section>ul:not(.bt-editorial-checklist),
 .bt-editorial-body section>ol{
   display:grid;
+  width:94%;
   gap:25px;
-  margin:22px 0 34px;
+  margin:22px auto 34px;
   padding:0;
   list-style:none;
   counter-reset:bt-editorial-list;
@@ -97,11 +98,11 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li>strong,
 .bt-editorial-body section>ol>li>strong{
   display:block;
-  margin:0 0 7px;
+  margin:0;
   color:#354a52;
   font-size:inherit;
-  font-weight:600;
-  line-height:1.5;
+  font-weight:700;
+  line-height:1.85;
 }
 .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li>span,
 .bt-editorial-body section>ol>li>span{
