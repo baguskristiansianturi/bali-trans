@@ -132,3 +132,14 @@ GitHub Pages standar menyajikan halaman sebagai situs publik. URL yang tidak dit
 - Kerangka artikel dan naskah masih berkembang; belum final.
 - Project Preview Pantai Kuta sudah ditempatkan di repo Bali Trans. Halaman memiliki `noindex,nofollow,noarchive` untuk robots dan Googlebot, tidak tercantum di `sitemap.xml`, tidak dimasukkan ke katalog, dan tidak ada di data pencarian global `assets/js/data.js`. Commit: `b86489c`. URL: `https://baguskristiansianturi.github.io/bali-trans/project-preview/`. Tampilan live belum bisa diverifikasi lewat browser internal.
 - Perubahan dokumen kerja harus langsung diterapkan saat ada hasil sharing/keputusan baru yang relevan.
+
+
+### Koreksi arah pembukaan dan nuansa emosional — 18 Desember 2026
+Pengguna menegaskan bahwa artikel dan Project Preview harus mengikuti bahan mentah sharing, bukan mempercepat narasi ke perspektif warga dan pekerja pantai.
+
+- Pembukaan harus berangkat dari **mengapa Pantai Kuta tetap menarik untuk dikunjungi**. Hindari frasa **“masih layak dikunjungi”** karena kata “masih” memberi kesan seolah-olah kelayakan atau daya tarik Kuta sedang diragukan.
+- Bangun daya tarik dan karakter Pantai Kuta terlebih dahulu. Jangan langsung membuka artikel dengan kehidupan warga, pekerja pantai, atau gagasan “satu pantai, banyak kehidupan”.
+- Lapisan emosional yang perlu dipelihara: orang yang sejak dahulu mengenal Bali/Pantai Kuta melalui televisi, foto, atau surat kabar pada masa sebelum internet seperti sekarang; keinginan yang tersimpan lama; kesempatan yang akhirnya datang; dan perasaan ketika tempat yang dulu hanya dilihat dari kejauhan akhirnya hadir secara nyata.
+- Gagasan “satu pantai, pengalaman berbeda” menjadi jembatan setelah pembaca lebih dahulu mengenal daya tarik Kuta. Perspektif warga, pekerja, pedagang, pengunjung, dan pengemudi diperkenalkan bertahap, bukan menjadi pembuka.
+- Kisah penantian atau pengalaman pengunjung adalah arah penggalian emosional, bukan kesaksian yang boleh dikarang. Kumpulkan cerita nyata dan izin sebelum mengatribusikan pengalaman kepada seseorang.
+- Project Preview telah dikoreksi agar urutan ini tercermin. Jangan mengembalikan pembuka lama yang langsung menonjolkan kehidupan lokal.
