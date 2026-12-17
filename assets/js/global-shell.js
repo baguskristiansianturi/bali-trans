@@ -270,6 +270,39 @@
       }
     });
 
+    function animateSearchPlaceholder(input, phrases) {
+      if (!input || input.dataset.typingPlaceholderReady === '1') return;
+      input.dataset.typingPlaceholderReady = '1';
+      let phraseIndex = 0, position = 0, deleting = false, timer = null;
+      const stop = () => { if (timer) window.clearTimeout(timer); timer = null; };
+      const tick = () => {
+        if (input.value) { input.setAttribute('placeholder', ''); stop(); return; }
+        const phrase = phrases[phraseIndex] || '';
+        input.setAttribute('placeholder', phrase.slice(0, position));
+        if (!deleting) {
+          position++;
+          if (position > phrase.length) { deleting = true; timer = window.setTimeout(tick, 1150); return; }
+        } else {
+          position--;
+          if (position < 0) { position = 0; deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; }
+        }
+        timer = window.setTimeout(tick, deleting ? 34 : 72);
+      };
+      const restart = () => { stop(); if (input.value) { input.setAttribute('placeholder',''); return; } position=0; deleting=false; tick(); };
+      input.addEventListener('input', () => { if (input.value) { stop(); input.setAttribute('placeholder',''); } else restart(); });
+      input.addEventListener('focus', restart);
+      input.addEventListener('blur', restart);
+      restart();
+    }
+    const searchExamples = ['Cari Pantai Kuta, Ubud, atau Lovina...','Cari paket tour, rental mobil, dan aktivitas...','Cari pantai, kategori blog, atau tips liburan...'];
+    animateSearchPlaceholder(homeSearchInput, searchExamples);
+    animateSearchPlaceholder(searchInput, searchExamples);
+    homeSearchInput?.addEventListener('focus', function () {
+      if (typeof window.handleGlobalSearch === 'function') window.handleGlobalSearch(homeSearchInput.value, 'btHomeSearchResults');
+    });
+    searchInput?.addEventListener('focus', function () {
+      if (typeof window.handleGlobalSearch === 'function') window.handleGlobalSearch(searchInput.value);
+    });
     searchInput?.addEventListener('input', function () {
       if (typeof window.handleGlobalSearch === 'function') window.handleGlobalSearch(searchInput.value);
     });
