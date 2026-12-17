@@ -1,0 +1,29 @@
+/* Bali Trans — gaya mandiri katalog Paket Wisata Bali */
+.btpw-catalog{display:block;width:100%;color:#314654}
+.btpw-catalog .tc-wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+.btpw-catalog .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.btpw-card{min-width:0;overflow:hidden;border:1px solid #e4eaee;border-radius:12px;background:#fff;transition:transform .2s ease,box-shadow .2s ease}
+.btpw-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(24,55,72,.09)}
+.btpw-card-photo{position:relative;display:block;height:220px;overflow:hidden;background:#edf2f4}
+.btpw-card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.btpw-card:hover .btpw-card-photo img{transform:scale(1.04)}
+.btpw-card-duration{position:absolute;left:14px;bottom:14px;padding:7px 10px;border-radius:5px;background:#fff;color:#24485a;font-size:11px;font-weight:600}
+.btpw-card-body{padding:19px 20px 20px}
+.btpw-card-kicker{margin:0 0 8px;color:#68808d;font-size:10px;font-weight:600;letter-spacing:.1em}
+.btpw-card-body h3{margin:0 0 9px;color:#18364b;font-size:19px;line-height:1.35;font-weight:600}
+.btpw-card-description{min-height:66px;margin:0;color:#687987;font-size:13px;line-height:1.7}
+.btpw-card-meta{display:flex;gap:17px;padding:13px 0;margin-top:12px;border-top:1px solid #edf1f3;color:#5c707d;font-size:12px}
+.btpw-card-meta span{display:inline-flex;align-items:center;gap:7px}
+.btpw-card-meta i{color:#397f91}
+.btpw-card-link{display:flex;align-items:center;justify-content:space-between;padding-top:13px;border-top:1px solid #edf1f3;color:#176f91;font-size:13px;font-weight:600}
+.btpw-card-link i{transition:transform .2s ease}
+.btpw-card-link:hover i{transform:translateX(4px)}
+.btpw-catalog .tc-empty-note{margin-top:24px;color:#73838d;font-size:13px;line-height:1.7}
+@media(max-width:900px){.btpw-catalog .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){
+ .btpw-catalog .tc-wrap{width:calc(100% - 24px)}
+ .btpw-catalog .tc-grid{grid-template-columns:1fr;gap:15px}
+ .btpw-card-photo{height:205px}
+ .btpw-card-body{padding:16px}
+ .btpw-card-description{min-height:0}
+}
