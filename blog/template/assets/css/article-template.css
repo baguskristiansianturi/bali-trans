@@ -116,7 +116,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-editorial-body section>ol+p{margin-top:32px}
 @media(max-width:680px){
   .bt-editorial-body section>ul:not(.bt-editorial-checklist),
-  .bt-editorial-body section>ol{gap:22px;margin:20px 0 30px}
+  .bt-editorial-body section>ol{gap:22px;margin:20px auto 30px}
   .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li,
   .bt-editorial-body section>ol>li{padding-left:28px;font-size:15px;line-height:1.8}
   .bt-editorial-body section>ul:not(.bt-editorial-checklist)>li::before{top:.55em;width:12px;height:12px}
