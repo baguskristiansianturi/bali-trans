@@ -95,6 +95,9 @@
                 case 'packages':
                     container.innerHTML = renderPackagesCatalogView();
                     break;
+                case 'package-3-hari-2-malam':
+                    container.innerHTML = renderThreeDayPackageView();
+                    break;
                 case 'package-4-hari-3-malam':
                     container.innerHTML = renderFourDayPackageView();
                     break;
