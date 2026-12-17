@@ -130,13 +130,6 @@ function renderFourDayPackageView() {
         <a class="bt4p-primary" href="#harga">Lihat harga paket <i class="fas fa-arrow-right"></i></a>
       </div>
     </section>
-    <section class="bt4p-quick-offer bt-wrap" aria-label="Ringkasan harga paket">
-      <div class="bt4p-quick-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=900" alt="Pemandangan Kelingking Beach Nusa Penida dalam paket wisata Bali empat hari tiga malam" loading="eager"></div>
-      <div class="bt4p-quick-content"><p class="bt4p-kicker">HARGA PAKET · TANPA HOTEL</p><h2>Mulai <strong>Rp2.750.000</strong> <small>/ orang</small></h2><p>Harga dasar untuk perjalanan 4 hari 3 malam dengan kendaraan pribadi pilihan.</p>
-        <div class="bt4p-quick-specs"><span><i class="far fa-calendar-check"></i> 4 hari 3 malam</span><span><i class="fas fa-map-marked-alt"></i> 12 destinasi pilihan</span><span><i class="fas fa-user-tie"></i> Supir Muslim</span><span><i class="fas fa-ship"></i> Fast boat Nusa Penida</span></div>
-        <a href="#harga" class="bt4p-quick-cta">Sesuaikan paket & kendaraan <i class="fas fa-arrow-right"></i></a>
-      </div>
-    </section>
     <section class="bt4p-introduction bt-wrap" aria-labelledby="bt4p-intro-title">
       <div class="bt4p-introduction-copy">
         <p class="bt4p-kicker">Liburan lengkap di Pulau Dewata</p>
