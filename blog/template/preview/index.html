@@ -139,14 +139,20 @@
             <p class="bt-share-feedback" aria-live="polite"></p>
           </section>
 
-          <section class="bt-article-author" aria-label="Informasi penulis">
-            <div class="bt-author-avatar" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.5-3.4 2.8-5.3 6.5-5.3s6 1.9 6.5 5.3"/></svg>
+          <section class="bt-article-byline-bottom" aria-label="Informasi penulis dan publikasi">
+            <div class="bt-article-author">
+              <div class="bt-author-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.5-3.4 2.8-5.3 6.5-5.3s6 1.9 6.5 5.3"/></svg>
+              </div>
+              <div class="bt-author-details">
+                <span class="bt-author-label">Ditulis oleh</span>
+                <strong>Tim Bali Trans</strong>
+                <time class="bt-author-date" datetime="2026-12-17">Dipublikasikan 17 Desember 2026</time>
+              </div>
             </div>
-            <div class="bt-author-details">
-              <span class="bt-author-label">Ditulis oleh</span>
-              <strong>Tim Bali Trans</strong>
-              <time datetime="2026-12-17">Terakhir diperbarui 17 Desember 2026</time>
+            <div class="bt-article-published">
+              <span>Tanggal publikasi</span>
+              <time datetime="2026-12-17">17 Desember 2026</time>
             </div>
           </section>
         </div>
@@ -175,6 +181,17 @@
       });
       const whatsapp = document.querySelector('.bt-share-whatsapp');
       if (whatsapp) whatsapp.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(articleTitle + ' ' + window.location.href);
+      const published = document.querySelector('.bt-article-published time');
+      const authorDate = document.querySelector('.bt-author-date');
+      const modifiedDate = document.querySelector('meta[property="article:modified_time"]')?.content;
+      if (published && authorDate && modifiedDate) {
+        const publishedDate = new Date(published.dateTime);
+        const updatedDate = new Date(modifiedDate);
+        if (!Number.isNaN(updatedDate.getTime()) && updatedDate > publishedDate) {
+          authorDate.dateTime = modifiedDate.slice(0, 10);
+          authorDate.textContent = 'Terakhir diperbarui ' + new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(updatedDate);
+        }
+      }
     })();
   </script>
   <script src="assets/js/global-shell.js" defer></script>
