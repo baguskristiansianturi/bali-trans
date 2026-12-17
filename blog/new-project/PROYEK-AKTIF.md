@@ -39,11 +39,11 @@ Setelah artikel selesai di-upload dan hasil publikasinya diverifikasi, ruang ker
 
 - **Jenis proyek:** Membuat artikel blog.
 - **Artikel aktif:** Pantai Kuta Bali.
-- **Tahap saat ini:** Eksplorasi sudut editorial melalui sharing dan riset.
-- **Status strategi kata kunci dan target pembaca:** Belum ditetapkan; harus dibahas dan diteliti sebelum outline.
+- **Tahap saat ini:** Penyusunan dan penyelarasan kerangka editorial Pantai Kuta.
+- **Status strategi kata kunci dan target pembaca:** Belum ditetapkan; riset intent, pembaca, dan keyword masih berjalan.
 - **Status peta SERP/kompetitor:** Belum diaudit sistematis.
-- **Status kerangka:** Belum disusun.
-- **Status naskah:** Belum dibuat.
+- **Status kerangka:** Kerangka awal tersedia di bagian “Kerangka aktif — Pantai Kuta”; masih berstatus draf hidup.
+- **Status naskah:** Belum menjadi naskah utuh; pengembangan dilakukan per bagian dari kerangka.
 - **Persetujuan final:** Belum ada.
 - **Halaman publik:** Jangan diubah sebelum naskah final disetujui.
 
@@ -113,12 +113,14 @@ Isu abrasi/penanganan pesisir, pedestrian, pelaku usaha surfing, persepsi kepada
 
 | Urutan/bagian | Fungsi dan gagasan | Bahan sharing/riset | Status |
 |---|---|---|---|
-| Pembukaan | Membuat pembaca ingin lanjut dan mengenalkan gagasan | Belum ditentukan | Belum mulai |
-| Bagian 1 | Mengembangkan gagasan utama | Belum ditentukan | Belum mulai |
-| Bagian 2 | Pendalaman dengan bukti, cerita, atau konteks | Belum ditentukan | Belum mulai |
-| Bagian 3 | Menambah perspektif dan makna | Belum ditentukan | Belum mulai |
-| Bagian tambahan | Hanya jika relevan dengan alur | Belum ditentukan | Belum mulai |
-| Penutup | Mengikat gagasan dan meninggalkan kesan | Belum ditentukan | Belum mulai |
+| Pembukaan | Mengapa Pantai Kuta menarik untuk dikunjungi; perkenalkan karakter dan daya tarik spesifik pantai | Fakta, pengamatan, dokumentasi aktual | Arah ditetapkan; isi dikembangkan |
+| 1. Karakter Kuta | Memperlihatkan alasan konkret orang ingin datang, tanpa daftar wisata generik | Kondisi pantai, suasana, pembeda yang terverifikasi | Draf kerangka |
+| 2. Dari layar ke pengalaman langsung | Menghadirkan benang emosional tentang orang yang lama mengenal Bali/Kuta dari media sebelum internet seperti sekarang | Cerita pengunjung nyata dan izin penggunaan | Arah emosional ditetapkan; cerita belum dikumpulkan |
+| 3. Satu pantai, pengalaman berbeda | Menjadi jembatan dari pengalaman pengunjung menuju hubungan orang lain dengan pantai | Perspektif autentik beragam | Draf kerangka |
+| 4. Ruang kerja dan penghidupan | Memperlihatkan pantai sebagai ruang ekonomi dan pekerjaan | Cerita/observasi pedagang, pekerja, penyedia jasa | Topik ditetapkan; bahan perlu diverifikasi |
+| 5a. Perjalanan menuju pengalaman Kuta | Menghubungkan perjalanan pengunjung, pengemudi, dan kesan pertama secara autentik | Cerita pelanggan/pengemudi dengan izin | Draf kerangka; belum ada kesaksian |
+| 5b. Kehidupan yang terus berjalan | Menggambarkan keseharian dan perubahan suasana waktu hanya bila memperkuat alur | Pengamatan dan dokumentasi faktual | Draf kerangka; perlu diuji relevansinya |
+| Penutup | **Pantai Kuta Bukan Hanya Milik Wisatawan** — menyatukan makna artikel secara ringkas | Sintesis seluruh bagian | Judul ditetapkan; isi belum ditulis |
 
 ## Naskah artikel
 
@@ -192,7 +194,7 @@ Setiap bahan atau keputusan penting harus segera dicatat. Jangan menunggu akhir 
 - **Desain:** salinan struktur master LDP artikel, bukan desain demo atau Markdown.
 - **Isi visual:** hero/cover, gambar inline, caption, tipografi, jarak, heading, daftar isi, tautan internal, penutup, dan komponen LDP yang relevan.
 - **Aset sementara:** placeholder visual boleh digunakan pada tahap awal; slot dan rasio gambar dipertahankan agar foto asli dapat menggantikannya kelak tanpa merombak struktur.
-- **Status:** belum dibuat/deploy; jangan mengklaim URL aktif sampai deployment dan halaman live benar-benar diverifikasi.
+- **Status:** file Preview tersedia di repository dan memuat struktur artikel sementara; status deployment/live perlu diverifikasi terpisah. Jangan mengklaim tampilan live terverifikasi tanpa pemeriksaan browser.
 - **Akses:** jangan menyebutnya private secara teknis jika hanya mengandalkan URL yang tidak dibagikan/noindex. GitHub Pages standar bersifat publik; jangan menaruh data rahasia di preview.
 - **Rute aktif:** `/bali-trans/project-preview/` (file `project-preview/index.html` di repo `baguskristiansianturi/bali-trans`).
 
@@ -281,6 +283,10 @@ Dengan demikian, deployment bertahap berarti **deployment perkembangan editorial
 **Arah pembukaan yang sudah ditetapkan:** mulai dari daya tarik dan karakter Pantai Kuta; jangan membuka dengan pekerja atau kehidupan lokal, dan jangan memakai frasa “masih layak dikunjungi”.
 
 **Benang emosional untuk digali:** sebagian orang mengenal Bali/Kuta melalui televisi, foto, atau surat kabar sebelum internet menjadi bagian dari keseharian; keinginan berkunjung dapat tersimpan lama hingga akhirnya terwujud. Ini bahan penggalian cerita autentik, bukan klaim bahwa semua pengunjung memiliki pengalaman yang sama.
+
+### Kerangka aktif — Pantai Kuta (draf hidup)
+
+Kerangka ini menjadi acuan isi dan urutan Project Preview saat ini. Statusnya tetap draf dan dapat berubah ketika hasil sharing, riset, atau review menambah/mengoreksi arah. Setiap perubahan pada kerangka, urutan, judul, fungsi bagian, atau status di dokumen ini harus langsung disinkronkan ke Project Preview pada rangkaian perubahan yang sama; jangan menunggu seluruh artikel selesai dan jangan mengharuskan pengguna meminta sinkronisasi terpisah.
 
 ### Kerangka awal untuk dibahas — belum disetujui sebagai outline final
 
