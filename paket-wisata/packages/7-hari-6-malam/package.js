@@ -310,7 +310,7 @@
       ]
     },
     {
-      "n": "06",
+      "n": "05",
       "area": "Lovina & Dataran Tinggi Utara",
       "title": "Dolphin Lovina, Wanagiri, Danau Tamblingan dan Handara Gate",
       "desc": "Mulai hari lebih awal untuk mengikuti perjalanan perahu menyaksikan lumba-lumba di perairan Lovina. Setelah kembali ke darat, perjalanan berlanjut ke dataran tinggi Bali Utara dengan panorama Danau Tamblingan dari Wanagiri, kemudian singgah di Handara Gate dan Pura Ulun Danu Beratan. Rute ini menggabungkan pengalaman pesisir pagi dan udara sejuk pegunungan.",
