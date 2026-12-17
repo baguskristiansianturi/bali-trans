@@ -119,10 +119,64 @@
             <h2>Nikmati Bali dengan cara Anda</h2>
             <p>Rencana perjalanan yang baik memberi arah tanpa membuat liburan terasa kaku. Pilih pengalaman yang berarti, atur waktu dengan realistis, dan nikmati setiap momen bersama orang-orang terdekat.</p>
           </footer>
+
+          <section class="bt-article-share" aria-label="Bagikan artikel">
+            <h2>Bagikan artikel ini</h2>
+            <div class="bt-article-share-actions">
+              <button type="button" class="bt-share-native" data-share-article>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                <span>Bagikan</span>
+              </button>
+              <a class="bt-share-whatsapp" href="https://api.whatsapp.com/send?text=Panduan%20Liburan%20ke%20Bali%3A%20Menyusun%20Perjalanan%204%20Hari%203%20Malam%20yang%20Nyaman" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.5-4.9a8.4 8.4 0 1 1 16-3.9Z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1.1-.3-2.5-.9-3.9-2.2-1.1-1-1.9-2.3-2.2-3.3-.3-.9 0-1.6.3-2.2Z"/></svg>
+                <span>WhatsApp</span>
+              </a>
+              <button type="button" class="bt-share-copy" data-copy-article>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                <span>Salin tautan</span>
+              </button>
+            </div>
+            <p class="bt-share-feedback" aria-live="polite"></p>
+          </section>
+
+          <section class="bt-article-author" aria-label="Informasi penulis">
+            <div class="bt-author-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.5-3.4 2.8-5.3 6.5-5.3s6 1.9 6.5 5.3"/></svg>
+            </div>
+            <div class="bt-author-details">
+              <span class="bt-author-label">Ditulis oleh</span>
+              <strong>Tim Bali Trans</strong>
+              <time datetime="2026-12-17">Terakhir diperbarui 17 Desember 2026</time>
+            </div>
+          </section>
         </div>
       </div>
     </article>
   </main>
+  <script>
+    (() => {
+      const shareButton = document.querySelector('[data-share-article]');
+      const copyButton = document.querySelector('[data-copy-article]');
+      const feedback = document.querySelector('.bt-share-feedback');
+      const articleTitle = document.querySelector('h1')?.textContent?.trim() || document.title;
+      const shareData = { title: articleTitle, text: articleTitle, url: window.location.href };
+      shareButton?.addEventListener('click', async () => {
+        if (navigator.share) {
+          try { await navigator.share(shareData); }
+          catch (error) { if (error.name !== 'AbortError' && feedback) feedback.textContent = 'Artikel belum berhasil dibagikan.'; }
+        } else {
+          try { await navigator.clipboard.writeText(window.location.href); if (feedback) feedback.textContent = 'Tautan artikel berhasil disalin.'; }
+          catch { if (feedback) feedback.textContent = 'Silakan salin alamat halaman dari bilah alamat browser.'; }
+        }
+      });
+      copyButton?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(window.location.href); if (feedback) feedback.textContent = 'Tautan artikel berhasil disalin.'; }
+        catch { if (feedback) feedback.textContent = 'Silakan salin alamat halaman dari bilah alamat browser.'; }
+      });
+      const whatsapp = document.querySelector('.bt-share-whatsapp');
+      if (whatsapp) whatsapp.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(articleTitle + ' ' + window.location.href);
+    })();
+  </script>
   <script src="assets/js/global-shell.js" defer></script>
 </body>
 </html>
