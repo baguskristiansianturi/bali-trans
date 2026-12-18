@@ -144,16 +144,14 @@
   const heading=$('#tdResultsHeading');
   if(!q&&!state.activityGroup&&state.view==='Semua'){
    heading.querySelector('h2').textContent='Temukan hal menarik di Bali';
-   heading.querySelector('p').textContent='Lihat pilihan terbaru, tempat populer, dan cerita pengalaman sebelum menentukan petualanganmu.';
-   $('#tdResultCount').textContent='Pilihan terbaru · tempat populer · cerita perjalanan';
+   heading.querySelector('p').textContent='Temukan aktivitas seru, pengalaman lokal, dan hal menarik yang bisa kamu lakukan selama di Bali.';
+   $('#tdResultCount').textContent='Aktivitas pilihan · cerita pengalaman · kategori jelajah';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   const latest=experienceItems.slice(-4).reverse();
-   const popularIds=['pantai-kuta','ubud','pura-uluwatu','water-sports'];
-   const popular=popularIds.map(id=>items.find(p=>p.id===id)).filter(Boolean);
+   const popularTitles=['Belajar surfing','ATV riding','Snorkeling','Menonton tari kecak','Rafting menyusuri sungai','Melihat dolphin'];
+   const popular=popularTitles.map(title=>experienceItems.find(p=>p.title.toLocaleLowerCase('id')===title.toLocaleLowerCase('id'))).filter(Boolean);
    const destinationCards=['Pantai','Budaya','Aktivitas','Belanja'].map(t=>destinationGroups.find(c=>c.type===t)).filter(Boolean);
-   grid.innerHTML=homeFeedSection('Terbaru','Pengalaman dan tempat yang baru ditambahkan untuk masuk daftar jelajahmu.',latest,'latest')+
-    homeFeedSection('Populer di Bali','Tempat dan aktivitas pilihan yang layak masuk rencana perjalanan.',popular,'popular')+
-    storyFeature()+'<section class="td-home-feed-section td-home-category-directory"><header class="td-home-feed-head"><div><h3>Jelajahi berdasarkan kategori</h3><p>Pilih kelompok besar untuk menemukan jenis pengalaman atau destinasi yang kamu cari.</p></div></header>'+
+   grid.innerHTML=homeFeedSection('Populer','Aktivitas dan pengalaman yang banyak dicari untuk mengisi waktu di Bali.',popular,'popular')+
+    storyFeature()+'<section class="td-home-feed-section td-home-category-directory"><header class="td-home-feed-head"><h3>Jelajahi berdasarkan kategori</h3><p>Pilih jenis aktivitas atau destinasi untuk menemukan hal yang ingin kamu lakukan.</p></header>'+
     categorySection('Aktivitas & pengalaman','Petualangan alam, aktivitas air, budaya, kuliner, dan waktu santai.',activityGroups,'activity')+
     categorySection('Destinasi & tempat','Pantai, kawasan budaya, alam, serta tempat menarik di berbagai wilayah Bali.',destinationCards,'destination')+'</section>';
    return;
