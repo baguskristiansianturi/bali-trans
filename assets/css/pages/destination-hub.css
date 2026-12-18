@@ -1,7 +1,7 @@
 /* Destination Hub — styles scoped to this page family only. */
 .destination-hub{background:#fff;color:#172b42;min-height:60vh}
 .destination-hub__container{width:min(1180px,calc(100% - 40px));margin-inline:auto}
-.destination-hub__intro{padding-top:22px}
+.destination-hub__intro{padding-top:50px}
 .destination-hub__breadcrumb{display:flex;align-items:center;gap:10px;color:#8190a0;font-size:12px}
 .destination-hub__breadcrumb a{color:#49677f;text-decoration:none}
 .destination-hub__breadcrumb a:hover{color:#123c60}
