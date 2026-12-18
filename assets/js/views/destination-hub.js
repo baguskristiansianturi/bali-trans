@@ -4,6 +4,30 @@
 
   let destinationMasterPromise = null;
   const publishedStatus = 'PUBLISHED';
+  const categoryLabels = {
+    beach: 'Pantai',
+    temple: 'Pura',
+    waterfall: 'Air Terjun',
+    'rice-terrace': 'Sawah',
+    village: 'Desa',
+    forest: 'Hutan',
+    cliff: 'Tebing',
+    'hill-viewpoint': 'Bukit & Pemandangan',
+    lake: 'Danau',
+    mountain: 'Gunung',
+    'garden-park': 'Taman',
+    market: 'Pasar',
+    'museum-library': 'Museum & Perpustakaan',
+    vihara: 'Vihara',
+    monument: 'Monumen',
+    'palace-water-palace': 'Istana & Taman Air',
+    'hot-spring': 'Pemandian Air Panas',
+    'gate-landmark': 'Landmark',
+    'national-park': 'Taman Nasional',
+    mangrove: 'Mangrove',
+    bridge: 'Jembatan',
+    'farm-plantation': 'Perkebunan'
+  };
 
   function escapeDestinationText(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, character => ({
@@ -36,24 +60,23 @@
         if (!destination || destination.record_kind !== 'place') return null;
         const category = (master.destination_categories || []).find(item => item.id === destination.primary_category_id);
         const region = (master.editorial_regions || []).find(item => item.id === destination.region_id);
+        const adminArea = (master.administrative_areas || []).find(item => item.id === destination.admin_area_id);
+        const locationKey = destination.subregion || (adminArea && adminArea.name) || (region && region.name) || 'Bali';
+        const locationLabel = locationKey.split('&')[0].trim();
+        const locationMeta = [adminArea && adminArea.name, region && region.name].filter(Boolean).join(' · ');
         return {
           article,
           destination,
           category,
           region,
+          adminArea,
+          locationKey,
+          locationLabel,
+          locationMeta,
           masterIndex: records.indexOf(destination)
         };
       })
       .filter(Boolean);
-  }
-
-  function sortByMasterRecency(entries) {
-    return entries.slice().sort((a, b) => {
-      const aDate = Date.parse(a.destination.master_added_at || a.destination.master_updated_at || '') || 0;
-      const bDate = Date.parse(b.destination.master_added_at || b.destination.master_updated_at || '') || 0;
-      if (aDate !== bDate) return bDate - aDate;
-      return b.masterIndex - a.masterIndex;
-    });
   }
 
   function renderDestinationHubView() {
@@ -61,136 +84,245 @@
       <div class="destination-hub">
         <div class="destination-hub__intro destination-hub__container">
           <nav class="destination-hub__breadcrumb" aria-label="Breadcrumb">
-            <a href="./index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Destinations</span>
+            <a href="./index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Destinasi</span>
           </nav>
           <header class="destination-hub__heading">
-            <p class="destination-hub__kicker">FIND YOUR PLACE IN BALI</p>
-            <h1>Explore Bali’s Destinations</h1>
-            <p class="destination-hub__description">From quiet highland lakes and forest paths to sunlit beaches and centuries-old temples, discover the places that give Bali its remarkable character.</p>
-            <div class="destination-hub__island-tags"><span>#BaliIsland</span><span>#Indonesia</span></div>
+            <p class="destination-hub__kicker">JELAJAHI PULAU DEWATA</p>
+            <h1>Jelajahi Destinasi Bali</h1>
+            <p class="destination-hub__description">Temukan beragam tempat menarik di Bali. Pilih kawasan yang ingin dijelajahi, lalu saring berdasarkan jenis destinasi seperti pantai, gunung, sawah, dan lainnya.</p>
+            <div class="destination-hub__island-tags"><span>#JelajahBali</span><span>#DestinasiBali</span></div>
           </header>
         </div>
+
         <div class="destination-hub__filter-wrap">
-          <nav class="destination-hub__filters destination-hub__container" id="destinationHubFilters" aria-label="Destination categories">
-            <span class="destination-hub__filter-loading">Loading categories…</span>
-          </nav>
+          <section class="destination-hub__filter-section destination-hub__container" aria-labelledby="destinationHubLocationTitle">
+            <div class="destination-hub__filter-heading">
+              <div><p class="destination-hub__kicker">LANGKAH 1</p><h2 id="destinationHubLocationTitle">Pilih lokasi</h2><p>Temukan cerita berdasarkan kawasan di Bali.</p></div>
+              <div class="destination-hub__carousel-controls">
+                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="-1" aria-label="Geser lokasi ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="1" aria-label="Geser lokasi ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="destination-hub__location-track" id="destinationHubLocations" aria-label="Carousel lokasi destinasi">
+              <span class="destination-hub__filter-loading">Memuat lokasi…</span>
+            </div>
+          </section>
+
+          <section class="destination-hub__filter-section destination-hub__container destination-hub__filter-section--categories" aria-labelledby="destinationHubCategoryTitle">
+            <div class="destination-hub__filter-heading">
+              <div><p class="destination-hub__kicker">LANGKAH 2</p><h2 id="destinationHubCategoryTitle">Pilih jenis destinasi</h2><p>Pantai, gunung, sawah, dan ragam tempat lainnya.</p></div>
+              <div class="destination-hub__carousel-controls">
+                <button type="button" data-destination-scroll="destinationHubCategories" data-direction="-1" aria-label="Geser kategori ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" data-destination-scroll="destinationHubCategories" data-direction="1" aria-label="Geser kategori ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Carousel kategori destinasi">
+              <span class="destination-hub__filter-loading">Memuat kategori…</span>
+            </nav>
+          </section>
         </div>
+
         <main class="destination-hub__container destination-hub__main">
           <section class="destination-hub__results" aria-labelledby="destinationHubResultsTitle">
             <div class="destination-hub__section-heading">
-              <div><p class="destination-hub__kicker">EXPLORE THE ISLAND</p><h2 id="destinationHubResultsTitle">Destinations in Bali</h2></div>
-              <span class="destination-hub__result-count" id="destinationHubResultCount">— places</span>
+              <div><p class="destination-hub__kicker">KOLEKSI DESTINASI</p><h2 id="destinationHubResultsTitle">Semua destinasi Bali</h2></div>
+              <span class="destination-hub__result-count" id="destinationHubResultCount">— cerita</span>
             </div>
             <div id="destinationHubCards" aria-live="polite">
-              <div class="destination-hub__loading"><span class="destination-hub__spinner"></span><p>Preparing destination collection…</p></div>
+              <div class="destination-hub__loading"><span class="destination-hub__spinner"></span><p>Menyiapkan koleksi destinasi…</p></div>
             </div>
           </section>
           <section class="destination-hub__editorial" aria-labelledby="destinationHubEditorialTitle">
-            <p class="destination-hub__kicker">A JOURNEY THROUGH THE ISLAND</p>
-            <h2 id="destinationHubEditorialTitle">Discover the many sides of Bali</h2>
-            <p>Bali is an island of contrasts, where coastal life meets volcanic highlands, and everyday village traditions sit alongside celebrated cultural landmarks. Each part of the island has its own rhythm, scenery and stories waiting to be discovered.</p>
-            <p>Follow the shoreline to find beaches shaped by the sea, travel inland for green terraces and mountain air, or take time to explore temples, gardens and historic places that remain part of local life. Beyond the familiar names, smaller communities and quieter landscapes reveal another side of the island.</p>
-            <p>Wherever the journey leads, the character of Bali is found not in one landmark alone, but in the connection between its landscapes, culture and people.</p>
+            <p class="destination-hub__kicker">CERITA DARI PULAU DEWATA</p>
+            <h2 id="destinationHubEditorialTitle">Bali dan ragam pesonanya</h2>
+            <p>Bali menyimpan bentang alam dan kehidupan budaya yang beragam. Garis pantai bertemu kawasan perbukitan, sawah dan desa, sementara pura serta tempat bersejarah tetap menjadi bagian dari kehidupan masyarakat setempat.</p>
+            <p>Setiap kawasan memiliki suasana dan cerita yang berbeda. Jelajahi pilihan destinasi berdasarkan lokasi dan jenis tempat untuk menemukan sisi Bali yang ingin Anda kenal lebih dekat.</p>
           </section>
         </main>
       </div>`;
   }
 
-  function renderDestinationCard(entry, isLatest) {
+  function renderDestinationCard(entry) {
     const article = entry.article;
     const destination = entry.destination;
-    const region = entry.region ? entry.region.name : 'Bali';
-    const category = entry.category ? entry.category.name : 'Destination';
+    const category = categoryLabels[destination.primary_category_id] || (entry.category && entry.category.name) || 'Destinasi';
     const image = article.image || '';
-    const title = article.destinationDisplayName || destination.name;
-    const description = article.snippet || article.description || 'Explore this destination in Bali and discover what makes the place special.';
-    const href = '?page=blog-read&item=' + encodeURIComponent(article.id);
+    const title = article.title || destination.name;
+    const description = article.snippet || article.description || 'Kenali destinasi ini dan temukan cerita menarik dari kawasan sekitarnya.';
+    const href = article.url || ('?page=blog-read&item=' + encodeURIComponent(article.id));
+    const location = entry.locationLabel || destination.name;
     return `
-      <a class="destination-hub__card" href="${href}" aria-label="Read about ${escapeDestinationText(title)}">
+      <a class="destination-hub__card" href="${escapeDestinationText(href)}" aria-label="Baca artikel ${escapeDestinationText(title)}">
         <div class="destination-hub__card-image">
           <img src="${escapeDestinationText(image)}" alt="${escapeDestinationText(article.imageAlt || title)}" loading="lazy" decoding="async" width="800" height="560">
-          <span class="destination-hub__image-label destination-hub__image-label--region">${escapeDestinationText(region)}</span>
+          <span class="destination-hub__image-label destination-hub__image-label--region">${escapeDestinationText(location)}</span>
           <span class="destination-hub__image-label destination-hub__image-label--category">${escapeDestinationText(category)}</span>
-          ${isLatest ? '<span class="destination-hub__latest-label">Latest</span>' : ''}
         </div>
         <div class="destination-hub__card-copy">
+          <p class="destination-hub__card-location">${escapeDestinationText(entry.locationMeta || 'Bali')}</p>
           <h3>${escapeDestinationText(title)}</h3>
-          <p>${escapeDestinationText(description)}</p>
-          <span class="destination-hub__card-link">Explore destination <span aria-hidden="true">→</span></span>
+          <p class="destination-hub__card-description">${escapeDestinationText(description)}</p>
+          <span class="destination-hub__card-link">Baca cerita <span aria-hidden="true">→</span></span>
         </div>
       </a>`;
   }
 
-  function renderDestinationEmptyState(categoryName) {
-    const label = categoryName ? 'in ' + categoryName : 'in this collection';
+  function renderDestinationEmptyState(categoryName, locationName) {
+    const parts = [];
+    if (categoryName) parts.push(categoryName.toLowerCase());
+    if (locationName) parts.push('di ' + locationName);
+    const selected = parts.length ? ' untuk ' + parts.join(' ') : '';
     return `
       <div class="destination-hub__empty">
         <div class="destination-hub__empty-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 36.5 18.5 13l8 15 5-8 9.5 16.5H7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>No published destinations yet</h3>
-        <p>We’re preparing the next collection of places ${escapeDestinationText(label)}. Check back as new destination stories are published.</p>
+        <h3>Belum ada cerita destinasi</h3>
+        <p>Belum ada artikel yang diterbitkan${escapeDestinationText(selected)}. Cerita baru akan muncul di sini setelah dipublikasikan.</p>
       </div>`;
   }
 
   function initDestinationHub(initialFilter) {
     const root = document.querySelector('.destination-hub');
     if (!root) return;
-    const filters = root.querySelector('#destinationHubFilters');
+    const locationTrack = root.querySelector('#destinationHubLocations');
+    const categoryTrack = root.querySelector('#destinationHubCategories');
     const cards = root.querySelector('#destinationHubCards');
     const count = root.querySelector('#destinationHubResultCount');
     const title = root.querySelector('#destinationHubResultsTitle');
+    const params = new URLSearchParams(window.location.search);
 
     getDestinationMaster().then(master => {
       if (!root.isConnected) return;
       const entries = getPublishedDestinationEntries(master);
-      const latestEntries = sortByMasterRecency(entries);
       const categories = (master.destination_categories || []).filter(category => category.id !== 'other-review');
-      const tabs = [
-        { id: 'all', label: 'All destinations', count: entries.length },
-        { id: 'latest', label: 'Latest', count: latestEntries.length },
-        ...categories.map(category => ({
-          id: category.id,
-          label: category.plural || category.name,
-          count: entries.filter(entry => entry.destination.primary_category_id === category.id).length
-        }))
-      ];
+      const locations = [...new Map(entries.map(entry => [entry.locationKey, entry])).values()]
+        .map(entry => ({
+          id: entry.locationKey,
+          label: entry.locationLabel,
+          meta: entry.locationMeta,
+          image: entry.article.image || '',
+          count: entries.filter(item => item.locationKey === entry.locationKey).length
+        }));
 
-      const requestedFilter = initialFilter || new URLSearchParams(window.location.search).get('item') || 'all';
-      let selected = tabs.some(tab => tab.id === requestedFilter) ? requestedFilter : 'all';
-      function paintTabs() {
-        filters.innerHTML = tabs.map(tab => `
-          <button type="button" class="destination-hub__filter${selected === tab.id ? ' is-active' : ''}" data-destination-filter="${escapeDestinationText(tab.id)}" aria-pressed="${selected === tab.id}">
-            <span>${escapeDestinationText(tab.label)}</span><small>${tab.count}</small>
-          </button>`).join('');
+      const requestedCategory = initialFilter || params.get('item') || params.get('kategori') || 'all';
+      let selectedCategory = categories.some(category => category.id === requestedCategory) ? requestedCategory : 'all';
+      let selectedLocation = locations.some(location => location.id === params.get('lokasi')) ? params.get('lokasi') : 'all';
+
+      function categoryCount(categoryId) {
+        return entries.filter(entry =>
+          (selectedLocation === 'all' || entry.locationKey === selectedLocation) &&
+          (categoryId === 'all' || entry.destination.primary_category_id === categoryId)
+        ).length;
+      }
+
+      function locationCount(locationId) {
+        return entries.filter(entry =>
+          (locationId === 'all' || entry.locationKey === locationId) &&
+          (selectedCategory === 'all' || entry.destination.primary_category_id === selectedCategory)
+        ).length;
+      }
+
+      function paintLocations() {
+        const allCount = locationCount('all');
+        const allSelected = selectedLocation === 'all';
+        const allCard = `
+          <button type="button" class="destination-hub__location-card destination-hub__location-card--all${allSelected ? ' is-active' : ''}" data-destination-location="all" aria-pressed="${allSelected}">
+            <span class="destination-hub__location-copy"><small>SELURUH BALI</small><strong>Semua lokasi</strong><em>${allCount} cerita</em></span>
+          </button>`;
+        const cardsHtml = locations.map(location => {
+          const selected = selectedLocation === location.id;
+          const currentCount = locationCount(location.id);
+          return `
+            <button type="button" class="destination-hub__location-card${selected ? ' is-active' : ''}" data-destination-location="${escapeDestinationText(location.id)}" aria-pressed="${selected}">
+              ${location.image ? '<img src="' + escapeDestinationText(location.image) + '" alt="" loading="lazy" decoding="async">' : ''}
+              <span class="destination-hub__location-copy"><small>${escapeDestinationText(location.meta || 'BALI')}</small><strong>${escapeDestinationText(location.label)}</strong><em>${currentCount} cerita</em></span>
+            </button>`;
+        }).join('');
+        locationTrack.innerHTML = allCard + cardsHtml;
+      }
+
+      function paintCategories() {
+        const allSelected = selectedCategory === 'all';
+        const allButton = `
+          <button type="button" class="destination-hub__category-chip${allSelected ? ' is-active' : ''}" data-destination-category="all" aria-pressed="${allSelected}">
+            <span>Semua jenis</span><small>${categoryCount('all')} cerita</small>
+          </button>`;
+        const categoryButtons = categories.map(category => {
+          const selected = selectedCategory === category.id;
+          const label = categoryLabels[category.id] || category.name;
+          return `
+            <button type="button" class="destination-hub__category-chip${selected ? ' is-active' : ''}" data-destination-category="${escapeDestinationText(category.id)}" aria-pressed="${selected}">
+              <span>${escapeDestinationText(label)}</span><small>${categoryCount(category.id)} cerita</small>
+            </button>`;
+        }).join('');
+        categoryTrack.innerHTML = allButton + categoryButtons;
       }
 
       function paintResults() {
-        let visible = selected === 'latest'
-          ? latestEntries
-          : selected === 'all'
-            ? entries
-            : entries.filter(entry => entry.destination.primary_category_id === selected);
-        const selectedCategory = categories.find(category => category.id === selected);
-        title.textContent = selected === 'all' ? 'All destinations in Bali' : selected === 'latest' ? 'Recently added to the destination collection' : (selectedCategory ? selectedCategory.plural : 'Destinations in Bali');
-        count.textContent = visible.length + (visible.length === 1 ? ' place' : ' places');
+        const visible = entries.filter(entry =>
+          (selectedLocation === 'all' || entry.locationKey === selectedLocation) &&
+          (selectedCategory === 'all' || entry.destination.primary_category_id === selectedCategory)
+        );
+        const selectedCategoryData = categories.find(category => category.id === selectedCategory);
+        const selectedCategoryLabel = selectedCategory === 'all' ? '' : (categoryLabels[selectedCategory] || (selectedCategoryData && selectedCategoryData.name) || '');
+        const selectedLocationData = locations.find(location => location.id === selectedLocation);
+        const selectedLocationLabel = selectedLocationData ? selectedLocationData.label : '';
+        const heading = [];
+        if (selectedCategoryLabel) heading.push(selectedCategoryLabel);
+        if (selectedLocationLabel) heading.push(selectedLocationLabel);
+        title.textContent = heading.length ? heading.join(' · ') : 'Semua destinasi Bali';
+        count.textContent = visible.length + ' cerita';
         cards.innerHTML = visible.length
-          ? '<div class="destination-hub__grid">' + visible.map(entry => renderDestinationCard(entry, selected === 'latest')).join('') + '</div>'
-          : renderDestinationEmptyState(selectedCategory ? selectedCategory.plural : selected === 'latest' ? 'the latest collection' : '');
+          ? '<div class="destination-hub__grid">' + visible.map(renderDestinationCard).join('') + '</div>'
+          : renderDestinationEmptyState(selectedCategoryLabel, selectedLocationLabel);
       }
 
-      paintTabs();
-      paintResults();
-      filters.addEventListener('click', event => {
-        const button = event.target.closest('[data-destination-filter]');
-        if (!button) return;
-        selected = button.getAttribute('data-destination-filter');
-        paintTabs();
+      function updateAddress() {
+        const next = new URL(window.location.href);
+        next.searchParams.set('page', 'destinations');
+        if (selectedCategory === 'all') next.searchParams.delete('item');
+        else next.searchParams.set('item', selectedCategory);
+        if (selectedLocation === 'all') next.searchParams.delete('lokasi');
+        else next.searchParams.set('lokasi', selectedLocation);
+        window.history.replaceState(window.history.state, '', next.pathname + next.search + next.hash);
+      }
+
+      function paintAll() {
+        paintLocations();
+        paintCategories();
         paintResults();
+      }
+
+      paintAll();
+
+      locationTrack.addEventListener('click', event => {
+        const button = event.target.closest('[data-destination-location]');
+        if (!button) return;
+        selectedLocation = button.getAttribute('data-destination-location');
+        paintAll();
+        updateAddress();
+      });
+
+      categoryTrack.addEventListener('click', event => {
+        const button = event.target.closest('[data-destination-category]');
+        if (!button) return;
+        selectedCategory = button.getAttribute('data-destination-category');
+        paintAll();
+        updateAddress();
+      });
+
+      root.querySelectorAll('[data-destination-scroll]').forEach(button => {
+        button.addEventListener('click', () => {
+          const track = root.querySelector('#' + button.dataset.destinationScroll);
+          if (!track) return;
+          track.scrollBy({ left: Number(button.dataset.direction || 1) * Math.max(220, track.clientWidth * 0.75), behavior: 'smooth' });
+        });
       });
     }).catch(() => {
       if (!root.isConnected) return;
-      filters.innerHTML = '<span class="destination-hub__filter-loading">Categories are temporarily unavailable.</span>';
-      cards.innerHTML = '<div class="destination-hub__empty"><h3>Destination collection is temporarily unavailable</h3><p>Please refresh the page to try again.</p></div>';
-      count.textContent = '— places';
+      locationTrack.innerHTML = '<span class="destination-hub__filter-loading">Lokasi belum dapat dimuat.</span>';
+      categoryTrack.innerHTML = '<span class="destination-hub__filter-loading">Kategori belum dapat dimuat.</span>';
+      cards.innerHTML = '<div class="destination-hub__empty"><h3>Koleksi destinasi belum dapat dimuat</h3><p>Silakan muat ulang halaman beberapa saat lagi.</p></div>';
+      count.textContent = '— cerita';
     });
   }
 
