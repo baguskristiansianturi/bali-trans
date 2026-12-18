@@ -111,20 +111,27 @@
  function categorySection(title,description,cards,kind){
   return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-rail">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
  }
+ function homeActivitySection(group,index){
+  const rows=group.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean);
+  const list=rows.length?rows.map(p=>'<article class="td-home-list-item">'+imageMarkup(photosFor(p)[0],'td-home-list-photo')+'<span class="td-home-list-copy"><strong>'+esc(p.title)+'</strong><small>'+esc(p.summary)+'</small><button type="button" data-open="'+p.id+'">Lihat pengalaman <i class="fa-solid fa-arrow-right"></i></button></span></article>').join(''):'<p class="td-home-list-empty">Pilihan pengalaman dalam kategori ini akan segera ditampilkan.</p>';
+  const carousel='<div class="td-home-side-card" style="--td-home-image:url(&quot;'+(photoSets[group.photo]?.[0]?.src||photoSets['pantai-kuta'][0].src)+'&quot;)"><span class="td-home-side-shade"></span><span class="td-home-side-label">JELAJAHI KATEGORI</span><strong>'+esc(group.title)+'</strong><p>'+esc(group.copy)+'</p><button type="button" data-activity-group="'+group.id+'">Lihat semua pengalaman <i class="fa-solid fa-arrow-right"></i></button></div>';
+  return '<section class="td-home-activity-section"><header class="td-home-section-heading"><span>0'+(index+1)+'</span><div><h3>'+esc(group.title)+'</h3><p>'+esc(group.copy)+'</p></div></header><div class="td-home-section-layout"><div class="td-home-list">'+list+'</div>'+carousel+'</div></section>';
+ }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
   const heading=$('#tdResultsHeading');
   if(!q&&(state.view==='Semua'||state.view==='Aktivitas')&&!state.activityGroup){
-   heading.querySelector('h2').textContent='Temukan pengalaman di Bali';
-   heading.querySelector('p').textContent='Mulai dari kategori yang paling menarik, lalu pilih pengalaman yang ingin Anda coba.';
+   heading.querySelector('h2').textContent='Temukan hal menarik untuk dilakukan di Bali';
+   heading.querySelector('p').textContent='Pilih pengalaman yang ingin Anda coba. Setiap aktivitas dapat ditemukan di berbagai destinasi di Bali.';
    $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Jelajahi berdasarkan kategori','Pilih kelompok pengalaman untuk menemukan aktivitas yang sesuai dengan rencana liburan Anda.',activityGroups,'activity');
+   const featured=activityGroups[0],featuredPhoto=photoSets[featured.photo]?.[0]||photoSets['water-sports'][0];
+   grid.innerHTML='<section class="td-home-feature"><img src="'+featuredPhoto.src+'" alt="'+esc(featured.title)+' di Bali" loading="eager"><span class="td-home-feature-shade"></span><div class="td-home-feature-copy"><span>PILIHAN PENGALAMAN BALI</span><h3>Temukan pengalaman yang ingin Anda coba</h3><p>Dari petualangan di laut hingga budaya, kuliner, dan relaksasi. Temukan aktivitasnya, lalu pilih destinasi yang sesuai.</p><button type="button" data-activity-group="'+featured.id+'">Jelajahi pengalaman <i class="fa-solid fa-arrow-right"></i></button></div></section>'+activityGroups.map(homeActivitySection).join('');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
-   heading.querySelector('h2').textContent='Destinasi Bali';
-   heading.querySelector('p').textContent='Pilih jenis tempat yang ingin Anda kunjungi.';
+   heading.querySelector('h2').textContent='Temukan destinasi di Bali';
+   heading.querySelector('p').textContent='Kenali tempat yang ingin dikunjungi dan aktivitas yang tersedia di setiap destinasi.';
    $('#tdResultCount').textContent=destinationGroups.length+' kategori destinasi';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
    grid.innerHTML=categorySection('Jelajahi berdasarkan jenis tempat','Temukan pantai, tempat budaya, alam, dan kawasan menarik.',destinationGroups,'destination');
