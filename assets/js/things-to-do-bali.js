@@ -83,7 +83,7 @@
   {id:'wellness',title:'Relaksasi & wellness',copy:'Spa dan pengalaman merawat diri.',photo:'spa-bali',ids:['spa-bali'],shape:'td-mosaic-wide'},
   {id:'alam',title:'Jelajah alam & satwa',copy:'Temukan pengalaman alam yang menarik, termasuk mengamati dolphin di Lovina.',photo:'pantai-kuta',ids:['dolphin-lovina'],shape:''}
  ];
- const activityItems=items.filter(p=>Boolean(p.parent)||p.id==='spa-bali');
+ const activityItems=items.filter(p=>p.type==='Aktivitas'||p.type==='Relaksasi');
  const destinationGroups=[
   {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
   {type:'Budaya',title:'Pura, seni & budaya',copy:'Pura, desa adat, museum, dan warisan Bali.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
