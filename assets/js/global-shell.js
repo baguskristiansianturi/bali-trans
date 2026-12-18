@@ -108,7 +108,7 @@
             '<a href="' + page('tiket-atraksi-bali.html') + '">Tiket Atraksi</a>' +
             '<a href="' + page('bali-private-day-tour.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-            '<a href="' + page('private-transport.html') + '">Private Transport</a>' +
+            '<a href="' + page('transport-service.html') + '">Private Transport</a>' +
             '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
           '</nav>' +
           '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
