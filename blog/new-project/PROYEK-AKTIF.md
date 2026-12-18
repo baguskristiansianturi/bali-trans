@@ -355,7 +355,7 @@ Commit sinkronisasi konten dan perbaikan tautan Project Preview: `4fe3f927f992c8
 ### Sudut pandang utama yang harus menjadi inti artikel
 Pantai Kuta tidak perlu dibesar-besarkan keindahan alamnya. Gambarkan pantai sewajarnya dan apa adanya. Daya tarik utama yang perlu dijelaskan adalah **posisi strategis Pantai Kuta di tengah pusat aktivitas wisata**, serta bagaimana pantai ini mudah ditemukan dan dijangkau oleh orang yang sebenarnya datang ke Kuta untuk keperluan lain.
 
-Banyak wisatawan memilih hotel di kawasan Kuta karena dekat dengan pusat belanja, restoran, hiburan, dan fasilitas wisata. Mereka mungkin memesan hotel seperti Hard Rock Hotel atau Mercure, atau berkunjung ke kawasan Beachwalk. Dalam aktivitas itu, mereka dapat menyadari bahwa Pantai Kuta hanya beberapa langkah dari hotel atau pusat kegiatan yang mereka datangi. Kunjungan ke pantai bisa terjadi secara spontan: berjalan sebentar, duduk di pasir, menghabiskan waktu, atau menunggu matahari terbenam. Ceritakan pengalaman sederhana ini tanpa mengubahnya menjadi adegan dramatis atau klaim bahwa semua orang datang dengan tujuan yang sama.
+Banyak wisatawan memilih menginap di kawasan Kuta karena dekat dengan pusat belanja, restoran, hiburan, dan fasilitas wisata. Hard Rock Cafe menjadi contoh landmark/pusat aktivitas yang dikenal di kawasan ini; fokus pembahasan bukan promosi hotel Hard Rock, melainkan bagaimana orang yang beraktivitas di sekitar Hard Rock Cafe dan Beachwalk dapat menemukan Pantai Kuta hanya dengan berjalan sebentar. Hotel ditempatkan sebagai konteks akomodasi di Jalan Pantai Kuta dan diarahkan melalui internal link ke kelompok informasi hotel tersendiri. Kunjungan ke pantai bisa terjadi secara spontan: berjalan sebentar, duduk di pasir, menghabiskan waktu, atau menunggu matahari terbenam. Ceritakan pengalaman sederhana ini tanpa mengubahnya menjadi adegan dramatis atau klaim bahwa semua orang datang dengan tujuan yang sama.
 
 Kuta perlu dibahas sebagai **salah satu pusat/orientasi kawasan wisata**, bukan sebagai titik geografis tengah Bali atau seluruh wilayah Kuta. Gunakan analogi yang tepat: Pasar Ubud menjadi salah satu titik aktivitas dan orientasi yang dikenal di kawasan Ubud; Seminyak, Canggu, dan Nusa Dua juga memiliki pusat aktivitas serta identitas kawasannya masing-masing. Jangan menyebut pusat-pusat ini sebagai titik tengah geografis.
 
@@ -364,7 +364,8 @@ Artikel Pantai Kuta harus membuka pemahaman pembaca tentang rangkaian kawasan pa
 
 Landmark yang dapat membantu pembaca memahami pusat aktivitas Kuta antara lain:
 - Pantai Jerman, sebagai pantai di sisi Kuta yang perlu diperkenalkan dalam konteks pantai-pantai sekitar Kuta.
-- Hard Rock Hotel, Mercure, dan Beachwalk Shopping Center sebagai contoh hotel/pusat kegiatan yang membuat wisatawan berada sangat dekat dengan pantai. Verifikasi nama resmi, lokasi, dan akses sebelum publikasi.
+- Hard Rock Cafe dan Beachwalk Shopping Center sebagai landmark/pusat aktivitas di sekitar Kuta. Jangan menjadikan hotel Hard Rock sebagai fokus utama artikel.
+- Hotel-hotel di Jalan Pantai Kuta dibahas sebagai konteks akomodasi dan menjadi sasaran internal link ke kelompok konten hotel yang akan dibuat terpisah. Nama hotel, alamat, posisi, dan akses menuju pantai harus diverifikasi. Mercure dihapus dari contoh dan tidak perlu disebut.
 - Sekolah selancar/instruktur selancar sebagai bagian dari aktivitas wisata Kuta. Jangan membuat klaim spesifik tentang sekolah tertentu tanpa verifikasi.
 
 ### Strategi internal linking dan rangkaian artikel setelah Pantai Kuta
@@ -387,3 +388,10 @@ Beachwalk Shopping Center dan surfing school adalah landmark/topik pendukung di 
 - Bahas Kuta dalam konteks jaringan kawasan wisata Bali dan hubungan antarpantai, dengan arah geografis yang akurat.
 - Semua nama hotel, pusat belanja, sekolah selancar, pantai, akses, dan klaim jarak harus diverifikasi. Jangan menciptakan jarak langkah/waktu tempuh yang presisi tanpa sumber.
 - Internal link harus membantu pembaca melanjutkan eksplorasi. Jangan memasang tautan mati atau mengarahkan ke artikel yang belum dibuat.
+
+
+### Penegasan fokus landmark dan internal link hotel — 18 Desember 2026
+- Hapus Mercure dari contoh dan pembahasan artikel Pantai Kuta.
+- Gunakan **Hard Rock Cafe**, bukan Hard Rock Hotel, sebagai landmark/pusat aktivitas. Fokusnya adalah aktivitas kawasan dan kedekatan dengan pantai, bukan mengulas atau mempromosikan hotel Hard Rock.
+- **Hotel-hotel di Jalan Pantai Kuta** tetap perlu mendapat internal link tersendiri. Informasi hotel menjadi kelompok konten lanjutan, bukan uraian utama artikel Pantai Kuta.
+- Rencana linking dan daftar konten terkait ditempatkan dalam folder khusus blog/linking-pantai-bali/. Jangan membuat tautan aktif ke halaman yang belum tersedia.
