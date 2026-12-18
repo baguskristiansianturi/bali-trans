@@ -196,7 +196,7 @@
       if (!root.isConnected) return;
       const entries = getPublishedDestinationEntries(master);
       const categories = (master.destination_categories || []).filter(category => category.id !== 'other-review').map(category => ({...category, displayName: categoryLabels[category.id] || category.name}));
-      if (entries.some(entry => (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem'))) categories.push({id:'hidden-gem',name:'Hidden Gem',displayName:'Hidden Gem'});
+      categories.push({id:'hidden-gem',name:'Hidden Gem',displayName:'Hidden Gem'});
       const locations = [...new Map(entries.map(entry => [entry.locationKey, entry])).values()]
         .map(entry => ({
           id: entry.locationKey,
