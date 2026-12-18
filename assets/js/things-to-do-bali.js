@@ -81,8 +81,7 @@
   {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
   {type:'Budaya',title:'Pura, seni & budaya',copy:'Pura, desa adat, museum, dan warisan Bali.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
   {type:'Aktivitas',title:'Alam & lanskap',copy:'Air terjun, danau, sawah, hutan, dan pegunungan.',photo:'water-sports',shape:'td-mosaic-tall'},
-  {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:''},
-  {type:'Kuliner',title:'Tempat kuliner',copy:'Kawasan dan tempat untuk menikmati makanan.',photo:'pasar-seni-kuta',shape:''}
+  {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:''}
  ];
  function mosaicCard(c,kind){
   const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
