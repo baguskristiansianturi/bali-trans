@@ -206,6 +206,12 @@
       "region_id": "south",
       "admin_area_id": "badung",
       "subregion": "Kuta & Tuban",
+      "locality_name": "Kuta",
+      "district_name": "Kecamatan Kuta",
+      "latitude": -8.7207,
+      "longitude": 115.1693,
+      "coordinate_source_url": "https://www.geonames.org/7529288/pantai-kuta.html",
+      "coordinate_checked": "2026-12-18",
       "type": "destination",
       "categories": [
         "surfing",
