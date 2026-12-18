@@ -409,3 +409,33 @@ Pasar Seni Kuta perlu dibahas sebagai bagian dari kehidupan perdagangan dan peng
 **Kebutuhan riset sebelum penulisan:** cari sejarah dan kronologi renovasi/penataan Pasar Seni Kuta; desain dan akses sebelum-sesudah; tujuan resmi proyek; data kunjungan atau okupansi kios bila tersedia; kondisi usaha pedagang; serta pandangan pedagang, pengunjung, dan pengelola. Bedakan pengamatan pengguna dari data yang terukur dan pendapat narasumber. Bila tidak ada data kunjungan, tulis sebagai perubahan pengalaman/persepsi yang diatribusikan secara jelas, bukan klaim bahwa jumlah wisatawan pasti turun akibat renovasi.
 
 Pasar Seni Kuta dicatat sebagai **bagian dari artikel utama Pantai Kuta**, bukan otomatis sebagai artikel antrean terpisah. Hubungkan secara alami dengan pembahasan Hard Rock Cafe, Beachwalk, pusat aktivitas, dan perubahan karakter kawasan; jangan sampai artikel berubah menjadi ulasan teknis bangunan atau tuduhan terhadap pemerintah.
+
+
+## Pengolahan sharing terbaru — Pasar Seni Kuta dan alur artikel (18 Desember 2026)
+
+### Poin penting
+- Pasar Seni Kuta menjadi bagian artikel utama Pantai Kuta, sebagai bagian dari pengalaman wisata, perdagangan, dan pusat aktivitas kawasan.
+- Menurut ingatan/pengamatan pengguna, pasar dahulu terasa tradisional: kios/struktur kayu dan akses lebih terbuka dari berbagai sisi.
+- Setelah penataan menjadi bangunan modern dan terstruktur, pengalaman ruang dirasakan berubah, termasuk akses naik-turun tangga pada bagian tertentu.
+- Pengguna menilai nuansa tradisional dan daya tarik pasar berkurang serta pengunjung tampak lebih sedikit. Ini pengamatan/persepsi, bukan data kunjungan atau bukti sebab-akibat.
+- Penataan mungkin memiliki pertimbangan keteraturan, tata ruang, atau pengelolaan. Tujuan resmi harus ditemukan dari sumber pemerintah/pengelola; jangan menebak motif.
+- Bahas secara berimbang: kemungkinan manfaat penataan dan dampaknya terhadap akses, suasana, pengalaman pengunjung, serta kegiatan pedagang.
+
+### Alur artikel dari awal hingga akhir
+1. **Awal — Kuta sebagai pusat aktivitas wisata:** buka dengan daya tarik Kuta sewajarnya, lalu jelaskan mengapa orang memilih kawasan ini untuk hotel, restoran, belanja, dan hiburan. Hard Rock Cafe dan Beachwalk menjadi landmark aktivitas; Pantai Kuta mudah dicapai dari kawasan tersebut. Verifikasi akses dan jarak sebelum membuat klaim presisi.
+2. **Awal menuju tengah — pantai yang ditemukan secara spontan:** ceritakan kemungkinan wisatawan yang awalnya beraktivitas di Kuta lalu menyempatkan diri berjalan ke pantai, duduk di pasir, atau menunggu senja. Bukan pengalaman universal atau testimoni.
+3. **Tengah — ingatan dan pengalaman langsung:** orang yang dahulu mengenal Bali/Kuta dari televisi, foto, majalah, atau surat kabar sebelum internet seperti sekarang, kemudian akhirnya berkunjung. Jangan mengarang tokoh/kutipan.
+4. **Tengah — Pasar Seni Kuta dan perubahan pengalaman:** bandingkan ingatan tentang kios kayu dan akses terbuka dengan bangunan modern yang dirasakan berbeda. Bahas pertanyaan tentang kerapian, akses, suasana tradisional, daya tarik, dan kegiatan pedagang tanpa langsung menyimpulkan renovasi menyebabkan penurunan pengunjung.
+5. **Tengah — hubungan kawasan:** hubungkan Hard Rock Cafe, Beachwalk, hotel di Jalan Pantai Kuta, kegiatan selancar, serta Pantai Jerman, Legian, Seminyak/Petitenget, dan Canggu. Verifikasi geografi dan akses. Dreamland, Padang Padang, dan Nusa Dua adalah destinasi lain, bukan sambungan jalan kaki dari Kuta.
+6. **Tengah menuju akhir — ruang wisata dan penghidupan:** hadirkan pedagang, pekerja pantai, instruktur selancar, pelaku usaha, dan pengemudi secara autentik dan hormat.
+7. **Akhir — Pantai Kuta Bukan Hanya Milik Wisatawan:** satukan pantai, pusat aktivitas, perubahan ruang, dan orang-orang yang menggunakan serta menghidupi kawasan. Penutup singkat; tidak ada heading “Kesimpulan”.
+
+### Riset wajib Pasar Seni Kuta
+- Telusuri sejarah/kronologi penataan dan dokumentasi kondisi sebelum-sesudah.
+- Temukan tujuan resmi pemerintah/pengelola.
+- Verifikasi perubahan jalur masuk, sirkulasi, tangga, dan aksesibilitas.
+- Cari pandangan pedagang, pengunjung, dan pengelola.
+- Cari data kunjungan, okupansi kios, atau indikator aktivitas ekonomi jika tersedia.
+- Jika tidak ada data, atribusikan sebagai pengamatan/persepsi; jangan klaim jumlah wisatawan turun akibat renovasi.
+
+**Status:** alur dan bahan Pasar Seni sudah diolah ke kerangka dan diterapkan ke Project Preview untuk review. Fakta sejarah, tujuan penataan, akses, dan dampak kunjungan masih perlu diverifikasi. Pasar Seni bukan artikel antrean terpisah. Preview tetap draf, belum disetujui untuk publikasi.
