@@ -221,8 +221,8 @@
  });
  $('#tdDetailShare').addEventListener('click',async()=>{const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;const url=location.href.split('#')[0]+'#td-'+p.id;if(navigator.share){try{await navigator.share({title:p.title,text:p.summary,url});}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Tautan detail disalin.');}catch(e){toast('Bagikan halaman ini melalui menu browser.');}}else toast('Bagikan halaman ini melalui menu browser.');});
  let searchFrame=0;
- search.addEventListener('input',()=>{state.query=search.value.trim();if(searchFrame)return;searchFrame=requestAnimationFrame(()=>{searchFrame=0;render();});});
- $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.query=search.value.trim();render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
+ search.addEventListener('input',()=>{state.activityGroup='';state.query=search.value.trim();if(searchFrame)return;searchFrame=requestAnimationFrame(()=>{searchFrame=0;render();});});
+ $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.activityGroup='';state.query=search.value.trim();render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
  $('#tdCategoryRail').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(!b)return;state.activityGroup=b.dataset.group||'';state.query='';search.value='';render();if(state.activityGroup)$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
  const sticky=$('.td-sticky-search');let frame=false;
