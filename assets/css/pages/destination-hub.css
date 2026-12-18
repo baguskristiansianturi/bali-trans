@@ -243,12 +243,11 @@
  .destination-hub__location-result-count{font-size:11px}
 }
 
-/* The helper temporarily replaces the selected location in the same text position. */
+/* The helper replaces the location label in-place, at exactly the same type size. */
 .destination-hub__location-label{position:relative;display:inline-grid;grid-template-columns:max-content;align-items:center;min-width:0}
-.destination-hub__location-select-value,.destination-hub__location-hint{grid-area:1/1;white-space:nowrap}
-.destination-hub__location-select-value{animation:destinationLocationValue 7s ease-in-out infinite}
-.destination-hub__location-hint{display:block;color:#8294a1;font-size:10px;font-weight:500;line-height:1;opacity:0;transform:translateY(3px);animation:destinationLocationHint 7s ease-in-out infinite;pointer-events:none}
-@keyframes destinationLocationValue{0%,68%{opacity:1}74%,88%{opacity:0}96%,100%{opacity:1}}
-@keyframes destinationLocationHint{0%,68%{opacity:0;transform:translateY(3px)}74%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(-2px)}}
-@media(max-width:600px){.destination-hub__location-hint{font-size:9px}}
+.destination-hub__location-select-value,.destination-hub__location-hint{grid-area:1/1;white-space:nowrap;font:inherit}
+.destination-hub__location-select-value{animation:destinationLocationValue 8s ease-in-out infinite}
+.destination-hub__location-hint{display:block;color:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;opacity:0;transform:translateX(14px);animation:destinationLocationHint 8s ease-in-out infinite;pointer-events:none}
+@keyframes destinationLocationValue{0%,67%{opacity:1;transform:translateX(0)}73%,88%{opacity:0;transform:translateX(-10px)}96%,100%{opacity:1;transform:translateX(0)}}
+@keyframes destinationLocationHint{0%,67%{opacity:0;transform:translateX(14px)}73%,82%{opacity:1;transform:translateX(0)}88%,100%{opacity:0;transform:translateX(-12px)}}
 @media(prefers-reduced-motion:reduce){.destination-hub__location-select-value{animation:none}.destination-hub__location-hint{animation:none;display:none}}
