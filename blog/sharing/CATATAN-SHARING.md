@@ -159,7 +159,7 @@ Pengguna menegaskan bahwa versi Project Preview sebelumnya tidak layak sebagai a
 ### Arahan baru: Kuta sebagai pusat aktivitas wisata dan penghubung cerita pantai Bali (18 Desember 2026)
 Pengguna menegaskan bahwa artikel Pantai Kuta tidak boleh terus-menerus membahas keindahan, pasir, ombak, dan sunset secara berlebihan. Pantai digambarkan sewajarnya. Sudut utama artikel adalah posisi strategis Kuta sebagai pusat/orientasi aktivitas wisata dan kedekatannya dengan pantai.
 
-Banyak orang memilih hotel di kawasan Kuta karena akses ke hotel, restoran, pusat belanja, dan hiburan. Contoh landmark yang disebut dalam sharing: Hard Rock Hotel, Mercure, dan Beachwalk Shopping Center. Dari kawasan hotel/pusat kegiatan itu, pengunjung dapat menemukan Pantai Kuta hanya dengan berjalan sebentar; sebagian mungkin awalnya tidak merencanakan kunjungan pantai, tetapi kemudian menyempatkan diri untuk duduk di pasir atau menunggu sunset. Ini contoh situasi yang dapat diceritakan secara wajar, bukan pengalaman universal atau testimoni yang boleh direka.
+Banyak orang memilih menginap di kawasan Kuta karena dekat dengan restoran, pusat belanja, dan hiburan. Hard Rock Cafe (bukan Hard Rock Hotel) dan Beachwalk Shopping Center menjadi contoh landmark/pusat aktivitas. Fokus artikel bukan promosi hotel. Dari kawasan hotel/pusat kegiatan itu, pengunjung dapat menemukan Pantai Kuta hanya dengan berjalan sebentar; sebagian mungkin awalnya tidak merencanakan kunjungan pantai, tetapi kemudian menyempatkan diri untuk duduk di pasir atau menunggu sunset. Ini contoh situasi yang dapat diceritakan secara wajar, bukan pengalaman universal atau testimoni yang boleh direka.
 
 Gunakan analogi pusat aktivitas kawasan secara tepat: Pasar Ubud dikenal sebagai salah satu titik orientasi/aktivitas Ubud, bukan titik tengah geografis. Seminyak, Canggu, dan Nusa Dua juga memiliki pusat aktivitas dan identitas masing-masing. Kuta perlu ditempatkan dalam konteks seperti itu.
 
@@ -170,7 +170,7 @@ Artikel juga harus membuka peta hubungan kawasan pantai:
 - Kawasan pantai Canggu lebih jauh ke utara.
 Verifikasi arah, batas nama pantai/kawasan, serta akses sebelum menulis seolah seluruh pesisir bisa disusuri tanpa putus di pasir.
 
-Landmark pendukung Kuta: Beachwalk Shopping Center, hotel seperti Hard Rock Hotel dan Mercure, serta aktivitas/sekolah selancar. Verifikasi nama resmi dan lokasi sebelum publikasi.
+Landmark pendukung Kuta: Hard Rock Cafe, Beachwalk Shopping Center, serta aktivitas/sekolah selancar. Hard Rock Cafe jangan tertukar dengan Hard Rock Hotel. Hotel-hotel di Jalan Pantai Kuta menjadi konteks akomodasi dan sasaran internal link ke kelompok konten hotel tersendiri. Mercure tidak digunakan sebagai contoh.
 
 **Rencana internal linking / artikel lanjutan setelah artikel Pantai Kuta:**
 1. Pantai Jerman.
@@ -186,3 +186,10 @@ Dreamland, Padang Padang, dan Nusa Dua ditautkan sebagai alternatif/kawasan pant
 Beachwalk dan surfing school merupakan landmark/topik pendukung dalam artikel Kuta, bukan otomatis artikel tersendiri. Artikel Kuta menjadi hub/pintu masuk rangkaian eksplorasi pantai Bali. Hindari artikel turunan yang mengulang isi atau hanya mengganti nama pantai.
 
 Prinsip gaya: jangan memuji-muji pantai secara berlebihan. Jelaskan posisi strategis, pilihan hotel, pusat kegiatan, kedekatan pantai, pengalaman spontan pengunjung, serta hubungan kawasan secara konkret, alami, dan akurat.
+
+
+### Penegasan fokus landmark dan internal link hotel — 18 Desember 2026
+- Hapus Mercure dari contoh dan pembahasan artikel Pantai Kuta.
+- Gunakan **Hard Rock Cafe**, bukan Hard Rock Hotel, sebagai landmark/pusat aktivitas. Fokusnya adalah aktivitas kawasan dan kedekatan dengan pantai, bukan mengulas atau mempromosikan hotel Hard Rock.
+- **Hotel-hotel di Jalan Pantai Kuta** tetap perlu mendapat internal link tersendiri. Informasi hotel menjadi kelompok konten lanjutan, bukan uraian utama artikel Pantai Kuta.
+- Rencana linking dan daftar konten terkait ditempatkan dalam folder khusus blog/linking-pantai-bali/. Jangan membuat tautan aktif ke halaman yang belum tersedia.
