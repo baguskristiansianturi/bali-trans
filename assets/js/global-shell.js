@@ -6,12 +6,16 @@
   const siteConfig = Object.freeze({ brandName: 'Bali Trans', shortName: 'Bali', whatsappNumber: '628218187917' });
   window.BALI_TRANS_WHATSAPP_NUMBER = siteConfig.whatsappNumber;
   const brandName = siteConfig.brandName;
-  const home = '/bali-trans/index.html';
+  const shellScript = document.querySelector('script[src*="global-shell.js"]');
+  const shellScriptUrl = shellScript ? new URL(shellScript.getAttribute('src'), document.baseURI) : new URL('/assets/js/global-shell.js', window.location.origin);
+  const siteBase = new URL('../../', shellScriptUrl).pathname;
+  const page = function (path) { return siteBase + path; };
+  const home = page('index.html');
   const routes = {
     home,
     destinations: home + '?page=destinations',
     tours: home + '?page=packages',
-    guides: '/bali-trans/blog/',
+    guides: page('blog/'),
     about: home + '?page=about',
     contact: home + '?page=contact',
     confirmation: home + '?page=order-confirmation',
@@ -43,9 +47,9 @@
         '</a>' +
         '<nav class="bt-home-nav" aria-label="Main navigation">' +
           '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="/bali-trans/bali-adventure-activities.html">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="' + page('bali-adventure-activities.html') + '">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
           '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="/bali-trans/sewa-mobil-bali.html">Sewa Mobil</a>' +
+          '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil</a>' +
           '<a href="' + routes.about + '">Tentang Kami</a>' +
           '<a href="' + routes.guides + '">Blog</a>' +
         '</nav>' +
@@ -54,9 +58,9 @@
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
       '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-menu-category-rail" aria-label="Kategori navigasi">' +
-        '<a class="bt-menu-category" href="/bali-trans/booking-form.html"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Form</span></a>' +
+        '<a class="bt-menu-category" href="' + page('booking-form.html') + '"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Form</span></a>' +
         '<a class="bt-menu-category" href="' + routes.contact + '"><i class="fas fa-headset" aria-hidden="true"></i><span>Kontak</span></a>' +
-        '<a class="bt-menu-category" href="/bali-trans/transport-service.html"><i class="fas fa-concierge-bell" aria-hidden="true"></i><span>Layanan</span></a>' +
+        '<a class="bt-menu-category" href="' + page('transport-service.html') + '"><i class="fas fa-concierge-bell" aria-hidden="true"></i><span>Layanan</span></a>' +
         '<a class="bt-menu-category" href="' + routes.confirmation + '"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span>Konfirmasi</span></a>' +
         '<a class="bt-menu-category" href="' + routes.help + '"><i class="far fa-circle-question" aria-hidden="true"></i><span>Bantuan</span></a>' +
       '</nav><div class="bt-menu-shortcuts">' +
@@ -75,7 +79,7 @@
   footer.innerHTML =
     '<div class="bt-footer-inner">' +
       '<section class="bt-footer-identity" aria-label="Tentang Bali Trans">' +
-        '<a class="bt-footer-brand" href="' + routes.about + '" aria-label="Tentang Bali Trans">' +
+        '<a class="bt-footer-brand" href="' + routes.home + '" aria-label="Bali Trans home">' +
           '<span class="bt-footer-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42"><path d="M5 29c8-12 15-16 24-14 5 1 9 5 14 12-8-4-14-4-20 1-6 5-11 6-18 1Z" fill="#0799d4"/><path d="M5 35c8-7 15-9 23-5 5 2 9 2 15-1-7 9-15 12-24 8-5-2-9-2-14-2Z" fill="#0878bd"/><circle cx="29" cy="10" r="5" fill="#28b5e7"/></svg></span>' +
           '<span class="bt-footer-brand-copy"><strong>Bali Trans</strong><small>Your Trusted Travel Partner in Bali</small></span>' +
         '</a>' +
@@ -102,9 +106,9 @@
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
             '<a href="/bali-trans/bali-adventure-activities.html">Tiket Atraksi</a>' +
-            '<a href="/bali-trans/bali-private-day-tour.html">One Day Tour</a>' +
+            '<a href="' + page('bali-private-day-tour.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-            '<a href="/bali-trans/private-transport.html">Private Transport</a>' +
+            '<a href="' + page('private-transport.html') + '">Private Transport</a>' +
             '<a href="/bali-trans/sewa-mobil-bali.html">Sewa Mobil Bali</a>' +
           '</nav>' +
           '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
