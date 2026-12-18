@@ -120,10 +120,10 @@
   const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
   const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
   const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-mosaic-card td-uniform-card" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-uniform-content"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><small>'+rows.length+' '+countLabel+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small></span></button>';
+  return '<button class="td-mosaic-card td-clean-card" type="button" '+attr+'>'+imageMarkup(photo,'td-clean-photo')+'<span class="td-clean-shade"></span><span class="td-clean-title"><strong>'+esc(c.title)+'</strong><small>'+rows.length+' '+countLabel+'</small></span></button>';
  }
  function categorySection(title,description,cards,kind){
-  return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
+  return '<section class="td-home-category"><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
  }
  function homeActivitySection(group,index){
   const rows=group.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean);
