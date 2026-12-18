@@ -122,14 +122,18 @@
   const isHome=!q&&!state.activityGroup;
   grid.classList.remove('td-category-mosaic','td-category-home');
   grid.classList.toggle('td-home-layout',isHome);
-  grid.classList.toggle('td-home-layout',isHome);
   if(isHome){
    heading.querySelector('h2').textContent='Jelajahi kategori aktivitas Bali';
    heading.querySelector('p').textContent='Pilih jenis pengalaman yang ingin kamu temukan selama di Bali.';
    $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
    const popularGroups=activityGroups.slice(0,4),otherGroups=activityGroups.slice(4);
-   grid.innerHTML=homeFeedSection('Kategori populer','Mulai jelajahi pengalaman pilihan dari berbagai kategori.',popularGroups,'popular')+
-    '<section class="td-home-grid-section"><header class="td-home-feed-head"><div><h3>Jelajahi semua kategori</h3><p>Pilihan pengalaman lainnya di Bali.</p></div></header><div class="td-home-grid td-home-category-grid">'+otherGroups.map(g=>'<article class="td-home-category-tile" data-activity-group="'+g.id+'" role="button" tabindex="0" aria-label="Lihat kategori '+esc(g.title)+'">'+imageMarkup(g.photo,'td-home-category-tile-photo')+'<span><strong>'+esc(g.title)+'</strong><small>'+g.ids.length+' pengalaman</small></span></article>').join('')+'</div></section>';
+   const categoryAction=(g,classes,copy)=>'<article class="'+classes+'" data-activity-group="'+g.id+'" role="button" tabindex="0" aria-label="Lihat kategori '+esc(g.title)+'">'+imageMarkup(g.photo,'td-category-variant-photo')+copy+'</article>';
+   const featured=otherGroups[0],visualGroups=otherGroups.slice(1,5),lastGroup=otherGroups[5];
+   const featuredCard=featured?categoryAction(featured,'td-category-featured-card','<span class="td-category-featured-copy"><small PILIHAN KATEGORI</small><strong>'+esc(featured.title)+'</strong><span>'+esc(featured.copy)+'</span><em>'+featured.ids.length+' pengalaman <i class="fa-solid fa-arrow-right"></i></em></span>'):'';
+   const visualCards=visualGroups.map(g=>categoryAction(g,'td-category-visual-card','<span class="td-category-visual-copy"><strong>'+esc(g.title)+'</strong><small>'+g.ids.length+' pengalaman</small></span>')).join('');
+   const lastCard=lastGroup?categoryAction(lastGroup,'td-category-last-card','<span class="td-category-last-copy"><small>JELAJAHI LEBIH LANJUT</small><strong>'+esc(lastGroup.title)+'</strong><span>'+esc(lastGroup.copy)+'</span><em>'+lastGroup.ids.length+' pengalaman <i class="fa-solid fa-arrow-right"></i></em></span>'):'';
+   grid.innerHTML=homeFeedSection('Kategori populer','Mulai dari kategori yang paling banyak dicari.',popularGroups,'popular')+
+    '<section class="td-home-grid-section"><header class="td-home-feed-head"><div><h3>Jelajahi semua kategori</h3><p>Temukan jenis pengalaman lain yang sesuai dengan rencana liburanmu.</p></div></header>'+featuredCard+'<div class="td-category-visual-grid">'+visualCards+'</div>'+lastCard+'</section>';
    syncCategoryRail();return;
   }
   let rows=[];
