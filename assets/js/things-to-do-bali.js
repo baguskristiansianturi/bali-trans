@@ -98,14 +98,15 @@
    'Unique & Special Experiences':'Pengalaman berbeda untuk membuat perjalanan lebih berkesan.',
    'Shopping & Creative Experiences':'Jelajahi kerajinan, belanja lokal, dan kegiatan kreatif.'
   };
-  return {id:'experience-group-'+index,title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id),shape:''};
+  const layouts=['td-mosaic-feature','td-mosaic-horizontal','td-mosaic-tall','td-mosaic-small','td-mosaic-wide','td-mosaic-small','td-mosaic-tall','td-mosaic-small','td-mosaic-horizontal','td-mosaic-small'];
+  return {id:'experience-group-'+index,title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id),shape:layouts[index]||'td-mosaic-small'};
  });
  const activityItems=experienceItems;
  const destinationGroups=[
   {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
   {type:'Budaya',title:'Pura, seni & budaya',copy:'Pura, desa adat, museum, dan warisan Bali.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
-  {type:'Aktivitas',title:'Alam & lanskap',copy:'Air terjun, danau, sawah, hutan, dan pegunungan.',photo:'water-sports',shape:'td-mosaic-tall'},
-  {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:''}
+  {type:'Aktivitas',title:'Alam & lanskap',copy:'Air terjun, danau, sawah, hutan, dan pegunungan.',photo:'water-sports',shape:'td-mosaic-horizontal'},
+  {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:'td-mosaic-small'}
  ];
  function mosaicCard(c,kind){
   const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
@@ -114,10 +115,10 @@
   const samples=rows.slice(0,2).map(p=>esc(p.title)).join(' · ');
   const label=kind==='activity'?'AKTIVITAS & PENGALAMAN':'DESTINASI';
   const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-top"><span class="td-mosaic-label">'+label+'</span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><span class="td-mosaic-examples"><i class="fa-solid fa-compass"></i>'+samples+'</span><em>Jelajahi kategori <i class="fa-solid fa-arrow-right"></i></em></span></button>';
+  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-top"><span class="td-mosaic-label">'+label+'</span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><span class="td-mosaic-examples"><i class="fa-solid fa-compass"></i>'+samples+'</span><em>Jelajahi <i class="fa-solid fa-arrow-right"></i></em></span></button>';
  }
  function categorySection(title,description,cards,kind){
-  return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-rail">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
+  return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
  }
  function homeActivitySection(group,index){
   const rows=group.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean);
@@ -130,17 +131,26 @@
  function render(){
   const q=state.query.toLocaleLowerCase('id');
   const heading=$('#tdResultsHeading');
-  if(!q&&(state.view==='Semua'||state.view==='Aktivitas')&&!state.activityGroup){
-   heading.querySelector('h2').textContent='Temukan hal menarik untuk dilakukan di Bali';
-   heading.querySelector('p').textContent='Pilih pengalaman yang ingin Anda coba. Setiap aktivitas dapat ditemukan di berbagai destinasi di Bali.';
-   $('#tdResultCount').textContent=experienceItems.length+' pengalaman';
-   grid.classList.remove('td-category-mosaic','td-category-home');
-   grid.innerHTML=experienceItems.map(card).join('');
+  if(!q&&!state.activityGroup&&state.view==='Semua'){
+   heading.querySelector('h2').textContent='Jelajahi Bali dengan cara yang kamu suka';
+   heading.querySelector('p').textContent='Pilih kategori pengalaman atau temukan tempat yang ingin kamu kunjungi.';
+   $('#tdResultCount').textContent=experienceItems.length+' pengalaman · '+destinationGroups.length+' kelompok destinasi';
+   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
+   grid.innerHTML=categorySection('Aktivitas & pengalaman','Apa yang ingin kamu lakukan selama di Bali?',activityGroups,'activity')+
+    categorySection('Destinasi & tempat','Temukan tempat untuk menikmati pengalaman tersebut.',['Pantai','Budaya','Aktivitas','Belanja'].map(t=>destinationGroups.find(c=>c.type===t)).filter(Boolean),'destination');
+   return;
+  }
+  if(!q&&!state.activityGroup&&state.view==='Aktivitas'){
+   heading.querySelector('h2').textContent='Aktivitas & pengalaman di Bali';
+   heading.querySelector('p').textContent='Pilih jenis pengalaman untuk melihat aktivitas yang termasuk di dalamnya.';
+   $('#tdResultCount').textContent=experienceItems.length+' pengalaman dalam '+activityGroups.length+' kategori';
+   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
+   grid.innerHTML=categorySection('Pilih kategori pengalaman','Setiap kategori berisi aktivitas yang dapat ditemukan di berbagai kawasan Bali.',activityGroups,'activity');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
-   heading.querySelector('h2').textContent='Temukan destinasi di Bali';
-   heading.querySelector('p').textContent='Kenali tempat yang ingin dikunjungi dan aktivitas yang tersedia di setiap destinasi.';
+   heading.querySelector('h2').textContent='Destinasi & tempat di Bali';
+   heading.querySelector('p').textContent='Pilih jenis tempat untuk menemukan destinasi yang ingin dikunjungi.';
    $('#tdResultCount').textContent=destinationGroups.length+' kategori destinasi';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
    grid.innerHTML=categorySection('Jelajahi berdasarkan jenis tempat','Temukan pantai, tempat budaya, alam, dan kawasan menarik.',destinationGroups,'destination');
