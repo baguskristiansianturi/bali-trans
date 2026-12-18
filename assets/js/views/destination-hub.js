@@ -188,12 +188,15 @@
     const cards = root.querySelector('#destinationHubCards');
     const count = root.querySelector('#destinationHubResultCount');
     const title = root.querySelector('#destinationHubResultsTitle');
-    const params = new URLSearchParams(window.location.search);\n    const searchInput = root.querySelector('#destinationHubSearch');\n    const searchClear = root.querySelector('#destinationHubSearchClear');
+    const params = new URLSearchParams(window.location.search);
+    const searchInput = root.querySelector('#destinationHubSearch');
+    const searchClear = root.querySelector('#destinationHubSearchClear');
 
     getDestinationMaster().then(master => {
       if (!root.isConnected) return;
       const entries = getPublishedDestinationEntries(master);
-      const categories = (master.destination_categories || []).filter(category => category.id !== 'other-review').map(category => ({...category, displayName: categoryLabels[category.id] || category.name}));\n      if (entries.some(entry => (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem'))) categories.push({id:'hidden-gem',name:'Hidden Gem',displayName:'Hidden Gem'});
+      const categories = (master.destination_categories || []).filter(category => category.id !== 'other-review').map(category => ({...category, displayName: categoryLabels[category.id] || category.name}));
+      if (entries.some(entry => (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem'))) categories.push({id:'hidden-gem',name:'Hidden Gem',displayName:'Hidden Gem'});
       const locations = [...new Map(entries.map(entry => [entry.locationKey, entry])).values()]
         .map(entry => ({
           id: entry.locationKey,
@@ -205,7 +208,8 @@
 
       const requestedCategory = initialFilter || params.get('item') || params.get('kategori') || 'all';
       let selectedCategory = categories.some(category => category.id === requestedCategory) ? requestedCategory : 'all';
-      let selectedLocation = locations.some(location => location.id === params.get('lokasi')) ? params.get('lokasi') : 'all';\n      let searchTerm = '';
+      let selectedLocation = locations.some(location => location.id === params.get('lokasi')) ? params.get('lokasi') : 'all';
+      let searchTerm = '';
 
       function categoryCount(categoryId) {
         return entries.filter(entry =>
@@ -294,7 +298,14 @@
 
       paintAll();
 
-      if (searchInput) searchInput.addEventListener('input', () => {\n        searchTerm = searchInput.value.trim().toLowerCase();\n        if (searchClear) searchClear.hidden = !searchInput.value;\n        paintResults();\n      });\n      if (searchClear) searchClear.addEventListener('click', () => { searchInput.value = ''; searchTerm = ''; searchClear.hidden = true; paintResults(); searchInput.focus(); });\n\n      locationTrack.addEventListener('click', event => {
+      if (searchInput) searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value.trim().toLowerCase();
+        if (searchClear) searchClear.hidden = !searchInput.value;
+        paintResults();
+      });
+      if (searchClear) searchClear.addEventListener('click', () => { searchInput.value = ''; searchTerm = ''; searchClear.hidden = true; paintResults(); searchInput.focus(); });
+
+      locationTrack.addEventListener('click', event => {
         const button = event.target.closest('[data-destination-location]');
         if (!button) return;
         selectedLocation = button.getAttribute('data-destination-location');
