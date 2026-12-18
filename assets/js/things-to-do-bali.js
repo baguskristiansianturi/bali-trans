@@ -69,7 +69,8 @@
   const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;
   state.slide=0;
   const info=(p.info||[]).map(([ic,t,body])=>'<article class="td-info-card"><span class="td-info-icon"><i class="fa-solid fa-'+(icons[ic]||'circle-info')+'"></i></span><h3>'+esc(t)+'</h3><p>'+esc(body)+'</p></article>').join('');
-  const gallery=photosFor(p);\n  const dots=Array.from({length:gallery.length},(_,i)=>'<button type="button" data-slide="'+i+'" aria-label="Tampilan '+(i+1)+'" aria-current="'+(i===0)+'"></button>').join('');
+  const gallery=photosFor(p);
+  const dots=Array.from({length:gallery.length},(_,i)=>'<button type="button" data-slide="'+i+'" aria-label="Tampilan '+(i+1)+'" aria-current="'+(i===0)+'"></button>').join('');
   detail.innerHTML='<div class="td-detail-hero">'+imageMarkup(gallery[0],'td-detail-photo').replace('<img ','<img id="tdHeroImage" ')+'<a class="td-photo-credit" id="tdPhotoCredit" href="'+gallery[0].source+'" target="_blank" rel="noopener">Foto: '+esc(gallery[0].credit)+'</a><div class="td-hero-controls"><div class="td-hero-dots">'+dots+'</div><div class="td-hero-arrows"><button type="button" data-prev aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><button type="button" data-next aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div></div></div>'+
   '<header class="td-detail-intro"><p class="td-detail-kicker">'+esc(p.type)+' · Things to Do Bali</p><h1>'+esc(p.title)+'</h1><p>'+esc(p.summary)+'</p><a class="td-detail-location" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.title+' '+p.area)+'" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i>'+esc(p.area)+' · Lihat lokasi</a></header>'+
   '<section class="td-detail-section"><h2>Informasi kunjungan</h2><p>Geser untuk melihat tiket, keterangan, dan catatan penting.</p><div class="td-info-rail">'+info+'</div></section>'+
