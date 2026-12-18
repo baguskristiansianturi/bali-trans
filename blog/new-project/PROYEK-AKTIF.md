@@ -329,3 +329,22 @@ Kerangka bukan daftar topik yang boleh menghilangkan rasa dan aliran cerita. Pro
 - Outline di atas belum disetujui final dan belum menjadi izin untuk menulis seluruh artikel.
 - Project Preview yang telanjur berisi susunan naratif sebelumnya berstatus **provisional / belum diselaraskan dengan outline New Project yang disetujui**. Jangan menganggap isi Preview itu sebagai keputusan editorial.
 - Langkah berikutnya adalah membahas dan menyepakati outline di New Project. Setiap revisi berikutnya pada New Project langsung disinkronkan ke Preview dalam rangkaian perubahan yang sama.
+
+
+## Koreksi naskah Project Preview — 18 Desember 2026
+
+Pengguna menolak versi sebelumnya karena isi halaman terasa seperti catatan teknis/kerangka yang dipanjangkan, bukan artikel yang dinikmati pembaca. Koreksi wajib:
+- Kerangka New Project adalah fondasi editorial, bukan kalimat yang dipindahkan atau diperpanjang menjadi paragraf artikel.
+- Badan artikel harus memakai bahasa naratif yang alami, hangat, enak dibaca, punya alur dan detail yang bermakna; jangan menampilkan fungsi subbagian, instruksi penulis, status bahan, atau penjelasan proses editorial sebagai isi.
+- Pembukaan tetap dimulai dari daya tarik dan karakter Pantai Kuta, lalu kenangan tentang Bali/Kuta yang dahulu dikenal lewat televisi, foto, atau surat kabar, kemudian pengalaman berbeda dan kehidupan di sekitar pantai.
+- Jangan mengarang kisah individu, dialog, testimoni, atau observasi seolah-olah nyata. Jika bahan autentik belum tersedia, jangan menulis kesaksian palsu; kembangkan konteks yang dapat dipertanggungjawabkan dan catat kebutuhan wawancara/observasi di dokumen kerja, bukan di badan artikel.
+- Penutup tetap menggunakan heading **Pantai Kuta Bukan Hanya Milik Wisatawan**.
+
+### Sinkronisasi Preview
+Project Preview telah ditulis ulang memakai struktur DOM LDP master. Versi baru memiliki alur naratif pembaca, bukan salinan tabel outline atau kalimat teknis. Naskah saat ini masih draf kerja (sekitar 1.478 kata teks utama), belum final, belum memenuhi target pengembangan minimal 2.000 kata, dan belum disetujui untuk publikasi. Isi factual tentang karakter pantai, surfing, sunset, dan layanan wisata harus tetap diperiksa terhadap sumber dan diperkaya dengan dokumentasi/cerita autentik sebelum finalisasi.
+
+Sumber awal untuk verifikasi:
+- Dinas Pariwisata Kabupaten Badung, informasi Pantai Kuta: https://sita.badungkab.go.id/destinasi/pantai-kuta-pantai-berpasir-putih-dengan-matahari-terbenam-yang-memukau
+- Indonesia Travel, Pantai Kuta: https://www.indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/pantai-kuta
+
+Commit sinkronisasi Project Preview: `02c4ef9c79df976e57fbdfa7b10e00611794f2e1`.
