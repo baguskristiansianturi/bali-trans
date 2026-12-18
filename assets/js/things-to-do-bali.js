@@ -61,7 +61,7 @@
  function imageMarkup(photo,cls){return '<img class="'+cls+'" src="'+photo.src+'" alt="'+esc(photo.alt)+'" loading="lazy" decoding="async">';}
 
  let savedWishlist=[];try{savedWishlist=JSON.parse(localStorage.getItem('bt-things-wishlist')||'[]');}catch(e){}
- const state={type:'Semua',query:'',stack:[],slide:0,scrollY:0,wishlist:new Set(savedWishlist)};
+ const state={view:'Semua',type:'Semua',activityGroup:'',query:'',stack:[],slide:0,scrollY:0,wishlist:new Set(savedWishlist)};
  const grid=$('#tdResultsGrid'),search=$('#tdSearchInput'),overlay=$('#tdDetailOverlay'),detail=$('#tdDetailContent');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const icons={ticket:'ticket',users:'users',clock:'clock',info:'circle-info',bag:'bag-shopping',wallet:'wallet',map:'map-location-dot',shirt:'shirt',list:'list-check'};
@@ -70,37 +70,73 @@
   const photo=photosFor(p)[0],saved=state.wishlist.has(p.id);
   return '<article class="td-card"><div class="td-card-image td-open-card" role="button" tabindex="0" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(p.type)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><div class="td-card-meta">'+esc(p.area.split(',')[0])+' <span class="dot"></span> Bali</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span></div></div></article>';
 }
- const categoryConfig=[
-  {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, pasir putih, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
-  {type:'Budaya',title:'Budaya & warisan Bali',copy:'Pura, desa adat, museum, dan seni tradisi.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
-  {type:'Aktivitas',title:'Alam & petualangan',copy:'Air terjun, pegunungan, dan pengalaman luar ruang.',photo:'water-sports',shape:'td-mosaic-tall'},
-  {type:'Belanja',title:'Belanja & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:''},
-  {type:'Kuliner',title:'Kuliner Bali',copy:'Rasa lokal, tempat makan, dan pengalaman kuliner.',photo:'pasar-seni-kuta',shape:''},
-  {type:'Relaksasi',title:'Relaksasi & wellness',copy:'Spa, perawatan, dan waktu untuk beristirahat.',photo:'spa-bali',shape:'td-mosaic-wide'}
+ const activityGroups=[
+  {id:'air',title:'Aktivitas air',copy:'Snorkeling, diving, banana boat, dan permainan laut.',photo:'water-sports',ids:['water-sports','banana-boat','snorkeling','diving'],shape:'td-mosaic-feature'},
+  {id:'pantai',title:'Pengalaman pantai',copy:'Berselancar, menikmati sunset, dan kegiatan tepi laut.',photo:'pantai-kuta',ids:['surf-kuta','sunset-kuta','main-pantai'],shape:'td-mosaic-tall'},
+  {id:'budaya',title:'Seni & pertunjukan',copy:'Mengenal seni pertunjukan dan pengalaman budaya.',photo:'pura-uluwatu',ids:['kecak-uluwatu'],shape:''},
+  {id:'kuliner',title:'Pengalaman kuliner',copy:'Menjelajahi rasa dan suasana kuliner lokal.',photo:'pasar-seni-kuta',ids:['kuliner-kuta'],shape:''},
+  {id:'wellness',title:'Relaksasi & wellness',copy:'Spa dan pengalaman merawat diri.',photo:'spa-bali',ids:['spa-bali'],shape:'td-mosaic-wide'}
  ];
- function categoryCard(c,index){
-  const count=items.filter(p=>!p.parent&&p.type===c.type).length;
+ const destinationGroups=[
+  {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
+  {type:'Budaya',title:'Pura, seni & budaya',copy:'Pura, desa adat, museum, dan warisan Bali.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
+  {type:'Aktivitas',title:'Alam & lanskap',copy:'Air terjun, danau, sawah, hutan, dan pegunungan.',photo:'water-sports',shape:'td-mosaic-tall'},
+  {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:''},
+  {type:'Kuliner',title:'Tempat kuliner',copy:'Kawasan dan tempat untuk menikmati makanan.',photo:'pasar-seni-kuta',shape:''}
+ ];
+ function mosaicCard(c,kind){
+  const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
   const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
-  return '<button class="td-mosaic-card '+c.shape+'" type="button" data-category="'+c.type+'" aria-label="Jelajahi '+c.title+'">'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-copy"><small>'+count+' pilihan</small><strong>'+c.title+'</strong><span>'+c.copy+'</span><em>Jelajahi <i class="fa-solid fa-arrow-right"></i></em></span></button>';
+  const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
+  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-copy"><small>'+rows.length+' '+(kind==='activity'?'pengalaman':'destinasi')+'</small><strong>'+c.title+'</strong><span>'+c.copy+'</span><em>Jelajahi <i class="fa-solid fa-arrow-right"></i></em></span></button>';
+ }
+ function categorySection(title,description,cards,kind){
+  return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
  }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
-  const showCategories=state.type==='Semua'&&!q;
   const heading=$('#tdResultsHeading');
-  if(showCategories){
-   heading.querySelector('h2').textContent='Jelajahi berdasarkan kategori';
-   heading.querySelector('p').textContent='Pilih pengalaman yang ingin Anda temukan di Bali.';
-   $('#tdResultCount').textContent='6 kategori untuk dijelajahi';
-   grid.classList.add('td-category-mosaic');
-   grid.innerHTML=categoryConfig.map(categoryCard).join('');
+  if(!q&&state.view==='Semua'){
+   heading.querySelector('h2').textContent='Temukan pengalaman dan tempat di Bali';
+   heading.querySelector('p').textContent='Pilih aktivitas yang ingin dilakukan atau destinasi yang ingin dikunjungi.';
+   $('#tdResultCount').textContent='Aktivitas dan destinasi';
+   grid.classList.remove('td-category-mosaic');
+   grid.classList.add('td-category-home');
+   grid.innerHTML=categorySection('Aktivitas & pengalaman','Hal yang bisa Anda lakukan selama berada di Bali.',activityGroups,'activity')+categorySection('Destinasi untuk dikunjungi','Tempat dan kawasan yang bisa Anda jelajahi.',destinationGroups,'destination');
    return;
   }
-  const rows=items.filter(p=>!p.parent&&(state.type==='Semua'||p.type===state.type)&&(!q||[p.title,p.type,p.area,p.summary].join(' ').toLocaleLowerCase('id').includes(q)));
-  heading.querySelector('h2').textContent=state.type==='Semua'?'Hasil pencarian':'Jelajahi '+(categoryConfig.find(c=>c.type===state.type)?.title||state.type);
-  heading.querySelector('p').textContent=q?'Tempat dan pengalaman yang sesuai dengan pencarian Anda.':'Temukan pilihan dalam kategori ini.';
+  if(!q&&state.view==='Aktivitas'&&!state.activityGroup){
+   heading.querySelector('h2').textContent='Aktivitas & pengalaman';
+   heading.querySelector('p').textContent='Pilih jenis pengalaman yang ingin Anda lakukan di Bali.';
+   $('#tdResultCount').textContent=activityGroups.length+' kategori aktivitas';
+   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
+   grid.innerHTML=categorySection('Pilih aktivitas','Jelajahi kegiatan dan pengalaman wisata.',activityGroups,'activity');
+   return;
+  }
+  if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
+   heading.querySelector('h2').textContent='Destinasi Bali';
+   heading.querySelector('p').textContent='Pilih jenis tempat yang ingin Anda kunjungi.';
+   $('#tdResultCount').textContent=destinationGroups.length+' kategori destinasi';
+   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
+   grid.innerHTML=categorySection('Jelajahi berdasarkan jenis tempat','Temukan pantai, tempat budaya, alam, dan kawasan menarik.',destinationGroups,'destination');
+   return;
+  }
+  let rows=[];
+  if(q){
+   rows=items.filter(p=>[p.title,p.type,p.area,p.summary].join(' ').toLocaleLowerCase('id').includes(q));
+  }else if(state.activityGroup){
+   const group=activityGroups.find(c=>c.id===state.activityGroup);
+   rows=group?group.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):[];
+  }else{
+   rows=items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&(state.type==='Semua'||p.type===state.type));
+  }
+  const selectedActivity=activityGroups.find(c=>c.id===state.activityGroup);
+  const selectedDestination=destinationGroups.find(c=>c.type===state.type);
+  heading.querySelector('h2').textContent=q?'Hasil pencarian':selectedActivity?selectedActivity.title:selectedDestination?selectedDestination.title:'Destinasi Bali';
+  heading.querySelector('p').textContent=q?'Aktivitas dan tempat yang sesuai dengan pencarian Anda.':selectedActivity?'Pilihan aktivitas dan pengalaman dalam kategori ini.':'Tempat yang termasuk dalam kategori destinasi ini.';
   $('#tdResultCount').textContent=rows.length+' pilihan';
-  grid.classList.remove('td-category-mosaic');
-  grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="td-empty"><strong>Belum ada informasi yang cocok.</strong>Coba kata pencarian atau kategori lain.</div>';
+  grid.classList.remove('td-category-mosaic','td-category-home');
+  grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="td-empty"><strong>Belum ada informasi yang cocok.</strong>Coba kategori atau pencarian lain.</div>';
  }
  function activityMarkup(p){return (p.activities||[]).map(([id,title])=>{const child=items.find(x=>x.id===id);return child?'<button class="td-activity-card" type="button" data-open="'+id+'">'+imageMarkup(photosFor(child)[0],'td-activity-photo')+'<strong>'+esc(title)+'</strong><small>Lihat informasi</small></button>':'';}).join('');}
  function renderDetail(){
@@ -139,8 +175,14 @@
  $('#tdDetailShare').addEventListener('click',async()=>{const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;const url=location.href.split('#')[0]+'#td-'+p.id;if(navigator.share){try{await navigator.share({title:p.title,text:p.summary,url});}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Tautan detail disalin.');}catch(e){toast('Bagikan halaman ini melalui menu browser.');}}else toast('Bagikan halaman ini melalui menu browser.');});
  search.addEventListener('input',()=>{state.query=search.value.trim();render();});
  $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.query=search.value.trim();render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
- $$('.td-category').forEach(b=>b.addEventListener('click',()=>{state.type=b.dataset.type;$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
- $$('.td-discover-card[data-area]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.area;state.query=b.dataset.area;state.type='Semua';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.type==='Semua')));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}));
+ $('.td-category').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view||'Semua';state.type='Semua';state.activityGroup='';$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+ grid.addEventListener('click',e=>{
+  const activity=e.target.closest('[data-activity-group]');
+  if(activity){state.view='Aktivitas';state.activityGroup=activity.dataset.activityGroup;state.type='Semua';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const destination=e.target.closest('[data-destination-type]');
+  if(destination){state.view='Destinasi';state.type=destination.dataset.destinationType;state.activityGroup='';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+ $('.td-discover-card[data-area]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.area;state.query=b.dataset.area;state.view='Destinasi';state.type='Semua';state.activityGroup='';$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==='Destinasi')));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
  const sticky=$('.td-sticky-search');let frame=false;
  function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',sticky.getBoundingClientRect().top<=0&&window.scrollY>100);});}
