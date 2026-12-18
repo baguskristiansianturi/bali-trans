@@ -97,7 +97,7 @@
 
         <div class="destination-hub__filter-wrap">
           <section class="destination-hub__filter-section destination-hub__container destination-hub__location-select-section" aria-label="Pilih lokasi destinasi">
-            <div class="destination-hub__location-select-control"><i class="fas fa-map-marker-alt destination-hub__location-pin" aria-hidden="true"></i><div class="destination-hub__location-select-wrap"><span class="destination-hub__location-select-value">Memuat lokasi…</span><i class="fas fa-chevron-down" aria-hidden="true"></i><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Semua lokasi</option></select></div></div>
+            <div class="destination-hub__location-select-control"><i class="fas fa-map-marker-alt destination-hub__location-pin" aria-hidden="true"></i><div class="destination-hub__location-select-wrap"><span class="destination-hub__location-select-value">Memuat lokasi…</span><i class="fas fa-chevron-down" aria-hidden="true"></i><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Seluruh Bali</option></select></div></div><span class="destination-hub__location-result-count" id="destinationHubLocationResultCount">— destinasi</span>
           </section>
 
         </div>
@@ -170,6 +170,7 @@
     if (!root) return;
     const locationSelect = root.querySelector('#destinationHubLocationSelect');
     const locationSelectValue = root.querySelector('.destination-hub__location-select-value');
+    const locationResultCount = root.querySelector('#destinationHubLocationResultCount');
     const categoryTrack = root.querySelector('#destinationHubCategories');
     const cards = root.querySelector('#destinationHubCards');
     const count = root.querySelector('#destinationHubResultCount');
@@ -212,12 +213,14 @@
       }
 
       function paintLocations() {
-        const options = ['<option value="all">Semua lokasi (' + locationCount('all') + ')</option>'];
+        const options = ['<option value="all">Seluruh Bali</option>'];
         locations.forEach(location => options.push('<option value="' + escapeDestinationText(location.id) + '">' + escapeDestinationText(location.label) + ' (' + locationCount(location.id) + ')</option>'));
         locationSelect.innerHTML = options.join('');
         locationSelect.value = selectedLocation;
         const selected = locations.find(location => location.id === selectedLocation);
-        locationSelectValue.textContent = selected ? selected.label : 'Semua lokasi';
+        locationSelectValue.textContent = selected ? selected.label : 'Seluruh Bali';
+        const total = locationCount(selectedLocation);
+        locationResultCount.textContent = total + ' destinasi';
       }
 
       function paintCategories() {
@@ -307,6 +310,7 @@
       if (!root.isConnected) return;
       locationSelect.innerHTML = '<option value="all">Lokasi belum dapat dimuat</option>';
       locationSelectValue.textContent = 'Lokasi belum dapat dimuat';
+      locationResultCount.textContent = '— destinasi';
       categoryTrack.innerHTML = '<span class="destination-hub__filter-loading">Kategori belum dapat dimuat.</span>';
       cards.innerHTML = '<div class="destination-hub__empty"><h3>Koleksi destinasi belum dapat dimuat</h3><p>Silakan muat ulang halaman beberapa saat lagi.</p></div>';
       count.textContent = '— cerita';
