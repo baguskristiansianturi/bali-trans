@@ -135,3 +135,31 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
 @media(prefers-reduced-motion:reduce){.td-page *{scroll-behavior:auto!important;transition:none!important}}
 
 .td-sticky-search.is-compact .td-category-rail,.td-sticky-search.is-compact .td-location-row{display:none!important}.td-sticky-search.is-compact{padding-top:7px;padding-bottom:7px}.td-sticky-search:not(.is-compact) .td-category-rail{display:flex}
+
+/* Holiday mood: warm tropical colors, clear and cheerful without visual noise */
+:root{--td-ink:#18384a;--td-muted:#6d8290;--td-line:#e9e6df;--td-soft:#fff8ed;--td-blue:#168b9a}
+.td-hero{background:linear-gradient(118deg,#fff2df 0%,#fff8eb 48%,#e8f8f4 100%)}
+.td-eyebrow{color:#d66e45;letter-spacing:.09em}
+.td-hero h1{color:#18384a}
+.td-hero-copy{color:#607985}
+.td-search-shell{border-color:#f0dfc9;box-shadow:0 10px 28px rgba(191,123,67,.10)}
+.td-search-submit{background:#ef8157}
+.td-search-submit:hover{background:#dc7049}
+.td-location-button{background:#e9f7f3;color:#187b77}
+.td-category{border-color:#eee5d9;color:#4b6470}
+.td-category i{color:#e18a55}
+.td-category:hover,.td-category[aria-pressed=true]{border-color:#f2c6a9;background:#fff2e8;color:#bd5e3c}
+.td-location-banner{border-color:#f2e5d4;background:linear-gradient(100deg,#fff8ed,#f0faf6)}
+.td-location-pin{background:#ffead9;color:#df7950}
+.td-location-banner button{border-color:#f1d8c4;color:#b75e42}
+.td-filter-button{border-color:#f0e3d4;color:#526b75}
+.td-card{border-color:#eee8df}
+.td-card-meta{color:#b46b4d}
+.td-card-foot a{color:#168b83}
+.td-discover-card{background:#f4e6d6}
+.td-discover-copy strong{text-shadow:0 1px 8px rgba(0,0,0,.2)}
+.td-chip[aria-pressed=true]{border-color:#f2b995;background:#fff1e7;color:#b85e3c}
+.td-filter-apply{border-color:#ef8157;background:#ef8157}
+.td-toast{background:#1c5960}
+.td-sticky-search{box-shadow:0 5px 18px rgba(35,72,75,.07)}
+@media(max-width:767px){.td-hero{background:linear-gradient(145deg,#fff1dc 0%,#fff8ec 55%,#e9f8f3 100%)}.td-mobile-bottom button{border-color:#ef8157;background:#ef8157;box-shadow:0 4px 16px rgba(239,129,87,.22)}}
