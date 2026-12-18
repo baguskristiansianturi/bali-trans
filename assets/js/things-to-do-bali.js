@@ -109,17 +109,17 @@
   return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-top"><span class="td-mosaic-label">'+label+'</span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><span class="td-mosaic-examples"><i class="fa-solid fa-compass"></i>'+samples+'</span><em>Jelajahi kategori <i class="fa-solid fa-arrow-right"></i></em></span></button>';
  }
  function categorySection(title,description,cards,kind){
-  return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
+  return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-rail">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
  }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
   const heading=$('#tdResultsHeading');
-  if(!q&&(state.view==='Semua'||state.view==='Aktivitas')){
-   heading.querySelector('h2').textContent='Aktivitas & pengalaman di Bali';
-   heading.querySelector('p').textContent='Jelajahi 100 ide pengalaman dalam 10 kategori. Setiap aktivitas terhubung dengan kawasan atau destinasi rujukan.';
-   $('#tdResultCount').textContent=activityItems.length+' aktivitas & pengalaman';
-   grid.classList.remove('td-category-mosaic','td-category-home');
-   grid.innerHTML=activityItems.map(card).join('');
+  if(!q&&(state.view==='Semua'||state.view==='Aktivitas')&&!state.activityGroup){
+   heading.querySelector('h2').textContent='Temukan pengalaman di Bali';
+   heading.querySelector('p').textContent='Mulai dari kategori yang paling menarik, lalu pilih pengalaman yang ingin Anda coba.';
+   $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
+   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
+   grid.innerHTML=categorySection('Jelajahi berdasarkan kategori','Pilih kelompok pengalaman untuk menemukan aktivitas yang sesuai dengan rencana liburan Anda.',activityGroups,'activity');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
