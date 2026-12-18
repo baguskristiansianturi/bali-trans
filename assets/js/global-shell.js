@@ -6,7 +6,7 @@
   const siteConfig = Object.freeze({ brandName: 'Bali Trans', shortName: 'Bali', whatsappNumber: '628218187917' });
   window.BALI_TRANS_WHATSAPP_NUMBER = siteConfig.whatsappNumber;
   const brandName = siteConfig.brandName;
-  const home = './index.html';
+  const home = '/bali-trans/index.html';
   const routes = {
     home,
     destinations: home + '?page=destinations',
@@ -43,9 +43,9 @@
         '</a>' +
         '<nav class="bt-home-nav" aria-label="Main navigation">' +
           '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="./bali-adventure-activities.html">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="/bali-trans/bali-adventure-activities.html">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
           '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="./sewa-mobil-bali.html">Sewa Mobil</a>' +
+          '<a href="/bali-trans/sewa-mobil-bali.html">Sewa Mobil</a>' +
           '<a href="' + routes.about + '">Tentang Kami</a>' +
           '<a href="' + routes.guides + '">Blog</a>' +
         '</nav>' +
@@ -54,9 +54,9 @@
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
       '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-menu-category-rail" aria-label="Kategori navigasi">' +
-        '<a class="bt-menu-category" href="./booking-form.html"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Form</span></a>' +
+        '<a class="bt-menu-category" href="/bali-trans/booking-form.html"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Form</span></a>' +
         '<a class="bt-menu-category" href="' + routes.contact + '"><i class="fas fa-headset" aria-hidden="true"></i><span>Kontak</span></a>' +
-        '<a class="bt-menu-category" href="./transport-service.html"><i class="fas fa-concierge-bell" aria-hidden="true"></i><span>Layanan</span></a>' +
+        '<a class="bt-menu-category" href="/bali-trans/transport-service.html"><i class="fas fa-concierge-bell" aria-hidden="true"></i><span>Layanan</span></a>' +
         '<a class="bt-menu-category" href="' + routes.confirmation + '"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span>Konfirmasi</span></a>' +
         '<a class="bt-menu-category" href="' + routes.help + '"><i class="far fa-circle-question" aria-hidden="true"></i><span>Bantuan</span></a>' +
       '</nav><div class="bt-menu-shortcuts">' +
@@ -85,9 +85,9 @@
         '<div class="bt-footer-navigation-left">' +
           '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
             '<a href="' + routes.destinations + '">Destinasi</a>' +
-            '<a href="./bali-adventure-activities.html">Atraksi</a>' +
+            '<a href="/bali-trans/bali-adventure-activities.html">Atraksi</a>' +
             '<a href="' + routes.tours + '">Tour</a>' +
-            '<a href="' + routes.destinations + '">Things to Do Bali</a>' +
+            '<a href="/bali-trans/bali-adventure-activities.html">Things to Do Bali</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
           '</nav>' +
           '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
@@ -101,11 +101,11 @@
         '</div>' +
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-            '<a href="./bali-adventure-activities.html">Tiket Atraksi</a>' +
-            '<a href="./bali-private-day-tour.html">One Day Tour</a>' +
+            '<a href="/bali-trans/bali-adventure-activities.html">Tiket Atraksi</a>' +
+            '<a href="/bali-trans/bali-private-day-tour.html">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-            '<a href="./private-transport.html">Private Transport</a>' +
-            '<a href="./transport-service.html">Car Rental &amp; Motorbike</a>' +
+            '<a href="/bali-trans/private-transport.html">Private Transport</a>' +
+            '<a href="/bali-trans/sewa-mobil-bali.html">Sewa Mobil Bali</a>' +
           '</nav>' +
           '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
         '</div>' +
