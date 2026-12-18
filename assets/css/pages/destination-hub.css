@@ -116,3 +116,35 @@
  .destination-hub__editorial p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.destination-hub__card,.destination-hub__card-image img,.destination-hub__location-card img{transition:none}.destination-hub__spinner{animation:none}}
+
+/* Destination discovery: category tabs first, location tabs second. */
+.destination-hub__search{max-width:650px;margin-top:22px}
+.destination-hub__search-label{display:block;margin-bottom:7px;color:#50697d;font-size:12px;font-weight:600}
+.destination-hub__search-field{display:flex;align-items:center;gap:11px;min-height:48px;border:1px solid #dce5eb;border-radius:6px;background:#fff;padding:0 14px;box-shadow:0 5px 18px rgba(24,55,79,.06)}
+.destination-hub__search-field>i{color:#71899a;font-size:14px}
+.destination-hub__search-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#17344f;font:inherit;font-size:14px}
+.destination-hub__search-field input::placeholder{color:#9aa8b2}
+.destination-hub__search-field button{border:0;background:none;color:#60798b;font-size:22px;cursor:pointer}
+.destination-hub__island-tags{display:none}
+.destination-hub__filter-section--categories{border-top:0}
+.destination-hub__category-track,.destination-hub__location-track{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:2px 0}
+.destination-hub__category-chip{display:inline-flex;min-height:38px;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:0;border-radius:999px;padding:8px 15px;background:#fff}
+.destination-hub__category-chip span{font-size:12px;font-weight:550}
+.destination-hub__category-chip small{display:none}
+.destination-hub__category-chip.is-active{border-color:#315c65;background:#315c65;color:#fff}
+.destination-hub__location-card{display:inline-flex;width:auto;height:auto;min-height:36px;flex:0 0 auto;overflow:visible;border:1px solid #dce5eb;border-radius:999px;background:#fff;color:#526b7c;padding:8px 15px}
+.destination-hub__location-card:after,.destination-hub__location-card img{display:none}
+.destination-hub__location-copy{position:static;display:flex;flex-direction:row;align-items:center;gap:0;color:inherit}
+.destination-hub__location-copy small,.destination-hub__location-copy em{display:none}
+.destination-hub__location-copy strong{font-family:inherit;font-size:12px;font-weight:550}
+.destination-hub__location-card--all{background:#fff}
+.destination-hub__location-card.is-active{outline:0;border-color:#315c65;background:#315c65;color:#fff}
+.destination-hub__filter-heading{margin-bottom:10px}
+@media(max-width:600px){
+ .destination-hub__search{margin-top:17px}
+ .destination-hub__search-field{min-height:45px;padding-inline:12px}
+ .destination-hub__search-field input{font-size:13px}
+ .destination-hub__category-track,.destination-hub__location-track{gap:7px;margin:0;padding:2px 0}
+ .destination-hub__category-chip,.destination-hub__location-card{min-height:35px;padding:7px 12px}
+ .destination-hub__category-chip span,.destination-hub__location-copy strong{font-size:11px}
+}
