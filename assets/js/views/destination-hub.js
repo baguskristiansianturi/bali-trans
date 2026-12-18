@@ -97,8 +97,7 @@
 
         <div class="destination-hub__filter-wrap">
           <section class="destination-hub__filter-section destination-hub__container destination-hub__location-select-section" aria-label="Pilih lokasi destinasi">
-            <label class="destination-hub__location-select-label" for="destinationHubLocationSelect"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span class="destination-hub__location-select-value">Memuat lokasi…</span></label>
-            <div class="destination-hub__location-select-wrap"><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Semua lokasi</option></select><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
+            <div class="destination-hub__location-select-control"><i class="fas fa-map-marker-alt destination-hub__location-pin" aria-hidden="true"></i><div class="destination-hub__location-select-wrap"><span class="destination-hub__location-select-value">Memuat lokasi…</span><i class="fas fa-chevron-down" aria-hidden="true"></i><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Semua lokasi</option></select></div></div>
           </section>
 
         </div>
