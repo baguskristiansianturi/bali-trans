@@ -7,6 +7,27 @@ const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url||'
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});
 try{
+ // Things to Do must render its default catalogue without any search interaction.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text());});
+  await page.goto('http://127.0.0.1:4173/things-to-do-bali.html',{waitUntil:'domcontentloaded'});
+  await page.waitForTimeout(500);
+  const initial=await page.evaluate(()=>({
+   cards:document.querySelectorAll('#tdResultsGrid .td-card').length,
+   gridText:document.querySelector('#tdResultsGrid')?.innerText?.slice(0,180)||'GRID MISSING',
+   gridDisplay:document.querySelector('#tdResultsGrid')?getComputedStyle(document.querySelector('#tdResultsGrid')).display:'MISSING',
+   gridVisibility:document.querySelector('#tdResultsGrid')?getComputedStyle(document.querySelector('#tdResultsGrid')).visibility:'MISSING',
+   firstCardDisplay:document.querySelector('#tdResultsGrid .td-card')?getComputedStyle(document.querySelector('#tdResultsGrid .td-card')).display:'NO CARD',
+   count:document.querySelector('#tdResultCount')?.textContent
+  }));
+  if(initial.cards!==100)throw Error('Things to Do default render expected 100 cards without search; got '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
+  if(initial.gridDisplay==='none'||initial.gridVisibility==='hidden'||initial.firstCardDisplay==='none')throw Error('Things to Do default cards are hidden: '+JSON.stringify(initial));
+  if(errors.length)throw Error('Things to Do browser errors: '+errors.join(' | '));
+  console.log('PASS Things to Do default view renders '+initial.cards+' visible cards without search');
+  await page.close();
+ }
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
