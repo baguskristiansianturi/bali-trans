@@ -196,5 +196,16 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
  const sticky=$('.td-sticky-search');let frame=false;
  function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',sticky.getBoundingClientRect().top<=0&&window.scrollY>100);});}
- window.addEventListener('scroll',updateSticky,{passive:true});window.addEventListener('resize',updateSticky);updateSticky();render();
+ window.addEventListener('scroll',updateSticky,{passive:true});window.addEventListener('resize',updateSticky);updateSticky();
+ try{
+  render();
+  if(!grid.children.length)throw new Error('Katalog tidak menghasilkan kartu');
+ }catch(renderError){
+  console.error('Things to Do render fallback:',renderError);
+  heading.querySelector('h2').textContent='Aktivitas & pengalaman di Bali';
+  heading.querySelector('p').textContent='Jelajahi 100 ide pengalaman dalam 10 kategori.';
+  $('#tdResultCount').textContent=experienceItems.length+' aktivitas & pengalaman';
+  grid.classList.remove('td-category-mosaic','td-category-home');
+  grid.innerHTML=experienceItems.map(p=>'<article class="td-card td-card-fallback" data-open="'+p.id+'"><div class="td-card-body"><div class="td-card-meta">'+esc(p.experienceCategory)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot">'+esc(p.area)+' · Lihat informasi <i class="fa-solid fa-arrow-right"></i></div></div></article>').join('');
+ }
 })();
