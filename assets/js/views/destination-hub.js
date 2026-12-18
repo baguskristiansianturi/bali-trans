@@ -26,7 +26,8 @@
     'national-park': 'Taman Nasional',
     mangrove: 'Mangrove',
     bridge: 'Jembatan',
-    'farm-plantation': 'Perkebunan'
+    'farm-plantation': 'Perkebunan',
+    'hidden-gem': 'Hidden Gem'
   };
 
   function escapeDestinationText(value) {
@@ -90,27 +91,27 @@
             <p class="destination-hub__kicker">JELAJAHI PULAU DEWATA</p>
             <h1>Jelajahi Destinasi Bali</h1>
             <p class="destination-hub__description">Temukan beragam tempat menarik di Bali. Pilih kawasan yang ingin dijelajahi, lalu saring berdasarkan jenis destinasi seperti pantai, gunung, sawah, dan lainnya.</p>
-            <div class="destination-hub__island-tags"><span>#JelajahBali</span><span>#DestinasiBali</span></div>
+            <div class="destination-hub__search"><label class="destination-hub__search-label" for="destinationHubSearch">Cari destinasi di Bali</label><div class="destination-hub__search-field"><i class="fas fa-search" aria-hidden="true"></i><input id="destinationHubSearch" type="search" placeholder="Cari pantai, gunung, tempat tersembunyi…" autocomplete="off"><button type="button" id="destinationHubSearchClear" aria-label="Hapus pencarian" hidden>×</button></div></div>
           </header>
         </div>
 
         <div class="destination-hub__filter-wrap">
           <section class="destination-hub__filter-section destination-hub__container" aria-labelledby="destinationHubLocationTitle">
             <div class="destination-hub__filter-heading">
-              <div><p class="destination-hub__kicker">LANGKAH 1</p><h2 id="destinationHubLocationTitle">Pilih lokasi</h2><p>Temukan cerita berdasarkan kawasan di Bali.</p></div>
+              <div><p class="destination-hub__kicker">JENIS DESTINASI</p><h2 id="destinationHubCategoryTitle">Jelajahi berdasarkan kategori</h2><p>Pantai, gunung, hidden gem, dan ragam tempat lainnya.</p></div>
               <div class="destination-hub__carousel-controls">
                 <button type="button" data-destination-scroll="destinationHubLocations" data-direction="-1" aria-label="Geser lokasi ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                 <button type="button" data-destination-scroll="destinationHubLocations" data-direction="1" aria-label="Geser lokasi ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
-            <div class="destination-hub__location-track" id="destinationHubLocations" aria-label="Carousel lokasi destinasi">
+            <div class="destination-hub__location-track" id="destinationHubLocations" aria-label="Lokasi destinasi">
               <span class="destination-hub__filter-loading">Memuat lokasi…</span>
             </div>
           </section>
 
           <section class="destination-hub__filter-section destination-hub__container destination-hub__filter-section--categories" aria-labelledby="destinationHubCategoryTitle">
             <div class="destination-hub__filter-heading">
-              <div><p class="destination-hub__kicker">LANGKAH 2</p><h2 id="destinationHubCategoryTitle">Pilih jenis destinasi</h2><p>Pantai, gunung, sawah, dan ragam tempat lainnya.</p></div>
+              <div><p class="destination-hub__kicker">LOKASI</p><h2 id="destinationHubLocationTitle">Pilih kawasan</h2><p>Saring destinasi berdasarkan area di Bali.</p></div>
               <div class="destination-hub__carousel-controls">
                 <button type="button" data-destination-scroll="destinationHubCategories" data-direction="-1" aria-label="Geser kategori ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                 <button type="button" data-destination-scroll="destinationHubCategories" data-direction="1" aria-label="Geser kategori ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
@@ -188,12 +189,12 @@
     const cards = root.querySelector('#destinationHubCards');
     const count = root.querySelector('#destinationHubResultCount');
     const title = root.querySelector('#destinationHubResultsTitle');
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);\n    const searchInput = root.querySelector('#destinationHubSearch');\n    const searchClear = root.querySelector('#destinationHubSearchClear');
 
     getDestinationMaster().then(master => {
       if (!root.isConnected) return;
       const entries = getPublishedDestinationEntries(master);
-      const categories = (master.destination_categories || []).filter(category => category.id !== 'other-review');
+      const categories = (master.destination_categories || []).filter(category => category.id !== 'other-review').map(category => ({...category, displayName: categoryLabels[category.id] || category.name}));\n      if (entries.some(entry => (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem'))) categories.push({id:'hidden-gem',name:'Hidden Gem',displayName:'Hidden Gem'});
       const locations = [...new Map(entries.map(entry => [entry.locationKey, entry])).values()]
         .map(entry => ({
           id: entry.locationKey,
@@ -205,19 +206,19 @@
 
       const requestedCategory = initialFilter || params.get('item') || params.get('kategori') || 'all';
       let selectedCategory = categories.some(category => category.id === requestedCategory) ? requestedCategory : 'all';
-      let selectedLocation = locations.some(location => location.id === params.get('lokasi')) ? params.get('lokasi') : 'all';
+      let selectedLocation = locations.some(location => location.id === params.get('lokasi')) ? params.get('lokasi') : 'all';\n      let searchTerm = '';
 
       function categoryCount(categoryId) {
         return entries.filter(entry =>
           (selectedLocation === 'all' || entry.locationKey === selectedLocation) &&
-          (categoryId === 'all' || entry.destination.primary_category_id === categoryId)
+          (categoryId === 'all' || (categoryId === 'hidden-gem' ? (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem') : entry.destination.primary_category_id === categoryId))
         ).length;
       }
 
       function locationCount(locationId) {
         return entries.filter(entry =>
           (locationId === 'all' || entry.locationKey === locationId) &&
-          (selectedCategory === 'all' || entry.destination.primary_category_id === selectedCategory)
+          (selectedCategory === 'all' || (selectedCategory === 'hidden-gem' ? (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem') : entry.destination.primary_category_id === selectedCategory))
         ).length;
       }
 
@@ -248,7 +249,7 @@
           </button>`;
         const categoryButtons = categories.map(category => {
           const selected = selectedCategory === category.id;
-          const label = categoryLabels[category.id] || category.name;
+          const label = category.displayName || categoryLabels[category.id] || category.name;
           return `
             <button type="button" class="destination-hub__category-chip${selected ? ' is-active' : ''}" data-destination-category="${escapeDestinationText(category.id)}" aria-pressed="${selected}">
               <span>${escapeDestinationText(label)}</span><small>${categoryCount(category.id)} cerita</small>
@@ -263,7 +264,7 @@
           (selectedCategory === 'all' || entry.destination.primary_category_id === selectedCategory)
         );
         const selectedCategoryData = categories.find(category => category.id === selectedCategory);
-        const selectedCategoryLabel = selectedCategory === 'all' ? '' : (categoryLabels[selectedCategory] || (selectedCategoryData && selectedCategoryData.name) || '');
+        const selectedCategoryLabel = selectedCategory === 'all' ? '' : (categoryLabels[selectedCategory] || (selectedCategoryData && (selectedCategoryData.displayName || selectedCategoryData.name)) || '');
         const selectedLocationData = locations.find(location => location.id === selectedLocation);
         const selectedLocationLabel = selectedLocationData ? selectedLocationData.label : '';
         const heading = [];
@@ -294,7 +295,7 @@
 
       paintAll();
 
-      locationTrack.addEventListener('click', event => {
+      if (searchInput) searchInput.addEventListener('input', () => {\n        searchTerm = searchInput.value.trim().toLowerCase();\n        if (searchClear) searchClear.hidden = !searchInput.value;\n        paintResults();\n      });\n      if (searchClear) searchClear.addEventListener('click', () => { searchInput.value = ''; searchTerm = ''; searchClear.hidden = true; paintResults(); searchInput.focus(); });\n\n      locationTrack.addEventListener('click', event => {
         const button = event.target.closest('[data-destination-location]');
         if (!button) return;
         selectedLocation = button.getAttribute('data-destination-location');
