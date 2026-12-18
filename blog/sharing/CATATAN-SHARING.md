@@ -154,3 +154,35 @@ Kerangka awal Pantai Kuta kini disusun di New Project sebagai draf untuk dibahas
 
 ### Koreksi pengguna — artikel harus menjadi bacaan, bukan kerangka teknis (18 Desember 2026)
 Pengguna menegaskan bahwa versi Project Preview sebelumnya tidak layak sebagai artikel untuk pembaca karena paragrafnya terasa seperti catatan editorial/teknis yang dipindahkan dari outline. Kerangka harus dikembangkan menjadi cerita yang utuh dan menyenangkan dibaca; jangan memanjangkan label subjudul atau fungsi bagian menjadi paragraf. Pertahankan alur daya tarik Pantai Kuta → kenangan tentang Bali/Kuta yang dikenal melalui media sebelum internet seperti sekarang → pengalaman yang berbeda → kehidupan dan pekerjaan di sekitar pantai. Jangan mengarang kisah, dialog, atau kesaksian individu. Koreksi dan status naskah sudah dipindahkan ke New Project.
+
+
+### Arahan baru: Kuta sebagai pusat aktivitas wisata dan penghubung cerita pantai Bali (18 Desember 2026)
+Pengguna menegaskan bahwa artikel Pantai Kuta tidak boleh terus-menerus membahas keindahan, pasir, ombak, dan sunset secara berlebihan. Pantai digambarkan sewajarnya. Sudut utama artikel adalah posisi strategis Kuta sebagai pusat/orientasi aktivitas wisata dan kedekatannya dengan pantai.
+
+Banyak orang memilih hotel di kawasan Kuta karena akses ke hotel, restoran, pusat belanja, dan hiburan. Contoh landmark yang disebut dalam sharing: Hard Rock Hotel, Mercure, dan Beachwalk Shopping Center. Dari kawasan hotel/pusat kegiatan itu, pengunjung dapat menemukan Pantai Kuta hanya dengan berjalan sebentar; sebagian mungkin awalnya tidak merencanakan kunjungan pantai, tetapi kemudian menyempatkan diri untuk duduk di pasir atau menunggu sunset. Ini contoh situasi yang dapat diceritakan secara wajar, bukan pengalaman universal atau testimoni yang boleh direka.
+
+Gunakan analogi pusat aktivitas kawasan secara tepat: Pasar Ubud dikenal sebagai salah satu titik orientasi/aktivitas Ubud, bukan titik tengah geografis. Seminyak, Canggu, dan Nusa Dua juga memiliki pusat aktivitas dan identitas masing-masing. Kuta perlu ditempatkan dalam konteks seperti itu.
+
+Artikel juga harus membuka peta hubungan kawasan pantai:
+- Pantai Jerman di sisi dekat Kuta.
+- Pantai Legian.
+- Pantai Seminyak/Petitenget.
+- Kawasan pantai Canggu lebih jauh ke utara.
+Verifikasi arah, batas nama pantai/kawasan, serta akses sebelum menulis seolah seluruh pesisir bisa disusuri tanpa putus di pasir.
+
+Landmark pendukung Kuta: Beachwalk Shopping Center, hotel seperti Hard Rock Hotel dan Mercure, serta aktivitas/sekolah selancar. Verifikasi nama resmi dan lokasi sebelum publikasi.
+
+**Rencana internal linking / artikel lanjutan setelah artikel Pantai Kuta:**
+1. Pantai Jerman.
+2. Pantai Legian.
+3. Pantai Seminyak dan Petitenget.
+4. Pantai-pantai Canggu (pilih pantai spesifik setelah riset).
+5. Pantai Dreamland.
+6. Pantai Padang Padang.
+7. Pantai-pantai Nusa Dua.
+
+Dreamland, Padang Padang, dan Nusa Dua ditautkan sebagai alternatif/kawasan pantai lain di Bali, bukan seolah-olah kelanjutan jalan kaki dari Kuta. Artikel-artikel tersebut dibuat setelah artikel Pantai Kuta dan memiliki sudut serta informasi unik. Jangan membuat tautan sebelum halaman terkait tersedia; saat sudah ada, pasang internal link kontekstual.
+
+Beachwalk dan surfing school merupakan landmark/topik pendukung dalam artikel Kuta, bukan otomatis artikel tersendiri. Artikel Kuta menjadi hub/pintu masuk rangkaian eksplorasi pantai Bali. Hindari artikel turunan yang mengulang isi atau hanya mengganti nama pantai.
+
+Prinsip gaya: jangan memuji-muji pantai secara berlebihan. Jelaskan posisi strategis, pilihan hotel, pusat kegiatan, kedekatan pantai, pengalaman spontan pengunjung, serta hubungan kawasan secara konkret, alami, dan akurat.
