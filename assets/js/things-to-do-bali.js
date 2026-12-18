@@ -214,4 +214,14 @@
    grid.innerHTML=experienceItems.map(p=>'<article class="td-card td-card-fallback"><div class="td-card-body"><div class="td-card-meta">'+esc(p.experienceCategory)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot">'+esc(p.area)+' · Lihat informasi</div></div></article>').join('');
   }
  }
+  // Re-check the default catalogue after the page has fully painted.
+  // Some mobile browsers restore/replace page content after deferred scripts run.
+  const ensureDefaultCards=()=>{
+   if(!state.query&&['Semua','Aktivitas'].includes(state.view)&&!grid.querySelector('.td-card')){
+    try{render();}catch(err){console.error('Things to Do initial catalogue retry:',err);}
+   }
+  };
+  requestAnimationFrame(ensureDefaultCards);
+  window.addEventListener('pageshow',ensureDefaultCards);
+
 })();
