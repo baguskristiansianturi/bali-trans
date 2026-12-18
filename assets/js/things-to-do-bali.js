@@ -263,6 +263,19 @@
  function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',window.scrollY>180);});}
  window.addEventListener('scroll',updateSticky,{passive:true});window.addEventListener('resize',updateSticky);updateSticky();
  render();
+ // Photo-led hero carousel.
+ const heroSlides=$('.td-hero-slide'),heroDots=$('.td-hero-pagination span');
+ if(heroSlides.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let heroIndex=0;
+  window.setInterval(()=>{
+   if(document.hidden||overlay.classList.contains('is-open'))return;
+   heroSlides[heroIndex].classList.remove('is-active');
+   heroDots[heroIndex]?.classList.remove('is-active');
+   heroIndex=(heroIndex+1)%heroSlides.length;
+   heroSlides[heroIndex].classList.add('is-active');
+   heroDots[heroIndex]?.classList.add('is-active');
+  },5200);
+ }
  // Editorial rails advance automatically, while yielding to touch, hover and keyboard use.
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion){
