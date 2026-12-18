@@ -347,4 +347,4 @@ Sumber awal untuk verifikasi:
 - Dinas Pariwisata Kabupaten Badung, informasi Pantai Kuta: https://sita.badungkab.go.id/destinasi/pantai-kuta-pantai-berpasir-putih-dengan-matahari-terbenam-yang-memukau
 - Indonesia Travel, Pantai Kuta: https://www.indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/pantai-kuta
 
-Commit sinkronisasi Project Preview: `02c4ef9c79df976e57fbdfa7b10e00611794f2e1`.
+Commit sinkronisasi konten dan perbaikan tautan Project Preview: `4fe3f927f992c886027f0882a829b733ae49cd20`. Tautan WhatsApp berbagi dan kategori terkait sudah disesuaikan; klaim karakter pantai dan layanan diberi rujukan ke Dinas Pariwisata Kabupaten Badung serta Indonesia Travel.
