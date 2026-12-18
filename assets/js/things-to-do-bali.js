@@ -105,8 +105,7 @@
    'Unique & Special Experiences':'Coba pengalaman istimewa yang berbeda.',
    'Shopping & Creative Experiences':'Temukan pasar, kerajinan, dan karya lokal.'
   };
-  const layouts=['td-mosaic-feature','td-mosaic-horizontal','td-mosaic-tall','td-mosaic-small','td-mosaic-wide','td-mosaic-small','td-mosaic-tall','td-mosaic-small','td-mosaic-horizontal','td-mosaic-small'];
-  return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id),shape:layouts[index]||'td-mosaic-small'};
+   return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id)};
  });
  const activityItems=experienceItems;
  const destinationGroups=[
@@ -241,7 +240,8 @@
   if(n!==null){const p=items.find(x=>x.id===state.stack[state.stack.length-1]);const gallery=photosFor(p);state.slide=(state.slide+n+gallery.length)%gallery.length;const photo=gallery[state.slide];const hero=$('#tdHeroImage',detail);hero.src=photo.src;hero.alt=photo.alt;$('#tdPhotoCredit',detail).href=photo.source;$('#tdPhotoCredit',detail).textContent='Foto: '+photo.credit;$$('.td-hero-dots button',detail).forEach((x,i)=>x.setAttribute('aria-current',String(i===state.slide)));}
  });
  $('#tdDetailShare').addEventListener('click',async()=>{const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;const url=location.href.split('#')[0]+'#td-'+p.id;if(navigator.share){try{await navigator.share({title:p.title,text:p.summary,url});}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Tautan detail disalin.');}catch(e){toast('Bagikan halaman ini melalui menu browser.');}}else toast('Bagikan halaman ini melalui menu browser.');});
- search.addEventListener('input',()=>{state.query=search.value.trim();render();});
+ let searchFrame=0;
+ search.addEventListener('input',()=>{state.query=search.value.trim();if(searchFrame)return;searchFrame=requestAnimationFrame(()=>{searchFrame=0;render();});});
  $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.query=search.value.trim();render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
  $$('.td-category').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view||'Semua';state.type='Semua';state.activityGroup='';state.query='';search.value='';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
