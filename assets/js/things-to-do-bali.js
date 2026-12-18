@@ -26,10 +26,12 @@
    .filter(p=>(state.type==='Semua'||p.type===state.type)&&(!q||[p.title,p.type,p.area,p.desc].join(' ').toLocaleLowerCase('id').includes(q)));
   if(state.hasLocation){
    rows.sort((a,b)=>a.distance-b.distance);
-   const nearest=rows.filter(p=>p.distance<=state.radius);
-   if(nearest.length)rows=nearest;
-   else if(!q&&state.type==='Semua'){const fallback=places.map(p=>({...p,distance:km(state.lat,state.lng,p.lat,p.lng)})).sort((a,b)=>a.distance-b.distance);const first=fallback.find(p=>p.distance<=5);rows=first?fallback.filter(p=>p.distance<=Math.min(5,Math.ceil(first.distance))):fallback.slice(0,4);}
-   else rows=rows.filter(p=>p.distance<=5);
+   // Start at 1 km and widen one kilometre at a time until matching content appears,
+   // never exceeding 5 km. This applies to the active search and selected topic.
+   let activeRadius=1;
+   while(activeRadius<5 && !rows.some(p=>p.distance<=activeRadius)) activeRadius++;
+   state.radius=Math.max(state.radius,activeRadius);
+   rows=rows.filter(p=>p.distance<=state.radius);
   }
   count.textContent=state.hasLocation?(rows.length+' informasi dalam radius '+state.radius+' km'):(rows.length+' informasi pilihan di Bali');
   radiusText.textContent=state.hasLocation?'Pencarian bertahap hingga 5 km':'Aktifkan lokasi untuk hasil terdekat';
