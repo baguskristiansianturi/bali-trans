@@ -165,3 +165,34 @@
  .destination-hub__category-track{flex-wrap:nowrap;gap:8px;margin:0;padding:2px 0 8px}
  .destination-hub__category-chip{flex:0 0 auto;min-height:36px;padding:8px 13px}
 }
+
+/* Clean location dropdown and desktop discovery sidebar. */
+.destination-hub__location-select-section{display:flex;align-items:center;justify-content:flex-start;padding-top:15px;padding-bottom:14px}
+.destination-hub__location-select-label{display:flex;align-items:center;gap:9px;min-width:0;color:#24475f;font-size:14px;font-weight:600}
+.destination-hub__location-select-label>i{color:#66869a;font-size:16px}
+.destination-hub__location-select-wrap{position:relative;display:flex;align-items:center;min-width:210px;margin-left:12px}
+.destination-hub__location-select-wrap select{width:100%;min-height:42px;appearance:none;border:1px solid #dce5eb;border-radius:6px;background:#fff;padding:0 38px 0 12px;color:#24445c;font:inherit;font-size:13px;cursor:pointer}
+.destination-hub__location-select-wrap>i{position:absolute;right:13px;pointer-events:none;color:#71899a;font-size:11px}
+.destination-hub__location-track{display:none!important}
+.destination-hub__filter-wrap>.destination-hub__filter-section--categories{border-top:1px solid #e8eef2}
+@media(min-width:901px){
+ .destination-hub__main{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:30px;align-items:start}
+ .destination-hub__results{min-width:0}
+ .destination-hub__category-track{display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow:visible;padding:0}
+ .destination-hub__category-chip{width:100%;min-height:42px;justify-content:flex-start;border-radius:5px;padding:10px 13px}
+ .destination-hub__category-chip span{font-size:13px}
+ .destination-hub__editorial{grid-column:2;margin:45px 0 0}
+}
+@media(max-width:900px){
+ .destination-hub__location-select-section{padding-top:13px;padding-bottom:12px}
+ .destination-hub__location-select-wrap{flex:1;min-width:0;max-width:100%;margin-left:auto}
+ .destination-hub__location-select-wrap select{min-height:40px}
+}
+@media(max-width:600px){
+ .destination-hub__location-select-section{gap:10px;padding-top:12px;padding-bottom:11px}
+ .destination-hub__location-select-label{gap:7px;font-size:12px}
+ .destination-hub__location-select-label>i{font-size:14px}
+ .destination-hub__location-select-wrap{max-width:62%;margin-left:auto}
+ .destination-hub__location-select-wrap select{min-height:38px;padding-left:10px;font-size:12px}
+ .destination-hub__location-select-label .destination-hub__location-select-value{display:none}
+}
