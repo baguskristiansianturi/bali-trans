@@ -62,9 +62,9 @@
         const category = (master.destination_categories || []).find(item => item.id === destination.primary_category_id);
         const region = (master.editorial_regions || []).find(item => item.id === destination.region_id);
         const adminArea = (master.administrative_areas || []).find(item => item.id === destination.admin_area_id);
-        const locationKey = destination.subregion || (adminArea && adminArea.name) || (region && region.name) || 'Bali';
+        const locationKey = destination.locality_name || destination.subregion || (adminArea && adminArea.name) || (region && region.name) || 'Bali';
         const locationLabel = locationKey.split('&')[0].trim();
-        const locationMeta = [adminArea && adminArea.name, region && region.name].filter(Boolean).join(' · ');
+        const locationMeta = [destination.locality_name, destination.district_name, adminArea && adminArea.name].filter(Boolean).filter((value, index, list) => list.indexOf(value) === index).join(', ') || [adminArea && adminArea.name, region && region.name].filter(Boolean).join(' · ');
         return {
           article,
           destination,
@@ -99,6 +99,7 @@
           <section class="destination-hub__filter-section destination-hub__container destination-hub__location-select-section" aria-label="Pilih lokasi destinasi">
             <div class="destination-hub__location-select-control"><i class="fas fa-map-marker-alt destination-hub__location-pin" aria-hidden="true"></i><div class="destination-hub__location-select-wrap"><span class="destination-hub__location-label"><span class="destination-hub__location-select-value">Memuat lokasi…</span><span class="destination-hub__location-hint" aria-hidden="true">Ubah lokasi</span></span><i class="fas fa-chevron-down" aria-hidden="true"></i><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Seluruh Bali</option></select></div></div><span class="destination-hub__location-result-count" id="destinationHubLocationResultCount">— destinasi</span>
           </section>
+          <p class="destination-hub__location-status" id="destinationHubLocationStatus" role="status" aria-live="polite" hidden></p>
 
         </div>
 
@@ -125,6 +126,23 @@
       </div>`;
   }
 
+  function hasDestinationCoordinates(destination) {
+    return Number.isFinite(destination.latitude) && Number.isFinite(destination.longitude) && Math.abs(destination.latitude) <= 90 && Math.abs(destination.longitude) <= 180;
+  }
+
+  function distanceInKilometres(from, to) {
+    const radians = degrees => degrees * Math.PI / 180;
+    const latitudeDelta = radians(to.latitude - from.latitude);
+    const longitudeDelta = radians(to.longitude - from.longitude);
+    const a = Math.sin(latitudeDelta / 2) ** 2 + Math.cos(radians(from.latitude)) * Math.cos(radians(to.latitude)) * Math.sin(longitudeDelta / 2) ** 2;
+    return 6371.0088 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatDistance(kilometres) {
+    if (kilometres < 1) return Math.round(kilometres * 1000) + ' m';
+    return (kilometres >= 100 ? Math.round(kilometres) : kilometres.toFixed(1)) + ' km';
+  }
+
   function renderDestinationCard(entry) {
     const article = entry.article;
     const destination = entry.destination;
@@ -144,7 +162,7 @@
           </div>
         </div>
         <div class="destination-hub__card-copy">
-          <p class="destination-hub__card-location">${escapeDestinationText(entry.locationMeta || 'Bali')}</p>
+          <div class="destination-hub__card-location"><span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>${escapeDestinationText(entry.locationMeta || 'Bali')}</span>${entry.distanceKm == null ? '' : '<span class="destination-hub__card-distance" aria-label="Jarak garis lurus ' + escapeDestinationText(formatDistance(entry.distanceKm)) + '">' + escapeDestinationText(formatDistance(entry.distanceKm)) + '</span>'}</div>
           <h3>${escapeDestinationText(title)}</h3>
           <p class="destination-hub__card-description">${escapeDestinationText(description)}</p>
           <span class="destination-hub__card-link">Baca cerita <span aria-hidden="true">→</span></span>
@@ -171,6 +189,7 @@
     const locationSelect = root.querySelector('#destinationHubLocationSelect');
     const locationSelectValue = root.querySelector('.destination-hub__location-select-value');
     const locationResultCount = root.querySelector('#destinationHubLocationResultCount');
+    const locationStatus = root.querySelector('#destinationHubLocationStatus');
     const categoryTrack = root.querySelector('#destinationHubCategories');
     const cards = root.querySelector('#destinationHubCards');
     const count = root.querySelector('#destinationHubResultCount');
@@ -195,30 +214,34 @@
 
       const requestedCategory = initialFilter || params.get('item') || params.get('kategori') || 'all';
       let selectedCategory = categories.some(category => category.id === requestedCategory) ? requestedCategory : 'all';
-      let selectedLocation = locations.some(location => location.id === params.get('lokasi')) ? params.get('lokasi') : 'all';
+      const requestedLocation = params.get('lokasi');
+      let selectedLocation = requestedLocation === 'near' || locations.some(location => location.id === requestedLocation) ? requestedLocation : 'all';
       let searchTerm = '';
+      let userCoordinates = null;
+      let locationRequestPending = false;
 
       function categoryCount(categoryId) {
         return entries.filter(entry =>
-          (selectedLocation === 'all' || entry.locationKey === selectedLocation) &&
+          (selectedLocation === 'all' || selectedLocation === 'near' || entry.locationKey === selectedLocation) &&
+          (selectedLocation !== 'near' || hasDestinationCoordinates(entry.destination)) &&
           (categoryId === 'all' || (categoryId === 'hidden-gem' ? (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem') : entry.destination.primary_category_id === categoryId))
         ).length;
       }
 
       function locationCount(locationId) {
         return entries.filter(entry =>
-          (locationId === 'all' || entry.locationKey === locationId) &&
+          (locationId === 'all' || (locationId === 'near' ? hasDestinationCoordinates(entry.destination) : entry.locationKey === locationId)) &&
           (selectedCategory === 'all' || (selectedCategory === 'hidden-gem' ? (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem') : entry.destination.primary_category_id === selectedCategory))
         ).length;
       }
 
       function paintLocations() {
-        const options = ['<option value="all">Seluruh Bali</option>'];
+        const options = ['<option value="near">Terdekat (' + locationCount('near') + ')</option>', '<option value="all">Seluruh Bali</option>'];
         locations.forEach(location => options.push('<option value="' + escapeDestinationText(location.id) + '">' + escapeDestinationText(location.label) + ' (' + locationCount(location.id) + ')</option>'));
         locationSelect.innerHTML = options.join('');
         locationSelect.value = selectedLocation;
         const selected = locations.find(location => location.id === selectedLocation);
-        locationSelectValue.textContent = selected ? selected.label : 'Seluruh Bali';
+        locationSelectValue.textContent = selected ? selected.label : (selectedLocation === 'near' ? 'Terdekat' : 'Seluruh Bali');
         const total = locationCount(selectedLocation);
         locationResultCount.textContent = total + ' destinasi';
       }
@@ -241,23 +264,31 @@
       }
 
       function paintResults() {
-        const visible = entries.filter(entry =>
-          (selectedLocation === 'all' || entry.locationKey === selectedLocation) &&
+        let visible = entries.filter(entry =>
+          (selectedLocation === 'all' || selectedLocation === 'near' || entry.locationKey === selectedLocation) &&
           (selectedCategory === 'all' || (selectedCategory === 'hidden-gem' ? (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem') : entry.destination.primary_category_id === selectedCategory)) &&
           (!searchTerm || [entry.article.title, entry.article.snippet, entry.article.description, entry.destination.name, entry.locationLabel, categoryLabels[entry.destination.primary_category_id]].filter(Boolean).join(' ').toLowerCase().includes(searchTerm))
         );
+        visible.forEach(entry => { delete entry.distanceKm; });
+        if (selectedLocation === 'near') {
+          visible = userCoordinates ? visible.filter(entry => hasDestinationCoordinates(entry.destination)).map(entry => ({...entry, distanceKm: distanceInKilometres(userCoordinates, entry.destination)})).sort((a, b) => a.distanceKm - b.distanceKm) : [];
+        }
         const selectedCategoryData = categories.find(category => category.id === selectedCategory);
         const selectedCategoryLabel = selectedCategory === 'all' ? '' : (categoryLabels[selectedCategory] || (selectedCategoryData && (selectedCategoryData.displayName || selectedCategoryData.name)) || '');
         const selectedLocationData = locations.find(location => location.id === selectedLocation);
-        const selectedLocationLabel = selectedLocationData ? selectedLocationData.label : '';
+        const selectedLocationLabel = selectedLocationData ? selectedLocationData.label : (selectedLocation === 'near' ? 'Terdekat' : '');
         const heading = [];
         if (selectedCategoryLabel) heading.push(selectedCategoryLabel);
         if (selectedLocationLabel) heading.push(selectedLocationLabel);
         title.textContent = heading.length ? heading.join(' · ') : 'Semua destinasi Bali';
         count.textContent = visible.length + ' cerita';
-        cards.innerHTML = visible.length
-          ? '<div class="destination-hub__grid">' + visible.map(renderDestinationCard).join('') + '</div>'
-          : renderDestinationEmptyState(selectedCategoryLabel, selectedLocationLabel);
+        if (selectedLocation === 'near' && !userCoordinates && !locationRequestPending) {
+          cards.innerHTML = '<div class="destination-hub__empty"><h3>Lokasi perangkat diperlukan</h3><p>Izinkan akses lokasi untuk menghitung jarak dari posisi Anda ke destinasi yang memiliki koordinat terverifikasi.</p></div>';
+        } else if (selectedLocation === 'near' && !userCoordinates && locationRequestPending) {
+          cards.innerHTML = '<div class="destination-hub__loading"><span class="destination-hub__spinner"></span><p>Mencari lokasi perangkat…</p></div>';
+        } else {
+          cards.innerHTML = visible.length ? '<div class="destination-hub__grid">' + visible.map(renderDestinationCard).join('') + '</div>' : renderDestinationEmptyState(selectedCategoryLabel, selectedLocationLabel);
+        }
       }
 
       function updateAddress() {
@@ -276,7 +307,44 @@
         paintResults();
       }
 
+      function requestNearbyLocation() {
+        if (!navigator.geolocation) {
+          locationStatus.textContent = 'Perangkat atau browser ini tidak menyediakan layanan lokasi.';
+          locationStatus.hidden = false;
+          paintAll();
+          return;
+        }
+        locationRequestPending = true;
+        locationStatus.textContent = 'Meminta izin lokasi dan menghitung jarak…';
+        locationStatus.hidden = false;
+        paintAll();
+        navigator.geolocation.getCurrentPosition(position => {
+          locationRequestPending = false;
+          const accuracy = Number(position.coords.accuracy);
+          if (Number.isFinite(accuracy) && accuracy > 5000) {
+            userCoordinates = null;
+            locationStatus.textContent = 'Lokasi perangkat belum cukup akurat. Aktifkan GPS dengan akurasi tinggi, lalu pilih Terdekat kembali.';
+            locationStatus.hidden = false;
+          } else {
+            userCoordinates = {latitude: position.coords.latitude, longitude: position.coords.longitude};
+            locationStatus.hidden = true;
+          }
+          paintAll();
+        }, error => {
+          locationRequestPending = false;
+          userCoordinates = null;
+          locationStatus.textContent = error && error.code === 1
+            ? 'Izin lokasi belum diberikan. Aktifkan izin lokasi untuk situs ini di pengaturan browser, lalu pilih Terdekat kembali.'
+            : error && error.code === 3
+              ? 'Lokasi perangkat belum merespons. Periksa GPS dan coba pilih Terdekat kembali.'
+              : 'Lokasi perangkat belum dapat ditentukan. Periksa pengaturan lokasi dan coba lagi.';
+          locationStatus.hidden = false;
+          paintAll();
+        }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
+      }
+
       paintAll();
+      if (selectedLocation === 'near') requestNearbyLocation();
 
       if (searchInput) searchInput.addEventListener('input', () => {
         searchTerm = searchInput.value.trim().toLowerCase();
@@ -287,8 +355,12 @@
 
       locationSelect.addEventListener('change', () => {
         selectedLocation = locationSelect.value;
+        userCoordinates = null;
+        locationRequestPending = false;
+        locationStatus.hidden = true;
         paintAll();
         updateAddress();
+        if (selectedLocation === 'near') requestNearbyLocation();
       });
 
       categoryTrack.addEventListener('click', event => {
@@ -311,6 +383,7 @@
       locationSelect.innerHTML = '<option value="all">Lokasi belum dapat dimuat</option>';
       locationSelectValue.textContent = 'Lokasi belum dapat dimuat';
       locationResultCount.textContent = '— destinasi';
+      if (locationStatus) locationStatus.hidden = true;
       categoryTrack.innerHTML = '<span class="destination-hub__filter-loading">Kategori belum dapat dimuat.</span>';
       cards.innerHTML = '<div class="destination-hub__empty"><h3>Koleksi destinasi belum dapat dimuat</h3><p>Silakan muat ulang halaman beberapa saat lagi.</p></div>';
       count.textContent = '— cerita';
