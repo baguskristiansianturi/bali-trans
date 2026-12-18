@@ -14,7 +14,7 @@
   {id:'jimbaran-food',title:'Kuliner Jimbaran',type:'Kuliner',area:'Jimbaran',lat:-8.7829,lng:115.1651,desc:'Mengenal kawasan kuliner pesisir dan hidangan laut Jimbaran.',img:'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=78'},
   {id:'ubud-market',title:'Pasar Seni Ubud',type:'Tempat Belanja',area:'Ubud',lat:-8.5069,lng:115.2625,desc:'Mengenal pasar seni dan kerajinan yang menjadi bagian dari kehidupan Ubud.',img:'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=78'}
  ];
- const state={lat:null,lng:null,accuracy:null,locationName:'Lokasi belum diaktifkan',radius:1,type:'Semua',query:'',hasLocation:false};
+ const state={lat:null,lng:null,accuracy:null,locationName:'Lokasi belum diaktifkan',radius:1,autoRadius:true,type:'Semua',query:'',hasLocation:false};
  const search=$('#tdSearchInput'),grid=$('#tdResultsGrid'),count=$('#tdResultCount'),loc=$('#tdLocationStatus'),radiusText=$('#tdRadiusText'),modal=$('#tdFilterModal');
  const km=(a,b,c,d)=>{const R=6371,rad=x=>x*Math.PI/180;const x=rad(c-a),y=rad(d-b);const h=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,7 +30,7 @@
    // never exceeding 5 km. This applies to the active search and selected topic.
    let activeRadius=1;
    while(activeRadius<5 && !rows.some(p=>p.distance<=activeRadius)) activeRadius++;
-   state.radius=Math.max(state.radius,activeRadius);
+   if(state.autoRadius) state.radius=activeRadius;
    rows=rows.filter(p=>p.distance<=state.radius);
   }
   count.textContent=state.hasLocation?(rows.length+' informasi dalam radius '+state.radius+' km'):(rows.length+' informasi pilihan di Bali');
@@ -66,9 +66,9 @@
  $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.query=search.value;render();document.querySelector('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
  $$('.td-category').forEach(b=>b.addEventListener('click',()=>{const type=b.dataset.type;state.type=type;$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$$('.td-chip[data-filter-type]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filterType===type)));render();}));
  $$('.td-chip[data-filter-type]').forEach(b=>b.addEventListener('click',()=>{$$('.td-chip[data-filter-type]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));state.type=b.dataset.filterType;}));
- $$('.td-chip[data-radius]').forEach(b=>b.addEventListener('click',()=>{$$('.td-chip[data-radius]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));state.radius=Number(b.dataset.radius);}));
+ $$('.td-chip[data-radius]').forEach(b=>b.addEventListener('click',()=>{$$('.td-chip[data-radius]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));state.radius=Number(b.dataset.radius);state.autoRadius=false;}));
  $('#tdFilterApply').addEventListener('click',()=>{render();closeFilter();});
- $('#tdFilterReset').addEventListener('click',()=>{$$('.td-chip[data-filter-type],.td-chip[data-radius]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filterType==='Semua'||x.dataset.radius==='1')));state.type='Semua';state.radius=1;render();});
+ $('#tdFilterReset').addEventListener('click',()=>{$$('.td-chip[data-filter-type],.td-chip[data-radius]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filterType==='Semua'||x.dataset.radius==='1')));state.type='Semua';state.radius=1;state.autoRadius=true;render();});
  grid.addEventListener('click',e=>{const a=e.target.closest('[data-place]');if(a){e.preventDefault();const p=places.find(x=>x.id===a.dataset.place);toast('Panduan '+p.title+' akan dibuka saat halaman detail konten tersedia.');}});
  render();
  // Do not request geolocation on page load. Ask only after a clear user action.
