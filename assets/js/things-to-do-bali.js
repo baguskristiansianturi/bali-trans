@@ -51,7 +51,8 @@
  };
  function photosFor(p){return photoSets[p.id]||(p.parent?photosFor(items.find(x=>x.id===p.parent)||{}):photoSets['pantai-kuta']);}
  function imageMarkup(photo,cls){return '<img class="'+cls+'" src="'+photo.src+'" alt="'+esc(photo.alt)+'" loading="lazy" decoding="async">';}
-\n const state={type:'Semua',query:'',stack:[],slide:0,scrollY:0};
+
+ const state={type:'Semua',query:'',stack:[],slide:0,scrollY:0};
  const grid=$('#tdResultsGrid'),search=$('#tdSearchInput'),overlay=$('#tdDetailOverlay'),detail=$('#tdDetailContent');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const icons={ticket:'ticket',users:'users',clock:'clock',info:'circle-info',bag:'bag-shopping',wallet:'wallet',map:'map-location-dot',shirt:'shirt',list:'list-check'};
