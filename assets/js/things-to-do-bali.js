@@ -153,6 +153,7 @@
   const isHome=!q&&!state.activityGroup;
   grid.classList.remove('td-category-mosaic','td-category-home');
   grid.classList.toggle('td-home-layout',isHome);
+  grid.classList.toggle('td-home-layout',isHome);
   if(isHome){
    heading.querySelector('h2').textContent='Aktivitas dan pengalaman di Bali';
    heading.querySelector('p').textContent='Temukan hal menarik yang bisa kamu lakukan, dari petualangan hingga pengalaman santai.';
