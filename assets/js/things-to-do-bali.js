@@ -145,29 +145,38 @@
    rail.innerHTML='<button class="td-category" type="button" data-group="" aria-pressed="'+(!current)+'"><i class="fa-solid fa-compass"></i> Semua pengalaman</button>'+
     activityGroups.map(g=>'<button class="td-category" type="button" data-group="'+g.id+'" aria-pressed="'+(current===g.id)+'">'+esc(g.title)+'</button>').join('');
   }
-  function render(){
-   const q=state.query.toLocaleLowerCase('id'),heading=$('#tdResultsHeading');
-   const isHome=!q&&!state.activityGroup;
-   grid.classList.remove('td-category-mosaic');
-   if(isHome){
-    heading.querySelector('h2').textContent='Temukan hal yang bisa kamu lakukan di Bali';
-    heading.querySelector('p').textContent='Jelajahi beragam pengalaman berdasarkan kategori, lalu pilih aktivitas yang paling menarik untukmu.';
-    $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
-    grid.classList.add('td-category-home');
-    grid.innerHTML=categorySection('Jelajahi kategori pengalaman','Temukan jenis aktivitas yang ingin kamu coba selama di Bali.',activityGroups,'activity');
-    syncCategoryRail();return;
-   }
-   let rows=[];
-   if(q)rows=experienceItems.filter(p=>[p.title,p.experienceCategory,p.area,p.summary].join(' ').toLocaleLowerCase('id').includes(q));
-   else{const group=activityGroups.find(c=>c.id===state.activityGroup);rows=group?group.ids.map(id=>experienceItems.find(p=>p.id===id)).filter(Boolean):[];}
-   const selected=activityGroups.find(c=>c.id===state.activityGroup);
-   heading.querySelector('h2').textContent=q?'Hasil pencarian aktivitas':selected?selected.title:'Aktivitas & pengalaman di Bali';
-   heading.querySelector('p').textContent=q?'Aktivitas dan pengalaman yang sesuai dengan kata pencarianmu.':'Pilih pengalaman yang ingin kamu coba dan buka kartu untuk melihat detailnya.';
-   $('#tdResultCount').textContent=rows.length+' aktivitas dan pengalaman';
-   grid.classList.remove('td-category-home');
-   grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="td-empty"><strong>Belum ada aktivitas yang cocok.</strong>Coba kata pencarian atau kategori lainnya.</div>';
-   syncCategoryRail();
+ function homeActivityList(rows){
+  return '<section class="td-home-list-section"><header class="td-home-feed-head"><div><h3>Jelajahi aktivitas lainnya</h3><p>Temukan lebih banyak hal menarik untuk dilakukan selama di Bali.</p></div></header><div class="td-home-list">'+rows.map(p=>'<article class="td-home-list-card" data-open="'+p.id+'" role="button" tabindex="0"><img src="'+photosFor(p)[0].src+'" alt="'+esc(p.title)+' di Bali" loading="lazy" decoding="async"><span class="td-home-list-copy"><small>'+esc(p.experienceCategory)+'</small><strong>'+esc(p.title)+'</strong><span>'+esc(p.summary)+'</span><em>'+esc(p.area)+' <i class="fa-solid fa-arrow-right"></i></em></span></article>').join('')+'</div></section>';
+ }
+ function render(){
+  const q=state.query.toLocaleLowerCase('id'),heading=$('#tdResultsHeading');
+  const isHome=!q&&!state.activityGroup;
+  grid.classList.remove('td-category-mosaic','td-category-home');
+  if(isHome){
+   heading.querySelector('h2').textContent='Aktivitas dan pengalaman di Bali';
+   heading.querySelector('p').textContent='Temukan hal menarik yang bisa kamu lakukan, dari petualangan hingga pengalaman santai.';
+   $('#tdResultCount').textContent=experienceItems.length+' pengalaman untuk dijelajahi';
+   const popularTerms=['Belajar surfing','ATV riding','Rafting menyusuri sungai','Snorkeling','Mengamati dolphin di laut','Menonton Tari Kecak','Menikmati sunset','Spa tradisional'];
+   const popular=popularTerms.map(t=>experienceItems.find(p=>p.title.toLocaleLowerCase('id')===t.toLocaleLowerCase('id'))).filter(Boolean);
+   const popularRows=popular.length?popular:experienceItems.slice(0,8);
+   const firstGrid=experienceItems.slice(0,6);
+   const used=new Set([...firstGrid.map(p=>p.id),...popularRows.map(p=>p.id)]);
+   const remaining=experienceItems.filter(p=>!used.has(p.id));
+   grid.innerHTML=homeFeedSection('Terpopuler','Pengalaman pilihan yang paling menarik untuk mulai dijelajahi.',popularRows,'popular')+
+    '<section class="td-home-grid-section"><header class="td-home-feed-head"><div><h3>Pilihan aktivitas</h3><p>Mulai dari beberapa pengalaman seru di Bali.</p></div></header><div class="td-home-grid">'+firstGrid.map(card).join('')+'</div></section>'+
+    homeActivityList(remaining);
+   syncCategoryRail();return;
   }
+  let rows=[];
+  if(q)rows=experienceItems.filter(p=>[p.title,p.experienceCategory,p.area,p.summary].join(' ').toLocaleLowerCase('id').includes(q));
+  else{const group=activityGroups.find(c=>c.id===state.activityGroup);rows=group?group.ids.map(id=>experienceItems.find(p=>p.id===id)).filter(Boolean):[];}
+  const selected=activityGroups.find(c=>c.id===state.activityGroup);
+  heading.querySelector('h2').textContent=q?'Hasil pencarian aktivitas':selected?selected.title:'Aktivitas & pengalaman di Bali';
+  heading.querySelector('p').textContent=q?'Aktivitas dan pengalaman yang sesuai dengan kata pencarianmu.':'Pilih pengalaman yang ingin kamu coba dan buka kartu untuk melihat detailnya.';
+  $('#tdResultCount').textContent=rows.length+' aktivitas dan pengalaman';
+  grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="td-empty"><strong>Belum ada aktivitas yang cocok.</strong>Coba kata pencarian atau kategori lainnya.</div>';
+  syncCategoryRail();
+ }
   function activityMarkup(p){return (p.activities||[]).map(([id,title])=>{const child=items.find(x=>x.id===id);return child?'<button class="td-activity-card" type="button" data-open="'+id+'">'+imageMarkup(photosFor(child)[0],'td-activity-photo')+'<strong>'+esc(title)+'</strong><small>Lihat informasi</small></button>':'';}).join('');}
  function renderDetail(){
   const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;
