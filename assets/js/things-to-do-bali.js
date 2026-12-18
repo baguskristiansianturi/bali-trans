@@ -44,9 +44,7 @@
   $('#tdLocationTitle').textContent='Menampilkan informasi di sekitar Anda';
   $('#tdLocationDescription').textContent='Mulai dari 1 km. Jika belum cukup, pencarian diperluas bertahap hingga 5 km.';
   render();
-  const first=places.map(p=>({...p,d:km(state.lat,state.lng,p.lat,p.lng)})).sort((a,b)=>a.d-b.d)[0];
-  if(first&&first.d>1){state.radius=Math.min(5,Math.ceil(first.d));render();toast('Belum ada konten dalam 1 km. Jangkauan diperluas hingga '+state.radius+' km.');}
-  else toast('Lokasi berhasil ditemukan. Menampilkan informasi terdekat.');
+  toast(state.radius>1?'Belum ada konten pada jarak 1 km. Jangkauan diperluas bertahap hingga '+state.radius+' km.':'Lokasi ditemukan. Menampilkan informasi dalam 1 km terdekat.');
  }
  function locate(){
   if(!navigator.geolocation){toast('Browser ini belum mendukung deteksi lokasi. Silakan pilih kawasan secara manual.');return;}
@@ -71,5 +69,9 @@
  $('#tdFilterReset').addEventListener('click',()=>{$$('.td-chip[data-filter-type],.td-chip[data-radius]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filterType==='Semua'||x.dataset.radius==='1')));state.type='Semua';state.radius=1;state.autoRadius=true;render();});
  grid.addEventListener('click',e=>{const a=e.target.closest('[data-place]');if(a){e.preventDefault();const p=places.find(x=>x.id===a.dataset.place);toast('Panduan '+p.title+' akan dibuka saat halaman detail konten tersedia.');}});
  render();
+ const stickyBar=$('.td-sticky-search');
+ const updateSticky=()=>stickyBar.classList.toggle('is-compact',stickyBar.getBoundingClientRect().top<=59);
+ window.addEventListener('scroll',updateSticky,{passive:true});
+ updateSticky();
  // Do not request geolocation on page load. Ask only after a clear user action.
 })();
