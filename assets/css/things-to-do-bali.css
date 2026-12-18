@@ -1,7 +1,5 @@
 /* Things to Do Bali — responsive discovery experience */
 :root{--td-ink:#17324b;--td-muted:#66798b;--td-line:#e5ebef;--td-soft:#f5f8fa;--td-blue:#087eaa;--td-radius:16px}
-.td-page .bt-site-header.bt-home-site-header{position:sticky!important;top:0!important;z-index:1000!important;transition:transform .24s ease!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;border-bottom:1px solid #e8eef2!important}
-.td-page .bt-site-header.bt-home-site-header.td-header-replaced{transform:translateY(-110%)!important;pointer-events:none!important}
 body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .td-page *{box-sizing:border-box}
 .td-wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
@@ -83,7 +81,7 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
 .td-mobile-bottom{display:none}
 .td-toast{position:fixed;z-index:2500;right:16px;bottom:20px;max-width:min(360px,calc(100vw - 32px));padding:12px 15px;border-radius:12px;background:#173b58;color:#fff;box-shadow:0 8px 24px #102b4030;font-size:12px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
 .td-toast.is-visible{opacity:1;transform:translateY(0)}
-@media(min-width:768px){.td-sticky-search{position:sticky;top:0;z-index:1001;padding:10px 0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #edf1f3} .td-sticky-search .td-search-shell{width:min(100%,920px);margin:auto;box-shadow:0 3px 14px #17324b08}.td-sticky-search .td-search-input{height:38px}.td-sticky-search .td-search-submit{height:38px}}
+@media(min-width:768px){.td-sticky-search{position:sticky;top:0!important;z-index:1001;padding:10px 0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #edf1f3} .td-sticky-search .td-search-shell{width:min(100%,920px);margin:auto;box-shadow:0 3px 14px #17324b08}.td-sticky-search .td-search-input{height:38px}.td-sticky-search .td-search-submit{height:38px}}
 @media(max-width:767px){
  .td-wrap{width:calc(100% - 28px)}
  .td-hero{padding:29px 0 18px}
