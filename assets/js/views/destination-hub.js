@@ -96,29 +96,28 @@
         </div>
 
         <div class="destination-hub__filter-wrap">
-          <section class="destination-hub__filter-section destination-hub__container" aria-labelledby="destinationHubLocationTitle">
-            <div class="destination-hub__filter-heading">
-              <div><p class="destination-hub__kicker">JENIS DESTINASI</p><h2 id="destinationHubCategoryTitle">Jelajahi berdasarkan kategori</h2><p>Pantai, gunung, hidden gem, dan ragam tempat lainnya.</p></div>
-              <div class="destination-hub__carousel-controls">
-                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="-1" aria-label="Geser lokasi ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="1" aria-label="Geser lokasi ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-              </div>
-            </div>
-            <div class="destination-hub__location-track" id="destinationHubLocations" aria-label="Lokasi destinasi">
-              <span class="destination-hub__filter-loading">Memuat lokasi…</span>
-            </div>
-          </section>
-
           <section class="destination-hub__filter-section destination-hub__container destination-hub__filter-section--categories" aria-labelledby="destinationHubCategoryTitle">
             <div class="destination-hub__filter-heading">
-              <div><p class="destination-hub__kicker">LOKASI</p><h2 id="destinationHubLocationTitle">Pilih kawasan</h2><p>Saring destinasi berdasarkan area di Bali.</p></div>
+              <div><p class="destination-hub__kicker">JENIS DESTINASI</p><h2 id="destinationHubCategoryTitle">Jelajahi berdasarkan kategori</h2><p>Pantai, gunung, hidden gem, dan ragam tempat lainnya.</p></div>
               <div class="destination-hub__carousel-controls">
                 <button type="button" data-destination-scroll="destinationHubCategories" data-direction="-1" aria-label="Geser kategori ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                 <button type="button" data-destination-scroll="destinationHubCategories" data-direction="1" aria-label="Geser kategori ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
-            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Carousel kategori destinasi">
+            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Kategori destinasi">
               <span class="destination-hub__filter-loading">Memuat kategori…</span>
+            </nav>
+          </section>
+          <section class="destination-hub__filter-section destination-hub__container" aria-labelledby="destinationHubLocationTitle">
+            <div class="destination-hub__filter-heading">
+              <div><p class="destination-hub__kicker">LOKASI</p><h2 id="destinationHubLocationTitle">Pilih kawasan</h2><p>Saring destinasi berdasarkan area di Bali.</p></div>
+              <div class="destination-hub__carousel-controls">
+                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="-1" aria-label="Geser lokasi ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="1" aria-label="Geser lokasi ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <nav class="destination-hub__location-track" id="destinationHubLocations" aria-label="Lokasi destinasi">
+              <span class="destination-hub__filter-loading">Memuat lokasi…</span>
             </nav>
           </section>
         </div>
