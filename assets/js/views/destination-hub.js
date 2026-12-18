@@ -97,7 +97,7 @@
 
         <div class="destination-hub__filter-wrap">
           <section class="destination-hub__filter-section destination-hub__container destination-hub__location-select-section" aria-label="Pilih lokasi destinasi">
-            <div class="destination-hub__location-select-control"><i class="fas fa-map-marker-alt destination-hub__location-pin" aria-hidden="true"></i><div class="destination-hub__location-select-wrap"><span class="destination-hub__location-select-value">Memuat lokasi…</span><i class="fas fa-chevron-down" aria-hidden="true"></i><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Seluruh Bali</option></select></div></div><span class="destination-hub__location-result-count" id="destinationHubLocationResultCount">— destinasi</span>
+            <div class="destination-hub__location-select-control"><i class="fas fa-map-marker-alt destination-hub__location-pin" aria-hidden="true"></i><div class="destination-hub__location-select-wrap"><span class="destination-hub__location-select-value">Memuat lokasi…</span><span class="destination-hub__location-hint" aria-hidden="true">Ubah lokasi</span><i class="fas fa-chevron-down" aria-hidden="true"></i><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Seluruh Bali</option></select></div></div><span class="destination-hub__location-result-count" id="destinationHubLocationResultCount">— destinasi</span>
           </section>
 
         </div>
