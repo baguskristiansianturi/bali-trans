@@ -317,3 +317,17 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
  .td-mosaic-copy small{font-size:9px}
  .td-mosaic-copy em{font-size:9px}
 }
+
+
+/* Keep Things to Do activities and destination discovery as two distinct levels */
+.td-results-grid.td-category-home{display:flex;flex-direction:column;gap:28px}
+.td-home-category>header{margin:0 0 13px}
+.td-home-category>header h3{margin:0;color:#18384a;font-size:17px;line-height:1.3;font-weight:650}
+.td-home-category>header p{margin:4px 0 0;color:#71838b;font-size:11px;line-height:1.5}
+.td-home-category .td-mosaic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:178px;gap:12px}
+@media(max-width:767px){
+ .td-results-grid.td-category-home{gap:23px}
+ .td-home-category>header{margin-bottom:10px}
+ .td-home-category>header h3{font-size:15px}
+ .td-home-category .td-mosaic-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:137px;gap:9px}
+}
