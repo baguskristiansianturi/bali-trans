@@ -83,6 +83,7 @@
   {id:'wellness',title:'Relaksasi & wellness',copy:'Spa dan pengalaman merawat diri.',photo:'spa-bali',ids:['spa-bali'],shape:'td-mosaic-wide'},
   {id:'alam',title:'Jelajah alam & satwa',copy:'Temukan pengalaman alam yang menarik, termasuk mengamati dolphin di Lovina.',photo:'pantai-kuta',ids:['dolphin-lovina'],shape:''}
  ];
+ const activityItems=items.filter(p=>Boolean(p.parent)||p.id==='spa-bali');
  const destinationGroups=[
   {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
   {type:'Budaya',title:'Pura, seni & budaya',copy:'Pura, desa adat, museum, dan warisan Bali.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
@@ -104,21 +105,12 @@
  function render(){
   const q=state.query.toLocaleLowerCase('id');
   const heading=$('#tdResultsHeading');
-  if(!q&&state.view==='Semua'){
-   heading.querySelector('h2').textContent='Temukan pengalaman dan tempat di Bali';
-   heading.querySelector('p').textContent='Pilih aktivitas yang ingin dilakukan atau destinasi yang ingin dikunjungi.';
-   $('#tdResultCount').textContent='Aktivitas dan destinasi';
-   grid.classList.remove('td-category-mosaic');
-   grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Aktivitas & pengalaman','Hal yang bisa Anda lakukan selama berada di Bali.',activityGroups,'activity')+categorySection('Destinasi untuk dikunjungi','Tempat dan kawasan yang bisa Anda jelajahi.',destinationGroups,'destination');
-   return;
-  }
-  if(!q&&state.view==='Aktivitas'&&!state.activityGroup){
-   heading.querySelector('h2').textContent='Aktivitas & pengalaman';
-   heading.querySelector('p').textContent='Pilih jenis pengalaman yang ingin Anda lakukan di Bali.';
-   $('#tdResultCount').textContent=activityGroups.length+' kategori aktivitas';
-   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Pilih aktivitas','Jelajahi kegiatan dan pengalaman wisata.',activityGroups,'activity');
+  if(!q&&(state.view==='Semua'||state.view==='Aktivitas')){
+   heading.querySelector('h2').textContent='Aktivitas & pengalaman di Bali';
+   heading.querySelector('p').textContent='Temukan hal yang bisa dilakukan: dari berselancar dan snorkeling hingga menikmati pertunjukan, kuliner, dan relaksasi.';
+   $('#tdResultCount').textContent=activityItems.length+' aktivitas & pengalaman';
+   grid.classList.remove('td-category-mosaic','td-category-home');
+   grid.innerHTML=activityItems.map(card).join('');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
