@@ -54,7 +54,7 @@
             <span class="td-location-pin"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
             <span>
               <strong id="tdLocationTitle">Temukan hal menarik di sekitar Anda</strong>
-              <small id="tdLocationDescription">Aktifkan lokasi untuk mulai dari jarak 1 km, lalu perluas hingga 5 km jika diperlukan.</small>
+              <small id="tdLocationDescription">Aktifkan lokasi untuk melihat informasi yang tersedia, diurutkan dari yang paling dekat.</small>
             </span>
           </div>
           <button type="button" id="tdLocationBannerButton">Deteksi lokasi</button>
@@ -69,7 +69,7 @@
         </div>
         <div class="td-results-tools">
           <span class="td-result-count" id="tdResultCount">Memuat informasi...</span>
-          <span class="td-result-count" id="tdRadiusText">Aktifkan lokasi untuk hasil terdekat</span>
+          
         </div>
         <div class="td-results-grid" id="tdResultsGrid" aria-live="polite"></div>
 
@@ -94,13 +94,13 @@
               <span class="td-discover-copy"><small>Cerita dan wawasan</small><strong>Baca panduan Bali</strong></span>
             </a>
           </div>
-          <p class="td-nearby-note">Jarak dan rekomendasi terdekat ditampilkan berdasarkan koordinat lokasi perangkat dan data lokasi konten yang tersedia. Ketersediaan informasi akan terus bertambah.</p>
+          <p class="td-nearby-note">Informasi diurutkan berdasarkan kedekatan dengan lokasi perangkat. Hasil yang muncul mengikuti data lokasi konten yang tersedia.</p>
         </section>
       </div>
     </section>
   </main>
 
-  <div class="td-mobile-bottom"><button type="button" id="tdMobileFilterOpen"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Atur pencarian dan jarak</button></div>
+  <div class="td-mobile-bottom"><button type="button" id="tdMobileFilterOpen"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Atur pencarian</button></div>
 
   <div class="td-modal-backdrop" id="tdFilterModal" aria-hidden="true">
     <section class="td-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="tdFilterTitle">
@@ -117,16 +117,6 @@
           <button class="td-chip" type="button" data-filter-type="Aktivitas" aria-pressed="false">Aktivitas</button>
           <button class="td-chip" type="button" data-filter-type="Tempat Belanja" aria-pressed="false">Tempat Belanja</button>
           <button class="td-chip" type="button" data-filter-type="Referensi" aria-pressed="false">Referensi</button>
-        </div>
-      </div>
-      <div class="td-filter-group">
-        <h3>Jangkauan lokasi</h3>
-        <div class="td-chip-list">
-          <button class="td-chip" type="button" data-radius="1" aria-pressed="true">1 km</button>
-          <button class="td-chip" type="button" data-radius="2" aria-pressed="false">2 km</button>
-          <button class="td-chip" type="button" data-radius="3" aria-pressed="false">3 km</button>
-          <button class="td-chip" type="button" data-radius="4" aria-pressed="false">4 km</button>
-          <button class="td-chip" type="button" data-radius="5" aria-pressed="false">5 km</button>
         </div>
       </div>
       <div class="td-sheet-actions">
