@@ -1,7 +1,7 @@
 /* Destination Hub — styles scoped to this page family only. */
 .destination-hub{background:#fff;color:#172b42;min-height:60vh}
-.destination-hub__container{width:min(1180px,calc(100% - 40px));margin-inline:auto}
-.destination-hub__intro{padding-top:50px}
+.destination-hub__container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.destination-hub__intro{padding-top:84px}
 .destination-hub__breadcrumb{display:flex;align-items:center;gap:10px;color:#8190a0;font-size:12px}
 .destination-hub__breadcrumb a{color:#49677f;text-decoration:none}
 .destination-hub__breadcrumb a:hover{color:#123c60}
@@ -84,8 +84,8 @@
  .destination-hub__category-track{grid-auto-columns:calc((100% - 22px)/3)}
 }
 @media(max-width:600px){
- .destination-hub__container{width:calc(100% - 26px)}
- .destination-hub__intro{padding-top:50px}
+ .destination-hub__container{width:min(calc(100% - 32px),720px)}
+ .destination-hub__intro{padding-top:78px}
  .destination-hub__heading{padding:20px 0 19px}
  .destination-hub__heading h1{font-size:29px}
  .destination-hub__description{margin-top:10px;font-size:13px;line-height:1.7}
