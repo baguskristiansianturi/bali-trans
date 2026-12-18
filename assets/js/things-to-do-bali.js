@@ -119,14 +119,14 @@
   const photo=photoSets[c.photo]?.[0]||c.photo||photoSets['pantai-kuta'][0];
   const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
   const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-editorial-card td-editorial-'+variant+'" type="button" '+attr+'>'+imageMarkup(photo,'td-editorial-photo')+'<span class="td-editorial-shade"></span><span class="td-editorial-copy"><strong>'+esc(c.title)+'</strong><small>'+rows.length+' '+countLabel+'</small></span><span class="td-editorial-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right"></i></span></button>';
+  return '<button class="td-editorial-card td-editorial-'+variant+'" type="button" '+attr+'>'+imageMarkup(photo,'td-editorial-photo')+'<span class="td-editorial-shade"></span><span class="td-editorial-copy"><strong>'+esc(c.title)+'</strong><span class="td-editorial-description">'+esc(c.copy||'Temukan pilihan menarik untuk mengisi perjalanan di Bali.')+'</span><small>'+rows.length+' '+countLabel+'</small></span><span class="td-editorial-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right"></i></span></button>';
  }
  function categorySection(title,description,cards,kind){
   const lead=cards.slice(0,1).map(c=>editorialCard(c,kind,'feature')).join('');
   const compact=cards.slice(1,4).map(c=>editorialCard(c,kind,'compact')).join('');
   const rail=cards.slice(4,7).map(c=>editorialCard(c,kind,'rail')).join('');
   const tail=cards.slice(7).map(c=>editorialCard(c,kind,'compact')).join('');
-  return '<section class="td-home-category td-home-'+kind+'"><header class="td-home-category-head"><h3>'+esc(title)+'</h3></header><div class="td-editorial-feature-row">'+lead+'</div>'+(compact?'<div class="td-editorial-grid">'+compact+'</div>':'')+(rail?'<div class="td-editorial-rail" aria-label="Kategori lainnya">'+rail+'</div>':'')+(tail?'<div class="td-editorial-grid td-editorial-tail">'+tail+'</div>':'')+'</section>';
+  return '<section class="td-home-category td-home-'+kind+'"><header class="td-home-category-head"><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></header><div class="td-editorial-feature-row">'+lead+'</div>'+(compact?'<div class="td-editorial-grid">'+compact+'</div>':'')+(rail?'<div class="td-editorial-rail" aria-label="Kategori lainnya">'+rail+'</div>':'')+(tail?'<div class="td-editorial-grid td-editorial-tail">'+tail+'</div>':'')+'</section>';
  }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
@@ -136,8 +136,8 @@
    heading.querySelector('p').textContent='Pilih kategori pengalaman atau temukan tempat yang ingin kamu kunjungi.';
    $('#tdResultCount').textContent=experienceItems.length+' pengalaman · '+destinationGroups.length+' kelompok destinasi';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Aktivitas & pengalaman','',activityGroups,'activity')+
-    categorySection('Destinasi & tempat','',['Pantai','Budaya','Aktivitas','Belanja'].map(t=>destinationGroups.find(c=>c.type===t)).filter(Boolean),'destination');
+   grid.innerHTML=categorySection('Aktivitas & pengalaman','Dari petualangan alam hingga budaya, kuliner, dan waktu santai.',activityGroups,'activity')+
+    categorySection('Destinasi & tempat','Temukan kawasan, pesisir, dan sudut Bali untuk dijelajahi.', ['Pantai','Budaya','Aktivitas','Belanja'].map(t=>destinationGroups.find(c=>c.type===t)).filter(Boolean),'destination');
    return;
   }
   if(!q&&!state.activityGroup&&state.view==='Aktivitas'){
@@ -153,7 +153,7 @@
    heading.querySelector('p').textContent='Pilih jenis tempat untuk menemukan destinasi yang ingin dikunjungi.';
    $('#tdResultCount').textContent=destinationGroups.length+' kategori destinasi';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Destinasi & tempat','',destinationGroups,'destination');
+   grid.innerHTML=categorySection('Destinasi & tempat','Pilih suasana perjalanan, dari pantai hingga kawasan budaya dan alam.',destinationGroups,'destination');
    return;
   }
   let rows=[];
