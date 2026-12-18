@@ -82,9 +82,12 @@
                 id: 'pantai-kuta-bali',
                 title: 'Pantai Kuta Bali: Surfing, Sunset, dan Serunya Liburan di Tepi Laut',
                 category: 'Destinasi',
-                date: 'Destinasi · Pantai',
+                date: 'Destinasi · Kuta · Pantai',
                 image: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Sunset_in_Kuta.jpg',
+                imageAlt: 'Matahari terbenam di Pantai Kuta, Kabupaten Badung, Bali',
                 url: '/bali-trans/blog/pantai-kuta-bali/',
+                relatedDestinationId: 'kuta-beach',
+                snippet: 'Mengenal daya tarik Pantai Kuta, kenangan yang membawa orang ke Bali, serta kehidupan dan pekerjaan yang tumbuh di sekitar pantai ikonik ini.',
                 publicationStatus: 'PUBLISHED',
                 keywords: 'pantai kuta pantaikuta kuta beach sunset surfing bali wisata destinasi',
                 sources: [
