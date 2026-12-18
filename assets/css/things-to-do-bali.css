@@ -149,7 +149,7 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
   .td-home-category{min-width:0}
   .td-home-category>header{display:none}
   .td-mosaic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .td-mosaic-card.td-clean-card{aspect-ratio:1/1;border-radius:11px}
+  .td-mosaic-card.td-clean-card{aspect-ratio:1.45/1;height:auto;min-height:0;border-radius:11px}
   .td-clean-title{right:9px;bottom:9px;left:9px}
   .td-clean-title strong{font-size:13px;line-height:1.2}
   .td-clean-title small{font-size:8px}
