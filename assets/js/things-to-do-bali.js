@@ -114,15 +114,19 @@
   {type:'Aktivitas',title:'Alam & lanskap',copy:'Air terjun, danau, sawah, hutan, dan pegunungan.',photo:'water-sports',shape:'td-mosaic-horizontal'},
   {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:'td-mosaic-small'}
  ];
- function mosaicCard(c,kind){
+ function editorialCard(c,kind,variant){
   const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
-  const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
+  const photo=photoSets[c.photo]?.[0]||c.photo||photoSets['pantai-kuta'][0];
   const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
   const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-mosaic-card td-clean-card" type="button" '+attr+'>'+imageMarkup(photo,'td-clean-photo')+'<span class="td-clean-shade"></span><span class="td-clean-title"><strong>'+esc(c.title)+'</strong><small>'+rows.length+' '+countLabel+'</small></span></button>';
+  return '<button class="td-editorial-card td-editorial-'+variant+'" type="button" '+attr+'>'+imageMarkup(photo,'td-editorial-photo')+'<span class="td-editorial-shade"></span><span class="td-editorial-copy"><strong>'+esc(c.title)+'</strong><small>'+rows.length+' '+countLabel+'</small></span><span class="td-editorial-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right"></i></span></button>';
  }
  function categorySection(title,description,cards,kind){
-  return '<section class="td-home-category"><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
+  const lead=cards.slice(0,1).map(c=>editorialCard(c,kind,'feature')).join('');
+  const compact=cards.slice(1,4).map(c=>editorialCard(c,kind,'compact')).join('');
+  const rail=cards.slice(4,7).map(c=>editorialCard(c,kind,'rail')).join('');
+  const tail=cards.slice(7).map(c=>editorialCard(c,kind,'compact')).join('');
+  return '<section class="td-home-category td-home-'+kind+'"><header class="td-home-category-head"><h3>'+esc(title)+'</h3></header><div class="td-editorial-feature-row">'+lead+'</div>'+(compact?'<div class="td-editorial-grid">'+compact+'</div>':'')+(rail?'<div class="td-editorial-rail" aria-label="Kategori lainnya">'+rail+'</div>':'')+(tail?'<div class="td-editorial-grid td-editorial-tail">'+tail+'</div>':'')+'</section>';
  }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
@@ -132,8 +136,8 @@
    heading.querySelector('p').textContent='Pilih kategori pengalaman atau temukan tempat yang ingin kamu kunjungi.';
    $('#tdResultCount').textContent=experienceItems.length+' pengalaman · '+destinationGroups.length+' kelompok destinasi';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Aktivitas & pengalaman','Apa yang ingin kamu lakukan selama di Bali?',activityGroups,'activity')+
-    categorySection('Destinasi & tempat','Temukan tempat untuk menikmati pengalaman tersebut.',['Pantai','Budaya','Aktivitas','Belanja'].map(t=>destinationGroups.find(c=>c.type===t)).filter(Boolean),'destination');
+   grid.innerHTML=categorySection('Aktivitas & pengalaman','',activityGroups,'activity')+
+    categorySection('Destinasi & tempat','',['Pantai','Budaya','Aktivitas','Belanja'].map(t=>destinationGroups.find(c=>c.type===t)).filter(Boolean),'destination');
    return;
   }
   if(!q&&!state.activityGroup&&state.view==='Aktivitas'){
@@ -141,7 +145,7 @@
    heading.querySelector('p').textContent='Pilih jenis pengalaman untuk melihat aktivitas yang termasuk di dalamnya.';
    $('#tdResultCount').textContent=experienceItems.length+' pengalaman dalam '+activityGroups.length+' kategori';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Pilih kategori pengalaman','Setiap kategori berisi aktivitas yang dapat ditemukan di berbagai kawasan Bali.',activityGroups,'activity');
+   grid.innerHTML=categorySection('Aktivitas & pengalaman','',activityGroups,'activity');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
@@ -149,7 +153,7 @@
    heading.querySelector('p').textContent='Pilih jenis tempat untuk menemukan destinasi yang ingin dikunjungi.';
    $('#tdResultCount').textContent=destinationGroups.length+' kategori destinasi';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   grid.innerHTML=categorySection('Jelajahi berdasarkan jenis tempat','Temukan pantai, tempat budaya, alam, dan kawasan menarik.',destinationGroups,'destination');
+   grid.innerHTML=categorySection('Destinasi & tempat','',destinationGroups,'destination');
    return;
   }
   let rows=[];
