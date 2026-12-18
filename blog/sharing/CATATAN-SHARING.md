@@ -172,7 +172,7 @@ Verifikasi arah, batas nama pantai/kawasan, serta akses sebelum menulis seolah s
 
 Landmark pendukung Kuta: Hard Rock Cafe, Beachwalk Shopping Center, serta aktivitas/sekolah selancar. Hard Rock Cafe jangan tertukar dengan Hard Rock Hotel. Hotel-hotel di Jalan Pantai Kuta menjadi konteks akomodasi dan sasaran internal link ke kelompok konten hotel tersendiri. Mercure tidak digunakan sebagai contoh.
 
-**Rencana internal linking / artikel lanjutan setelah artikel Pantai Kuta:**
+**Daftar antrean artikel lanjutan setelah artikel Pantai Kuta (disimpan di blog/daftar-artikel-berikutnya/):**
 1. Pantai Jerman.
 2. Pantai Legian.
 3. Pantai Seminyak dan Petitenget.
@@ -192,4 +192,8 @@ Prinsip gaya: jangan memuji-muji pantai secara berlebihan. Jelaskan posisi strat
 - Hapus Mercure dari contoh dan pembahasan artikel Pantai Kuta.
 - Gunakan **Hard Rock Cafe**, bukan Hard Rock Hotel, sebagai landmark/pusat aktivitas. Fokusnya adalah aktivitas kawasan dan kedekatan dengan pantai, bukan mengulas atau mempromosikan hotel Hard Rock.
 - **Hotel-hotel di Jalan Pantai Kuta** tetap perlu mendapat internal link tersendiri. Informasi hotel menjadi kelompok konten lanjutan, bukan uraian utama artikel Pantai Kuta.
-- Rencana linking dan daftar konten terkait ditempatkan dalam folder khusus blog/linking-pantai-bali/. Jangan membuat tautan aktif ke halaman yang belum tersedia.
+- Daftar antrean artikel lanjutan disimpan di blog/daftar-artikel-berikutnya/. Folder ini mencatat urutan artikel yang akan dibuat setelah artikel aktif selesai; catatan internal linking menjadi alasan hubungan antarartikel, bukan fungsi folder tersendiri. Artikel berikutnya setelah Pantai Kuta adalah Pantai Jerman. Jangan membuat tautan aktif ke halaman yang belum tersedia.
+
+
+### Koreksi fungsi folder daftar artikel berikutnya — 18 Desember 2026
+Folder `blog/daftar-artikel-berikutnya/` bukan folder khusus untuk linking Pantai Bali. Fungsinya adalah menyimpan daftar antrean artikel yang akan dibuat setelah artikel aktif selesai. Setiap kebutuhan internal link yang ditemukan dari artikel terakhir menjadi dasar untuk mencatat artikel terkait yang perlu dibuat, lalu semua artikel diurutkan sesuai alur dan prioritas pengerjaan. Setelah Pantai Kuta selesai, artikel berikutnya dalam antrean adalah Pantai Jerman, kemudian Pantai Legian, Seminyak/Petitenget, pantai-pantai Canggu, Dreamland, Padang Padang, dan pantai-pantai Nusa Dua. Konten hotel di Jalan Pantai Kuta juga dicatat sebagai artikel pendukung tersendiri; posisinya dalam antrean perlu ditetapkan. Hard Rock Cafe, Beachwalk, dan sekolah selancar tetap merupakan konteks/landmark atau kandidat konten, bukan otomatis artikel yang harus dibuat.
