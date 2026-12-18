@@ -202,10 +202,16 @@
   if(!grid.children.length)throw new Error('Katalog tidak menghasilkan kartu');
  }catch(renderError){
   console.error('Things to Do render fallback:',renderError);
-  heading.querySelector('h2').textContent='Aktivitas & pengalaman di Bali';
-  heading.querySelector('p').textContent='Jelajahi 100 ide pengalaman dalam 10 kategori.';
-  $('#tdResultCount').textContent=experienceItems.length+' aktivitas & pengalaman';
-  grid.classList.remove('td-category-mosaic','td-category-home');
-  grid.innerHTML=experienceItems.map(p=>'<article class="td-card td-card-fallback" data-open="'+p.id+'"><div class="td-card-body"><div class="td-card-meta">'+esc(p.experienceCategory)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot">'+esc(p.area)+' · Lihat informasi <i class="fa-solid fa-arrow-right"></i></div></div></article>').join('');
+  const fallbackHeading=$('#tdResultsHeading');
+  if(fallbackHeading&&grid&&experienceItems.length){
+   const fallbackTitle=fallbackHeading.querySelector('h2');
+   const fallbackCopy=fallbackHeading.querySelector('p');
+   if(fallbackTitle)fallbackTitle.textContent='Aktivitas & pengalaman di Bali';
+   if(fallbackCopy)fallbackCopy.textContent='Jelajahi 100 ide pengalaman dalam 10 kategori.';
+   const fallbackCount=$('#tdResultCount');
+   if(fallbackCount)fallbackCount.textContent=experienceItems.length+' aktivitas & pengalaman';
+   grid.classList.remove('td-category-mosaic','td-category-home');
+   grid.innerHTML=experienceItems.map(p=>'<article class="td-card td-card-fallback"><div class="td-card-body"><div class="td-card-meta">'+esc(p.experienceCategory)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot">'+esc(p.area)+' · Lihat informasi</div></div></article>').join('');
+  }
  }
 })();
