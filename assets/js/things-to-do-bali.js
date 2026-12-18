@@ -108,7 +108,7 @@
    return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id)};
  });
  function homeFeedSection(title,description,rows,kind){
-  const cards=rows.map(p=>card(p).replace('class="td-card"','class="td-card td-home-feed-card"')).join('');
+  const cards=rows.map(p=>{const photo=photosFor(p)[0];return '<article class="td-home-feed-card" data-open="'+p.id+'" role="button" tabindex="0" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-home-feed-photo')+'<span class="td-home-feed-copy"><small>'+esc(p.experienceCategory)+'</small><strong>'+esc(p.title)+'</strong><span>'+esc(p.summary)+'</span><em><i class="fa-solid fa-location-dot"></i>'+esc(p.area)+'</em></span></article>';}).join('');
   return '<section class="td-home-feed-section"><header class="td-home-feed-head"><div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div><span>'+rows.length+' pilihan</span></header><div class="td-home-carousel" data-carousel="'+kind+'" aria-label="'+esc(title)+'">'+cards+'</div></section>';
  }
  function syncCategoryRail(){
