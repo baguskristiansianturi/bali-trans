@@ -212,14 +212,8 @@
  $('#tdDetailShare').addEventListener('click',async()=>{const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;const url=location.href.split('#')[0]+'#td-'+p.id;if(navigator.share){try{await navigator.share({title:p.title,text:p.summary,url});}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Tautan detail disalin.');}catch(e){toast('Bagikan halaman ini melalui menu browser.');}}else toast('Bagikan halaman ini melalui menu browser.');});
  search.addEventListener('input',()=>{state.query=search.value.trim();render();});
  $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.query=search.value.trim();render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
- $$('.td-category').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view||'Semua';state.type='Semua';state.activityGroup='';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
- grid.addEventListener('click',e=>{
-  const activity=e.target.closest('[data-activity-group]');
-  if(activity){state.view='Aktivitas';state.activityGroup=activity.dataset.activityGroup;state.type='Semua';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
-  const destination=e.target.closest('[data-destination-type]');
-  if(destination){state.view='Destinasi';state.type=destination.dataset.destinationType;state.activityGroup='';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}
- });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
+ $$('.td-category').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view||'Semua';state.type='Semua';state.activityGroup='';state.query='';search.value='';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
  const sticky=$('.td-sticky-search');let frame=false;
  function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',window.scrollY>180);});}
  window.addEventListener('scroll',updateSticky,{passive:true});window.addEventListener('resize',updateSticky);updateSticky();
