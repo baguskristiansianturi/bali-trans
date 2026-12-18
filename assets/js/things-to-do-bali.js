@@ -107,37 +107,9 @@
   };
    return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id)};
  });
- const activityItems=experienceItems;
- const destinationGroups=[
-  {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
-  {type:'Budaya',title:'Pura, seni & budaya',copy:'Pura, desa adat, museum, dan warisan Bali.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
-  {type:'Aktivitas',title:'Alam & lanskap',copy:'Air terjun, danau, sawah, hutan, dan pegunungan.',photo:'water-sports',shape:'td-mosaic-horizontal'},
-  {type:'Belanja',title:'Pasar & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:'td-mosaic-small'}
- ];
- function editorialCard(c,kind,variant){
-  const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
-  const photo=photoSets[c.photo]?.[0]||c.photo||photoSets['pantai-kuta'][0];
-  const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
-  const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-editorial-card td-editorial-'+variant+'" type="button" '+attr+'>'+imageMarkup(photo,'td-editorial-photo')+'<span class="td-editorial-shade"></span><span class="td-editorial-copy"><strong>'+esc(c.title)+'</strong><span class="td-editorial-description">'+esc(c.copy||'Temukan pilihan menarik untuk mengisi perjalanan di Bali.')+'</span><small>'+rows.length+' '+countLabel+'</small></span><span class="td-editorial-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right"></i></span></button>';
- }
- function categorySection(title,description,cards,kind){
-  const lead=cards.slice(0,1).map(c=>editorialCard(c,kind,'feature')).join('');
-  const compact=cards.slice(1,4).map(c=>editorialCard(c,kind,'compact')).join('');
-  const rail=cards.slice(4,7).map(c=>editorialCard(c,kind,'rail')).join('');
-  const tail=cards.slice(7).map(c=>editorialCard(c,kind,'compact')).join('');
-  return '<section class="td-home-category td-home-'+kind+'"><header class="td-home-category-head"><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></header><div class="td-editorial-feature-row">'+lead+'</div>'+(compact?'<div class="td-editorial-grid">'+compact+'</div>':'')+(rail?'<div class="td-editorial-rail" aria-label="Kategori lainnya">'+rail+'</div>':'')+(tail?'<div class="td-editorial-grid td-editorial-tail">'+tail+'</div>':'')+'</section>';
- }
  function homeFeedSection(title,description,rows,kind){
   const cards=rows.map(p=>card(p).replace('class="td-card"','class="td-card td-home-feed-card"')).join('');
   return '<section class="td-home-feed-section"><header class="td-home-feed-head"><div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div><span>'+rows.length+' pilihan</span></header><div class="td-home-carousel" data-carousel="'+kind+'" aria-label="'+esc(title)+'">'+cards+'</div></section>';
- }
- function storyFeature(){
-  const story=items.find(p=>p.blogUrl);if(!story)return '';
-  const photo=photosFor(story)[0];
-  const storyIds=['surf-kuta','sunset-kuta','kecak-uluwatu','banana-boat'];
-  const storyCards=storyIds.map(id=>items.find(p=>p.id===id)).filter(Boolean).map(p=>card(p).replace('class="td-card"','class="td-card td-home-feed-card"')).join('');
-  return '<section class="td-home-feed-section td-home-story"><header class="td-home-feed-head"><div><h3>Cerita seru & pengalaman</h3><p>Inspirasi, cerita perjalanan, dan hal menarik di balik tempat-tempat Bali.</p></div></header><a class="td-home-story-card" href="'+esc(story.blogUrl)+'">'+imageMarkup(photo,'td-home-story-photo')+'<span class="td-home-story-copy"><small>CERITA & INSPIRASI</small><strong>'+esc(story.blogTitle)+'</strong><span>'+esc(story.blogDescription)+'</span><em>Baca cerita <i class="fa-solid fa-arrow-right"></i></em></span></a><div class="td-home-carousel td-home-story-rail" data-carousel="stories" aria-label="Pengalaman pilihan">'+storyCards+'</div></section>';
  }
  function syncCategoryRail(){
    const rail=$('#tdCategoryRail');if(!rail)return;
