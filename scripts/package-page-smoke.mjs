@@ -7,7 +7,7 @@ const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url||'
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});
 try{
- // Things to Do opens with a curated feature and separate activity sections.
+ // Things to Do opens with a clean two-column mobile activity grid.
  {
   const page=await browser.newPage({viewport:{width:390,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -15,19 +15,16 @@ try{
   await page.goto('http://127.0.0.1:4173/things-to-do-bali.html',{waitUntil:'domcontentloaded'});
   await page.waitForTimeout(500);
   const initial=await page.evaluate(()=>({
-   feature:!!document.querySelector('#tdResultsGrid .td-editorial-feature'),
-   sections:document.querySelectorAll('#tdResultsGrid .td-editorial-section').length,
-   sideCards:document.querySelectorAll('#tdResultsGrid .td-editorial-aside').length,
-   listItems:document.querySelectorAll('#tdResultsGrid .td-editorial-row').length,
-   rails:document.querySelectorAll('#tdResultsGrid .td-experience-rail').length,
-   gridDisplay:getComputedStyle(document.querySelector('#tdResultsGrid')).display,
+   cards:document.querySelectorAll('#tdResultsGrid .td-card').length,
+   columns:getComputedStyle(document.querySelector('#tdResultsGrid')).gridTemplateColumns.split(' ').length,
+   hasRepeatedDetailCta:!!document.querySelector('#tdResultsGrid .td-card-detail, #tdResultsGrid button:not([data-wishlist])'),
    scrollWidth:document.documentElement.scrollWidth,
    viewport:innerWidth
   }));
-  if(!initial.feature||initial.sections!==10||initial.sideCards!==10||initial.listItems!==30||initial.rails!==10)throw Error('Things to Do editorial layout incomplete: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
+  if(initial.cards!==100||initial.columns!==2||initial.hasRepeatedDetailCta)throw Error('Things to Do mobile grid mismatch: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
   if(initial.scrollWidth>initial.viewport+2)throw Error('Things to Do mobile overflow: '+JSON.stringify(initial));
   if(errors.length)throw Error('Things to Do browser errors: '+errors.join(' | '));
-  console.log('PASS Things to Do editorial mobile layout: feature, '+initial.sections+' categories, '+initial.sideCards+' editorial side panels and '+initial.listItems+' activity rows');
+  console.log('PASS Things to Do mobile grid: '+initial.cards+' experience cards, two columns, no repeated detail CTA');
   await page.close();
  }
  for(const width of [360,390,430]){

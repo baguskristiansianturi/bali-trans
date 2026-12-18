@@ -81,9 +81,8 @@
  function toast(msg){const el=$('#tdToast');el.textContent=msg;el.classList.add('is-visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('is-visible'),3000);}
  function card(p){
   const photo=photosFor(p)[0],saved=state.wishlist.has(p.id),categoryLabel=p.experienceCategory||((!p.parent&&p.type==='Aktivitas')?'Alam & lanskap':p.type);
-  const detailCount=(p.activities||[]).length;
-  return '<article class="td-card"><div class="td-card-image td-open-card" role="button" tabindex="0" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(categoryLabel)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><div class="td-card-meta"><span>'+esc(p.area.split(',')[0])+'</span><span class="dot"></span><span>Bali</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span><span class="td-card-detail">'+(detailCount?detailCount+' aktivitas':'Info tempat')+' <i class="fa-solid fa-arrow-right"></i></span></div></div></article>';
-}
+  return '<article class="td-card" data-open="'+p.id+'" role="button" tabindex="0" aria-label="Buka '+esc(p.title)+'"><div class="td-card-image">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(categoryLabel)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-location"><i class="fa-solid fa-location-dot"></i><span>'+esc(p.area)+'</span></div></div></article>';
+ }
  const activityGroups=[...new Set(experienceItems.map(p=>p.experienceCategory))].map((title,index)=>{
   const rows=experienceItems.filter(p=>p.experienceCategory===title);
   const first=rows[0],photo=photosFor(first)[0];
@@ -134,10 +133,9 @@
   if(!q&&(state.view==='Semua'||state.view==='Aktivitas')&&!state.activityGroup){
    heading.querySelector('h2').textContent='Temukan hal menarik untuk dilakukan di Bali';
    heading.querySelector('p').textContent='Pilih pengalaman yang ingin Anda coba. Setiap aktivitas dapat ditemukan di berbagai destinasi di Bali.';
-   $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
-   grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   const featured=experienceItems[0],featuredPhoto=photosFor(featured)[0];
-   grid.innerHTML='<section class="td-editorial-feature">'+imageMarkup(featuredPhoto,'td-editorial-feature-photo')+'<div class="td-editorial-feature-shade"></div><div class="td-editorial-feature-copy"><span>PENGALAMAN PILIHAN</span><h3>'+esc(featured.title)+'</h3><p>'+esc(featured.summary)+' Temukan aktivitas yang sesuai, lalu pilih destinasi tempat Anda ingin mencobanya.</p><button type="button" data-open="'+featured.id+'">Jelajahi pengalaman <i class="fa-solid fa-arrow-right"></i></button></div><div class="td-editorial-feature-index"><strong>01</strong><span>100 PENGALAMAN<br>10 KATEGORI</span></div></section>'+activityGroups.map(homeActivitySection).join('');
+   $('#tdResultCount').textContent=experienceItems.length+' pengalaman';
+   grid.classList.remove('td-category-mosaic','td-category-home');
+   grid.innerHTML=experienceItems.map(card).join('');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
