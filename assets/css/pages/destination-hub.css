@@ -85,7 +85,7 @@
 }
 @media(max-width:600px){
  .destination-hub__container{width:calc(100% - 26px)}
- .destination-hub__intro{padding-top:16px}
+ .destination-hub__intro{padding-top:50px}
  .destination-hub__heading{padding:20px 0 19px}
  .destination-hub__heading h1{font-size:29px}
  .destination-hub__description{margin-top:10px;font-size:13px;line-height:1.7}
