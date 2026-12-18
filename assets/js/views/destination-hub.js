@@ -100,12 +100,13 @@
             <label class="destination-hub__location-select-label" for="destinationHubLocationSelect"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span class="destination-hub__location-select-value">Memuat lokasi…</span></label>
             <div class="destination-hub__location-select-wrap"><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Semua lokasi</option></select><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
           </section>
-          <section class="destination-hub__filter-section destination-hub__container destination-hub__filter-section--categories" aria-label="Kategori destinasi">
-            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Kategori destinasi"><span class="destination-hub__filter-loading">Memuat kategori…</span></nav>
-          </section>
+
         </div>
 
         <main class="destination-hub__container destination-hub__main">
+          <section class="destination-hub__filter-section destination-hub__filter-section--categories" aria-label="Kategori destinasi">
+            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Kategori destinasi"><span class="destination-hub__filter-loading">Memuat kategori…</span></nav>
+          </section>
           <section class="destination-hub__results" aria-labelledby="destinationHubResultsTitle">
             <div class="destination-hub__section-heading">
               <div><p class="destination-hub__kicker">KOLEKSI DESTINASI</p><h2 id="destinationHubResultsTitle">Semua destinasi Bali</h2></div>
