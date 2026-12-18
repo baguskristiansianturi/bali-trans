@@ -34,7 +34,7 @@
    rows=rows.filter(p=>p.distance<=state.radius);
   }
   count.textContent=state.hasLocation?(rows.length+' informasi dalam radius '+state.radius+' km'):(rows.length+' informasi pilihan di Bali');
-  radiusText.textContent=state.hasLocation?'Pencarian bertahap hingga 5 km':'Aktifkan lokasi untuk hasil terdekat';
+  radiusText.textContent=state.hasLocation?('Dalam radius '+state.radius+' km dari lokasi Anda'):'Aktifkan lokasi untuk hasil terdekat';
   grid.innerHTML=rows.length?rows.map(p=>'<article class="td-card"><a class="td-card-image" href="#" data-place="'+p.id+'" aria-label="Baca '+esc(p.title)+'"><img src="'+p.img+'" alt="'+esc(p.title+' Bali')+'" loading="lazy" decoding="async"></a><div class="td-card-body"><div class="td-card-meta">'+esc(p.type)+' <span class="dot"></span> '+esc(p.area)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> '+esc(distanceLabel(p))+'</span><a href="#" data-place="'+p.id+'">Baca panduan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div></article>').join(''):'<div class="td-empty"><strong>Belum ada informasi yang cocok dalam jangkauan ini.</strong>Coba perluas radius pencarian hingga 5 km atau ubah kata pencarian.</div>';
  }
  function setLocation(position){
@@ -49,7 +49,7 @@
  function locate(){
   if(!navigator.geolocation){toast('Browser ini belum mendukung deteksi lokasi. Silakan pilih kawasan secara manual.');return;}
   loc.textContent='Sedang mendeteksi lokasi perangkat…';
-  navigator.geolocation.getCurrentPosition(setLocation,err=>{loc.textContent='Lokasi belum diizinkan';const msg=err.code===1?'Izin lokasi belum diberikan. Anda tetap bisa menjelajahi Bali secara manual.':'Lokasi tidak berhasil ditemukan. Periksa GPS dan koneksi perangkat.';toast(msg);},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  navigator.geolocation.getCurrentPosition(setLocation,err=>{loc.textContent='Lokasi belum diizinkan';const msg=err.code===1?'Izin lokasi belum diberikan. Anda tetap bisa mencari kawasan melalui kolom pencarian.':'Lokasi tidak berhasil ditemukan. Periksa GPS dan koneksi perangkat.';toast(msg);},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
  }
  function openFilter(){modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
  function closeFilter(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
