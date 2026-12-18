@@ -15,18 +15,19 @@ try{
   await page.goto('http://127.0.0.1:4173/things-to-do-bali.html',{waitUntil:'domcontentloaded'});
   await page.waitForTimeout(500);
   const initial=await page.evaluate(()=>({
-   feature:!!document.querySelector('#tdResultsGrid .td-home-feature'),
-   sections:document.querySelectorAll('#tdResultsGrid .td-home-activity-section').length,
-   sideCards:document.querySelectorAll('#tdResultsGrid .td-home-side-card').length,
-   listItems:document.querySelectorAll('#tdResultsGrid .td-home-list-item').length,
+   feature:!!document.querySelector('#tdResultsGrid .td-editorial-feature'),
+   sections:document.querySelectorAll('#tdResultsGrid .td-editorial-section').length,
+   sideCards:document.querySelectorAll('#tdResultsGrid .td-editorial-aside').length,
+   listItems:document.querySelectorAll('#tdResultsGrid .td-editorial-row').length,
+   rails:document.querySelectorAll('#tdResultsGrid .td-experience-rail').length,
    gridDisplay:getComputedStyle(document.querySelector('#tdResultsGrid')).display,
    scrollWidth:document.documentElement.scrollWidth,
    viewport:innerWidth
   }));
-  if(!initial.feature||initial.sections!==6||initial.sideCards!==6||initial.listItems<1)throw Error('Things to Do curated layout incomplete: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
+  if(!initial.feature||initial.sections!==10||initial.sideCards!==10||initial.listItems!==30||initial.rails!==10)throw Error('Things to Do editorial layout incomplete: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
   if(initial.scrollWidth>initial.viewport+2)throw Error('Things to Do mobile overflow: '+JSON.stringify(initial));
   if(errors.length)throw Error('Things to Do browser errors: '+errors.join(' | '));
-  console.log('PASS Things to Do curated mobile layout: feature, '+initial.sections+' separate activity sections, '+initial.sideCards+' side cards and '+initial.listItems+' activity list items');
+  console.log('PASS Things to Do editorial mobile layout: feature, '+initial.sections+' categories, '+initial.sideCards+' editorial side panels and '+initial.listItems+' activity rows');
   await page.close();
  }
  for(const width of [360,390,430]){
