@@ -70,8 +70,22 @@
  grid.addEventListener('click',e=>{const a=e.target.closest('[data-place]');if(a){e.preventDefault();const p=places.find(x=>x.id===a.dataset.place);toast('Panduan '+p.title+' akan dibuka saat halaman detail konten tersedia.');}});
  render();
  const stickyBar=$('.td-sticky-search');
- const updateSticky=()=>stickyBar.classList.toggle('is-compact',stickyBar.getBoundingClientRect().top<=59);
+ const siteHeader=$('.bt-site-header.bt-home-site-header');
+ let stickyFrame=false;
+ const updateSticky=()=>{
+  if(stickyFrame)return;
+  stickyFrame=true;
+  window.requestAnimationFrame(()=>{
+   stickyFrame=false;
+   const headerHeight=siteHeader?siteHeader.offsetHeight:0;
+   const shouldReplace=!!siteHeader&&window.scrollY>headerHeight&&stickyBar.getBoundingClientRect().top<=headerHeight+1;
+   if(siteHeader)siteHeader.classList.toggle('td-header-replaced',shouldReplace);
+   stickyBar.classList.toggle('is-compact',shouldReplace);
+   stickyBar.style.top=shouldReplace?'0px':headerHeight+'px';
+  });
+ };
  window.addEventListener('scroll',updateSticky,{passive:true});
+ window.addEventListener('resize',updateSticky);
  updateSticky();
  // Do not request geolocation on page load. Ask only after a clear user action.
 })();
