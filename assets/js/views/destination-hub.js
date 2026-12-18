@@ -96,22 +96,12 @@
         </div>
 
         <div class="destination-hub__filter-wrap">
-          <section class="destination-hub__filter-section destination-hub__container destination-hub__filter-section--categories" aria-label="Kategori destinasi">
-            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Kategori destinasi">
-              <span class="destination-hub__filter-loading">Memuat kategori…</span>
-            </nav>
+          <section class="destination-hub__filter-section destination-hub__container destination-hub__location-select-section" aria-label="Pilih lokasi destinasi">
+            <label class="destination-hub__location-select-label" for="destinationHubLocationSelect"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span class="destination-hub__location-select-value">Memuat lokasi…</span></label>
+            <div class="destination-hub__location-select-wrap"><select id="destinationHubLocationSelect" aria-label="Pilih lokasi"><option value="all">Semua lokasi</option></select><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
           </section>
-          <section class="destination-hub__filter-section destination-hub__container" aria-labelledby="destinationHubLocationTitle">
-            <div class="destination-hub__filter-heading">
-              <div><p class="destination-hub__kicker">LOKASI</p><h2 id="destinationHubLocationTitle">Pilih kawasan</h2><p>Saring destinasi berdasarkan area di Bali.</p></div>
-              <div class="destination-hub__carousel-controls">
-                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="-1" aria-label="Geser lokasi ke kiri"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                <button type="button" data-destination-scroll="destinationHubLocations" data-direction="1" aria-label="Geser lokasi ke kanan"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-              </div>
-            </div>
-            <nav class="destination-hub__location-track" id="destinationHubLocations" aria-label="Lokasi destinasi">
-              <span class="destination-hub__filter-loading">Memuat lokasi…</span>
-            </nav>
+          <section class="destination-hub__filter-section destination-hub__container destination-hub__filter-section--categories" aria-label="Kategori destinasi">
+            <nav class="destination-hub__category-track" id="destinationHubCategories" aria-label="Kategori destinasi"><span class="destination-hub__filter-loading">Memuat kategori…</span></nav>
           </section>
         </div>
 
@@ -176,7 +166,8 @@
   function initDestinationHub(initialFilter) {
     const root = document.querySelector('.destination-hub');
     if (!root) return;
-    const locationTrack = root.querySelector('#destinationHubLocations');
+    const locationSelect = root.querySelector('#destinationHubLocationSelect');
+    const locationSelectValue = root.querySelector('.destination-hub__location-select-value');
     const categoryTrack = root.querySelector('#destinationHubCategories');
     const cards = root.querySelector('#destinationHubCards');
     const count = root.querySelector('#destinationHubResultCount');
@@ -219,22 +210,12 @@
       }
 
       function paintLocations() {
-        const allCount = locationCount('all');
-        const allSelected = selectedLocation === 'all';
-        const allCard = `
-          <button type="button" class="destination-hub__location-card destination-hub__location-card--all${allSelected ? ' is-active' : ''}" data-destination-location="all" aria-pressed="${allSelected}">
-            <span class="destination-hub__location-copy"><small>SELURUH BALI</small><strong>Semua lokasi</strong><em>${allCount} cerita</em></span>
-          </button>`;
-        const cardsHtml = locations.map(location => {
-          const selected = selectedLocation === location.id;
-          const currentCount = locationCount(location.id);
-          return `
-            <button type="button" class="destination-hub__location-card${selected ? ' is-active' : ''}" data-destination-location="${escapeDestinationText(location.id)}" aria-pressed="${selected}">
-              ${location.image ? '<img src="' + escapeDestinationText(location.image) + '" alt="" loading="lazy" decoding="async">' : ''}
-              <span class="destination-hub__location-copy"><small>${escapeDestinationText(location.meta || 'BALI')}</small><strong>${escapeDestinationText(location.label)}</strong><em>${currentCount} cerita</em></span>
-            </button>`;
-        }).join('');
-        locationTrack.innerHTML = allCard + cardsHtml;
+        const options = ['<option value="all">Semua lokasi (' + locationCount('all') + ')</option>'];
+        locations.forEach(location => options.push('<option value="' + escapeDestinationText(location.id) + '">' + escapeDestinationText(location.label) + ' (' + locationCount(location.id) + ')</option>'));
+        locationSelect.innerHTML = options.join('');
+        locationSelect.value = selectedLocation;
+        const selected = locations.find(location => location.id === selectedLocation);
+        locationSelectValue.textContent = selected ? selected.label : 'Semua lokasi';
       }
 
       function paintCategories() {
@@ -257,7 +238,8 @@
       function paintResults() {
         const visible = entries.filter(entry =>
           (selectedLocation === 'all' || entry.locationKey === selectedLocation) &&
-          (selectedCategory === 'all' || entry.destination.primary_category_id === selectedCategory)
+          (selectedCategory === 'all' || (selectedCategory === 'hidden-gem' ? (entry.article.tags || entry.destination.characteristic_tags || []).includes('hidden-gem') : entry.destination.primary_category_id === selectedCategory)) &&
+          (!searchTerm || [entry.article.title, entry.article.snippet, entry.article.description, entry.destination.name, entry.locationLabel, categoryLabels[entry.destination.primary_category_id]].filter(Boolean).join(' ').toLowerCase().includes(searchTerm))
         );
         const selectedCategoryData = categories.find(category => category.id === selectedCategory);
         const selectedCategoryLabel = selectedCategory === 'all' ? '' : (categoryLabels[selectedCategory] || (selectedCategoryData && (selectedCategoryData.displayName || selectedCategoryData.name)) || '');
@@ -298,10 +280,8 @@
       });
       if (searchClear) searchClear.addEventListener('click', () => { searchInput.value = ''; searchTerm = ''; searchClear.hidden = true; paintResults(); searchInput.focus(); });
 
-      locationTrack.addEventListener('click', event => {
-        const button = event.target.closest('[data-destination-location]');
-        if (!button) return;
-        selectedLocation = button.getAttribute('data-destination-location');
+      locationSelect.addEventListener('change', () => {
+        selectedLocation = locationSelect.value;
         paintAll();
         updateAddress();
       });
@@ -323,7 +303,8 @@
       });
     }).catch(() => {
       if (!root.isConnected) return;
-      locationTrack.innerHTML = '<span class="destination-hub__filter-loading">Lokasi belum dapat dimuat.</span>';
+      locationSelect.innerHTML = '<option value="all">Lokasi belum dapat dimuat</option>';
+      locationSelectValue.textContent = 'Lokasi belum dapat dimuat';
       categoryTrack.innerHTML = '<span class="destination-hub__filter-loading">Kategori belum dapat dimuat.</span>';
       cards.innerHTML = '<div class="destination-hub__empty"><h3>Koleksi destinasi belum dapat dimuat</h3><p>Silakan muat ulang halaman beberapa saat lagi.</p></div>';
       count.textContent = '— cerita';
