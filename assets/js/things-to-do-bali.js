@@ -169,13 +169,40 @@
  window.addEventListener('popstate',()=>{if(!state.stack.length)return;state.stack.pop();if(state.stack.length){renderDetail();return;}overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';window.scrollTo(0,state.scrollY);});
  $('#tdDetailBack').addEventListener('click',closeDetail);
  grid.addEventListener('click',e=>{
-  const category=e.target.closest('[data-category]');
-  if(category){state.type=category.dataset.category;$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.type===state.type)));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
   const heart=e.target.closest('[data-wishlist]');
-  if(heart){e.preventDefault();e.stopPropagation();const id=heart.dataset.wishlist;if(state.wishlist.has(id))state.wishlist.delete(id);else state.wishlist.add(id);try{localStorage.setItem('bt-things-wishlist',JSON.stringify([...state.wishlist]));}catch(err){}const saved=state.wishlist.has(id);heart.setAttribute('aria-pressed',String(saved));heart.setAttribute('aria-label',(saved?'Hapus dari':'Simpan ke')+' Wishlist');heart.innerHTML='<i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i>';toast(saved?'Ditambahkan ke Wishlist.':'Dihapus dari Wishlist.');return;}
-  const b=e.target.closest('[data-open]');if(b){e.preventDefault();openDetail(b.dataset.open);}
+  if(heart){
+   e.preventDefault();e.stopPropagation();
+   const id=heart.dataset.wishlist;
+   if(state.wishlist.has(id))state.wishlist.delete(id);else state.wishlist.add(id);
+   try{localStorage.setItem('bt-things-wishlist',JSON.stringify([...state.wishlist]));}catch(err){}
+   const saved=state.wishlist.has(id);
+   heart.setAttribute('aria-pressed',String(saved));
+   heart.setAttribute('aria-label',(saved?'Hapus dari':'Simpan ke')+' Wishlist');
+   heart.innerHTML='<i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i>';
+   toast(saved?'Ditambahkan ke Wishlist.':'Dihapus dari Wishlist.');
+   return;
+  }
+  const open=e.target.closest('[data-open]');
+  if(open){e.preventDefault();openDetail(open.dataset.open);return;}
+  const activity=e.target.closest('[data-activity-group]');
+  if(activity){
+   state.view='Aktivitas';state.activityGroup=activity.dataset.activityGroup;state.type='Semua';
+   state.query='';search.value='';
+   $$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==='Aktivitas')));
+   render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;
+  }
+  const destination=e.target.closest('[data-destination-type]');
+  if(destination){
+   state.view='Destinasi';state.type=destination.dataset.destinationType;state.activityGroup='';state.query='';search.value='';
+   $$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==='Destinasi')));
+   render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});
+  }
  });
- grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();openDetail(e.target.dataset.open);}});
+ grid.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){
+   e.preventDefault();openDetail(e.target.dataset.open);
+  }
+ });
  detail.addEventListener('click',e=>{
   const b=e.target.closest('[data-open]');if(b){openDetail(b.dataset.open);return;}
   let n=null;if(e.target.closest('[data-next]'))n=1;if(e.target.closest('[data-prev]'))n=-1;
@@ -192,36 +219,10 @@
   const destination=e.target.closest('[data-destination-type]');
   if(destination){state.view='Destinasi';state.type=destination.dataset.destinationType;state.activityGroup='';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}
  });
- $$('.td-discover-card[data-area]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.area;state.query=b.dataset.area;state.view='Destinasi';state.type='Semua';state.activityGroup='';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==='Destinasi')));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
  const sticky=$('.td-sticky-search');let frame=false;
- function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',sticky.getBoundingClientRect().top<=0&&window.scrollY>100);});}
+ function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',window.scrollY>180);});}
  window.addEventListener('scroll',updateSticky,{passive:true});window.addEventListener('resize',updateSticky);updateSticky();
- try{
-  render();
-  if(!grid.children.length)throw new Error('Katalog tidak menghasilkan kartu');
- }catch(renderError){
-  console.error('Things to Do render fallback:',renderError);
-  const fallbackHeading=$('#tdResultsHeading');
-  if(fallbackHeading&&grid&&experienceItems.length){
-   const fallbackTitle=fallbackHeading.querySelector('h2');
-   const fallbackCopy=fallbackHeading.querySelector('p');
-   if(fallbackTitle)fallbackTitle.textContent='Aktivitas & pengalaman di Bali';
-   if(fallbackCopy)fallbackCopy.textContent='Jelajahi 100 ide pengalaman dalam 10 kategori.';
-   const fallbackCount=$('#tdResultCount');
-   if(fallbackCount)fallbackCount.textContent=experienceItems.length+' aktivitas & pengalaman';
-   grid.classList.remove('td-category-mosaic','td-category-home');
-   grid.innerHTML=experienceItems.map(p=>'<article class="td-card td-card-fallback"><div class="td-card-body"><div class="td-card-meta">'+esc(p.experienceCategory)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot">'+esc(p.area)+' · Lihat informasi</div></div></article>').join('');
-  }
- }
-  // Re-check the default catalogue after the page has fully painted.
-  // Some mobile browsers restore/replace page content after deferred scripts run.
-  const ensureDefaultCards=()=>{
-   if(!state.query&&['Semua','Aktivitas'].includes(state.view)&&!grid.querySelector('.td-card')){
-    try{render();}catch(err){console.error('Things to Do initial catalogue retry:',err);}
-   }
-  };
-  requestAnimationFrame(ensureDefaultCards);
-  window.addEventListener('pageshow',ensureDefaultCards);
-
+ render();
+ if(!grid.children.length)console.error('Things to Do: initial render produced no cards.');
 })();
