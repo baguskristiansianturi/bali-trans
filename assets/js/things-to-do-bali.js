@@ -19,25 +19,57 @@
  {id:'panorama-uluwatu',title:'Panorama Tebing Uluwatu',type:'Aktivitas',area:'Pecatu, Badung',summary:'Menikmati pemandangan laut lepas dari kawasan tebing Uluwatu.',slides:2,parent:'pura-uluwatu',activities:[],info:[['ticket','Tiket kawasan','Ikuti ketentuan tiket masuk kawasan yang berlaku.'],['info','Catatan','Jaga jarak aman dari tepi tebing.']],note:'Tarif akses mengikuti ketentuan pengelola kawasan.'},
  {id:'kecak-uluwatu',title:'Pertunjukan Tari Kecak',type:'Budaya',area:'Uluwatu, Badung',summary:'Pertunjukan seni tradisional Bali yang dapat dinikmati sesuai jadwal.',slides:2,parent:'pura-uluwatu',activities:[],info:[['ticket','Tiket pertunjukan','Harga dan jadwal perlu dikonfirmasi kepada penyelenggara.'],['clock','Jadwal','Periksa jadwal pada tanggal kunjungan.']],note:'Harga pertunjukan dapat berbeda dari tiket masuk kawasan.'}
  ];
- const state={type:'Semua',query:'',stack:[],slide:0,scrollY:0};
+
+ const photoSets={
+  'pantai-kuta':[
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Sunset%20on%20Kuta%20Beach%2C%20Bali.jpg?width=1280',alt:'Suasana matahari terbenam di Pantai Kuta, Bali',credit:'Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Sunset_on_Kuta_Beach,_Bali.jpg'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Kuta_Beach_at_sunset.jpg?width=1280',alt:'Pantai Kuta saat matahari terbenam',credit:'Photowiki1 · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Kuta_Beach_at_sunset.jpg'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Bali_-_Sunset_at_Kuta_Beach.JPG?width=1280',alt:'Pemandangan senja di Pantai Kuta, Bali',credit:'Azreey · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Bali_-_Sunset_at_Kuta_Beach.JPG'}
+  ],
+  'pasar-seni-kuta':[
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/UbudMarket.jpg?width=1280',alt:'Foto representatif suasana pasar kerajinan Bali, bukan dokumentasi Pasar Seni Kuta',credit:'Wikimedia Commons · CC BY-SA 1.0',source:'https://commons.wikimedia.org/wiki/File:UbudMarket.jpg',representative:true},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Bali_026_-_Ubud_-_hand-made_baskets.jpg?width=1280',alt:'Foto representatif kerajinan anyaman Bali, bukan dokumentasi Pasar Seni Kuta',credit:'mckaysavage · Wikimedia Commons · CC BY 2.0',source:'https://commons.wikimedia.org/wiki/File:Bali_026_-_Ubud_-_hand-made_baskets.jpg',representative:true}
+  ],
+  'pura-uluwatu':[
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple%2C_Bali.jpg?width=1280',alt:'Tebing dan kawasan Pura Uluwatu di Bali',credit:'Emma THERY · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Cliff_at_Uluwatu_temple,_Bali.jpg'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Uluwatu_Temple_Cliff%2C_Bali.jpg?width=1280',alt:'Pemandangan tebing Pura Uluwatu, Bali',credit:'Ken Eckert · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Uluwatu_Temple_Cliff,_Bali.jpg'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Tebing_Uluwatu_Bali.jpg?width=1280',alt:'Panorama tebing Uluwatu di Pecatu, Bali',credit:'Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Tebing_Uluwatu_Bali.jpg'}
+  ],
+  'ubud':[
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraced_fields_in_Ubud.JPG?width=1280',alt:'Sawah terasering di kawasan Ubud, Bali',credit:'Rudolph A. Furtado · Wikimedia Commons · CC0',source:'https://commons.wikimedia.org/wiki/File:Rice_terraced_fields_in_Ubud.JPG'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraces%2C_Ubud%2C_Bali.jpg?width=1280',alt:'Hamparan sawah terasering Tegallalang, Ubud, Bali',credit:'Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Rice_terraces,_Ubud,_Bali.jpg'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Ubud_Rice_Fields.jpg?width=1280',alt:'Pemandangan sawah di sekitar Ubud, Bali',credit:'Jos Dielis · Wikimedia Commons · CC BY 2.0',source:'https://commons.wikimedia.org/wiki/File:Ubud_Rice_Fields.jpg'}
+  ],
+  'water-sports':[
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Tanjung_Benoa.JPG?width=1280',alt:'Pemandangan pesisir Tanjung Benoa, Bali',credit:'Anton Leddin · Wikimedia Commons · CC BY-SA 3.0',source:'https://commons.wikimedia.org/wiki/File:Tanjung_Benoa.JPG'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Tanjung.jpg?width=1280',alt:'Pantai Tanjung Benoa, Bali',credit:'Balitours1 · Wikimedia Commons · CC BY-SA 3.0',source:'https://commons.wikimedia.org/wiki/File:Tanjung.jpg'}
+  ],
+  'spa-bali':[
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Bali_Ubud_spa.jpg?width=1280',alt:'Suasana spa di kawasan Ubud, Bali',credit:'Jeong seolah · Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Bali_Ubud_spa.jpg'},
+   {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Massage_in_Bali_Indonesia.jpg?width=1280',alt:'Perawatan pijat tradisional di Bali',credit:'Peter van der Sluijs · Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Massage_in_Bali_Indonesia.jpg'}
+  ]
+ };
+ function photosFor(p){return photoSets[p.id]||(p.parent?photosFor(items.find(x=>x.id===p.parent)||{}):photoSets['pantai-kuta']);}
+ function imageMarkup(photo,cls){return '<img class="'+cls+'" src="'+photo.src+'" alt="'+esc(photo.alt)+'" loading="lazy" decoding="async">';}
+\n const state={type:'Semua',query:'',stack:[],slide:0,scrollY:0};
  const grid=$('#tdResultsGrid'),search=$('#tdSearchInput'),overlay=$('#tdDetailOverlay'),detail=$('#tdDetailContent');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const icons={ticket:'ticket',users:'users',clock:'clock',info:'circle-info',bag:'bag-shopping',wallet:'wallet',map:'map-location-dot',shirt:'shirt',list:'list-check'};
  function toast(msg){const el=$('#tdToast');el.textContent=msg;el.classList.add('is-visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('is-visible'),3000);}
- function card(p){return '<article class="td-card"><button class="td-card-image td-open-card" type="button" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'"><span class="td-image-placeholder"><i class="fa-regular fa-image"></i></span></button><div class="td-card-body"><div class="td-card-meta">'+esc(p.type)+' <span class="dot"></span> '+esc(p.area.split(',')[0])+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span><a href="#" data-open="'+p.id+'">Lihat detail <i class="fa-solid fa-arrow-right"></i></a></div></div></article>';}
+ function card(p){const photo=photosFor(p)[0];return '<article class="td-card"><button class="td-card-image td-open-card" type="button" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+(photo.representative?'<span class="td-photo-note">Foto representatif</span>':'')+'</button><div class="td-card-body"><div class="td-card-meta">'+esc(p.type)+' <span class="dot"></span> '+esc(p.area.split(',')[0])+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span><a href="#" data-open="'+p.id+'">Lihat detail <i class="fa-solid fa-arrow-right"></i></a></div></div></article>';}
  function render(){
   const q=state.query.toLocaleLowerCase('id');
   const rows=items.filter(p=>!p.parent&&(state.type==='Semua'||p.type===state.type)&&(!q||[p.title,p.type,p.area,p.summary].join(' ').toLocaleLowerCase('id').includes(q)));
   $('#tdResultCount').textContent=rows.length+' pilihan';
   grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="td-empty"><strong>Belum ada informasi yang cocok.</strong>Coba kata pencarian atau kategori lain.</div>';
  }
- function activityMarkup(p){return (p.activities||[]).map(([id,title])=>{const child=items.find(x=>x.id===id);return child?'<button class="td-activity-card" type="button" data-open="'+id+'"><span class="td-activity-placeholder"><i class="fa-regular fa-image"></i></span><strong>'+esc(title)+'</strong><small>Lihat informasi</small></button>':'';}).join('');}
+ function activityMarkup(p){return (p.activities||[]).map(([id,title])=>{const child=items.find(x=>x.id===id);return child?'<button class="td-activity-card" type="button" data-open="'+id+'">'+imageMarkup(photosFor(child)[0],'td-activity-photo')+'<strong>'+esc(title)+'</strong><small>Lihat informasi</small></button>':'';}).join('');}
  function renderDetail(){
   const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;
   state.slide=0;
   const info=(p.info||[]).map(([ic,t,body])=>'<article class="td-info-card"><span class="td-info-icon"><i class="fa-solid fa-'+(icons[ic]||'circle-info')+'"></i></span><h3>'+esc(t)+'</h3><p>'+esc(body)+'</p></article>').join('');
-  const dots=Array.from({length:p.slides||2},(_,i)=>'<button type="button" data-slide="'+i+'" aria-label="Tampilan '+(i+1)+'" aria-current="'+(i===0)+'"></button>').join('');
-  detail.innerHTML='<div class="td-detail-hero"><div class="td-detail-placeholder" id="tdHeroVisual"><i class="fa-regular fa-image"></i></div><div class="td-hero-controls"><div class="td-hero-dots">'+dots+'</div><div class="td-hero-arrows"><button type="button" data-prev aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><button type="button" data-next aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div></div></div>'+
+  const gallery=photosFor(p);\n  const dots=Array.from({length:gallery.length},(_,i)=>'<button type="button" data-slide="'+i+'" aria-label="Tampilan '+(i+1)+'" aria-current="'+(i===0)+'"></button>').join('');
+  detail.innerHTML='<div class="td-detail-hero">'+imageMarkup(gallery[0],'td-detail-photo').replace('<img ','<img id="tdHeroImage" ')+'<a class="td-photo-credit" id="tdPhotoCredit" href="'+gallery[0].source+'" target="_blank" rel="noopener">Foto: '+esc(gallery[0].credit)+'</a><div class="td-hero-controls"><div class="td-hero-dots">'+dots+'</div><div class="td-hero-arrows"><button type="button" data-prev aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><button type="button" data-next aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div></div></div>'+
   '<header class="td-detail-intro"><p class="td-detail-kicker">'+esc(p.type)+' · Things to Do Bali</p><h1>'+esc(p.title)+'</h1><p>'+esc(p.summary)+'</p><a class="td-detail-location" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.title+' '+p.area)+'" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i>'+esc(p.area)+' · Lihat lokasi</a></header>'+
   '<section class="td-detail-section"><h2>Informasi kunjungan</h2><p>Geser untuk melihat tiket, keterangan, dan catatan penting.</p><div class="td-info-rail">'+info+'</div></section>'+
   ((p.activities&&p.activities.length)?'<section class="td-detail-section"><h2>Apa yang bisa dilakukan?</h2><p>Pilih aktivitas untuk melihat informasi ringkasnya.</p><div class="td-activity-grid">'+activityMarkup(p)+'</div></section>':'')+
@@ -55,7 +87,7 @@
   const b=e.target.closest('[data-open]');if(b){openDetail(b.dataset.open);return;}
   let n=null;if(e.target.closest('[data-next]'))n=1;if(e.target.closest('[data-prev]'))n=-1;
   const dot=e.target.closest('[data-slide]');if(dot)n=Number(dot.dataset.slide)-state.slide;
-  if(n!==null){const p=items.find(x=>x.id===state.stack[state.stack.length-1]);state.slide=(state.slide+n+(p.slides||2))%(p.slides||2);$$('.td-hero-dots button',detail).forEach((x,i)=>x.setAttribute('aria-current',String(i===state.slide)));}
+  if(n!==null){const p=items.find(x=>x.id===state.stack[state.stack.length-1]);const gallery=photosFor(p);state.slide=(state.slide+n+gallery.length)%gallery.length;const photo=gallery[state.slide];const hero=$('#tdHeroImage',detail);hero.src=photo.src;hero.alt=photo.alt;$('#tdPhotoCredit',detail).href=photo.source;$('#tdPhotoCredit',detail).textContent='Foto: '+photo.credit;$('.td-hero-dots button',detail).forEach((x,i)=>x.setAttribute('aria-current',String(i===state.slide)));}
  });
  $('#tdDetailShare').addEventListener('click',async()=>{const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;const url=location.href.split('#')[0]+'#td-'+p.id;if(navigator.share){try{await navigator.share({title:p.title,text:p.summary,url});}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Tautan detail disalin.');}catch(e){toast('Bagikan halaman ini melalui menu browser.');}}else toast('Bagikan halaman ini melalui menu browser.');});
  search.addEventListener('input',()=>{state.query=search.value.trim();render();});
