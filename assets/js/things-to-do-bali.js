@@ -84,14 +84,23 @@
   const detailCount=(p.activities||[]).length;
   return '<article class="td-card"><div class="td-card-image td-open-card" role="button" tabindex="0" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(categoryLabel)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><div class="td-card-meta"><span>'+esc(p.area.split(',')[0])+'</span><span class="dot"></span><span>Bali</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span><span class="td-card-detail">'+(detailCount?detailCount+' aktivitas':'Info tempat')+' <i class="fa-solid fa-arrow-right"></i></span></div></div></article>';
 }
- const activityGroups=[
-  {id:'air',title:'Aktivitas air',copy:'Snorkeling, diving, banana boat, dan permainan laut.',photo:'water-sports',ids:['water-sports','banana-boat','snorkeling','snorkeling-amed','diving'],shape:'td-mosaic-feature'},
-  {id:'pantai',title:'Pengalaman pantai',copy:'Berselancar, menikmati sunset, dan kegiatan tepi laut.',photo:'pantai-kuta',ids:['surf-kuta','sunset-kuta','main-pantai'],shape:'td-mosaic-tall'},
-  {id:'budaya',title:'Seni & pertunjukan',copy:'Mengenal seni pertunjukan dan pengalaman budaya.',photo:'pura-uluwatu',ids:['kecak-uluwatu'],shape:''},
-  {id:'kuliner',title:'Pengalaman kuliner',copy:'Menjelajahi rasa dan suasana kuliner lokal.',photo:'pasar-seni-kuta',ids:['kuliner-kuta'],shape:''},
-  {id:'wellness',title:'Relaksasi & wellness',copy:'Spa dan pengalaman merawat diri.',photo:'spa-bali',ids:['spa-bali'],shape:'td-mosaic-wide'},
-  {id:'alam',title:'Jelajah alam & satwa',copy:'Temukan pengalaman alam yang menarik, termasuk mengamati dolphin di Lovina.',photo:'pantai-kuta',ids:['dolphin-lovina'],shape:''}
- ];
+ const activityGroups=[...new Set(experienceItems.map(p=>p.experienceCategory))].map((title,index)=>{
+  const rows=experienceItems.filter(p=>p.experienceCategory===title);
+  const first=rows[0],photo=photosFor(first)[0];
+  const descriptions={
+   'Adventure & Outdoor':'Petualangan di darat, jalur alam, dan aktivitas yang memacu adrenalin.',
+   'Water Activities':'Jelajahi laut Bali lewat olahraga air dan pengalaman di bawah permukaan.',
+   'Ocean & Marine Experiences':'Nikmati kehidupan laut, perjalanan perahu, dan suasana pesisir.',
+   'Culture & Local Experiences':'Kenali tradisi, seni, dan keseharian masyarakat Bali.',
+   'Food & Culinary':'Cicipi cita rasa Bali dan ikuti pengalaman kuliner setempat.',
+   'Wellness & Relaxation':'Luangkan waktu untuk relaksasi, perawatan, dan kebugaran.',
+   'Nature & Scenic Experiences':'Temukan lanskap, panorama, dan keindahan alam Bali.',
+   'Family & Fun Activities':'Pilihan kegiatan menyenangkan untuk dinikmati bersama keluarga.',
+   'Unique & Special Experiences':'Pengalaman berbeda untuk membuat perjalanan lebih berkesan.',
+   'Shopping & Creative Experiences':'Jelajahi kerajinan, belanja lokal, dan kegiatan kreatif.'
+  };
+  return {id:'experience-group-'+index,title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id),shape:''};
+ });
  const activityItems=experienceItems;
  const destinationGroups=[
   {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
@@ -113,9 +122,11 @@
  }
  function homeActivitySection(group,index){
   const rows=group.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean);
-  const list=rows.length?rows.map(p=>'<article class="td-home-list-item">'+imageMarkup(photosFor(p)[0],'td-home-list-photo')+'<span class="td-home-list-copy"><strong>'+esc(p.title)+'</strong><small>'+esc(p.summary)+'</small><button type="button" data-open="'+p.id+'">Lihat pengalaman <i class="fa-solid fa-arrow-right"></i></button></span></article>').join(''):'<p class="td-home-list-empty">Pilihan pengalaman dalam kategori ini akan segera ditampilkan.</p>';
-  const carousel='<div class="td-home-side-card" style="--td-home-image:url(&quot;'+(photoSets[group.photo]?.[0]?.src||photoSets['pantai-kuta'][0].src)+'&quot;)"><span class="td-home-side-shade"></span><span class="td-home-side-label">JELAJAHI KATEGORI</span><strong>'+esc(group.title)+'</strong><p>'+esc(group.copy)+'</p><button type="button" data-activity-group="'+group.id+'">Lihat semua pengalaman <i class="fa-solid fa-arrow-right"></i></button></div>';
-  return '<section class="td-home-activity-section"><header class="td-home-section-heading"><span>0'+(index+1)+'</span><div><h3>'+esc(group.title)+'</h3><p>'+esc(group.copy)+'</p></div></header><div class="td-home-section-layout"><div class="td-home-list">'+list+'</div>'+carousel+'</div></section>';
+  const lead=rows[0],leadPhoto=photosFor(lead)[0];
+  const list=rows.slice(0,3).map((p,i)=>'<article class="td-editorial-row td-editorial-row-'+i+'">'+imageMarkup(photosFor(p)[0],'td-editorial-row-photo')+'<span class="td-editorial-row-copy"><small>'+esc(p.experienceCategory)+'</small><strong>'+esc(p.title)+'</strong><span>'+esc(p.summary)+'</span><button type="button" data-open="'+p.id+'">Lihat pengalaman <i class="fa-solid fa-arrow-right"></i></button></span></article>').join('');
+  const rail=rows.slice(3,7).map(p=>'<button type="button" class="td-experience-tile" data-open="'+p.id+'">'+imageMarkup(photosFor(p)[0],'td-experience-tile-photo')+'<span><strong>'+esc(p.title)+'</strong><small>'+esc(p.area)+'</small></span></button>').join('');
+  const side='<aside class="td-editorial-aside"><div class="td-editorial-aside-photo">'+imageMarkup(leadPhoto,'')+'<span>JELAJAHI BALI</span></div><div class="td-editorial-aside-copy"><small>'+String(index+1).padStart(2,'0')+' / 10 KATEGORI</small><h4>'+esc(group.title)+'</h4><p>'+esc(group.copy)+'</p><button type="button" data-activity-group="'+group.id+'">Lihat semua '+rows.length+' pengalaman <i class="fa-solid fa-arrow-right"></i></button></div></aside>';
+  return '<section class="td-editorial-section td-editorial-section-'+(index%3)+'"><header class="td-editorial-heading"><span>'+String(index+1).padStart(2,'0')+'</span><div><h3>'+esc(group.title)+'</h3><p>'+esc(group.copy)+'</p></div><em>'+rows.length+' pengalaman</em></header><div class="td-editorial-layout"><div class="td-editorial-main">'+list+(rail?'<div class="td-experience-rail-heading"><strong>Masih banyak yang bisa dicoba</strong><span>Geser untuk menjelajah</span></div><div class="td-experience-rail">'+rail+'</div>':'')+'</div>'+side+'</div></section>';
  }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
@@ -125,8 +136,8 @@
    heading.querySelector('p').textContent='Pilih pengalaman yang ingin Anda coba. Setiap aktivitas dapat ditemukan di berbagai destinasi di Bali.';
    $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
    grid.classList.remove('td-category-mosaic');grid.classList.add('td-category-home');
-   const featured=activityGroups[0],featuredPhoto=photoSets[featured.photo]?.[0]||photoSets['water-sports'][0];
-   grid.innerHTML='<section class="td-home-feature"><img src="'+featuredPhoto.src+'" alt="'+esc(featured.title)+' di Bali" loading="eager"><span class="td-home-feature-shade"></span><div class="td-home-feature-copy"><span>PILIHAN PENGALAMAN BALI</span><h3>Temukan pengalaman yang ingin Anda coba</h3><p>Dari petualangan di laut hingga budaya, kuliner, dan relaksasi. Temukan aktivitasnya, lalu pilih destinasi yang sesuai.</p><button type="button" data-activity-group="'+featured.id+'">Jelajahi pengalaman <i class="fa-solid fa-arrow-right"></i></button></div></section>'+activityGroups.map(homeActivitySection).join('');
+   const featured=experienceItems[0],featuredPhoto=photosFor(featured)[0];
+   grid.innerHTML='<section class="td-editorial-feature">'+imageMarkup(featuredPhoto,'td-editorial-feature-photo')+'<div class="td-editorial-feature-shade"></div><div class="td-editorial-feature-copy"><span>PENGALAMAN PILIHAN</span><h3>'+esc(featured.title)+'</h3><p>'+esc(featured.summary)+' Temukan aktivitas yang sesuai, lalu pilih destinasi tempat Anda ingin mencobanya.</p><button type="button" data-open="'+featured.id+'">Jelajahi pengalaman <i class="fa-solid fa-arrow-right"></i></button></div><div class="td-editorial-feature-index"><strong>01</strong><span>100 PENGALAMAN<br>10 KATEGORI</span></div></section>'+activityGroups.map(homeActivitySection).join('');
    return;
   }
   if(!q&&state.view==='Destinasi'&&state.type==='Semua'){
