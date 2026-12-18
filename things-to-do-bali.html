@@ -2,33 +2,138 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,follow">
-  <title>Things to Do in Bali | Bali Trans</title>
-  <meta name="description" content="Panduan aktivitas dan pengalaman menarik yang dapat dilakukan selama berada di Bali sedang disiapkan.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Things to Do Bali: Temukan Hal Menarik di Sekitar Anda | Bali Trans</title>
+  <meta name="description" content="Jelajahi kuliner, aktivitas, tempat belanja, dan referensi wisata Bali. Temukan hal menarik berdasarkan lokasi dan area terdekat Anda.">
   <link rel="canonical" href="https://baguskristiansianturi.github.io/bali-trans/things-to-do-bali.html">
+  <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="./assets/css/global-shell.css?v=20261219-footer-routes">
+  <link rel="stylesheet" href="./assets/css/things-to-do-bali.css?v=20261219-discovery-1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    body{margin:0;background:#f7f9fb;color:#17324b;font-family:Inter,system-ui,-apple-system,sans-serif}
-    .bt-pending-page{min-height:48vh;display:grid;place-items:center;padding:56px 16px 64px}
-    .bt-pending-card{width:min(100%,760px);padding:clamp(28px,6vw,52px);background:#fff;border:1px solid #e7edf2;border-radius:18px;text-align:center;box-shadow:0 12px 36px rgba(20,48,72,.05)}
-    .bt-pending-kicker{margin:0 0 12px;color:#0b83b8;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .bt-pending-card h1{margin:0;color:#15344e;font-size:clamp(26px,5vw,38px);line-height:1.2;font-weight:600}
-    .bt-pending-copy{max-width:520px;margin:16px auto 0;color:#657789;font-size:14px;line-height:1.8}
-    .bt-pending-status{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 14px;border-radius:999px;background:#f0f5f8;color:#50677a;font-size:12px;font-weight:600}
-    .bt-pending-status i{font-size:12px}
-  </style>
   <script src="./assets/js/global-shell.js?v=20261219-footer-routes" defer></script>
+  <script src="./assets/js/things-to-do-bali.js?v=20261219-discovery-1" defer></script>
 </head>
-<body>
-  <main class="bt-pending-page">
-    <section class="bt-pending-card" aria-labelledby="pending-title">
-      <p class="bt-pending-kicker">Bali Trans · Informasi perjalanan</p>
-      <h1 id="pending-title">Things to Do in Bali</h1>
-      <p class="bt-pending-copy">Panduan aktivitas dan pengalaman menarik yang dapat dilakukan selama berada di Bali sedang disiapkan. Halaman ini sedang dalam pengembangan. Informasi lengkap akan tersedia setelah proses peninjauan dan penyusunan konten selesai.</p>
-      <span class="bt-pending-status"><i class="fa-regular fa-clock" aria-hidden="true"></i> Konten sedang diaudit dan disiapkan</span>
+<body class="td-page">
+  <main>
+    <section class="td-hero">
+      <div class="td-wrap">
+        <p class="td-eyebrow">Things to Do · Bali</p>
+        <h1>Bali, lebih banyak untuk dijelajahi.</h1>
+        <p class="td-hero-copy">Temukan hal menarik di sekitar Anda. Dari kuliner dan tempat belanja hingga aktivitas, kawasan, dan cerita lokal yang layak dikenal.</p>
+      </div>
+    </section>
+
+    <div class="td-sticky-search">
+      <div class="td-wrap">
+        <form class="td-search-shell" id="tdSearchForm" role="search">
+          <div class="td-search-row">
+            <span class="td-search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input class="td-search-input" id="tdSearchInput" type="search" placeholder="Cari tempat, kuliner, aktivitas, atau referensi..." autocomplete="off" aria-label="Cari tempat atau aktivitas di Bali">
+            <button class="td-search-submit" type="submit">Cari</button>
+          </div>
+        </form>
+        <div class="td-location-row">
+          <button class="td-location-button" type="button" id="tdLocateButton"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Gunakan lokasi saya</button>
+          <span class="td-location-status" id="tdLocationStatus">Lokasi hanya digunakan setelah Anda mengizinkan akses.</span>
+        </div>
+        <nav class="td-category-rail" aria-label="Jelajahi berdasarkan topik">
+          <button class="td-category" type="button" data-type="Semua" aria-pressed="true"><i class="fa-solid fa-compass"></i> Semua</button>
+          <button class="td-category" type="button" data-type="Kuliner" aria-pressed="false"><i class="fa-solid fa-utensils"></i> Kuliner</button>
+          <button class="td-category" type="button" data-type="Aktivitas" aria-pressed="false"><i class="fa-solid fa-person-hiking"></i> Aktivitas</button>
+          <button class="td-category" type="button" data-type="Tempat Belanja" aria-pressed="false"><i class="fa-solid fa-bag-shopping"></i> Tempat Belanja</button>
+          <button class="td-category" type="button" data-type="Referensi" aria-pressed="false"><i class="fa-regular fa-compass"></i> Referensi</button>
+        </nav>
+      </div>
+    </div>
+
+    <section class="td-content">
+      <div class="td-wrap">
+        <div class="td-location-banner">
+          <div class="td-location-banner-main">
+            <span class="td-location-pin"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+            <span>
+              <strong id="tdLocationTitle">Temukan hal menarik di sekitar Anda</strong>
+              <small id="tdLocationDescription">Aktifkan lokasi untuk mulai dari jarak 1 km, lalu perluas hingga 5 km jika diperlukan.</small>
+            </span>
+          </div>
+          <button type="button" id="tdLocationBannerButton">Deteksi lokasi</button>
+        </div>
+
+        <div class="td-section-head" id="tdResultsHeading">
+          <div>
+            <h2>Untuk dijelajahi</h2>
+            <p>Temukan cerita dan pengalaman dari berbagai kawasan di Bali.</p>
+          </div>
+          <button class="td-filter-button" type="button" id="tdFilterOpen"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filter</button>
+        </div>
+        <div class="td-results-tools">
+          <span class="td-result-count" id="tdResultCount">Memuat informasi...</span>
+          <span class="td-result-count" id="tdRadiusText">Aktifkan lokasi untuk hasil terdekat</span>
+        </div>
+        <div class="td-results-grid" id="tdResultsGrid" aria-live="polite"></div>
+
+        <section class="td-discover">
+          <div class="td-section-head">
+            <div>
+              <h2>Jelajahi kawasan Bali</h2>
+              <p>Setiap kawasan memiliki cerita dan hal menariknya sendiri.</p>
+            </div>
+          </div>
+          <div class="td-discover-grid">
+            <a class="td-discover-card" href="./index.html?page=destinations">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1100&q=80" alt="Pemandangan kawasan wisata Bali" loading="lazy" decoding="async">
+              <span class="td-discover-copy"><small>Kenali setiap kawasan</small><strong>Jelajahi destinasi Bali</strong></span>
+            </a>
+            <a class="td-discover-card" href="./bali-adventure-activities.html">
+              <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=800&q=78" alt="Aktivitas selancar di Bali" loading="lazy" decoding="async">
+              <span class="td-discover-copy"><small>Pengalaman</small><strong>Aktivitas di Bali</strong></span>
+            </a>
+            <a class="td-discover-card" href="./blog/">
+              <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=78" alt="Suasana budaya dan kehidupan lokal Bali" loading="lazy" decoding="async">
+              <span class="td-discover-copy"><small>Cerita dan wawasan</small><strong>Baca panduan Bali</strong></span>
+            </a>
+          </div>
+          <p class="td-nearby-note">Jarak dan rekomendasi terdekat ditampilkan berdasarkan koordinat lokasi perangkat dan data lokasi konten yang tersedia. Ketersediaan informasi akan terus bertambah.</p>
+        </section>
+      </div>
     </section>
   </main>
+
+  <div class="td-mobile-bottom"><button type="button" id="tdMobileFilterOpen"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Atur pencarian dan jarak</button></div>
+
+  <div class="td-modal-backdrop" id="tdFilterModal" aria-hidden="true">
+    <section class="td-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="tdFilterTitle">
+      <div class="td-sheet-handle"></div>
+      <div class="td-sheet-head">
+        <h2 id="tdFilterTitle">Atur pencarian</h2>
+        <button class="td-sheet-close" type="button" id="tdFilterClose" aria-label="Tutup filter"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="td-filter-group">
+        <h3>Jenis informasi</h3>
+        <div class="td-chip-list">
+          <button class="td-chip" type="button" data-filter-type="Semua" aria-pressed="true">Semua</button>
+          <button class="td-chip" type="button" data-filter-type="Kuliner" aria-pressed="false">Kuliner</button>
+          <button class="td-chip" type="button" data-filter-type="Aktivitas" aria-pressed="false">Aktivitas</button>
+          <button class="td-chip" type="button" data-filter-type="Tempat Belanja" aria-pressed="false">Tempat Belanja</button>
+          <button class="td-chip" type="button" data-filter-type="Referensi" aria-pressed="false">Referensi</button>
+        </div>
+      </div>
+      <div class="td-filter-group">
+        <h3>Jangkauan lokasi</h3>
+        <div class="td-chip-list">
+          <button class="td-chip" type="button" data-radius="1" aria-pressed="true">1 km</button>
+          <button class="td-chip" type="button" data-radius="2" aria-pressed="false">2 km</button>
+          <button class="td-chip" type="button" data-radius="3" aria-pressed="false">3 km</button>
+          <button class="td-chip" type="button" data-radius="4" aria-pressed="false">4 km</button>
+          <button class="td-chip" type="button" data-radius="5" aria-pressed="false">5 km</button>
+        </div>
+      </div>
+      <div class="td-sheet-actions">
+        <button class="td-filter-reset" type="button" id="tdFilterReset">Atur ulang</button>
+        <button class="td-filter-apply" type="button" id="tdFilterApply">Tampilkan hasil</button>
+      </div>
+    </section>
+  </div>
+  <div class="td-toast" id="tdToast" role="status" aria-live="polite"></div>
 </body>
 </html>
