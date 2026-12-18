@@ -298,3 +298,5 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
  .td-home-list-copy{padding:7px}
  .td-home-list-copy strong{font-size:11px}
 }
+
+.td-results-grid.td-home-layout{display:block;}
