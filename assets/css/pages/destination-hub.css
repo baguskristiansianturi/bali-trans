@@ -59,7 +59,10 @@
 .destination-hub__image-label--region{left:11px}
 .destination-hub__image-label--category{right:11px}
 .destination-hub__card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:16px 17px 17px}
-.destination-hub__card-location{margin:0 0 6px;color:#718895;font-size:10px;line-height:1.4}
+.destination-hub__card-location{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 6px;color:#718895;font-size:10px;line-height:1.4}
+.destination-hub__card-location>span:first-child{display:inline-flex;align-items:flex-start;gap:5px;min-width:0}
+.destination-hub__card-location>span:first-child i{flex:0 0 auto;margin-top:1px;color:#7892a2;font-size:10px}
+.destination-hub__card-distance{flex:0 0 auto;color:#496b7d;font-size:10px;font-weight:600;white-space:nowrap}
 .destination-hub__card-copy h3{margin:0;color:#183650;font-size:18px;font-weight:650;letter-spacing:-.015em;line-height:1.35}
 .destination-hub__card-description{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;min-height:60px;margin:9px 0 13px;color:#687c8e;font-size:12px;line-height:1.65}
 .destination-hub__card-link{margin-top:auto;color:#315f80;font-size:12px;font-weight:650}
@@ -251,3 +254,6 @@
 @keyframes destinationLocationValue{0%,67%{opacity:1;transform:translateX(0)}73%,88%{opacity:0;transform:translateX(-10px)}96%,100%{opacity:1;transform:translateX(0)}}
 @keyframes destinationLocationHint{0%,67%{opacity:0;transform:translateX(14px)}73%,82%{opacity:1;transform:translateX(0)}88%,100%{opacity:0;transform:translateX(-12px)}}
 @media(prefers-reduced-motion:reduce){.destination-hub__location-select-value{animation:none}.destination-hub__location-hint{animation:none;display:none}}
+
+.destination-hub__location-status{margin:-5px auto 10px;width:min(1180px,calc(100% - 40px));color:#8a5b35;font-size:11px;line-height:1.5}
+.destination-hub__location-status[hidden]{display:none}
