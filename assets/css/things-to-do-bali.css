@@ -214,3 +214,47 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
 @media(prefers-reduced-motion:reduce){
  .td-page *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Curated Things to Do discovery layout */
+.td-results-grid.td-category-home{display:flex;flex-direction:column;gap:0}
+.td-home-feature{position:relative;min-height:330px;overflow:hidden;border-radius:18px;background:#294c59;isolation:isolate;margin:0 0 38px}
+.td-home-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.td-home-feature-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,35,43,.84),rgba(14,35,43,.36) 65%,rgba(14,35,43,.08))}
+.td-home-feature-copy{position:relative;z-index:1;max-width:590px;padding:44px 42px;color:white}
+.td-home-feature-copy>span,.td-home-side-label{font-size:9px;letter-spacing:.14em;font-weight:700;color:#f4c9a9}
+.td-home-feature-copy h3{margin:13px 0 9px;font-size:clamp(25px,4vw,38px);line-height:1.12;font-weight:600;letter-spacing:-.035em}
+.td-home-feature-copy p{max-width:490px;margin:0;color:rgba(255,255,255,.88);font-size:13px;line-height:1.65}
+.td-home-feature-copy button,.td-home-side-card button{display:inline-flex;align-items:center;gap:9px;margin-top:19px;padding:10px 15px;border:0;border-radius:8px;background:#fff;color:#244d5b;font-size:11px;font-weight:650;cursor:pointer}
+.td-home-activity-section{padding:0 0 30px;margin:0 0 29px;border-bottom:1px solid #edf0ed}
+.td-home-section-heading{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
+.td-home-section-heading>span{display:grid;place-items:center;flex:none;width:31px;height:31px;border-radius:50%;background:#f8eee6;color:#a96b50;font-size:10px;font-weight:650}
+.td-home-section-heading h3{margin:1px 0 4px;color:var(--td-ink);font-size:19px;line-height:1.25;font-weight:600}
+.td-home-section-heading p{margin:0;color:var(--td-muted);font-size:11px;line-height:1.5}
+.td-home-section-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.8fr);gap:18px;align-items:stretch}
+.td-home-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+.td-home-list-item{display:flex;gap:13px;align-items:center;min-height:108px;padding:9px;border:1px solid #e9eeeb;border-radius:12px;background:#fff}
+.td-home-list-photo{width:126px;height:88px;flex:none;object-fit:cover;border-radius:8px;background:#f0f2ef}
+.td-home-list-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.td-home-list-copy strong{color:#254653;font-size:14px;line-height:1.35;font-weight:600}
+.td-home-list-copy small{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:4px;color:#77878b;font-size:10px;line-height:1.5}
+.td-home-list-copy button{margin-top:7px;padding:0;border:0;background:none;color:#347b83;font-size:10px;font-weight:650;cursor:pointer}
+.td-home-list-empty{margin:0;padding:18px;border:1px dashed #dfe7e3;border-radius:11px;color:#7a898d;font-size:11px;line-height:1.6}
+.td-home-side-card{position:relative;display:flex;min-height:100%;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;padding:23px;border-radius:14px;background-color:#315666;background-image:var(--td-home-image);background-size:cover;background-position:center;color:white;isolation:isolate}
+.td-home-side-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,35,43,.12),rgba(14,35,43,.86))}
+.td-home-side-card strong{margin-top:10px;font-size:23px;line-height:1.15;font-weight:600}
+.td-home-side-card p{margin:7px 0 0;color:rgba(255,255,255,.88);font-size:11px;line-height:1.55}
+.td-home-side-card button{margin-top:15px;font-size:10px}
+@media(max-width:680px){
+ .td-home-feature{min-height:290px;margin-bottom:30px;border-radius:14px}
+ .td-home-feature-copy{padding:29px 22px}
+ .td-home-feature-copy h3{font-size:27px}
+ .td-home-feature-copy p{font-size:11px;line-height:1.55}
+ .td-home-section-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .td-home-side-card{min-height:185px;padding:19px}
+ .td-home-side-card strong{font-size:21px}
+ .td-home-list-item{min-height:96px;gap:10px;padding:7px}
+ .td-home-list-photo{width:104px;height:80px}
+ .td-home-list-copy strong{font-size:12px}
+ .td-home-list-copy small{font-size:9px}
+}
