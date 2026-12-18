@@ -26,7 +26,7 @@ try{
     activityCards:cards.length,
     columns:activityGrid?getComputedStyle(activityGrid).gridTemplateColumns.split(' ').length:0,
     listCards:listCards.length,
-    listImageLeft:listCards.length>0&&getComputedStyle(listCards[0]).display==='flex'&&!!listCards[0].querySelector('img'),
+    listImageLeft:listCards.length>0&&getComputedStyle(listCards[0]).display==='grid'&&getComputedStyle(listCards[0]).gridTemplateColumns.split(' ').length===2&&listCards[0].firstElementChild?.tagName==='IMG'&&listCards[0].children[1]?.classList.contains('td-home-list-copy'),
     headings:[...grid.querySelectorAll('.td-home-feed-head h3')].map(x=>x.textContent.trim()),
     scrollWidth:document.documentElement.scrollWidth,
     viewport:innerWidth
