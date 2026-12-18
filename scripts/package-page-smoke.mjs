@@ -7,24 +7,35 @@ const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url||'
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});
 try{
- // Things to Do opens with a clean two-column mobile activity grid.
+ // Things to Do opens with a compact asymmetric category collage.
  {
   const page=await browser.newPage({viewport:{width:390,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text());});
   await page.goto('http://127.0.0.1:4173/things-to-do-bali.html',{waitUntil:'domcontentloaded'});
   await page.waitForTimeout(500);
-  const initial=await page.evaluate(()=>({
-   cards:document.querySelectorAll('#tdResultsGrid .td-card').length,
-   columns:getComputedStyle(document.querySelector('#tdResultsGrid')).gridTemplateColumns.split(' ').length,
-   hasRepeatedDetailCta:!!document.querySelector('#tdResultsGrid .td-card-detail, #tdResultsGrid button:not([data-wishlist])'),
-   scrollWidth:document.documentElement.scrollWidth,
-   viewport:innerWidth
-  }));
-  if(initial.cards!==100||initial.columns!==2||initial.hasRepeatedDetailCta)throw Error('Things to Do mobile grid mismatch: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
+  const initial=await page.evaluate(()=>{
+   const grids=[...document.querySelectorAll('#tdResultsGrid .td-mosaic-grid')];
+   const cards=[...document.querySelectorAll('#tdResultsGrid .td-mosaic-card')];
+   return {
+    sections:grids.length,
+    activityCards:grids[0]?.querySelectorAll('[data-activity-group]').length||0,
+    destinationCards:grids[1]?.querySelectorAll('[data-destination-type]').length||0,
+    columns:grids[0]?getComputedStyle(grids[0]).gridTemplateColumns.split(' ').length:0,
+    variedShapes:new Set(cards.flatMap(c=>['td-mosaic-feature','td-mosaic-horizontal','td-mosaic-tall','td-mosaic-small'].filter(k=>c.classList.contains(k)))).size,
+    hasRepeatedDetailCta:!!document.querySelector('#tdResultsGrid .td-card-detail'),
+    scrollWidth:document.documentElement.scrollWidth,
+    viewport:innerWidth
+   };
+  });
+  if(initial.sections!==2||initial.activityCards!==10||initial.destinationCards!==4||initial.columns!==2||initial.variedShapes<3||initial.hasRepeatedDetailCta)throw Error('Things to Do category collage mismatch: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
   if(initial.scrollWidth>initial.viewport+2)throw Error('Things to Do mobile overflow: '+JSON.stringify(initial));
+  await page.locator('#tdResultsGrid [data-activity-group]').first().click();
+  await page.waitForTimeout(150);
+  const category=await page.evaluate(()=>({cards:document.querySelectorAll('#tdResultsGrid .td-card').length,home:document.querySelector('#tdResultsGrid').classList.contains('td-category-home')}));
+  if(category.cards<1||category.home)throw Error('Things to Do category navigation failed: '+JSON.stringify(category));
   if(errors.length)throw Error('Things to Do browser errors: '+errors.join(' | '));
-  console.log('PASS Things to Do mobile grid: '+initial.cards+' experience cards, two columns, no repeated detail CTA');
+  console.log('PASS Things to Do mobile collage: 10 activity + 4 destination cards, varied layouts, category navigation');
   await page.close();
  }
  for(const width of [360,390,430]){
