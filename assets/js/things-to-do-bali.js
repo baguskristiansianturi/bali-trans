@@ -245,5 +245,31 @@
  function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',window.scrollY>180);});}
  window.addEventListener('scroll',updateSticky,{passive:true});window.addEventListener('resize',updateSticky);updateSticky();
  render();
+ // Editorial rails advance automatically, while yielding to touch, hover and keyboard use.
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reducedMotion){
+  window.setInterval(()=>{
+   $('.td-editorial-rail').forEach(rail=>{
+    if(document.hidden||rail.matches(':hover')||rail.contains(document.activeElement))return;
+    if(Date.now()-Number(rail.dataset.userActive||0)<4500)return;
+    const card=rail.querySelector('.td-editorial-card');
+    if(!card)return;
+    const gap=parseFloat(getComputedStyle(rail).columnGap)||0;
+    const step=card.getBoundingClientRect().width+gap;
+    const end=rail.scrollWidth-rail.clientWidth;
+    if(end<=4)return;
+    if(rail.scrollLeft>=end-8)rail.scrollTo({left:0,behavior:'smooth'});
+    else rail.scrollBy({left:step,behavior:'smooth'});
+   });
+  },3600);
+ }
+ grid.addEventListener('pointerdown',e=>{
+  const rail=e.target.closest('.td-editorial-rail');
+  if(rail)rail.dataset.userActive=String(Date.now());
+ },{passive:true});
+ grid.addEventListener('focusin',e=>{
+  const rail=e.target.closest('.td-editorial-rail');
+  if(rail)rail.dataset.userActive=String(Date.now());
+ });
  if(!grid.children.length)console.error('Things to Do: initial render produced no cards.');
 })();
