@@ -61,7 +61,7 @@
     if(destinationEmpty)destinationEmpty.hidden=destinationVisible>0;
   }
 
-  function updateAddress(){
+  function updateAddress(target='destinasi'){
     const next=new URL(window.location.href);
     if(active==='semua')next.searchParams.delete('kategori');
     else next.searchParams.set('kategori',active);
@@ -69,7 +69,7 @@
     else next.searchParams.set('lokasi',selectedLocation);
     if(selectedSubcategory==='semua')next.searchParams.delete('subkategori');
     else next.searchParams.set('subkategori',selectedSubcategory);
-    next.hash='destinasi';
+    next.hash=target;
     window.history.replaceState({},'',next.pathname+next.search+next.hash);
   }
 
@@ -81,7 +81,7 @@
     }
     syncControls();
     applyFilters();
-    updateAddress();
+    updateAddress('cerita-terbaru');
   }));
 
   locationCards.forEach(card=>card.addEventListener('click',()=>{
@@ -89,7 +89,7 @@
     active='destinasi';
     syncControls();
     applyFilters();
-    updateAddress();
+    updateAddress('destinasi');
   }));
 
   typeChips.forEach(chip=>chip.addEventListener('click',()=>{
@@ -97,7 +97,7 @@
     active='destinasi';
     syncControls();
     applyFilters();
-    updateAddress();
+    updateAddress('destinasi');
   }));
 
   searchForm?.addEventListener('submit',event=>{
