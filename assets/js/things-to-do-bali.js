@@ -72,7 +72,8 @@
  function toast(msg){const el=$('#tdToast');el.textContent=msg;el.classList.add('is-visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('is-visible'),3000);}
  function card(p){
   const photo=photosFor(p)[0],saved=state.wishlist.has(p.id),categoryLabel=(!p.parent&&p.type==='Aktivitas')?'Alam & lanskap':p.type;
-  return '<article class="td-card"><div class="td-card-image td-open-card" role="button" tabindex="0" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(categoryLabel)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><div class="td-card-meta">'+esc(p.area.split(',')[0])+' <span class="dot"></span> Bali</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span></div></div></article>';
+  const detailCount=(p.activities||[]).length;
+  return '<article class="td-card"><div class="td-card-image td-open-card" role="button" tabindex="0" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(categoryLabel)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><div class="td-card-meta"><span>'+esc(p.area.split(',')[0])+'</span><span class="dot"></span><span>Bali</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span><span class="td-card-detail">'+(detailCount?detailCount+' aktivitas':'Info tempat')+' <i class="fa-solid fa-arrow-right"></i></span></div></div></article>';
 }
  const activityGroups=[
   {id:'air',title:'Aktivitas air',copy:'Snorkeling, diving, banana boat, dan permainan laut.',photo:'water-sports',ids:['water-sports','banana-boat','snorkeling','snorkeling-amed','diving'],shape:'td-mosaic-feature'},
@@ -92,7 +93,10 @@
   const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
   const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
   const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
-  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-copy"><small>'+rows.length+' '+(kind==='activity'?'pengalaman':'destinasi')+'</small><strong>'+c.title+'</strong><span>'+c.copy+'</span><em>Jelajahi <i class="fa-solid fa-arrow-right"></i></em></span></button>';
+  const samples=rows.slice(0,2).map(p=>esc(p.title)).join(' · ');
+  const label=kind==='activity'?'AKTIVITAS & PENGALAMAN':'DESTINASI';
+  const countLabel=kind==='activity'?'pengalaman':'tempat';
+  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-top"><span class="td-mosaic-label">'+label+'</span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><span class="td-mosaic-examples"><i class="fa-solid fa-compass"></i>'+samples+'</span><em>Jelajahi kategori <i class="fa-solid fa-arrow-right"></i></em></span></button>';
  }
  function categorySection(title,description,cards,kind){
   return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
