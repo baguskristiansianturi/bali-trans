@@ -131,10 +131,10 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
 .td-editorial-card{position:relative;display:block;overflow:hidden;width:100%;min-width:0;padding:0;border:0;border-radius:15px;background:#e8eeeb;color:#fff;text-align:left;isolation:isolate;cursor:pointer}
 .td-editorial-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .td-editorial-card:hover .td-editorial-photo{transform:scale(1.035)}
-.td-editorial-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,24,29,.02) 15%,rgba(9,24,29,.12) 43%,rgba(9,24,29,.76) 100%)}
-.td-editorial-copy{position:absolute;right:15px;bottom:14px;left:15px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.td-editorial-copy strong{max-width:95%;color:#fff;font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.18)}
-.td-editorial-copy small{color:rgba(255,255,255,.88);font-size:10px;font-weight:500}
+.td-editorial-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,24,29,.04) 8%,rgba(9,24,29,.08) 35%,rgba(9,24,29,.82) 100%)}
+.td-editorial-copy{position:absolute;right:16px;bottom:15px;left:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 32px)}
+.td-editorial-copy strong{max-width:100%;color:#fff;font-size:16px;line-height:1.22;font-weight:600;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.28);text-wrap:balance}
+.td-editorial-copy small{display:inline-flex;align-items:center;min-height:19px;padding:2px 7px;border:1px solid rgba(255,255,255,.28);border-radius:20px;background:rgba(16,35,40,.35);color:rgba(255,255,255,.96);font-size:9px;font-weight:550;line-height:1.2;backdrop-filter:blur(5px)}
 .td-editorial-arrow{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:11px;backdrop-filter:blur(8px)}
 .td-editorial-feature{aspect-ratio:2.15/1;min-height:185px}
 .td-editorial-feature .td-editorial-copy{right:22px;bottom:20px;left:22px}
@@ -145,9 +145,9 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
 .td-editorial-compact .td-editorial-copy{right:11px;bottom:11px;left:11px}
 .td-editorial-compact .td-editorial-copy strong{font-size:13px}
 .td-editorial-compact .td-editorial-arrow{top:8px;right:8px;width:27px;height:27px;font-size:9px}
-.td-editorial-rail{display:flex;gap:11px;overflow-x:auto;padding:2px 1px 9px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.td-editorial-rail{display:flex;gap:12px;overflow-x:auto;padding:2px 1px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-inline:contain}
 .td-editorial-rail::-webkit-scrollbar{display:none}
-.td-editorial-rail .td-editorial-rail{flex:0 0 72%;width:72%;aspect-ratio:1.55/1;scroll-snap-align:start}
+.td-editorial-rail>.td-editorial-card{flex:0 0 72%;width:72%;aspect-ratio:1.55/1;scroll-snap-align:start}
 .td-editorial-tail{margin-top:11px}
 @media(max-width:767px){
  .td-wrap{width:calc(100% - 24px)}
@@ -183,8 +183,8 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
  .td-editorial-compact .td-editorial-copy strong{font-size:12px}
  .td-editorial-compact .td-editorial-copy small{font-size:8px}
  .td-editorial-compact .td-editorial-arrow{width:25px;height:25px}
- .td-editorial-rail{gap:9px}
- .td-editorial-rail .td-editorial-rail{flex-basis:68%;width:68%;aspect-ratio:1.5/1}
+ .td-editorial-rail{gap:9px;padding-bottom:9px}
+ .td-editorial-rail>.td-editorial-card{flex-basis:68%;width:68%;aspect-ratio:1.5/1}
  .td-detail-topbar{min-height:48px;padding:0 11px}
  .td-detail-hero{height:235px}
  .td-detail-intro{padding:17px 15px}
@@ -202,7 +202,7 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
  .td-editorial-feature{aspect-ratio:2.6/1;min-height:245px}
  .td-editorial-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
  .td-editorial-compact{aspect-ratio:1.35/1}
- .td-editorial-rail .td-editorial-rail{flex-basis:31%;width:31%;aspect-ratio:1.6/1}
+ .td-editorial-rail>.td-editorial-card{flex-basis:31%;width:31%;aspect-ratio:1.6/1}
 }
 @media(max-width:360px){
  .td-wrap{width:calc(100% - 20px)}
