@@ -148,3 +148,20 @@
  .destination-hub__category-chip,.destination-hub__location-card{min-height:35px;padding:7px 12px}
  .destination-hub__category-chip span,.destination-hub__location-copy strong{font-size:11px}
 }
+
+
+/* Category carousel: one horizontal rail, never wraps into stacked rows. */
+.destination-hub__filter-section--categories{padding-top:15px;padding-bottom:12px}
+.destination-hub__category-track{
+ display:flex;flex-wrap:nowrap;align-items:center;gap:9px;
+ overflow-x:auto;overflow-y:hidden;padding:3px 2px 9px;
+ margin:0;scroll-snap-type:x mandatory;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
+.destination-hub__category-track::-webkit-scrollbar{display:none}
+.destination-hub__category-chip{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+@media(max-width:600px){
+ .destination-hub__filter-section--categories{padding-top:12px;padding-bottom:10px}
+ .destination-hub__category-track{flex-wrap:nowrap;gap:8px;margin:0;padding:2px 0 8px}
+ .destination-hub__category-chip{flex:0 0 auto;min-height:36px;padding:8px 13px}
+}
