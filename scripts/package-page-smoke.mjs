@@ -7,33 +7,32 @@ const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url||'
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});
 try{
- // Things to Do uses the current editorial home layout: popular carousel, two-column activity cards, then image-led list.
+ // Things to Do uses homepage-inspired category card variants.
  {
   const page=await browser.newPage({viewport:{width:390,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text());});
   await page.goto('http://127.0.0.1:4173/things-to-do-bali.html',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelectorAll('#tdResultsGrid .td-home-list-card').length>0,{timeout:15000});
+  await page.waitForFunction(()=>document.querySelectorAll('#tdResultsGrid .td-home-category-card').length===4,{timeout:15000});
   const initial=await page.evaluate(()=>{
    const grid=document.querySelector('#tdResultsGrid');
    const carousel=grid?.querySelector('.td-home-carousel');
-   const activityGrid=grid?.querySelector('.td-home-grid');
-   const list=grid?.querySelector('.td-home-list');
-   const cards=[...(activityGrid?.querySelectorAll('.td-card')||[])];
-   const listCards=[...(list?.querySelectorAll('.td-home-list-card')||[])];
+   const featured=grid?.querySelector('.td-category-featured-card');
+   const visual=grid?.querySelector('.td-category-visual-grid');
+   const last=grid?.querySelector('.td-category-last-card');
    return {
-    popular:carousel?.querySelectorAll('.td-home-feed-card').length||0,
-    activityCards:cards.length,
-    columns:activityGrid?getComputedStyle(activityGrid).gridTemplateColumns.split(' ').length:0,
-    listCards:listCards.length,
-    listImageLeft:listCards.length>0&&getComputedStyle(listCards[0]).display==='grid'&&getComputedStyle(listCards[0]).gridTemplateColumns.split(' ').length===2&&listCards[0].firstElementChild?.tagName==='IMG'&&listCards[0].children[1]?.classList.contains('td-home-list-copy'),
+    popular:carousel?.querySelectorAll('.td-home-category-card').length||0,
+    featured:featured?1:0,
+    visualCards:visual?.querySelectorAll('.td-category-visual-card').length||0,
+    columns:visual?getComputedStyle(visual).gridTemplateColumns.split(' ').length:0,
+    last:last?1:0,
     headings:[...grid.querySelectorAll('.td-home-feed-head h3')].map(x=>x.textContent.trim()),
     scrollWidth:document.documentElement.scrollWidth,
     viewport:innerWidth
    };
   });
-  if(initial.popular<4||initial.activityCards!==6||initial.columns!==2||initial.listCards<1||!initial.listImageLeft)throw Error('Things to Do editorial layout mismatch: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
-  if(!initial.headings.includes('Terpopuler')||!initial.headings.includes('Pilihan aktivitas')||!initial.headings.includes('Jelajahi aktivitas lainnya'))throw Error('Things to Do section order/headings mismatch: '+JSON.stringify(initial));
+  if(initial.popular!==4||initial.featured!==1||initial.visualCards!==4||initial.columns!==2||initial.last!==1)throw Error('Things to Do homepage-inspired card layout mismatch: '+JSON.stringify(initial)+'; JS errors: '+errors.join(' | '));
+  if(!initial.headings.includes('Kategori populer')||!initial.headings.includes('Jelajahi semua kategori'))throw Error('Things to Do category section order/headings mismatch: '+JSON.stringify(initial));
   if(initial.scrollWidth>initial.viewport+2)throw Error('Things to Do mobile overflow: '+JSON.stringify(initial));
   const category=page.locator('#tdCategoryRail [data-group]').nth(1);
   await category.click();
@@ -45,7 +44,7 @@ try{
   const search=await page.locator('#tdResultsGrid .td-card').count();
   if(search<1)throw Error('Things to Do search filtering failed');
   if(errors.length)throw Error('Things to Do browser errors: '+errors.join(' | '));
-  console.log('PASS Things to Do mobile editorial layout: popular carousel, 6 two-column activity cards, image-led list, category and search filters');
+  console.log('PASS Things to Do mobile: 4-card popular carousel, featured category, four image tiles, horizontal final category, category and search filters');
   await page.close();
  }
  for(const width of [360,390,430]){
