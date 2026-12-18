@@ -108,8 +108,8 @@
    return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id)};
  });
  function homeFeedSection(title,description,rows,kind){
-  const cards=rows.map(p=>{const photo=photosFor(p)[0];return '<article class="td-home-feed-card" data-open="'+p.id+'" role="button" tabindex="0" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-home-feed-photo')+'<span class="td-home-feed-copy"><small>'+esc(p.experienceCategory)+'</small><strong>'+esc(p.title)+'</strong><span>'+esc(p.summary)+'</span><em><i class="fa-solid fa-location-dot"></i>'+esc(p.area)+'</em></span></article>';}).join('');
-  return '<section class="td-home-feed-section"><header class="td-home-feed-head"><div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div><span>'+rows.length+' pilihan</span></header><div class="td-home-carousel" data-carousel="'+kind+'" aria-label="'+esc(title)+'">'+cards+'</div></section>';
+  const cards=rows.map(g=>'<article class="td-home-category-card" data-activity-group="'+g.id+'" role="button" tabindex="0" aria-label="Lihat kategori '+esc(g.title)+'">'+imageMarkup(g.photo,'td-home-category-photo')+'<span class="td-home-category-copy"><strong>'+esc(g.title)+'</strong><span>'+esc(g.copy)+'</span><em>'+g.ids.length+' pengalaman <i class="fa-solid fa-arrow-right"></i></em></span></article>').join('');
+  return '<section class="td-home-feed-section"><header class="td-home-feed-head"><div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div></header><div class="td-home-carousel" data-carousel="'+kind+'" aria-label="'+esc(title)+'">'+cards+'</div></section>';
  }
  function syncCategoryRail(){
    const rail=$('#tdCategoryRail');if(!rail)return;
@@ -117,9 +117,6 @@
    rail.innerHTML='<button class="td-category" type="button" data-group="" aria-pressed="'+(!current)+'"><i class="fa-solid fa-compass"></i> Semua pengalaman</button>'+
     activityGroups.map(g=>'<button class="td-category" type="button" data-group="'+g.id+'" aria-pressed="'+(current===g.id)+'">'+esc(g.title)+'</button>').join('');
   }
- function homeActivityList(rows){
-  return '<section class="td-home-list-section"><header class="td-home-feed-head"><div><h3>Jelajahi aktivitas lainnya</h3><p>Temukan lebih banyak hal menarik untuk dilakukan selama di Bali.</p></div></header><div class="td-home-list">'+rows.map(p=>'<article class="td-home-list-card" data-open="'+p.id+'" role="button" tabindex="0"><img src="'+photosFor(p)[0].src+'" alt="'+esc(p.title)+' di Bali" loading="lazy" decoding="async"><span class="td-home-list-copy"><small>'+esc(p.experienceCategory)+'</small><strong>'+esc(p.title)+'</strong><span>'+esc(p.summary)+'</span><em>'+esc(p.area)+' <i class="fa-solid fa-arrow-right"></i></em></span></article>').join('')+'</div></section>';
- }
  function render(){
   const q=state.query.toLocaleLowerCase('id'),heading=$('#tdResultsHeading');
   const isHome=!q&&!state.activityGroup;
@@ -127,18 +124,12 @@
   grid.classList.toggle('td-home-layout',isHome);
   grid.classList.toggle('td-home-layout',isHome);
   if(isHome){
-   heading.querySelector('h2').textContent='Aktivitas dan pengalaman di Bali';
-   heading.querySelector('p').textContent='Temukan hal menarik yang bisa kamu lakukan, dari petualangan hingga pengalaman santai.';
-   $('#tdResultCount').textContent=experienceItems.length+' pengalaman untuk dijelajahi';
-   const popularTerms=['Belajar surfing','ATV riding','Rafting menyusuri sungai','Snorkeling','Mengamati dolphin di laut','Menonton Tari Kecak','Menikmati sunset','Spa tradisional'];
-   const popular=popularTerms.map(t=>experienceItems.find(p=>p.title.toLocaleLowerCase('id')===t.toLocaleLowerCase('id'))).filter(Boolean);
-   const popularRows=popular.length?popular:experienceItems.slice(0,8);
-   const firstGrid=experienceItems.slice(0,6);
-   const used=new Set([...firstGrid.map(p=>p.id),...popularRows.map(p=>p.id)]);
-   const remaining=experienceItems.filter(p=>!used.has(p.id));
-   grid.innerHTML=homeFeedSection('Terpopuler','Pengalaman pilihan yang paling menarik untuk mulai dijelajahi.',popularRows,'popular')+
-    '<section class="td-home-grid-section"><header class="td-home-feed-head"><div><h3>Pilihan aktivitas</h3><p>Mulai dari beberapa pengalaman seru di Bali.</p></div></header><div class="td-home-grid">'+firstGrid.map(card).join('')+'</div></section>'+
-    homeActivityList(remaining);
+   heading.querySelector('h2').textContent='Jelajahi kategori aktivitas Bali';
+   heading.querySelector('p').textContent='Pilih jenis pengalaman yang ingin kamu temukan selama di Bali.';
+   $('#tdResultCount').textContent=activityGroups.length+' kategori pengalaman';
+   const popularGroups=activityGroups.slice(0,4),otherGroups=activityGroups.slice(4);
+   grid.innerHTML=homeFeedSection('Kategori populer','Mulai jelajahi pengalaman pilihan dari berbagai kategori.',popularGroups,'popular')+
+    '<section class="td-home-grid-section"><header class="td-home-feed-head"><div><h3>Jelajahi semua kategori</h3><p>Pilihan pengalaman lainnya di Bali.</p></div></header><div class="td-home-grid td-home-category-grid">'+otherGroups.map(g=>'<article class="td-home-category-tile" data-activity-group="'+g.id+'" role="button" tabindex="0" aria-label="Lihat kategori '+esc(g.title)+'">'+imageMarkup(g.photo,'td-home-category-tile-photo')+'<span><strong>'+esc(g.title)+'</strong><small>'+g.ids.length+' pengalaman</small></span></article>').join('')+'</div></section>';
    syncCategoryRail();return;
   }
   let rows=[];
@@ -192,8 +183,8 @@
   if(activity){state.activityGroup=activity.dataset.activityGroup;state.query='';search.value='';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
  });
  grid.addEventListener('keydown',e=>{
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){
-   e.preventDefault();openDetail(e.target.dataset.open);
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open],[data-activity-group]')){
+   e.preventDefault();if(e.target.dataset.activityGroup){state.activityGroup=e.target.dataset.activityGroup;state.query='';search.value='';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}else openDetail(e.target.dataset.open);
   }
  });
  detail.addEventListener('click',e=>{
@@ -232,7 +223,7 @@
    Array.from(document.querySelectorAll('.td-editorial-rail,.td-home-carousel')).forEach(rail=>{
     if(document.hidden||rail.matches(':hover')||rail.contains(document.activeElement))return;
     if(Date.now()-Number(rail.dataset.userActive||0)<4500)return;
-    const card=rail.querySelector('.td-editorial-card,.td-home-feed-card');
+    const card=rail.querySelector('.td-editorial-card,.td-home-category-card');
     if(!card)return;
     const gap=parseFloat(getComputedStyle(rail).columnGap)||0;
     const step=card.getBoundingClientRect().width+gap;
