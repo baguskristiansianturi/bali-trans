@@ -86,20 +86,27 @@
  const activityGroups=[...new Set(experienceItems.map(p=>p.experienceCategory))].map((title,index)=>{
   const rows=experienceItems.filter(p=>p.experienceCategory===title);
   const first=rows[0],photo=photosFor(first)[0];
+  const localizedTitles={
+   'Adventure & Outdoor':'Petualangan & Alam','Water Activities':'Aktivitas Air',
+   'Ocean & Marine Experiences':'Laut & Bahari','Culture & Local Experiences':'Budaya & Tradisi',
+   'Food & Culinary':'Kuliner','Wellness & Relaxation':'Spa & Relaksasi',
+   'Nature & Scenic Experiences':'Alam & Pemandangan','Family & Fun Activities':'Keluarga & Hiburan',
+   'Unique & Special Experiences':'Pengalaman Unik','Shopping & Creative Experiences':'Belanja & Kreativitas'
+  };
   const descriptions={
-   'Adventure & Outdoor':'Petualangan di darat, jalur alam, dan aktivitas yang memacu adrenalin.',
-   'Water Activities':'Jelajahi laut Bali lewat olahraga air dan pengalaman di bawah permukaan.',
-   'Ocean & Marine Experiences':'Nikmati kehidupan laut, perjalanan perahu, dan suasana pesisir.',
-   'Culture & Local Experiences':'Kenali tradisi, seni, dan keseharian masyarakat Bali.',
-   'Food & Culinary':'Cicipi cita rasa Bali dan ikuti pengalaman kuliner setempat.',
-   'Wellness & Relaxation':'Luangkan waktu untuk relaksasi, perawatan, dan kebugaran.',
-   'Nature & Scenic Experiences':'Temukan lanskap, panorama, dan keindahan alam Bali.',
-   'Family & Fun Activities':'Pilihan kegiatan menyenangkan untuk dinikmati bersama keluarga.',
-   'Unique & Special Experiences':'Pengalaman berbeda untuk membuat perjalanan lebih berkesan.',
-   'Shopping & Creative Experiences':'Jelajahi kerajinan, belanja lokal, dan kegiatan kreatif.'
+   'Adventure & Outdoor':'Jelajahi alam dan aktivitas penuh tantangan.',
+   'Water Activities':'Nikmati serunya berbagai aktivitas air.',
+   'Ocean & Marine Experiences':'Temukan pesona laut dan kehidupan bahari.',
+   'Culture & Local Experiences':'Kenali seni, tradisi, dan budaya Bali.',
+   'Food & Culinary':'Cicipi hidangan lokal dan pengalaman kuliner.',
+   'Wellness & Relaxation':'Waktu untuk perawatan tubuh dan relaksasi.',
+   'Nature & Scenic Experiences':'Nikmati panorama alam dan suasana Bali.',
+   'Family & Fun Activities':'Aktivitas seru untuk semua anggota keluarga.',
+   'Unique & Special Experiences':'Coba pengalaman istimewa yang berbeda.',
+   'Shopping & Creative Experiences':'Temukan pasar, kerajinan, dan karya lokal.'
   };
   const layouts=['td-mosaic-feature','td-mosaic-horizontal','td-mosaic-tall','td-mosaic-small','td-mosaic-wide','td-mosaic-small','td-mosaic-tall','td-mosaic-small','td-mosaic-horizontal','td-mosaic-small'];
-  return {id:'experience-group-'+index,title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id),shape:layouts[index]||'td-mosaic-small'};
+  return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id),shape:layouts[index]||'td-mosaic-small'};
  });
  const activityItems=experienceItems;
  const destinationGroups=[
@@ -112,10 +119,8 @@
   const rows=kind==='activity'?c.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean):items.filter(p=>!p.parent&&!['water-sports','spa-bali'].includes(p.id)&&p.type===c.type);
   const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
   const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
-  const samples=rows.slice(0,2).map(p=>esc(p.title)).join(' · ');
-  const label=kind==='activity'?'AKTIVITAS & PENGALAMAN':'DESTINASI';
   const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-top"><span class="td-mosaic-label">'+label+'</span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><span class="td-mosaic-examples"><i class="fa-solid fa-compass"></i>'+samples+'</span><em>Jelajahi <i class="fa-solid fa-arrow-right"></i></em></span></button>';
+  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span></span><span class="td-mosaic-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>';
  }
  function categorySection(title,description,cards,kind){
   return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
