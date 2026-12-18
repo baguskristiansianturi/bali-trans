@@ -170,7 +170,7 @@
  $('#tdDetailBack').addEventListener('click',closeDetail);
  grid.addEventListener('click',e=>{
   const category=e.target.closest('[data-category]');
-  if(category){state.type=category.dataset.category;$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.type===state.type)));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(category){state.type=category.dataset.category;$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.type===state.type)));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
   const heart=e.target.closest('[data-wishlist]');
   if(heart){e.preventDefault();e.stopPropagation();const id=heart.dataset.wishlist;if(state.wishlist.has(id))state.wishlist.delete(id);else state.wishlist.add(id);try{localStorage.setItem('bt-things-wishlist',JSON.stringify([...state.wishlist]));}catch(err){}const saved=state.wishlist.has(id);heart.setAttribute('aria-pressed',String(saved));heart.setAttribute('aria-label',(saved?'Hapus dari':'Simpan ke')+' Wishlist');heart.innerHTML='<i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i>';toast(saved?'Ditambahkan ke Wishlist.':'Dihapus dari Wishlist.');return;}
   const b=e.target.closest('[data-open]');if(b){e.preventDefault();openDetail(b.dataset.open);}
@@ -180,19 +180,19 @@
   const b=e.target.closest('[data-open]');if(b){openDetail(b.dataset.open);return;}
   let n=null;if(e.target.closest('[data-next]'))n=1;if(e.target.closest('[data-prev]'))n=-1;
   const dot=e.target.closest('[data-slide]');if(dot)n=Number(dot.dataset.slide)-state.slide;
-  if(n!==null){const p=items.find(x=>x.id===state.stack[state.stack.length-1]);const gallery=photosFor(p);state.slide=(state.slide+n+gallery.length)%gallery.length;const photo=gallery[state.slide];const hero=$('#tdHeroImage',detail);hero.src=photo.src;hero.alt=photo.alt;$('#tdPhotoCredit',detail).href=photo.source;$('#tdPhotoCredit',detail).textContent='Foto: '+photo.credit;$('.td-hero-dots button',detail).forEach((x,i)=>x.setAttribute('aria-current',String(i===state.slide)));}
+  if(n!==null){const p=items.find(x=>x.id===state.stack[state.stack.length-1]);const gallery=photosFor(p);state.slide=(state.slide+n+gallery.length)%gallery.length;const photo=gallery[state.slide];const hero=$('#tdHeroImage',detail);hero.src=photo.src;hero.alt=photo.alt;$('#tdPhotoCredit',detail).href=photo.source;$('#tdPhotoCredit',detail).textContent='Foto: '+photo.credit;$$('.td-hero-dots button',detail).forEach((x,i)=>x.setAttribute('aria-current',String(i===state.slide)));}
  });
  $('#tdDetailShare').addEventListener('click',async()=>{const p=items.find(x=>x.id===state.stack[state.stack.length-1]);if(!p)return;const url=location.href.split('#')[0]+'#td-'+p.id;if(navigator.share){try{await navigator.share({title:p.title,text:p.summary,url});}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Tautan detail disalin.');}catch(e){toast('Bagikan halaman ini melalui menu browser.');}}else toast('Bagikan halaman ini melalui menu browser.');});
  search.addEventListener('input',()=>{state.query=search.value.trim();render();});
  $('#tdSearchForm').addEventListener('submit',e=>{e.preventDefault();state.query=search.value.trim();render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});});
- $('.td-category').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view||'Semua';state.type='Semua';state.activityGroup='';$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+ $$('.td-category').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view||'Semua';state.type='Semua';state.activityGroup='';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
  grid.addEventListener('click',e=>{
   const activity=e.target.closest('[data-activity-group]');
   if(activity){state.view='Aktivitas';state.activityGroup=activity.dataset.activityGroup;state.type='Semua';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
   const destination=e.target.closest('[data-destination-type]');
   if(destination){state.view='Destinasi';state.type=destination.dataset.destinationType;state.activityGroup='';render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}
  });
- $('.td-discover-card[data-area]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.area;state.query=b.dataset.area;state.view='Destinasi';state.type='Semua';state.activityGroup='';$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==='Destinasi')));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}));
+ $$('.td-discover-card[data-area]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.area;state.query=b.dataset.area;state.view='Destinasi';state.type='Semua';state.activityGroup='';$$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==='Destinasi')));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.stack.length)closeDetail();});
  const sticky=$('.td-sticky-search');let frame=false;
  function updateSticky(){if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;sticky.classList.toggle('is-compact',sticky.getBoundingClientRect().top<=0&&window.scrollY>100);});}
