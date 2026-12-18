@@ -91,7 +91,7 @@
             '<a href="' + routes.destinations + '">Destinasi</a>' +
             '<a href="' + page('bali-adventure-activities.html') + '">Atraksi</a>' +
             '<a href="' + routes.tours + '">Tour</a>' +
-            '<a href="/bali-trans/bali-adventure-activities.html">Things to Do Bali</a>' +
+            '<a href="' + page('things-to-do-bali.html') + '">Things to Do Bali</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
           '</nav>' +
           '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
@@ -105,7 +105,7 @@
         '</div>' +
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-            '<a href="/bali-trans/bali-adventure-activities.html">Tiket Atraksi</a>' +
+            '<a href="' + page('tiket-atraksi-bali.html') + '">Tiket Atraksi</a>' +
             '<a href="' + page('bali-private-day-tour.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
             '<a href="' + page('private-transport.html') + '">Private Transport</a>' +
