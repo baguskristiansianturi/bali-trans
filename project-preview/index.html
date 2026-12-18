@@ -5,82 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="https://baguskristiansianturi.github.io/bali-trans/">
   <title>Project Preview — Pantai Kuta | Bali Trans</title>
-  <meta name="description" content="Menelusuri daya tarik Pantai Kuta, kenangan tentang Bali yang tumbuh sejak lama, dan beragam hubungan manusia dengan pantai yang sama.">
-  
-  
+  <meta name="description" content="Draf editorial tentang daya tarik Pantai Kuta, kenangan yang membawa orang ke Bali, dan beragam hubungan manusia dengan pantai yang sama.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="googlebot" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!--
-    LDP / MASTER STRUKTUR + AUDIT SEO
-    File ini adalah PREVIEW master, bukan halaman artikel publik. Pertahankan noindex di preview.
-    Head publik wajib diisi unik: title, description, self-canonical absolut, robots index/follow,
-    OG article (type, site_name, locale, url, title, description, image, image:alt), dan Twitter
-    summary_large_image. URL canonical, og:url, mainEntityOfPage, breadcrumb, dan sitemap harus sama.
-    JSON-LD publik wajib memuat BlogPosting (headline, description, image, datePublished,
-    dateModified, author, publisher, mainEntityOfPage, inLanguage) serta BreadcrumbList yang
-    identik dengan breadcrumb visual. Data harus cocok dengan konten yang benar-benar terlihat.
-    Cover: setelah H1/deck, URL publik, alt deskriptif, width/height asli, fetchpriority=high,
-    decoding=async, tanpa loading=lazy. Semua foto disimpan lokal di blog/assets/images/; jika belum tersedia, gunakan editorial-image-placeholder.svg dengan rasio dan dimensi tetap. Gambar bawah lipatan: alt/dimensi asli, sizes, dan lazy/async bila sesuai.
-    Struktur komponen utama: breadcrumb → editorial header → cover → layout (TOC + body/lead)
-    → section isi → ending → kategori → share → byline → related.
-    Blok isi (quote, itinerary, checklist, tabel, FAQ) hanya dipakai bila relevan.
-    Setelah master berubah, migrasikan struktur ke SEMUA artikel publik; pertahankan isi tulisan.
-    Jalankan scripts/seo-audit.mjs dan checklist di PANDUAN-PENULISAN-SEO.md.
-    Jangan salin metadata noindex/URL contoh dari preview ke artikel publik.
-  -->
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=20261217-footer-2">
-    <link rel="stylesheet" href="assets/css/global-shell.css?v=20261217-footer-2">
-  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=20261217-footer-2">
+  <link rel="stylesheet" href="assets/css/global-shell.css?v=20261217-footer-2">
   <link rel="stylesheet" href="blog/template/assets/css/article-template.css?v=20261218-type-scale-3">
-<meta name="googlebot" content="noindex,nofollow,noarchive">
 </head>
-<body class="bt-blog-page bt-article-page bt-library-page bt-use-home-header">
+<body class="bt-blog-page bt-article-page bt-library-page bt-use-home-header bt-pantai-kuta">
   <main class="bt-article bt-library" id="top">
     <article class="bt-editorial-article">
-      <!-- STRUKTUR SEO: breadcrumb harus sesuai hierarki situs dan URL kategori yang benar. -->
-      <nav class="bt-article-breadcrumb" aria-label="Breadcrumb"><a href="./">Beranda</a><span aria-hidden="true">/</span><a href="blog/">Blog Bali Trans</a><span aria-hidden="true">/</span><span aria-current="page">Project Preview</span></nav>
-      <!-- STRUKTUR SEO: tepat satu H1; deck menjelaskan cakupan/manfaat artikel. -->
-      <header class="bt-editorial-header"><h1>Mengapa Pantai Kuta Tetap Menarik untuk Dikunjungi?</h1><p class="bt-editorial-deck">Pantai Kuta punya daya tarik yang membuat orang ingin datang dan kembali. Bagi sebagian orang, perjalanan ke sini bahkan berawal dari kenangan dan impian yang tersimpan jauh sebelum mereka benar-benar melihat pantainya.</p></header>
+      <nav class="bt-article-breadcrumb" aria-label="Breadcrumb">
+        <a href="./">Beranda</a><span aria-hidden="true">/</span>
+        <a href="blog/">Blog Bali Trans</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Project Preview</span>
+      </nav>
 
-      <!-- STRUKTUR SEO GAMBAR: cover relevan, setelah H1/deck; alt deskriptif; dimensi asli; eager/high priority. -->
-      <figure class="bt-editorial-cover"><img src="blog/assets/images/editorial-image-placeholder.svg" alt="Placeholder foto utama Pantai Kuta untuk sementara; akan diganti dengan dokumentasi asli sebelum publikasi" width="1600" height="820" fetchpriority="high" decoding="async" sizes="(max-width: 680px) calc(100vw - 32px), 1040px"><figcaption>Ruang foto utama Pantai Kuta — posisi dan komposisi sementara untuk diuji.</figcaption></figure>
+      <header class="bt-editorial-header">
+        <h1>Mengapa Pantai Kuta Tetap Menarik untuk Dikunjungi?</h1>
+        <p class="bt-editorial-deck">Pantai Kuta telah lama menjadi bagian dari bayangan banyak orang tentang Bali. Daya tarik pantainya menjadi awal sebuah cerita—tentang tempat yang ingin dilihat, kenangan yang dibawa, dan kehidupan yang berjalan di sekitarnya.</p>
+      </header>
+
+      <figure class="bt-editorial-cover">
+        <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Ruang foto utama untuk artikel Pantai Kuta Bali" width="1600" height="820" fetchpriority="high" decoding="async" sizes="(max-width: 680px) calc(100vw - 32px), 1040px">
+      </figure>
 
       <div class="bt-editorial-layout">
-        <!-- STRUKTUR SEO: setiap tautan TOC wajib cocok dengan satu ID section yang unik. -->
-        <aside class="bt-editorial-toc" aria-label="Daftar isi"><p><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h8"/></svg><span>DALAM ARTIKEL INI</span></p><a href="#daya-tarik">Mengapa Kuta tetap menarik</a><a href="#impian-kuta">Dari layar ke pantai Kuta</a><a href="#satu-pantai">Satu pantai, pengalaman berbeda</a><a href="#ruang-kerja">Ruang kerja dan penghidupan</a><a href="#yang-datang">Perjalanan menuju pengalaman Kuta</a><a href="#waktu-berjalan">Kehidupan yang terus berjalan</a><a href="#bukan-hanya">Pantai Kuta bukan hanya milik wisatawan</a></aside>
+        <aside class="bt-editorial-toc" aria-label="Daftar isi">
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h8"/></svg>
+            <span>DALAM ARTIKEL INI</span>
+          </p>
+          <a href="#karakter-kuta">Karakter Pantai Kuta</a>
+          <a href="#layar-ke-pantai">Dari layar ke pengalaman langsung</a>
+          <a href="#pengalaman-berbeda">Satu pantai, pengalaman berbeda</a>
+          <a href="#ruang-penghidupan">Ruang kerja dan penghidupan</a>
+          <a href="#keseharian-kuta">Kuta dalam keseharian</a>
+          <a href="#bukan-hanya">Pantai Kuta Bukan Hanya Milik Wisatawan</a>
+        </aside>
 
         <div class="bt-editorial-body">
-<p class="bt-editorial-lead">Ada nama-nama tempat yang tinggal lebih lama dalam ingatan daripada gambar yang pernah memperkenalkannya. Pantai Kuta adalah salah satunya bagi banyak orang. Sebelum perjalanan ke Bali bisa direncanakan lewat layar ponsel, Kuta telah lebih dulu hadir melalui tayangan televisi, foto, halaman surat kabar, dan cerita orang lain. Lalu waktu berjalan. Keinginan untuk melihatnya sendiri mungkin ikut tersimpan, menunggu kesempatan yang tepat. Apa yang membuat pantai ini terus memanggil orang untuk datang—dan apa yang dirasakan ketika tempat yang lama dikenal dari kejauhan akhirnya berada tepat di hadapan mata?</p>
-<section id="daya-tarik"><h2>Mengapa Pantai Kuta tetap menarik</h2><p>Ketertarikan pada Pantai Kuta tidak selalu lahir dari satu alasan. Bagi seseorang, mungkin ada kenangan tentang Bali yang pertama kali dikenalnya dari layar televisi. Bagi yang lain, nama Kuta tumbuh dari foto, cerita keluarga, atau kisah perjalanan yang didengar bertahun-tahun lalu. Ada pula orang yang datang karena ingin melihat sendiri pantai yang namanya sudah lama akrab di telinga.</p><p>Daya tarik itu perlu kita pahami melalui karakter Kuta yang benar-benar hadir di hadapan pengunjung—bukan melalui pujian yang bisa ditempelkan pada pantai mana saja. Garis pantai, ruang terbuka, suasana, dan cara orang menikmati tempat ini perlu diceritakan dengan detail yang teramati dan dapat dipertanggungjawabkan. Sebab sebuah tempat menjadi menarik bukan hanya karena namanya terkenal, melainkan karena pengalaman nyata yang ditawarkannya.</p></section>
-<section id="impian-kuta"><h2>Dari layar ke pantai Kuta</h2><p>Dulu, bagi banyak orang yang belum mengenal internet seperti sekarang, Bali datang melalui potongan-potongan gambar. Ada tayangan televisi yang memperlihatkan pantai, foto yang tersimpan di majalah atau surat kabar, juga cerita seseorang yang pernah lebih dahulu pergi. Dari kejauhan, nama Pantai Kuta perlahan menjadi bagian dari bayangan tentang Bali.</p><p>Keinginan untuk datang tidak selalu bisa langsung diwujudkan. Ada orang yang harus menunggu keadaan lebih memungkinkan, menyisihkan uang sedikit demi sedikit, atau menunda perjalanan karena hidup membawa prioritas lain. Waktu dapat berlalu cukup lama sejak pertama kali sebuah tempat membuat seseorang ingin melihatnya.</p><p>Karena itu, saat kesempatan akhirnya datang, perjalanan tersebut mungkin membawa sesuatu yang lebih besar daripada agenda liburan. Ada jarak yang sedang ditempuh: dari gambar yang dulu hanya bisa dipandang, menuju laut dan pasir yang kini hadir tanpa perantara. Gambar di layar tentu tidak sama dengan berada di sana. Suara, angin, cahaya, luasnya pantai, dan perasaan saat memandangnya sendiri hanya dapat dialami ketika seseorang benar-benar tiba.</p><p>Kisah seperti ini tidak perlu dibesar-besarkan atau diwakilkan oleh tokoh rekaan. Ia layak diceritakan melalui pengalaman pengunjung yang bersedia berbagi, dengan kata-kata dan ingatan mereka sendiri.</p><figure class="bt-editorial-inline-image"><img src="blog/assets/images/editorial-image-placeholder.svg" alt="Placeholder dokumentasi pengunjung menikmati Pantai Kuta" width="1200" height="675" loading="lazy" decoding="async" sizes="(max-width: 680px) calc(100vw - 32px), 720px"><figcaption>Slot dokumentasi pengalaman pengunjung — menunggu foto dan cerita autentik.</figcaption></figure></section>
-<section id="satu-pantai"><h2>Satu pantai, pengalaman berbeda</h2><p>Ketika seseorang akhirnya tiba di Pantai Kuta, ia datang membawa alasan dan harapannya sendiri. Ada yang ingin menuntaskan rasa penasaran sejak lama. Ada yang kembali karena pernah memiliki kenangan di sana. Ada pula yang mengenal pantai ini bukan sebagai tujuan perjalanan, melainkan sebagai bagian dari tempat tinggal dan kesehariannya.</p><p>Pantai yang sama tidak menyimpan arti yang seragam bagi setiap orang. Bagi pengunjung, mungkin inilah hari yang sudah lama dinantikan. Bagi orang yang hidup dan bekerja di sekitarnya, pantai hadir dalam hubungan yang lebih panjang—bukan hanya pada saat liburan, tetapi juga dalam hari-hari biasa.</p><p>Perbedaan itu bukan pertentangan antara siapa yang lebih berhak menikmati pantai. Ia mengingatkan bahwa ruang yang tampak sama dari kejauhan dapat menjadi bagian dari kisah hidup yang berbeda-beda.</p></section>
-<section id="ruang-kerja"><h2>Ruang kerja dan penghidupan</h2><p>Di kawasan pantai, waktu liburan seseorang berpapasan dengan waktu kerja orang lain. Ada pedagang yang menawarkan dagangannya, pekerja pijat pantai yang melayani pelanggan, penata rambut yang menawarkan kepang, dan penyedia kursi pantai yang menyiapkan tempat untuk pengunjung. Mereka bukan sekadar latar bagi foto liburan. Mereka adalah orang-orang dengan pekerjaan, keterampilan, pilihan, dan kehidupan masing-masing.</p><p>Memahami Kuta juga berarti melihat pekerjaan itu sebagai bagian dari denyut kawasan, tanpa meromantisasi atau mengasihani orang yang menjalaninya. Setiap orang memiliki alasan dan pengalaman sendiri dalam bekerja di sekitar pantai. Cerita mereka tidak bisa disimpulkan hanya dari apa yang tampak sepintas; suara mereka sendiri, bila bersedia dibagikan, jauh lebih berarti daripada dugaan orang lain.</p></section>
-<section id="yang-datang"><h2>Perjalanan menuju pengalaman Kuta</h2><p>Bagi sebagian pengunjung, pengalaman menuju Kuta merupakan bagian dari perjalanan yang sudah lama dibayangkan. Pantai yang selama ini hanya dikenal lewat gambar perlahan mendekat, berganti dengan jalan-jalan yang dilalui, kawasan yang mulai terlihat, dan akhirnya hamparan pantai itu sendiri.</p><p>Di sisi lain perjalanan itu ada orang yang membantu mengantarkan mereka sampai tujuan. Pengemudi mengenal perjalanan dari sisi yang berbeda: rute, lalu lintas, titik jemput, dan kebutuhan penumpang. Namun, setiap perjalanan tetap membawa cerita yang tidak selalu sama. Bisa jadi bagi pengemudi ini adalah perjalanan kerja seperti hari-hari lain, sementara bagi penumpangnya inilah kunjungan yang telah lama ditunggu.</p><p>Perbedaan sudut pandang ini menarik justru karena keduanya bertemu dalam perjalanan yang sama. Kisah pelanggan dan pengemudi yang nyata dapat memberi kedalaman pada bagian ini, tanpa perlu menciptakan percakapan atau pengalaman yang tidak pernah terjadi.</p></section>
-<section id="waktu-berjalan"><h2>Kehidupan yang terus berjalan</h2><p>Di sebuah kawasan pantai, hari tidak dimulai dan berakhir pada jam yang sama bagi setiap orang. Ada pengunjung yang datang untuk menikmati waktu senggang, ada pekerja yang mengikuti ritme pekerjaannya, dan ada warga yang menjalani urusan sehari-hari di sekitar kawasan itu. Waktu yang sama mempertemukan mereka, meski tujuan mereka berbeda.</p><p>Itulah salah satu hal yang membuat Pantai Kuta lebih luas daripada gambaran sebuah tempat liburan. Di sana, pengalaman berkunjung bertemu dengan pekerjaan dan keseharian. Tidak semua kisah harus dramatis agar berarti. Kadang, justru keberadaan banyak kehidupan yang berjalan berdampingan itulah yang membuat sebuah tempat layak dikenang.</p></section>
-<footer class="bt-editorial-ending" id="bukan-hanya"><h2>Pantai Kuta Bukan Hanya Milik Wisatawan</h2><p>Pantai Kuta menjadi tempat yang berbeda bagi setiap orang: tujuan yang lama dinantikan, ruang untuk bekerja, sumber penghidupan, sekaligus bagian dari keseharian. Semua kehidupan itu hadir di garis pantai yang sama, berjalan berdampingan, dan membentuk cerita Kuta yang jauh lebih luas daripada sebuah tujuan liburan.</p></footer>
-<div class="bt-editorial-category-footer"><a class="bt-editorial-category-link" href="blog/">Cerita &amp; Perspektif <span aria-hidden="true">↗</span></a></div>
-<section class="bt-article-share" aria-label="Bagikan artikel">
-            <h2>Bagikan artikel ini</h2>
-            <div class="bt-article-share-actions">
-              <button type="button" class="bt-share-native" data-share-article>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.9 7.5-4.8M8.2 13.1l7.5 4.8"/></svg>
-                <span>Bagikan</span>
-              </button>
-              <a class="bt-share-whatsapp" href="https://api.whatsapp.com/send?text=Pantai%20Kuta%3A%20Satu%20Pantai%2C%20Banyak%20Kehidupan" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.5-4.9a8.4 8.4 0 1 1 16-3.9Z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1.1-.3-2.5-.9-3.9-2.2-1.1-1-1.9-2.3-2.2-3.3-.3-.9 0-1.6.3-2.2Z"/></svg>
-                <span>WhatsApp</span>
-              </a>
-              <button type="button" class="bt-share-copy" data-copy-article>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-                <span>Salin tautan</span>
-              </button>
-            </div>
-            <p class="bt-share-feedback" aria-live="polite"></p>
+          <p class="bt-editorial-lead">Ada alasan mengapa nama Pantai Kuta begitu akrab ketika orang membicarakan Bali. Pantai ini memiliki karakter yang telah lama dikenal, dengan bentang pesisir yang terbuka dan kawasan yang tumbuh berdampingan dengannya. Namun, daya tarik sebuah tempat tidak cukup dijelaskan oleh namanya. Untuk memahami Kuta, kita perlu melihat apa yang membuat orang ingin datang, apa yang mereka cari ketika tiba, dan bagaimana pengalaman di pantai itu dapat tinggal dalam ingatan setelah perjalanan berakhir.</p>
+
+          <section id="karakter-kuta">
+            <h2>Karakter Pantai Kuta yang Membuat Orang Ingin Datang</h2>
+            <p>Setiap pantai memiliki karakter yang membedakannya. Pada Pantai Kuta, bentang pantai, ruang terbuka yang menghadap laut, serta hubungan kawasan sekitarnya dengan garis pesisir menjadi bagian dari gambaran yang dikenal banyak orang. Hal-hal inilah yang perlu dilihat lebih dekat agar cerita tentang Kuta tidak berhenti pada sebutan sebagai pantai terkenal.</p>
+            <p>Daya tarik Kuta perlu dijelaskan melalui hal-hal yang benar-benar dapat dikenali dan dipertanggungjawabkan: karakter pantainya, suasana kawasan, serta pengalaman yang membuat orang memilih untuk datang. Bukan dengan pujian umum atau daftar aktivitas yang dapat ditempelkan pada destinasi mana pun. Sebuah tempat akan lebih mudah dipahami ketika pembaca diajak mengenali ciri khasnya, bukan sekadar diberi tahu bahwa tempat itu menarik.</p>
           </section>
 
-          <section class="bt-article-byline-bottom" aria-label="Informasi penulis dan publikasi">
+          <section id="layar-ke-pantai">
+            <h2>Dari Layar dan Ingatan Menuju Pengalaman Langsung</h2>
+            <p>Bagi sebagian orang, Bali telah lebih dahulu hadir melalui televisi, foto, majalah, atau halaman surat kabar, jauh sebelum internet menjadi bagian dari keseharian seperti sekarang. Pantai Kuta mungkin termasuk tempat yang mereka kenal dari gambar-gambar itu. Nama dan bayangannya tersimpan, bahkan ketika kesempatan untuk datang belum ada.</p>
+            <p>Keinginan berkunjung tidak selalu bisa langsung diwujudkan. Ada orang yang perlu menunggu waktu yang tepat, menata prioritas, atau menyisihkan uang sedikit demi sedikit sebelum perjalanan menjadi mungkin. Jarak antara pertama kali melihat sebuah tempat dan kesempatan untuk benar-benar mengunjunginya bisa berlangsung lama.</p>
+            <p>Ketika akhirnya tiba, yang ditemui bukan lagi gambar di layar atau cerita dari kejauhan. Ada pantai yang hadir secara nyata, dengan ruang, suara, cahaya, dan suasana yang hanya dapat dialami langsung. Peralihan dari bayangan menuju pengalaman itulah yang memberi lapisan emosional pada perjalanan—tanpa harus menganggap semua pengunjung memiliki kisah atau penantian yang sama.</p>
+            <figure class="bt-editorial-inline-image">
+              <img src="blog/assets/images/editorial-image-placeholder.svg" alt="Ruang dokumentasi suasana Pantai Kuta dan pengalaman pengunjung" width="1200" height="675" loading="lazy" decoding="async" sizes="(max-width: 680px) calc(100vw - 32px), 720px">
+            </figure>
+          </section>
+
+          <section id="pengalaman-berbeda">
+            <h2>Satu Pantai, Pengalaman yang Berbeda</h2>
+            <p>Orang-orang dapat berdiri di kawasan pantai yang sama, tetapi datang dengan hubungan yang berbeda terhadap tempat itu. Bagi seorang pengunjung, Kuta mungkin merupakan tujuan yang lama ingin dilihat. Bagi orang lain, pantai ini bisa menjadi tempat yang pernah menyimpan kenangan. Sementara itu, bagi mereka yang tinggal atau bekerja di sekitarnya, Kuta hadir dalam rentang kehidupan yang tidak terbatas pada waktu liburan.</p>
+            <p>Perbedaan pengalaman tersebut bukan soal siapa yang paling berhak atas pantai. Justru dari sana terlihat bahwa satu ruang dapat memiliki arti yang berlapis. Setelah mengenali daya tarik Kuta dari sudut pandang pengunjung, cerita bergerak lebih luas: melihat orang-orang yang berhubungan dengan pantai ini melalui pekerjaan, rutinitas, dan perjalanan hidup masing-masing.</p>
+          </section>
+
+          <section id="ruang-penghidupan">
+            <h2>Pantai sebagai Ruang Kerja dan Penghidupan</h2>
+            <p>Di sekitar kawasan pantai, kegiatan wisata juga berhubungan dengan pekerjaan dan penghidupan. Ada pedagang, pekerja pijat pantai, penata rambut, penyedia kursi pantai, serta orang-orang yang menawarkan jasa kepada pengunjung. Kehadiran mereka bukan sekadar pelengkap suasana liburan; pekerjaan dan keterampilan mereka merupakan bagian dari kehidupan kawasan.</p>
+            <p>Melihat sisi ini membutuhkan cara bercerita yang menghormati setiap orang sebagai individu. Pengalaman mereka tidak bisa disimpulkan hanya dari apa yang terlihat sepintas. Pilihan pekerjaan, keterampilan, alasan menjalani usaha, dan perubahan yang mereka alami perlu dipahami melalui cerita serta informasi yang benar-benar dapat dipertanggungjawabkan—bukan dugaan, romantisasi, atau rasa kasihan.</p>
+          </section>
+
+          <section id="keseharian-kuta">
+            <h2>Kuta dalam Keseharian dan Perjalanan Orang-Orang</h2>
+            <p>Pantai Kuta tidak hanya hadir pada saat seseorang berlibur. Ada warga yang menjalani keseharian di kawasan sekitarnya, pekerja yang datang untuk menjalankan tugas, dan pengunjung yang memiliki waktu serta tujuan masing-masing. Pagi, siang, dan sore dapat memberi konteks berbeda bagi kehidupan di kawasan pantai, selama perubahan suasana itu memang terlihat dan relevan dengan cerita.</p>
+            <p>Perjalanan menuju Kuta juga mempertemukan pengalaman yang tidak selalu sama. Bagi penumpang, perjalanan itu mungkin menjadi bagian dari kunjungan yang telah lama dibayangkan. Bagi pengemudi, jalan menuju pantai merupakan bagian dari pekerjaan yang dijalani. Pertemuan dua sudut pandang ini dapat memperkaya cerita, selama pengalaman pelanggan maupun pengemudi berasal dari kisah nyata dan disampaikan dengan izin, bukan dibentuk melalui dialog atau kesaksian rekaan.</p>
+            <p>Dengan melihat hubungan antara pengunjung, warga, pekerja, pedagang, dan pengemudi secara bertahap, Kuta dapat dipahami sebagai kawasan yang terus menjalani kehidupannya. Cerita tentang pantai ini menjadi lebih utuh ketika pengalaman wisata bertemu dengan pekerjaan dan keseharian orang-orang yang ada di sekitarnya.</p>
+          </section>
+
+          <footer class="bt-editorial-ending" id="bukan-hanya">
+            <h2>Pantai Kuta Bukan Hanya Milik Wisatawan</h2>
+            <p>Pantai Kuta dapat menjadi tujuan yang lama dinantikan, tempat menyimpan kenangan, ruang untuk bekerja, sekaligus bagian dari keseharian. Beragam hubungan itu bertemu di kawasan pantai yang sama. Melihat Kuta melalui lebih dari satu sudut pandang membantu kita memahami bahwa ceritanya tidak berhenti ketika waktu liburan seseorang selesai.</p>
+          </footer>
+
+          <section class="bt-article-byline-bottom" aria-label="Informasi penulis">
             <div class="bt-article-author">
               <div class="bt-author-avatar" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.5-3.4 2.8-5.3 6.5-5.3s6 1.9 6.5 5.3"/></svg>
@@ -88,14 +96,12 @@
               <div class="bt-author-details">
                 <span class="bt-author-label">Ditulis oleh</span>
                 <strong>Tim Bali Trans</strong>
-                <time class="bt-author-date" datetime="2026-12-17">Draf kerja · Belum diterbitkan</time>
               </div>
             </div>
           </section>
         </div>
       </div>
-
-      <div class="bt-article-discovery"><section class="bt-article-related" aria-labelledby="bt-related-title"><div class="bt-article-section-heading"><h2 id="bt-related-title">Bahan yang masih akan dikembangkan</h2><p>Catatan internal proyek — tidak tampil dalam katalog publik.</p></div><div class="bt-related-list"><div class="bt-related-card"><img src="blog/assets/images/editorial-image-placeholder.svg" alt="Slot dokumentasi foto kehidupan Pantai Kuta" loading="lazy" width="640" height="420"><span class="bt-related-copy"><strong>Dokumentasi kehidupan pantai</strong><span>Foto autentik warga, pekerja, suasana, dan aktivitas sehari-hari.</span><em>Menunggu bahan</em></span></div><div class="bt-related-card"><img src="blog/assets/images/editorial-image-placeholder.svg" alt="Slot dokumentasi kisah pengunjung dan pengemudi" loading="lazy" width="640" height="420"><span class="bt-related-copy"><strong>Kisah pengunjung dan pengemudi</strong><span>Pengalaman nyata yang perlu dikumpulkan dan diverifikasi.</span><em>Menunggu bahan</em></span></div></div></section></div></article>
+    </article>
   </main>
   <script src="blog/template/assets/js/article-template.js" defer></script>
   <script src="assets/js/global-shell.js?v=20261217-footer-2" defer></script>
