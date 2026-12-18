@@ -120,7 +120,7 @@
   const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
   const attr=kind==='activity'?'data-activity-group="'+c.id+'"':'data-destination-type="'+c.type+'"';
   const countLabel=kind==='activity'?'pengalaman':'tempat';
-  return '<button class="td-mosaic-card '+c.shape+'" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-count"><strong>'+rows.length+'</strong><small>'+countLabel+'</small></span><span class="td-mosaic-copy"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span></span><span class="td-mosaic-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>';
+  return '<button class="td-mosaic-card td-uniform-card" type="button" '+attr+'>'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-uniform-content"><strong>'+esc(c.title)+'</strong><span>'+esc(c.copy)+'</span><small>'+rows.length+' '+countLabel+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small></span></button>';
  }
  function categorySection(title,description,cards,kind){
   return '<section class="td-home-category"><header><h3>'+title+'</h3><p>'+description+'</p></header><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
