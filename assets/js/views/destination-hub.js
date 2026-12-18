@@ -139,8 +139,10 @@
       <a class="destination-hub__card" href="${escapeDestinationText(href)}" aria-label="Baca artikel ${escapeDestinationText(title)}">
         <div class="destination-hub__card-image">
           <img src="${escapeDestinationText(image)}" alt="${escapeDestinationText(article.imageAlt || title)}" loading="lazy" decoding="async" width="800" height="560">
-          <span class="destination-hub__image-label destination-hub__image-label--region">${escapeDestinationText(location)}</span>
-          <span class="destination-hub__image-label destination-hub__image-label--category">${escapeDestinationText(category)}</span>
+          <div class="destination-hub__image-label-group">
+            <span class="destination-hub__image-label destination-hub__image-label--region">${escapeDestinationText(location)}</span>
+            <span class="destination-hub__image-label destination-hub__image-label--category">${escapeDestinationText(category)}</span>
+          </div>
         </div>
         <div class="destination-hub__card-copy">
           <p class="destination-hub__card-location">${escapeDestinationText(entry.locationMeta || 'Bali')}</p>
