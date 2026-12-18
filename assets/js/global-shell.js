@@ -89,7 +89,7 @@
         '<div class="bt-footer-navigation-left">' +
           '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
             '<a href="' + routes.destinations + '">Destinasi</a>' +
-            '<a href="/bali-trans/bali-adventure-activities.html">Atraksi</a>' +
+            '<a href="' + page('bali-adventure-activities.html') + '">Atraksi</a>' +
             '<a href="' + routes.tours + '">Tour</a>' +
             '<a href="/bali-trans/bali-adventure-activities.html">Things to Do Bali</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
@@ -109,7 +109,7 @@
             '<a href="' + page('bali-private-day-tour.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
             '<a href="' + page('private-transport.html') + '">Private Transport</a>' +
-            '<a href="/bali-trans/sewa-mobil-bali.html">Sewa Mobil Bali</a>' +
+            '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
           '</nav>' +
           '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
         '</div>' +
