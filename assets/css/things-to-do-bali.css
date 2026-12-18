@@ -244,3 +244,66 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
  .td-card-body{padding:9px 8px 10px}
  .td-card h3{font-size:11px}
 }
+
+
+/* Category-first editorial collage: compact landing page, cards open their own category. */
+.td-results-grid.td-category-home{display:flex;flex-direction:column;gap:27px}
+.td-home-category{min-width:0}
+.td-home-category>header{margin:0 0 12px}
+.td-home-category>header h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.td-home-category>header p{font-size:11px}
+.td-mosaic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:100px;gap:12px;align-items:stretch;padding:4px 3px 8px}
+.td-mosaic-card{position:relative;display:block;overflow:hidden;width:100%;height:100%;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:15px;background:#dfe8e8;color:#fff;text-align:left;cursor:pointer;isolation:isolate;box-shadow:0 7px 20px rgba(18,48,65,.09);transition:transform .22s ease,box-shadow .22s ease}
+.td-mosaic-card:hover{transform:translateY(-3px) rotate(0deg);box-shadow:0 13px 26px rgba(18,48,65,.16)}
+.td-mosaic-card.td-mosaic-feature{grid-column:span 2;grid-row:span 2}
+.td-mosaic-card.td-mosaic-horizontal{grid-column:span 2;grid-row:span 1}
+.td-mosaic-card.td-mosaic-tall{grid-column:span 1;grid-row:span 2}
+.td-mosaic-card.td-mosaic-small{grid-column:span 1;grid-row:span 1}
+.td-mosaic-card:nth-child(4n+2){transform:rotate(-1deg)}
+.td-mosaic-card:nth-child(4n+3){transform:rotate(1deg)}
+.td-mosaic-card:nth-child(4n){transform:translateY(4px) rotate(-.6deg)}
+.td-mosaic-card:nth-child(4n+2):hover,.td-mosaic-card:nth-child(4n+3):hover,.td-mosaic-card:nth-child(4n):hover{transform:translateY(-3px) rotate(0deg)}
+.td-mosaic-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.td-mosaic-card:hover .td-mosaic-photo{transform:scale(1.045)}
+.td-mosaic-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,28,39,.12) 5%,rgba(8,27,40,.78) 100%)}
+.td-mosaic-top{top:10px;right:10px;left:10px}
+.td-mosaic-label{font-size:8px;letter-spacing:.07em}
+.td-mosaic-count{gap:4px;padding:5px 7px;border-radius:8px}
+.td-mosaic-count strong{font-size:13px}
+.td-mosaic-count small{font-size:8px}
+.td-mosaic-copy{right:12px;bottom:12px;left:12px;gap:5px}
+.td-mosaic-copy strong{font-size:16px;line-height:1.14}
+.td-mosaic-copy>span:not(.td-mosaic-examples){font-size:10px;line-height:1.4}
+.td-mosaic-examples{font-size:8px}
+.td-mosaic-copy em{font-size:9px}
+.td-mosaic-feature .td-mosaic-copy strong{font-size:21px}
+.td-mosaic-horizontal .td-mosaic-copy{right:15px;bottom:11px;left:15px}
+.td-mosaic-horizontal .td-mosaic-copy strong{font-size:16px}
+@media(max-width:767px){
+ .td-results-grid.td-category-home{gap:23px}
+ .td-home-category>header{margin-bottom:9px}
+ .td-home-category>header h3{font-size:15px}
+ .td-home-category>header p{font-size:10px}
+ .td-mosaic-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:83px;gap:9px;padding:3px 2px 7px}
+ .td-mosaic-card{border-radius:12px}
+ .td-mosaic-card.td-mosaic-feature{grid-column:span 2;grid-row:span 2}
+ .td-mosaic-card.td-mosaic-horizontal{grid-column:span 2;grid-row:span 1}
+ .td-mosaic-card.td-mosaic-tall{grid-column:span 1;grid-row:span 2}
+ .td-mosaic-card.td-mosaic-small{grid-column:span 1;grid-row:span 1}
+ .td-mosaic-top{top:8px;right:8px;left:8px}
+ .td-mosaic-copy{right:9px;bottom:9px;left:9px;gap:4px}
+ .td-mosaic-copy strong{font-size:14px}
+ .td-mosaic-feature .td-mosaic-copy strong{font-size:20px}
+ .td-mosaic-copy>span:not(.td-mosaic-examples){font-size:9px}
+ .td-mosaic-examples{font-size:7px}
+ .td-mosaic-copy em{font-size:8px}
+ .td-mosaic-label{min-height:21px;padding:0 7px;font-size:7px}
+ .td-mosaic-count{padding:4px 6px}
+ .td-mosaic-count strong{font-size:12px}
+ .td-mosaic-count small{font-size:7px}
+}
+@media(max-width:360px){
+ .td-mosaic-grid{grid-auto-rows:76px;gap:8px}
+ .td-mosaic-copy strong{font-size:13px}
+ .td-mosaic-feature .td-mosaic-copy strong{font-size:18px}
+}
