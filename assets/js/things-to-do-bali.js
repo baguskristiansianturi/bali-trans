@@ -108,7 +108,7 @@
    return {id:'experience-group-'+index,title:localizedTitles[title]||title,copy:descriptions[title]||'Temukan pengalaman menarik di Bali.',photo,ids:rows.map(p=>p.id)};
  });
  function homeFeedSection(title,description,rows,kind){
-  const cards=rows.map(g=>'<article class="td-home-category-card" data-activity-group="'+g.id+'" role="button" tabindex="0" aria-label="Lihat kategori '+esc(g.title)+'">'+imageMarkup(g.photo,'td-home-category-photo')+'<span class="td-home-category-copy"><strong>'+esc(g.title)+'</strong><span>'+esc(g.copy)+'</span><em>'+g.ids.length+' pengalaman <i class="fa-solid fa-arrow-right"></i></em></span></article>').join('');
+  const cards=rows.map(g=>'<article class="td-home-category-card" data-activity-group="'+g.id+'" role="button" tabindex="0" aria-label="Lihat kategori '+esc(g.title)+'">'+imageMarkup(g.photo,'td-home-category-photo')+'<span class="td-home-category-copy"><strong>'+esc(g.title)+'</strong><small>'+g.ids.length+' pengalaman</small></span></article>').join('');
   return '<section class="td-home-feed-section"><header class="td-home-feed-head"><div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div></header><div class="td-home-carousel" data-carousel="'+kind+'" aria-label="'+esc(title)+'">'+cards+'</div></section>';
  }
  function syncCategoryRail(){
@@ -220,31 +220,39 @@
    heroDots[heroIndex]?.classList.add('is-active');
   },5200);
  }
- // Editorial rails advance automatically, while yielding to touch, hover and keyboard use.
- const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reducedMotion){
-  window.setInterval(()=>{
-   Array.from(document.querySelectorAll('.td-editorial-rail,.td-home-carousel')).forEach(rail=>{
-    if(document.hidden||rail.matches(':hover')||rail.contains(document.activeElement))return;
-    if(Date.now()-Number(rail.dataset.userActive||0)<4500)return;
-    const card=rail.querySelector('.td-editorial-card,.td-home-category-card');
-    if(!card)return;
-    const gap=parseFloat(getComputedStyle(rail).columnGap)||0;
+ // Reuse homepage carousel behavior: snap, peek, and pause while the visitor interacts.
+ const setupHomeCarousel=(rail,cardSelector)=>{
+  if(!rail||rail.dataset.autoplayReady==="1")return;
+  rail.dataset.autoplayReady="1";
+  let timer=null,resumeTimer=null;
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  const clearResume=()=>{if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}};
+  const start=()=>{
+   if(document.hidden||timer)return;
+   timer=setInterval(()=>{
+    if(!rail.isConnected){stop();return;}
+    const card=rail.querySelector(cardSelector);if(!card)return;
+    const gap=parseFloat(getComputedStyle(rail).gap)||0;
     const step=card.getBoundingClientRect().width+gap;
-    const end=rail.scrollWidth-rail.clientWidth;
-    if(end<=4)return;
-    if(rail.scrollLeft>=end-8)rail.scrollTo({left:0,behavior:'smooth'});
-    else rail.scrollBy({left:step,behavior:'smooth'});
-   });
-  },3600);
- }
- grid.addEventListener('pointerdown',e=>{
-  const rail=e.target.closest('.td-editorial-rail,.td-home-carousel');
-  if(rail)rail.dataset.userActive=String(Date.now());
- },{passive:true});
- grid.addEventListener('focusin',e=>{
-  const rail=e.target.closest('.td-editorial-rail,.td-home-carousel');
-  if(rail)rail.dataset.userActive=String(Date.now());
- });
+    const max=rail.scrollWidth-rail.clientWidth;
+    if(max<=4)return;
+    if(rail.scrollLeft>=max-8)rail.scrollTo({left:0,behavior:"smooth"});
+    else rail.scrollBy({left:step,behavior:"smooth"});
+   },3000);
+  };
+  const resume=()=>{stop();clearResume();resumeTimer=setTimeout(()=>{resumeTimer=null;start();},5000);};
+  rail.addEventListener("pointerdown",()=>{stop();clearResume();},{passive:true});
+  rail.addEventListener("pointerup",resume,{passive:true});
+  rail.addEventListener("pointercancel",resume,{passive:true});
+  rail.addEventListener("wheel",resume,{passive:true});
+  rail.addEventListener("keydown",resume);
+  rail.addEventListener("mouseenter",()=>{stop();clearResume();});
+  rail.addEventListener("mouseleave",resume);
+  rail.addEventListener("focusin",()=>{stop();clearResume();});
+  rail.addEventListener("focusout",resume);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();clearResume();}else start();});
+  start();
+ };
+ document.querySelectorAll('.td-home-carousel').forEach(rail=>setupHomeCarousel(rail,'.td-home-category-card'));
  if(!grid.children.length)console.error('Things to Do: initial render produced no cards.');
 })();
