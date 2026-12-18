@@ -70,10 +70,36 @@
   const photo=photosFor(p)[0],saved=state.wishlist.has(p.id);
   return '<article class="td-card"><div class="td-card-image td-open-card" role="button" tabindex="0" data-open="'+p.id+'" aria-label="Buka '+esc(p.title)+'">'+imageMarkup(photo,'td-card-photo')+'<span class="td-card-category">'+esc(p.type)+'</span>'+(photo.representative?'<span class="td-photo-note">Ilustrasi</span>':'')+'<button class="td-wishlist-button" type="button" data-wishlist="'+p.id+'" aria-label="'+(saved?'Hapus dari':'Simpan ke')+' Wishlist" aria-pressed="'+saved+'"><i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i></button></div><div class="td-card-body"><div class="td-card-meta">'+esc(p.area.split(',')[0])+' <span class="dot"></span> Bali</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><div class="td-card-foot"><span><i class="fa-solid fa-location-dot"></i> '+esc(p.area)+'</span></div></div></article>';
 }
+ const categoryConfig=[
+  {type:'Pantai',title:'Pantai & pesisir',copy:'Pantai, teluk, pasir putih, dan panorama laut.',photo:'pantai-kuta',shape:'td-mosaic-feature'},
+  {type:'Budaya',title:'Budaya & warisan Bali',copy:'Pura, desa adat, museum, dan seni tradisi.',photo:'pura-uluwatu',shape:'td-mosaic-tall'},
+  {type:'Aktivitas',title:'Alam & petualangan',copy:'Air terjun, pegunungan, dan pengalaman luar ruang.',photo:'water-sports',shape:'td-mosaic-tall'},
+  {type:'Belanja',title:'Belanja & kerajinan',copy:'Pasar seni, suvenir, dan produk lokal.',photo:'pasar-seni-kuta',shape:''},
+  {type:'Kuliner',title:'Kuliner Bali',copy:'Rasa lokal, tempat makan, dan pengalaman kuliner.',photo:'pasar-seni-kuta',shape:''},
+  {type:'Relaksasi',title:'Relaksasi & wellness',copy:'Spa, perawatan, dan waktu untuk beristirahat.',photo:'spa-bali',shape:'td-mosaic-wide'}
+ ];
+ function categoryCard(c,index){
+  const count=items.filter(p=>!p.parent&&p.type===c.type).length;
+  const photo=photoSets[c.photo]?.[0]||photoSets['pantai-kuta'][0];
+  return '<button class="td-mosaic-card '+c.shape+'" type="button" data-category="'+c.type+'" aria-label="Jelajahi '+c.title+'">'+imageMarkup(photo,'td-mosaic-photo')+'<span class="td-mosaic-shade"></span><span class="td-mosaic-copy"><small>'+count+' pilihan</small><strong>'+c.title+'</strong><span>'+c.copy+'</span><em>Jelajahi <i class="fa-solid fa-arrow-right"></i></em></span></button>';
+ }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
+  const showCategories=state.type==='Semua'&&!q;
+  const heading=$('#tdResultsHeading');
+  if(showCategories){
+   heading.querySelector('h2').textContent='Jelajahi berdasarkan kategori';
+   heading.querySelector('p').textContent='Pilih pengalaman yang ingin Anda temukan di Bali.';
+   $('#tdResultCount').textContent='6 kategori untuk dijelajahi';
+   grid.classList.add('td-category-mosaic');
+   grid.innerHTML=categoryConfig.map(categoryCard).join('');
+   return;
+  }
   const rows=items.filter(p=>!p.parent&&(state.type==='Semua'||p.type===state.type)&&(!q||[p.title,p.type,p.area,p.summary].join(' ').toLocaleLowerCase('id').includes(q)));
+  heading.querySelector('h2').textContent=state.type==='Semua'?'Hasil pencarian':'Jelajahi '+(categoryConfig.find(c=>c.type===state.type)?.title||state.type);
+  heading.querySelector('p').textContent=q?'Tempat dan pengalaman yang sesuai dengan pencarian Anda.':'Temukan pilihan dalam kategori ini.';
   $('#tdResultCount').textContent=rows.length+' pilihan';
+  grid.classList.remove('td-category-mosaic');
   grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="td-empty"><strong>Belum ada informasi yang cocok.</strong>Coba kata pencarian atau kategori lain.</div>';
  }
  function activityMarkup(p){return (p.activities||[]).map(([id,title])=>{const child=items.find(x=>x.id===id);return child?'<button class="td-activity-card" type="button" data-open="'+id+'">'+imageMarkup(photosFor(child)[0],'td-activity-photo')+'<strong>'+esc(title)+'</strong><small>Lihat informasi</small></button>':'';}).join('');}
@@ -97,6 +123,8 @@
  window.addEventListener('popstate',()=>{if(!state.stack.length)return;state.stack.pop();if(state.stack.length){renderDetail();return;}overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';window.scrollTo(0,state.scrollY);});
  $('#tdDetailBack').addEventListener('click',closeDetail);
  grid.addEventListener('click',e=>{
+  const category=e.target.closest('[data-category]');
+  if(category){state.type=category.dataset.category;$('.td-category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.type===state.type)));render();$('#tdResultsHeading').scrollIntoView({behavior:'smooth',block:'start'});return;}
   const heart=e.target.closest('[data-wishlist]');
   if(heart){e.preventDefault();e.stopPropagation();const id=heart.dataset.wishlist;if(state.wishlist.has(id))state.wishlist.delete(id);else state.wishlist.add(id);try{localStorage.setItem('bt-things-wishlist',JSON.stringify([...state.wishlist]));}catch(err){}const saved=state.wishlist.has(id);heart.setAttribute('aria-pressed',String(saved));heart.setAttribute('aria-label',(saved?'Hapus dari':'Simpan ke')+' Wishlist');heart.innerHTML='<i class="fa-'+(saved?'solid':'regular')+' fa-heart"></i>';toast(saved?'Ditambahkan ke Wishlist.':'Dihapus dari Wishlist.');return;}
   const b=e.target.closest('[data-open]');if(b){e.preventDefault();openDetail(b.dataset.open);}
