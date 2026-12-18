@@ -124,14 +124,6 @@
  function categorySection(title,description,cards,kind){
   return '<section class="td-home-category"><div class="td-mosaic-grid">'+cards.map(c=>mosaicCard(c,kind)).join('')+'</div></section>';
  }
- function homeActivitySection(group,index){
-  const rows=group.ids.map(id=>items.find(p=>p.id===id)).filter(Boolean);
-  const lead=rows[0],leadPhoto=photosFor(lead)[0];
-  const list=rows.slice(0,3).map((p,i)=>'<article class="td-editorial-row td-editorial-row-'+i+'">'+imageMarkup(photosFor(p)[0],'td-editorial-row-photo')+'<span class="td-editorial-row-copy"><small>'+esc(p.experienceCategory)+'</small><strong>'+esc(p.title)+'</strong><span>'+esc(p.summary)+'</span><button type="button" data-open="'+p.id+'">Lihat pengalaman <i class="fa-solid fa-arrow-right"></i></button></span></article>').join('');
-  const rail=rows.slice(3,7).map(p=>'<button type="button" class="td-experience-tile" data-open="'+p.id+'">'+imageMarkup(photosFor(p)[0],'td-experience-tile-photo')+'<span><strong>'+esc(p.title)+'</strong><small>'+esc(p.area)+'</small></span></button>').join('');
-  const side='<aside class="td-editorial-aside"><div class="td-editorial-aside-photo">'+imageMarkup(leadPhoto,'')+'<span>JELAJAHI BALI</span></div><div class="td-editorial-aside-copy"><small>'+String(index+1).padStart(2,'0')+' / 10 KATEGORI</small><h4>'+esc(group.title)+'</h4><p>'+esc(group.copy)+'</p><button type="button" data-activity-group="'+group.id+'">Lihat semua '+rows.length+' pengalaman <i class="fa-solid fa-arrow-right"></i></button></div></aside>';
-  return '<section class="td-editorial-section td-editorial-section-'+(index%3)+'"><header class="td-editorial-heading"><span>'+String(index+1).padStart(2,'0')+'</span><div><h3>'+esc(group.title)+'</h3><p>'+esc(group.copy)+'</p></div><em>'+rows.length+' pengalaman</em></header><div class="td-editorial-layout"><div class="td-editorial-main">'+list+(rail?'<div class="td-experience-rail-heading"><strong>Masih banyak yang bisa dicoba</strong><span>Geser untuk menjelajah</span></div><div class="td-experience-rail">'+rail+'</div>':'')+'</div>'+side+'</div></section>';
- }
  function render(){
   const q=state.query.toLocaleLowerCase('id');
   const heading=$('#tdResultsHeading');
