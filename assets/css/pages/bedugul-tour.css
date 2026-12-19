@@ -130,3 +130,5 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-timeline{padding:9px}
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
 }
+/* Four destination cards: reuse the shared recommendation-card design; only set this section's desktop column count. */
+@media(min-width:901px){.bedugul-landing-page .dolphin-places-section .dolphin-recommendation-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
