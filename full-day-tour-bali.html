@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85">
 <link rel="stylesheet" href="./assets/css/styles.css">
 <link rel="stylesheet" href="./assets/css/global-shell.css?v=20261219-special-hero-fit-1">
-<link rel="stylesheet" href="./assets/css/pages/tour-catalog.css?v=20261219-one-day-hero-balance-1">
+<link rel="stylesheet" href="./assets/css/pages/tour-catalog.css?v=20261219-one-day-trip-groups-1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -42,9 +42,10 @@
    </div>
    <div class="tc-trip-types" role="group" aria-label="Kategori perjalanan">
     <button class="tc-type-button is-active" type="button" data-type="all" aria-pressed="true">Semua Perjalanan</button>
-    <button class="tc-type-button" type="button" data-type="regular" aria-pressed="false">Regular Trip</button>
+    <button class="tc-type-button" type="button" data-type="normal" aria-pressed="false">Normal Trip</button>
     <button class="tc-type-button" type="button" data-type="long" aria-pressed="false">Long Trip</button>
     <button class="tc-type-button" type="button" data-type="combination" aria-pressed="false">Combination Trip</button>
+    <button class="tc-type-button" type="button" data-type="island" aria-pressed="false">Trip Antar Pulau</button>
    </div>
   </div>
  </div>
@@ -68,72 +69,182 @@
    <button class="tc-filter-button" type="button" data-filter="island" aria-pressed="false">Pulau Sekitar Bali</button>
   </div>
 
-  <div class="tc-result-line"><span id="tc-result-count" aria-live="polite">8 pilihan perjalanan</span><span>Inspirasi perjalanan sehari di Bali</span></div>
+  <div class="tc-result-line"><span id="tc-result-count" aria-live="polite">22 pilihan perjalanan</span><span>Inspirasi perjalanan sehari di Bali</span></div>
 
-  <div class="tc-grid" id="tc-tour-grid">
-   <article class="tc-card" data-region="north" data-type="long">
-    <a class="tc-photo" href="./index.html?page=detail&amp;item=lovina-dolphin-tour" aria-label="Lihat Bali Dolphin Tour">
-     <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Lumba-lumba berenang di laut Lovina Bali saat pagi" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Pengalaman alam</span>
+  <div id="tc-tour-grid">
+  <section class="tc-trip-group" data-group="normal" aria-labelledby="tc-group-normal">
+   <div class="tc-group-heading"><h3 id="tc-group-normal">Normal Trip</h3><p>Perjalanan satu hari dengan rute utama yang nyaman untuk menjelajahi kawasan Bali.</p></div>
+   <div class="tc-grid">   <article class="tc-card" data-region="north" data-type="normal">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Bedugul Tour">
+     <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1000&q=85" alt="Bedugul Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Normal Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Lovina · Buleleng</span><h3>Bali Dolphin Tour</h3><p>Saksikan lumba-lumba di perairan Lovina pada pagi hari, lalu lanjutkan perjalanan menikmati pesona Bali Utara.</p><a class="tc-link" href="./index.html?page=detail&amp;item=lovina-dolphin-tour">Lihat detail tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Bedugul · Tabanan</span><h3>Bedugul Tour</h3><p>Jelajahi kawasan pegunungan Bedugul, danau, serta suasana sejuk Bali bagian tengah.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
-
-   <article class="tc-card" data-region="central" data-type="regular">
-    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud Full Day Tour">
-     <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Hamparan sawah hijau dan lanskap alam Ubud Bali" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Alam &amp; budaya</span>
+   <article class="tc-card" data-region="central" data-type="normal">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud Tour">
+     <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Ubud Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Normal Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Ubud · Tegallalang</span><h3>Ubud Full Day Tour</h3><p>Jelajahi suasana Ubud melalui persawahan, seni, budaya, dan tempat menarik di kawasan sekitarnya.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Ubud · Gianyar</span><h3>Ubud Tour</h3><p>Nikmati persawahan, seni, budaya, dan suasana khas Ubud dalam satu hari.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
-
-   <article class="tc-card" data-region="central" data-type="regular">
-    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Kintamani Full Day Tour">
-     <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Panorama pegunungan dan danau di kawasan Kintamani Bali" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Panorama pegunungan</span>
+   <article class="tc-card" data-region="central" data-type="normal">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Kintamani Tour">
+     <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85" alt="Kintamani Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Normal Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Kintamani · Bangli</span><h3>Kintamani Full Day Tour</h3><p>Nikmati suasana dataran tinggi, panorama Gunung Batur, dan pilihan tempat menarik di sekitar Kintamani.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Kintamani · Bangli</span><h3>Kintamani Tour</h3><p>Saksikan panorama Gunung dan Danau Batur dari dataran tinggi Kintamani.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
-
-   <article class="tc-card" data-region="south" data-type="regular">
-    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan South Bali Tour">
-     <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Pura dan pemandangan pesisir Bali Selatan" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Pesisir &amp; budaya</span>
+   <article class="tc-card" data-region="central" data-type="normal">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud and Kintamani Tour">
+     <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=85" alt="Ubud and Kintamani Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Normal Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Uluwatu · Jimbaran · Nusa Dua</span><h3>South Bali Tour</h3><p>Susuri pesisir selatan Bali dengan pilihan pantai, panorama tebing, kawasan budaya, dan suasana senja.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Ubud · Kintamani</span><h3>Ubud and Kintamani Tour</h3><p>Padukan pesona alam dan budaya Ubud dengan panorama pegunungan Kintamani.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
+   <article class="tc-card" data-region="south" data-type="normal">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Uluwatu Tour">
+     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" alt="Uluwatu Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Normal Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Uluwatu · Bali Selatan</span><h3>Uluwatu Tour</h3><p>Jelajahi tebing pesisir, pantai, dan daya tarik budaya di kawasan Uluwatu.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="south" data-type="normal">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Nusa Dua and Uluwatu Tour">
+     <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1000&q=85" alt="Nusa Dua and Uluwatu Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Normal Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Nusa Dua · Uluwatu</span><h3>Nusa Dua and Uluwatu Tour</h3><p>Gabungkan suasana pesisir Nusa Dua dengan panorama tebing dan pantai Uluwatu.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   </div>
+  </section>
 
+  <section class="tc-trip-group" data-group="long" aria-labelledby="tc-group-long">
+   <div class="tc-group-heading"><h3 id="tc-group-long">Long Trip</h3><p>Rute perjalanan lebih jauh untuk menikmati destinasi pilihan di berbagai wilayah Bali.</p></div>
+   <div class="tc-grid">   <article class="tc-card" data-region="north" data-type="long">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Lovina Tour">
+     <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1000&q=85" alt="Lovina Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Long Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Lovina · Buleleng</span><h3>Lovina Tour</h3><p>Nikmati pesona Bali Utara dan pengalaman wisata bahari di kawasan Lovina.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
    <article class="tc-card" data-region="east" data-type="long">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan East Bali Tour">
-     <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Lanskap alam dan kawasan pura di Bali Timur" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Warisan &amp; lanskap</span>
+     <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=85" alt="East Bali Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Long Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Karangasem · Sidemen</span><h3>East Bali Tour</h3><p>Kenali pesona Bali Timur melalui lanskap pedesaan, panorama alam, dan tempat-tempat berkarakter khas.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Karangasem · Bali Timur</span><h3>East Bali Tour</h3><p>Temukan lanskap pedesaan, pesisir, dan warisan budaya di Bali Timur.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
-
-   <article class="tc-card" data-region="island" data-type="long">
-    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Nusa Penida One Day Tour">
-     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Pantai dan laut biru di kawasan Nusa Penida" loading="lazy" decoding="async">
-     <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Pantai ikonik</span>
+   <article class="tc-card" data-region="east" data-type="long">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Lempuyang Tour">
+     <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1000&q=85" alt="Lempuyang Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Long Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Nusa Penida</span><h3>Nusa Penida One Day Tour</h3><p>Jelajahi panorama pesisir, tebing, dan formasi alam ikonik di pulau tenggara Bali.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Lempuyang · Karangasem</span><h3>Lempuyang Tour</h3><p>Kunjungi kawasan Pura Lempuyang dan nikmati panorama alam Karangasem.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
-
+   <article class="tc-card" data-region="east" data-type="long">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Besakih Tour">
+     <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Besakih Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Long Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Besakih · Karangasem</span><h3>Besakih Tour</h3><p>Jelajahi kawasan Pura Besakih, pura terbesar dan salah satu pusat spiritual Bali.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
    <article class="tc-card" data-region="north" data-type="long">
-    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan North Bali Nature Tour">
-     <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Air terjun dan hutan tropis di kawasan Bali Utara" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Alam &amp; air terjun</span>
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan North Bali Tour">
+     <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85" alt="North Bali Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Long Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Munduk · Bedugul</span><h3>North Bali Nature Tour</h3><p>Rasakan suasana sejuk Bali Utara melalui pilihan lanskap pegunungan, danau, dan alam tropis.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Bali Utara</span><h3>North Bali Tour</h3><p>Susuri alam Bali Utara, mulai dari pegunungan, danau, hingga lanskap tropis.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
+   </div>
+  </section>
 
-   <article class="tc-card" data-region="east" data-type="combination">
-    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Besakih and Sidemen Tour">
-     <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Lanskap hijau dan suasana pedesaan Bali Timur" loading="lazy" decoding="async">
-     <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Budaya &amp; pedesaan</span>
+  <section class="tc-trip-group" data-group="combination" aria-labelledby="tc-group-combination">
+   <div class="tc-group-heading"><h3 id="tc-group-combination">Combination Trip</h3><p>Dua kawasan atau pengalaman wisata yang dirangkai dalam satu perjalanan.</p></div>
+   <div class="tc-grid">   <article class="tc-card" data-region="south" data-type="combination">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Nusa Dua and Tanah Lot Tour">
+     <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=85" alt="Nusa Dua and Tanah Lot Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Combination Trip</span>
     </a>
-    <div class="tc-card-body"><span class="tc-location">Besakih · Sidemen</span><h3>Besakih &amp; Sidemen Tour</h3><p>Gabungkan kunjungan ke kawasan budaya dan pemandangan pedesaan Bali Timur dalam satu perjalanan.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="tc-card-body"><span class="tc-location">Nusa Dua · Tanah Lot</span><h3>Nusa Dua and Tanah Lot Tour</h3><p>Kombinasikan pesisir Nusa Dua dengan kunjungan ke pura ikonik Tanah Lot.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
+   <article class="tc-card" data-region="central" data-type="combination">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud and Tanah Lot Tour">
+     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" alt="Ubud and Tanah Lot Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Combination Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Ubud · Tanah Lot</span><h3>Ubud and Tanah Lot Tour</h3><p>Padukan suasana seni dan alam Ubud dengan panorama pura di tepi laut.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="central" data-type="combination">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Kintamani and Tanah Lot Tour">
+     <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1000&q=85" alt="Kintamani and Tanah Lot Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Combination Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Kintamani · Tanah Lot</span><h3>Kintamani and Tanah Lot Tour</h3><p>Nikmati panorama dataran tinggi Kintamani dan pesona matahari terbenam Tanah Lot.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="east" data-type="combination">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud and Besakih Tour">
+     <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1000&q=85" alt="Ubud and Besakih Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Combination Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Ubud · Besakih</span><h3>Ubud and Besakih Tour</h3><p>Rangkai pengalaman budaya Ubud dengan kunjungan ke kawasan Pura Besakih.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="south" data-type="combination">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud and Uluwatu Tour">
+     <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=85" alt="Ubud and Uluwatu Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Combination Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Ubud · Uluwatu</span><h3>Ubud and Uluwatu Tour</h3><p>Jelajahi pesona budaya Ubud dan lanskap pesisir selatan di Uluwatu.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="south" data-type="combination">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Tanah Lot and Uluwatu Sunset Tour">
+     <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1000&q=85" alt="Tanah Lot and Uluwatu Sunset Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Combination Trip</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Tanah Lot · Uluwatu</span><h3>Tanah Lot and Uluwatu Sunset Tour</h3><p>Nikmati dua ikon pesisir Bali dalam rute sore menuju suasana matahari terbenam.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   </div>
+  </section>
+
+  <section class="tc-trip-group" data-group="island" aria-labelledby="tc-group-island">
+   <div class="tc-group-heading"><h3 id="tc-group-island">Trip Antar Pulau</h3><p>Perjalanan menyeberang untuk menjelajahi pulau-pulau di sekitar Bali.</p></div>
+   <div class="tc-grid">   <article class="tc-card" data-region="island" data-type="island">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan East Nusa Penida Tour">
+     <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="East Nusa Penida Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Trip Antar Pulau</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Nusa Penida Timur</span><h3>East Nusa Penida Tour</h3><p>Jelajahi daya tarik sisi timur Nusa Penida dengan panorama pantai dan tebing.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="island" data-type="island">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan West Nusa Penida Tour">
+     <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85" alt="West Nusa Penida Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Trip Antar Pulau</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Nusa Penida Barat</span><h3>West Nusa Penida Tour</h3><p>Kunjungi lanskap pesisir dan spot ikonik di sisi barat Nusa Penida.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="island" data-type="island">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Combination West and East Nusa Penida">
+     <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=85" alt="Combination West and East Nusa Penida Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Trip Antar Pulau</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Nusa Penida Barat & Timur</span><h3>Combination West and East Nusa Penida</h3><p>Gabungkan destinasi pilihan sisi barat dan timur Nusa Penida dalam satu rute.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="island" data-type="island">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Nusa Lembongan Tour">
+     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" alt="Nusa Lembongan Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Trip Antar Pulau</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Nusa Lembongan</span><h3>Nusa Lembongan Tour</h3><p>Nikmati suasana pulau, pantai, dan panorama laut di Nusa Lembongan.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   <article class="tc-card" data-region="island" data-type="island">
+    <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Nusa Ceningan Tour">
+     <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1000&q=85" alt="Nusa Ceningan Tour Bali bersama Bali Trans" loading="lazy" decoding="async">
+     <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Trip Antar Pulau</span>
+    </a>
+    <div class="tc-card-body"><span class="tc-location">Nusa Ceningan</span><h3>Nusa Ceningan Tour</h3><p>Temukan pesona pulau kecil Nusa Ceningan dengan pemandangan laut yang menawan.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+   </article>
+   </div>
+  </section>
   </div>
 
   <p class="tc-note">Rute dan urutan kunjungan dapat disesuaikan dengan titik jemput, kondisi perjalanan, waktu operasional tempat yang dikunjungi, serta pilihan pengalaman Anda. Detail layanan dan ketersediaan dikonfirmasi sebelum perjalanan.</p>
@@ -152,6 +263,7 @@
 <script>
 (function(){
  const cards=[...document.querySelectorAll('.tc-card')];
+ const groups=[...document.querySelectorAll('.tc-trip-group')];
  const count=document.getElementById('tc-result-count');
  const search=document.getElementById('tc-tour-search');
  const clear=document.getElementById('tc-search-clear');
@@ -161,14 +273,13 @@
  function applyFilters(){
   let visible=0;
   cards.forEach(card=>{
-   const regionMatch=region==='all'||card.dataset.region===region;
-   const typeMatch=type==='all'||card.dataset.type===type;
-   const text=card.textContent.toLocaleLowerCase('id');
-   const searchMatch=!query||text.includes(query);
-   const show=regionMatch&&typeMatch&&searchMatch;
+   const show=(region==='all'||card.dataset.region===region)&&
+    (type==='all'||card.dataset.type===type)&&
+    (!query||card.textContent.toLocaleLowerCase('id').includes(query));
    card.hidden=!show;
    if(show)visible++;
   });
+  groups.forEach(group=>{group.hidden=!group.querySelector('.tc-card:not([hidden])');});
   count.textContent=visible+' pilihan perjalanan';
  }
  function activate(buttons,active){
