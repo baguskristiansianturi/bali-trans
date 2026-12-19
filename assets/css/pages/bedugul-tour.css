@@ -55,6 +55,12 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 .bedugul-landing-page .dolphin-package-card p{margin:0 0 12px;color:var(--body);font-size:12px;line-height:1.65}
 .bedugul-landing-page .dolphin-package-card ul{display:grid;gap:8px;margin:0 0 16px;padding-left:18px;color:var(--body);font-size:12px;line-height:1.5}
 .bedugul-landing-page .dolphin-package-card li::marker{color:#70899b}
+/* Inclusion status icons: this page intentionally does not load the legacy Dolphin stylesheet. */
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li{position:relative;padding-left:25px;color:var(--body);font-size:12px;line-height:1.45}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li::before{position:absolute;left:0;top:0;width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:800}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li.is-included::before{content:"✓";background:#e8f3ec;color:#24734d}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li.is-excluded::before{content:"×";background:#fcebec;color:#b42318}
 .bedugul-landing-page .dolphin-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .bedugul-landing-page .dolphin-info-panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:10px;background:#f8fafb}
 .bedugul-landing-page .dolphin-info-panel h2{font-size:21px}
