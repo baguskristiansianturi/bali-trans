@@ -75,21 +75,11 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 .bedugul-landing-page .dolphin-final-cta h2{margin:0 0 9px;color:#fff;font-size:clamp(23px,3vw,30px);font-weight:600;line-height:1.2}
 .bedugul-landing-page .dolphin-final-cta p{margin:0;color:rgba(255,255,255,.9);font-size:13px;line-height:1.65}
 .bedugul-landing-page .dolphin-final-cta .dolphin-primary-cta{flex:none;background:#fff;color:var(--ink)!important}
-.bedugul-landing-page .dolphin-recommendation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.bedugul-landing-page .dolphin-recommendation-card{display:flex;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none}
-.bedugul-landing-page .dolphin-recommendation-card img{width:42%;min-width:0;object-fit:cover}
-.bedugul-landing-page .dolphin-recommendation-body{display:flex;min-width:0;flex:1;flex-direction:column;gap:7px;padding:16px}
-.bedugul-landing-page .dolphin-recommendation-body small{color:#71869a;font-size:9px;font-weight:600}
-.bedugul-landing-page .dolphin-recommendation-body strong{color:var(--ink);font-size:15px;font-weight:600}
-.bedugul-landing-page .dolphin-recommendation-body span{color:var(--body);font-size:12px;line-height:1.55}
-.bedugul-landing-page .dolphin-recommendation-body em{margin-top:auto;color:#536e83;font-size:11px;font-style:normal;font-weight:600}
 .bedugul-landing-page .bedugul-back-link{margin:18px 0 0;text-align:center;font-size:12px}
 .bedugul-landing-page .bedugul-back-link a{color:#536e83;text-decoration:none}
 @media(max-width:900px){
  .bedugul-landing-page .dolphin-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
  .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
- .bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:1fr}
- .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card img{width:150px;height:125px}
 }
 @media(max-width:700px){
  .bedugul-landing-page .dolphin-hero{min-height:470px;padding:22px 16px 25px;background-image:linear-gradient(90deg,rgba(15,32,52,.78),rgba(15,32,52,.45)),var(--dolphin-hero-image)}
@@ -133,18 +123,10 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-faq-grid details{padding:14px}
  .bedugul-landing-page .dolphin-final-cta{align-items:flex-start;flex-direction:column;gap:14px;margin-top:29px;padding:25px 16px}
  .bedugul-landing-page .dolphin-final-cta h2{font-size:24px}
- .bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:minmax(0,1fr);gap:10px}
- .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card{display:grid;grid-template-columns:104px minmax(0,1fr)}
- .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card img{width:104px;height:100%;min-height:112px}
- .bedugul-landing-page .dolphin-recommendation-body{padding:12px}
- .bedugul-landing-page .dolphin-recommendation-body strong{font-size:13px}
- .bedugul-landing-page .dolphin-recommendation-body span{font-size:11px}
 }
 @media(max-width:360px){
  .bedugul-landing-page .dolphin-benefits{grid-template-columns:minmax(0,1fr)}
  .bedugul-landing-page .dolphin-hero{padding-inline:14px}
  .bedugul-landing-page .dolphin-timeline{padding:9px}
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
- .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card{grid-template-columns:90px minmax(0,1fr)}
- .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card img{width:90px}
 }
