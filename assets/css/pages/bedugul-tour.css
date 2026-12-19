@@ -115,7 +115,8 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-landing-section,.bedugul-landing-page .dolphin-related-section{width:calc(100% - 32px);margin-top:29px}
  .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr);gap:15px}
  .bedugul-landing-page .dolphin-description-copy h2,.bedugul-landing-page .dolphin-section-heading h2,.bedugul-landing-page .dolphin-section-intro h2{font-size:22px}
- .bedugul-landing-page .dolphin-description-copy p{font-size:14px;line-height:1.9}\n .bedugul-landing-page .dolphin-section-heading p,.bedugul-landing-page .dolphin-section-intro p{font-size:12px;line-height:1.7}
+ .bedugul-landing-page .dolphin-description-copy p{font-size:14px;line-height:1.9}
+ .bedugul-landing-page .dolphin-section-heading p,.bedugul-landing-page .dolphin-section-intro p{font-size:12px;line-height:1.7}
  .bedugul-landing-page .dolphin-description-media img{height:220px}
  .bedugul-landing-page .dolphin-section-heading{margin-bottom:14px}
  .bedugul-landing-page .dolphin-timeline{padding:12px}
