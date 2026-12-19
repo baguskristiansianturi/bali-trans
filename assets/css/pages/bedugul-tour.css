@@ -131,29 +131,3 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
 }
 
-/* Bedugul destinations use the shared recommendation cards in a normal grid, never a swipe carousel. */
-.bedugul-landing-page .dolphin-places-section .dolphin-recommendation-row{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
- width:100%;
- margin:0;
- padding:0;
- overflow:visible;
- scroll-snap-type:none;
-}
-.bedugul-landing-page .dolphin-places-section .dolphin-recommendation-card{
- min-width:0;
- width:100%;
-}
-@media(min-width:901px){
- .bedugul-landing-page .dolphin-places-section .dolphin-recommendation-row{
-  grid-template-columns:repeat(4,minmax(0,1fr));
- }
-}
-@media(max-width:600px){
- .bedugul-landing-page .dolphin-places-section .dolphin-recommendation-row{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
-}
