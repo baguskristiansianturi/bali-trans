@@ -181,15 +181,20 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  -webkit-overflow-scrolling:touch;backdrop-filter:blur(12px)
 }
 .bt-tour-catalog .tc-category-nav::-webkit-scrollbar{display:none}
-.bt-tour-catalog .tc-nav-button{
- flex:0 0 auto;min-height:35px;padding:8px 13px;border:1px solid #dce5eb;
- border-radius:999px;background:#fff;color:#526b7c;
- font:550 11px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer
+.bt-tour-catalog .tc-nav-link{
+ position:relative;display:inline-flex;flex:0 0 auto;align-items:center;min-height:38px;
+ padding:8px 14px;color:#526b7c;font:550 11px/1.2 Inter,system-ui,sans-serif;
+ white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent;
+ transition:color .18s,border-color .18s
 }
-.bt-tour-catalog .tc-nav-button.is-active{border-color:#315c65;background:#315c65;color:#fff}
+.bt-tour-catalog .tc-nav-link:hover,.bt-tour-catalog .tc-nav-link:focus-visible{
+ color:#244c60;border-bottom-color:#6f9ba5;outline:none
+}
+.bt-tour-catalog .tc-trip-group{scroll-margin-top:78px}
 @media(max-width:640px){
  .bt-tour-catalog .tc-category-nav{top:0;gap:6px;margin-bottom:20px;padding:9px 0}
- .bt-tour-catalog .tc-nav-button{min-height:34px;padding:8px 12px;font-size:10px}
+ .bt-tour-catalog .tc-nav-link{min-height:36px;padding:8px 12px;font-size:10px}
+ .bt-tour-catalog .tc-trip-group{scroll-margin-top:62px}
  .bt-tour-catalog .tc-trip-group .tc-grid{gap:12px;padding-bottom:12px}
  .bt-tour-catalog .tc-trip-group .tc-card{flex-basis:84vw;max-width:340px}
 }
