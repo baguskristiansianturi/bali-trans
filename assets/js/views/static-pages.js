@@ -1,83 +1,157 @@
         const BALI_HELP_TOPICS = {
-          faq: { title: 'Frequently asked questions', intro: 'Quick answers about planning a trip, checking service details and contacting our team.', sections: [
-            ['How do I ask about a trip?', 'Open Contact, choose the service you need, and share your planned date, pickup area, group size and destinations.'],
-            ['Is my booking confirmed when I send an enquiry?', 'No. An enquiry is not a confirmed booking. Wait for written confirmation of the agreed service, price, schedule and payment instructions.'],
-            ['What should I check before paying?', 'Check the total price, what is included, pickup details, timing, payment method and cancellation terms for your specific service.'],
-            ['Can plans change after confirmation?', 'Contact the team as soon as possible. Changes depend on timing, availability and the terms agreed for your booking.']
+          booking: { title: 'Pemesanan', intro: 'Panduan menemukan layanan, mengirim detail perjalanan, dan memastikan permintaan Anda tercatat dengan benar.', icon: 'fa-calendar-check', sections: [
+            ['Bagaimana cara memesan layanan Bali Trans?', 'Pilih layanan yang sesuai, tentukan tanggal perjalanan, lalu siapkan titik jemput, tujuan, jumlah penumpang, dan kebutuhan lainnya. Ikuti tombol pemesanan atau pertanyaan pada halaman layanan. Jika proses berlanjut melalui tim kami, kirim detail tersebut melalui halaman Kontak.'],
+            ['Apakah mengirim formulir atau pertanyaan berarti pesanan sudah dikonfirmasi?', 'Belum. Permintaan awal membantu tim memeriksa kebutuhan dan ketersediaan. Tunggu konfirmasi tertulis yang menjelaskan layanan, jadwal, harga, dan langkah berikutnya sebelum menganggap pemesanan selesai.'],
+            ['Informasi apa yang perlu disiapkan sebelum memesan?', 'Siapkan nama pemesan, nomor WhatsApp atau email aktif, tanggal dan waktu, jumlah penumpang, jumlah bagasi, lokasi jemput, tujuan, serta layanan yang diinginkan. Untuk penjemputan bandara, siapkan juga nomor penerbangan.'],
+            ['Bisakah saya memesan untuk keluarga atau orang lain?', 'Bisa mengajukan permintaan untuk orang lain. Pastikan nama dan nomor kontak penanggung jawab serta kontak yang dapat dihubungi pada hari perjalanan dicantumkan dengan benar.'],
+            ['Bagaimana jika kendaraan atau layanan yang saya pilih tidak tersedia?', 'Tim akan menginformasikan jika pilihan tersebut tidak tersedia dan dapat membantu memeriksa alternatif yang sesuai. Jangan melakukan pembayaran untuk pilihan pengganti sebelum detail dan harganya dikonfirmasi.']
           ]},
-          'booking-payments': { title: 'Booking and payments', intro: 'Understand the steps from your first enquiry to a confirmed service.', sections: [
-            ['1. Share your trip details', 'Tell us the service, date, number of guests, pickup point and places you want to visit.'],
-            ['2. Review the proposal', 'Before accepting, check the itinerary or route, service duration, inclusions, exclusions, total price and any additional charges.'],
-            ['3. Wait for confirmation', 'Your booking is confirmed only after the agreed details and payment status have been confirmed by the team in writing.'],
-            ['4. Pay using the confirmed instructions', 'Use only the payment method and recipient details supplied in your confirmed booking. If anything looks unclear, contact the team before transferring money.'],
-            ['Payment records', 'Keep your payment receipt and booking messages so they can be referenced if you need assistance.']
+          payment: { title: 'Pembayaran', intro: 'Pahami langkah pembayaran dan tindakan yang perlu dilakukan jika status transaksi belum sesuai.', icon: 'fa-credit-card', sections: [
+            ['Metode pembayaran apa yang tersedia?', 'Pilihan pembayaran yang berlaku akan disampaikan pada informasi pemesanan atau konfirmasi resmi dari Bali Trans. Gunakan hanya metode dan rekening atau penerima yang tercantum pada instruksi tersebut.'],
+            ['Bagaimana memastikan pembayaran saya sudah diterima?', 'Periksa konfirmasi dari Bali Trans melalui saluran komunikasi yang digunakan saat pemesanan. Simpan bukti transaksi sampai Anda menerima konfirmasi pembayaran dan rincian pemesanan.'],
+            ['Saldo saya sudah terpotong, tetapi belum menerima konfirmasi. Apa yang harus dilakukan?', 'Jangan langsung melakukan pembayaran kedua. Simpan bukti transaksi, catat tanggal dan waktu serta nominal pembayaran, lalu hubungi tim melalui halaman Kontak dengan menyebutkan nama pemesan dan layanan yang dipesan.'],
+            ['Status pembayaran masih belum jelas atau transaksi gagal?', 'Periksa kembali notifikasi dari bank atau penyedia pembayaran. Jika dana terpotong, jangan mengulang pembayaran sebelum tim memeriksa transaksi. Sertakan bukti transaksi yang menampilkan tanggal, nominal, dan referensi transaksi jika tersedia.'],
+            ['Apa yang harus dilakukan jika nominal transfer berbeda?', 'Jangan menutup selisih dengan perkiraan sendiri. Hubungi tim dan sertakan nominal yang tercantum pada konfirmasi serta nominal yang benar-benar dibayarkan agar dapat diperiksa.'],
+            ['Apakah saya perlu mengirim PIN, kata sandi, atau kode OTP?', 'Tidak. Bali Trans tidak memerlukan PIN, kata sandi, kode OTP, atau nomor kartu lengkap untuk memeriksa pembayaran. Jangan membagikan informasi keamanan tersebut kepada siapa pun.']
           ]},
-          cancellations: { title: 'Changes and cancellations', intro: 'What to do when your plans change.', sections: [
-            ['Request changes early', 'Contact the team as soon as you know your date, route, pickup or group size may change. A change is not confirmed until the team agrees to it.'],
-            ['Availability and price', 'Changes can affect availability, timing and price. The team will need to confirm any revised details before you rely on them.'],
-            ['Cancellation and refunds', 'The cancellation and refund conditions depend on the service and the terms confirmed at booking. Review those terms before payment and contact the team for clarification.'],
-            ['Weather or unexpected disruption', 'If conditions may affect a trip, contact the team for guidance. Do not assume a change or refund is automatic unless the confirmed terms say so.']
+          voucher: { title: 'Voucher dan promo', intro: 'Temukan cara memeriksa informasi promo dan mengatasi kendala saat menggunakannya.', icon: 'fa-ticket', sections: [
+            ['Bagaimana cara mengetahui promo yang masih berlaku?', 'Periksa informasi promo pada halaman atau materi resmi Bali Trans. Pastikan periode, layanan yang dicakup, kode promo bila ada, dan nilai potongan tercantum dengan jelas.'],
+            ['Bagaimana cara menggunakan kode voucher?', 'Jika promo menyediakan kode, masukkan pada kolom yang ditunjukkan selama proses pemesanan sebelum menyelesaikan permintaan. Jika tidak ada kolom kode, sampaikan kode tersebut kepada tim sebelum harga dikonfirmasi.'],
+            ['Mengapa kode promo tidak dapat digunakan?', 'Periksa kembali penulisan kode, periode promo, layanan yang dipilih, dan informasi penggunaan yang tercantum pada promo. Jika masih bermasalah, kirim tangkapan layar promo dan pesan kesalahan kepada tim.'],
+            ['Potongan harga belum terlihat pada rincian biaya. Apa yang harus dilakukan?', 'Jangan lanjutkan pembayaran berdasarkan perkiraan potongan. Simpan informasi promo dan minta tim mengonfirmasi total akhir sebelum Anda menyetujui pemesanan.'],
+            ['Bisakah promo digabungkan dengan promo lain?', 'Jangan menganggap beberapa promo dapat digabungkan. Periksa keterangan pada masing-masing promo atau minta konfirmasi tim sebelum menyelesaikan pemesanan.']
           ]},
-          'manage-booking': { title: 'Manage a booking', intro: 'Find the information you need before asking for a change to an existing booking.', sections: [
-            ['Prepare your booking details', 'Include the name used for the booking, service or trip name, travel date and any reference number supplied to you.'],
-            ['Tell us what needs to change', 'Explain whether your request concerns the date, pickup location, route, guest count, payment or cancellation. Do not send passwords or full payment-card details.'],
-            ['Wait for written confirmation', 'Continue using the original arrangements until the team confirms the requested change.'],
-            ['Need help now?', 'Use the Contact page and include only the details needed to identify your booking.']
+          confirmation: { title: 'Konfirmasi dan bukti pemesanan', intro: 'Ketahui dokumen atau pesan yang perlu diterima dan cara menindaklanjuti jika belum muncul.', icon: 'fa-envelope-open-text', sections: [
+            ['Apa tanda bahwa pemesanan sudah dikonfirmasi?', 'Pastikan Anda menerima konfirmasi tertulis dari Bali Trans yang mencantumkan layanan, tanggal, waktu, titik jemput, rincian harga, dan informasi penting lainnya. Simpan pesan tersebut untuk ditunjukkan saat diperlukan.'],
+            ['Saya belum menerima pesan konfirmasi. Apa yang harus diperiksa?', 'Periksa kotak masuk email, folder spam atau promosi, serta riwayat WhatsApp dengan nomor yang Anda gunakan. Jika belum ada, hubungi tim dengan menyebutkan nama pemesan, tanggal permintaan, dan layanan yang dipilih.'],
+            ['Informasi pada konfirmasi pemesanan saya salah. Bagaimana memperbaikinya?', 'Segera hubungi tim dan sebutkan bagian yang keliru serta informasi yang benar. Tunggu konfirmasi perubahan sebelum menggunakan rincian yang telah diperbaiki.'],
+            ['Apakah bukti pembayaran sama dengan konfirmasi pemesanan?', 'Tidak selalu. Bukti pembayaran menunjukkan transaksi dari sisi metode pembayaran, sedangkan konfirmasi pemesanan menjelaskan layanan dan pengaturan perjalanan yang disepakati. Simpan keduanya.'],
+            ['Bagaimana jika email konfirmasi tidak ditemukan?', 'Pastikan alamat email yang diberikan benar dan periksa folder spam. Anda juga dapat meminta tim mengirim ulang informasi melalui saluran komunikasi yang digunakan saat pemesanan.']
           ]},
-          'airport-transfer': { title: 'Airport transfers', intro: 'Information to prepare when asking about transport to or from Bali’s airport.', sections: [
-            ['Details to share', 'Provide your flight number, arrival or departure date and time, number of passengers, luggage count, destination and preferred pickup point.'],
-            ['Confirm before travel', 'Ask the team to confirm the pickup location, waiting arrangements, vehicle capacity, price and what happens if your flight is delayed.'],
-            ['Availability', 'Submitting an enquiry does not reserve a vehicle. Wait for confirmation of availability and the agreed price.']
+          refund: { title: 'Perubahan, pembatalan, dan refund', intro: 'Langkah awal ketika rencana berubah atau Anda perlu menanyakan pengembalian dana.', icon: 'fa-rotate-left', sections: [
+            ['Bagaimana cara mengajukan perubahan tanggal atau jadwal?', 'Hubungi tim sesegera mungkin. Sertakan nama pemesan, tanggal pemesanan, jadwal awal, dan jadwal pengganti yang diinginkan. Perubahan berlaku setelah tim mengonfirmasi ketersediaan dan rincian barunya.'],
+            ['Bagaimana cara membatalkan pemesanan?', 'Sampaikan permintaan pembatalan melalui halaman Kontak dengan menyertakan nama pemesan dan referensi pemesanan jika tersedia. Tim akan memeriksa detail pesanan dan menginformasikan langkah selanjutnya.'],
+            ['Bagaimana cara mengajukan refund?', 'Hubungi tim melalui halaman Kontak dan pilih topik terkait pemesanan atau pembayaran. Sertakan referensi pemesanan, alasan pengajuan, serta bukti pembayaran jika relevan. Jangan mengirim data kartu lengkap atau informasi keamanan.'],
+            ['Mengapa refund belum saya terima?', 'Status pengajuan dan proses pengembalian dapat memerlukan pemeriksaan. Siapkan tanggal persetujuan jika sudah diinformasikan, metode pembayaran awal, nominal, dan referensi transaksi untuk membantu tim menelusuri permintaan Anda.'],
+            ['Apakah dana refund selalu kembali pada hari yang sama?', 'Tidak selalu. Waktu penyelesaian dapat bergantung pada hasil pemeriksaan dan proses penyedia pembayaran. Tim akan menjelaskan informasi yang berlaku untuk permintaan Anda setelah detailnya diperiksa.'],
+            ['Apa yang perlu disiapkan jika nominal refund berbeda?', 'Sertakan rincian nominal yang diharapkan berdasarkan konfirmasi, nominal yang diterima, tanggal transaksi, dan bukti transaksi terkait agar tim dapat memeriksanya.']
           ]},
-          'private-transport': { title: 'Private transport', intro: 'Plan a private ride around Bali with the important details agreed in advance.', sections: [
-            ['Share the route', 'List your pickup point, destinations, date, approximate start time, number of passengers and luggage.'],
-            ['Check what is included', 'Confirm the service duration, route, waiting time, parking or attraction fees, overtime and any other possible charges.'],
-            ['Before departure', 'Keep the confirmed itinerary and contact instructions available on the day of travel.']
+          ticket: { title: 'Tiket dan voucher perjalanan', intro: 'Bantuan untuk bukti layanan, tiket aktivitas, dan dokumen perjalanan yang berkaitan dengan pemesanan.', icon: 'fa-file-circle-check', sections: [
+            ['Di mana saya dapat menemukan tiket atau voucher perjalanan?', 'Periksa pesan konfirmasi dan email yang digunakan saat pemesanan. Jika layanan Anda mencakup tiket atau voucher terpisah, informasi pengiriman atau penyerahannya akan disampaikan oleh tim.'],
+            ['Saya sudah menerima konfirmasi, tetapi belum menerima tiket atau voucher.', 'Periksa kembali rincian layanan untuk memastikan apakah tiket diterbitkan terpisah. Jika memang termasuk dalam pemesanan, hubungi tim dengan menyertakan referensi pemesanan dan nama aktivitas atau layanan.'],
+            ['Nama atau tanggal pada tiket tidak sesuai.', 'Jangan menggunakan tiket dengan data yang keliru sebelum mendapat arahan. Hubungi tim secepatnya dan jelaskan data yang perlu diperbaiki.'],
+            ['Apakah tiket masuk destinasi sudah termasuk dalam paket?', 'Tidak semua paket atau layanan mencakup tiket masuk. Periksa rincian layanan yang Anda terima dan tanyakan kepada tim jika ada komponen yang belum dijelaskan.'],
+            ['Bagaimana jika tiket atau voucher hilang?', 'Hubungi tim melalui saluran komunikasi pemesanan. Sertakan nama pemesan, tanggal perjalanan, dan referensi pemesanan agar dokumen dapat ditelusuri.']
           ]},
-          tours: { title: 'Tours and activities', intro: 'Use these checks when choosing a tour or activity.', sections: [
-            ['Review the itinerary', 'Check the places included, expected duration, pickup arrangements, activity requirements and any restrictions.'],
-            ['Check inclusions and exclusions', 'Confirm meals, tickets, equipment, guide services and other costs rather than assuming they are included.'],
-            ['Prepare for the day', 'Follow the confirmed meeting time and any safety or clothing instructions provided for the activity.']
+          manage: { title: 'Mengelola pemesanan', intro: 'Panduan menyiapkan informasi saat Anda perlu memperbarui detail atau menanyakan pesanan yang sudah ada.', icon: 'fa-clipboard-list', sections: [
+            ['Informasi apa yang perlu disebutkan saat menghubungi admin?', 'Sertakan nama pemesan, nomor referensi jika tersedia, jenis layanan, tanggal perjalanan, dan ringkasan kendala atau permintaan. Informasi ini membantu tim menemukan konteks lebih cepat.'],
+            ['Bagaimana mengubah titik penjemputan atau tujuan?', 'Kirim lokasi awal dan lokasi pengganti secara jelas, sebaiknya disertai nama tempat atau tautan peta. Perubahan perlu diperiksa karena dapat memengaruhi rute, waktu, dan biaya.'],
+            ['Bagaimana menambah atau mengurangi jumlah penumpang?', 'Informasikan jumlah penumpang terbaru dan jumlah bagasi. Tim akan memeriksa kecocokan kapasitas kendaraan dan memberi tahu jika diperlukan pilihan kendaraan lain.'],
+            ['Bisakah saya memperpanjang durasi layanan?', 'Sampaikan permintaan kepada tim sebelum durasi yang disepakati berakhir. Perpanjangan bergantung pada ketersediaan dan konfirmasi biaya tambahan jika ada.'],
+            ['Bagaimana jika saya tidak memiliki nomor pemesanan?', 'Sampaikan nama pemesan, tanggal komunikasi atau perjalanan, nomor kontak yang digunakan, dan layanan yang diminta. Jangan mengirimkan informasi pribadi yang tidak diperlukan.']
           ]},
-          'island-trip': { title: 'Island trips', intro: 'Plan an island visit by checking transfers, departure points and activity requirements in advance.', sections: [
-            ['Confirm the destination and route', 'Share which island you plan to visit, your travel date, group size and any places or activities you want to include.'],
-            ['Check transfers and departure times', 'Confirm where and when you need to meet, how transfers are arranged, and whether boat or other transport tickets are included.'],
-            ['Prepare for conditions', 'Ask about luggage limits, sea conditions, activity requirements and any documents or equipment you should bring.'],
-            ['Confirm the full price', 'Check what is included and which costs, such as meals, entry fees or optional activities, are separate.']
+          travel: { title: 'Saat perjalanan', intro: 'Langkah yang dapat dilakukan ketika ada perubahan atau kendala pada hari perjalanan.', icon: 'fa-car-side', sections: [
+            ['Apa yang harus dilakukan jika pengemudi belum tiba?', 'Periksa kembali waktu dan titik jemput pada konfirmasi. Hubungi tim melalui nomor komunikasi yang diberikan untuk pemesanan dan sampaikan lokasi Anda saat ini serta waktu penjemputan.'],
+            ['Bagaimana jika penerbangan saya terlambat?', 'Segera informasikan nomor penerbangan, perkiraan waktu kedatangan terbaru, dan nama pemesan kepada tim. Tim akan memeriksa pengaturan penjemputan berdasarkan kondisi dan kesepakatan layanan.'],
+            ['Saya tidak menemukan titik penjemputan.', 'Buka kembali petunjuk lokasi pada konfirmasi dan periksa nama terminal atau titik temu. Hubungi tim jika masih belum jelas, serta kirim lokasi Anda saat ini.'],
+            ['Bagaimana jika ingin mengubah rute saat perjalanan?', 'Diskusikan perubahan dengan pengemudi atau tim sesuai arahan komunikasi pemesanan. Perubahan rute dapat memengaruhi waktu dan biaya, jadi pastikan kesepakatan sebelum melanjutkan.'],
+            ['Apa yang harus dilakukan jika barang tertinggal?', 'Segera hubungi tim dan jelaskan barang, lokasi terakhir, tanggal, serta kendaraan atau layanan yang digunakan. Sertakan foto barang jika tersedia.'],
+            ['Bagaimana menyampaikan keluhan setelah perjalanan?', 'Sampaikan tanggal perjalanan, nama pemesan, layanan, dan kronologi singkat melalui halaman Kontak. Sertakan bukti pendukung yang relevan agar tim dapat meninjau dengan tepat.']
+          ]},
+          account: { title: 'Akun dan keamanan', intro: 'Informasi dasar untuk menjaga komunikasi dan data pemesanan tetap aman.', icon: 'fa-shield-halved', sections: [
+            ['Apakah saya harus membuat akun untuk meminta informasi?', 'Untuk pertanyaan awal, gunakan alur yang tersedia pada halaman layanan atau halaman Kontak. Jika suatu fitur memerlukan akun, petunjuknya akan ditampilkan pada fitur tersebut.'],
+            ['Bagaimana memperbarui nomor telepon atau email yang digunakan?', 'Hubungi tim melalui saluran resmi dan sebutkan informasi kontak lama serta informasi baru yang ingin digunakan. Tim dapat meminta verifikasi seperlunya sebelum memperbarui data pemesanan.'],
+            ['Bagaimana memastikan pesan berasal dari Bali Trans?', 'Gunakan informasi kontak yang tercantum pada website resmi Bali Trans. Jika menerima instruksi pembayaran atau perubahan rekening yang tidak biasa, verifikasi terlebih dahulu melalui kontak resmi di website.'],
+            ['Informasi apa yang tidak boleh saya bagikan?', 'Jangan membagikan kata sandi, PIN, kode OTP, nomor kartu lengkap, CVV, atau akses ke akun perbankan. Untuk pemeriksaan pemesanan, cukup berikan informasi yang relevan dan bukti transaksi yang telah menyamarkan data sensitif.']
           ]}
         };
 
-        function renderSupportPageHero(title, description, currentLabel) {
-          return '<section class="bt-support-hero"><div class="bt-support-container bt-support-hero-inner">' +
-            '<nav class="bt-support-breadcrumb" aria-label="Breadcrumb"><a href="./index.html" onclick="event.preventDefault();navigateTo(\'home\')">Home</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span>' + currentLabel + '</span></nav>' +
-            '<div class="bt-support-hero-copy"><p class="bt-support-eyebrow">BALI TRANS · CUSTOMER CARE</p><h1>' + title + '</h1><p>' + description + '</p></div>' +
-            '</div></section>';
-        }
+        const BALI_HELP_CATEGORIES = [
+          ['booking','Pemesanan','Cara memesan dan menyiapkan detail perjalanan','fa-calendar-check'],
+          ['payment','Pembayaran','Status transaksi dan bukti pembayaran','fa-credit-card'],
+          ['voucher','Voucher & promo','Kode promo dan potongan harga','fa-ticket'],
+          ['confirmation','Konfirmasi pemesanan','Pesan konfirmasi dan bukti layanan','fa-envelope-open-text'],
+          ['refund','Perubahan & refund','Ubah jadwal, pembatalan, dan pengembalian dana','fa-rotate-left'],
+          ['ticket','Tiket & voucher perjalanan','Dokumen dan tiket aktivitas','fa-file-circle-check'],
+          ['manage','Mengelola pemesanan','Perubahan detail pesanan','fa-clipboard-list'],
+          ['travel','Saat perjalanan','Penjemputan dan kendala perjalanan','fa-car-side'],
+          ['account','Akun & keamanan','Kontak dan perlindungan informasi','fa-shield-halved']
+        ];
 
         function renderHelpCenterView() {
-          const topics = [
-            ['faq','Frequently asked questions','Answers to common planning questions','fa-circle-question'],
-            ['booking-payments','Booking and payments','Enquiry steps, confirmation and payment checks','fa-credit-card'],
-            ['cancellations','Changes and cancellations','What to do if plans change','fa-calendar-xmark'],
-            ['manage-booking','Manage a booking','Prepare details for an existing booking','fa-clipboard-list'],
-            ['airport-transfer','Airport transfers','Flight, pickup and luggage details','fa-plane-arrival'],
-            ['private-transport','Private transport','Routes, timing and inclusions','fa-car'],
-            ['tours','Tours and activities','Itinerary and activity information','fa-map-location-dot'],
-            ['island-trip','Island trips','Transfers, departure times and activity preparation','fa-water']
-          ];
-          return '<main class="bt-support-page bt-support-help">' +
-            renderSupportPageHero('How can we help?', 'Find practical guidance for planning your trip, managing a booking and understanding payment or cancellation steps.', 'Help centre') +
-            '<section class="bt-support-section"><div class="bt-support-container">' +
-              '<div class="bt-support-section-heading"><div><p class="bt-support-eyebrow">HELP & INFORMATION</p><h2>Explore help topics</h2><p>Choose a topic to find the information you need.</p></div></div>' +
-              '<div class="bt-help-grid">' + topics.map(function(t){return '<a href="?page=help-topic&item='+t[0]+'" onclick="event.preventDefault();navigateTo(\'help-topic\',\''+t[0]+'\')" class="bt-help-card"><span class="bt-help-icon"><i class="fas '+t[3]+'" aria-hidden="true"></i></span><span class="bt-help-card-copy"><strong>'+t[1]+'</strong><span>'+t[2]+'</span><em>Read guide <i class="fas fa-arrow-right" aria-hidden="true"></i></em></span></a>';}).join('') + '</div>' +
-              '<div class="bt-support-note"><span class="bt-support-note-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span><div><h2>Before you confirm a trip</h2><p>Review the agreed price, service details, timing, pickup arrangements and cancellation terms. An enquiry by itself is not a confirmed booking.</p><div class="bt-support-note-actions"><button type="button" class="bt-support-link-button" onclick="navigateTo(\'terms\')">Terms and conditions</button><button type="button" class="bt-support-primary-link" onclick="navigateTo(\'contact\')">Contact our team <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div></div>' +
-            '</div></section></main>';
+          const allQuestions = Object.keys(BALI_HELP_TOPICS).reduce(function(items,key){
+            BALI_HELP_TOPICS[key].sections.forEach(function(section,index){
+              items.push({topic:key,title:BALI_HELP_TOPICS[key].title,question:section[0],answer:section[1],index:index});
+            });
+            return items;
+          },[]);
+          const popular = [
+            ['payment',1],['confirmation',1],['refund',2],['booking',0],['voucher',2],['travel',0]
+          ].map(function(item){
+            const topic=BALI_HELP_TOPICS[item[0]];
+            const section=topic.sections[item[1]];
+            return '<details class="bt-help-question" data-help-search="'+(topic.title+' '+section[0]+' '+section[1]).toLowerCase().replace(/"/g,'&quot;')+'"><summary>'+section[0]+'<i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="bt-help-answer"><p>'+section[1]+'</p><a href="?page=help-topic&item='+item[0]+'" onclick="event.preventDefault();navigateTo(\'help-topic\',\''+item[0]+'\')">Lihat panduan '+topic.title.toLowerCase()+' <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></details>';
+          }).join('');
+          const categories=BALI_HELP_CATEGORIES.map(function(item){
+            return '<a class="bt-help-category" href="?page=help-topic&item='+item[0]+'" onclick="event.preventDefault();navigateTo(\'help-topic\',\''+item[0]+'\')"><span class="bt-help-category-icon"><i class="fas '+item[3]+'" aria-hidden="true"></i></span><span class="bt-help-category-copy"><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span><i class="fas fa-chevron-right bt-help-category-arrow" aria-hidden="true"></i></a>';
+          }).join('');
+          const searchable=allQuestions.map(function(item){
+            return '<details class="bt-help-question bt-help-search-item" data-help-search="'+(item.title+' '+item.question+' '+item.answer).toLowerCase().replace(/"/g,'&quot;')+'"><summary>'+item.question+'<i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="bt-help-answer"><p>'+item.answer+'</p><a href="?page=help-topic&item='+item.topic+'" onclick="event.preventDefault();navigateTo(\'help-topic\',\''+item.topic+'\')">Baca panduan terkait <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></details>';
+          }).join('');
+          return '<main class="bt-about-page bt-help-center"><section class="bt-about-hero bt-help-hero"><div class="bt-about-hero-shade"></div><div class="bt-about-wrap bt-about-hero-inner"><nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo(\'home\')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Pusat Bantuan</span></nav><div class="bt-about-hero-copy"><p class="bt-about-kicker">PUSAT BANTUAN BALI TRANS</p><h1>Ada yang bisa kami bantu?</h1><p>Temukan panduan pemesanan, pembayaran, konfirmasi, voucher, dan kebutuhan perjalanan Anda.</p></div></div></section>' +
+          '<section class="bt-help-search-band"><div class="bt-about-wrap"><div class="bt-help-search-panel"><label for="btHelpSearch">Cari jawaban atau topik bantuan</label><div class="bt-help-search-control"><i class="fas fa-search" aria-hidden="true"></i><input id="btHelpSearch" type="search" placeholder="Contoh: pembayaran belum dikonfirmasi" autocomplete="off" oninput="filterHelpCenter(this.value)"><button type="button" onclick="clearHelpSearch()" aria-label="Hapus pencarian"><i class="fas fa-times" aria-hidden="true"></i></button></div><p id="btHelpSearchHint">Cari berdasarkan kata atau masalah yang sedang Anda alami.</p></div></div></section>' +
+          '<section class="bt-about-section bt-help-main-section"><div class="bt-about-wrap"><div class="bt-help-section-heading"><div><p class="bt-about-kicker">BANTUAN BERDASARKAN KEBUTUHAN</p><h2>Jelajahi topik bantuan</h2><p>Pilih topik untuk melihat panduan dan langkah yang dapat Anda lakukan.</p></div></div><div class="bt-help-category-grid" id="btHelpCategories">'+categories+'</div>' +
+          '<section class="bt-help-popular"><div class="bt-help-section-heading"><div><p class="bt-about-kicker">JAWABAN CEPAT</p><h2>Pertanyaan yang sering dicari</h2><p>Beberapa hal yang paling sering perlu dipastikan sebelum dan sesudah memesan.</p></div></div><div class="bt-help-popular-list">'+popular+'</div></section>' +
+          '<section class="bt-help-search-results" id="btHelpSearchResults" hidden><div class="bt-help-section-heading"><div><p class="bt-about-kicker">HASIL PENCARIAN</p><h2>Artikel yang mungkin membantu</h2><p id="btHelpResultCount"></p></div></div><div class="bt-help-search-list">'+searchable+'</div><p class="bt-help-no-results" id="btHelpNoResults" hidden>Belum ada artikel yang cocok. Coba kata kunci lain atau hubungi tim Bali Trans.</p></section>' +
+          '<section class="bt-help-contact-strip"><div><p class="bt-about-kicker">MASIH MEMERLUKAN BANTUAN?</p><h2>Tim kami siap membantu hal yang lebih spesifik.</h2><p>Jika panduan di atas belum menjawab kebutuhan Anda, siapkan detail pemesanan agar tim dapat memahami kendalanya lebih cepat.</p></div><button type="button" class="bt-about-button" onclick="navigateTo(\'contact\')">Hubungi Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></button></section>' +
+          '<p class="bt-help-terms-note">Informasi mengenai aturan layanan dan ketentuan pemesanan tersedia pada <button type="button" onclick="navigateTo(\'terms\')">halaman Syarat & Ketentuan</button>.</p>' +
+          '</div></section></main>';
         }
 
-                function renderHelpTopicView(slug) {
-          const topic = BALI_HELP_TOPICS[String(slug || '')];
-          if (!topic) return renderHelpCenterView();
-          return `<main class="min-h-screen bg-slate-50"><section class="mx-auto max-w-4xl px-4 py-8 sm:py-12"><nav class="mb-6 text-xs text-slate-500"><button onclick="navigateTo('home')" class="hover:text-teal-700">Home</button><span class="mx-2">/</span><button onclick="navigateTo('help')" class="hover:text-teal-700">Help centre</button><span class="mx-2">/</span><span>${topic.title}</span></nav><p class="text-xs font-extrabold uppercase tracking-[.18em] text-teal-700">Help guide</p><h1 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">${topic.title}</h1><p class="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">${topic.intro}</p><div class="mt-8 space-y-4">${topic.sections.map(function(section,index){return '<article class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="font-extrabold text-slate-900">'+section[0]+'</h2><p class="mt-2 text-sm leading-7 text-slate-600">'+section[1]+'</p></article>';}).join('')}</div><div class="mt-8 rounded-2xl bg-teal-50 p-5 sm:p-6"><h2 class="font-extrabold text-slate-900">Still need help?</h2><p class="mt-2 text-sm leading-6 text-slate-600">Send the team your question and relevant trip details. Do not include passwords or full payment-card information.</p><div class="mt-4 flex flex-wrap gap-3"><button onclick="navigateTo('contact')" class="rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">Contact us</button><button onclick="navigateTo('help')" class="rounded-xl border border-teal-200 bg-white px-4 py-3 text-sm font-bold text-teal-800">All help topics</button></div></div></section></main>`;
+        function filterHelpCenter(value) {
+          const query=String(value||'').trim().toLowerCase();
+          const categories=document.getElementById('btHelpCategories');
+          const popular=document.querySelector('.bt-help-popular');
+          const results=document.getElementById('btHelpSearchResults');
+          const hint=document.getElementById('btHelpSearchHint');
+          if(!categories||!results)return;
+          categories.hidden=!!query;
+          if(popular)popular.hidden=!!query;
+          results.hidden=!query;
+          if(hint)hint.textContent=query?'Menampilkan panduan yang sesuai dengan kata kunci Anda.':'Cari berdasarkan kata atau masalah yang sedang Anda alami.';
+          const items=Array.from(results.querySelectorAll('.bt-help-search-item'));
+          let count=0;
+          items.forEach(function(item){
+            const match=item.getAttribute('data-help-search').includes(query);
+            item.hidden=!match;
+            if(match)count++;
+          });
+          const countLabel=document.getElementById('btHelpResultCount');
+          const empty=document.getElementById('btHelpNoResults');
+          if(countLabel)countLabel.textContent=count+' artikel ditemukan.';
+          if(empty)empty.hidden=count>0;
+        }
+
+        function clearHelpSearch() {
+          const input=document.getElementById('btHelpSearch');
+          if(input){input.value='';filterHelpCenter('');input.focus();}
+        }
+
+        function renderHelpTopicView(slug) {
+          const topic=BALI_HELP_TOPICS[String(slug||'')];
+          if(!topic)return renderHelpCenterView();
+          const category=BALI_HELP_CATEGORIES.find(function(item){return item[0]===slug;});
+          const links=BALI_HELP_CATEGORIES.map(function(item){
+            return '<a href="?page=help-topic&item='+item[0]+'" '+(item[0]===slug?'aria-current="page" ':'')+'onclick="event.preventDefault();navigateTo(\'help-topic\',\''+item[0]+'\')">'+item[1]+'</a>';
+          }).join('');
+          const contents=topic.sections.map(function(section,index){
+            return '<a href="#bt-help-article-'+index+'">'+section[0]+'</a>';
+          }).join('');
+          const articles=topic.sections.map(function(section,index){
+            return '<details class="bt-help-article" id="bt-help-article-'+index+'" '+(index===0?'open':'')+'><summary><span>'+section[0]+'</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="bt-help-article-body"><p>'+section[1]+'</p></div></details>';
+          }).join('');
+          return '<main class="bt-about-page bt-help-center"><section class="bt-about-hero bt-help-hero bt-help-topic-hero"><div class="bt-about-hero-shade"></div><div class="bt-about-wrap bt-about-hero-inner"><nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo(\'home\')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><button type="button" onclick="navigateTo(\'help\')">Pusat Bantuan</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">'+topic.title+'</span></nav><div class="bt-about-hero-copy"><p class="bt-about-kicker">PANDUAN BALI TRANS</p><h1>'+topic.title+'</h1><p>'+topic.intro+'</p></div></div></section>' +
+          '<section class="bt-about-section bt-help-topic-section"><div class="bt-about-wrap"><div class="bt-help-topic-layout"><aside class="bt-help-topic-sidebar"><p class="bt-about-kicker">TOPIK BANTUAN</p>'+links+'</aside><div class="bt-help-topic-content"><div class="bt-help-topic-mobile-nav"><details><summary>Daftar topik bantuan <i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div>'+links+'</div></details></div><div class="bt-help-topic-heading"><p class="bt-about-kicker">'+(category?category[1]:'PANDUAN')+'</p><h2>Informasi yang Anda perlukan</h2><p>Pilih pertanyaan untuk membuka penjelasan dan langkah yang dapat dilakukan.</p></div><details class="bt-help-toc"><summary><i class="fas fa-list" aria-hidden="true"></i> Daftar isi <i class="fas fa-chevron-down" aria-hidden="true"></i></summary><nav>'+contents+'</nav></details><div class="bt-help-article-list">'+articles+'</div><div class="bt-help-topic-footer"><p>Belum menemukan jawaban yang sesuai?</p><button type="button" onclick="navigateTo(\'contact\')">Hubungi tim Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div></div></div></section></main>';
         }
 
         function renderLegalView(kind) {
