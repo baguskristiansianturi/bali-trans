@@ -131,3 +131,21 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
 }
 
+/* Restore the original One Day Tour recommendation section presentation. */
+.bedugul-landing-page .dolphin-related-section{margin-top:clamp(32px,4vw,48px);padding-bottom:4px}
+.bedugul-landing-page .dolphin-recommendation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bedugul-landing-page .dolphin-recommendation-card{min-width:0}
+.bedugul-landing-page .dolphin-recommendation-body{padding:18px;gap:10px}
+.bedugul-landing-page .dolphin-recommendation-body small{line-height:1.45}
+@media(max-width:900px){
+ .bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .bedugul-landing-page .dolphin-related-section{margin-top:26px}
+ .bedugul-landing-page .dolphin-recommendation-row{display:flex;overflow-x:auto;gap:12px;margin-right:-12px;padding:2px 12px 10px 0;scroll-snap-type:x mandatory;scrollbar-width:thin}
+ .bedugul-landing-page .dolphin-recommendation-card{flex:0 0 86%;scroll-snap-align:start}
+ .bedugul-landing-page .dolphin-recommendation-card img{height:170px}
+ .bedugul-landing-page .dolphin-recommendation-body{padding:16px}
+ .bedugul-landing-page .dolphin-recommendation-body strong{font-size:17px}
+}
+
