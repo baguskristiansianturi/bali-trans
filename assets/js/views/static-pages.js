@@ -411,11 +411,4 @@ function submitContactEnquiry(event) {
                 return;
             }
             window.open('https://wa.me/' + contactNumber.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
-        }\n');
-            const contactNumber = window.BALI_TRANS_WHATSAPP_NUMBER || '';
-            if (!contactNumber) {
-                showToast('WhatsApp contact is temporarily unavailable. Please try again shortly.');
-                return;
-            }
-            window.open('https://wa.me/' + contactNumber.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
         }
