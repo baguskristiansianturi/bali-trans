@@ -67,3 +67,57 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  .bt-tour-catalog .tc-contact{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.bt-tour-catalog *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Bali One Day Tour catalogue — hero dimensions and breadcrumb rhythm match About Us. */
+.bt-tour-catalog .tc-hero{
+  height:510px;min-height:510px;align-items:flex-start;
+  background:#17324c;
+}
+.bt-tour-catalog .tc-hero:before{
+  background:linear-gradient(90deg,rgba(12,31,49,.82) 0%,rgba(12,31,49,.62) 48%,rgba(12,31,49,.18) 100%),linear-gradient(0deg,rgba(12,31,49,.22),transparent 65%);
+}
+.bt-tour-catalog .tc-hero-inner{position:relative;z-index:1;width:100%;padding:34px 26px 62px}
+.bt-tour-catalog .tc-breadcrumb{
+  display:flex;align-items:center;gap:11px;min-height:18px;margin:0 0 70px;
+  color:rgba(255,255,255,.78);font-size:11px;line-height:1.5
+}
+.bt-tour-catalog .tc-breadcrumb a{color:inherit;text-decoration:none}
+.bt-tour-catalog .tc-breadcrumb a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.bt-tour-catalog .tc-breadcrumb i{font-size:8px;opacity:.7}
+.bt-tour-catalog .tc-breadcrumb span{color:#fff;font-weight:600}
+.bt-tour-catalog .tc-hero-copy{padding:0}
+.bt-tour-catalog .tc-hero h1{max-width:700px;font-size:clamp(34px,5vw,57px);font-weight:650;letter-spacing:-.045em;line-height:1.08}
+.bt-tour-catalog .tc-hero .tc-eyebrow{margin:0 0 12px;color:#a9d9ef;font-size:10px;font-weight:750;letter-spacing:.17em}
+.bt-tour-catalog .tc-hero p{max-width:620px;margin:20px 0 0;font-size:15px;line-height:1.8}
+.bt-tour-catalog .tc-filter{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 1px 10px;margin:0 0 13px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bt-tour-catalog .tc-filter::-webkit-scrollbar{display:none}
+.bt-tour-catalog .tc-filter-button{flex:0 0 auto;min-height:36px;padding:8px 13px;border:1px solid #dce5eb;border-radius:999px;background:#fff;color:#526b7c;font:550 11px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.bt-tour-catalog .tc-filter-button:hover{border-color:#9fb5c3;color:#294b60}
+.bt-tour-catalog .tc-filter-button.is-active{border-color:#315c65;background:#315c65;color:#fff}
+.bt-tour-catalog .tc-result-line{display:flex;justify-content:space-between;gap:12px;margin:0 0 14px;color:#7a8b99;font-size:11px;line-height:1.5}
+.bt-tour-catalog .tc-card[hidden]{display:none!important}
+.bt-tour-catalog .tc-photo-caption{position:absolute;right:12px;bottom:12px;padding:5px 8px;border:1px solid rgba(255,255,255,.22);border-radius:5px;background:rgba(12,20,25,.62);color:#fff;font-size:9px;font-weight:550}
+.bt-tour-catalog .tc-note{margin:22px 0 0;padding:14px 16px;border-radius:8px;background:#f6f8fb;color:#718096;font-size:11px;line-height:1.7}
+.bt-tour-catalog .tc-bottom .tc-eyebrow{margin-bottom:7px;color:#607f91}
+@media(max-width:900px){
+ .bt-tour-catalog .tc-hero-inner{padding-inline:20px}
+}
+@media(max-width:640px){
+ .bt-tour-catalog .tc-wrap{width:100%;padding-inline:16px}
+ .bt-tour-catalog .tc-hero{height:470px;min-height:470px;background-position:58% center}
+ .bt-tour-catalog .tc-hero:before{background:linear-gradient(90deg,rgba(12,31,49,.78),rgba(12,31,49,.42)),linear-gradient(0deg,rgba(12,31,49,.32),transparent 70%)}
+ .bt-tour-catalog .tc-hero-inner{padding:22px 16px 42px}
+ .bt-tour-catalog .tc-breadcrumb{margin-bottom:52px;font-size:11px}
+ .bt-tour-catalog .tc-hero-copy{padding:0}
+ .bt-tour-catalog .tc-hero .tc-eyebrow{margin-bottom:12px;font-size:10px;letter-spacing:.17em}
+ .bt-tour-catalog .tc-hero h1{max-width:520px;font-size:clamp(32px,9vw,43px);line-height:1.1;letter-spacing:-.045em}
+ .bt-tour-catalog .tc-hero p{margin-top:15px;font-size:13px;line-height:1.75}
+ .bt-tour-catalog .tc-filter{gap:7px;margin-bottom:10px}
+ .bt-tour-catalog .tc-filter-button{min-height:35px;padding:8px 12px;font-size:10px}
+ .bt-tour-catalog .tc-result-line{font-size:10px}
+ .bt-tour-catalog .tc-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .bt-tour-catalog .tc-photo{aspect-ratio:16/9}
+ .bt-tour-catalog .tc-card-body{padding:14px 15px 15px}
+ .bt-tour-catalog .tc-note{margin-top:17px;padding:12px 13px}
+}
