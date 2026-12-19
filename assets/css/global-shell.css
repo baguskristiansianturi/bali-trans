@@ -456,7 +456,7 @@ html,body{min-height:100%;overflow-x:clip}
 /* About page — isolated responsive editorial layout; shared shell is unchanged. */
 .bt-about-page{--bt-about-ink:#203752;--bt-about-muted:#687b90;background:#fff;color:var(--bt-about-ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
 .bt-about-wrap{width:min(1160px,100%);margin-inline:auto;padding-inline:26px}
-.bt-about-hero{position:relative;min-height:510px;display:flex;align-items:center;background-image:var(--bt-about-hero-image);background-size:cover;background-position:center 48%;color:#fff}
+.bt-about-hero{position:relative;min-height:510px;display:flex;align-items:center;background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85');background-size:cover;background-position:center 48%;color:#fff}
 .bt-about-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,49,.82) 0%,rgba(12,31,49,.62) 48%,rgba(12,31,49,.18) 100%),linear-gradient(0deg,rgba(12,31,49,.22),transparent 65%)}
 .bt-about-hero-inner{position:relative;z-index:1;padding-block:34px 62px}
 .bt-about-breadcrumb{display:flex;align-items:center;gap:11px;margin-bottom:70px;color:rgba(255,255,255,.78);font-size:11px}
