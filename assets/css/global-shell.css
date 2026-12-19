@@ -764,3 +764,23 @@ html,body{min-height:100%;overflow-x:clip}
  .bt-legal-page .bt-legal-note{padding:14px;font-size:11px}
  .bt-legal-page .bt-legal-contact{width:100%;justify-content:center}
 }
+
+
+/* Content-fit hero for special information pages.
+   Keep the About hero unchanged because its CTA layout uses the fixed composition. */
+.bt-about-page .bt-about-hero:not(:has(.bt-about-hero-actions)){
+  height:auto;
+  min-height:0;
+}
+.bt-about-page .bt-about-hero:not(:has(.bt-about-hero-actions)) .bt-about-hero-inner{
+  padding-bottom:70px;
+}
+@media(max-width:640px){
+  .bt-about-page .bt-about-hero:not(:has(.bt-about-hero-actions)){
+    height:auto;
+    min-height:0;
+  }
+  .bt-about-page .bt-about-hero:not(:has(.bt-about-hero-actions)) .bt-about-hero-inner{
+    padding-bottom:52px;
+  }
+}
