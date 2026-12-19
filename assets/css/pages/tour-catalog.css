@@ -150,3 +150,12 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  .bt-tour-catalog .tc-trip-types::-webkit-scrollbar{display:none}
  .bt-tour-catalog .tc-type-button{flex:none;min-height:32px;padding:7px 11px;font-size:9px;white-space:nowrap}
 }
+
+
+/* Keep the search and trip categories visually balanced below the hero description. */
+.bt-tour-catalog .tc-hero-search{margin-top:29px}
+.bt-tour-catalog .tc-trip-types{margin-top:14px}
+@media(max-width:640px){
+ .bt-tour-catalog .tc-hero-search{margin-top:25px}
+ .bt-tour-catalog .tc-trip-types{margin-top:13px}
+}
