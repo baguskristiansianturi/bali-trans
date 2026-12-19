@@ -40,13 +40,6 @@
      <button id="tc-search-clear" type="button" aria-label="Hapus pencarian" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
    </div>
-   <div class="tc-trip-types" role="group" aria-label="Kategori perjalanan">
-    <button class="tc-type-button is-active" type="button" data-type="all" aria-pressed="true">Semua Perjalanan</button>
-    <button class="tc-type-button" type="button" data-type="normal" aria-pressed="false">Normal Trip</button>
-    <button class="tc-type-button" type="button" data-type="long" aria-pressed="false">Long Trip</button>
-    <button class="tc-type-button" type="button" data-type="combination" aria-pressed="false">Combination Trip</button>
-    <button class="tc-type-button" type="button" data-type="island" aria-pressed="false">Trip Antar Pulau</button>
-   </div>
   </div>
  </div>
 </section>
@@ -275,7 +268,6 @@
  const search=document.getElementById('tc-tour-search');
  const clear=document.getElementById('tc-search-clear');
  const regionButtons=[...document.querySelectorAll('.tc-filter-button')];
- const typeButtons=[...document.querySelectorAll('.tc-type-button')];
  const navButtons=[...document.querySelectorAll('.tc-nav-button')];
  let region='all',type='all',query='';
  function activate(buttons,active){
@@ -286,7 +278,7 @@
   });
  }
  function syncTypeButtons(){
-  [...typeButtons,...navButtons].forEach(button=>{
+  navButtons.forEach(button=>{
    const selected=button.dataset.type===type;
    button.classList.toggle('is-active',selected);
    button.setAttribute('aria-pressed',String(selected));
@@ -307,7 +299,7 @@
  regionButtons.forEach(button=>button.addEventListener('click',()=>{
   region=button.dataset.filter;activate(regionButtons,button);applyFilters();
  }));
- [...typeButtons,...navButtons].forEach(button=>button.addEventListener('click',()=>{
+ navButtons.forEach(button=>button.addEventListener('click',()=>{
   type=button.dataset.type;syncTypeButtons();applyFilters();
  }));
  search.addEventListener('input',()=>{
