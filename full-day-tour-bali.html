@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85">
 <link rel="stylesheet" href="./assets/css/styles.css">
 <link rel="stylesheet" href="./assets/css/global-shell.css?v=20261219-special-hero-fit-1">
-<link rel="stylesheet" href="./assets/css/pages/tour-catalog.css?v=20261219-trip-groups-2">
+<link rel="stylesheet" href="./assets/css/pages/tour-catalog.css?v=20261219-trip-carousel-1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -71,6 +71,13 @@
 
   <div class="tc-result-line"><span id="tc-result-count" aria-live="polite">22 pilihan perjalanan</span><span>Inspirasi perjalanan sehari di Bali</span></div>
 
+  <nav class="tc-category-nav" aria-label="Pilih kategori perjalanan">
+   <button class="tc-nav-button is-active" type="button" data-type="all" aria-pressed="true">Semua</button>
+   <button class="tc-nav-button" type="button" data-type="normal" aria-pressed="false">Normal Trip</button>
+   <button class="tc-nav-button" type="button" data-type="long" aria-pressed="false">Long Trip</button>
+   <button class="tc-nav-button" type="button" data-type="combination" aria-pressed="false">Combination Trip</button>
+   <button class="tc-nav-button" type="button" data-type="island" aria-pressed="false">Trip Antar Pulau</button>
+  </nav>
   <div id="tc-tour-grid">
   <section class="tc-trip-group" data-group="normal" aria-labelledby="tc-group-normal">
    <div class="tc-group-heading"><h3 id="tc-group-normal">Normal Trip</h3><p>Perjalanan satu hari dengan rute utama yang nyaman untuk menjelajahi kawasan Bali.</p></div>
@@ -269,7 +276,22 @@
  const clear=document.getElementById('tc-search-clear');
  const regionButtons=[...document.querySelectorAll('.tc-filter-button')];
  const typeButtons=[...document.querySelectorAll('.tc-type-button')];
+ const navButtons=[...document.querySelectorAll('.tc-nav-button')];
  let region='all',type='all',query='';
+ function activate(buttons,active){
+  buttons.forEach(button=>{
+   const selected=button===active;
+   button.classList.toggle('is-active',selected);
+   button.setAttribute('aria-pressed',String(selected));
+  });
+ }
+ function syncTypeButtons(){
+  [...typeButtons,...navButtons].forEach(button=>{
+   const selected=button.dataset.type===type;
+   button.classList.toggle('is-active',selected);
+   button.setAttribute('aria-pressed',String(selected));
+  });
+ }
  function applyFilters(){
   let visible=0;
   cards.forEach(card=>{
@@ -282,18 +304,11 @@
   groups.forEach(group=>{group.hidden=!group.querySelector('.tc-card:not([hidden])');});
   count.textContent=visible+' pilihan perjalanan';
  }
- function activate(buttons,active){
-  buttons.forEach(button=>{
-   const selected=button===active;
-   button.classList.toggle('is-active',selected);
-   button.setAttribute('aria-pressed',String(selected));
-  });
- }
  regionButtons.forEach(button=>button.addEventListener('click',()=>{
   region=button.dataset.filter;activate(regionButtons,button);applyFilters();
  }));
- typeButtons.forEach(button=>button.addEventListener('click',()=>{
-  type=button.dataset.type;activate(typeButtons,button);applyFilters();
+ [...typeButtons,...navButtons].forEach(button=>button.addEventListener('click',()=>{
+  type=button.dataset.type;syncTypeButtons();applyFilters();
  }));
  search.addEventListener('input',()=>{
   query=search.value.trim().toLocaleLowerCase('id');
@@ -302,6 +317,7 @@
  clear.addEventListener('click',()=>{
   search.value='';query='';clear.hidden=true;applyFilters();search.focus();
  });
+ applyFilters();
 })();
 </script>
 </body>
