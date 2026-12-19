@@ -139,11 +139,10 @@
 
         /* ABOUT US PAGE */
         function renderAboutView() {
-            const baliHero = 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85';
             const baliDetail = 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=82';
             return `
               <main class="bt-about-page">
-                <section class="bt-about-hero" style="--bt-about-hero-image:url('\${baliHero}')">
+                <section class="bt-about-hero">
                   <div class="bt-about-hero-shade"></div>
                   <div class="bt-about-wrap bt-about-hero-inner">
                     <nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo('home')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Tentang Kami</span></nav>
@@ -163,7 +162,7 @@
                       <p>Bali Trans hadir untuk membantu wisatawan mengenal berbagai sisi Pulau Bali sekaligus merencanakan perjalanan dengan lebih terarah. Melalui informasi destinasi, inspirasi aktivitas, pilihan perjalanan, dan layanan transportasi privat, kami ingin membuat proses menemukan dan menjelajahi Bali terasa lebih sederhana.</p>
                       <p>Kami percaya rencana perjalanan yang baik dimulai dari informasi yang mudah dipahami: tujuan yang ingin dikunjungi, kebutuhan selama perjalanan, serta rincian layanan yang perlu diketahui sebelum mengambil keputusan.</p>
                     </div>
-                    <figure class="bt-about-intro-image"><img src="\${baliDetail}" alt="Pemandangan alam dan lanskap perjalanan di Bali" loading="lazy" decoding="async"><figcaption>Temukan sisi Bali yang paling sesuai dengan perjalanan Anda.</figcaption></figure>
+                    <figure class="bt-about-intro-image"><img src="${baliDetail}" alt="Pemandangan alam dan lanskap perjalanan di Bali" loading="lazy" decoding="async"><figcaption>Temukan sisi Bali yang paling sesuai dengan perjalanan Anda.</figcaption></figure>
                   </div>
                 </section>
                 <section class="bt-about-section bt-about-offer">
