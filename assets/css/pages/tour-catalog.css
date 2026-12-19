@@ -227,3 +227,14 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  .bt-tour-catalog .tc-result-line{font-size:10px;white-space:nowrap}
  .bt-tour-catalog .tc-category-nav{margin-bottom:19px;padding-block:7px}
 }
+
+
+/* Fine-tune vertical rhythm inside the One Day Tour hero. */
+.bt-tour-catalog .tc-hero p{margin-top:18px}
+.bt-tour-catalog .tc-hero-search{margin-top:28px}
+@media(max-width:640px){
+ .bt-tour-catalog .tc-breadcrumb{margin-bottom:68px}
+ .bt-tour-catalog .bt-about-breadcrumb.tc-breadcrumb{margin-bottom:68px}
+ .bt-tour-catalog .tc-hero p{margin-top:16px}
+ .bt-tour-catalog .tc-hero-search{margin-top:27px}
+}
