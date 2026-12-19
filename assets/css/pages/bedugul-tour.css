@@ -22,8 +22,8 @@
 .bedugul-landing-page .dolphin-description-copy p,.bedugul-landing-page .dolphin-section-heading p,.bedugul-landing-page .dolphin-section-intro p,.bedugul-landing-page .dolphin-info-panel>p{margin:0 0 12px;color:var(--bd-body);font-size:13px;line-height:1.75;font-weight:400}
 .bedugul-landing-page .dolphin-description-media{overflow:hidden;border-radius:10px;background:#eef2f5}.bedugul-landing-page .dolphin-description-media img{display:block;width:100%;height:340px;object-fit:cover}
 .bedugul-landing-page .dolphin-section-heading{margin:0 0 18px}
-.bedugul-landing-page .dolphin-destinations-panel,.bedugul-landing-page .dolphin-timeline{padding:16px;border:1px solid var(--bd-line);border-radius:10px;background:#fff}
-.bedugul-landing-page .dolphin-destinations-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:none;overflow:visible}
+.bedugul-landing-page .dolphin-destinations-panel{padding:0;border:0;border-radius:0;background:transparent}.bedugul-landing-page .dolphin-timeline{padding:16px;border:1px solid var(--bd-line);border-radius:10px;background:#fff}
+.bedugul-landing-page .dolphin-destinations-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:none;min-width:0;overflow:visible}
 .bedugul-landing-page .dolphin-destination{display:grid;grid-template-columns:112px minmax(0,1fr);gap:13px;align-items:center;min-width:0;padding:9px;border:1px solid #edf0f3;border-radius:8px;background:#fff}
 .bedugul-landing-page .dolphin-destination img{width:112px;height:92px;object-fit:cover;border-radius:6px}
 .bedugul-landing-page .dolphin-destination-copy{display:block;min-width:0}.bedugul-landing-page .dolphin-destination strong{display:block;margin:0 0 5px;color:var(--bd-ink);font-size:13px;font-weight:600;line-height:1.4}
@@ -60,26 +60,34 @@
 .bedugul-landing-page .dolphin-recommendation-body small{color:#71869a;font-size:9px;font-weight:600}.bedugul-landing-page .dolphin-recommendation-body strong{color:var(--bd-ink);font-size:15px;font-weight:600}
 .bedugul-landing-page .dolphin-recommendation-body span{color:var(--bd-body);font-size:12px;line-height:1.55}.bedugul-landing-page .dolphin-recommendation-body em{color:#536e83;font-size:11px;font-weight:600}
 .bedugul-landing-page .bedugul-back-link{margin:18px 0 0;text-align:center;font-size:12px}.bedugul-landing-page .bedugul-back-link a{color:#536e83;text-decoration:none}.bedugul-landing-page .bedugul-back-link a:hover{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:900px){.bedugul-landing-page .dolphin-description-layout{grid-template-columns:1fr 1fr;gap:22px}.bedugul-landing-page .dolphin-destination{grid-template-columns:92px minmax(0,1fr)}.bedugul-landing-page .dolphin-destination img{width:92px;height:84px}}
+@media(max-width:900px){.bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}.bedugul-landing-page .dolphin-destination{grid-template-columns:92px minmax(0,1fr)}.bedugul-landing-page .dolphin-destination img{width:92px;height:84px}}
+@media(max-width:760px){
+ .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ .bedugul-landing-page .dolphin-details-grid,.bedugul-landing-page .dolphin-faq-grid{grid-template-columns:minmax(0,1fr)}
+ .bedugul-landing-page .bedugul-plan-grid{grid-template-columns:minmax(0,1fr)}
+ .bedugul-landing-page .dolphin-destinations-scroll{grid-template-columns:minmax(0,1fr);gap:10px}
+ .bedugul-landing-page .dolphin-destination{grid-template-columns:104px minmax(0,1fr)}
+ .bedugul-landing-page .dolphin-destination img{width:104px;height:88px}
+}
 @media(max-width:640px){
  .bedugul-landing-page{padding:0 12px}
  .bedugul-landing-page .dolphin-hero{width:calc(100% + 24px);margin:0 -12px;min-height:470px;padding:22px 16px 25px;align-items:flex-start;background-image:linear-gradient(90deg,rgba(15,32,52,.78),rgba(15,32,52,.45)),var(--dolphin-hero-image);background-position:center;background-size:cover}
  .bedugul-landing-page .dolphin-hero-content{max-width:none}.bedugul-landing-page .dolphin-breadcrumb{margin-bottom:74px;font-size:10px;gap:7px}
  .bedugul-landing-page .dolphin-eyebrow{font-size:9px}.bedugul-landing-page .dolphin-hero h1{font-size:clamp(32px,9vw,40px);line-height:1.08}
- .bedugul-landing-page .dolphin-hero .dolphin-hero-subtitle{font-size:17px}.bedugul-landing-page .dolphin-hero p{font-size:12px;line-height:1.65}
+ .bedugul-landing-page .dolphin-hero .dolphin-hero-subtitle{font-size:17px}.bedugul-landing-page .dolphin-hero p{font-size:13px;line-height:1.65}
  .bedugul-landing-page .dolphin-hero-facts{gap:9px 14px;margin:14px 0 17px}.bedugul-landing-page .dolphin-hero-facts span{font-size:10px}
  .bedugul-landing-page .dolphin-primary-cta{min-height:42px;padding:11px 15px;font-size:11px}
  .bedugul-landing-page .dolphin-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin:12px 0 0;padding:13px 10px}
  .bedugul-landing-page .dolphin-benefit{gap:8px;padding:1px}.bedugul-landing-page .dolphin-benefit>span{width:30px;height:30px;flex-basis:30px;font-size:13px}
- .bedugul-landing-page .dolphin-benefit strong{font-size:11px}.bedugul-landing-page .dolphin-benefit p{font-size:10px;line-height:1.5}
+ .bedugul-landing-page .dolphin-benefit strong{font-size:12px}.bedugul-landing-page .dolphin-benefit p{font-size:11px;line-height:1.5}
  .bedugul-landing-page .dolphin-landing-section,.bedugul-landing-page .dolphin-related-section{margin-top:29px}
  .bedugul-landing-page .dolphin-description-layout{grid-template-columns:1fr;gap:15px}
  .bedugul-landing-page .dolphin-description-copy h2,.bedugul-landing-page .dolphin-section-heading h2,.bedugul-landing-page .dolphin-section-intro h2{font-size:22px}
  .bedugul-landing-page .dolphin-description-copy p,.bedugul-landing-page .dolphin-section-heading p,.bedugul-landing-page .dolphin-section-intro p{font-size:12px;line-height:1.7}
  .bedugul-landing-page .dolphin-description-media img{height:220px}.bedugul-landing-page .dolphin-section-heading{margin-bottom:14px}
- .bedugul-landing-page .dolphin-destinations-panel,.bedugul-landing-page .dolphin-timeline{padding:11px}.bedugul-landing-page .dolphin-destinations-scroll{grid-template-columns:1fr;gap:8px}
- .bedugul-landing-page .dolphin-destination{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px}.bedugul-landing-page .dolphin-destination img{width:92px;height:78px}
- .bedugul-landing-page .dolphin-destination strong{font-size:12px}.bedugul-landing-page .dolphin-destination small{font-size:10px}
+ .bedugul-landing-page .dolphin-timeline{padding:13px}.bedugul-landing-page .dolphin-destinations-panel{padding:0}.bedugul-landing-page .dolphin-destinations-scroll{grid-template-columns:minmax(0,1fr);gap:10px}
+ .bedugul-landing-page .dolphin-destination{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:9px}.bedugul-landing-page .dolphin-destination img{width:96px;height:82px}
+ .bedugul-landing-page .dolphin-destination strong{font-size:12px}.bedugul-landing-page .dolphin-destination small{font-size:11px}
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:24px 48px minmax(0,1fr);gap:7px;padding:12px 0}
  .bedugul-landing-page .dolphin-timeline-number{width:23px;height:23px}.bedugul-landing-page .dolphin-timeline-time{font-size:10px}
  .bedugul-landing-page .dolphin-timeline-copy h3{font-size:12px}.bedugul-landing-page .dolphin-timeline-copy p{font-size:11px}
@@ -89,11 +97,11 @@
  .bedugul-landing-page .dolphin-package-card h3{font-size:17px}
  .bedugul-landing-page .dolphin-details-grid,.bedugul-landing-page .dolphin-faq-grid{grid-template-columns:1fr;gap:10px}
  .bedugul-landing-page .dolphin-info-panel{padding:17px}.bedugul-landing-page .dolphin-info-panel h2{font-size:20px}
- .bedugul-landing-page .dolphin-info-row{gap:9px;padding:10px 0}.bedugul-landing-page .dolphin-info-row small{font-size:10px}
- .bedugul-landing-page .dolphin-faq-grid details{padding:14px}.bedugul-landing-page .dolphin-faq-grid summary,.bedugul-landing-page .dolphin-faq-grid p{font-size:11px}
+ .bedugul-landing-page .dolphin-info-row{gap:9px;padding:10px 0}.bedugul-landing-page .dolphin-info-row small{font-size:11px}
+ .bedugul-landing-page .dolphin-faq-grid details{padding:14px}.bedugul-landing-page .dolphin-faq-grid summary,.bedugul-landing-page .dolphin-faq-grid p{font-size:12px}
  .bedugul-landing-page .dolphin-final-cta{margin:29px -12px 0;padding:25px 16px;align-items:flex-start;flex-direction:column;gap:14px}
  .bedugul-landing-page .dolphin-final-cta h2{font-size:24px}.bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:1fr;gap:10px}
  .bedugul-landing-page .dolphin-recommendation-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
  .bedugul-landing-page .dolphin-recommendation-card img{width:112px;height:100%;min-height:112px}
- .bedugul-landing-page .dolphin-recommendation-body{padding:12px}.bedugul-landing-page .dolphin-recommendation-body strong{font-size:13px}.bedugul-landing-page .dolphin-recommendation-body span{font-size:10px}
+ .bedugul-landing-page .dolphin-recommendation-body{padding:12px}.bedugul-landing-page .dolphin-recommendation-body strong{font-size:13px}.bedugul-landing-page .dolphin-recommendation-body span{font-size:11px}
 }
