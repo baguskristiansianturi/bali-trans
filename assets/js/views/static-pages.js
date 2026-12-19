@@ -141,7 +141,7 @@
         function renderAboutView() {
             const baliHero = 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85';
             const baliDetail = 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=82';
-            return \`
+            return `
               <main class="bt-about-page">
                 <section class="bt-about-hero" style="--bt-about-hero-image:url('\${baliHero}')">
                   <div class="bt-about-hero-shade"></div>
@@ -206,7 +206,7 @@
                   <div class="bt-about-wrap bt-about-cta-inner"><div><p class="bt-about-kicker">MULAI RENCANAKAN PERJALANAN</p><h2>Sudah punya gambaran perjalanan ke Bali?</h2><p>Ceritakan rencana Anda. Kami siap membantu membahas pilihan perjalanan dan informasi yang perlu dipersiapkan.</p></div><button type="button" class="bt-about-button" onclick="navigateTo('contact')">Hubungi Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
                 </section>
               </main>
-            \`;
+            `;
         }
 
         function renderImageCreditsView() {
