@@ -15,7 +15,7 @@
     home,
     destinations: home + '?page=destinations',
     tours: home + '?page=packages',
-    guides: page('blog/'),
+    guides: page('blog/index.html'),
     about: home + '?page=about',
     contact: home + '?page=contact',
     confirmation: home + '?page=order-confirmation',
