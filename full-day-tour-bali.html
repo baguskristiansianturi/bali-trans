@@ -25,13 +25,27 @@
 <section class="tc-hero" aria-labelledby="tc-page-title">
  <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85" alt="Pemandangan pura dan lanskap tropis Bali" fetchpriority="high">
  <div class="tc-wrap tc-hero-inner">
-  <nav class="tc-breadcrumb" aria-label="Breadcrumb">
+  <nav class="bt-about-breadcrumb tc-breadcrumb" aria-label="Breadcrumb">
    <a href="./index.html">Beranda</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Bali One Day Tour</span>
   </nav>
   <div class="tc-hero-copy">
    <span class="tc-eyebrow">PILIHAN PAKET WISATA BALI</span>
    <h1 id="tc-page-title">Bali One Day Tour</h1>
    <p>Temukan pengalaman terbaik untuk menikmati Bali dalam satu hari. Pilih perjalanan yang sesuai dengan minat Anda, mulai dari dolphin tour di Lovina hingga pesona alam, budaya, dan pantai di berbagai wilayah Bali.</p>
+   <div class="tc-hero-search">
+    <label class="tc-sr-only" for="tc-tour-search">Cari paket one day tour</label>
+    <div class="tc-search-control">
+     <i class="fas fa-search" aria-hidden="true"></i>
+     <input id="tc-tour-search" type="search" placeholder="Cari dolphin tour, Ubud, Kintamani..." autocomplete="off">
+     <button id="tc-search-clear" type="button" aria-label="Hapus pencarian" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+   </div>
+   <div class="tc-trip-types" role="group" aria-label="Kategori perjalanan">
+    <button class="tc-type-button is-active" type="button" data-type="all" aria-pressed="true">Semua Perjalanan</button>
+    <button class="tc-type-button" type="button" data-type="regular" aria-pressed="false">Regular Trip</button>
+    <button class="tc-type-button" type="button" data-type="long" aria-pressed="false">Long Trip</button>
+    <button class="tc-type-button" type="button" data-type="combination" aria-pressed="false">Combination Trip</button>
+   </div>
   </div>
  </div>
 </section>
@@ -56,7 +70,7 @@
   <div class="tc-result-line"><span id="tc-result-count" aria-live="polite">8 pilihan perjalanan</span><span>Inspirasi perjalanan sehari di Bali</span></div>
 
   <div class="tc-grid" id="tc-tour-grid">
-   <article class="tc-card" data-region="north">
+   <article class="tc-card" data-region="north" data-type="long">
     <a class="tc-photo" href="./index.html?page=detail&amp;item=lovina-dolphin-tour" aria-label="Lihat Bali Dolphin Tour">
      <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Lumba-lumba berenang di laut Lovina Bali saat pagi" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Pengalaman alam</span>
@@ -64,7 +78,7 @@
     <div class="tc-card-body"><span class="tc-location">Lovina · Buleleng</span><h3>Bali Dolphin Tour</h3><p>Saksikan lumba-lumba di perairan Lovina pada pagi hari, lalu lanjutkan perjalanan menikmati pesona Bali Utara.</p><a class="tc-link" href="./index.html?page=detail&amp;item=lovina-dolphin-tour">Lihat detail tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="central">
+   <article class="tc-card" data-region="central" data-type="regular">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Ubud Full Day Tour">
      <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Hamparan sawah hijau dan lanskap alam Ubud Bali" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Alam &amp; budaya</span>
@@ -72,7 +86,7 @@
     <div class="tc-card-body"><span class="tc-location">Ubud · Tegallalang</span><h3>Ubud Full Day Tour</h3><p>Jelajahi suasana Ubud melalui persawahan, seni, budaya, dan tempat menarik di kawasan sekitarnya.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="central">
+   <article class="tc-card" data-region="central" data-type="regular">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Kintamani Full Day Tour">
      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Panorama pegunungan dan danau di kawasan Kintamani Bali" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Tengah</span><span class="tc-photo-caption">Panorama pegunungan</span>
@@ -80,7 +94,7 @@
     <div class="tc-card-body"><span class="tc-location">Kintamani · Bangli</span><h3>Kintamani Full Day Tour</h3><p>Nikmati suasana dataran tinggi, panorama Gunung Batur, dan pilihan tempat menarik di sekitar Kintamani.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="south">
+   <article class="tc-card" data-region="south" data-type="regular">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan South Bali Tour">
      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Pura dan pemandangan pesisir Bali Selatan" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Selatan</span><span class="tc-photo-caption">Pesisir &amp; budaya</span>
@@ -88,7 +102,7 @@
     <div class="tc-card-body"><span class="tc-location">Uluwatu · Jimbaran · Nusa Dua</span><h3>South Bali Tour</h3><p>Susuri pesisir selatan Bali dengan pilihan pantai, panorama tebing, kawasan budaya, dan suasana senja.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="east">
+   <article class="tc-card" data-region="east" data-type="long">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan East Bali Tour">
      <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Lanskap alam dan kawasan pura di Bali Timur" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Warisan &amp; lanskap</span>
@@ -96,7 +110,7 @@
     <div class="tc-card-body"><span class="tc-location">Karangasem · Sidemen</span><h3>East Bali Tour</h3><p>Kenali pesona Bali Timur melalui lanskap pedesaan, panorama alam, dan tempat-tempat berkarakter khas.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="island">
+   <article class="tc-card" data-region="island" data-type="long">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Nusa Penida One Day Tour">
      <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Pantai dan laut biru di kawasan Nusa Penida" loading="lazy" decoding="async">
      <span class="tc-tag">Pulau Sekitar Bali</span><span class="tc-photo-caption">Pantai ikonik</span>
@@ -104,7 +118,7 @@
     <div class="tc-card-body"><span class="tc-location">Nusa Penida</span><h3>Nusa Penida One Day Tour</h3><p>Jelajahi panorama pesisir, tebing, dan formasi alam ikonik di pulau tenggara Bali.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="north">
+   <article class="tc-card" data-region="north" data-type="long">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan North Bali Nature Tour">
      <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Air terjun dan hutan tropis di kawasan Bali Utara" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Utara</span><span class="tc-photo-caption">Alam &amp; air terjun</span>
@@ -112,7 +126,7 @@
     <div class="tc-card-body"><span class="tc-location">Munduk · Bedugul</span><h3>North Bali Nature Tour</h3><p>Rasakan suasana sejuk Bali Utara melalui pilihan lanskap pegunungan, danau, dan alam tropis.</p><a class="tc-link" href="./index.html?page=contact">Tanyakan tur <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
    </article>
 
-   <article class="tc-card" data-region="east">
+   <article class="tc-card" data-region="east" data-type="combination">
     <a class="tc-photo" href="./index.html?page=contact" aria-label="Tanyakan Besakih and Sidemen Tour">
      <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Lanskap hijau dan suasana pedesaan Bali Timur" loading="lazy" decoding="async">
      <span class="tc-tag">Bali Timur</span><span class="tc-photo-caption">Budaya &amp; pedesaan</span>
@@ -136,17 +150,47 @@
 <script src="./assets/js/global-shell.js?v=20261219-one-day-tour-route-1"></script>
 <script>
 (function(){
- const buttons=[...document.querySelectorAll('.tc-filter-button')];
  const cards=[...document.querySelectorAll('.tc-card')];
  const count=document.getElementById('tc-result-count');
- buttons.forEach(button=>button.addEventListener('click',()=>{
-  const filter=button.dataset.filter;
-  buttons.forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});
+ const search=document.getElementById('tc-tour-search');
+ const clear=document.getElementById('tc-search-clear');
+ const regionButtons=[...document.querySelectorAll('.tc-filter-button')];
+ const typeButtons=[...document.querySelectorAll('.tc-type-button')];
+ let region='all',type='all',query='';
+ function applyFilters(){
   let visible=0;
-  cards.forEach(card=>{const show=filter==='all'||card.dataset.region===filter;card.hidden=!show;if(show)visible++;});
+  cards.forEach(card=>{
+   const regionMatch=region==='all'||card.dataset.region===region;
+   const typeMatch=type==='all'||card.dataset.type===type;
+   const text=card.textContent.toLocaleLowerCase('id');
+   const searchMatch=!query||text.includes(query);
+   const show=regionMatch&&typeMatch&&searchMatch;
+   card.hidden=!show;
+   if(show)visible++;
+  });
   count.textContent=visible+' pilihan perjalanan';
+ }
+ function activate(buttons,active){
+  buttons.forEach(button=>{
+   const selected=button===active;
+   button.classList.toggle('is-active',selected);
+   button.setAttribute('aria-pressed',String(selected));
+  });
+ }
+ regionButtons.forEach(button=>button.addEventListener('click',()=>{
+  region=button.dataset.filter;activate(regionButtons,button);applyFilters();
  }));
+ typeButtons.forEach(button=>button.addEventListener('click',()=>{
+  type=button.dataset.type;activate(typeButtons,button);applyFilters();
+ }));
+ search.addEventListener('input',()=>{
+  query=search.value.trim().toLocaleLowerCase('id');
+  clear.hidden=!query;applyFilters();
+ });
+ clear.addEventListener('click',()=>{
+  search.value='';query='';clear.hidden=true;applyFilters();search.focus();
+ });
 })();
-</script>
+</script>>
 </body>
 </html>
