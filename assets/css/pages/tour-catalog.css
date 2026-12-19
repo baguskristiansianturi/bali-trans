@@ -198,3 +198,32 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  .bt-tour-catalog .tc-trip-group .tc-grid{gap:12px;padding-bottom:12px}
  .bt-tour-catalog .tc-trip-group .tc-card{flex-basis:84vw;max-width:340px}
 }
+
+
+/* Refined catalogue introduction and compact filtering controls. */
+.bt-tour-catalog .tc-hero-copy{max-width:680px}
+.bt-tour-catalog .tc-hero h1{margin-bottom:0}
+.bt-tour-catalog .tc-hero p{max-width:520px;margin-top:14px;font-size:14px;line-height:1.65}
+.bt-tour-catalog .tc-hero-search{width:min(490px,100%);margin-top:22px}
+.bt-tour-catalog .tc-search-control{height:46px;border:0;border-radius:6px;box-shadow:0 5px 18px rgba(6,23,39,.12)}
+.bt-tour-catalog .tc-section{padding-top:34px}
+.bt-tour-catalog .tc-heading-compact{margin:0 0 15px}
+.bt-tour-catalog .tc-heading-compact h2{margin:0;font-size:24px;font-weight:550;letter-spacing:-.035em}
+.bt-tour-catalog .tc-toolbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 0 13px;border-bottom:1px solid #edf0f2}
+.bt-tour-catalog .tc-filter-select-label{color:#697b89;font-size:11px;font-weight:550}
+.bt-tour-catalog .tc-filter-select{min-width:154px;height:36px;padding:0 32px 0 11px;border:1px solid #dfe6eb;border-radius:5px;background:#fff;color:#334b5d;font:500 11px Inter,system-ui,sans-serif}
+.bt-tour-catalog .tc-result-line{display:block;margin:0 0 0 auto;color:#7a8995;font-size:11px}
+.bt-tour-catalog .tc-category-nav{margin-top:0;margin-bottom:24px;padding-top:7px;padding-bottom:7px}
+@media(max-width:640px){
+ .bt-tour-catalog .tc-hero p{max-width:340px;margin-top:12px;font-size:12px;line-height:1.6}
+ .bt-tour-catalog .tc-hero-search{width:100%;max-width:390px;margin-top:19px}
+ .bt-tour-catalog .tc-search-control{height:43px}
+ .bt-tour-catalog .tc-section{padding-top:25px}
+ .bt-tour-catalog .tc-heading-compact{margin-bottom:12px}
+ .bt-tour-catalog .tc-heading-compact h2{font-size:21px}
+ .bt-tour-catalog .tc-toolbar{gap:8px;margin-bottom:9px;padding-bottom:10px}
+ .bt-tour-catalog .tc-filter-select-label{font-size:10px}
+ .bt-tour-catalog .tc-filter-select{min-width:0;max-width:190px;height:34px;padding-left:9px;font-size:10px}
+ .bt-tour-catalog .tc-result-line{font-size:10px;white-space:nowrap}
+ .bt-tour-catalog .tc-category-nav{margin-bottom:19px;padding-block:7px}
+}
