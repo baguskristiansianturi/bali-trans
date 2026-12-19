@@ -172,3 +172,33 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  .bt-tour-catalog .tc-group-heading h3{font-size:20px}
  .bt-tour-catalog .tc-group-heading p{font-size:11px;line-height:1.6}
 }
+
+/* Horizontal swipe carousels keep every trip category compact on mobile. */
+.bt-tour-catalog .tc-trip-group .tc-grid{
+ display:flex;flex-wrap:nowrap;gap:16px;overflow-x:auto;overflow-y:hidden;
+ padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;
+ scroll-padding-inline:2px;-webkit-overflow-scrolling:touch;
+}
+.bt-tour-catalog .tc-trip-group .tc-card{
+ flex:0 0 clamp(270px,31vw,340px);min-width:0;scroll-snap-align:start;
+}
+.bt-tour-catalog .tc-trip-group .tc-card[hidden]{display:none!important}
+.bt-tour-catalog .tc-category-nav{
+ position:sticky;top:8px;z-index:20;display:flex;gap:7px;overflow-x:auto;
+ margin:0 0 25px;padding:10px 0;background:rgba(255,255,255,.96);
+ border-bottom:1px solid #e9eef2;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;backdrop-filter:blur(12px)
+}
+.bt-tour-catalog .tc-category-nav::-webkit-scrollbar{display:none}
+.bt-tour-catalog .tc-nav-button{
+ flex:0 0 auto;min-height:35px;padding:8px 13px;border:1px solid #dce5eb;
+ border-radius:999px;background:#fff;color:#526b7c;
+ font:550 11px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer
+}
+.bt-tour-catalog .tc-nav-button.is-active{border-color:#315c65;background:#315c65;color:#fff}
+@media(max-width:640px){
+ .bt-tour-catalog .tc-category-nav{top:0;gap:6px;margin-bottom:20px;padding:9px 0}
+ .bt-tour-catalog .tc-nav-button{min-height:34px;padding:8px 12px;font-size:10px}
+ .bt-tour-catalog .tc-trip-group .tc-grid{gap:12px;padding-bottom:12px}
+ .bt-tour-catalog .tc-trip-group .tc-card{flex-basis:84vw;max-width:340px}
+}
