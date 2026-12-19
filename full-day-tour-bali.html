@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85">
 <link rel="stylesheet" href="./assets/css/styles.css">
 <link rel="stylesheet" href="./assets/css/global-shell.css?v=20261219-special-hero-fit-1">
-<link rel="stylesheet" href="./assets/css/pages/tour-catalog.css?v=20261219-category-anchor-3">
+<link rel="stylesheet" href="./assets/css/pages/tour-catalog.css?v=20261219-clean-catalog-1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -29,14 +29,14 @@
    <a href="./index.html">Beranda</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Bali One Day Tour</span>
   </nav>
   <div class="tc-hero-copy">
-   <span class="tc-eyebrow">PILIHAN PAKET WISATA BALI</span>
+   <span class="tc-eyebrow">PRIVATE TOUR · BALI</span>
    <h1 id="tc-page-title">Bali One Day Tour</h1>
-   <p>Temukan pengalaman terbaik untuk menikmati Bali dalam satu hari. Pilih perjalanan yang sesuai dengan minat Anda, mulai dari dolphin tour di Lovina hingga pesona alam, budaya, dan pantai di berbagai wilayah Bali.</p>
+   <p>Jelajahi Bali dalam satu hari, dari pegunungan dan budaya hingga pantai serta pulau-pulau sekitarnya.</p>
    <div class="tc-hero-search">
     <label class="tc-sr-only" for="tc-tour-search">Cari paket one day tour</label>
     <div class="tc-search-control">
      <i class="fas fa-search" aria-hidden="true"></i>
-     <input id="tc-tour-search" type="search" placeholder="Cari dolphin tour, Ubud, Kintamani..." autocomplete="off">
+     <input id="tc-tour-search" type="search" placeholder="Cari destinasi atau paket tour..." autocomplete="off">
      <button id="tc-search-clear" type="button" aria-label="Hapus pencarian" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
    </div>
@@ -46,23 +46,22 @@
 
 <section class="tc-section" aria-labelledby="tc-catalog-title">
  <div class="tc-wrap">
-  <div class="tc-heading">
-   <span class="tc-eyebrow">JELAJAHI PILIHAN PERJALANAN</span>
-   <h2 id="tc-catalog-title">Temukan One Day Tour yang Tepat untuk Anda</h2>
-   <p>Setiap perjalanan menawarkan pengalaman yang berbeda. Pilih kawasan atau tema wisata untuk menemukan inspirasi perjalanan sehari di Bali.</p>
+  <div class="tc-heading tc-heading-compact">
+   <h2 id="tc-catalog-title">Pilihan perjalanan</h2>
   </div>
 
-  <p class="tc-region-label">Jelajahi berdasarkan kawasan</p>
-  <div class="tc-filter" role="group" aria-label="Filter kawasan wisata">
-   <button class="tc-filter-button is-active" type="button" data-filter="all" aria-pressed="true">Semua Tur</button>
-   <button class="tc-filter-button" type="button" data-filter="north" aria-pressed="false">Bali Utara</button>
-   <button class="tc-filter-button" type="button" data-filter="central" aria-pressed="false">Bali Tengah</button>
-   <button class="tc-filter-button" type="button" data-filter="south" aria-pressed="false">Bali Selatan</button>
-   <button class="tc-filter-button" type="button" data-filter="east" aria-pressed="false">Bali Timur</button>
-   <button class="tc-filter-button" type="button" data-filter="island" aria-pressed="false">Pulau Sekitar Bali</button>
+  <div class="tc-toolbar">
+   <label class="tc-filter-select-label" for="tc-region-filter">Kawasan</label>
+   <select class="tc-filter-select" id="tc-region-filter" aria-label="Filter kawasan wisata">
+    <option value="all">Semua kawasan</option>
+    <option value="north">Bali Utara</option>
+    <option value="central">Bali Tengah</option>
+    <option value="south">Bali Selatan</option>
+    <option value="east">Bali Timur</option>
+    <option value="island">Pulau sekitar Bali</option>
+   </select>
+   <span class="tc-result-line" id="tc-result-count" aria-live="polite">22 pilihan perjalanan</span>
   </div>
-
-  <div class="tc-result-line"><span id="tc-result-count" aria-live="polite">22 pilihan perjalanan</span><span>Inspirasi perjalanan sehari di Bali</span></div>
 
   <nav class="tc-category-nav" aria-label="Jelajahi kategori perjalanan">
    <a class="tc-nav-link" href="#tc-group-normal">Normal Trip</a>
@@ -266,15 +265,8 @@
  const count=document.getElementById('tc-result-count');
  const search=document.getElementById('tc-tour-search');
  const clear=document.getElementById('tc-search-clear');
- const regionButtons=[...document.querySelectorAll('.tc-filter-button')];
+ const regionSelect=document.getElementById('tc-region-filter');
  let region='all',query='';
- function activate(buttons,active){
-  buttons.forEach(button=>{
-   const selected=button===active;
-   button.classList.toggle('is-active',selected);
-   button.setAttribute('aria-pressed',String(selected));
-  });
- }
  function applyFilters(){
   let visible=0;
   cards.forEach(card=>{
@@ -284,11 +276,11 @@
    if(show)visible++;
   });
   groups.forEach(group=>{group.hidden=!group.querySelector('.tc-card:not([hidden])');});
-  count.textContent=visible+' pilihan perjalanan';
+  count.textContent=visible+' pilihan';
  }
- regionButtons.forEach(button=>button.addEventListener('click',()=>{
-  region=button.dataset.filter;activate(regionButtons,button);applyFilters();
- }));
+ regionSelect.addEventListener('change',()=>{
+  region=regionSelect.value;applyFilters();
+ });
  search.addEventListener('input',()=>{
   query=search.value.trim().toLocaleLowerCase('id');
   clear.hidden=!query;applyFilters();
