@@ -1,5 +1,5 @@
 /* Bedugul Tour — Dolphin detail-page structure, About Us visual system */
-.bedugul-landing-page{--bd-ink:#172b4d;--bd-body:#52657a;--bd-muted:#718096;--bd-line:#e5eaf0;--bd-pale:#f6f8fb;--bd-icon:#6f8798;width:100%;max-width:none;overflow-x:clip;padding:0 clamp(16px,3vw,36px);color:var(--bd-ink);font-family:Inter,system-ui,sans-serif;background:#fff}
+.bedugul-landing-page{box-sizing:border-box;--bd-ink:#172b4d;--bd-body:#52657a;--bd-muted:#718096;--bd-line:#e5eaf0;--bd-pale:#f6f8fb;--bd-icon:#6f8798;width:100%;max-width:100%;min-width:0;overflow-x:clip;padding:0 clamp(16px,3vw,36px);color:var(--bd-ink);font-family:Inter,system-ui,sans-serif;background:#fff}
 .bedugul-landing-page *{box-sizing:border-box}
 .bedugul-landing-page .dolphin-hero{width:calc(100% + 2 * clamp(16px,3vw,36px));margin:0 calc(-1 * clamp(16px,3vw,36px));min-height:510px;padding:34px max(24px,calc((100vw - 1180px)/2));align-items:flex-start;justify-content:flex-start;background-image:linear-gradient(90deg,rgba(15,32,52,.80),rgba(15,32,52,.54) 52%,rgba(15,32,52,.12)),var(--dolphin-hero-image)}
 .bedugul-landing-page .dolphin-hero-content{width:100%;max-width:700px;padding-top:0}
