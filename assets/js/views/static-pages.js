@@ -139,31 +139,74 @@
 
         /* ABOUT US PAGE */
         function renderAboutView() {
-            return `
-              <section class="bg-slate-900 text-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-300 mb-4">About Bali Trans</p>
-                <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight max-w-3xl mb-6">A simpler way to plan your time in Bali.</h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">Bali Trans helps travellers explore tour options and arrange private transport around Bali. We want the important details to be clear before you decide: where you’ll go, what the trip includes, and what needs to be confirmed.</p>
-                <button onclick="navigateTo('packages')" class="mt-8 inline-flex items-center gap-2 bg-bali-orange hover:bg-bali-hover text-white font-bold px-5 py-3 rounded-xl transition">Explore tours & services <i class="fas fa-arrow-right"></i></button>
-              </div></section>
-              <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start"><div>
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-bali-orange mb-3">What matters to us</p>
-                  <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-5">Good trips start with clear expectations.</h2>
-                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">From day tours to private transport, every trip starts with understanding your plans. Browse the options on this website and get in touch to clarify the route, timing, pickup arrangements or what is included.</p>
-                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed">We aim to make planning straightforward. Specific schedules, inclusions, prices and availability should be checked for each service before a booking is confirmed.</p>
-                </div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="rounded-2xl border border-slate-200 p-5 bg-white"><div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl mb-4"><i class="fas fa-map-marked-alt"></i></div><h3 class="font-extrabold text-slate-900 mb-2">Tour experiences</h3><p class="text-sm text-slate-600 leading-relaxed">Review destinations, highlights and itinerary details before choosing a trip.</p></div>
-                  <div class="rounded-2xl border border-slate-200 p-5 bg-white"><div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-xl mb-4"><i class="fas fa-car-side"></i></div><h3 class="font-extrabold text-slate-900 mb-2">Private transport</h3><p class="text-sm text-slate-600 leading-relaxed">Discuss pickup points, destinations and timing for your travel plans.</p></div>
-                  <div class="rounded-2xl border border-slate-200 p-5 bg-white"><div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-4"><i class="fas fa-clipboard-list"></i></div><h3 class="font-extrabold text-slate-900 mb-2">Clear trip details</h3><p class="text-sm text-slate-600 leading-relaxed">Check inclusions, exclusions and conditions before making a decision.</p></div>
-                  <div class="rounded-2xl border border-slate-200 p-5 bg-white"><div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center text-xl mb-4"><i class="fas fa-comments"></i></div><h3 class="font-extrabold text-slate-900 mb-2">Ask before booking</h3><p class="text-sm text-slate-600 leading-relaxed">Contact us to clarify the details that matter to your trip.</p></div>
-                </div></div>
-              </section>
-              <section class="bg-slate-50 border-y border-slate-100"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div><h2 class="text-2xl font-black text-slate-900 mb-2">Planning a trip to Bali?</h2><p class="text-sm text-slate-600">Tell us what you have in mind and ask about the available options.</p></div>
-                <button onclick="navigateTo('contact')" class="inline-flex items-center justify-center gap-2 bg-bali-orange hover:bg-bali-hover text-white font-bold px-5 py-3 rounded-xl transition">Contact Bali Trans <i class="fas fa-arrow-right"></i></button>
-              </div></section>
-            `;
+            const baliHero = 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85';
+            const baliDetail = 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=82';
+            return \`
+              <main class="bt-about-page">
+                <section class="bt-about-hero" style="--bt-about-hero-image:url('\${baliHero}')">
+                  <div class="bt-about-hero-shade"></div>
+                  <div class="bt-about-wrap bt-about-hero-inner">
+                    <nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo('home')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Tentang Kami</span></nav>
+                    <div class="bt-about-hero-copy">
+                      <p class="bt-about-kicker">MENGENAL BALI TRANS</p>
+                      <h1>Perjalanan di Bali, direncanakan dengan lebih mudah.</h1>
+                      <p>Kami membantu Anda mengenal Bali, menemukan pengalaman yang sesuai, dan menyiapkan perjalanan dengan informasi yang lebih jelas sejak awal.</p>
+                      <div class="bt-about-hero-actions"><button type="button" class="bt-about-button bt-about-button-light" onclick="navigateTo('packages')">Jelajahi perjalanan <i class="fas fa-arrow-right" aria-hidden="true"></i></button><button type="button" class="bt-about-text-link" onclick="navigateTo('contact')">Hubungi kami</button></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="bt-about-section bt-about-intro">
+                  <div class="bt-about-wrap bt-about-intro-grid">
+                    <div class="bt-about-intro-copy">
+                      <p class="bt-about-kicker">SIAPA KAMI</p>
+                      <h2>Bali lebih dari sekadar tempat untuk dikunjungi. Ada banyak cerita untuk ditemukan.</h2>
+                      <p>Bali Trans hadir untuk membantu wisatawan mengenal berbagai sisi Pulau Bali sekaligus merencanakan perjalanan dengan lebih terarah. Melalui informasi destinasi, inspirasi aktivitas, pilihan perjalanan, dan layanan transportasi privat, kami ingin membuat proses menemukan dan menjelajahi Bali terasa lebih sederhana.</p>
+                      <p>Kami percaya rencana perjalanan yang baik dimulai dari informasi yang mudah dipahami: tujuan yang ingin dikunjungi, kebutuhan selama perjalanan, serta rincian layanan yang perlu diketahui sebelum mengambil keputusan.</p>
+                    </div>
+                    <figure class="bt-about-intro-image"><img src="\${baliDetail}" alt="Pemandangan alam dan lanskap perjalanan di Bali" loading="lazy" decoding="async"><figcaption>Temukan sisi Bali yang paling sesuai dengan perjalanan Anda.</figcaption></figure>
+                  </div>
+                </section>
+                <section class="bt-about-section bt-about-offer">
+                  <div class="bt-about-wrap">
+                    <div class="bt-about-section-heading"><p class="bt-about-kicker">APA YANG KAMI HADIRKAN</p><h2>Satu tempat untuk menemukan inspirasi dan merencanakan perjalanan.</h2><p>Mulai dari mencari tempat menarik hingga memahami pilihan perjalanan, jelajahi informasi dan layanan Bali Trans.</p></div>
+                    <div class="bt-about-service-grid">
+                      <a class="bt-about-service" href="?page=destinations" onclick="event.preventDefault();navigateTo('destinations')"><span class="bt-about-service-no">01</span><span class="bt-about-service-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span><h3>Destinasi Bali</h3><p>Kenali pantai, alam, budaya, dan tempat menarik di berbagai wilayah Bali.</p><span class="bt-about-service-link">Jelajahi destinasi <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
+                      <a class="bt-about-service" href="./bali-adventure-activities.html"><span class="bt-about-service-no">02</span><span class="bt-about-service-icon"><i class="fas fa-compass" aria-hidden="true"></i></span><h3>Aktivitas & Pengalaman</h3><p>Temukan ide aktivitas dan pengalaman untuk mengisi waktu selama di Bali.</p><span class="bt-about-service-link">Lihat aktivitas <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
+                      <a class="bt-about-service" href="?page=packages" onclick="event.preventDefault();navigateTo('packages')"><span class="bt-about-service-no">03</span><span class="bt-about-service-icon"><i class="fas fa-route" aria-hidden="true"></i></span><h3>Paket Perjalanan</h3><p>Lihat inspirasi perjalanan dan pilihan paket untuk berbagai durasi liburan.</p><span class="bt-about-service-link">Lihat paket perjalanan <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
+                      <a class="bt-about-service" href="./transport-service.html"><span class="bt-about-service-no">04</span><span class="bt-about-service-icon"><i class="fas fa-car-side" aria-hidden="true"></i></span><h3>Transportasi Privat</h3><p>Pelajari pilihan antar-jemput bandara, pelabuhan, perjalanan antarkota, dan wisata privat.</p><span class="bt-about-service-link">Lihat layanan transportasi <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
+                    </div>
+                  </div>
+                </section>
+                <section class="bt-about-section bt-about-approach">
+                  <div class="bt-about-wrap bt-about-approach-grid">
+                    <div class="bt-about-approach-heading"><p class="bt-about-kicker">PENDEKATAN KAMI</p><h2>Merencanakan perjalanan seharusnya terasa jelas, bukan membingungkan.</h2><p>Kami ingin membantu Anda memahami pilihan yang tersedia dan hal-hal yang perlu dipastikan sebelum perjalanan dimulai.</p></div>
+                    <div class="bt-about-principles">
+                      <article><span>01</span><div><h3>Informasi yang mudah dipahami</h3><p>Kami menyajikan panduan dan rincian perjalanan agar Anda dapat mengenali pilihan serta menyiapkan pertanyaan yang tepat.</p></div></article>
+                      <article><span>02</span><div><h3>Perjalanan sesuai kebutuhan</h3><p>Setiap wisatawan memiliki waktu, minat, dan kebutuhan yang berbeda. Rencana perjalanan dapat dibicarakan berdasarkan kebutuhan Anda.</p></div></article>
+                      <article><span>03</span><div><h3>Kejelasan sebelum konfirmasi</h3><p>Rute, jadwal, ketersediaan, fasilitas, harga, dan ketentuan perlu dipahami serta disepakati sebelum pemesanan dikonfirmasi.</p></div></article>
+                    </div>
+                  </div>
+                </section>
+                <section class="bt-about-muslim">
+                  <div class="bt-about-wrap bt-about-muslim-inner">
+                    <div><p class="bt-about-kicker">PERJALANAN YANG INKLUSIF</p><h2>Memahami kebutuhan perjalanan yang berbeda.</h2></div>
+                    <div><p>Sebagian wisatawan Muslim memiliki kebutuhan praktis seperti mencari pilihan makanan halal, mengatur waktu ibadah, atau mengetahui lokasi masjid di sepanjang perjalanan. Kami memahami pentingnya hal-hal tersebut dan mendorong agar kebutuhan khusus disampaikan saat merencanakan perjalanan.</p><p>Rincian bantuan dan ketersediaannya perlu dibicarakan serta dikonfirmasi sesuai layanan dan rute yang dipilih. Bali Trans terbuka untuk wisatawan dari berbagai negara dan latar belakang.</p></div>
+                  </div>
+                </section>
+                <section class="bt-about-section bt-about-vision">
+                  <div class="bt-about-wrap">
+                    <div class="bt-about-section-heading"><p class="bt-about-kicker">ARAH DAN NILAI KAMI</p><h2>Hal yang ingin kami wujudkan.</h2></div>
+                    <div class="bt-about-vision-grid">
+                      <article class="bt-about-vision-card"><span class="bt-about-vision-label">VISI</span><h3>Menjadi mitra perjalanan yang membantu wisatawan mengenal dan menikmati Bali dengan lebih mudah, nyaman, dan penuh makna.</h3></article>
+                      <article class="bt-about-vision-card bt-about-mission-card"><span class="bt-about-vision-label">MISI</span><ul><li>Menyediakan informasi perjalanan Bali yang berguna, jelas, dan mudah dijelajahi.</li><li>Menghadirkan pilihan layanan perjalanan yang dapat disesuaikan dengan kebutuhan wisatawan.</li><li>Mengutamakan komunikasi yang terbuka mengenai rincian dan ketentuan layanan.</li><li>Mengembangkan pendekatan pelayanan yang ramah, penuh perhatian, dan inklusif.</li></ul></article>
+                    </div>
+                  </div>
+                </section>
+                <section class="bt-about-cta">
+                  <div class="bt-about-wrap bt-about-cta-inner"><div><p class="bt-about-kicker">MULAI RENCANAKAN PERJALANAN</p><h2>Sudah punya gambaran perjalanan ke Bali?</h2><p>Ceritakan rencana Anda. Kami siap membantu membahas pilihan perjalanan dan informasi yang perlu dipersiapkan.</p></div><button type="button" class="bt-about-button" onclick="navigateTo('contact')">Hubungi Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </section>
+              </main>
+            \`;
         }
 
         function renderImageCreditsView() {
