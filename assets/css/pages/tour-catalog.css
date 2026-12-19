@@ -159,3 +159,16 @@ body.bt-tour-catalog-page>.bt-home-site-header{
  .bt-tour-catalog .tc-hero-search{margin-top:25px}
  .bt-tour-catalog .tc-trip-types{margin-top:13px}
 }
+
+/* Clear visual separation between the four One Day Tour trip categories. */
+.bt-tour-catalog .tc-trip-group{margin:0 0 42px}
+.bt-tour-catalog .tc-trip-group[hidden]{display:none!important}
+.bt-tour-catalog .tc-group-heading{margin:0 0 18px;padding:0 0 13px;border-bottom:1px solid #e8edf1}
+.bt-tour-catalog .tc-group-heading h3{margin:0;color:#20394d;font-size:clamp(20px,2.5vw,25px);font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.bt-tour-catalog .tc-group-heading p{max-width:650px;margin:7px 0 0;color:#718292;font-size:12px;line-height:1.65}
+@media(max-width:640px){
+ .bt-tour-catalog .tc-trip-group{margin-bottom:30px}
+ .bt-tour-catalog .tc-group-heading{margin-bottom:14px;padding-bottom:11px}
+ .bt-tour-catalog .tc-group-heading h3{font-size:20px}
+ .bt-tour-catalog .tc-group-heading p{font-size:11px;line-height:1.6}
+}
