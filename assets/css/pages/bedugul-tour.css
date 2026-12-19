@@ -34,11 +34,7 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 .bedugul-landing-page .dolphin-description-media img{width:100%;height:340px;object-fit:cover}
 .bedugul-landing-page .dolphin-section-heading{margin:0 0 18px}
 .bedugul-landing-page .dolphin-destinations-scroll{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
-.bedugul-landing-page .dolphin-destination{display:grid;grid-template-columns:35% minmax(0,1fr);gap:0;align-items:stretch;min-width:0;min-height:142px;overflow:hidden;border:1px solid #e5eaf0;border-radius:10px;background:#fff}
-.bedugul-landing-page .dolphin-destination img{width:100%;height:100%;min-height:142px;object-fit:cover;border-radius:0}
-.bedugul-landing-page .dolphin-destination-copy{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:7px;padding:17px 20px}
-.bedugul-landing-page .dolphin-destination strong{display:block;margin:0;color:var(--ink);font-size:15px;font-weight:600;line-height:1.4}
-.bedugul-landing-page .dolphin-destination small{display:block;color:var(--body);font-size:12px;line-height:1.65}
+.bedugul-landing-page .dolphin-destinations-scroll .dolphin-recommendation-card img{width:35%;height:auto;min-height:142px;object-fit:cover}
 .bedugul-landing-page .dolphin-itinerary-layout{display:block}
 .bedugul-landing-page .dolphin-timeline{max-width:850px;margin:0 auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .bedugul-landing-page .dolphin-timeline-item{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:11px;align-items:start;padding:14px 0;border-bottom:1px solid #edf0f3}
@@ -95,7 +91,7 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
  .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
  .bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:1fr}
- .bedugul-landing-page .dolphin-recommendation-card img{width:150px;height:125px}
+ .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card img{width:150px;height:125px}
 }
 @media(max-width:700px){
  .bedugul-landing-page .dolphin-hero{min-height:470px;padding:22px 16px 25px;background-image:linear-gradient(90deg,rgba(15,32,52,.78),rgba(15,32,52,.45)),var(--dolphin-hero-image)}
@@ -140,8 +136,8 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-final-cta{align-items:flex-start;flex-direction:column;gap:14px;margin-top:29px;padding:25px 16px}
  .bedugul-landing-page .dolphin-final-cta h2{font-size:24px}
  .bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:minmax(0,1fr);gap:10px}
- .bedugul-landing-page .dolphin-recommendation-card{display:grid;grid-template-columns:104px minmax(0,1fr)}
- .bedugul-landing-page .dolphin-recommendation-card img{width:104px;height:100%;min-height:112px}
+ .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card{display:grid;grid-template-columns:104px minmax(0,1fr)}
+ .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card img{width:104px;height:100%;min-height:112px}
  .bedugul-landing-page .dolphin-recommendation-body{padding:12px}
  .bedugul-landing-page .dolphin-recommendation-body strong{font-size:13px}
  .bedugul-landing-page .dolphin-recommendation-body span{font-size:11px}
@@ -151,6 +147,6 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-hero{padding-inline:14px}
  .bedugul-landing-page .dolphin-timeline{padding:9px}
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
- .bedugul-landing-page .dolphin-recommendation-card{grid-template-columns:90px minmax(0,1fr)}
- .bedugul-landing-page .dolphin-recommendation-card img{width:90px}
+ .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card{grid-template-columns:90px minmax(0,1fr)}
+ .bedugul-landing-page .dolphin-recommendation-row .dolphin-recommendation-card img{width:90px}
 }
