@@ -247,40 +247,58 @@
         /* CONTACT PAGE */
         function renderContactView() {
           const minDate = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().split('T')[0]; })();
-          return '<main class="bt-support-page bt-support-contact">' +
-            renderSupportPageHero('Let’s plan your Bali trip.', 'Tell us what you have in mind. Our team can help with tours, private transport, pickup arrangements and trip details.', 'Contact') +
-            '<section class="bt-support-section"><div class="bt-support-container bt-contact-layout">' +
-              '<aside class="bt-contact-aside">' +
-                '<div class="bt-contact-intro"><p class="bt-support-eyebrow">WE’RE HERE TO HELP</p><h2>A better trip starts with a conversation.</h2><p>Tell us a little about your plans. We’ll help you understand the right service and the details to prepare before booking.</p></div>' +
-                '<div class="bt-contact-info-list">' +
-                  '<article class="bt-contact-info"><span class="bt-contact-info-number">01</span><div><h3>Choose the right service</h3><p>Day tours, private transport and island trips — let us know what suits your itinerary.</p></div></article>' +
-                  '<article class="bt-contact-info"><span class="bt-contact-info-number">02</span><div><h3>Share your travel details</h3><p>Travel date, pickup area, group size and destinations help us understand your request.</p></div></article>' +
-                  '<article class="bt-contact-info"><span class="bt-contact-info-number">03</span><div><h3>Review before you confirm</h3><p>Check availability, final pricing, inclusions and terms with our team before making payment.</p></div></article>' +
-                '</div>' +
-                '<div class="bt-contact-help-card"><span class="bt-contact-help-symbol"><i class="fas fa-circle-question" aria-hidden="true"></i></span><div><strong>Looking for a quick answer?</strong><p>Explore common questions and practical travel information in our Help Centre.</p><button type="button" onclick="navigateTo(\'help\')">Explore Help Centre <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div>' +
-              '</aside>' +
-              '<section class="bt-contact-form-card" aria-labelledby="btContactFormTitle">' +
-                '<div class="bt-contact-form-topline"><span>CONTACT FORM</span><span><i class="fas fa-lock" aria-hidden="true"></i> Private enquiry</span></div>' +
-                '<div class="bt-contact-form-heading"><div><p class="bt-contact-form-step">YOUR TRIP · 01 / 01</p><h2 id="btContactFormTitle">Send us your enquiry</h2><p>Complete the details below and continue to WhatsApp.</p></div><span class="bt-contact-form-mark"><i class="fas fa-paper-plane" aria-hidden="true"></i></span></div>' +
-                '<form id="contactEnquiryForm" onsubmit="submitContactEnquiry(event)" class="bt-support-form">' +
-                  '<div class="bt-contact-form-section-title"><span>01</span><strong>Your details</strong></div>' +
-                  '<div class="bt-support-form-grid">' +
-                    '<label class="bt-support-field"><span>Full name <b>*</b></span><input id="contactName" name="name" required autocomplete="name" placeholder="Enter your full name"></label>' +
-                    '<label class="bt-support-field"><span>Email address <b>*</b></span><input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>' +
-                  '</div>' +
-                  '<div class="bt-contact-form-section-title bt-contact-form-section-trip"><span>02</span><strong>Your trip details</strong></div>' +
-                  '<div class="bt-support-form-grid">' +
-                    '<label class="bt-support-field"><span>Service required <b>*</b></span><select id="contactService" name="service" required><option value="">Select a service</option><option>Day tour</option><option>Private transport</option><option>Airport transfer</option><option>Island trip</option><option>Other trip enquiry</option></select></label>' +
-                    '<label class="bt-support-field"><span>Planned date</span><input id="contactDate" name="date" type="date" min="' + minDate + '"></label>' +
-                  '</div>' +
-                  '<label class="bt-support-field bt-support-message-field"><span>How can we help? <b>*</b></span><textarea id="contactMessage" name="message" required rows="4" placeholder="Tell us your pickup area, group size, destinations or any questions..."></textarea></label>' +
-                  '<div class="bt-support-form-footer"><p><i class="fas fa-shield-halved" aria-hidden="true"></i> Your information is used only to respond to this enquiry.</p><button type="submit">Continue to WhatsApp <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>' +
-                '</form>' +
-              '</section>' +
-            '</div></section></main>';
+          return `
+            <main class="bt-about-page bt-contact-redesign">
+              <section class="bt-about-hero bt-contact-hero">
+                <div class="bt-about-hero-shade"></div>
+                <div class="bt-about-wrap bt-about-hero-inner">
+                  <nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo('home')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Kontak</span></nav>
+                  <div class="bt-about-hero-copy">
+                    <p class="bt-about-kicker">HUBUNGI BALI TRANS</p>
+                    <h1>Kami siap membantu rencana perjalanan Anda.</h1>
+                    <p>Butuh bantuan cepat atau ingin menanyakan layanan? Pilih jalur komunikasi yang paling sesuai dengan kebutuhan Anda.</p>
+                  </div>
+                </div>
+              </section>
+              <section class="bt-about-section bt-contact-main">
+                <div class="bt-about-wrap">
+                  <div class="bt-contact-intro-new"><p class="bt-about-kicker">PILIH JALUR KOMUNIKASI</p><h2>Ada yang bisa kami bantu?</h2><p>Untuk bantuan langsung, hubungi layanan pelanggan. Untuk pertanyaan layanan atau permintaan informasi, kirimkan detail melalui formulir.</p></div>
+                  <div class="bt-contact-channel-grid">
+                    <article class="bt-contact-channel bt-contact-channel-primary"><span class="bt-contact-channel-icon"><i class="fas fa-headset" aria-hidden="true"></i></span><div class="bt-contact-channel-content"><span class="bt-contact-channel-label">BANTUAN LANGSUNG</span><h3>Layanan Pelanggan 24 Jam</h3><p>Tim layanan pelanggan siap membantu pertanyaan dan kendala perjalanan kapan pun Anda membutuhkan bantuan.</p><button type="button" onclick="openContactWhatsApp()">Hubungi layanan pelanggan <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div><span class="bt-contact-live"><i></i> 24 jam</span></article>
+                    <article class="bt-contact-channel"><span class="bt-contact-channel-icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></span><div class="bt-contact-channel-content"><span class="bt-contact-channel-label">PERTANYAAN LAYANAN</span><h3>Permintaan Informasi</h3><p>Tanyakan pilihan layanan, kebutuhan perjalanan, rincian fasilitas, atau informasi sebelum Anda mengambil keputusan.</p><button type="button" onclick="document.getElementById('contactEnquiryForm').scrollIntoView({behavior:'smooth',block:'start'})">Kirim pertanyaan <i class="fas fa-arrow-down" aria-hidden="true"></i></button></div></article>
+                  </div>
+                  <div class="bt-contact-form-layout">
+                    <div class="bt-contact-form-copy"><p class="bt-about-kicker">FORMULIR PERMINTAAN</p><h2>Ceritakan kebutuhan Anda.</h2><p>Isi beberapa informasi singkat. Tim kami akan meninjau pertanyaan Anda dan membantu menjelaskan langkah selanjutnya.</p><div class="bt-contact-form-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Formulir ini untuk pertanyaan dan permintaan informasi, bukan pemesanan atau konfirmasi reservasi.</span></div><div class="bt-contact-privacy"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>Informasi yang Anda berikan digunakan untuk menindaklanjuti permintaan ini.</span></div></div>
+                    <section class="bt-contact-form-card-new" aria-labelledby="btContactFormTitle">
+                      <h3 id="btContactFormTitle">Kirim permintaan Anda</h3><p class="bt-contact-form-subtitle">Kolom bertanda * wajib diisi.</p>
+                      <form id="contactEnquiryForm" onsubmit="submitContactEnquiry(event)" class="bt-support-form bt-contact-form-new">
+                        <label class="bt-support-field"><span>Nama lengkap <b>*</b></span><input id="contactName" name="name" required autocomplete="name" placeholder="Nama Anda"></label>
+                        <div class="bt-support-form-grid">
+                          <label class="bt-support-field"><span>Email <b>*</b></span><input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="nama@email.com"></label>
+                          <label class="bt-support-field"><span>Nomor WhatsApp</span><input id="contactPhone" name="phone" type="tel" autocomplete="tel" placeholder="+62..."></label>
+                        </div>
+                        <div class="bt-support-form-grid">
+                          <label class="bt-support-field"><span>Layanan yang ditanyakan <b>*</b></span><select id="contactService" name="service" required><option value="">Pilih layanan</option><option>Sewa mobil</option><option>Sewa motor</option><option>Antar-jemput bandara</option><option>Antar-jemput pelabuhan</option><option>Transportasi privat</option><option>Paket perjalanan / tur</option><option>Lainnya</option></select></label>
+                          <label class="bt-support-field"><span>Rencana tanggal</span><input id="contactDate" name="date" type="date" min="${minDate}"></label>
+                        </div>
+                        <label class="bt-support-field bt-support-message-field"><span>Pesan atau pertanyaan <b>*</b></span><textarea id="contactMessage" name="message" required rows="4" placeholder="Tuliskan kebutuhan atau hal yang ingin Anda tanyakan..."></textarea></label>
+                        <div class="bt-contact-form-submit"><button type="submit">Kirim permintaan <i class="fas fa-arrow-right" aria-hidden="true"></i></button><p>Belum ada pemesanan yang dibuat melalui formulir ini.</p></div>
+                      </form>
+                    </section>
+                  </div>
+                  <div class="bt-contact-help-strip"><div><span class="bt-contact-help-strip-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><div><strong>Masih mencari informasi?</strong><p>Temukan jawaban atas pertanyaan umum seputar perjalanan dan layanan Bali Trans.</p></div></div><button type="button" onclick="navigateTo('help')">Kunjungi Pusat Bantuan <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+                </div>
+              </section>
+            </main>`;
         }
 
-                function renderAccountView() {
+        function openContactWhatsApp() {
+          const number = window.BALI_TRANS_WHATSAPP_NUMBER || '';
+          if (!number) { showToast('Kontak layanan pelanggan belum tersedia. Silakan gunakan formulir permintaan.'); return; }
+          window.open('https://wa.me/' + number.replace(/[^0-9]/g, ''), '_blank', 'noopener');
+        }
+
+        function renderAccountView() {
             var mode = String(currentViewParams || new URLSearchParams(window.location.search).get('mode') || 'login').toLowerCase();
             var signedIn = false, user = {};
             try {
@@ -379,13 +397,21 @@ function submitContactEnquiry(event) {
             if (!form || !form.reportValidity()) return;
             const data = new FormData(form);
             const message = [
-                'Hello Bali Trans, I would like to ask about a trip.',
-                'Name: ' + data.get('name'),
+                'Halo Bali Trans, saya ingin menanyakan layanan.',
+                'Nama: ' + data.get('name'),
                 'Email: ' + data.get('email'),
-                'Service: ' + data.get('service'),
-                'Planned date: ' + (data.get('date') || 'Flexible / not decided'),
-                'Trip details: ' + data.get('message')
+                'WhatsApp: ' + (data.get('phone') || 'Tidak dicantumkan'),
+                'Layanan: ' + data.get('service'),
+                'Rencana tanggal: ' + (data.get('date') || 'Belum ditentukan'),
+                'Pertanyaan: ' + data.get('message')
             ].join('\\n');
+            const contactNumber = window.BALI_TRANS_WHATSAPP_NUMBER || '';
+            if (!contactNumber) {
+                showToast('Formulir belum dapat dikirim karena alamat penerima belum dikonfigurasi. Silakan hubungi layanan pelanggan.');
+                return;
+            }
+            window.open('https://wa.me/' + contactNumber.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+        }\n');
             const contactNumber = window.BALI_TRANS_WHATSAPP_NUMBER || '';
             if (!contactNumber) {
                 showToast('WhatsApp contact is temporarily unavailable. Please try again shortly.');

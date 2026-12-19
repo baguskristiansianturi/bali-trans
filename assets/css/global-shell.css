@@ -551,3 +551,67 @@ html,body{min-height:100%;overflow-x:clip}
  .bt-about-cta-inner>div>p:last-child{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.bt-about-service,.bt-about-button{transition:none}}
+
+
+/* CONTACT PAGE — visual system aligned with About Us */
+.bt-contact-redesign .bt-contact-hero{background-position:center 52%}
+.bt-contact-redesign .bt-contact-main{padding-block:64px 72px;background:#fff}
+.bt-contact-redesign .bt-contact-intro-new{max-width:690px;margin:0 auto 30px;text-align:center}
+.bt-contact-redesign .bt-contact-intro-new h2,.bt-contact-form-copy h2{margin:0;color:#172b4d;font-size:clamp(25px,3vw,34px);font-weight:620;letter-spacing:-.04em;line-height:1.2}
+.bt-contact-redesign .bt-contact-intro-new>p:last-child{max-width:610px;margin:12px auto 0;color:#6d7d8e;font-size:14px;line-height:1.75}
+.bt-contact-redesign .bt-contact-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bt-contact-redesign .bt-contact-channel{position:relative;display:flex;gap:17px;min-height:190px;padding:25px;border:1px solid #e1e8ee;border-radius:15px;background:#fff}
+.bt-contact-redesign .bt-contact-channel-primary{background:#f8fbfd;border-color:#dce7ef}
+.bt-contact-redesign .bt-contact-channel-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#edf4f8;color:#42647d;font-size:17px}
+.bt-contact-redesign .bt-contact-channel-content{min-width:0;padding-right:30px}
+.bt-contact-redesign .bt-contact-channel-label{color:#75899a;font-size:10px;font-weight:750;letter-spacing:.12em}
+.bt-contact-redesign .bt-contact-channel h3{margin:8px 0 0;color:#203752;font-size:18px;font-weight:650;letter-spacing:-.025em}
+.bt-contact-redesign .bt-contact-channel p{max-width:390px;margin:8px 0 16px;color:#718096;font-size:13px;line-height:1.7}
+.bt-contact-redesign .bt-contact-channel button,.bt-contact-redesign .bt-contact-help-strip>button{padding:0;border:0;background:none;color:#35566f;font-size:12px;font-weight:700;cursor:pointer}
+.bt-contact-redesign .bt-contact-channel button i,.bt-contact-redesign .bt-contact-help-strip>button i{margin-left:7px;font-size:10px}
+.bt-contact-redesign .bt-contact-live{position:absolute;top:23px;right:22px;display:flex;align-items:center;gap:6px;color:#587866;font-size:10px;font-weight:700}
+.bt-contact-redesign .bt-contact-live i{width:7px;height:7px;border-radius:50%;background:#69a27b}
+.bt-contact-redesign .bt-contact-form-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,68px);align-items:start;margin-top:66px;padding-top:54px;border-top:1px solid #e8edf1}
+.bt-contact-redesign .bt-contact-form-copy{padding-top:13px}
+.bt-contact-redesign .bt-contact-form-copy>p:not(.bt-about-kicker){max-width:380px;margin:14px 0 0;color:#718096;font-size:14px;line-height:1.8}
+.bt-contact-redesign .bt-contact-form-note,.bt-contact-redesign .bt-contact-privacy{display:flex;align-items:flex-start;gap:10px;max-width:390px;margin-top:23px;color:#627588;font-size:12px;line-height:1.7}
+.bt-contact-redesign .bt-contact-form-note{padding:14px;border-radius:10px;background:#f5f8fa}
+.bt-contact-redesign .bt-contact-form-note i,.bt-contact-redesign .bt-contact-privacy i{margin-top:3px;color:#57758a}
+.bt-contact-redesign .bt-contact-form-card-new{padding:28px;border:1px solid #e1e8ee;border-radius:15px;background:#fff;box-shadow:0 12px 34px rgba(23,43,77,.045)}
+.bt-contact-redesign .bt-contact-form-card-new h3{margin:0;color:#203752;font-size:20px;font-weight:650;letter-spacing:-.025em}
+.bt-contact-redesign .bt-contact-form-subtitle{margin:6px 0 22px;color:#8190a0;font-size:11px}
+.bt-contact-redesign .bt-contact-form-new{display:grid;gap:15px}
+.bt-contact-redesign .bt-contact-form-new .bt-support-field{display:grid;gap:7px;color:#41566b;font-size:12px;font-weight:650}
+.bt-contact-redesign .bt-contact-form-new .bt-support-field b{color:#b65c55}
+.bt-contact-redesign .bt-contact-form-new input,.bt-contact-redesign .bt-contact-form-new select,.bt-contact-redesign .bt-contact-form-new textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #dfe6ec;border-radius:8px;background:#fff;color:#263d53;font:400 13px inherit;outline:none}
+.bt-contact-redesign .bt-contact-form-new input:focus,.bt-contact-redesign .bt-contact-form-new select:focus,.bt-contact-redesign .bt-contact-form-new textarea:focus{border-color:#8ba7b9;box-shadow:0 0 0 3px rgba(113,151,174,.12)}
+.bt-contact-redesign .bt-contact-form-new textarea{min-height:112px;resize:vertical}
+.bt-contact-redesign .bt-contact-form-new .bt-support-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bt-contact-redesign .bt-contact-form-submit{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:5px}
+.bt-contact-redesign .bt-contact-form-submit button{min-height:47px;padding:0 20px;border:0;border-radius:8px;background:#263f56;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.bt-contact-redesign .bt-contact-form-submit button i{margin-left:9px}
+.bt-contact-redesign .bt-contact-form-submit p{margin:0;color:#8a97a5;font-size:10px;line-height:1.5}
+.bt-contact-redesign .bt-contact-help-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:48px;padding:20px 22px;border:1px solid #e3e9ee;border-radius:12px;background:#fafcfd}
+.bt-contact-redesign .bt-contact-help-strip>div{display:flex;align-items:center;gap:14px}
+.bt-contact-redesign .bt-contact-help-strip-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#edf3f6;color:#526f84}
+.bt-contact-redesign .bt-contact-help-strip strong{color:#203752;font-size:13px;font-weight:650}
+.bt-contact-redesign .bt-contact-help-strip p{margin:4px 0 0;color:#718096;font-size:11px;line-height:1.6}
+@media(max-width:760px){
+ .bt-contact-redesign .bt-contact-main{padding-block:40px 48px}
+ .bt-contact-redesign .bt-contact-intro-new{margin-bottom:22px;text-align:left}
+ .bt-contact-redesign .bt-contact-intro-new h2,.bt-contact-redesign .bt-contact-form-copy h2{font-size:25px}
+ .bt-contact-redesign .bt-contact-intro-new>p:last-child{font-size:13px}
+ .bt-contact-redesign .bt-contact-channel-grid{grid-template-columns:1fr;gap:12px}
+ .bt-contact-redesign .bt-contact-channel{min-height:0;padding:19px 17px;gap:13px}
+ .bt-contact-redesign .bt-contact-channel h3{font-size:16px}
+ .bt-contact-redesign .bt-contact-channel p{font-size:12px}
+ .bt-contact-redesign .bt-contact-form-layout{grid-template-columns:1fr;gap:20px;margin-top:42px;padding-top:35px}
+ .bt-contact-redesign .bt-contact-form-copy{padding-top:0}
+ .bt-contact-redesign .bt-contact-form-copy>p:not(.bt-about-kicker){font-size:13px}
+ .bt-contact-redesign .bt-contact-form-note,.bt-contact-redesign .bt-contact-privacy{margin-top:15px}
+ .bt-contact-redesign .bt-contact-form-card-new{padding:20px 16px}
+ .bt-contact-redesign .bt-contact-form-new .bt-support-form-grid{grid-template-columns:1fr;gap:15px}
+ .bt-contact-redesign .bt-contact-form-submit{align-items:stretch;flex-direction:column}
+ .bt-contact-redesign .bt-contact-form-submit button{width:100%}
+ .bt-contact-redesign .bt-contact-help-strip{align-items:flex-start;flex-direction:column;margin-top:30px;padding:17px}
+}
