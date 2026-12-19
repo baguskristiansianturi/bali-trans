@@ -106,7 +106,7 @@
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
             '<a href="' + page('bali-adventure-activities.html') + '">Tiket Atraksi</a>' +
-            '<a href="' + page('bali-private-day-tour.html') + '">One Day Tour</a>' +
+            '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
             '<a href="' + page('transport-service.html') + '">Private Transport</a>' +
             '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
