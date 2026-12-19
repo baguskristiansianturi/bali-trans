@@ -37,6 +37,7 @@
             currentViewName = viewName;
             currentViewParams = params;
             document.body.classList.toggle('checkout-mode', viewName === 'checkout');
+            document.body.classList.toggle('bt-home-view', viewName === 'home');
 
             // Treat view changes as page navigation: update browser history and URL,
             // and reset scroll instantly instead of animating through the old page.
