@@ -123,7 +123,7 @@ body.bt-tour-catalog-page>.bt-home-site-header{
 }
 
 
-/* Search and trip-type navigation in the One Day Tour hero. */
+/* Search and category navigation for the One Day Tour catalogue. */
 .bt-tour-catalog .tc-hero-copy{max-width:760px}
 .bt-tour-catalog .bt-about-breadcrumb.tc-breadcrumb{display:flex;visibility:visible;opacity:1;margin:0 0 70px;color:rgba(255,255,255,.78)}
 .bt-tour-catalog .bt-about-breadcrumb.tc-breadcrumb a{color:inherit}
@@ -136,28 +136,19 @@ body.bt-tour-catalog-page>.bt-home-site-header{
 .bt-tour-catalog .tc-search-control input::placeholder{color:#8998a6;opacity:1}
 .bt-tour-catalog .tc-search-control button{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#f0f3f6;color:#637789;cursor:pointer}
 .bt-tour-catalog .tc-search-control button[hidden]{display:none}
-.bt-tour-catalog .tc-trip-types{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:13px}
-.bt-tour-catalog .tc-type-button{min-height:33px;padding:7px 13px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:550 10px/1.25 Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}
-.bt-tour-catalog .tc-type-button:hover{border-color:#fff;background:rgba(255,255,255,.17)}
-.bt-tour-catalog .tc-type-button.is-active{border-color:#fff;background:#fff;color:#29485e}
 .bt-tour-catalog .tc-region-label{margin:0 0 9px;color:#748596;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
 @media(max-width:640px){
  .bt-tour-catalog .bt-about-breadcrumb.tc-breadcrumb{margin-bottom:43px}
  .bt-tour-catalog .tc-hero-search{margin-top:16px}
  .bt-tour-catalog .tc-search-control{height:45px;padding-inline:13px}
  .bt-tour-catalog .tc-search-control input{font-size:12px}
- .bt-tour-catalog .tc-trip-types{gap:7px;margin-top:10px;flex-wrap:nowrap;overflow-x:auto;padding:1px 0 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .bt-tour-catalog .tc-trip-types::-webkit-scrollbar{display:none}
- .bt-tour-catalog .tc-type-button{flex:none;min-height:32px;padding:7px 11px;font-size:9px;white-space:nowrap}
 }
 
 
-/* Keep the search and trip categories visually balanced below the hero description. */
+/* Keep the hero search balanced below the description. */
 .bt-tour-catalog .tc-hero-search{margin-top:29px}
-.bt-tour-catalog .tc-trip-types{margin-top:14px}
 @media(max-width:640px){
  .bt-tour-catalog .tc-hero-search{margin-top:25px}
- .bt-tour-catalog .tc-trip-types{margin-top:13px}
 }
 
 /* Clear visual separation between the four One Day Tour trip categories. */
