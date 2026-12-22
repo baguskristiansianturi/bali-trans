@@ -43,6 +43,9 @@ try {
   const cases = [
     { label: 'homepage', path: '/bali-trans/index.html' },
     { label: 'rental page with existing header', path: '/bali-trans/sewa-mobil-bali.html' },
+    { label: 'One Day Tour', path: '/bali-trans/full-day-tour-bali.html' },
+    { label: 'Bedugul Tour', path: '/bali-trans/bedugul-tour.html' },
+    { label: 'blog catalog', path: '/bali-trans/blog/' },
     { label: 'blog article', path: '/bali-trans/blog/pantai-kuta-bali/' }
   ];
 
