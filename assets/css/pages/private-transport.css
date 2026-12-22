@@ -1176,3 +1176,6 @@
   .bt-rental-page .bt-vehicle-bottom{align-items:flex-start}
 }
 
+
+/* Toyota Calya supplied image: preserve its full silhouette without cropping. */
+.bt-vehicle-photo--calya img{object-fit:contain!important;background:#f3f6f8}
