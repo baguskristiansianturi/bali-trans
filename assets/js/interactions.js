@@ -935,11 +935,6 @@
         } else {
             startBaliTransApp();
         }
- + (amount * 0.000063).toFixed(2);
-                });
-            }
-            return out;
-        }
         // Locale dropdown and page-copy translation helpers.
         function toggleLocaleMenu(event) {
             if (event) event.stopPropagation();
