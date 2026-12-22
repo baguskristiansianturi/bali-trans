@@ -77,7 +77,8 @@ function renderFourDayPackageView(dataOverride) {
       const target=root.querySelector('#bt4-day-'+day+'-'+subsection);
       if(!target)return;
       setDay(day,subsection);
-      const top=target.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-12;
+      const stickyTop=parseFloat(window.getComputedStyle(nav).top)||0;
+      const top=target.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-stickyTop-12;
       window.history.replaceState(null,'','#bt4-day-'+day+'-'+subsection);
       window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
     }
@@ -93,7 +94,8 @@ function renderFourDayPackageView(dataOverride) {
     function syncActiveFromScroll(){
       queued=false;
       const itineraryRect=itinerary.getBoundingClientRect();
-      const navShouldStick=itineraryRect.top<=0&&itineraryRect.bottom>nav.offsetHeight;
+      const stickyTop=parseFloat(window.getComputedStyle(nav).top)||0;
+      const navShouldStick=itineraryRect.top<=stickyTop&&itineraryRect.bottom>stickyTop+nav.offsetHeight;
       nav.classList.toggle('bt4p-nav-after',itineraryRect.bottom<=nav.offsetHeight);
       const line=navShouldStick?nav.getBoundingClientRect().bottom+Math.min(160,window.innerHeight*.14):Math.max(90,window.innerHeight*.22);
       let activeDay=dayArticles[0];
