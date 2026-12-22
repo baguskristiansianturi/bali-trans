@@ -104,6 +104,10 @@ jobs:
         shell: bash
         run: node scripts/package-page-smoke.mjs
 
+      - name: Run shared shell and footer route regression tests
+        shell: bash
+        run: node scripts/global-shell-smoke.mjs
+
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
         run: |
