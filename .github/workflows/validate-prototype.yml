@@ -100,13 +100,13 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
-      - name: Run mobile browser smoke tests
-        shell: bash
-        run: node scripts/package-page-smoke.mjs
-
       - name: Run shared shell and footer route regression tests
         shell: bash
         run: node scripts/global-shell-smoke.mjs
+
+      - name: Run mobile browser smoke tests
+        shell: bash
+        run: node scripts/package-page-smoke.mjs
 
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
