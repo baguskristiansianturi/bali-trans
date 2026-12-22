@@ -539,7 +539,9 @@ window.BALI_TRANSLATIONS = {"Explore Bali":"Jelajahi Bali","Discover Bali tours,
       result = result.replace(/Rp\s*([0-9][0-9.,]*)/g, function (match, raw) {
         const amount = Number(raw.replace(/[.,]/g, ''));
         if (!Number.isFinite(amount)) return match;
-        return window.BaliTransCurrency ? window.BaliTransCurrency.formatUSD(amount) : '
+        return window.BaliTransCurrency ? window.BaliTransCurrency.formatUSD(amount) : String.fromCharCode(36) + (amount * 0.000063).toFixed(2);
+      });
+    }
     return result;
   }
   const textCache = new WeakMap();
