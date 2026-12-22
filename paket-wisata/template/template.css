@@ -57,7 +57,7 @@
 .bt4p-section-head>div{max-width:760px}
 .bt4p-section-head h2{margin:0 0 9px;color:var(--bt-ink);font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.18}
 .bt4p-section-head p:last-child{margin:0;color:var(--bt-muted);font-size:14px;line-height:1.7}
-.bt4p-day-nav-wrap{position:sticky;top:0;z-index:30;margin:0 0 22px;background:rgba(255,255,255,.97);border-bottom:1px solid #e8edf0;box-shadow:0 4px 12px rgba(25,54,72,.05);backdrop-filter:blur(10px)}
+.bt4p-day-nav-wrap{position:sticky;top:var(--bt-header-height,68px);z-index:950;margin:0 0 22px;background:rgba(255,255,255,.97);border-bottom:1px solid #e8edf0;box-shadow:0 4px 12px rgba(25,54,72,.05);backdrop-filter:blur(10px)}
 .bt4p-day-nav{display:flex;align-items:center;gap:8px;min-height:53px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .bt4p-day-nav::-webkit-scrollbar,.bt4p-subnav::-webkit-scrollbar{display:none}
 .bt4p-day-nav a{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:78px;height:36px;padding:0 14px;border-radius:5px;color:#657784;font-size:13px;font-weight:600}
