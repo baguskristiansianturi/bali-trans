@@ -1,57 +1,43 @@
 # GLB-002 — Master Footer
 
-**Status penerapan:** SUDAH DITERAPKAN  
-**Status persetujuan:** BELUM DICATAT DI MASTER INI  
-**Sumber markup/logika utama:** `assets/js/global-shell.js`  
-**Sumber gaya utama:** `assets/css/global-shell.css`  
-**Versi yang diperiksa:** `a8d4282293d98923ecf160f52d95fe6168dd905d`
+**Status penerapan:** AKTIF — SUMBER BERSAMA  
+**Sumber markup dan logika:** `assets/js/global-shell.js`  
+**Sumber gaya:** `assets/css/global-shell.css`
 
-## Tujuan
+## Prinsip
 
-Menyediakan footer website bersama untuk halaman yang menggunakan kerangka global.
+Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke HTML halaman, membuat variasi footer per halaman, atau menambahkan CSS override lokal untuk mengubah footer global. Perubahan struktur, label, dan tujuan tautan dilakukan pada sumber master.
 
-## Susunan Saat Ini
+## Struktur yang diterapkan
 
-1. Tautan merek footer dan penanda merek yang dibuat otomatis.
-2. Pengantar singkat Bali Trans.
-3. Tombol ajakan kontak: “Talk to our team”.
-4. Dua blok sorotan:
-   - Jelajahi Bali
-   - Transportasi privat
-5. Lima kelompok navigasi:
-   - Temukan
-   - Rencanakan perjalanan
-   - Bantuan & dukungan
-   - Tentang kami
-   - Akun Anda
-6. Catatan perencanaan yang meminta pelanggan mengonfirmasi detail perjalanan, harga, dan ketersediaan.
-7. Hak cipta dan catatan informasi pemesanan.
+1. Identitas Bali Trans, deskripsi singkat, dan tautan Tentang Kami.
+2. Navigasi **Jelajah**: Destinasi, Atraksi, Tour, Things to Do Bali, dan Blog Bali Trans.
+3. Navigasi **Layanan Pelanggan**: Bantuan, Kontak Kami, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi.
+4. Navigasi **Produk & Layanan**: Tiket Atraksi, One Day Tour, Bali Tour Package, Private Transport, dan Sewa Mobil Bali.
+5. Area media sosial.
+6. Metode pembayaran.
+7. Baris hak cipta dan penutup.
 
-## Kelompok Navigasi Saat Ini
+## Aturan rute
 
-Label dan tujuan tautan yang tepat dibuat di `assets/js/global-shell.js`. Perbarui sumber tersebut; jangan membuat salinan footer terpisah di HTML masing-masing halaman.
+- Semua tautan footer dirakit dari objek rute bersama di `assets/js/global-shell.js`.
+- Tautan **Blog Bali Trans** harus menuju katalog blog di `/blog/`, bukan rute SPA homepage.
+- Penanganan navigasi SPA hanya boleh mengambil alih tautan yang benar-benar menunjuk dokumen entry `index.html` pada origin dan path homepage yang sama.
+- Tautan ke direktori halaman mandiri seperti `/blog/` harus dibiarkan melakukan navigasi browser normal.
+- URL publik yang sudah digunakan tetap dipertahankan; jangan mengubah struktur URL hanya untuk merapikan kode.
 
-## Aturan Responsif yang Terlihat di CSS
+## Pemasangan dan pengecualian
 
-- Susunan footer bawaan: satu kolom.
-- Kelompok tautan footer: dua kolom secara bawaan.
-- Mulai lebar 768px: pengantar footer dan area tautan menjadi dua bagian; kelompok tautan menggunakan empat kolom.
-- Mulai lebar 1100px: kelompok tautan menggunakan lima kolom.
-- Baris paling bawah footer berubah dari bertumpuk menjadi horizontal mulai 768px.
-- Pada layar sempit, jarak antarbagian diperkecil.
+- Halaman yang menggunakan kerangka global memuat `assets/js/global-shell.js` dan `assets/css/global-shell.css`.
+- Skrip harus mempertahankan satu header yang sudah ada bila halaman memang menyediakannya, lalu memasang satu footer master.
+- Checkout khusus dan halaman internal tertentu dapat dikecualikan dari kerangka global sesuai `MASTER/00-SYSTEM-MAP.md`. Jangan menambahkan footer ke checkout yang sengaja dibuat fokus pada penyelesaian pemesanan tanpa memeriksa alurnya.
 
-Ini adalah aturan yang tercatat pada sumber kode saat ini, bukan bukti bahwa pemeriksaan perangkat nyata sudah selesai.
+## Pengujian regresi
 
-## Pengecualian
+`scripts/global-shell-smoke.mjs` menguji homepage, halaman Sewa Mobil yang memiliki header markup sendiri, dan artikel blog. Pengujian memastikan:
+- Tepat satu header dan satu footer master tampil.
+- Tautan Blog Bali Trans menuju katalog blog.
+- Klik tautan blog tidak tertangkap sebagai navigasi SPA homepage.
+- Tidak ada uncaught page error pada halaman yang diuji.
 
-Halaman yang sengaja tidak menggunakan kerangka global tidak menampilkan footer ini. Pengecualian checkout dicatat di `MASTER/00-SYSTEM-MAP.md`.
-
-## Dampak Perubahan
-
-Dampak tinggi. Tautan footer memengaruhi banyak kelompok halaman. Setelah perubahan, periksa semua rute footer, susunan kolom pada ponsel, tablet/desktop, dan halaman checkout yang tidak menggunakan kerangka global.
-
-## Kekurangan yang Diketahui
-
-- Susunan dan label footer saat ini dicatat sebagai fakta penerapan; jangan menganggap semua label atau kelompok sudah menjadi isi bisnis final yang disetujui.
-- Logo/ikon pembayaran belum teridentifikasi sebagai bagian yang dipastikan tersedia pada sumber footer bersama saat ini.
-- Jangan menambahkan tombol WhatsApp mengambang atau tombol ajakan global lain yang tidak diminta.
+Perubahan footer global wajib menjalankan validasi repository dan pengujian browser tersebut. Setelah deployment, periksa kembali URL publik dan hasil render pada ponsel serta desktop. Status workflow/deployment yang sukses saja bukan bukti bahwa tampilan sudah benar.
