@@ -345,6 +345,12 @@
                 });
             });
         }
+        window.addEventListener('bali-trans:currency-rate-updated', function () {
+            if (currentLanguage === 'en' && typeof applyLanguageCopy === 'function') {
+                applyLanguageCopy(document);
+            }
+        });
+
         function changeLocale(language) {
             if (!LOCALE_SETTINGS[language]) return;
             currentLanguage = language;
