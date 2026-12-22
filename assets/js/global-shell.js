@@ -38,7 +38,7 @@
       '<span id="' + option.check + '" class="bt-locale-check hidden" aria-hidden="true">✓</span>' +
     '</button>'
   ).join('');
-  const header = document.createElement('header');
+  let header = document.createElement('header');
   header.className = 'bt-site-header bt-home-site-header';
   header.innerHTML =
       '<div class="bt-shell"><div class="bt-header-row">' +
@@ -335,7 +335,12 @@
     function routeLink(event, link) {
       if (!isHomePage || typeof window.navigateTo !== 'function') return;
       const target = new URL(link.href, window.location.href);
-      if (!target.pathname.endsWith('/index.html') && !target.pathname.endsWith('/')) return;
+      const homeTarget = new URL(home, window.location.href);
+
+      // Only hand off links that point to the SPA entry document itself.
+      // A directory URL such as /blog/ must remain a normal page navigation.
+      if (target.origin !== homeTarget.origin || target.pathname !== homeTarget.pathname) return;
+
       event.preventDefault();
       const view = target.searchParams.get('page') || 'home';
       const item = target.searchParams.get('item');
