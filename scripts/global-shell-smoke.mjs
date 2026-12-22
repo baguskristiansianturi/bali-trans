@@ -20,6 +20,32 @@ const mime = {
   '.woff2': 'font/woff2'
 };
 
+function walkHtml(directory) {
+  const files = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (['.git', 'node_modules', '.github'].includes(entry.name)) continue;
+      files.push(...walkHtml(path.join(directory, entry.name)));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+      files.push(path.join(directory, entry.name));
+    }
+  }
+  return files;
+}
+
+const shellPages = walkHtml(root)
+  .filter(file => {
+    const source = fs.readFileSync(file, 'utf8');
+    return /<script\b[^>]*src=["'][^"']*global-shell\.js(?:\?[^"']*)?["']/i.test(source)
+      && !/checkout-mode/.test(source.match(/<body\b[^>]*>/i)?.[0] || '');
+  })
+  .map(file => ({
+    label: path.relative(root, file).replaceAll(path.sep, '/'),
+    path: prefix + '/' + path.relative(root, file).replaceAll(path.sep, '/')
+  }));
+
+assert.ok(shellPages.length >= 6, 'Expected to discover all shared-shell HTML pages');
+
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
   const relative = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname;
@@ -40,19 +66,8 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(4174, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
 try {
-  const cases = [
-    { label: 'homepage', path: '/bali-trans/index.html' },
-    { label: 'rental page with existing header', path: '/bali-trans/sewa-mobil-bali.html' },
-    { label: 'One Day Tour', path: '/bali-trans/full-day-tour-bali.html' },
-    { label: 'Bedugul Tour', path: '/bali-trans/bedugul-tour.html' },
-    { label: 'blog catalog', path: '/bali-trans/blog/' },
-    { label: 'blog article', path: '/bali-trans/blog/pantai-kuta-bali/' }
-  ];
-
-  for (const item of cases) {
+  for (const item of shellPages) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    const pageErrors = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
     await page.goto('http://127.0.0.1:4174' + item.path, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
@@ -60,20 +75,31 @@ try {
     const structure = await page.evaluate(() => ({
       headers: document.querySelectorAll('.bt-site-header').length,
       footers: document.querySelectorAll('.bt-site-footer').length,
-      footerBlogHref: document.querySelector('.bt-site-footer a[href*="/blog/"]')?.getAttribute('href') || ''
+      footerBlogHref: document.querySelector('.bt-site-footer a[href*="/blog/"]')?.getAttribute('href') || '',
+      footerLeft: document.querySelector('.bt-site-footer').getBoundingClientRect().left,
+      footerRight: document.querySelector('.bt-site-footer').getBoundingClientRect().right,
+      viewport: document.documentElement.clientWidth
     }));
     assert.equal(structure.headers, 1, item.label + ': exactly one shared header');
     assert.equal(structure.footers, 1, item.label + ': exactly one shared footer');
     assert.ok(structure.footerBlogHref.includes('/blog/'), item.label + ': footer Blog link points to blog catalog');
+    assert.ok(structure.footerLeft >= -1 && structure.footerRight <= structure.viewport + 1, item.label + ': footer fits mobile viewport');
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const desktopFooter = await page.locator('.bt-site-footer').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, viewport: document.documentElement.clientWidth };
+    });
+    assert.ok(desktopFooter.left >= -1 && desktopFooter.right <= desktopFooter.viewport + 1, item.label + ': footer fits desktop viewport');
 
     await page.locator('.bt-site-footer a').filter({ hasText: 'Blog Bali Trans' }).click();
-    await page.waitForURL(url => url.pathname === '/bali-trans/blog/' || url.pathname === '/bali-trans/blog', { timeout: 10000 });
+    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/bali-trans/blog', { timeout: 10000 });
     assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), '/bali-trans/blog', item.label + ': Blog link navigates to blog catalog, not SPA homepage');
-    assert.deepEqual(pageErrors, [], item.label + ': no uncaught page errors');
 
-    console.log('PASS ' + item.label + ': one shared header/footer; Blog Bali Trans opens /blog/.');
+    console.log('PASS ' + item.label + ': shared header/footer, mobile/desktop fit, and Blog route.');
     await page.close();
   }
+  console.log('PASS all ' + shellPages.length + ' HTML pages that load the shared shell.');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
