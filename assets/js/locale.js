@@ -612,6 +612,9 @@ window.BALI_TRANSLATIONS = {"Explore Bali":"Jelajahi Bali","Discover Bali tours,
     });
   }
   window.BaliTransLocale = { translate: translate, apply: apply, getLanguage: getLanguage, setLanguage: setLanguage };
+  window.addEventListener('bali-trans:currency-rate-updated', function () {
+    if (getLanguage() === 'en') apply(document, 'en');
+  });
   document.addEventListener('DOMContentLoaded', function () {
     // The SPA has its own stateful locale controller; avoid running two translators there.
     if (typeof window.changeLocale === 'function') return;
