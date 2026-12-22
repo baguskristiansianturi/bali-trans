@@ -8,6 +8,13 @@
   const brandName = siteConfig.brandName;
   const shellScript = document.querySelector('script[src*="global-shell.js"]');
   const shellScriptUrl = shellScript ? new URL(shellScript.getAttribute('src'), document.baseURI) : new URL('/assets/js/global-shell.js', window.location.origin);
+  // Reuse the same currency engine on standalone pages; the SPA loads it explicitly after data.js.
+  if (!document.querySelector('script[src*="currency-engine.js"]')) {
+    const currencyScript = document.createElement('script');
+    currencyScript.src = new URL('currency-engine.js?v=20261222-1', shellScriptUrl).href;
+    currencyScript.defer = true;
+    document.head.appendChild(currencyScript);
+  }
   const siteBase = new URL('../../', shellScriptUrl).pathname;
   const page = function (path) { return siteBase + path; };
   const home = page('index.html');
