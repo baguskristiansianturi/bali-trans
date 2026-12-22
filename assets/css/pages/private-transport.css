@@ -1179,3 +1179,7 @@
 
 /* Toyota Calya supplied image: preserve its full silhouette without cropping. */
 .bt-vehicle-photo--calya img{object-fit:contain!important;background:#f3f6f8}
+
+/* Supplied Calya photo replaces the placeholder and stays fully visible. */
+.bt-vehicle-photo--calya .bt-vehicle-image-placeholder{display:none!important}
+.bt-vehicle-photo--calya img{object-fit:contain!important;background:#f3f6f8}

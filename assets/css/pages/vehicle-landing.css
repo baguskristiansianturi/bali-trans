@@ -255,3 +255,6 @@ body.bt-rental-page-shell .bt-home-site-header{
 .bt-v-date-time-grid .bt-v-end-date-field input:focus + .bt-v-date-placeholder{display:none}
 .bt-v-date-time-grid .bt-v-time-label{flex:none;color:#496174;font:600 9px Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
 @media(max-width:760px){.bt-v-date-time-grid .bt-v-date-placeholder{left:26px;font-size:9px}.bt-v-date-time-grid .bt-v-time-label{font-size:8px}}
+
+/* Show the complete transparent Calya cutout in the lead gallery image. */
+.bt-v-gallery .bt-v-photo-main img{object-fit:contain;background:#f3f6f8}
