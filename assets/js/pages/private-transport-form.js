@@ -3,7 +3,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const fleet=[
-{id:'calya',name:'Toyota Calya',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:650000,discountPrice:625000,image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/2022_Toyota_Calya_1.2_G_%28facelift%29.jpg/960px-2022_Toyota_Calya_1.2_G_%28facelift%29.jpg',available:true},
+{id:'calya',name:'Toyota Calya',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:650000,discountPrice:625000,image:'./assets/images/toyota-calya.webp',available:true},
 {id:'avanza',name:'Toyota Avanza',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:700000,discountPrice:650000,image:'',available:true},
 {id:'ertiga',name:'Suzuki Ertiga',make:'Suzuki',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:700000,image:'',available:false},
 {id:'rush',name:'Toyota Rush',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:750000,image:'',available:true},
