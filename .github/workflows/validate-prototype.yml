@@ -116,6 +116,10 @@ jobs:
         shell: bash
         run: node scripts/package-page-smoke.mjs
 
+      - name: Prevent outbound links to third-party websites
+        shell: bash
+        run: node scripts/no-external-links.mjs
+
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
         run: |
