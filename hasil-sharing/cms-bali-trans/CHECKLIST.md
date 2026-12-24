@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, canonical draft catalogue API, dan registry struktur dashboard 15 workspace deployed. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, canonical draft catalogue API, registry 15 workspace, serta reservation API slice sedang divalidasi CI. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
@@ -28,7 +28,7 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 - [ ] Implementasikan dual-write/synchronization yang aman untuk legacy package update/publish/archive selama masa transisi, atau hentikan legacy write setelah canonical API siap. Hindari data ganda/tidak sinkron.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle; jangan buat editor/record duplikat.
 - [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
-- [ ] Implementasikan booking lifecycle, channel attribution, booking items, status history, price snapshots, customer relationship dan idempotent create.
+- [~] Reservation API vertical slice: list/filter, create inquiry dari published product + active rate (harga dihitung server), customer linkage/create, booking item + price snapshot, status history/audit, lifecycle transition, idempotency key + payload fingerprint, pagination. Migration 005 dan PostgreSQL integration test ditambahkan; menunggu CI PASS dan deployment/verifikasi live. Belum mencakup multi-item/cart, availability hold/allocation, quotation/invoice, promo calculation, dan booking publik lintas kanal.
 - [ ] Implementasikan availability service; inquiry tidak memblok unit; held/confirmed allocation anti-overlap; tour sellability tidak bergantung pada rental fleet.
 - [ ] Implementasikan operasional: jadwal, manifest, assignment kendaraan/driver/guide/vendor, task, service status dan maintenance.
 - [ ] Implementasikan supplier/vendor profile, contact, contract/document reference, payable source dan supplier cost per service.
