@@ -4,8 +4,8 @@
 
 - API: [https://bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app)
 - Admin CMS: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/)
-- Deployment aktif: `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` — SUCCESS, Singapore.
-- Commit aplikasi yang terdeploy: `81c73b1ad0ebbc994c2000da60f6a950e93feb5b`. Dokumen proyek (`README.md`, `CHECKLIST.md`, `PROGRESS-LOG.md`) sudah diperbarui dengan status dan bukti terbaru.
+- Deployment aktif: `cfa1f543-ddb8-4086-a101-693afe956809` — SUCCESS, Singapore.
+- Commit aplikasi yang terdeploy: `79218ba3c2d0110445fba22b478abb34c3125831`. Dokumen proyek (`README.md`, `CHECKLIST.md`, `PROGRESS-LOG.md`) sudah diperbarui dengan status dan bukti terbaru.
 - Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 4 migrations, 52 public application tables, 1 active admin, 1 Bedugul draft; new business foundation records (customers/vendors/invoices/payments) remain empty.
 - Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, `/admin/config.js` mengaktifkan API mode, endpoint admin tanpa sesi 401, endpoint publik hanya menampilkan paket published.
 - Penyebab build sebelumnya: repository tidak memiliki `backend/go.sum`; Dockerfile mengunduh hanya dari `go.mod`. Dockerfile sekarang menjalankan `go mod tidy` sebelum kompilasi sehingga checksum modul tersedia.
@@ -252,3 +252,10 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Neon live schema verified read-only: migration ledger 4; 52 public tables; customers=0, vendors=0, invoices=0, payments=0. Migration created structure only and no business fixtures.
 - Important scope: migration 004 is a schema foundation, not completed CRUD/services. Domain APIs, OpenAPI, pricing engine, booking lifecycle, accounting posting/reconciliation, media storage, workers, CRM automation and reports remain to be implemented and tested backend-first. Frontend has not been redesigned.
 - Railway/Neon remain Free transition infrastructure, not production-qualified. Backup off-server, restore drill, media object storage, worker/scheduler and Hostinger VPS qualification remain open. No paid resources were provisioned.
+
+## CRM customer API — first backend domain slice
+
+- PR #58 merged as `79218ba3c2d0110445fba22b478abb34c3125831`; CI `51640790538` SUCCESS (PostgreSQL integration lifecycle test, race, vet, build, Docker image).
+- Admin API implemented: GET/POST `/api/v1/admin/customers`, GET/PUT `/api/v1/admin/customers/{id}`. Requires existing admin session + CSRF for mutations, strict input validation, bounded pagination/search, transactional audit event.
+- OpenAPI baseline: `backend/openapi.yaml`. Live Railway deploy `cfa1f543-ddb8-4086-a101-693afe956809` SUCCESS; verifier `48890a61-2423-4436-9f65-11759be17d66` VERIFIED: unauthenticated GET customer route returns 401, confirming route exists and is protected. Actual CRUD lifecycle was proven by PostgreSQL integration CI, not by a live production customer fixture.
+- CRM is not complete: consent management, leads, follow-up, conversation timeline, customer merge/deduplication and CRM reports remain pending. No customer fixture was inserted in Neon.
