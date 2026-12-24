@@ -303,3 +303,22 @@ Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kos
 
 - [x] Naikkan versi cache service worker Admin Workspace ke `bali-trans-admin-shell-v3` agar browser HP tidak terus memakai `admin.js` lama setelah pembaruan.
 - [ ] Validasi ulang pada workflow yang berjalan untuk commit `ed65430abd98a56fbc83037b4ad2fe1c93427e3a`; deployment final harus memakai commit ini atau commit sesudahnya.
+
+
+### Hasil verifikasi akhir alur edit Bedugul — 24 Desember 2026
+
+- [x] Browser regression test Admin Workspace lulus pada validation run `51559890771`: Bedugul muncul satu kali pada browser bersih, seluruh field inti dimuat, nama/ringkasan/harga/termasuk diedit, disimpan, dibaca kembali dari localStorage, tetap ada setelah refresh, dapat dibuka ulang, dan backup JSON berhasil diunduh.
+- [x] Bentuk data `prices[].included` dan `prices[].excluded` tetap berupa array setelah diedit; multiline input dipisah per baris.
+- [x] Uji lebar Admin Workspace 360px, 390px, dan 430px lulus pada Chromium mobile.
+- [x] Shared shell/footer regression lulus dan JavaScript syntax + route/content references lulus.
+- [x] GitHub Pages deployment run `51559890783` berstatus **success** untuk commit `baafb8bb470f052989a4c3f16f321482fd9c7f57`.
+- [!] Validation workflow keseluruhan tetap berstatus failure pada pemeriksaan HTML/CSS global, bukan pada test Admin Workspace. Temuan yang tersisa meliputi noindex/sitemap preview policy, inline style/script di beberapa halaman, serta inline style yang dihasilkan `assets/js/views/detail.js`; perlu backlog terpisah dan jangan mengubah desain Bedugul untuk mengejar pemeriksaan tersebut.
+- [!] SEO Monitor pada run `51559890715` juga masih gagal pada audit site-wide; bukan bagian dari pengujian edit paket admin.
+- [ ] Uji visual manual pada perangkat Android Mas Bagus masih menunggu hasil penggunaan langsung.
+
+**Link verifikasi:**
+- Deployment: https://github.com/baguskristiansianturi/bali-trans/actions/runs/51559890783
+- Validation: https://github.com/baguskristiansianturi/bali-trans/actions/runs/51559890771
+- Admin Workspace: https://baguskristiansianturi.github.io/bali-trans/admin/
+
+**Status yang boleh diklaim:** Mas Bagus sudah dapat mencoba edit paket Bedugul pada Admin Workspace statis; penyimpanan teruji di browser yang sama. Ini belum CMS backend, belum sinkron antarperangkat, dan belum memublikasikan perubahan ke halaman paket publik.
