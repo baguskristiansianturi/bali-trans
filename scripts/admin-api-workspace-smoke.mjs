@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,loggedIn=false,requests=[];
+  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -23,6 +23,11 @@ try{
    if(path==='/api/v1/admin/packages')return json(200,[]);
    if(path==='/api/v1/admin/bookings'&&method==='GET')return json(200,{items:bookings,total:bookings.length,limit:100,offset:0});
    if(path==='/api/v1/admin/bookings'&&method==='POST'){const body=req.postDataJSON();createdBooking={id:'booking-ci-1',booking_code:'BT-CI-001',status:'inquiry',customer_name:body.customer_name,total_amount:'375000.00',currency:'IDR',source_channel:body.source_channel,created_at:new Date().toISOString()};bookings=[createdBooking];return json(201,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]})}
+   if(path==='/api/v1/admin/bookings/booking-ci-1'&&method==='GET')return json(200,{booking:createdBooking,items:[{id:'item-ci-1',product_id:'product-ci-1',product_name:'CI Bedugul Tour',product_type:'car_rental',rate_label:'Per vehicle',line_total:'375000.00',currency:'IDR',starts_at:'2027-01-05T08:00:00Z',ends_at:'2027-01-05T16:00:00Z',passenger_count:3}],status_history:[{id:1,new_status:createdBooking.status,created_at:new Date().toISOString()}],allocations:allocated?[{id:'allocation-ci-1',booking_item_id:'item-ci-1',fleet_unit_id:'unit-ci-1',unit_code:'CI-UNIT-001',license_plate:'',status:allocationStatus,hold_expires_at:allocationStatus==='held'?new Date(Date.now()+1800000).toISOString():''}]:[]});
+   if(path==='/api/v1/admin/bookings/booking-ci-1/status'&&method==='POST'){createdBooking.status=req.postDataJSON().status;return json(200,{id:'booking-ci-1',status:createdBooking.status})}
+   if(path==='/api/v1/admin/availability'&&method==='GET')return json(200,{status:allocated?'unavailable':'available',inventory_required:true,options:[{model_id:'model-ci-1',model_name:'Toyota CI Avanza',minimum_units:1,status:allocated?'unavailable':'available',available_units:allocated?[]:[{id:'unit-ci-1',unit_code:'CI-UNIT-001',license_plate:'',passenger_capacity:6,ownership_type:'owned'}],partner_units:[]}]});
+   if(path==='/api/v1/admin/bookings/booking-ci-1/allocate'&&method==='POST'){allocated=true;allocationStatus='held';return json(201,{booking_id:'booking-ci-1',status:'held',allocations:[{id:'allocation-ci-1',status:'held'}]})}
+   if(path==='/api/v1/admin/bookings/booking-ci-1/allocations/allocation-ci-1/release'&&method==='POST'){allocated=true;allocationStatus='released';return json(200,{allocation_id:'allocation-ci-1',status:'released'})}
    if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'}],total:1,limit:100,offset:0});
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
    if(path==='/api/v1/admin/pricing/quote')return json(200,{pricing:{unit_price:'125000.00',quantity:'3.000',subtotal:'375000.00',discount:'37500.00',total:'337500.00',currency:'IDR',promotion_code:'CI10'},tax_note:'Tax not configured'});
@@ -68,6 +73,21 @@ try{
   await page.locator('#fleetUnitForm [name=license_plate]').fill('');
   await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'));
+  await page.locator('.side-link[data-view="bookings"]').click();
+  await page.locator('[data-booking-detail="booking-ci-1"]').click();
+  await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
+  await page.locator('#bookingStatusApply').click();
+  await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('Menunggu konfirmasi'));
+  await page.locator('#bookingNextStatus').selectOption('pending_payment');
+  await page.locator('#bookingStatusApply').click();
+  await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('Menunggu pembayaran'));
+  await page.locator('[data-check-availability]').click();
+  await page.locator('[data-allocation-unit]').waitFor();
+  await page.locator('[data-allocation-unit]').check();
+  await page.locator('[data-allocate-item]').click();
+  await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('CI-UNIT-001'));
+  await page.locator('[data-release-allocation]').click();
+  await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('released'));
   await page.locator('.side-link[data-view="pricing"]').click();
   await page.waitForFunction(()=>document.querySelector('#promotionProduct')?.options.length>1);
   await page.locator('#promotionForm [name=name]').fill('CI Campaign');
@@ -85,7 +105,7 @@ try{
   if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
   if(!result.bookingVisible||!result.fleetVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
-  console.log('PASS API-mode booking, fleet and pricing workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
+  console.log('PASS API-mode booking, fleet and pricing workspaces with allocation at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
   await page.close();
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
