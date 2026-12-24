@@ -887,3 +887,15 @@ Status verifikasi:
 - Railway deployment `c19c8587-b5e1-45fc-bba2-d87ed836cc56` SUCCESS.
 - Verifier `9439cc59-1256-4a11-bff2-9e0060d65083` VERIFIED: script memeriksa asset JS admin live, form pelanggan/prospek, endpoint customers/leads, pengaturan password, dan Pusat Kendali.
 - CRM UI belum mencakup update customer/lead, follow-up, consent, merge/deduplication, dan timeline; status tetap in-progress.
+
+### Booking, pricing, fleet availability dan admin workspace — 26 Desember 2026
+
+- Admin CMS produksi tidak lagi memuat runtime admin.js berbasis localStorage; workspace API-authenticated Booking/Fleet dan Pricing/Promosi dimuat dari admin/workspaces.js dan admin/pricing-workspace.js.
+- Booking UI menampilkan detail dan riwayat status, membuat inquiry dari rate aktif, preview harga server, status lifecycle, dan detail alokasi armada. UI menyediakan pemeriksaan ketersediaan, pilihan unit, alokasi, dan pelepasan hold.
+- Pricing backend: quote server authoritative untuk per_vehicle/per_trip/per_package/per_person/per_day; promo percentage/fixed_amount/override_price; target produk/rate; validitas tanggal; currency match; usage limit; snapshot booking; kuota dikonsumsi dalam transaksi yang sama dan tidak dihitung ulang saat idempotent replay. Hanya satu kode promo per booking; tax belum dikonfigurasi.
+- Fleet availability: kompatibilitas produk-model, kapasitas penumpang, unit owned vs partner, blokir maintenance, overlap booking/hold, expired hold cleanup, row locks, exclusion constraints, minimum unit count, release hold, dan auto-release pada cancellation/completion. Partner inventory memerlukan konfirmasi manual.
+- PostgreSQL integration test menutup alur: quote diskon dan kuota promo; availability -> hold -> unavailable -> release -> available; confirmed allocation -> booking cancellation -> allocation released.
+- Browser smoke API-mode menutup: login, create booking, price quote, create fleet model/unit, booking status transitions, availability check, allocation hold/release, promotion create, mobile overflow. Source validation #4440 (51663263033) SUCCESS; Bedugul 360/390/430 dan One Day Tour 390 lulus.
+- Backend CI #137 (51662026211) SUCCESS; Railway deployment c8061007-1ede-4dc2-9738-eb1512ac13e3 SUCCESS commit d1e30dc1be078e2c1417daf86ce87d51f484394c; GitHub Pages run #4328 (51663263059) SUCCESS. Railway verifier 30739bda-5ee4-4fe2-ac22-331da6a6c078 VERIFIED.
+- Price consistency audit: public Bedugul legacy payload sudah menampilkan Paket Reguler Rp690.000/mobil, sedangkan canonical pricing_rates sebelumnya Rp700.000. Canonical rate diselaraskan ke Rp690.000 tanpa mengubah harga yang telah dipublikasikan; audit event align_rate_to_published_price mencatat nilai lama dan baru. All Inclusive tetap Rp490.000/orang.
+- Status ERP: booking, fleet, pricing dan availability menjadi slice live; finance/accounting, invoice/payment, driver/dispatch, HR, partner/reseller, full CRM/member, communication automation, BI, system security/backup, checkout/wishlist/cart tetap belum lengkap. Jangan menyebut ERP perusahaan besar sudah selesai.
