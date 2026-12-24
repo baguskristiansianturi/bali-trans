@@ -65,6 +65,7 @@ type bookingItemRecord struct {
  ID string `json:"id"`
  ProductID string `json:"product_id"`
  ProductName string `json:"product_name"`
+ ProductType string `json:"product_type"`
  RateID string `json:"rate_id"`
  RateLabel string `json:"rate_label"`
  RateUnit string `json:"rate_unit"`
@@ -172,15 +173,19 @@ func readBooking(ctx context.Context,a *app,id string)(map[string]any,error){
  var x bookingRecord
  err:=a.db.QueryRow(ctx,`SELECT b.id::text,b.booking_code,b.status,COALESCE(b.customer_id::text,''),COALESCE(NULLIF(b.customer_name,''),c.full_name,''),COALESCE(NULLIF(b.customer_email,''),c.email,''),COALESCE(NULLIF(b.customer_phone,''),c.phone,''),b.source_channel,b.currency::text,b.subtotal_amount::text,b.discount_amount::text,b.tax_amount::text,b.total_amount::text,b.created_at::text,b.updated_at::text FROM bookings b LEFT JOIN customers c ON c.id=b.customer_id WHERE b.id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
  if err!=nil{return nil,err}
- rows,err:=a.db.Query(ctx,`SELECT bi.id::text,p.id::text,p.name,COALESCE(bi.price_snapshot->>'rate_id',''),COALESCE(bi.price_snapshot->>'rate_label',''),COALESCE(bi.price_snapshot->>'rate_unit',''),bi.starts_at::text,bi.ends_at::text,bi.passenger_count,bi.quantity::text,bi.unit_price::text,bi.line_total::text,bi.currency::text FROM booking_items bi JOIN catalog_products p ON p.id=bi.product_id WHERE bi.booking_id=$1 ORDER BY bi.created_at,bi.id`,id)
+ rows,err:=a.db.Query(ctx,`SELECT bi.id::text,p.id::text,p.name,p.product_type,COALESCE(bi.price_snapshot->>'rate_id',''),COALESCE(bi.price_snapshot->>'rate_label',''),COALESCE(bi.price_snapshot->>'rate_unit',''),bi.starts_at::text,bi.ends_at::text,bi.passenger_count,bi.quantity::text,bi.unit_price::text,bi.line_total::text,bi.currency::text FROM booking_items bi JOIN catalog_products p ON p.id=bi.product_id WHERE bi.booking_id=$1 ORDER BY bi.created_at,bi.id`,id)
  if err!=nil{return nil,err};defer rows.Close();items:=[]bookingItemRecord{}
- for rows.Next(){var it bookingItemRecord;if err:=rows.Scan(&it.ID,&it.ProductID,&it.ProductName,&it.RateID,&it.RateLabel,&it.RateUnit,&it.StartsAt,&it.EndsAt,&it.PassengerCount,&it.Quantity,&it.UnitPrice,&it.LineTotal,&it.Currency);err!=nil{return nil,err};items=append(items,it)}
+ for rows.Next(){var it bookingItemRecord;if err:=rows.Scan(&it.ID,&it.ProductID,&it.ProductName,&it.ProductType,&it.RateID,&it.RateLabel,&it.RateUnit,&it.StartsAt,&it.EndsAt,&it.PassengerCount,&it.Quantity,&it.UnitPrice,&it.LineTotal,&it.Currency);err!=nil{return nil,err};items=append(items,it)}
  if rows.Err()!=nil{return nil,rows.Err()}
  historyRows,hErr:=a.db.Query(ctx,"SELECT id,COALESCE(previous_status,''),new_status,COALESCE(reason,''),created_at::text FROM booking_status_history WHERE booking_id=$1 ORDER BY created_at,id",id)
  if hErr!=nil{return nil,hErr};defer historyRows.Close();history:=[]bookingHistoryRecord{}
  for historyRows.Next(){var h bookingHistoryRecord;if err:=historyRows.Scan(&h.ID,&h.PreviousStatus,&h.NewStatus,&h.Reason,&h.CreatedAt);err!=nil{return nil,err};history=append(history,h)}
  if historyRows.Err()!=nil{return nil,historyRows.Err()}
- return map[string]any{"booking":x,"items":items,"status_history":history},nil
+ allocRows,aErr:=a.db.Query(ctx,`SELECT a.id::text,a.booking_item_id::text,a.fleet_unit_id::text,u.unit_code,COALESCE(u.license_plate,''),m.make,m.model,a.starts_at::text,a.ends_at::text,a.status,COALESCE(a.hold_expires_at::text,'') FROM booking_vehicle_allocations a JOIN booking_items bi ON bi.id=a.booking_item_id JOIN fleet_units u ON u.id=a.fleet_unit_id JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id WHERE bi.booking_id=$1 ORDER BY a.created_at,a.id`,id)
+ if aErr!=nil{return nil,aErr};defer allocRows.Close();allocations:=[]map[string]any{}
+ for allocRows.Next(){var aid,itemID,unitID,code,plate,make,model,from,to,status,expires string;if err:=allocRows.Scan(&aid,&itemID,&unitID,&code,&plate,&make,&model,&from,&to,&status,&expires);err!=nil{return nil,err};allocations=append(allocations,map[string]any{"id":aid,"booking_item_id":itemID,"fleet_unit_id":unitID,"unit_code":code,"license_plate":plate,"vehicle_name":strings.TrimSpace(make+" "+model),"starts_at":from,"ends_at":to,"status":status,"hold_expires_at":expires})}
+ if allocRows.Err()!=nil{return nil,allocRows.Err()}
+ return map[string]any{"booking":x,"items":items,"status_history":history,"allocations":allocations},nil
 }
 func readBookingTx(ctx context.Context,tx pgx.Tx,id string)(map[string]any,error){
  var x bookingRecord
