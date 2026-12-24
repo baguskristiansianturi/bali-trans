@@ -53,11 +53,12 @@ try{
    return json(404,{error:'Unmocked '+method+' '+path});
   });
   await page.goto('http://127.0.0.1:4175/admin/',{waitUntil:'domcontentloaded'});
+  const openView=async name=>{await page.locator('.menu-toggle').click();await page.locator('.side-link[data-view="'+name+'"]').click()};
   await page.locator('#apiLoginForm').waitFor();
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
-  await page.locator('.side-link[data-view="bookings"]').click();
+  await openView('bookings');
   await page.waitForFunction(()=>document.querySelector('#bookingProduct')?.options.length>1);
   await page.locator('#bookingNew').click();
   await page.locator('#bookingCreateForm [name=customer_name]').fill('CI Test Customer');
@@ -72,7 +73,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#bookingQuoteResult')?.textContent.includes('337.500'));
   await page.locator('#bookingCreateForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#bookingList')?.textContent.includes('BT-CI-001')).catch(async error=>{const state=await page.evaluate(()=>({locked:document.body.classList.contains('api-locked'),toast:document.querySelector('#toast')?.textContent,form:document.querySelector('#bookingCreateForm')?.innerText,list:document.querySelector('#bookingList')?.innerText,errors:window.__ciErrors||[]}));throw new Error('Booking UI did not update: '+JSON.stringify(state)+'; requests='+JSON.stringify(requests)+'; '+error.message)});
-  await page.locator('.side-link[data-view="fleet"]').click();
+  await openView('fleet');
   await page.locator('#fleetModelForm [name=make]').fill('Toyota');
   await page.locator('#fleetModelForm [name=model]').fill('CI Avanza');
   await page.locator('#fleetModelForm [name=status]').selectOption('active');
@@ -83,6 +84,22 @@ try{
   await page.locator('#fleetUnitForm [name=license_plate]').fill('');
   await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'));
+  await openView('catalog');
+  await page.locator('#catalogProductForm').waitFor();
+  await page.locator('#catalogType').selectOption('activity');
+  await page.locator('#catalogCategory').selectOption('category-watersport');
+  await page.locator('#catalogName').fill('CI Banana Boat');
+  await page.locator('#catalogSlug').fill('ci-banana-boat');
+  await page.locator('#catalogProductForm [name=cost_amount]').fill('80000');
+  await page.locator('#catalogProductForm [name=operational_cost_amount]').fill('5000');
+  await page.locator('#catalogProductForm [name=amount]').fill('100000');
+  await page.locator('#catalogProductForm [name=compare_at_amount]').fill('120000');
+  await page.locator('#catalogProductForm button[data-publish="true"]').click();
+  await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
+  const catalogRequest=requests.find(x=>x.path==='/api/v1/admin/catalog/products'&&x.method==='POST');
+  const rateRequest=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&x.method==='POST');
+  if(!catalogRequest||!rateRequest||!JSON.parse(rateRequest.body).operational_cost_amount)throw new Error('Catalogue cost/rate fields were not submitted');
+
   await page.locator('.side-link[data-view="bookings"]').click();
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
