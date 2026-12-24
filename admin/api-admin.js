@@ -1,0 +1,84 @@
+(()=>{'use strict';
+if(location.hostname.endsWith('github.io'))return;
+window.BALI_TRANS_API_MODE=true;
+const $=id=>document.getElementById(id);
+let items=[],busy=false;
+const api=async(path,options={})=>{
+ const method=(options.method||'GET').toUpperCase();
+ const headers=new Headers(options.headers||{});
+ if(options.body&&!(options.body instanceof FormData))headers.set('Content-Type','application/json');
+ if(!['GET','HEAD','OPTIONS'].includes(method)){
+  const csrf=document.cookie.split('; ').find(x=>x.startsWith('bt_admin_csrf='))?.split('=').slice(1).join('=');
+  if(csrf)headers.set('X-CSRF-Token',decodeURIComponent(csrf));
+ }
+ const response=await fetch('/api/v1'+path,{...options,method,headers,credentials:'same-origin'});
+ if(response.status===204)return null;
+ const type=response.headers.get('content-type')||'';
+ const body=type.includes('application/json')?await response.json():null;
+ if(!response.ok){const error=new Error(body?.error||'Permintaan gagal.');error.status=response.status;throw error}
+ return body;
+};
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const notify=message=>{const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)};
+const money=value=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(value||0));
+const gate=document.createElement('section');
+gate.id='apiAuthGate';gate.className='api-auth-gate';
+gate.innerHTML='<form id="apiLoginForm" class="api-login-card"><div class="api-login-mark">BT</div><p class="eyebrow">BALI TRANS · ADMIN</p><h1>Masuk ke CMS</h1><p class="muted">Gunakan akun admin untuk mengelola data yang tersimpan di server.</p><label>Username<input id="apiUsername" name="username" autocomplete="username" required></label><label>Password<input id="apiPassword" name="password" type="password" autocomplete="current-password" required></label><p id="apiLoginError" class="api-login-error" role="alert"></p><button class="button button-primary" type="submit">Masuk</button></form>';
+document.body.prepend(gate);
+document.body.classList.add('api-locked');
+const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false};
+const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true};
+const view=name=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('hidden',el.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===name));if(name==='overview')renderRecent();if(name==='packages')renderPackages()};
+const lines=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+const repeatRow=(kind,data={})=>{
+ const box=document.createElement('div');box.className='repeat-row';
+ if(kind==='price')box.innerHTML='<label>Nama pilihan<input data-k="label" value="'+escapeHTML(data.label||'')+'"></label><label>Harga (Rp)<input data-k="amount" type="number" min="0" inputmode="numeric" value="'+escapeHTML(data.amount||'')+'"></label><label>Satuan<input data-k="unit" value="'+escapeHTML(data.unit||'')+'"></label><label class="wide">Termasuk<textarea data-k="included" rows="3">'+escapeHTML(Array.isArray(data.included)?data.included.join('\n'):data.included||'')+'</textarea></label><label class="wide">Tidak termasuk<textarea data-k="excluded" rows="3">'+escapeHTML(Array.isArray(data.excluded)?data.excluded.join('\n'):data.excluded||'')+'</textarea></label><button type="button" class="remove-row">Hapus</button>';
+ else box.innerHTML='<label>Waktu perkiraan<input data-k="time" value="'+escapeHTML(data.time||'')+'"></label><label>Durasi (opsional)<input data-k="duration" value="'+escapeHTML(data.duration||'')+'"></label><label class="wide">Lokasi / aktivitas<input data-k="title" value="'+escapeHTML(data.title||'')+'"></label><label class="wide">Catatan<textarea data-k="note" rows="2">'+escapeHTML(data.note||'')+'</textarea></label><button type="button" class="remove-row">Hapus lokasi</button>';
+ box.querySelector('.remove-row').addEventListener('click',()=>box.remove());return box;
+};
+const getRows=(id,kind)=>[...$(id).children].map(row=>{
+ const value=Object.fromEntries([...row.querySelectorAll('[data-k]')].map(el=>[el.dataset.k,el.value.trim()]));
+ if(kind==='price'){value.included=String(value.included||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);value.excluded=String(value.excluded||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+ return value;
+}).filter(x=>Object.values(x).some(v=>Array.isArray(v)?v.length>0:Boolean(v)));
+const fillRows=(id,kind,data)=>{$(id).innerHTML='';(data?.length?data:[{}]).forEach(x=>$(id).append(repeatRow(kind,x)))};
+const clearForm=()=>{$('packageForm').reset();$('packageId').value='';$('editorTitle').textContent='Tambah paket wisata';$('slug').dataset.manual='';fillRows('priceRows','price',[{label:'Paket reguler',unit:'per mobil'}]);fillRows('itineraryRows','stop',[{}]);$('imagePreview').classList.add('hidden');$('saveStatus').textContent='Belum disimpan'};
+const edit=id=>{
+ const p=items.find(x=>x.id===id);if(!p)return;clearForm();$('packageId').value=p.id;$('editorTitle').textContent='Edit paket wisata';
+ for(const k of ['name','slug','template','category','duration','summary','description','imageUrl','imageAlt','seoTitle','seoDescription'])$(k).value=p[k]||'';
+ for(const k of ['included','excluded','features'])$(k).value=Array.isArray(p[k])?p[k].join('\n'):(p[k]||'');
+ $('faqs').value=Array.isArray(p.faqs)?p.faqs.map(x=>x.question+' | '+x.answer).join('\n'):(p.faqs||'');
+ $('slug').dataset.manual='1';fillRows('priceRows','price',p.prices);fillRows('itineraryRows','stop',p.itinerary);previewImage();view('editor');window.scrollTo(0,0);
+};
+const collect=()=>({id:$('packageId').value||'',name:$('name').value.trim(),slug:$('slug').value.trim(),template:$('template').value,category:$('category').value,duration:$('duration').value.trim(),summary:$('summary').value.trim(),description:$('description').value.trim(),imageUrl:$('imageUrl').value.trim(),imageAlt:$('imageAlt').value.trim(),prices:getRows('priceRows','price'),itinerary:getRows('itineraryRows','stop'),included:lines('included'),excluded:lines('excluded'),features:lines('features'),faqs:lines('faqs').map(x=>{const a=x.split('|');return {question:a[0].trim(),answer:(a.slice(1).join('|')||'').trim()}}),seoTitle:$('seoTitle').value.trim(),seoDescription:$('seoDescription').value.trim(),status:'draft',updatedAt:new Date().toISOString()});
+const valid=p=>!p.name||!p.slug?'Nama paket dan slug wajib diisi.':!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)?'Format slug belum benar.':items.some(x=>x.slug===p.slug&&x.id!==p.id)?'Slug sudah dipakai paket lain.':!p.prices.length?'Tambahkan minimal satu pilihan harga.':'';
+const card=p=>'<article class="package-item"><div class="package-thumb" '+(p.imageUrl?'style="background-image:url(\''+escapeHTML(p.imageUrl).replace(/'/g,'%27')+'\');background-size:cover;background-position:center"':'')+'></div><div class="package-info"><b>'+escapeHTML(p.name)+'</b><p>'+escapeHTML(p.category)+' · '+escapeHTML(p.duration||'Durasi belum diisi')+'</p><span class="status">'+escapeHTML(p.status||'draft')+'</span></div><div class="package-actions"><button class="mini-button" data-edit="'+escapeHTML(p.id)+'">Edit</button><button class="mini-button" data-delete="'+escapeHTML(p.id)+'">Arsipkan</button></div></article>';
+const renderList=(target,data)=>{$(target).innerHTML=data.length?data.map(card).join(''):'<div class="empty">Belum ada paket tersimpan di database.</div>'};
+const renderPackages=()=>{const q=($('searchPackages').value||'').toLowerCase();const status=$('filterStatus')?.value||'all';renderList('packageList',items.filter(p=>(p.name+' '+p.category+' '+p.slug).toLowerCase().includes(q)&&(status==='all'||p.status===status)))};
+const renderRecent=()=>renderList('recentList',items.slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,4));
+const renderStats=()=>{$('statTotal').textContent=items.length;$('statDraft').textContent=items.filter(p=>p.status!=='published').length;$('statPhotos').textContent=items.filter(p=>p.imageUrl).length};
+const load=async()=>{items=await api('/admin/packages');renderStats();renderRecent();renderPackages()};
+const previewImage=()=>{const url=$('imageUrl').value.trim(),box=$('imagePreview');if(!url){box.classList.add('hidden');box.innerHTML='';return}box.classList.remove('hidden');box.innerHTML='<img alt="Pratinjau foto paket" src="'+escapeHTML(url)+'" onerror="this.hidden=true">'};
+const exportData=()=>{const blob=new Blob([JSON.stringify({format:'bali-trans-cms-backup',version:1,exportedAt:new Date().toISOString(),packages:items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bali-trans-cms-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup database diunduh.')};
+const save=async event=>{event.preventDefault();if(busy)return;const p=collect(),error=valid(p);if(error){notify(error);return}busy=true;try{if(p.id){await api('/admin/packages/'+encodeURIComponent(p.id),{method:'PUT',body:JSON.stringify(p)})}else{const created=await api('/admin/packages',{method:'POST',body:JSON.stringify(p)});p.id=created.id}$('saveStatus').textContent='Tersimpan di database server';await load();notify('Paket berhasil disimpan ke database.');view('packages')}catch(e){notify(e.message||'Gagal menyimpan paket.')}finally{busy=false}};
+$('apiLoginForm').addEventListener('submit',async event=>{event.preventDefault();const error=$('apiLoginError');error.textContent='';const button=event.submitter;button.disabled=true;try{await api('/admin/login',{method:'POST',body:JSON.stringify({username:$('apiUsername').value.trim(),password:$('apiPassword').value})});$('apiPassword').value='';showApp();await load()}catch(e){error.textContent=e.message||'Login gagal.'}finally{button.disabled=false}});
+const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}items=[];showGate()});document.querySelector('.top-actions')?.append(logout);
+document.addEventListener('click',async event=>{
+ const v=event.target.closest('[data-view]');if(v){if(v.dataset.view==='editor')clearForm();view(v.dataset.view);return}
+ const n=event.target.closest('[data-action="new"]');if(n){clearForm();view('editor');window.scrollTo(0,0);return}
+ const ed=event.target.closest('[data-edit]');if(ed){edit(ed.dataset.edit);return}
+ const del=event.target.closest('[data-delete]');if(del&&confirm('Arsipkan paket ini? Data tidak dihapus permanen.')){try{await api('/admin/packages/'+encodeURIComponent(del.dataset.delete),{method:'DELETE'});await load();notify('Paket diarsipkan.')}catch(e){notify(e.message)}}
+});
+$('packageForm').addEventListener('submit',save);
+$('addPrice').addEventListener('click',()=>$('priceRows').append(repeatRow('price')));
+$('addStop').addEventListener('click',()=>$('itineraryRows').append(repeatRow('stop')));
+$('name').addEventListener('input',()=>{if(!$('slug').dataset.manual)$('slug').value=$('name').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')});
+$('slug').addEventListener('input',()=>{$('slug').dataset.manual='1';$('slug').value=$('slug').value.toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-')});
+$('imageUrl').addEventListener('change',previewImage);
+$('searchPackages').addEventListener('input',renderPackages);
+$('filterStatus')?.addEventListener('change',renderPackages);
+['exportTop','exportSide','quickBackup'].forEach(id=>$(id)?.addEventListener('click',exportData));
+$('importButton')?.setAttribute('disabled','disabled');
+$('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah mekanisme migrasi tervalidasi');
+(async()=>{try{await api('/admin/me');showApp();await load()}catch(e){showGate()}})();
+})();
