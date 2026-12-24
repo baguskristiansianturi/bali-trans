@@ -14,7 +14,7 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Tetapkan prinsip API-first, backend-authoritative, exact decimal money, timezone-aware timestamps, idempotency, pagination, immutable financial history, dan portability.
 - [x] Buat capability register awal Railway/Neon/Hostinger; fakta terverifikasi, batas Free, dan hal yang belum diuji sudah dipisahkan. Pengujian kapasitas/produksi masih terbuka.
 - [ ] Audit struktur Go saat ini dan pecah package/domain secara bertahap tanpa mengubah perilaku endpoint CMS yang sudah live.
-- [x] Tambahkan kontrak registry 15 workspace dashboard perusahaan pada backend (`GET /api/v1/admin/dashboard/structure`) dengan status implementasi terukur; akses dilindungi sesi admin. Tes kontrak ditambahkan, menunggu hasil CI.
+- [x] Tambahkan kontrak registry 15 workspace dashboard perusahaan pada backend (`GET /api/v1/admin/dashboard/structure`) dengan status implementasi terukur; akses dilindungi sesi admin. Backend CI PR #62 run `51650577220` PASS (JS syntax, OpenAPI YAML, PostgreSQL integration, Go race, vet, build, Docker).
 - [ ] Pecah handler dan service ke package/domain boundaries secara bertahap; registry ini belum menggantikan pemisahan package Go.
 - [ ] Tambahkan config validation, structured logging, request ID, graceful shutdown, shared error envelope, bounded pagination, dan version/concurrency contract.
 - [~] OpenAPI baseline tersedia dan YAML syntax sudah divalidasi CI (PR #59, run `51641409350` PASS); cakupan endpoint dan semantic contract-vs-handler tests masih perlu dilengkapi per domain.
@@ -438,5 +438,6 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Tambahkan backend-owned registry untuk 15 workspace standar perusahaan: Ringkasan; Penjualan & CRM; Reservasi & Commerce; Produk & Katalog; Harga & Promosi; Operasional & Dispatch; Armada & Aset; Supplier & Mitra; Dokumen & Invoice; Pembayaran & Settlement; Keuangan & Akuntansi; Konten & Marketing; Komunikasi & Otomasi; Laporan & BI; Sistem & Pengaturan.
 - [x] Setiap workspace mencatat deskripsi, capability dan status `partial`, `schema_only`, atau `planned` agar schema tidak disalahartikan sebagai fitur operasional.
 - [x] Tambahkan endpoint sesi-admin `GET /api/v1/admin/dashboard/structure`, kontrak OpenAPI, dan unit test untuk jumlah modul, key unik, metadata, serta status.
-- [ ] CI, review/merge, deployment Railway dan verifikasi endpoint live masih menunggu.
+- [x] Backend CI PR #62 run `51650577220` SUCCESS: JS syntax, OpenAPI YAML, PostgreSQL integration tests, Go race, vet, API build, Docker image build.
+- [ ] Review/merge, deployment Railway dan verifikasi endpoint live masih menunggu.
 - [ ] Ini fondasi kontrak backend; belum membangun tampilan navigasi frontend, CRUD semua domain, RBAC rinci, atau workflow approval.
