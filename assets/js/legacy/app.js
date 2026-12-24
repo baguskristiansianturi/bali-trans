@@ -186,7 +186,7 @@
                     <h2 class="text-2xl font-extrabold text-slate-900 mt-9 mb-3">Jadi, apakah Pantai Lovina layak dikunjungi?</h2>
                     <p class="mb-5">Lovina cocok untuk kamu yang ingin melihat sisi Bali yang lebih tenang, tertarik pada pengalaman laut saat matahari terbit, atau ingin menjelajahi kawasan utara yang berbeda dari pusat wisata di selatan. Tempat ini mungkin bukan pilihan terbaik jika kamu hanya punya sedikit waktu dan tidak ingin melakukan perjalanan panjang, terutama jika ingin mengikuti dolphin watching pada pagi hari.</p>
                     <p class="mb-5">Kuncinya ada pada perencanaan yang realistis: pertimbangkan jarak, waktu tidur, kondisi laut, dan jumlah persinggahan. Tidak perlu memasukkan semua atraksi ke dalam satu itinerary. Pilih pengalaman utama yang paling kamu inginkan, lalu beri ruang untuk perjalanan yang lebih santai.</p>
-                    <p class="mb-5">Untuk informasi dasar mengenai lokasi dan karakter kawasan, kamu juga bisa membaca panduan destinasi Lovina dari <a href="https://www.indonesia.travel/id/en/destination/bali-nusa-tenggara/bali/bali---lovina-beach" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Indonesia Travel</a>. Setelah itu, sesuaikan pilihan transportasi dan aktivitas dengan tempat menginapmu, bukan hanya dengan daftar tempat yang ingin dikunjungi.</p>
+                    <p class="mb-5">Untuk informasi dasar mengenai lokasi dan karakter kawasan, kenali terlebih dahulu kondisi Lovina dan sesuaikan pilihan transportasi serta aktivitas dengan tempat menginapmu, bukan hanya dengan daftar tempat yang ingin dikunjungi.</p>
                 `
             }
         ];
