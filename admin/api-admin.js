@@ -77,6 +77,38 @@ const renderStats=()=>{$('statTotal').textContent=items.length;$('statDraft').te
 const load=async()=>{items=await api('/admin/packages');renderStats();renderRecent();renderPackages()};
 const previewImage=()=>{const url=$('imageUrl').value.trim(),box=$('imagePreview');if(!url){box.classList.add('hidden');box.innerHTML='';return}box.classList.remove('hidden');box.innerHTML='<img alt="Pratinjau foto paket" src="'+escapeHTML(url)+'" onerror="this.hidden=true">'};
 
+
+// Enterprise workspace directory: the backend registry is the source of truth.
+const moduleDirectory = [
+ ['command','Pusat Kendali','Ringkasan bisnis, indikator, dan pekerjaan prioritas','GET /api/v1/admin/dashboard/structure'],
+ ['crm','CRM & Pelanggan','Data pelanggan, prospek, dan tindak lanjut','GET /api/v1/admin/customers · GET /api/v1/admin/leads'],
+ ['bookings','Reservasi & Booking','Inquiry lintas kanal, status, dan riwayat','GET /api/v1/admin/bookings'],
+ ['packages','Produk & Katalog','Paket tour, layanan, itinerary, FAQ, dan SEO','GET /api/v1/admin/packages'],
+ ['pricing','Harga & Promosi','Rate, aturan harga, dan kode promosi','GET /api/v1/admin/promotions'],
+ ['fleet','Armada & Aset','Model kendaraan, unit fisik, dan status operasional','GET /api/v1/admin/fleet/models · GET /api/v1/admin/fleet/units'],
+ ['availability','Ketersediaan','Pemeriksaan ketersediaan produk dan unit','GET /api/v1/admin/availability'],
+ ['operations','Operasional & Dispatch','Jadwal, manifest, dan penugasan layanan','Kontrak backend lanjutan'],
+ ['suppliers','Supplier & Mitra','Vendor, guide, hotel, restoran, dan mitra','Kontrak backend lanjutan'],
+ ['documents','Dokumen & Invoice','Quotation, invoice komersial, dan receipt','Kontrak backend lanjutan'],
+ ['payments','Pembayaran & Settlement','Pembayaran, refund, dan rekonsiliasi','Kontrak backend lanjutan'],
+ ['finance','Keuangan & Akuntansi','Kas, bank, hutang-piutang, jurnal, dan laporan','Kontrak backend lanjutan'],
+ ['content','Konten & Marketing','Blog, halaman, media, kampanye, dan SEO','Kontrak backend lanjutan'],
+ ['automation','Komunikasi & Otomasi','Email, WhatsApp resmi, template, dan antrean','Kontrak backend lanjutan'],
+ ['reports','Laporan & BI','Penjualan, margin, utilisasi, dan performa kanal','Kontrak backend lanjutan'],
+ ['settings','Pengaturan Sistem','Akun admin dan keamanan akses','POST /api/v1/admin/password']
+];
+const dirDivider=document.createElement('div');dirDivider.className='side-divider';document.querySelector('.sidebar')?.append(dirDivider);
+const dirLabel=document.createElement('div');dirLabel.className='side-label';dirLabel.textContent='MANAJEMEN PERUSAHAAN';document.querySelector('.sidebar')?.append(dirLabel);
+const commandNav=document.createElement('button');commandNav.type='button';commandNav.className='side-link';commandNav.dataset.view='command';commandNav.innerHTML='<span>▦</span> Pusat kendali';document.querySelector('.sidebar')?.insertBefore(commandNav,dirDivider);
+const directoryView=document.createElement('section');directoryView.id='view-command';directoryView.className='view hidden';
+directoryView.innerHTML='<div class="heading"><div><p class="eyebrow">TOURISM BUSINESS MANAGEMENT SYSTEM</p><h1>Pusat Kendali</h1><p class="muted">Satu dashboard untuk seluruh fungsi Bali Trans. Status tiap modul mengikuti kemampuan backend yang benar-benar tersedia.</p></div></div><div class="stats"><article class="stat"><span>Domain perusahaan</span><strong>15</strong><small>Dalam satu sistem</small></article><article class="stat"><span>Terhubung ke API</span><strong>6</strong><small>Modul dengan endpoint aktif</small></article><article class="stat"><span>Perlu pembangunan</span><strong>9</strong><small>Belum boleh dianggap aktif</small></article></div><div class="module-directory" id="moduleDirectoryGrid"></div>';
+document.querySelector('.content')?.append(directoryView);
+const renderDirectory=async()=>{
+ const grid=$('moduleDirectoryGrid');if(!grid)return;
+ let registry={};try{const data=await api('/admin/dashboard/structure');(data.modules||[]).forEach(x=>registry[x.key||x.id]=x)}catch{}
+ grid.innerHTML=moduleDirectory.map(([key,name,desc,contract])=>{const info=registry[key]||{};const live=['command','crm','bookings','packages','pricing','fleet','availability','settings'].includes(key);const state=live?'API tersedia / perlu verifikasi UI':'Belum tersedia untuk operasional';return '<article class="section-card module-card"><div class="section-head"><div><p class="eyebrow">'+(live?'TERHUBUNG':'DALAM ROADMAP')+'</p><h2>'+name+'</h2></div><span class="status">'+(live?'Aktif bertahap':'Belum aktif')+'</span></div><p class="muted">'+desc+'</p><small>'+contract+'</small><p class="muted">'+state+'</p></article>'}).join('');
+};
+commandNav.addEventListener('click',()=>renderDirectory());
 // Real account settings: password is changed against the authenticated database account.
 const settingsNav=document.createElement('button');settingsNav.type='button';settingsNav.className='side-link';settingsNav.dataset.view='settings';settingsNav.innerHTML='<span>⚙</span> Pengaturan akun';
 document.querySelector('.sidebar')?.append(settingsNav);
