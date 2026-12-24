@@ -438,3 +438,12 @@ Status verifikasi:
 - Replaced the old unified-catalogue browser smoke assumptions with independent responsive checks for both pages: Things to Do must search both a destination (`Pantai Kuta`) and an activity (`Belajar surfing`), while `/bali-activity/` must expose its own canonical/indexable page and independent activity search (`rafting`). Both are checked at 320/360/390/768/1440px. Commit `9a1d5cb3ecad98dcfca4d22f8a9318bb61579166`.
 
 - Strengthened Things to Do as a true umbrella hub: added a visual destination/place discovery carousel (beaches, cultural places, shopping/attractions) in addition to activity/experience categories and location browsing. Search continues to cover both destinations and activities. Updated browser smoke coverage to require destination cards in the hub.
+
+
+## 24 Desember 2026 — perbaikan responsivitas mobile Aktivitas & Pengalaman
+
+- Screenshot perangkat menunjukkan hero terlalu besar, kolom pencarian melebar/terpotong di sisi kanan, dan shortcut kategori 4 kolom membuat kartu sempit pada ponsel.
+- Perbaiki CSS halaman `bali-activity`: ukuran judul/subjudul mobile lebih proporsional, search form dibatasi 100% lebar container dengan input fleksibel dan tombol tetap, shortcut kategori menjadi 3 kolom konsisten (dua baris untuk enam kategori), dan rapikan breakpoint 380px.
+- Cache-bust stylesheet pada `bali-activity/index.html` agar perangkat tidak memakai CSS lama.
+- Commit CSS `cadc02dd2ee9137a3dab9db4d869d673ec323f47`; commit cache-bust `c9c29759a19ad990d7106fb75efc193ceeacd942`.
+- Validasi akhir wajib: source structure + browser smoke 320/360/390/768/1440px, cek horizontal overflow hero/search/shortcut, lalu tunggu GitHub Pages deployment sukses dan verifikasi URL publik.
