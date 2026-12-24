@@ -1,0 +1,65 @@
+package main
+
+import (
+ "errors"
+ "net/http"
+ "strconv"
+ "strings"
+
+ "github.com/jackc/pgx/v5"
+)
+
+type fleetModelInput struct {
+ Make string `json:"make"`
+ Model string `json:"model"`
+ Variant string `json:"variant"`
+ ModelYear *int `json:"model_year"`
+ PassengerCapacity *int `json:"passenger_capacity"`
+ SeatCount *int `json:"seat_count"`
+ Status string `json:"status"`
+}
+type fleetUnitInput struct {
+ VehicleModelID string `json:"vehicle_model_id"`
+ UnitCode string `json:"unit_code"`
+ LicensePlate string `json:"license_plate"`
+ OwnershipType string `json:"ownership_type"`
+ OperationalStatus string `json:"operational_status"`
+ InternalNotes string `json:"internal_notes"`
+}
+func validFleetModelStatus(s string)bool{return s=="draft"||s=="active"||s=="archived"}
+func validFleetUnitStatus(s string)bool{return s=="active"||s=="maintenance"||s=="inactive"||s=="retired"}
+func (a *app) adminFleetModels(w http.ResponseWriter,r *http.Request){
+ status:=strings.TrimSpace(r.URL.Query().Get("status"));if status!=""&&!validFleetModelStatus(status){writeError(w,400,"status model kendaraan tidak valid");return}
+ rows,err:=a.db.Query(r.Context(),`SELECT id::text,make,model,COALESCE(variant,''),model_year,passenger_capacity,seat_count,status,created_at::text,updated_at::text FROM fleet_vehicle_models WHERE ($1='' OR status=$1) ORDER BY make,model,variant,id`,status)
+ if err!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};defer rows.Close()
+ items:=[]map[string]any{}
+ for rows.Next(){var id,make,model,variant,st,created,updated string;var year,capacity,seats *int;if err:=rows.Scan(&id,&make,&model,&variant,&year,&capacity,&seats,&st,&created,&updated);err!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};items=append(items,map[string]any{"id":id,"make":make,"model":model,"variant":variant,"model_year":year,"passenger_capacity":capacity,"seat_count":seats,"status":st,"created_at":created,"updated_at":updated})}
+ if rows.Err()!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
+}
+func (a *app) createFleetModel(w http.ResponseWriter,r *http.Request){
+ var in fleetModelInput;if !decodeJSON(w,r,&in,16<<10){return};in.Make=strings.TrimSpace(in.Make);in.Model=strings.TrimSpace(in.Model);in.Variant=strings.TrimSpace(in.Variant);in.Status=strings.TrimSpace(in.Status);if in.Status==""{in.Status="draft"}
+ if in.Make==""||len(in.Make)>100||in.Model==""||len(in.Model)>120||len(in.Variant)>120||!validFleetModelStatus(in.Status){writeError(w,400,"merek, model, varian, atau status tidak valid");return}
+ if in.ModelYear!=nil&&(*in.ModelYear<1950||*in.ModelYear>2100){writeError(w,400,"tahun model tidak valid");return}
+ if in.PassengerCapacity!=nil&&(*in.PassengerCapacity<1||*in.PassengerCapacity>100){writeError(w,400,"kapasitas penumpang tidak valid");return}
+ if in.SeatCount!=nil&&(*in.SeatCount<1||*in.SeatCount>120){writeError(w,400,"jumlah kursi tidak valid");return}
+ var id string;err:=a.db.QueryRow(r.Context(),`INSERT INTO fleet_vehicle_models(make,model,variant,model_year,passenger_capacity,seat_count,status) VALUES($1,$2,NULLIF($3,''),$4,$5,$6,$7) RETURNING id::text`,in.Make,in.Model,in.Variant,in.ModelYear,in.PassengerCapacity,in.SeatCount,in.Status).Scan(&id)
+ if err!=nil{writeError(w,409,"model kendaraan gagal disimpan; periksa duplikasi atau data");return};writeJSON(w,201,map[string]any{"id":id,"make":in.Make,"model":in.Model,"variant":in.Variant,"model_year":in.ModelYear,"passenger_capacity":in.PassengerCapacity,"seat_count":in.SeatCount,"status":in.Status})
+}
+func (a *app) adminFleetUnits(w http.ResponseWriter,r *http.Request){
+ status:=strings.TrimSpace(r.URL.Query().Get("status"));if status!=""&&!validFleetUnitStatus(status){writeError(w,400,"status unit kendaraan tidak valid");return}
+ rows,err:=a.db.Query(r.Context(),`SELECT u.id::text,u.vehicle_model_id::text,u.unit_code,COALESCE(u.license_plate,''),u.ownership_type,u.operational_status,COALESCE(u.internal_notes,''),m.make,m.model,COALESCE(m.variant,'') FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id WHERE ($1='' OR u.operational_status=$1) ORDER BY u.unit_code,u.id`,status)
+ if err!=nil{writeError(w,500,"gagal membaca unit armada");return};defer rows.Close();items:=[]map[string]any{}
+ for rows.Next(){var id,modelID,code,plate,owner,st,notes,make,model,variant string;if err:=rows.Scan(&id,&modelID,&code,&plate,&owner,&st,&notes,&make,&model,&variant);err!=nil{writeError(w,500,"gagal membaca unit armada");return};items=append(items,map[string]any{"id":id,"vehicle_model_id":modelID,"unit_code":code,"license_plate":plate,"ownership_type":owner,"operational_status":st,"internal_notes":notes,"make":make,"model":model,"variant":variant})}
+ if rows.Err()!=nil{writeError(w,500,"gagal membaca unit armada");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
+}
+func (a *app) createFleetUnit(w http.ResponseWriter,r *http.Request){
+ var in fleetUnitInput;if !decodeJSON(w,r,&in,16<<10){return};in.VehicleModelID=strings.TrimSpace(in.VehicleModelID);in.UnitCode=strings.TrimSpace(in.UnitCode);in.LicensePlate=strings.ToUpper(strings.TrimSpace(in.LicensePlate));in.OwnershipType=strings.TrimSpace(in.OwnershipType);in.OperationalStatus=strings.TrimSpace(in.OperationalStatus);in.InternalNotes=strings.TrimSpace(in.InternalNotes);if in.OperationalStatus==""{in.OperationalStatus="active"}
+ if len(in.VehicleModelID)!=36||in.UnitCode==""||len(in.UnitCode)>80||len(in.LicensePlate)>20||len(in.InternalNotes)>2000||!(in.OwnershipType=="owned"||in.OwnershipType=="partner"||in.OwnershipType=="on_demand")||!validFleetUnitStatus(in.OperationalStatus){writeError(w,400,"data unit kendaraan tidak valid");return}
+ var id string;err:=a.db.QueryRow(r.Context(),`INSERT INTO fleet_units(vehicle_model_id,unit_code,license_plate,ownership_type,operational_status,internal_notes) SELECT id,$2,NULLIF($3,''),$4,$5,NULLIF($6,'') FROM fleet_vehicle_models WHERE id=$1 AND status='active' RETURNING id::text`,in.VehicleModelID,in.UnitCode,in.LicensePlate,in.OwnershipType,in.OperationalStatus,in.InternalNotes).Scan(&id)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,409,"master model kendaraan belum aktif atau tidak ditemukan");return};if err!=nil{writeError(w,409,"unit gagal disimpan; kode unit atau nomor polisi mungkin sudah digunakan");return}
+ writeJSON(w,201,map[string]any{"id":id,"vehicle_model_id":in.VehicleModelID,"unit_code":in.UnitCode,"license_plate":in.LicensePlate,"ownership_type":in.OwnershipType,"operational_status":in.OperationalStatus})
+}
+func (a *app) updateFleetUnitStatus(w http.ResponseWriter,r *http.Request){
+ var in struct{Status string `json:"status"`};if !decodeJSON(w,r,&in,4<<10){return};in.Status=strings.TrimSpace(in.Status);if !validFleetUnitStatus(in.Status){writeError(w,400,"status unit tidak valid");return}
+ tag,err:=a.db.Exec(r.Context(),"UPDATE fleet_units SET operational_status=$1,updated_at=NOW() WHERE id=$2",in.Status,r.PathValue("id"));if err!=nil{writeError(w,400,"ID unit kendaraan tidak valid");return};if tag.RowsAffected()==0{writeError(w,404,"unit kendaraan tidak ditemukan");return};writeJSON(w,200,map[string]string{"id":r.PathValue("id"),"operational_status":in.Status})
+}
