@@ -4,23 +4,18 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
-## Status ringkas
+## Status ringkas — 25 Desember 2026
 
-- [x] Keputusan produksi: Go + PostgreSQL + Hostinger VPS setelah dana tersedia.
-- [x] Keputusan fase transisi terbaru: backend Go di Railway Free + Neon Free Singapore untuk pengembangan/uji non-kritis; target produksi tetap Hostinger VPS.
-- [x] Audit workspace Render: workspace `Bali bagus` (type `team`) adalah workspace lama untuk proyek Bagusin, bukan workspace Bali Trans. Daftar service pada workspace itu kosong.
-- [!] Pisahkan workspace: Bali Trans memerlukan workspace Render baru khusus Bali Trans. Konektor saat ini tidak menyediakan operasi membuat/menghapus workspace; jangan deploy ke workspace Bagusin. Tunggu workspace Bali Trans tersedia melalui jalur resmi.
-- [x] Siapkan `render.yaml` untuk Go API Free di Singapore, Dockerfile backend, health check `/healthz`, dan secret env vars (tanpa kredensial di repository).
-- [x] Perbaiki Go server agar memakai `PORT` dari platform (dengan `HTTP_ADDR` sebagai override dan default lokal 8080); unit test ditambahkan.
-- [x] Backend CI pada commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f` lulus (run `51614800592`), termasuk unit test pemilihan `PORT`.
-- [x] Hubungkan Neon; project `bali-trans-postgres` PostgreSQL 17 Free berhasil dibuat di Singapore (database `bali_trans`, branch `production`). Batas history retention akun 6 jam; compute suspend timeout tidak dapat diubah pada akun ini.
-- [!] Database Neon sudah diprovisikan, tetapi migrasi schema belum dijalankan dan belum ada data. Render Blueprint dan percobaan pembuatan Web Service langsung paket Free ditolak dengan kebutuhan payment info (HTTP 402); belum ada Render service/deploy. Jangan meminta pengguna menambahkan kartu atau mengaktifkan paket berbayar. Cari jalur hosting Go gratis tanpa kartu; pertahankan Neon dan kode Go.
-- [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
-- [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
-- [!] VPS produksi, database permanen produksi, domain/HTTPS, backup off-server, dan cutover belum tersedia. Fase gratis sementara baru memiliki project database Neon; API belum live.
-- [~] Audit dan penyelesaian dashboard API, workflow paket, kualitas backend, serta fondasi komersial/armada.
-- [x] Schema domain katalog, armada, availability, booking, pricing, promotions, dan homepage offers ditambahkan dan lulus CI PostgreSQL integration.
-- [ ] Integrasi frontend publik, Media Library, Blog CMS, dan produk lain belum selesai.
+- [x] Hosting transisi aktif: Railway Free + Neon Free Singapore; target produksi tetap Hostinger VPS.
+- [x] Railway project `Bali Trans`, environment `production`, service `bali-trans-api`, domain publik, Dockerfile `backend/Dockerfile`, dan region Singapore aktif.
+- [x] Deployment aktif `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` pada commit `a48a368fddfe66ab84488a5621bf4172053046a5` berstatus SUCCESS.
+- [x] Neon PostgreSQL terhubung; 3 migrations sudah dijalankan, 19 tabel aplikasi tersedia, satu admin aktif, dan draft Bedugul Tour Bali tersimpan.
+- [x] Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, config API mode true, endpoint admin tanpa sesi 401, dan API publik hanya menampilkan paket published.
+- [x] Backend CI run `51630293425` lulus, termasuk tes sinkronisasi/rotasi password bootstrap; Docker build Railway berhasil setelah Dockerfile menjalankan `go mod tidy`.
+- [x] Billing saat pemeriksaan: penggunaan/proyeksi $0, kredit $5, tanpa upgrade atau resource berbayar.
+- [!] Lingkungan Railway/Neon Free hanya transisi/uji non-kritis; VPS, backup off-server, restore drill, dan cutover belum tersedia.
+- [~] CMS tahap awal menyimpan draft paket beserta harga, itinerary, FAQ, dan SEO. Media Library upload, UI publikasi, editor blog, booking/fleet dashboard, dan integrasi frontend publik masih perlu dikerjakan.
+- [!] Source structure workflow masih gagal pada pencarian Bali Activity di viewport 320px untuk query `Belajar surfing`; Admin Workspace edit/persistence test lulus. Jangan menganggap kegagalan ini sebagai kegagalan backend.
 
 ## P0 — Audit dan handoff proyek
 
@@ -175,7 +170,7 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 ### Fase transisi (dikerjakan sebelum VPS)
 - [ ] Verifikasi layanan PostgreSQL gratis yang bisa dikelola langsung melalui konektor; pastikan kuota, kebijakan pause/retensi, koneksi Go, backup, ekspor, dan pemulihan.
-- [ ] Deploy backend Go ke Render Free melalui workflow/repository; jangan menganggap GitHub Pages sebagai backend.
+- [x] Deploy backend Go ke Railway Free; domain `https://bali-trans-api-production.up.railway.app` aktif dan health/readiness terverifikasi.
 - [ ] Hubungkan backend ke PostgreSQL transisi melalui secret environment; jangan commit credential.
 - [ ] Jalankan migration, health/readiness check, dan integration test terhadap database transisi.
 - [ ] Uji CRUD dashboard dari browser/HP menggunakan data uji; dokumentasikan keterbatasan cold start, kuota, dan retensi.
@@ -253,16 +248,21 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Deploy dan uji /healthz, /readyz, login, CSRF, CRUD, serta persistensi database.
 
 
-## P1 — Setup Railway (25 Desember 2026)
+## P1 — Setup Railway (status terbaru 25 Desember 2026)
 
-- [x] Railway project dan environment `production` dibuat pada workspace yang terhubung.
-- [x] Source GitHub `baguskristiansianturi/bali-trans` branch `main` terhubung ke service `bali-trans-api`.
-- [x] Service diarahkan ke Dockerfile `backend/Dockerfile`, healthcheck `/healthz`, region Singapore, restart policy ON_FAILURE, dan domain Railway.
-- [x] Secret variables database dan bootstrap admin dipasang di Railway (nilai tidak dicatat di GitHub).
-- [!] Build image belum berhasil: dua deployment gagal di `BUILD_IMAGE`; deployment setelah penambahan `RAILWAY_DOCKERFILE_PATH=backend/Dockerfile` juga gagal menurut verifier. Build logs dari konektor kosong dan diagnosis belum menunjukkan penyebab spesifik.
-- [!] Verifikasi `/healthz` dan `/readyz` gagal sebelum aplikasi live. Jangan tandai backend aktif.
-- [!] Neon `bali-trans-postgres` / database `bali_trans` masih kosong, migration belum berjalan.
-- [x] Pemeriksaan billing Railway: plan trial/free allowance, penggunaan $0, proyeksi $0, kredit $5; tidak ada upgrade/pembayaran yang diaktifkan.
-- [ ] Baca log build lengkap / tentukan akar masalah Docker build context, lalu perbaiki satu kali berdasarkan bukti.
-- [ ] Setelah deployment sukses, verifikasi health/readiness, schema migration, admin bootstrap, login/CSRF, CRUD paket, dan persistensi.
-- [ ] Jangan bagikan kredensial admin sampai API benar-benar live dan lulus tes.
+- [x] Project Railway `Bali Trans` dan environment `production` dibuat pada workspace personal.
+- [x] Repository `baguskristiansianturi/bali-trans` branch `main` terhubung ke service `bali-trans-api`.
+- [x] Service memakai Dockerfile `backend/Dockerfile`, root build context, region Singapore, healthcheck `/healthz`, restart ON_FAILURE, dan domain publik Railway.
+- [x] Secret variables Neon dan bootstrap admin terpasang; tidak ada nilai secret di GitHub/dokumen.
+- [x] Akar masalah BUILD_IMAGE ditemukan: tidak ada `backend/go.sum`; Dockerfile lama tidak menghasilkan checksum paket lengkap. Dockerfile diperbaiki dengan `go mod tidy` sebelum kompilasi dan build berhasil.
+- [x] Bootstrap admin sekarang menyelaraskan hash password dari `ADMIN_PASSWORD` saat startup; integration test password rotation lulus.
+- [x] Deployment aktif `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` SUCCESS pada commit `a48a368fddfe66ab84488a5621bf4172053046a5`.
+- [x] Verifier `/healthz` → 200; `/readyz` → 200; `/admin/` menampilkan login; `/admin/config.js` mengaktifkan API mode.
+- [x] Keamanan endpoint: `/api/v1/admin/packages` tanpa sesi → 401; `/api/v1/packages` → 200 dan hanya data published (draft Bedugul tidak bocor).
+- [x] Neon `bali_trans`: migrations 001–003 tercatat; 19 tabel aplikasi, satu admin aktif, satu draft Bedugul Tour Bali.
+- [x] Billing Railway tetap trial/free allowance: usage $0, projected $0, kredit $5; tidak ada upgrade/pembayaran.
+- [ ] Uji CRUD paket lengkap dan persistensi setelah restart dari dashboard admin.
+- [ ] Implementasi UI publikasi, Media Library upload, editor artikel/blog, dan dashboard booking/fleet.
+- [ ] Siapkan backup otomatis off-server dan lakukan restore drill.
+- [ ] Migrasikan backend/database ke Hostinger VPS setelah dana tersedia dan persetujuan biaya; uji sebelum cutover.
+- [!] Jangan simpan data pelanggan/transaksi penting pada Railway/Neon Free sebelum batas retensi, backup, restore, dan ketersediaan produksi divalidasi.
