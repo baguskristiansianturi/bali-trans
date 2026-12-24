@@ -5,7 +5,7 @@
 | Keterangan | Catatan |
 |---|---|
 | ID Dokumen | AE-001 |
-| Status | KERANGKA AWAL — INVENTARIS DAN VALIDASI BERTAHAP |
+| Status | SUMBER KEBENARAN TAKSONOMI — KATALOG AKTIVITAS & PENGALAMAN TERPADU |
 | Pertama dicatat | 2026-11-01 |
 | Terakhir diperbarui | 2026-11-01 |
 | Dokumen terkait | [Master Destinasi Bali](./DESTINATION-MASTER.md), [Fondasi Produk](../PRODUCT-FOUNDATION.md), [Daftar Pekerjaan](../WORK-REGISTER.md) |
@@ -147,3 +147,21 @@ Jangan membuat entri destinasi baru hanya karena ditemukan nama aktivitas. Sebal
 ---
 
 **Aturan penggunaan:** Gunakan dokumen ini sebagai dasar untuk mengetahui ragam aktivitas wisata Bali yang mungkin menjadi bagian dari pengetahuan produk Bali Trans. Periksa akurasi dan tanggal data sebelum informasi dipublikasikan.
+
+
+## 9. Keputusan arsitektur katalog terpadu
+
+**Aktivitas dan pengalaman adalah satu katalog publik, bukan dua katalog atau dua jenis halaman yang bersaing.** Istilah aktivitas dan pengalaman dipakai bersama dalam judul, pencarian, navigasi, serta penjelasan produk. Tidak dibuat halaman katalog terpisah untuk “Experience”.
+
+Model data membedakan:
+- **Kategori induk:** kelompok besar berdasarkan karakter kegiatan, misalnya Petualangan & Outdoor, Bahari & Aktivitas Air, Budaya & Kreativitas, Kuliner, Satwa & Rekreasi, serta Wellness.
+- **Subkategori/jenis aktivitas:** rafting, ATV, surfing, snorkeling, kelas memasak, workshop perak, melukis, menari, pertunjukan, safari, kebun binatang, dan sejenisnya.
+- **Aktivitas/pengalaman:** hal spesifik yang dapat dipilih, misalnya mengikuti kelas memasak Bali atau rafting di Sungai Ayung.
+- **Destinasi/lokasi:** Ubud, Tanjung Benoa, Bali Safari, Bali Zoo, sungai, pantai, studio, atau tempat penyedia. Nama tempat tidak boleh menjadi kategori induk.
+- **Wilayah:** kawasan geografis untuk penelusuran, misalnya Ubud/Gianyar; satu aktivitas dapat mempunyai beberapa lokasi bila sudah diverifikasi.
+
+Satu katalog publik kanonis: `things-to-do-bali.html` (label UI: **Aktivitas & Pengalaman Bali**). Semua navigasi, kartu kategori, dan tautan kategori di halaman detail harus kembali ke katalog ini, dengan filter kategori/lokasi bila tersedia. Halaman katalog lama `bali-activity/` dan landing kelompok adventure tidak boleh menjadi katalog duplikat; pertahankan URL lama hanya sebagai redirect kompatibilitas. Halaman detail produk tetap boleh berdiri sendiri untuk informasi dan pemesanan, tetapi breadcrumb/kategori harus mengarah kembali ke katalog kanonis.
+
+Contoh pemetaan Ubud: rafting, ATV, Bali Swing, Bali Zoo/Bali Safari (lokasi destinasi wisata satwa di Gianyar), cooking class, silver workshop, painting class, dance class, dan pertunjukan budaya dapat muncul dalam hasil jelajah area Ubud/Gianyar. Hubungan tempat-aktivitas harus diverifikasi per produk; jangan menampilkan semua kegiatan sebagai tersedia di Ubud hanya karena sama-sama populer di Bali.
+
+Katalog mencakup kegiatan berbayar, kelas, atraksi, pertunjukan, dan pengalaman santai. Destinasi murni tanpa aktivitas tetap menjadi entitas destinasi dan dapat ditautkan dari aktivitas terkait, bukan otomatis menjadi kartu aktivitas.
