@@ -653,3 +653,15 @@ Status verifikasi:
 - HTTP verifier `0a884799-1308-4f33-8a23-0e98c412d1f2`: VERIFIED; `GET /api/v1/packages` → 200 dalam 256 ms dengan body `[]`, konsisten karena draft Bedugul belum dipublikasikan.
 - HTTP verifier `270056a9-63d3-454c-a83b-7cf69c581ce0`: VERIFIED; `GET /admin/api-admin.js` → 200 dalam 281 ms dan aset memuat teks aksi Tarik publikasi (serta kode aksi Publikasikan). Ini memastikan aset admin terbaru benar-benar disajikan deployment baru.
 - Belum ada verifikasi dengan sesi admin untuk login/publish/unpublish, dan halaman detail Bedugul belum membaca data API. Jangan menyebut vertical slice One Day Tour selesai.
+
+
+## 25 Desember 2026 — blueprint dashboard perusahaan, keuangan, CRM, dan integrasi
+
+- Dibuat `ADMIN-OPERATING-SYSTEM-ARCHITECTURE.md` sebagai rancangan lengkap: modul dashboard, CRM/follow-up, booking multi-channel, katalog/CMS, harga/promo, armada, invoice, payment lifecycle Midtrans, finance double-entry, chart of accounts, cash flow, expense/vendor, reconciliation, email/WhatsApp, RBAC, maker-checker, approval matrix, data model, phased implementation dan acceptance criteria.
+- Prinsip utama: admin tidak memiliki kuasa global otomatis; gunakan least privilege, scoped permissions, MFA, separation of duties, immutable audit/financial history, approval thresholds, and independent verification for sensitive account changes.
+- Midtrans adalah processor/collection channel; Bali Trans internal tetap menguasai order, invoice, payment ledger, journal, reconciliation dan reporting. Redirect sukses bukan bukti pembayaran; webhook signature + status inquiry + idempotency diperlukan.
+- Rekomendasi integrasi: Snap hosted checkout untuk website; Payment Link/Invoicing API dievaluasi untuk channel manual/social. Midtrans Invoicing mendukung quotation/invoice, collection, reminder dan reconciliation, tetapi eligibility/fitur produksi wajib diverifikasi pada merchant account.
+- Messaging: transactional email via provider adapter; WhatsApp melalui Meta WhatsApp Business Platform/Cloud API atau BSP resmi, dengan template/consent/delivery logs/opt-out. Jangan menggunakan WhatsApp Web automation tidak resmi.
+- Ini masih rancangan, bukan implementasi modul. Belum ada payment gateway live, invoice otomatis, WhatsApp/email otomatis, general ledger, cash flow dashboard atau approval engine yang boleh dianggap tersedia.
+- Implementation order: governance/security → One Day Tour vertical slice → invoice/payment sandbox → finance core → CRM/messaging → fleet and other products → production readiness.
+- Referensi provider yang diperiksa: Midtrans docs (notifications, access keys, invoicing, payment link); Meta WhatsApp Business Platform/template docs; Postmark delivery webhook docs. URL rujukan tercantum di blueprint.
