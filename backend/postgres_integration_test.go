@@ -614,7 +614,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
-	if migrationCount != 6 {
+	if migrationCount != 10 {
 		t.Fatalf("expected all ten migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
@@ -624,7 +624,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 		t.Fatalf("read migration ledger after reapply: %v", err)
 	}
 	if migrationCount != 6 {
-		t.Fatalf("reapply must not duplicate six migration rows, got %d", migrationCount)
+		t.Fatalf("reapply must not duplicate ten migration rows, got %d", migrationCount)
 	}
 }
 
