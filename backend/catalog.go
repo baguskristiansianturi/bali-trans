@@ -154,3 +154,20 @@ func (a *app) adminCatalogCategories(w http.ResponseWriter,r *http.Request){
  for rows.Next(){var id,parent,name,slug,description,st string;var order int;var children int;if err:=rows.Scan(&id,&parent,&name,&slug,&description,&order,&st,&children);err!=nil{writeError(w,500,"gagal membaca kategori katalog");return};items=append(items,map[string]any{"id":id,"parent_id":parent,"name":name,"slug":slug,"description":description,"sort_order":order,"status":st,"active_child_count":children})}
  if rows.Err()!=nil{writeError(w,500,"gagal membaca kategori katalog");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
 }
+
+func (a *app) publishCatalogProduct(w http.ResponseWriter,r *http.Request){
+ id:=r.PathValue("id");tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,http.StatusInternalServerError,"gagal memulai publikasi produk");return};defer tx.Rollback(r.Context())
+ var productType,status string;var vehicleModelID *string
+ err=tx.QueryRow(r.Context(),"SELECT product_type,status,fleet_vehicle_model_id::text FROM catalog_products WHERE id=$1 FOR UPDATE",id).Scan(&productType,&status,&vehicleModelID)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,http.StatusNotFound,"produk katalog tidak ditemukan");return};if err!=nil{writeError(w,http.StatusBadRequest,"ID produk katalog tidak valid");return};if status!="draft"{writeError(w,http.StatusConflict,"hanya produk draft yang dapat dipublikasikan");return}
+ var rateCount int;var hasPositivePrice bool
+ if err=tx.QueryRow(r.Context(),"SELECT COUNT(*),COALESCE(BOOL_AND(amount>0),false) FROM pricing_rates WHERE product_id=$1 AND status IN ('draft','active')",id).Scan(&rateCount,&hasPositivePrice);err!=nil{writeError(w,http.StatusInternalServerError,"gagal memvalidasi harga produk");return};if rateCount==0||!hasPositivePrice{writeError(w,http.StatusConflict,"produk harus memiliki minimal satu rate aktif/draft dengan harga jual positif");return}
+ if productType=="activity"{var hasCategory bool;if err=tx.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM catalog_product_categories pc JOIN catalog_categories c ON c.id=pc.category_id WHERE pc.product_id=$1 AND c.status='active')",id).Scan(&hasCategory);err!=nil||!hasCategory{writeError(w,http.StatusConflict,"aktivitas harus memiliki kategori aktif");return}}
+ if productType=="car_rental"{var modelActive bool;if vehicleModelID==nil{writeError(w,http.StatusConflict,"produk rental wajib dipetakan ke model kendaraan aktif");return};if err=tx.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM fleet_vehicle_models WHERE id=$1 AND status='active')",*vehicleModelID).Scan(&modelActive);err!=nil||!modelActive{writeError(w,http.StatusConflict,"model kendaraan produk tidak aktif");return}}
+ if _,err=tx.Exec(r.Context(),"UPDATE pricing_rates SET status='active',updated_at=NOW() WHERE product_id=$1 AND status='draft'",id);err!=nil{writeError(w,http.StatusInternalServerError,"gagal mengaktifkan rate produk");return}
+ if _,err=tx.Exec(r.Context(),"UPDATE catalog_products SET status='published',published_at=COALESCE(published_at,NOW()),updated_at=NOW() WHERE id=$1",id);err!=nil{writeError(w,http.StatusInternalServerError,"gagal mempublikasikan produk");return}
+ if _,err=tx.Exec(r.Context(),"UPDATE catalog_product_seo SET robots_directive='index,follow',updated_at=NOW() WHERE product_id=$1",id);err!=nil{writeError(w,http.StatusInternalServerError,"gagal memperbarui SEO publikasi");return}
+ if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"publish","catalog_product",id);err!=nil{writeError(w,http.StatusInternalServerError,"gagal mencatat audit publikasi");return}
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,http.StatusInternalServerError,"gagal menyelesaikan publikasi produk");return}
+ out,err:=readCatalogProductDetail(r.Context(),a.db,id);if err!=nil{writeError(w,http.StatusInternalServerError,"produk dipublikasikan tetapi gagal dibaca");return};writeJSON(w,http.StatusOK,out)
+}
