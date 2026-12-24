@@ -43,3 +43,6 @@ jobs:
 
       - name: Build API
         run: go build -trimpath ./...
+
+      - name: Build production container
+        run: docker build -t bali-trans-api:ci .
