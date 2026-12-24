@@ -28,6 +28,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS payments_idempotency_key_unique
 CREATE OR REPLACE FUNCTION protect_issued_invoice_financial_fields()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
+  IF TG_OP='DELETE' THEN
+    IF OLD.status <> 'draft' THEN
+      RAISE EXCEPTION 'issued invoices cannot be deleted' USING ERRCODE='55000';
+    END IF;
+    RETURN OLD;
+  END IF;
   IF OLD.status <> 'draft' AND
     ROW(NEW.invoice_number,NEW.document_type,NEW.booking_id,NEW.customer_id,NEW.currency,
         NEW.issue_date,NEW.due_date,NEW.subtotal_amount,NEW.discount_amount,NEW.tax_amount,
@@ -45,7 +51,7 @@ $$;
 
 DROP TRIGGER IF EXISTS invoices_protect_issued_fields ON invoices;
 CREATE TRIGGER invoices_protect_issued_fields
-BEFORE UPDATE ON invoices
+BEFORE UPDATE OR DELETE ON invoices
 FOR EACH ROW EXECUTE FUNCTION protect_issued_invoice_financial_fields();
 
 CREATE OR REPLACE FUNCTION protect_issued_invoice_lines()
