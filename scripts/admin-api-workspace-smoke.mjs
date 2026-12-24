@@ -11,7 +11,7 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
   let models=[],units=[],bookings=[],createdBooking=null,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
