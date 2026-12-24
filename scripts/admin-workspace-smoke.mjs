@@ -75,6 +75,7 @@ try {
   for (const width of [390, 430]) {
     const mobile = await browser.newPage({ viewport: { width, height: 820 } });
     await mobile.goto('http://127.0.0.1:4174/admin/', { waitUntil: 'domcontentloaded' });
+    await mobile.locator('.side-link[data-view="packages"]').click();
     await mobile.waitForSelector('#packageList .package-item');
     const layout = await mobile.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: window.innerWidth }));
     if (layout.width > layout.viewport + 2) throw new Error('Admin workspace horizontal overflow at ' + width + 'px: ' + JSON.stringify(layout));
