@@ -150,7 +150,7 @@ for (const file of htmlFiles) {
       if (!/\bwidth=["']\d+["']/i.test(img) || !/\bheight=["']\d+["']/i.test(img)) add('error', file, 'image-dimensions', 'Gambar harus memiliki width dan height asli.');
       const imageSrc = attr(img, 'src');
       if (!imageSrc || /^(?:https?:)?\/\//i.test(imageSrc)) {
-        const caption = cover.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1] || '';
+        const caption = body.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1] || '';
         let approvedExternal = false;
         try {
           const externalUrl = new URL(imageSrc);
