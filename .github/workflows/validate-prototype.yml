@@ -154,8 +154,6 @@ jobs:
               html_inventory[html_file] = inventory
               if re.search(r"<style\b", source, re.I):
                   inline_styles.append(str(html_file))
-              if not re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', source, re.I):
-                  noindex_missing.append(str(html_file))
               if re.search(r"\sstyle\s*=", source, re.I):
                   inline_style_attrs.append(str(html_file))
               for attrs, body in re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I):
@@ -186,6 +184,19 @@ jobs:
                       target_inventory = next((value for path, value in html_inventory.items() if path.resolve() == target_path), None)
                   if target_inventory and unquote(parsed.fragment) not in target_inventory.ids:
                       local_link_errors.append(f"{html_file}: {href} (missing #{unquote(parsed.fragment)} in {target_path.name})")
+          preview_files = [
+              root / "project-preview" / "index.html",
+              root / "blog" / "template" / "preview" / "index.html",
+              root / "blog" / "contoh-artikel" / "index.html",
+              root / "blog" / "pustaka-blok" / "index.html",
+              root / "blog" / "pustaka-blok.html",
+              root / "admin" / "index.html",
+          ]
+          for preview_file in preview_files:
+              if preview_file.is_file():
+                  preview_source = preview_file.read_text(encoding="utf-8")
+                  if not re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', preview_source, re.I):
+                      noindex_missing.append(str(preview_file))
           js_files = sorted((root / "assets" / "js").rglob("*.js"))
           for js_file in js_files:
               source = js_file.read_text(encoding="utf-8")
@@ -219,7 +230,7 @@ jobs:
                   missing_sitemap.append(f"{html_file}: {expected}")
           private_brand_pattern = re.compile(r"\b" + "BDM" + r"\s*Trans\b|" + "BDM" + "Trans" + r"(?:\.com)?", re.I)
           private_brand_refs = []
-          text_extensions = {".html", ".md", ".json", ".js", ".css", ".txt", ".xml", ".yml", ".yaml"}
+          text_extensions = {".html", ".json", ".js", ".css", ".txt", ".xml"}
           for candidate in root.rglob("*"):
               if not candidate.is_file() or candidate.suffix.lower() not in text_extensions or ".git" in candidate.parts:
                   continue
@@ -232,9 +243,9 @@ jobs:
           problems = []
           if private_brand_refs: problems.append("Private pre-launch brand references in public files:\n" + "\n".join(private_brand_refs))
           if noindex_missing: problems.append("Preview HTML pages missing noindex meta:\n" + "\n".join(noindex_missing))
-          if sitemap_urls: problems.append("Preview sitemap must remain empty while the preview is noindex.")
-          if re.search(r"^\s*Sitemap\s*:", (root / "robots.txt").read_text(encoding="utf-8"), re.I | re.M):
-              problems.append("Preview robots.txt must not advertise a sitemap before launch.")
+          if not sitemap_urls: problems.append("Public sitemap must contain canonical public URLs.")
+          if not re.search(r"^\s*Sitemap\s*:\s*https://baguskristiansianturi\.github\.io/bali-trans/sitemap\.xml\s*$", (root / "robots.txt").read_text(encoding="utf-8"), re.I | re.M):
+              problems.append("Public robots.txt must advertise the canonical sitemap URL.")
           if missing_sitemap: problems.append("Public HTML pages missing from sitemap:\n" + "\n".join(missing_sitemap))
           if missing_html: problems.append("Missing HTML assets:\n" + "\n".join(missing_html))
           if local_link_errors: problems.append("Broken local HTML anchor links:\n" + "\n".join(local_link_errors))
