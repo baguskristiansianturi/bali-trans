@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -54,8 +53,10 @@ func normalizeCatalogProductInput(w http.ResponseWriter,r *http.Request)(catalog
 		for j:=range d.Items{s:=&d.Items[j];s.Title=strings.TrimSpace(s.Title);s.Description=strings.TrimSpace(s.Description);s.LocationName=strings.TrimSpace(s.LocationName);if s.Title==""||len(s.Title)>200||len(s.Description)>5000||len(s.LocationName)>200{writeError(w,http.StatusBadRequest,"judul atau isi titik itinerary tidak valid");return in,false};if _,ok:=normalizeCatalogTime(s.StartTime);!ok&&s.StartTime!=""{writeError(w,http.StatusBadRequest,"start_time harus HH:MM atau HH:MM:SS");return in,false};if _,ok:=normalizeCatalogTime(s.EndTime);!ok&&s.EndTime!=""{writeError(w,http.StatusBadRequest,"end_time harus HH:MM atau HH:MM:SS");return in,false}}
 	}
 	for i:=range in.FAQs{in.FAQs[i].Question=strings.TrimSpace(in.FAQs[i].Question);in.FAQs[i].Answer=strings.TrimSpace(in.FAQs[i].Answer);if in.FAQs[i].Question==""||in.FAQs[i].Answer==""||len(in.FAQs[i].Question)>500||len(in.FAQs[i].Answer)>5000{writeError(w,http.StatusBadRequest,"pertanyaan dan jawaban FAQ wajib diisi");return in,false}}
-	in.SEO.MetaTitle=strings.TrimSpace(in.SEO.MetaTitle);in.SEO.MetaDescription=strings.TrimSpace(in.SEO.MetaDescription);in.SEO.CanonicalURL=strings.TrimSpace(in.SEO.CanonicalURL);in.SEO.RobotsDirective=strings.TrimSpace(in.SEO.RobotsDirective);if in.SEO.RobotsDirective==""{in.SEO.RobotsDirective="noindex,nofollow"}
-	switch in.SEO.RobotsDirective{case "index,follow","noindex,nofollow","noindex,follow","index,nofollow":default:writeError(w,http.StatusBadRequest,"robots_directive tidak valid");return in,false}
+	in.SEO.MetaTitle=strings.TrimSpace(in.SEO.MetaTitle);in.SEO.MetaDescription=strings.TrimSpace(in.SEO.MetaDescription);in.SEO.CanonicalURL=strings.TrimSpace(in.SEO.CanonicalURL);in.SEO.RobotsDirective=strings.TrimSpace(in.SEO.RobotsDirective)
+	// Draft products are not indexable. Publishing has a separate lifecycle.
+	if in.SEO.RobotsDirective!="" && in.SEO.RobotsDirective!="noindex,nofollow"{writeError(w,http.StatusBadRequest,"produk draft wajib menggunakan robots_directive noindex,nofollow");return in,false}
+	in.SEO.RobotsDirective="noindex,nofollow"
 	if len(in.SEO.MetaTitle)>200||len(in.SEO.MetaDescription)>500||len(in.SEO.CanonicalURL)>1000{writeError(w,http.StatusBadRequest,"metadata SEO melebihi batas");return in,false}
 	if len(in.SEO.StructuredData)==0{in.SEO.StructuredData=json.RawMessage("{}")};var structured map[string]json.RawMessage
 	if e:=json.Unmarshal(in.SEO.StructuredData,&structured);e!=nil||structured==nil{writeError(w,http.StatusBadRequest,"structured_data harus berupa objek JSON");return in,false}
