@@ -5,7 +5,7 @@
 - API: [https://bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app)
 - Admin CMS: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/)
 - Deployment aktif: `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` — SUCCESS, Singapore.
-- Commit aplikasi yang terdeploy: `a48a368fddfe66ab84488a5621bf4172053046a5` (perubahan setelahnya hanya dokumentasi). Commit dokumentasi terakhir: `303a92b44508446c484f35fe16b665b2a3c8aab6`.
+- Commit aplikasi yang terdeploy: `a48a368fddfe66ab84488a5621bf4172053046a5` (perubahan setelahnya hanya dokumentasi). Dokumen proyek (`README.md`, `CHECKLIST.md`, `PROGRESS-LOG.md`) sudah diperbarui dengan status dan bukti terbaru.
 - Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 3 migrations, 19 application tables, 1 active admin, 1 Bedugul draft.
 - Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, `/admin/config.js` mengaktifkan API mode, endpoint admin tanpa sesi 401, endpoint publik hanya menampilkan paket published.
 - Penyebab build sebelumnya: repository tidak memiliki `backend/go.sum`; Dockerfile mengunduh hanya dari `go.mod`. Dockerfile sekarang menjalankan `go mod tidy` sebelum kompilasi sehingga checksum modul tersedia.
