@@ -6,10 +6,12 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 ## Status ringkas
 
-- [x] Keputusan production-first: Go + PostgreSQL + Hostinger VPS; tanpa Supabase.
+- [x] Keputusan produksi: Go + PostgreSQL + Hostinger VPS setelah dana tersedia.
+- [x] Keputusan fase transisi: jalankan backend Go di Render Free dan gunakan PostgreSQL eksternal gratis yang dapat dikelola melalui konektor; penyedia database final menunggu verifikasi kemampuan operasional, kuota, retensi, backup, dan migrasi.
+- [ ] Provision backend Render Free + PostgreSQL transisi; gunakan data uji/non-kritis dan pastikan tidak ada resource berbayar tanpa persetujuan.
 - [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
 - [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
-- [!] VPS, database permanen, domain/HTTPS, backup off-server, dan uji penggunaan nyata belum tersedia.
+- [!] VPS produksi, database permanen produksi, domain/HTTPS, backup off-server, dan cutover belum tersedia. Fase gratis sementara belum diprovisikan.
 - [~] Audit dan penyelesaian dashboard API, workflow paket, kualitas backend, serta fondasi komersial/armada.
 - [x] Schema domain katalog, armada, availability, booking, pricing, promotions, dan homepage offers ditambahkan dan lulus CI PostgreSQL integration.
 - [ ] Integrasi frontend publik, Media Library, Blog CMS, dan produk lain belum selesai.
@@ -163,10 +165,20 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Monitoring health, error, disk, database, backup, TLS expiry.
 - [ ] SOP operasional admin dan SOP perubahan template.
 
-## P7 — Aktivasi produksi (menunggu VPS)
+## P7 — Fase transisi gratis dan aktivasi produksi
 
-- [!] VPS Hostinger belum dimiliki; jangan provision resource berbayar tanpa persetujuan.
+### Fase transisi (dikerjakan sebelum VPS)
+- [ ] Verifikasi layanan PostgreSQL gratis yang bisa dikelola langsung melalui konektor; pastikan kuota, kebijakan pause/retensi, koneksi Go, backup, ekspor, dan pemulihan.
+- [ ] Deploy backend Go ke Render Free melalui workflow/repository; jangan menganggap GitHub Pages sebagai backend.
+- [ ] Hubungkan backend ke PostgreSQL transisi melalui secret environment; jangan commit credential.
+- [ ] Jalankan migration, health/readiness check, dan integration test terhadap database transisi.
+- [ ] Uji CRUD dashboard dari browser/HP menggunakan data uji; dokumentasikan keterbatasan cold start, kuota, dan retensi.
+- [ ] Siapkan backup PostgreSQL standar dan uji restore ke database terpisah sebelum data penting dimasukkan.
+
+### Aktivasi produksi (menunggu dana dan VPS)
+- [!] VPS Hostinger belum dimiliki; target pembelian diharapkan sekitar satu bulan jika dana tersedia, bukan tenggat pasti. Jangan provision resource berbayar tanpa persetujuan.
 - [ ] Pilih paket VPS dan sistem operasi setelah biaya disetujui.
+- [ ] Migrasikan backend Go dan PostgreSQL dari lingkungan transisi ke VPS Hostinger; pertahankan schema/migrations dan konfigurasi aplikasi yang sama.
 - [ ] Konfigurasi firewall, SSH key, user non-root, update OS, Docker, reverse proxy, HTTPS.
 - [ ] Siapkan PostgreSQL, role minimum, secret environment, dan backup off-server.
 - [ ] Deploy Go API + dashboard pada origin yang sama.
