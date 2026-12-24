@@ -8,7 +8,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - [x] Keputusan produksi: Go + PostgreSQL + Hostinger VPS setelah dana tersedia.
 - [x] Keputusan fase transisi: jalankan backend Go di Render Free dan gunakan PostgreSQL eksternal gratis yang dapat dikelola melalui konektor; penyedia database final menunggu verifikasi kemampuan operasional, kuota, retensi, backup, dan migrasi.
-- [x] Audit workspace Render: workspace Bali bagus terkonfirmasi; belum ada service maupun database.
+- [x] Audit workspace Render: hanya workspace `Bali bagus` (type `team`) yang tersedia pada koneksi; ini nama workspace, bukan nama proyek aplikasi. Repository sumber yang dipasang adalah `baguskristiansianturi/bali-trans` branch `main`; service target `bali-trans-api`. `list_services` pada workspace ini kosong.
 - [x] Siapkan `render.yaml` untuk Go API Free di Singapore, Dockerfile backend, health check `/healthz`, dan secret env vars (tanpa kredensial di repository).
 - [x] Perbaiki Go server agar memakai `PORT` dari platform (dengan `HTTP_ADDR` sebagai override dan default lokal 8080); unit test ditambahkan.
 - [x] Backend CI pada commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f` lulus (run `51614800592`), termasuk unit test pemilihan `PORT`.
