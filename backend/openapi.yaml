@@ -21,6 +21,7 @@ tags:
   - name: Admin Bookings
   - name: Admin Fleet
   - name: Admin Pricing
+  - name: Admin Catalogue
   - name: Admin Documents
   - name: Admin Payments
   - name: Admin Catalogue
@@ -782,6 +783,17 @@ paths:
         '200': { description: Published package detail }
         '404': { description: Published package not found }
 
+  /api/v1/admin/catalog/categories:
+    get:
+      tags: [Admin Catalogue]
+      summary: List active hierarchical catalogue categories
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [active, archived] } }
+        - { in: query, name: parent_id, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Category list with parent relationships and child counts }
+        '401': { description: Authentication required }
   /api/v1/admin/catalog/products:
     get:
       tags: [Admin Catalogue]
