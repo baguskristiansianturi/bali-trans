@@ -434,3 +434,5 @@ Status verifikasi:
 - Earlier workflow `51606788235` confirmed JS syntax, route/content references, shared shell/footer, Admin Workspace, Bali Activity responsive tests (320/360/390/768/1440px), and mobile package smoke tests passed; outbound-link guard correctly failed on the Google Maps anchor. The external-link removal and legacy-route correction are in later commits and require a fresh full validation.
 
 - Updated `scripts/global-shell-smoke.mjs` so the legacy adventure URL regression now expects the dedicated `/bali-activity/` route, matching the corrected taxonomy. The previous assertion still expected the superseded unified Things to Do route.
+
+- Replaced the old unified-catalogue browser smoke assumptions with independent responsive checks for both pages: Things to Do must search both a destination (`Pantai Kuta`) and an activity (`Belajar surfing`), while `/bali-activity/` must expose its own canonical/indexable page and independent activity search (`rafting`). Both are checked at 320/360/390/768/1440px. Commit `9a1d5cb3ecad98dcfca4d22f8a9318bb61579166`.
