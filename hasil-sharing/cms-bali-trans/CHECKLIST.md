@@ -589,3 +589,6 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Database diverifikasi: hanya akun `owner` aktif dengan role `owner`; akun lama nonaktif dan sesi lama telah dicabut.
 - [x] Login gate diperjelas: permintaan API memiliki batas waktu 12 detik dan menampilkan pesan saat server tidak merespons.
 - [ ] Build Go, tes integrasi, validasi workspace, deploy Railway, dan login Owner browser harus PASS sebelum akses dinyatakan pulih.
+
+- [x] Koreksi tes CI: ekspektasi migration ledger disesuaikan menjadi 13 dan smoke test menunggu menu keuangan yang dimuat dinamis.
+- [ ] CI ulang harus PASS; backend Railway masih menunggu izin deploy.
