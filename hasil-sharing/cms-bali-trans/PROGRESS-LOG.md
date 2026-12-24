@@ -601,3 +601,11 @@ Status verifikasi:
 - Pemeriksaan Railway workspace: plan `trial`, penggunaan $0, projected bill $0, kredit $5; tidak ada upgrade atau pembayaran.
 - Railway Free dapat tidur saat idle dan berhenti bila kredit habis; Neon Free memiliki history retention 6 jam. Ini lingkungan transisi/uji non-kritis, bukan produksi untuk transaksi atau data pelanggan.
 - Hostinger VPS tetap target produksi. Sebelum cutover: siapkan backup off-server, uji restore, ekspor PostgreSQL standar, pindahkan service, uji endpoint/login, baru cutover dengan persetujuan pengguna.
+## 25 Desember 2026 — Live API CRUD package verification
+
+- Menjalankan pengujian live pada deployment `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` menggunakan login admin yang sah, cookie session, dan header CSRF.
+- Operasi yang berhasil diverifikasi lewat respons API dan pembacaan ulang database: login 200; create paket 201; read/detail 200; update 204; re-read membuktikan perubahan nama/ringkasan tersimpan dan status tetap `draft` meskipun payload update mengirim `published`; API publik tidak menampilkan draft; archive 204; paket archived tetap terlihat di daftar admin; detail publik archived mengembalikan 404.
+- Audit database merekam `create`, `update`, dan `archive` untuk fixture API (ID `3da8d293-6156-4b95-a9fa-9391c86de974`). Fixture uji kemudian dihapus secara eksplisit; audit event tetap dipertahankan sebagai jejak uji.
+- Browser automation dashboard: login berhasil, daftar Bedugul tampil, dan pembuatan fixture UI pertama berhasil; pemeriksaan edit/archive tidak memperoleh PASS karena selector otomatis pertama tidak cocok. Percobaan kedua bertabrakan dengan fixture draft yang belum dibersihkan dari percobaan pertama. Fixture UI tersebut sudah dihapus. Tidak dilakukan percobaan ketiga; alur UI edit/archive tetap belum terverifikasi otomatis dan tidak boleh diklaim lulus.
+- Pemeriksaan akhir Neon: tepat satu record paket tersisa (`bedugul-tour-bali`, draft), nol fixture test tersisa; empat audit event API dan satu audit event fixture UI tetap menjadi jejak historis.
+- Tidak ada perubahan kode atau redeploy pada sesi ini; API yang diuji adalah deployment yang sudah live. Batas lanjutan: verifikasi browser dashboard dengan selector yang benar, publish/unpublish workflow, Media Library, editor blog, backup off-server, dan restore drill.
