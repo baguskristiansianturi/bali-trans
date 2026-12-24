@@ -58,6 +58,15 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 **GitHub Pages hanya menjalankan website statis.** Admin GitHub Pages adalah preview/legacy lokal, bukan CMS server dan bukan tempat menyimpan data bisnis permanen.
 
+
+## Keputusan taksonomi Things to Do dan Aktivitas & Pengalaman
+
+- `/things-to-do-bali.html` adalah portal Things to Do yang luas: destinasi/tempat menarik, atraksi, alam, rekreasi, dan hal seru. Search mencakup destinasi dan pengalaman. Kuliner dikecualikan.
+- `/bali-activity/` adalah katalog mandiri Aktivitas & Pengalaman, khusus kegiatan yang dilakukan wisatawan. Memiliki canonical, metadata, desain, dan konten sendiri; bukan redirect ke Things to Do.
+- Kuliner, restoran, food tour, kelas memasak, dan pengalaman bersantap berada di jalur terpisah, bukan kategori pada kedua katalog.
+- Header dan footer harus menampilkan kedua tautan secara terpisah. Kedua halaman boleh saling menautkan secara internal, tetapi tidak boleh saling redirect atau canonical silang.
+- Sumber kebenaran: `MASTER/01-DATA/ACTIVITY-EXPERIENCE-MASTER.md`.
+
 ## 4. Dokumen proyek dan kegunaannya
 
 | Dokumen | Fungsi |
