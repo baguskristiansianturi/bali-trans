@@ -112,3 +112,58 @@ Commit dokumentasi penting:
 - `c3bc5bb8e2015a4914919310ce228b18cc906bfe` — progress log ditambahkan.
 - `2138dfa7b753e42ed84d963916a6032362e1279a` — catatan kegagalan validasi mobile 8 hari disimpan.
 
+
+
+## 24 Desember 2026 — fondasi katalog, armada, ketersediaan, harga, dan penawaran
+
+### Keputusan domain yang disimpan
+- Satu katalog komersial untuk semua layanan: `car_rental`, `airport_transfer`, `port_transfer`, `intercity_transfer`, `private_tour`, `one_day_tour`, dan `multi_day_tour`.
+- Nama publik untuk `multi_day_tour`: **Multi-Day Tour / Paket Wisata Multi-Hari**. Durasi seperti 3 hari 2 malam sampai 10 hari 9 malam adalah atribut paket. Private Tour adalah pola layanan privat, bukan sinonim paket satu hari.
+- Master model kendaraan berbeda dari unit fisik. Daftar di `MASTER/01-DATA/FLEET-MASTER.md` adalah daftar model/kandidat; tidak membuktikan jumlah unit atau status kepemilikan.
+- Satu unit fisik dapat melayani rental, transfer, Private Tour, One Day Tour, dan Multi-Day Tour sesuai kompatibilitas. Satu kalender availability menghitung waktu, kapasitas, unit aktif, maintenance/block, booking allocation, dan konfirmasi mitra.
+- Inquiry tidak memblokir unit. Alokasi held/confirmed memblokir unit. Constraint PostgreSQL mencegah rentang waktu tumpang tindih pada unit yang sama.
+- Harga dasar/rate dan promo harga berbeda dari homepage offer. Homepage offer adalah penempatan merchandising/carousel yang dapat menunjuk produk tanpa diskon; relasi ke promo harga bersifat opsional.
+
+### Implementasi database yang ditambahkan
+- `backend/migrations/002_commerce_fleet_availability.sql` menambahkan:
+  - `fleet_vehicle_models`, `fleet_model_tags`, `fleet_units`;
+  - `catalog_products` dan `catalog_product_vehicle_models`;
+  - `fleet_unit_blocks`;
+  - `bookings`, `booking_items`, `booking_vehicle_allocations`;
+  - `pricing_rates`, `promotions`, `promotion_targets`, `homepage_offers`;
+  - relasi nullable `tour_packages.catalog_product_id` sebagai jalur sinkronisasi berikutnya.
+- Constraint exclusion berbasis GiST + `btree_gist` menolak alokasi held/confirmed yang bertabrakan pada unit fisik yang sama.
+- Migration runner Go diubah agar membaca file migration berurutan, mencatat `schema_migrations`, menjalankan tiap migration dalam transaksi, dan memakai advisory lock.
+- Integration test diperluas untuk migration idempotent, katalog produk, harga, promo, homepage offer tanpa diskon, alokasi unit, dan penolakan double booking.
+- Tidak ada unit armada fiktif, tarif komersial, promo aktif, atau booking nyata yang di-seed.
+
+### Dokumen yang diperbarui
+- `hasil-sharing/cms-bali-trans/COMMERCE-INVENTORY-ARCHITECTURE.md` — kontrak arsitektur lengkap.
+- `hasil-sharing/cms-bali-trans/README.md` — sumber kebenaran proyek.
+- `hasil-sharing/cms-bali-trans/CHECKLIST.md` — backlog implementasi API/UI/integrasi/test.
+- `MASTER/01-DATA/FLEET-MASTER.md` — perbedaan model kendaraan dan unit fisik.
+- `MASTER/01-DATA/README.md` dan `MASTER/MASTER-CATALOG.md` — indeks dokumen.
+
+### Commit implementasi/dokumentasi
+- `210abc9c40be751e519d6ffb31d36e1ff7c6ebef` — schema domain komersial/armada awal.
+- `37bbb4d41d3599e3decc0f0a1bae39b6b9783fc7` — perbaikan target promo product-wide.
+- `7d54b52aefe6b0be5fabcf8ad461fa51e22b2a31` — migration runner ledger/transaction/advisory lock.
+- `7a9c76e743c3d76a504ff6ec9d3ebafb8744eb68` — integration test schema dan double booking.
+- `40328e0250a35f7bbdfbac190167ce04de222307` — dokumen arsitektur komersial.
+- `90b6e8661eb238f5b79e5c150f836896b743a8b9` — Fleet Master membedakan model dan unit.
+- `988097157c3283fa88ce3f21cd397c32ebe44366` — indeks data bisnis diperbarui.
+- `9cff33d146741277b5941b5d3f1e4a902b726eeb` — Master Catalog diperbarui.
+- `d18c7a1bcddee4f3835e320f826fc0005f3b7805` — README handoff CMS diperbarui.
+- `796fa58b567a6c830deedbaf88c7cbaceb846133` — checklist backend/domain diperbarui.
+
+### CI
+- Backend workflow run `51565602890` berjalan setelah migration runner dan integration test ditambahkan. Status harus diperiksa ulang sebelum migration dianggap terverifikasi.
+- Source validation dan SEO workflow juga dipicu oleh perubahan; tidak mengubah status temuan terdahulu.
+- Sampai CI selesai, schema baru dianggap **ditambahkan tetapi belum terverifikasi oleh CI**.
+
+### Pekerjaan berikutnya
+1. Verifikasi dan perbaiki CI migration 002 bila gagal.
+2. Sinkronkan CRUD/seed `tour_packages` dengan `catalog_products`.
+3. Bangun API CRUD fleet models/units, catalog, booking/allocation, pricing, promotion, homepage offers.
+4. Implementasikan availability query dan proses hold expiry.
+5. Hubungkan dashboard dan frontend ke API tunggal; lakukan pengujian kalender dan double-booking.
