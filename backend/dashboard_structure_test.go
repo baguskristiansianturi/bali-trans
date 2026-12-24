@@ -1,0 +1,48 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http/httptest"
+	"testing"
+)
+
+func TestDashboardStructureContract(t *testing.T) {
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/api/v1/admin/dashboard/structure", nil)
+	(&app{}).adminDashboardStructure(rec, req)
+	if rec.Code != 200 {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	var got dashboardStructureResponse
+	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
+		t.Fatalf("decode dashboard structure: %v", err)
+	}
+	if got.Version != "1" || got.Timezone != "Asia/Makassar" {
+		t.Fatalf("unexpected contract metadata: %#v", got)
+	}
+	if len(got.Modules) != 15 {
+		t.Fatalf("got %d modules, want 15", len(got.Modules))
+	}
+	seen := map[string]bool{}
+	valid := map[string]bool{"planned":true,"schema_only":true,"partial":true}
+	for _, module := range got.Modules {
+		if module.Key == "" || module.Name == "" || module.Group == "" || module.Description == "" {
+			t.Fatalf("module has incomplete identity: %#v", module)
+		}
+		if seen[module.Key] {
+			t.Fatalf("duplicate module key %q", module.Key)
+		}
+		seen[module.Key] = true
+		if !valid[module.Status] {
+			t.Fatalf("module %q has invalid implementation status %q", module.Key, module.Status)
+		}
+		if module.Capabilities == nil {
+			t.Fatalf("module %q has no capability declaration", module.Key)
+		}
+	}
+	for _, key := range []string{"command_center","sales_crm","reservations_commerce","product_catalogue","pricing_promotions","operations_dispatch","fleet_assets","suppliers_partners","documents_invoices","payments_settlement","finance_accounting","content_marketing","communication_automation","reporting_bi","system_foundation"} {
+		if !seen[key] {
+			t.Errorf("required dashboard module %q is missing", key)
+		}
+	}
+}
