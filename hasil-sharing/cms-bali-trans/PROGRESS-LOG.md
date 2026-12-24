@@ -59,3 +59,11 @@ Temuan ini sudah dimasukkan sebagai backlog pada `CHECKLIST.md`.
 - Jangan menghapus bukti commit/run lama saat checklist dirapikan.
 - Jika workflow lama sudah tidak relevan, pertahankan di sini sebagai riwayat dan jangan tampilkan sebagai status terkini.
 - Setiap pekerjaan baru menambahkan catatan tanggal, commit SHA, test/run ID, hasil, dan blocker.
+
+
+## 24 Desember 2026 — strict JSON request decoding
+
+- Commit `8354b8380773c6a701f5693672909aaf038272ea`: `decodeJSON()` now rejects a second JSON value or malformed trailing bytes instead of silently accepting the first decoded object.
+- Commit `e590a5d7a6f12797da7511e9ed98a3a7581fb124`: tests added for one valid document, a second JSON document, trailing garbage, and unknown fields.
+- Backend CI run `51564264400` was observed in progress at the time of this note; no pass/fail claim until the run finishes.
+- Related source-structure, Pages deployment, and SEO workflows were also queued/pending for this push.
