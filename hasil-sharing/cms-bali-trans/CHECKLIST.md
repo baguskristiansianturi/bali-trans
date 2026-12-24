@@ -460,3 +460,14 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [x] Verifier `baec8f10-8b21-46fb-8ce5-9213ff967119`: `GET /api/v1/admin/dashboard/structure` → 401 tanpa sesi admin (akses terlindungi).
 - [x] Verifier `d936e2e5-0635-4cb0-8b42-c3afe050f5ad`: `GET /readyz` → 200.
 - [ ] Ini fondasi kontrak backend; belum membangun tampilan navigasi frontend, CRUD semua domain, RBAC rinci, atau workflow approval.
+
+
+## 25 Desember 2026 — aktifkan server-backed admin dan verifikasi akses
+
+- [x] Audit ulang live Railway Bali Trans / production, repository baguskristiansianturi/bali-trans, dan source admin sebelum perbaikan.
+- [x] Temukan akar masalah: admin/config.js mengarahkan GitHub Pages ke Railway tetapi menonaktifkan BALI_TRANS_API_MODE pada origin server, sehingga admin.js masih memilih jalur localStorage.
+- [x] Perbaiki admin/config.js: GitHub Pages tetap redirect ke Railway; origin server mengaktifkan API mode dan tidak jatuh kembali ke localStorage.
+- [x] Commit 971ef7b5c51a7f2eb9db6075770385d80357c0eb; Railway deployment 64c05cef-df75-4228-90af-22fab128fa45 berhasil di-deploy.
+- [x] Railway browser verifier c45e31f4-5279-4f15-85f6-46d04c26176a VERIFIED: /admin/ menampilkan login server dengan form #apiLoginForm, username, dan password.
+- [ ] Login memakai kredensial admin yang sudah dikonfigurasi dan uji end-to-end create/edit harga/copy paket Bedugul setelah login.
+- [ ] Jangan tandai dashboard ERP selesai: modul lain masih bertahap; finance/accounting, invoice/payment, CRM lengkap, media upload, supplier, HR, reporting/BI, granular RBAC dan approval masih backlog.
