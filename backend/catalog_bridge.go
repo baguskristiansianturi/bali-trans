@@ -12,21 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-var legacyMoneyPattern = regexp.MustCompile(`^[0-9]+(?:\.[0-9]{1,2})?package main
-
-import (
-	"context"
-	"encoding/json"
-	"fmt"
-	"regexp"
-	"strings"
-	"time"
-
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
-)
-
-)
+var legacyMoneyPattern = regexp.MustCompile("^[0-9]+(?:\\.[0-9]{1,2})?$")
 
 type legacyPackagePrice struct {
 	Label  string          `json:"label"`
@@ -47,9 +33,9 @@ type legacyPackageFAQ struct {
 }
 
 // syncLegacyTourPackagesToCatalog is a one-way, transactional compatibility
-// bridge. The legacy package record remains intact; catalog_products and its
-// normalized child tables become the canonical read model for future APIs.
-// It runs after the idempotent seed so clean installations are bridged too.
+// bridge. The legacy package record remains intact; normalized catalogue tables
+// become the canonical data model for future backend APIs. It runs after the
+// idempotent seed so clean installations are bridged as well.
 func syncLegacyTourPackagesToCatalog(ctx context.Context, db *pgxpool.Pool) error {
 	tx, err := db.Begin(ctx)
 	if err != nil {
