@@ -164,6 +164,7 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/catalog/products", a.requireAdmin(http.HandlerFunc(a.createCatalogProduct)))
 	mux.Handle("GET /api/v1/admin/catalog/products/{id}", a.requireAdmin(http.HandlerFunc(a.adminCatalogProduct)))
 	mux.Handle("PUT /api/v1/admin/catalog/products/{id}", a.requireAdmin(http.HandlerFunc(a.updateCatalogProduct)))
+	mux.Handle("POST /api/v1/admin/catalog/products/{id}/publish", a.requireAdmin(http.HandlerFunc(a.publishCatalogProduct)))
 	mux.Handle("POST /api/v1/admin/catalog/products/{id}/rates", a.requireAdmin(http.HandlerFunc(a.createCatalogRate)))
 	mux.Handle("PUT /api/v1/admin/catalog/products/{id}/rates/{rate_id}", a.requireAdmin(http.HandlerFunc(a.updateCatalogRate)))
 	mux.Handle("DELETE /api/v1/admin/catalog/products/{id}/rates/{rate_id}", a.requireAdmin(http.HandlerFunc(a.archiveCatalogRate)))
@@ -174,6 +175,8 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/packages/{id}/publish", a.requireAdmin(http.HandlerFunc(a.publishPackage)))
 	mux.Handle("POST /api/v1/admin/packages/{id}/unpublish", a.requireAdmin(http.HandlerFunc(a.unpublishPackage)))
 	mux.Handle("DELETE /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.deletePackage)))
+	mux.HandleFunc("GET /api/v1/catalog/products", a.publicCatalogProducts)
+	mux.HandleFunc("GET /api/v1/catalog/products/{slug}", a.publicCatalogProduct)
 	mux.HandleFunc("GET /api/v1/packages", a.publicPackages)
 	mux.HandleFunc("GET /api/v1/packages/{slug}", a.publicPackage)
 
