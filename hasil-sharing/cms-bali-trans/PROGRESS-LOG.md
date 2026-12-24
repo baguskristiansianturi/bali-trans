@@ -432,3 +432,5 @@ Status verifikasi:
 - Follow-up validation caught one remaining outbound Google Maps anchor in the Things to Do detail overlay. Removed it and retained the location as non-clickable information to comply with the internal-navigation rule.
 - Corrected legacy `/bali-adventure-activities.html` to redirect to `/bali-activity/` instead of the broad Things to Do portal.
 - Earlier workflow `51606788235` confirmed JS syntax, route/content references, shared shell/footer, Admin Workspace, Bali Activity responsive tests (320/360/390/768/1440px), and mobile package smoke tests passed; outbound-link guard correctly failed on the Google Maps anchor. The external-link removal and legacy-route correction are in later commits and require a fresh full validation.
+
+- Updated `scripts/global-shell-smoke.mjs` so the legacy adventure URL regression now expects the dedicated `/bali-activity/` route, matching the corrected taxonomy. The previous assertion still expected the superseded unified Things to Do route.
