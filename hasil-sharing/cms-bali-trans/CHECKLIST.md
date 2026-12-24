@@ -230,3 +230,12 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [!] Pembuatan `bali-trans-api` dari repository Bali Trans pada workspace tersebut kembali ditolak HTTP 402 oleh Render sebelum service dibuat.
 - [ ] Selesaikan blokir provisioning Render tanpa menambah resource berbayar atau meminta pengguna memasukkan kartu.
 - [ ] Setelah service dapat dibuat, isi secret database dan kredensial admin, lalu deploy dan verifikasi health/readiness serta alur CMS.
+
+
+## Alternatif hosting
+
+- [x] Evaluasi awal Railway Free: tanpa kartu, $5 kredit penggunaan per bulan, container tidur saat idle, service berhenti bila kredit habis.
+- [ ] Hubungkan Railway ke ChatGPT agar deployment dapat dikerjakan langsung melalui konektor.
+- [ ] Verifikasi kuota dan batas akun, lalu deploy Go API pada Free plan saja; tetap gunakan Neon bali_trans.
+- [ ] Uji cold start, /healthz, /readyz, login, CRUD, dan persistensi.
+- [!] Render belum berhasil membuat service karena HTTP 402; tidak ada deployment.
