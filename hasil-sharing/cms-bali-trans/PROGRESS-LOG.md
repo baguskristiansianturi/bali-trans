@@ -218,3 +218,15 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - The Pages deployment run `51573372160` was cancelled by a later push before publishing. Therefore no deployment success or live-page visual verification is claimed yet.
 - Follow-up CSS/JS refinements after the validation checkout: mobile activity cards now use the full-width image-over-content arrangement from the approved mockup, and category filtering is bound only to category anchor links.
 - Current release gate: trigger a fresh Pages deployment after the final code/doc commit, then verify `/bali-activity/` and the shared header/footer on the live site. Physical Android/Vivo visual QA remains pending.
+
+## 24 Desember 2026 — Bali Activity final responsive verification and deployment
+
+- Final page source is at `bali-activity/index.html`; dedicated assets are `assets/css/pages/bali-activity.css` and `assets/js/pages/bali-activity.js`.
+- Shared shell integration routes all three existing desktop-navigation/footer activity and attraction links to `/bali-activity/`. No duplicate header/footer or homepage redesign.
+- Added `scripts/bali-activity-smoke.mjs` and wired it into `.github/workflows/validate-prototype.yml`.
+- Bali Activity browser smoke test passed on desktop 1440px, mobile 390px and mobile 360px: shared header/footer, 8 shortcut tiles, 4 popular cards, 8 category tiles, no horizontal overflow, search filter, category filter, and mobile image-over-content card layout.
+- Shared header/footer regression passed for 59 existing HTML pages. Admin Workspace smoke passed.
+- The wider pre-existing package mobile suite completed successfully in the latest run. The overall source validation still fails at the repository-wide HTML/CSS audit because of known site-wide preview/noindex/sitemap/robots and legacy inline CSS/JS findings on unrelated files; Bali Activity is not named in those findings. Keep the global audit backlog separate.
+- Latest Pages deployment: run `51574165486`, **success**. GitHub Pages deployed commit `f2b43cce1ea692eb3feb1d364c1abea0c7c0a926`; build and deploy jobs both succeeded. Site base: `https://baguskristiansianturi.github.io/bali-trans/`; Bali Activity route: `/bali-activity/`.
+- SEO metadata is prepared, but the new page intentionally remains `noindex,follow` while the whole Bali Trans website is still in preview. Do not enable indexing or add it to sitemap until the site-wide launch/SEO gate is approved.
+- Automated browser QA is complete for 360/390/1440px. Physical Android/Vivo visual inspection and external image-host reliability remain unverified.
