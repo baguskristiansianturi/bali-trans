@@ -1,0 +1,58 @@
+# Platform Capability Register — Bali Trans
+
+> Purpose: evidence log for choosing a credible hosting/runtime platform. Do not treat a green deploy or a vendor marketing statement as proof that the full business system can safely run there. Last reviewed: 25 December 2026.
+
+## Decision context
+
+- Development backend: Go 1.23, PostgreSQL 17, Docker, standard SQL.
+- Current transition runtime: Railway Free, Singapore.
+- Current transition database: Neon Free, PostgreSQL 17, Singapore.
+- Intended production target: Hostinger VPS when funding and owner approval are available.
+- No paid plan, card, billing upgrade or new paid resource is authorized by this register.
+- Railway/Neon Free are for development and non-critical test data only. Do not use them as the sole store for customer identities, payment records or operational bookings.
+
+## Evidence status
+
+| Capability | Railway Free transition | Neon Free transition | Hostinger VPS target |
+|---|---|---|---|
+| Go/Docker runtime | Existing Go API deployed successfully; one service/replica verified | Not applicable | Must be tested on the selected VPS plan |
+| PostgreSQL | External DB connection works through app config; not a Railway-managed DB | PostgreSQL 17, Singapore, migrations 001–003 previously applied | Must install/manage PostgreSQL or approved container |
+| Region / latency | Singapore region configured | Singapore region configured | Region and measured RTT to Bali must be evaluated before purchase |
+| Sleep / cold start | Free service sleeps when idle and may stop when credits exhausted; not suitable for production SLA | Free compute has plan/usage limits and may suspend | Depends on VPS plan; no automatic sleep expected but must monitor |
+| Persistent object storage | Not yet qualified for Media Library production | Not intended as media object storage | Must use separate object storage or a documented persistent-volume strategy |
+| Background worker | Not implemented/qualified | Not a worker runtime | Must run a separate process/container or managed worker |
+| Scheduled jobs | Not implemented/qualified | Database cron capability not assumed | Must configure and monitor scheduler/cron |
+| Secrets | Runtime environment variables already used; access/rotation procedure needs audit | DB credentials used by app; rotation/branch recovery needs procedure | Secret files/environment injection and backup protection need design |
+| Backups / restore | No proven off-platform backup/restore drill | No proven independent off-server restore drill | Must implement encrypted off-server backup and test restore |
+| Logs / metrics / alerts | Basic platform logs available; retention/alert coverage not qualified | Database observability/retention limits need qualification | Must select monitoring, alerting and log retention |
+| Deployment rollback | Existing deployment mechanism works; rollback drill not yet recorded | Schema rollback strategy must be tested separately | Must test image rollback plus forward-compatible DB migrations |
+| Network / TLS / custom domain | API public domain and HTTPS verified | Private DB connection configured | Domain, TLS, reverse proxy, firewall and egress need setup |
+| Cost predictability | Free credit model; service may sleep/stop; not a guaranteed zero-cost production SLA | Free plan limits; verify current quota and retention | Requires exact VPS and storage price quote before commitment |
+| Data portability | Container image and source are portable | Standard PostgreSQL; dump/restore portability expected but not yet drill-proven | Docker/PostgreSQL dump and restore is the intended portability path |
+
+## Mandatory qualification tests
+
+Record date, environment, exact plan, commands/requests, measured results, limitations and evidence link for each test:
+
+- [ ] Cold start, idle sleep, restart and service recovery.
+- [ ] 24–72 hour uptime/availability observation under representative non-critical load.
+- [ ] API p50/p95 latency and DB connection pool behavior.
+- [ ] Concurrent booking/allocation race and transaction rollback.
+- [ ] Database connection cap, statement timeout and pool exhaustion behavior.
+- [ ] Worker process, retries, dead-letter handling and scheduled execution.
+- [ ] Media upload, private document access, file size limits and durable storage.
+- [ ] Encrypted backup to a different provider/location and restore to a clean isolated database.
+- [ ] Full export of customer/catalogue/booking/finance records and validation of row counts/checksums.
+- [ ] Deploy rollback with forward-compatible migrations.
+- [ ] Secret rotation, least-privilege DB credentials and access log review.
+- [ ] Cost estimate for expected requests, database storage/compute, egress, media and backup.
+- [ ] Hostinger VPS installation test, TLS, firewall, PostgreSQL, object storage, worker, cron, monitoring and restore.
+- [ ] Regional network latency from Bali and Singapore for app, database, storage and payment callbacks.
+
+## Decision rule
+
+A platform is production-qualified only when all mandatory tests have evidence, backup/restore is proven, recurring cost is understood and accepted, privacy/security requirements are met, and the owner explicitly approves the target. A successful deployment alone is not a qualification.
+
+## Current conclusion
+
+Railway + Neon prove that the current Go API can run and connect to PostgreSQL in a transition environment. They do **not** yet prove production uptime, complete business-system capacity, durable media storage, worker/scheduler reliability, backup recovery, finance/payment readiness or acceptable production cost. Hostinger VPS remains a candidate target, not a tested or purchased environment.

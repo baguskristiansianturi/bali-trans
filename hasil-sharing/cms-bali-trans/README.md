@@ -26,6 +26,10 @@
 - Backend: Go 1.23; database: PostgreSQL; **tidak menggunakan Supabase kecuali ada keputusan baru dari Mas Bagus**.
 - Target waktu pembelian hosting: diharapkan sekitar satu bulan jika dana tersedia; ini perkiraan/harapan, bukan tenggat atau janji.
 
+
+- **Master backend-first system blueprint:** `MASTER-BACKEND-FOUNDATION.md` menetapkan denah seluruh domain perusahaan pariwisata, modular monolith, API-first, urutan backend sebelum frontend, standar data/keuangan, dan kriteria selesai. `PLATFORM-CAPABILITY-REGISTER.md` mencatat bukti kemampuan/batas hosting yang diuji.
+- **Arah kerja aktif:** backend business foundation didahulukan. Frontend tidak didesain ulang atau diintegrasikan ke API domain baru sebelum kontrak OpenAPI, layanan domain, migrasi, dan PostgreSQL integration tests untuk slice tersebut lulus. Kewenangan staf/approval rinci ditunda sesuai arahan pengguna.
+
 ## 1. Tujuan
 
 Membangun CMS Bali Trans yang benar-benar operasional untuk mengelola paket wisata dan artikel: draft, review, preview, publikasi, harga, itinerary, foto/media, FAQ, SEO, audit perubahan, backup, dan integrasi ke frontend publik.
