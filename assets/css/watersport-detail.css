@@ -101,3 +101,5 @@ img,video,svg{max-width:100%}
  .tags a{font-size:11px;padding:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){.gallery{scroll-behavior:auto}}
+
+.bt-activity-catalog-link{margin:18px 0 8px}.bt-activity-catalog-link a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #dce7ec;border-radius:999px;color:#176b91;font-size:12px;font-weight:600;text-decoration:none}.bt-activity-catalog-link a:hover{background:#f3f8fa}
