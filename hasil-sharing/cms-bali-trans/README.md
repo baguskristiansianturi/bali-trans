@@ -6,7 +6,7 @@ Dokumen ini adalah sumber acuan proyek untuk membangun dan mengoperasikan CMS Ba
 - **Folder proyek:** `hasil-sharing/cms-bali-trans/`
 - **Dokumen utama:** `README.md`
 - **Checklist kerja:** `CHECKLIST.md`
-- **Status:** Workspace dashboard statis tahap awal sudah dibuat di `admin/`; backend Go dan CMS operasional belum tersedia.
+- **Status per 24 Desember 2026:** Fondasi Go API + PostgreSQL dan container dashboard sudah masuk repository serta lulus CI. Server/database belum diprovisikan; integrasi dashboard ke API dan aktivasi data operasional masih berjalan.
 - **Pemilik keputusan produk/desain:** Mas Bagus.
 
 ## 1. Tujuan proyek
@@ -155,3 +155,23 @@ Rincian implementasi, uji, dan status deploy dicatat pada `CHECKLIST.md`. Dashbo
 Admin Workspace memuat Bedugul Tour Bali sebagai fixture pertama secara otomatis jika record tersebut belum ada pada localStorage browser. Data fixture mengikuti halaman master `bedugul-tour.html`, termasuk dua opsi harga (Reguler Rp700.000/mobil dan All Inclusive Rp490.000/orang), isi/tidak termasuk per opsi, itinerary dengan waktu perkiraan, fasilitas, FAQ, foto + alt, dan SEO.
 
 Fixture tidak menimpa data Bedugul yang telah diedit dan tidak menghapus draft lain. Pada browser yang telah memiliki draft lama, Bedugul akan ditambahkan satu kali. Pengguna dapat membuka Paket wisata → Edit untuk mencoba alur perubahan. Ini tetap data latihan di localStorage, bukan database bersama; pengujian pertama kali yang benar-benar bersih memerlukan browser/site storage yang belum pernah dipakai.
+
+## 13. Keputusan terbaru — production-first, 24 Desember 2026
+
+Keputusan sebelumnya untuk menjadikan penyimpanan lokal/Codespaces sebagai tahap operasional sementara **digantikan**. Mas Bagus meminta sistem dibangun langsung sebagai CMS yang menyimpan data permanen, lalu diuji sambil digunakan. Jangan menambah demo/localStorage sebagai tujuan produk atau membuat ulang UI yang tidak diperlukan.
+
+Implementasi fondasi yang sudah masuk repository:
+- backend/ berisi Go 1.23 API, PostgreSQL schema, sesi admin server-side, password hash bcrypt, CSRF token, cookie sesi HttpOnly, endpoint CRUD paket, endpoint publik yang hanya membaca paket berstatus published, dan audit event dasar.
+- backend/Dockerfile membangun image API sekaligus membawa folder admin/ yang ada agar dashboard dapat disajikan pada origin yang sama dengan API.
+- backend/docker-compose.yml menyediakan stack Go + PostgreSQL dengan named volume.
+- .github/workflows/backend-ci.yml menjalankan go test -race -cover, go vet, go build, dan Docker image build.
+- Pengujian backend run 51561865249 berstatus success untuk test, vet, build, dan container build.
+
+Batasan yang masih nyata:
+- Belum ada server Go atau database PostgreSQL aktif. Workspace Render yang diperiksa kosong; keputusan hosting produksi tetap Hostinger.
+- Belum ada kredensial admin produksi, domain/API HTTPS, backup terjadwal dan restore teruji.
+- Dashboard admin/ saat ini masih berisi implementasi lama berbasis localStorage; belum boleh dipakai untuk menyimpan data operasional permanen. Integrasi UI ke endpoint Go harus diselesaikan sebelum CMS dinyatakan bisa dipakai.
+- Data fixture Bedugul belum dimigrasikan ke database. Harga fixture perlu dikonfirmasi sebelum publikasi.
+- Blog CMS dan Media Library belum diimplementasikan.
+
+**Aturan lanjut:** jangan mengklaim CMS operasional hanya karena backend berhasil dibangun. Selesaikan integrasi dashboard, provision server/database yang disetujui, konfigurasi HTTPS dan backup, migrasikan Bedugul, lalu verifikasi create/edit/reopen/publish dari browser HP terhadap database yang sama.
