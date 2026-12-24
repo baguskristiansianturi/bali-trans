@@ -39,7 +39,7 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 		t.Fatalf("read migration ledger: %v", err)
 	}
 	if migrationCount != 6 {
-		t.Fatalf("expected seven recorded migrations, got %d", migrationCount)
+		t.Fatalf("expected eight recorded migrations, got %d", migrationCount)
 	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		t.Fatalf("insert Bedugul seed: %v", err)
@@ -596,7 +596,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
 	if migrationCount != 6 {
-		t.Fatalf("expected all seven migrations recorded after legacy upgrade, got %d", migrationCount)
+		t.Fatalf("expected all eight migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
 		t.Fatalf("reapply legacy upgrade idempotently: %v", err)
