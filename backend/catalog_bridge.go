@@ -12,7 +12,21 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-var legacyMoneyPattern = regexp.MustCompile(`^[0-9]+(?:\\.[0-9]{1,2})?$`)
+var legacyMoneyPattern = regexp.MustCompile(`^[0-9]+(?:\.[0-9]{1,2})?package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"strings"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+)
 
 type legacyPackagePrice struct {
 	Label  string          `json:"label"`
