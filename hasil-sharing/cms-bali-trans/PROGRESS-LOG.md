@@ -721,3 +721,12 @@ Status verifikasi:
 - PostgreSQL integration test menguji dua harga draft exact, satu itinerary day/lima items, enam FAQ, SEO noindex dan idempotent second run.
 - CI `51646552569` PASS (Go tests/race, vet, API build, Docker); CI `51646612757` PASS pada head dokumentasi terbaru.
 - Belum ada catalogue CRUD API dan legacy package write belum dual-write; jangan konsumsi tabel canonical dari frontend sebelum write synchronization dan API cutover selesai.
+
+
+## 25 Desember 2026 — bridge deployed and verified live
+
+- Merge commit `cbb9981c98c4fe268bd6b745dc0c005000b6805a`; main backend CI `51646829190` SUCCESS.
+- Railway deployment `49affa31-23f6-47dd-901c-cd3261ff3d5b` SUCCESS; commit `2247e2797dd3c3f59e31bcf8a789ec3697c1c7d1`.
+- Railway verifier `0060e1a9-cbb3-4a2b-9037-cc28eafe4b3e` VERIFIED: GET `/readyz` 200 in 354ms. Verifier `7189f2cf-926d-4953-84a2-c3f00fcd1701` VERIFIED: GET `/api/v1/packages` 200 in 275ms.
+- Live Neon verification: 4 migration rows, 52 public tables; 1 legacy Bedugul draft linked to 1 canonical `one_day_tour`; 2 draft rates exactly IDR 700000/per_vehicle and IDR 490000/per_person; 1 itinerary day/5 items; 6 FAQs; SEO `noindex,nofollow`. Customers/vendors/bookings/invoices/payments remain 0.
+- No frontend changes. The canonical catalogue has not yet been exposed to frontend; legacy writes are not yet dual-written. Next: canonical catalogue/pricing APIs and safe compatibility write cutover.
