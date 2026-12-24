@@ -542,3 +542,14 @@ Status verifikasi:
 - Percobaan `create_deployment` untuk repo `baguskristiansianturi/bali-trans`, branch `main`, service `bali-trans-api` ditolak Railway sebelum service dibuat: Railway tidak dapat membaca repository melalui akun GitHub pengguna. Pesan error meminta memeriksa nama repo dan akses GitHub App Railway.
 - Tidak ada service atau deployment yang dibuat, tidak ada perubahan pada Neon, dan tidak ada paket berbayar/upgrade yang diaktifkan.
 - Prasyarat berikutnya: pengguna perlu memberi GitHub App Railway akses ke repository `baguskristiansianturi/bali-trans` melalui konfigurasi instalasi GitHub App. Setelah akses terbukti, lanjutkan deploy dengan Dockerfile `backend/Dockerfile` dan context root. Setelah itu barulah konfigurasi secret database/admin dan uji deployment.
+
+
+## 25 Desember 2026 — Railway setup dan hasil verifikasi
+
+- Created Railway project `Bali Trans` (project `1d7ff409-60f4-4be7-8730-88aa6e89137a`) and production environment `1f56ba6b-58b2-42dd-a04d-a8facc9af975`.
+- Connected GitHub repository `baguskristiansianturi/bali-trans`, branch `main`, to service `bali-trans-api` (`d59a98fc-9d19-4b9f-bea2-73928cef1f3f`).
+- Configured Dockerfile path `backend/Dockerfile`, Singapore region `asia-southeast1`, `/healthz` healthcheck, ON_FAILURE restart policy, Railway public domain `bali-trans-api-production.up.railway.app`, and service variables including Neon DATABASE_URL and bootstrap admin credentials. Secret values are intentionally excluded from this log.
+- Railway build attempts: `242f96e0-d4dc-4b4b-a278-926cb08f5e89` FAILED; `c6393579-0081-4765-bce5-b5fe569d5cd9` FAILED; `150f91ca-3b76-4176-b1ae-96bd1d4e1c2a` FAILED per verifier. Failure stage: BUILD_IMAGE. Railway diagnosis reports generic image-build failure; RailQL build log query returned no rows, so root cause is not yet evidenced. Stop repeated deploy attempts until full build logs or a specific root cause are available.
+- Verifiers for `/healthz` and `/readyz` did not pass because the deployment failed before going live. Neon project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans` remains empty with no migrations.
+- Billing check: workspace plan trial, current and projected bill $0, $5 credit; no paid upgrade or payment method was enabled.
+- Current state: source and infrastructure configuration are present, but API is NOT live and CMS is NOT operational. Next action is evidence-led diagnosis of Docker build context/path; only then redeploy and test health, readiness, migrations, admin login and CRUD.
