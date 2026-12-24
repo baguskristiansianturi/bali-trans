@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 25 Desember 2026 — backend foundation schema deployed. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
@@ -12,14 +12,14 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Tetapkan satu Tourism Business Management System terpadu: satu Go API + PostgreSQL, modular monolith, admin sebagai client internal, website publik sebagai client terpisah.
 - [x] Tetapkan daftar domain minimum dan hubungan antardomain pada MASTER-BACKEND-FOUNDATION.md.
 - [x] Tetapkan prinsip API-first, backend-authoritative, exact decimal money, timezone-aware timestamps, idempotency, pagination, immutable financial history, dan portability.
-- [~] Buat capability register Railway/Neon/Hostinger berdasarkan bukti uji; bedakan fakta terverifikasi, batas Free, dan hal yang belum diuji.
+- [x] Buat capability register awal Railway/Neon/Hostinger; fakta terverifikasi, batas Free, dan hal yang belum diuji sudah dipisahkan. Pengujian kapasitas/produksi masih terbuka.
 - [ ] Audit struktur Go saat ini dan pecah package/domain secara bertahap tanpa mengubah perilaku endpoint CMS yang sudah live.
 - [ ] Tambahkan config validation, structured logging, request ID, graceful shutdown, shared error envelope, bounded pagination, dan version/concurrency contract.
 - [ ] Tetapkan OpenAPI sebagai kontrak API; CI harus memvalidasi spesifikasi dan implementasi.
-- [ ] Pastikan clean-install dan upgrade migration test, migration lock, idempotence, backup/export, serta rollback/cutover notes.
+- [x] Uji clean-install, upgrade schema lama, migration lock, dan idempotence untuk migration 001–004 melalui PostgreSQL CI; backup/export dan rollback/cutover masih terbuka.
 
 ### B1 — Data inti perusahaan dan operasional
-- [~] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; belum dianggap lulus sebelum CI PostgreSQL integration).
+- [x] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; CI PostgreSQL PASS dan live Neon terverifikasi: 52 tabel).
 - [ ] Implementasikan domain services + repository/query boundaries untuk customer, contacts, consent, lead pipeline dan follow-up.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle.
 - [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
@@ -61,12 +61,12 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - [x] Hosting transisi aktif: Railway Free + Neon Free Singapore; target produksi tetap Hostinger VPS.
 - [x] Railway project `Bali Trans`, environment `production`, service `bali-trans-api`, domain publik, Dockerfile `backend/Dockerfile`, dan region Singapore aktif.
-- [x] Deployment aktif `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` pada commit `a48a368fddfe66ab84488a5621bf4172053046a5` berstatus SUCCESS.
-- [x] Neon PostgreSQL terhubung; 3 migrations sudah dijalankan, 19 tabel aplikasi tersedia, satu admin aktif, dan draft Bedugul Tour Bali tersimpan.
+- [x] Deployment aktif `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` pada commit `81c73b1ad0ebbc994c2000da60f6a950e93feb5b` berstatus SUCCESS.
+- [x] Neon PostgreSQL terhubung; 4 migrations sudah dijalankan, 52 tabel publik tersedia, satu admin aktif, dan draft Bedugul Tour Bali tersimpan. Tabel customer/vendor/invoice/payment baru kosong.
 - [x] Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, config API mode true, endpoint admin tanpa sesi 401, dan API publik hanya menampilkan paket published.
-- [x] Backend CI run `51630293425` lulus, termasuk tes sinkronisasi/rotasi password bootstrap; Docker build Railway berhasil setelah Dockerfile menjalankan `go mod tidy`.
+- [x] Backend CI run `51639988738` lulus: migration 001–004 clean/legacy/idempotence, domain-table checks, Go race tests, vet, build, dan Docker image.
 - [x] Billing saat pemeriksaan: penggunaan/proyeksi $0, kredit $5, tanpa upgrade atau resource berbayar.
-- [!] Lingkungan Railway/Neon Free hanya transisi/uji non-kritis; VPS, backup off-server, restore drill, dan cutover belum tersedia.
+- [!] Railway/Neon Free hanya transisi/uji non-kritis; VPS, backup off-server, restore drill, media storage, worker/scheduler, dan cutover belum tersedia.
 - [~] CMS tahap awal: API CRUD draft paket beserta harga, itinerary, FAQ, dan SEO tersimpan di Neon; live API exercise create/read/update/archive lulus secara fungsional dan data uji dibersihkan. Browser automation untuk edit/archive UI belum memperoleh PASS, jadi alur dashboard perlu verifikasi lanjutan. Media Library upload, UI publikasi, editor blog, booking/fleet dashboard, dan integrasi frontend publik masih perlu dikerjakan.
 - [!] Source structure workflow run `51631646193` gagal pada pencarian Bali Activity di viewport 320px untuk query `Belajar surfing`; Admin Workspace edit/persistence test lulus. Ini regresi terpisah dari backend. Jangan menganggap kegagalan ini sebagai kegagalan backend.
 
@@ -380,3 +380,13 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Build finance module with immutable journals, period close, approvals, expense/vendor payable and reconciliation before any live money.
 - [ ] Keep finance, payment credentials, refunds, role changes, payout account changes, bulk exports and period close restricted; never grant unrestricted admin by default.
 - [ ] Run threat model and end-to-end abuse/negative permission tests before declaring readiness.
+
+
+## Bukti terbaru — backend foundation schema (25 Desember 2026)
+
+- [x] PR #57 merged: `81c73b1ad0ebbc994c2000da60f6a950e93feb5b`.
+- [x] CI `51639988738` SUCCESS; PostgreSQL integration test menguji migration 004 dan memastikan tidak ada fixture pelanggan/vendor/invoice/payment.
+- [x] Railway deploy `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` SUCCESS.
+- [x] Live verifier `/healthz` 200, `/readyz` 200, `/api/v1/packages` 200.
+- [x] Neon read-only verification: 4 migration rows, 52 public tables; customers/vendors/invoices/payments = 0.
+- [ ] Jangan menandai B1 domain services/API selesai: schema saja belum cukup. Lanjutkan backend domain implementation dan OpenAPI sebelum frontend.
