@@ -1,12 +1,13 @@
 # Pengembangan Bali Trans
 
-> **Status terbaru — 25 Desember 2026.** Backend Go live di Railway Free dan terhubung ke PostgreSQL Neon Free. Ini lingkungan transisi untuk uji/non-kritis, bukan hosting produksi final. Target produksi tetap Hostinger VPS setelah dana tersedia.
+> **Status terbaru — 26 Desember 2026.** Backend Go live di Railway Free dan terhubung ke PostgreSQL Neon Free. Ini lingkungan transisi untuk uji/non-kritis, bukan hosting produksi final. Target produksi tetap Hostinger VPS setelah dana tersedia.
 
 - API: [https://bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app)
 - Admin CMS server: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/). Jalur `/admin/` pada GitHub Pages diarahkan ke CMS server; jangan gunakan workspace localStorage sebagai penyimpanan operasional.
 - Deployment aktif: `07798301-6719-44de-aab5-ec087a2b9268` — SUCCESS, Singapore; commit backend `5d724bee36f2a85fc68cad9d91227eb75f57535e`.
 - Frontend GitHub Pages: deploy run `51654398059` (run #4210) SUCCESS pada commit `0313a5c1cbf42428e1461c659dc8183467a8082e`; halaman Bedugul dan kartu One Day Tour membaca data CMS hanya saat produk published. Smoke-test search race diperbaiki; validasi browser run #4322 sedang berjalan.
 - Verifier deployment aktif: `/readyz` HTTP 200 (`cc054bb6-dfc5-4d6d-b3d7-fa9259e9702f`), halaman login CMS tampil (`c6094018-df37-4426-b6f9-48fcb17f74d7`), public packages API HTTP 200 (`81ddfe8f-20b4-433d-bbf4-186b3f1be0cd`), dan CORS publik + isolasi draft lulus (`12ab1b5a-81f2-4371-bf20-017138baa3d8`).
+- Reservation & Commerce backend slice sedang divalidasi CI: admin list/create/detail/status, harga dari active rate, customer linkage, audit/status history, dan idempotency. Belum live sampai CI dan Railway deployment lulus; rincian di `PROGRESS-LOG.md`.
 - **Status publikasi Bedugul:** `bedugul-tour-bali` sekarang `published` di database Neon. `GET /api/v1/packages/bedugul-tour-bali` HTTP 200; `GET /api/v1/packages` HTTP 200 dan memuat Bedugul. Dua rate aktif (Rp700.000/mobil; Rp490.000/orang), lima itinerary, enam FAQ, SEO `index,follow`. Railway verifiers `3317770b-e9c2-4297-b723-9f07662f7f77`, `cc0f1611-c138-46dc-bf2e-4cfa39012550`, `ec912e49-d7e5-417d-a1c4-4acc3148e1d4` VERIFIED.
 - Sinkronisasi publish/unpublish/archive dari legacy package API ke canonical catalog (produk, rate, SEO robots) telah diuji dengan PostgreSQL integration test; backend CI run `51653790178` (run #85) SUCCESS.
 - Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 4 migrations, 52 public application tables, 1 active admin, 1 Bedugul draft. Data bisnis lain masih kosong.
