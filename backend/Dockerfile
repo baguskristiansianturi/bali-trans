@@ -3,7 +3,8 @@ WORKDIR /src
 COPY backend/go.mod ./go.mod
 RUN go mod download
 COPY backend/ ./
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/bali-trans-api .
+# Keep peak compiler resource usage predictable on small/free container builders.
+RUN GOMAXPROCS=2 CGO_ENABLED=0 GOOS=linux go build -p=1 -trimpath -ldflags="-s -w" -o /out/bali-trans-api .
 
 FROM alpine:3.21
 RUN addgroup -S app && adduser -S -G app app && apk add --no-cache ca-certificates tzdata
