@@ -6,7 +6,7 @@
 - Branch kerja: `main`
 - Folder sharing: `hasil-sharing/cms-bali-trans/`
 - Status snapshot: 24 Desember 2026
-- Commit repository terakhir yang diperiksa saat pembaruan dokumen: `38b8b5d4c276079a998f905c4f90b85012b36fa8`
+- Baseline audit kode sebelum hardening JSON: `38b8b5d4c276079a998f905c4f90b85012b36fa8`
 - Keputusan hosting: Hostinger VPS ketika siap; VPS belum dimiliki atau diprovisikan.
 - Backend: Go 1.23; database: PostgreSQL; **tidak menggunakan Supabase**.
 
