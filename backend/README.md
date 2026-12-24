@@ -61,3 +61,8 @@ Mutasi paket create/update/archive dan penulisan audit event berjalan dalam satu
 
 
 Upgrade kompatibilitas diuji pada schema lama yang sudah menjalankan migration 001 tetapi belum memiliki `schema_migrations`: runner membuat ledger, mengadopsi schema lama melalui reapply idempotent 001, lalu menerapkan 002 dan 003. Integration test memastikan ledger berisi tiga versi dan reapply tidak menggandakan record.
+
+
+## Business management foundation — migration 004
+
+Migration `004_business_management_foundation.sql` adds an initial normalized schema layer for customers/consents, CRM leads/follow-ups, suppliers, booking channel/customer and price snapshots, booking status history, operational assignments, fleet maintenance, media metadata, product itinerary/FAQ/SEO, quotations/invoices, payment attempts/payments/provider webhooks/refunds, accounting periods/chart of accounts/journals/cash accounts/expenses/vendor bills, notification templates/jobs/attempts, business settings and private document references. It creates schema only and inserts no fabricated business records. It does not yet provide the corresponding complete APIs, services, workers, OpenAPI contracts or dashboard modules. Do not deploy this migration to the active database until PostgreSQL integration CI passes and the migration is reviewed.
