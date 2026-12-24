@@ -21,7 +21,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Pisahkan bukti historis ke `PROGRESS-LOG.md`.
 - [ ] Audit penuh repository: route, halaman, asset, data sources, dependency, workflow, dan perubahan tak terdokumentasi.
 - [ ] Audit sumber data `assets/js/data.js`, `content/bali-master-data.json`, data blog, dan data tour; petakan konsumen masing-masing.
-- [ ] Audit route publik, canonical, sitemap, robots, preview, dan strategi SEO/static rendering.
+- [ ] Audit route publik, canonical, sitemap, robots, preview, dan strategi SEO/static rendering. SEO Monitor run `51564264369` masih gagal pada temuan site-wide: `private-transport.html` noindex tetapi masuk sitemap, duplicate title/description, beberapa halaman kehilangan H1/meta description, deskripsi terlalu panjang, serta broken local reference di `project-preview/index.html`. Temuan ini perlu dipilah per halaman; jangan mengubah desain master untuk memperbaiki audit.
 - [ ] Audit master blog dan minta persetujuan desain sebelum mengunci template blog.
 
 ## P1 — Backend Go dan PostgreSQL
@@ -47,7 +47,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Audit transaction boundary, error handling, context timeout, koneksi DB, dan graceful shutdown.
 - [ ] Tambahkan rate limiting/brute-force protection untuk login.
 - [ ] Audit session expiry, cleanup sesi lama, cookie flags, CSRF, CORS, dan deployment di balik reverse proxy HTTPS.
-- [~] Perketat JSON decoder (perubahan kode + test sudah dibuat; menunggu hasil backend CI untuk menandai selesai).
+- [x] Perketat JSON decoder agar hanya menerima satu dokumen JSON; trailing JSON/garbage dan unknown fields ditolak. Test backend lulus pada run `51564264400`.
 - [ ] Audit validasi data paket secara mendalam: nested price, itinerary, FAQ, SEO, image URL, panjang field, status, dan slug.
 - [ ] Pastikan perubahan status publish/unpublish eksplisit dan tercatat; jangan sampai edit konten tanpa sengaja mengubah status.
 - [ ] Pastikan audit event gagal/berhasil ditangani konsisten dan tidak diam-diam hilang.
@@ -135,6 +135,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ## Bukti terbaru yang sudah tercatat
 
 - Backend CI run `51562824652`: success; PostgreSQL integration, Go race tests, vet, build, dan Docker image build lulus.
+- Backend CI run `51564264400`: success; test strict JSON tambahan, Go race tests, vet, build, dan Docker image build lulus.
 - GitHub Pages deployment run `51562996656`: success untuk website statis/dokumen saja, **bukan** deployment Go API.
 - Website validation run `51562996746`: status terakhir pada catatan lama masih berjalan; harus diperiksa ulang sebelum menyatakan lulus/gagal.
 - Commit terakhir yang diperiksa saat pembaruan dokumen: `38b8b5d4c276079a998f905c4f90b85012b36fa8`.
