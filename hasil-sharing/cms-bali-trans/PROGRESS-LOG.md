@@ -275,3 +275,16 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Batasan data: katalog saat ini hanya memiliki empat kartu contoh editorial. Kategori induk sudah ditetapkan, tetapi Rekreasi & Hiburan, Budaya & Tradisi, dan Relaksasi & Wellness belum memiliki inventaris kartu produk yang terverifikasi. Jangan mengisi destinasi/produk rekaan; tambahkan setelah data aktivitas disetujui.
 - Perubahan ini menata taksonomi katalog Bali Activity. Landing page Watersport Tanjung Benoa dan Adventure adalah halaman subkategori/kelompok, bukan kategori induk tersendiri.
 - Deployment dan hasil browser workflow untuk commit taksonomi masih perlu dikonfirmasi sebelum menyatakan live.
+
+
+## 24 Desember 2026 — konsolidasi katalog Aktivitas & Pengalaman
+
+- Keputusan: Aktivitas dan Pengalaman adalah satu katalog publik. Tidak dibuat dua katalog terpisah. Katalog kanonis `things-to-do-bali.html`, label publik **Aktivitas & Pengalaman Bali**.
+- `/bali-activity/` dan `/bali-adventure-activities.html` dijadikan redirect kompatibilitas menuju katalog tunggal. Global navigation mengarahkan menu Aktivitas ke katalog kanonis; footer tidak lagi menampilkan tautan Things to Do sebagai katalog kedua. Tautan Tiket Atraksi tetap diarahkan ke halaman tiket terpisah karena merupakan alur produk/transaksi.
+- Katalog menggabungkan penelusuran kategori dan lokasi. Pengunjung dapat menelusuri aktivitas/pengalaman di satu area, bukan memisahkan kelas, atraksi, petualangan, atau kegiatan santai ke katalog berbeda.
+- Kelompok yang saling tumpang tindih diringkas: Bahari & Aktivitas Air; Petualangan & Outdoor; Budaya & Kreativitas; Kuliner; Wellness & Relaksasi; Alam & Pemandangan; Rekreasi & Atraksi. Nama tempat seperti Bali Safari dan Bali Zoo disimpan sebagai lokasi/destinasi, bukan kategori induk.
+- Data katalog menambahkan Bali Safari dan Bali Zoo sebagai entitas lokasi serta contoh aktivitas kunjungan; menambahkan contoh kelas memasak Bali, workshop perak, melukis, menari, dan pertunjukan budaya di Ubud. Relasi lokasi pada inventaris lama masih perlu audit faktual per aktivitas; jangan menyatakan semua kegiatan tersedia di area hanya berdasarkan asumsi.
+- Halaman detail pengalaman menampilkan tautan kategori kembali ke katalog dengan filter kategori. 14 halaman detail Watersport diberi tautan kembali ke kategori Bahari & Aktivitas Air.
+- Halaman kanonis diubah menjadi indexable dengan canonical sendiri. CSS tambahan hanya untuk kartu penjelajahan area dan tautan kategori detail.
+- Berkas utama: `things-to-do-bali.html`, `assets/js/things-to-do-bali.js`, `assets/css/things-to-do-bali.css`, `bali-activity/index.html`, `bali-adventure-activities.html`, `assets/js/global-shell.js`, `assets/css/watersport-detail.css`, serta 14 detail watersport.
+- Status: perubahan kode tersimpan di default branch; perlu validasi syntax/browser untuk query category/area, pengecekan tautan nav/redirect, dan deployment Pages sebelum dinyatakan live.
