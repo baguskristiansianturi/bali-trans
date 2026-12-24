@@ -484,3 +484,13 @@ Status verifikasi:
 - GitHub backend workflow run `51614800592` succeeded on commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f`.
 - Source validation workflow run `51614800591` failed at `scripts/bali-activity-smoke.mjs:41`: at 320px, Things To Do search query “Belajar surfing” returned four matches including a broad destination and unrelated sunset/play cards. Shared shell tests across 57 pages and Admin Workspace persistence/responsive tests passed before the failure. Later workflow steps were skipped. This is a current frontend search regression/test mismatch to investigate separately; it is not evidence of a backend failure.
 - Updated `README.md` and `CHECKLIST.md` with the above evidence. No live API claim is made. Next infra gate: Render requires payment information before it will plan even the Free Blueprint; the Go API also requires `ADMIN_USERNAME` and `ADMIN_PASSWORD` (minimum 14 characters) before startup. After service creation, run DB migrations via startup and verify health/readiness, login, CSRF, CRUD, and persistence.
+
+
+## 24 Desember 2026 — percobaan pembuatan Render Free secara langsung
+
+- Setelah Blueprint gagal planning dengan `need_payment_info`, dicoba jalur Direct Creation melalui konektor Render untuk membuat `bali-trans-api` dari repository `baguskristiansianturi/bali-trans`, branch `main`, Dockerfile `backend/Dockerfile`, region Singapore, health check `/healthz`, dan argumen `plan: free` eksplisit.
+- Render API menolak permintaan sebelum service dibuat: HTTP 402, `Payment information is required to complete this request. To add a card, visit https://dashboard.render.com/billing`.
+- Pemeriksaan ulang `list_services` pada workspace Bali bagus menghasilkan daftar kosong. Tidak ada service, deploy, atau biaya yang tercipta dari percobaan ini.
+- Dokumentasi resmi Render menyatakan tutorial Free deployment tidak memerlukan pembayaran. Jadi, pesan 402 merupakan blokir aktual pada akun/workspace atau endpoint konektor ini; belum ada bukti untuk menyimpulkan semua akun Render Free wajib kartu. Pengguna tidak perlu mengurus Billing atau menambahkan kartu atas arahan kita.
+- Koyeb bukan alternatif tanpa kartu: dokumentasi resminya menyatakan kartu kredit wajib untuk pencegahan fraud dan menjelaskan pre-authorization $29. Tidak dipilih.
+- Status: Render Free terblokir pada akun saat ini. Langkah berikutnya adalah mengevaluasi penyedia yang dapat menjalankan Go container/service tanpa kartu dan tanpa mengubah arsitektur Go + PostgreSQL; jangan membuat resource berbayar atau mengirim pengguna ke proses Billing.
