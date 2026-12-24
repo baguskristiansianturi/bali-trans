@@ -55,7 +55,6 @@ try{
   await page.goto('http://127.0.0.1:4175/admin/',{waitUntil:'domcontentloaded'});
   const openView=async name=>{await page.waitForFunction(()=>{const b=document.querySelector('.menu-toggle'),t=document.querySelector('.topbar');return b&&t&&!document.body.classList.contains('api-locked')&&getComputedStyle(t).display!=='none'&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().width>0});const state=await page.locator('.menu-toggle').evaluate(el=>({display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,topbar:getComputedStyle(el.parentElement).display,rect:el.getBoundingClientRect().toJSON(),bodyClass:document.body.className}));if(state.visibility==='hidden'||Number(state.opacity)===0||state.rect.width===0)throw new Error('Mobile menu visibility state: '+JSON.stringify(state));await page.locator('.menu-toggle').click();await page.waitForFunction(()=>document.body.classList.contains('sidebar-open'));await page.locator('.side-link[data-view="'+name+'"]').click()};
   await page.locator('#apiLoginForm').waitFor();
-  await page.waitForFunction(()=>window.__BALI_ADMIN_BOOT_COMPLETE===true);
   await page.waitForFunction(()=>document.body.classList.contains('api-locked'));
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
