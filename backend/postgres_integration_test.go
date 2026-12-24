@@ -38,8 +38,8 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 11 {
-		t.Fatalf("expected eleven recorded migrations, got %d", migrationCount)
+	if migrationCount != 12 {
+		t.Fatalf("expected twelve recorded migrations, got %d", migrationCount)
 	}
 	var memberTables, economicsColumns, watersportCategory int
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('customer_accounts','customer_sessions')").Scan(&memberTables); err != nil {
@@ -60,6 +60,13 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	}
 	if economicsColumns != 3 {
 		t.Fatalf("expected internal cost, operational cost and compare-at columns, got %d", economicsColumns)
+	}
+	var fleetYearColumn int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='fleet_units' AND column_name='model_year'").Scan(&fleetYearColumn); err != nil {
+		t.Fatalf("check physical fleet unit model year column: %v", err)
+	}
+	if fleetYearColumn != 1 {
+		t.Fatalf("expected model year on each physical fleet unit, got %d", fleetYearColumn)
 	}
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM catalog_categories child JOIN catalog_categories parent ON parent.id=child.parent_id WHERE parent.slug='activity' AND child.slug='watersport'").Scan(&watersportCategory); err != nil {
 		t.Fatalf("check Activity / Watersport category seed: %v", err)
@@ -621,8 +628,8 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
-	if migrationCount != 11 {
-		t.Fatalf("expected all eleven migrations recorded after legacy upgrade, got %d", migrationCount)
+	if migrationCount != 12 {
+		t.Fatalf("expected all twelve migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
 		t.Fatalf("reapply legacy upgrade idempotently: %v", err)
@@ -630,8 +637,8 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger after reapply: %v", err)
 	}
-	if migrationCount != 11 {
-		t.Fatalf("reapply must not duplicate eleven migration rows, got %d", migrationCount)
+	if migrationCount != 12 {
+		t.Fatalf("reapply must not duplicate twelve migration rows, got %d", migrationCount)
 	}
 }
 
