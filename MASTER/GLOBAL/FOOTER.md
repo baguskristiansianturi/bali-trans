@@ -11,9 +11,9 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 ## Struktur yang diterapkan
 
 1. Identitas Bali Trans, deskripsi singkat, dan tautan Tentang Kami.
-2. Navigasi **Jelajah**: Destinasi, Atraksi, Tour, Things to Do Bali, dan Blog Bali Trans.
+2. Navigasi **Jelajah**: Destinasi, Aktivitas & Pengalaman, Paket Wisata, dan Blog Bali Trans.
 3. Navigasi **Layanan Pelanggan**: Bantuan, Kontak Kami, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi.
-4. Navigasi **Produk & Layanan**: Tiket Atraksi, One Day Tour, Bali Tour Package, Private Transport, dan Sewa Mobil Bali.
+4. Navigasi **Produk & Layanan**: One Day Tour, Paket Wisata Multi-Hari, Private Transport, dan Sewa Mobil Bali. Tiket atraksi hanya ditampilkan setelah katalog tiket/transaksi benar-benar aktif.
 5. Area media sosial.
 6. Metode pembayaran.
 7. Baris hak cipta dan penutup.
@@ -22,6 +22,8 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 - Semua tautan footer dirakit dari objek rute bersama di `assets/js/global-shell.js`.
 - Tautan **Blog Bali Trans** harus menuju katalog blog di `/blog/`, bukan rute SPA homepage.
+- Tautan **Aktivitas & Pengalaman** harus menuju satu katalog kanonis `/things-to-do-bali.html`; jangan menambahkan tautan katalog Activity/Experience/Adventure yang terpisah.
+- Jangan menampilkan halaman placeholder `noindex` sebagai jalur utama footer. Halaman tiket atraksi saat ini belum aktif dan tidak ditautkan dari footer.
 - Penanganan navigasi SPA hanya boleh mengambil alih tautan yang benar-benar menunjuk dokumen entry `index.html` pada origin dan path homepage yang sama.
 - Tautan ke direktori halaman mandiri seperti `/blog/` harus dibiarkan melakukan navigasi browser normal.
 - URL publik yang sudah digunakan tetap dipertahankan; jangan mengubah struktur URL hanya untuk merapikan kode.
