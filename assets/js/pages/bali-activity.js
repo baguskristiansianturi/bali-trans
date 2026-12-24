@@ -1,37 +1,23 @@
 (function(){
-  'use strict';
-  const form=document.getElementById('baSearchForm');
-  const input=document.getElementById('baSearchInput');
-  const grid=document.getElementById('baActivityGrid');
-  const cards=grid?Array.from(grid.querySelectorAll('.ba-activity-card')):[];
-  const empty=document.getElementById('baEmptyState');
-  const hint=document.getElementById('baSearchHint');
-  if(!form||!input||!grid)return;
-  function filter(query){
-    const q=String(query||'').trim().toLocaleLowerCase('id');
-    let shown=0;
-    cards.forEach(card=>{
-      const hay=(card.dataset.name+' '+card.dataset.category+' '+card.dataset.location).toLocaleLowerCase('id');
-      const match=!q||q.split(/\s+/).every(term=>hay.includes(term));
-      card.hidden=!match;
-      if(match)shown++;
-    });
-    if(empty)empty.hidden=shown!==0;
-    if(hint)hint.textContent=q?(shown+' aktivitas ditemukan'):'';
-  }
-  form.addEventListener('submit',event=>{event.preventDefault();filter(input.value);document.getElementById('aktivitas').scrollIntoView({behavior:'smooth',block:'start'});});
-  input.addEventListener('input',()=>filter(input.value));
-  document.querySelectorAll('a[data-category]').forEach(link=>{
-    link.addEventListener('click',()=>{
-      const terms=(link.dataset.category||'').split(/\s+/).filter(Boolean);
-      cards.forEach(card=>{
-        const cats=(card.dataset.category||'').split(/\s+/);
-        card.hidden=terms.length>0&&!terms.some(term=>cats.includes(term));
-      });
-      const count=cards.filter(card=>!card.hidden).length;
-      if(empty)empty.hidden=count!==0;
-      if(hint)hint.textContent=count+' aktivitas ditampilkan';
-    });
-  });
-  document.querySelectorAll('[data-search]').forEach(link=>link.addEventListener('click',()=>{input.value=link.dataset.search||'';filter(input.value);}));
+'use strict';
+const form=document.getElementById('baSearchForm'),input=document.getElementById('baSearchInput'),grid=document.getElementById('baActivityGrid'),empty=document.getElementById('baEmptyState'),hint=document.getElementById('baSearchHint');
+const cards=grid?Array.from(grid.querySelectorAll('.ba-activity-card')):[];
+if(!form||!input||!grid)return;
+let parent='',subcategory='';
+function apply(){
+ const terms=(input.value||'').trim().toLocaleLowerCase('id').split(/\s+/).filter(Boolean);let count=0;
+ cards.forEach(card=>{
+  const parents=(card.dataset.parentCategory||'').split(/\s+/),subs=(card.dataset.subcategory||'').split(/\s+/);
+  const hay=[card.dataset.name,card.dataset.parentCategory,card.dataset.subcategory,card.dataset.place,card.dataset.location].join(' ').toLocaleLowerCase('id');
+  const show=(!parent||parents.includes(parent))&&(!subcategory||subs.includes(subcategory))&&(!terms.length||terms.every(term=>hay.includes(term)));
+  card.hidden=!show;if(show)count++;
+ });
+ if(empty)empty.hidden=count!==0;
+ if(hint)hint.textContent=(terms.length||parent||subcategory)?count+' aktivitas ditemukan':'';
+}
+form.addEventListener('submit',e=>{e.preventDefault();apply();document.getElementById('aktivitas').scrollIntoView({behavior:'smooth',block:'start'});});
+input.addEventListener('input',apply);
+document.querySelectorAll('[data-parent-category]').forEach(link=>link.addEventListener('click',()=>{parent=link.dataset.parentCategory||'';subcategory='';apply();}));
+document.querySelectorAll('[data-subcategory-filter]').forEach(link=>link.addEventListener('click',()=>{subcategory=link.dataset.subcategoryFilter||'';apply();}));
+document.querySelectorAll('[data-search]').forEach(link=>link.addEventListener('click',()=>{parent='';subcategory='';input.value=link.dataset.search||'';apply();}));
 })();
