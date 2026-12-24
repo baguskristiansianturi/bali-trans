@@ -35,7 +35,8 @@ try {
 
     for (const query of ['Pantai Kuta', 'Belajar surfing']) {
       await thingsPage.locator('#tdSearchInput').fill(query);
-      await thingsPage.waitForFunction(() => document.querySelectorAll('#tdResultsGrid .td-card').length > 0);
+      await thingsPage.waitForFunction(value => [...document.querySelectorAll('#tdResultsGrid .td-card h3')]
+        .some(node => node.textContent.toLocaleLowerCase('id').includes(value.toLocaleLowerCase('id'))), query);
       const matches = await thingsPage.locator('#tdResultsGrid .td-card h3').allTextContents();
       if (!matches.some(title => title.toLocaleLowerCase('id').includes(query.toLocaleLowerCase('id')))) {
         throw new Error(viewport.name + ' Things to Do search failed for ' + query + ': ' + JSON.stringify(matches));
