@@ -815,3 +815,10 @@ Status verifikasi:
 
 - Backend CI run `51654304506` (run #86) SUCCESS setelah integration test diperluas: public detail Bedugul harus 200 saat published dan 404 setelah unpublish. Go tests, vet, API build, dan Docker image build seluruhnya lulus.
 - Memperbaiki race pada browser smoke test Things to Do: tes sekarang menunggu judul hasil yang cocok, bukan sekadar menunggu jumlah kartu > 0. Commit `0313a5c1cbf42428e1461c659dc8183467a8082e`; source validation run #4322 masih berjalan saat catatan ini diperbarui.
+
+### Publikasi Bedugul selesai — 25 Desember 2026
+
+- Setelah memvalidasi field wajib publish (7 field teks, URL gambar HTTPS, SEO title 61 karakter, SEO description 155 karakter, dua nominal harga positif, lima itinerary dengan waktu dan judul), record `bedugul-tour-bali` dipublikasikan pada Neon database. Status `tour_packages` dan `catalog_products` menjadi `published`; dua `pricing_rates` menjadi `active`; SEO menjadi `index,follow`; audit event `publish` dicatat dengan actor sistem/null dan rincian sumber tindakan.
+- Railway verifier VERIFIED: detail API HTTP 200, daftar API HTTP 200 berisi Bedugul, CORS lintas origin lulus, dua pilihan harga dan lima itinerary tersedia. Verifier IDs: `3317770b-e9c2-4297-b723-9f07662f7f77`, `cc0f1611-c138-46dc-bf2e-4cfa39012550`, `ec912e49-d7e5-417d-a1c4-4acc3148e1d4`.
+- Menambahkan browser regression test untuk Bedugul detail (360/390/430px: dua harga, lima itinerary, enam FAQ, tanpa overflow) dan One Day Tour card (390px: title/summary dari CMS). Test ditambahkan di `scripts/package-page-smoke.mjs`; run #4327 masih berjalan saat update ini.
+- Memperbaiki allowlist outbound-link agar mengakui domain API Railway sebagai layanan first-party milik proyek; commit `f99546c4473f6ab7c8e79ab9700e87829b11ca2a`.
