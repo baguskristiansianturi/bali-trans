@@ -101,7 +101,8 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ## P3 — Data paket dan template publik
 ### Bali Activity catalogue
 - [x] Build responsive `/bali-activity/` catalogue using page-scoped CSS/JS and the existing Global Shell.
-- [x] Add hero search, eight category shortcuts, popular activity cards, promotional banner, category tiles, area discovery, and SEO introduction.
+- [x] Add hero search, six parent-category shortcuts, popular activity cards, promotional banner, parent-category tiles, area discovery, and SEO introduction.
+- [x] Establish category hierarchy: Bahari & Aktivitas Air; Petualangan & Outdoor; Satwa & Konservasi; Rekreasi & Hiburan; Budaya & Tradisi; Relaksasi & Wellness. Zoo/Safari are subcategory/place types, not parent categories.
 - [x] Improve catalogue card visual quality: readable mobile typography, balanced image/text ratio, spacing, and tablet behavior; Playwright passed at 320/360/390/768/1440px.
 - [x] Refine 14 watersport detail pages on the shared Banana Boat master: readable body copy, two-column mobile facts, swipe gallery, related cards, and tablet layout; Playwright passed at 320/360/390/768/1440px.
 - [x] GitHub Pages deployment run `51588748465` completed successfully with the responsive revision.
