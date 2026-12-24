@@ -3,6 +3,7 @@
   'use strict';
 
   // Single source of truth for the shared site identity. Keep brand changes here first.
+  // Activity discovery links are routed to the dedicated Bali Activity catalogue.
   const siteConfig = Object.freeze({ brandName: 'Bali Trans', shortName: 'Bali', whatsappNumber: '628218187917' });
   window.BALI_TRANS_WHATSAPP_NUMBER = siteConfig.whatsappNumber;
   const brandName = siteConfig.brandName;
