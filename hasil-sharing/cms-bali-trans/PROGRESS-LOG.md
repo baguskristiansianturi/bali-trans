@@ -238,4 +238,8 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Reduced the per-page watersport CSS files to page-specific hero-image tokens and retained legacy inline-extracted spacing declarations only. Shared layout, type scale, cards, gallery, pricing panel, related activities, and breakpoints are centralized.
 - Kept each product's hero photo and existing activity copy, price data hooks, metadata, and related links intact. Shared Global Shell navbar/footer remain unchanged.
 - Expanded `scripts/bali-activity-smoke.mjs` to assert horizontal catalogue cards on mobile and run 14 detail pages at 360px, 390px and 1440px, checking shared template, shared header/footer, responsive column stacking, hero image, and horizontal overflow.
-- Deployment and browser verification for this revision are pending; do not claim the new revision is live until GitHub Actions reports successful Pages deployment and smoke tests.
+- Targeted Bali Activity browser smoke passed: mobile horizontal cards, 8 shortcut tiles, 4 popular cards, 8 category tiles, search/category filtering, and no horizontal overflow at 360px, 390px and 1440px.
+- Shared Banana Boat detail-template smoke passed across all 14 individual watersport detail pages at 360px, 390px and 1440px: shared stylesheet present, hero image present, mobile single-column content, desktop two-column content, shared navbar/footer, and no horizontal overflow.
+- Shared shell regression and Admin Workspace persistence smoke both passed.
+- GitHub Pages deployment run `51584577663` completed successfully for commit `32d4aba8696887bcfebc761e881c22e4e28209f3`. Live routes: `/bali-activity/` and all existing `watersport-*.html` detail pages.
+- The broader existing package mobile smoke and repository-wide audit are still running/pending in validation run `51584577624`; no result is claimed for those checks yet.
