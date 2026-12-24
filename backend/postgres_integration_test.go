@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"os"
+	"net/http/httptest"
 	"testing"
 	"time"
 
@@ -32,8 +33,8 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 2 {
-		t.Fatalf("expected two recorded migrations, got %d", migrationCount)
+	if migrationCount != 3 {
+		t.Fatalf("expected three recorded migrations, got %d", migrationCount)
 	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		t.Fatalf("insert Bedugul seed: %v", err)
@@ -143,5 +144,87 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 		VALUES($1,$2,$3,$4,'held')
 	`, secondItemID, unitID, startsAt.Add(time.Hour), endsAt.Add(time.Hour)); err != nil {
 		t.Fatalf("released unit should be allocatable for another time: %v", err)
+	}
+}
+
+
+func TestLoginRateLimitAndExpiredRecordCleanup(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect test database: %v", err)
+	}
+	defer db.Close()
+	if err := migrate(ctx, db); err != nil {
+		t.Fatalf("apply migrations: %v", err)
+	}
+
+	app := &app{db: db}
+	suffix := time.Now().UTC().Format("20060102150405.000000000")
+	username := "ci-rate-limit-" + suffix
+	req := httptest.NewRequest("POST", "/api/v1/admin/login", nil)
+	req.RemoteAddr = "198.51.100.24:54321"
+	keys := loginRateLimitKeys(req, username, false)
+
+	for attempt := 0; attempt < loginAttemptLimit; attempt++ {
+		if err := app.recordLoginFailure(ctx, keys); err != nil {
+			t.Fatalf("record login failure %d: %v", attempt+1, err)
+		}
+	}
+	blocked, err := app.loginRateLimited(ctx, keys)
+	if err != nil {
+		t.Fatalf("check blocked login buckets: %v", err)
+	}
+	if !blocked {
+		t.Fatal("expected login buckets to be blocked after the configured failure limit")
+	}
+	if err := app.clearLoginFailures(ctx, keys); err != nil {
+		t.Fatalf("clear successful login buckets: %v", err)
+	}
+	blocked, err = app.loginRateLimited(ctx, keys)
+	if err != nil || blocked {
+		t.Fatalf("successful login should clear buckets, blocked=%v err=%v", blocked, err)
+	}
+
+	var userID string
+	if err := db.QueryRow(ctx, `
+		INSERT INTO admin_users(username,password_hash,active)
+		VALUES($1,'integration-test-only',TRUE) RETURNING id::text
+	`, username).Scan(&userID); err != nil {
+		t.Fatalf("create admin cleanup fixture: %v", err)
+	}
+	expiredToken := hashToken("expired-session-" + suffix)
+	if _, err := db.Exec(ctx, `
+		INSERT INTO admin_sessions(user_id,token_hash,csrf_hash,expires_at)
+		VALUES($1,$2,$3,NOW()-INTERVAL '1 hour')
+	`, userID, expiredToken, hashToken("expired-csrf-"+suffix)); err != nil {
+		t.Fatalf("create expired session fixture: %v", err)
+	}
+
+	staleBucket := hashRateLimitBucket("stale:" + suffix)
+	if _, err := db.Exec(ctx, `
+		INSERT INTO auth_login_attempts(bucket_key,attempts,window_started_at,updated_at)
+		VALUES($1,1,NOW()-INTERVAL '2 days',NOW()-INTERVAL '2 days')
+	`, staleBucket); err != nil {
+		t.Fatalf("create stale login bucket fixture: %v", err)
+	}
+	if err := app.cleanupExpiredRecords(ctx); err != nil {
+		t.Fatalf("cleanup expired records: %v", err)
+	}
+
+	var sessionCount, staleBucketCount int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM admin_sessions WHERE token_hash=$1", expiredToken).Scan(&sessionCount); err != nil {
+		t.Fatalf("check expired session cleanup: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM auth_login_attempts WHERE bucket_key=$1", staleBucket).Scan(&staleBucketCount); err != nil {
+		t.Fatalf("check stale login bucket cleanup: %v", err)
+	}
+	if sessionCount != 0 || staleBucketCount != 0 {
+		t.Fatalf("expected expired records removed, session_count=%d stale_bucket_count=%d", sessionCount, staleBucketCount)
 	}
 }
