@@ -360,3 +360,19 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 ### Pekerjaan lanjutan di luar tranche frontend
 - Backend Go + PostgreSQL masih harus dituntaskan untuk operasional produksi: rate limiting login, cleanup session/expired records, audit log transaksional, transisi status booking, pagination/filter konsisten, concurrency/idempotency, backup/restore test, dan integration test end-to-end.
 - Koneksi VPS Hostinger, database produksi, TLS/domain, backup terjadwal, secrets, dan uji booking operasional tetap membutuhkan konfigurasi/akses hosting yang belum tersedia di repository. Frontend GitHub Pages bukan bukti bahwa booking sudah production-ready.
+## 24 Desember 2026 — hardening backend Go + PostgreSQL
+
+- Migration 003 menambahkan tabel auth_login_attempts dengan bucket key SHA-256, counter, window, blocked_until, dan updated_at; tidak menyimpan username/IP mentah.
+- Login dibatasi 5 kegagalan per IP dan per username dalam 15 menit; bucket diblokir 15 menit dan API mengembalikan 429 + Retry-After. Database error pada pemeriksaan/penulisan rate-limit gagal tertutup dengan 503, bukan melewati proteksi.
+- TRUST_PROXY_HEADERS default false. Header X-Forwarded-For/X-Real-IP hanya dipakai bila deployment secara eksplisit mempercayai reverse proxy; .env.example, Compose, dan README diperbarui.
+- Cleanup sesi kedaluwarsa berjalan saat startup dan setiap jam. Bucket rate-limit yang sudah usang dibersihkan dalam job yang sama.
+- Create/update/archive paket dan audit_events kini berada dalam transaksi PostgreSQL yang sama. Jika insert audit gagal, mutasi paket di-rollback. Integration test memaksa kegagalan actor UUID untuk menguji rollback create, update, dan archive.
+- Integration test rate-limit menguji 5 kegagalan, status blocked, respons HTTP 429, header Retry-After 900, clear bucket, penghapusan sesi kedaluwarsa, dan penghapusan bucket lama.
+- Backend CI run 51598757116 lulus: PostgreSQL integration tests, Go race+coverage, go vet, build API, dan production Docker image.
+- Backend CI run 51598617981 sempat gagal karena fixture slug test memakai titik; suffix test diperbaiki agar sesuai slugPattern, lalu seluruh backend suite lulus pada run 51598757116.
+
+### Backend yang masih terbuka
+- Uji upgrade database lama yang memiliki schema 001 tetapi belum memiliki migration ledger.
+- Aturan transisi publish/unpublish yang eksplisit, validasi nested data paket, pagination/filter/sorting, optimistic concurrency, context timeout per-handler, dan uji graceful shutdown.
+- Sinkronisasi transaksional tour_packages ke catalog_products, CRUD armada/produk, availability, alokasi unit, booking/idempotency, pricing/promo, media, dan CMS blog.
+- Koneksi VPS Hostinger, database produksi, secrets, TLS/domain, backup/restore, dan uji alur booking nyata belum dapat disahkan tanpa akses konfigurasi hosting.
