@@ -643,7 +643,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 }
 
 
-func TestBootstrapAdminPasswordTracksConfiguredSecret(t *testing.T) {
+func TestBootstrapAdminPasswordDoesNotOverwriteExistingPassword(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	if dsn == "" {
 		t.Skip("TEST_DATABASE_URL is not configured")
@@ -672,17 +672,20 @@ func TestBootstrapAdminPasswordTracksConfiguredSecret(t *testing.T) {
 	}
 
 	if err := ensureInitialAdmin(ctx, db, username, "rotated-bootstrap-password"); err != nil {
-		t.Fatalf("rotate bootstrap admin password: %v", err)
+		t.Fatalf("re-running bootstrap for an existing admin should be harmless: %v", err)
 	}
-	var rotatedHash string
-	if err := db.QueryRow(ctx, "SELECT password_hash FROM admin_users WHERE username=$1", username).Scan(&rotatedHash); err != nil {
-		t.Fatalf("read rotated bootstrap hash: %v", err)
+	var unchangedHash string
+	if err := db.QueryRow(ctx, "SELECT password_hash FROM admin_users WHERE username=$1", username).Scan(&unchangedHash); err != nil {
+		t.Fatalf("read existing bootstrap hash: %v", err)
 	}
-	if err := bcrypt.CompareHashAndPassword([]byte(rotatedHash), []byte("rotated-bootstrap-password")); err != nil {
-		t.Fatalf("rotated configured password should authenticate: %v", err)
+	if unchangedHash != firstHash {
+		t.Fatal("bootstrap must not overwrite an existing admin password; password changes belong to the authenticated password-change flow")
 	}
-	if err := bcrypt.CompareHashAndPassword([]byte(rotatedHash), []byte("first-bootstrap-password")); err == nil {
-		t.Fatal("previous bootstrap password should no longer authenticate")
+	if err := bcrypt.CompareHashAndPassword([]byte(unchangedHash), []byte("first-bootstrap-password")); err != nil {
+		t.Fatalf("original password should remain valid after an idempotent bootstrap: %v", err)
+	}
+	if err := bcrypt.CompareHashAndPassword([]byte(unchangedHash), []byte("rotated-bootstrap-password")); err == nil {
+		t.Fatal("a new environment bootstrap secret must not silently replace an existing admin password")
 	}
 }
 
