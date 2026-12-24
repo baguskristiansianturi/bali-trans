@@ -50,3 +50,10 @@ GitHub Pages hanya meng-host file statis. Ia tidak menjalankan server Go, tidak 
 
 ## Target migrasi
 Dashboard tetap menjadi frontend yang sama. Setelah backend tersedia, ganti adapter penyimpanan lokal dengan API Go. Model data dan backup JSON perlu dipertahankan agar draft yang diekspor dapat diimpor ke CMS server. Target produksi tetap Go + PostgreSQL + media storage persisten di Hostinger (atau infrastruktur produksi yang disetujui).
+
+
+## Status baru — legacy preview, 24 Desember 2026
+
+Mas Bagus telah mengubah arah proyek menjadi production-first. Dashboard GitHub Pages berbasis localStorage di dokumen ini adalah implementasi transisi/legacy dan **bukan lagi target CMS operasional**. Jangan menyimpan data bisnis penting di dalamnya.
+
+Fondasi Go API + PostgreSQL telah dibuat di backend/, dan image container menyertakan folder dashboard agar aplikasi dapat dijalankan pada satu origin. Dashboard belum terhubung ke API dan backend belum dijalankan di server. Gunakan dashboard ini hanya sebagai referensi UI sampai integrasi API dan aktivasi server selesai.
