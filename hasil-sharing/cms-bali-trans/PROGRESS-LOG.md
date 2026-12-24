@@ -80,3 +80,17 @@ SEO Monitor completed with failure because the existing website has unresolved s
 - Numerous internal/noindex pages are correctly reported as informational and should remain outside the sitemap.
 
 Keep these as a separate site-wide SEO remediation backlog. Do not "fix" them by removing noindex from internal previews or by changing approved page design.
+
+
+## Website validation outcome — run 51564264390
+
+The source validation workflow completed with **failure**, while several preceding checks passed:
+- JavaScript syntax: pass.
+- Route/content references: pass.
+- Shared header/footer regression: pass for all 58 HTML pages tested.
+- Admin Bedugul edit/persistence test: pass, including 360px, 390px, and 430px checks.
+- Multi-day mobile smoke tests: 3D2N, 4D3N, 5D4N, 6D5N, and 7D6N passed.
+- Failure: the final-day tab did not become active on the 8-day package, at `scripts/package-page-smoke.mjs:117`. The remaining smoke checks and global HTML/CSS asset audit were skipped after the failure.
+- Treat this as a separate existing multi-day frontend regression. Inspect the 8–10 day template/tab data and event wiring before changing CSS or layout. Do not assume the CMS API work caused it.
+
+GitHub Pages deployment run `51564264406` was cancelled after later commits superseded the push. It is not a deployment success.
