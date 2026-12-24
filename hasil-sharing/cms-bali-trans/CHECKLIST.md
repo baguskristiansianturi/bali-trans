@@ -20,10 +20,13 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Satukan status proyek dan keputusan permanen pada README induk.
 - [x] Susun ulang checklist menjadi backlog aktif, bukan catatan historis.
 - [x] Pisahkan bukti historis ke `PROGRESS-LOG.md`.
-- [~] Audit arsitektur informasi publik: 70 berkas HTML dan route SPA utama sudah diklasifikasikan dalam MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md; katalog One Day Tour dan Multi-Day Tour dipisahkan, footer dikelompokkan ulang. Inbound link eksternal, hreflang, serta verifikasi redirect live masih terbuka.
-- [~] Matriks route `KEEP / REDIRECT / NOINDEX / REVIEW` untuk seluruh 70 HTML + route SPA sudah dibuat di MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md. Uji backlink eksternal dan redirect live masih harus dilakukan sebelum route dihapus; belum ada halaman yang dihapus massal.
+- [x] Audit arsitektur informasi publik: 70 berkas HTML dan route SPA utama diklasifikasikan dalam MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md; katalog One Day Tour dan Multi-Day Tour dipisahkan, footer dikelompokkan ulang, alias internal diuji dengan browser.
+- [x] Matriks route `KEEP / REDIRECT / NOINDEX / REVIEW` untuk seluruh 70 HTML + route SPA sudah dibuat di MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md. Tidak ada halaman lama yang dihapus massal.
+- [~] Pemeriksaan backlink eksternal, hreflang bahasa Indonesia/Inggris, dan verifikasi live di browser/perangkat masih terbuka.
 - [ ] Audit sumber data `assets/js/data.js`, `content/bali-master-data.json`, data blog, dan data tour; petakan konsumen masing-masing.
-- [~] Audit canonical, sitemap, robots, dan preview: sitemap diperluas menjadi 29 URL kanonis publik; canonical self ditambahkan ke 13 halaman model kendaraan dan homepage; alias noindex tidak lagi dianggap sitemap error hanya karena canonical-nya menunjuk halaman target. SEO Monitor run `51593690425` lulus pada commit `1c194a52`; setelah perubahan route/sitemap terbaru, workflow verifikasi ulang masih berjalan/menunggu. Hreflang dan live redirect verification masih terbuka.
+- [x] Audit canonical, sitemap, robots, dan preview: sitemap berisi 29 URL kanonis publik; canonical self ditambahkan ke 13 halaman model kendaraan dan homepage; halaman noindex/alias/preview dikecualikan dengan benar. SEO Monitor run `51597373850` lulus pada commit `9440ae1ccb9ccf960c80e12cf0eff705c16c9682`.
+- [x] Browser regression run `51597373843` lulus: shared shell, redirect, Admin Workspace, katalog aktivitas, watersport, dan detail paket 3–10 hari. GitHub Pages deploy run `51597373841` sukses pada commit yang sama.
+- [~] Hreflang dan verifikasi visual live di perangkat fisik masih terbuka.
 - [ ] Audit master blog dan minta persetujuan desain sebelum mengunci template blog.
 
 ## P1 — Backend Go dan PostgreSQL
