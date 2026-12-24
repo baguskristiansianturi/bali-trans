@@ -675,3 +675,13 @@ Status verifikasi:
 - Kewenangan staf, RBAC rinci, approval matrix dan maker-checker ditunda ke tahap governance akhir sesuai arahan pengguna; jangan menghambat fondasi data bisnis, tetapi desain harus tetap extensible.
 - Ditambahkan MASTER-BACKEND-FOUNDATION.md, checklist P0-B4, capability register platform, serta migration 004 schema additive untuk customer/CRM, consent, vendor, booking extension/history, operational assignment, fleet maintenance, media/content, invoice, payment, finance, messaging dan business settings. Migration 004 belum dinyatakan lulus sebelum PostgreSQL CI; tidak ada data pelanggan, transaksi, unit, harga atau vendor fiktif yang dimasukkan.
 - Implementasi API/service/worker/OpenAPI dan pengujian tiap domain masih pekerjaan aktif. Tidak ada frontend redesign atau deployment produksi yang dilakukan pada tahap dokumentasi/schema awal ini.
+
+
+## 25 Desember 2026 — backend foundation schema merged, deployed and verified
+
+- PR #57 `Establish backend-first tourism business system foundation` digabung squash ke `main`; merge commit `81c73b1ad0ebbc994c2000da60f6a950e93feb5b`.
+- Backend CI run `51639988738` SUCCESS. Step yang lulus: admin JS syntax, Go dependency resolution, PostgreSQL integration tests, Go race coverage, vet, API build, Docker production image build. Test migration count diperbarui menjadi empat; legacy schema upgrade dan reapply idempotence lulus.
+- Migration 004 berhasil dijalankan oleh startup backend pada Neon branch `br-green-tooth-bi818n8m`. Read-only query mengonfirmasi 4 migration ledger rows, 52 public base tables, dan nol record customers, vendors, invoices, payments. Tidak ada data bisnis palsu dibuat.
+- Railway deployment `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` SUCCESS untuk commit merge. Verifier healthz `5dc2072f-a83c-4936-9ae5-da9e8a49184a` VERIFIED: HTTP 200 (1980ms); readyz `2a2215bb-b550-4513-ba72-17545598421f` VERIFIED: HTTP 200 (378ms); public packages `f9261cba-95cd-4fc0-be43-294484ee7bee` VERIFIED: HTTP 200 (366ms), body `[]` karena tidak ada paket published.
+- Platform assessment: Railway + Neon terbukti menjalankan Go API dan PostgreSQL serta menjalankan migration 004. Belum membuktikan production uptime/SLA, backup/restore, object storage, worker/scheduler, kapasitas beban, payment/finance readiness atau Hostinger VPS. Tetap transition/test-only.
+- Pekerjaan ini menambahkan schema dasar, bukan domain CRUD/services. Berikutnya backend-only: modular domain boundaries, OpenAPI, customer/CRM APIs, product/catalogue APIs, pricing service, booking/availability, operations/fleet/vendor, invoice/payment/accounting, media storage, notification worker dan reporting. Frontend tetap ditunda sampai kontrak dan integration tests tiap domain stabil.
