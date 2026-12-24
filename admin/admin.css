@@ -49,3 +49,10 @@
 #view-pricing .workspace-form label{min-width:0;overflow-wrap:anywhere}
 #view-pricing .workspace-form input,#view-pricing .workspace-form select{min-width:0;max-width:100%}
 #promotionList{min-width:0;max-width:100%;overflow-x:auto}
+
+.availability-option{margin:10px 0;padding:10px;border:1px solid #e4eaf0;border-radius:8px;background:#fbfcfd;min-width:0}
+.availability-option>b,.availability-option>small{display:block;margin-bottom:6px}
+.availability-unit{display:flex!important;align-items:center;gap:8px;padding:6px 0;font-size:11px!important}
+.availability-unit input{width:16px!important;min-width:16px!important;min-height:16px!important;margin:0!important}
+.availability-option button{margin-top:8px}
+@media(max-width:700px){.availability-option{overflow-wrap:anywhere}.availability-unit{align-items:flex-start}}
