@@ -84,3 +84,12 @@ At startup, after the idempotent Bedugul seed, the backend runs a one-way transa
 The bridge preserves the original legacy JSON and package row. Exact decimal prices are copied without floating-point conversion; known Indonesian/English rate units are normalized. Draft/review packages remain draft in pricing and receive `noindex,nofollow`; published packages retain published product status and active rates. External image URLs remain metadata in product content: this bridge does not download or register external media assets.
 
 Ambiguous existing catalogue slugs, unsupported price units, malformed amounts, invalid itinerary times or incomplete FAQ rows fail the entire transaction rather than guessing. The bridge is idempotent for already-linked records. The old package API remains a compatibility interface for now; canonical catalogue APIs and a deliberate read/write cutover are still pending. Do not treat this bridge as completion of the catalogue module.
+
+
+## Canonical catalogue and draft pricing API
+
+The authenticated `/api/v1/admin/catalog/products` API now reads/searches/paginates the normalized catalogue and supports creating/updating draft products with content JSON, normalized itinerary days/items, FAQs and SEO in one PostgreSQL transaction. Product changes and audit events commit together. Draft products are always forced to `noindex,nofollow`; only draft products can be edited through this endpoint.
+
+Nested `POST /api/v1/admin/catalog/products/{id}/rates` adds an exact-decimal draft rate. `PUT .../rates/{rate_id}` edits only a draft rate; `DELETE .../rates/{rate_id}` archives a draft rate instead of deleting it. Active rates cannot be overwritten or deleted by these endpoints. Amounts are accepted as decimal strings and written to PostgreSQL `NUMERIC`, never through binary floating point.
+
+This is the first canonical catalogue/pricing API slice. It does not yet publish products, activate rates, manage media uploads, expose public canonical catalogue reads, or dual-write legacy `tour_packages` updates. Existing public package routes remain on the legacy compatibility model until a tested cutover. Fine-grained staff roles remain deferred.
