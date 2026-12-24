@@ -68,6 +68,8 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
 .td-card-meta .dot{width:3px;height:3px;border-radius:50%;background:#aab6b6}
 .td-card h3{margin:0;color:#254653;font-size:14px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .td-card p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:6px 0 9px;color:#74848a;font-size:10px;line-height:1.55}
+.td-card-location{display:flex;align-items:center;gap:4px;min-width:0;margin-top:2px;color:#71838b;font-size:10px;line-height:1.3;font-weight:500}
+.td-card-location i{flex:none;color:#315c70;font-size:10px;line-height:1}
 .td-card-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;padding-top:9px;border-top:1px solid #edf1f1;color:#829095;font-size:9px}
 .td-card-foot span{display:inline-flex;align-items:center;gap:5px;min-width:0}
 .td-card-detail{display:inline-flex;align-items:center;gap:5px;color:#286d8b;font-size:9px;font-weight:650;white-space:nowrap}
