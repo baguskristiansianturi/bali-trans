@@ -188,4 +188,11 @@ Existing repository already includes:
 
 Migration 004 begins the broader normalized business schema (customers/CRM, vendors, booking extensions, operations assignments, fleet maintenance, media/product content, invoices, payments, finance, messaging and business settings). It is **schema foundation only**; corresponding complete services, API endpoints, workers, OpenAPI and operational UI remain outstanding until tested and implemented.
 
+### Legacy catalogue bridge — discovered during live schema audit
+- The current CMS still stores the Bedugul Tour Bali draft in `tour_packages.data` (one row), including price, itinerary, FAQ and SEO JSON.
+- The normalized `catalog_products` and `pricing_rates` tables are currently empty. Do not build another product editor or assume the legacy JSON is already normalized.
+- Before the catalogue/pricing APIs are considered ready, implement a tested, transactional bridge: create/link canonical `catalog_products`, map rates into `pricing_rates` (still draft), itinerary/FAQ/SEO into their normalized tables, and retain `tour_packages` as a compatibility layer only until the existing admin/public API is safely migrated.
+- Preserve the current Bedugul draft; do not publish or change its prices during the bridge. Existing JSON prices are not approved as live prices merely because they are present in the draft.
+
+
 Fine-grained staff permissions and approval workflows are intentionally not part of this initial implementation batch.
