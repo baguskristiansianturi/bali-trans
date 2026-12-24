@@ -45,7 +45,7 @@ paths:
         status. This endpoint does not grant module permissions; fine-grained
         authorization remains a later governance phase.
       security:
-        - AdminSession: []
+        - sessionCookie: []
       responses:
         '200':
           description: Dashboard module structure
