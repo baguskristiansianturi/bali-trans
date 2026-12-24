@@ -54,7 +54,7 @@
         '</a>' +
         '<nav class="bt-home-nav" aria-label="Main navigation">' +
           '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="' + page('bali-adventure-activities.html') + '">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="' + page('bali-activity/') + '">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
           '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
           '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil</a>' +
           '<a href="' + routes.about + '">Tentang Kami</a>' +
@@ -96,7 +96,7 @@
         '<div class="bt-footer-navigation-left">' +
           '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
             '<a href="' + routes.destinations + '">Destinasi</a>' +
-            '<a href="' + page('bali-adventure-activities.html') + '">Atraksi</a>' +
+            '<a href="' + page('bali-activity/') + '">Atraksi</a>' +
             '<a href="' + routes.tours + '">Tour</a>' +
             '<a href="' + page('things-to-do-bali.html') + '">Things to Do Bali</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
@@ -112,7 +112,7 @@
         '</div>' +
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-            '<a href="' + page('bali-adventure-activities.html') + '">Tiket Atraksi</a>' +
+            '<a href="' + page('bali-activity/') + '">Tiket Atraksi</a>' +
             '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
             '<a href="' + page('transport-service.html') + '">Private Transport</a>' +
