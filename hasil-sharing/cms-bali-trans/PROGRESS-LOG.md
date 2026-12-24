@@ -780,3 +780,13 @@ Status verifikasi:
 - CI PR #62 final run `51650884881`: SUCCESS, including PostgreSQL integration, Go race, vet, API build, OpenAPI YAML, JavaScript syntax and Docker image.
 - Registry implementation and API are deployed. The 15 workspaces are not all operational: status metadata explicitly distinguishes partial APIs, schema-only domains and planned reporting/command-center services. Authenticated payload inspection remains covered by CI handler tests; no admin credential was used for the live HTTP check.
 - No frontend changes, no synthetic business records and no paid platform resources were created.
+
+
+## 25 Desember 2026 — CRM lead pipeline API (implementasi awal, verifikasi menunggu)
+
+- Menambahkan `backend/crm_leads.go`: endpoint admin-only untuk membuat, mencari/filter, membaca, dan memperbarui lead beserta tahap pipeline.
+- Validasi channel, stage, currency, nominal decimal-string, rentang tanggal RFC3339, jumlah penumpang, lost reason, dan panjang field dilakukan di server.
+- Mutasi lead dan audit event menggunakan satu transaksi PostgreSQL.
+- Menambahkan route pada `backend/main.go`, kontrak pada `backend/openapi.yaml`, serta PostgreSQL integration test lifecycle + audit.
+- Commit: `5d1aaf993351c7840acdc86ea771a2034fc2039f` (handler), `f8ec243a81d1f79907b660b02fd23024af5f5c82` (routes), `686ec46ace76d8939dd6d0743a01427ad48b335b` (OpenAPI), `acd8244a7d4eb368ab3d5e47b6cf86f0f582166e` (integration test).
+- Status: implementasi sudah masuk branch `main`; GitHub Actions run belum muncul saat pemeriksaan, dan Railway masih menjalankan deployment lama `653cc9778c83d07fbeacdbc8c24b058637a58651`. **Jangan tandai selesai atau anggap live sebelum CI PostgreSQL PASS, deployment baru SUCCESS, dan endpoint terverifikasi.**
