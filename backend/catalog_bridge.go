@@ -277,7 +277,7 @@ func normalizeLegacyRateUnit(value string) (string, error) {
 // in the same transaction as the temporary legacy package API.
 func syncLegacyCatalogLifecycle(ctx context.Context, tx pgx.Tx, legacyPackageID, nextStatus string) error {
 	switch nextStatus {
-	case "draft", "published", "archived":
+	case "draft", "review", "published", "archived":
 	default:
 		return fmt.Errorf("unsupported catalogue lifecycle status %q", nextStatus)
 	}
