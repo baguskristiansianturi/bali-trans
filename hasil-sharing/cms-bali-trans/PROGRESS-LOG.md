@@ -288,3 +288,15 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Halaman kanonis diubah menjadi indexable dengan canonical sendiri. CSS tambahan hanya untuk kartu penjelajahan area dan tautan kategori detail.
 - Berkas utama: `things-to-do-bali.html`, `assets/js/things-to-do-bali.js`, `assets/css/things-to-do-bali.css`, `bali-activity/index.html`, `bali-adventure-activities.html`, `assets/js/global-shell.js`, `assets/css/watersport-detail.css`, serta 14 detail watersport.
 - Status: perubahan kode tersimpan di default branch; perlu validasi syntax/browser untuk query category/area, pengecekan tautan nav/redirect, dan deployment Pages sebelum dinyatakan live.
+
+
+## 24 Desember 2026 — arsitektur informasi dan jalur navigasi
+
+- Mas Bagus menegaskan masalah utama adalah struktur jalur dan duplikasi halaman, bukan visual. Prinsip keputusan: satu halaman fokus kanonis untuk setiap kebutuhan penelusuran; halaman lain hanya menjadi sumber tautan kontekstual, detail, atau transaksi.
+- Model area: satu halaman area (contoh Ubud) menghubungkan Destinasi, Aktivitas & Pengalaman, Cerita & Panduan, serta Paket & Layanan. Area bukan katalog aktivitas baru dan tidak menggandakan isi; tiap section menautkan ke sumber kanonis dengan filter area.
+- Pemetaan sistem dan route diperiksa pada `MASTER/00-SYSTEM-MAP.md`, `MASTER/GLOBAL/FOOTER.md`, `MASTER/GLOBAL/NAVBAR.md`, `content/ROUTE_MASTER_MAPPING.md`, SPA router `assets/js/navigation.js`, dan halaman standalone.
+- Keputusan saat ini: `/things-to-do-bali.html` satu katalog Aktivitas & Pengalaman; `/bali-activity/` dan `/bali-adventure-activities.html` alias kompatibilitas; `/blog/` katalog editorial; Destinasi tetap satu hub SPA; halaman detail destinasi/aktivitas/produk bukan katalog pesaing.
+- Footer bersama diperjelas: `Atraksi` menjadi `Aktivitas & Pengalaman`, link placeholder `Tiket Atraksi` dihapus sementara. Halaman tiket masih noindex/placeholder dan tidak boleh tampil sebagai fokus publik sebelum benar-benar menjadi katalog transaksi.
+- Master navbar/footer dan system map diperbarui. Belum dilakukan redirect massal pada halaman paket/layanan karena perlu audit hubungan detail-vs-katalog, canonical, inbound links, dan SEO sebelum memutuskan.
+- Temuan penting yang perlu audit lanjutan: banyak halaman mandiri dan SPA route yang berpotensi tumpang tindih pada paket wisata, layanan, destinasi gabungan, dan kategori. Sitemap saat ini hanya berisi homepage, sewa mobil, dan artikel Pantai Kuta; blog catalog masih `noindex`; halaman kanonis aktivitas perlu diperiksa sitemap/SEO. Ini bukan alasan untuk menghapus URL sebelum matriks route selesai.
+- Next: susun matriks seluruh URL publik/SPA/query route, temukan duplikat fungsi, audit global link references, tentukan keep/merge/redirect/noindex/retire, kemudian browser smoke + canonical/sitemap/robots validation + deploy.
