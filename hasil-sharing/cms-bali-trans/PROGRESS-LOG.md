@@ -1,0 +1,61 @@
+# Progress Log — Pengembangan Bali Trans
+
+Dokumen ini menyimpan bukti implementasi, commit, workflow, dan keputusan historis yang penting untuk melanjutkan proyek lintas chat. Status terkini tetap mengacu pada `README.md` dan `CHECKLIST.md`.
+
+## 24 Desember 2026 — fondasi CMS
+
+### Admin Workspace lokal (legacy GitHub Pages)
+- Dashboard statis pernah dibuat untuk menyusun/edit paket dan menyimpan data ke localStorage.
+- Seed fixture Bedugul dan form harga/itinerary/FAQ/SEO pernah diuji di Chromium.
+- Browser smoke test run `51559890771` lulus: seed satu kali, edit, save, refresh, reopen, backup export; responsive 360/390/430px.
+- Pages deployment run `51559890783` success.
+- Ini hanya bukti UI lokal; bukan bukti CMS server atau database bersama. Simpan riwayat ini untuk menjelaskan kenapa dashboard Pages disebut legacy.
+
+### Go API + PostgreSQL
+- Backend Go 1.23 ditambahkan di `backend/`.
+- Schema awal: `admin_users`, `admin_sessions`, `tour_packages`, `audit_events`.
+- API: health/readiness, login/logout/me, CRUD paket admin, dan endpoint publik published-only.
+- Security baseline: bcrypt, random server-side sessions stored hashed, HttpOnly cookie, CSRF validation for mutating requests, explicit CORS origin, security headers.
+- Seed `backend/seeds/bedugul.json` disimpan sebagai draft; insert idempotent berdasarkan slug.
+- Dockerfile multi-stage membawa dashboard admin dan menyajikannya dari origin yang sama dengan API.
+- Compose file: `backend/docker-compose.yml`, PostgreSQL memakai named volume.
+- CI workflow: `.github/workflows/backend-ci.yml`, dengan PostgreSQL service, Go race tests, vet, build, dan Docker image build.
+
+### Commit penting yang diketahui
+- `27db417a334695df73fc3399b24937bc87aa3fc5` — backend awal.
+- `3d809a2a87a13926b2de1e6ef638dc9ca82a7363` — perbaikan Docker build context.
+- `f26cb7b7e5f50d3be89629df69d1eaf18dec26ac` — adapter dashboard API (iterasi).
+- `191471cb8f985645ebdff55bc0b2a476e82f191c` — PostgreSQL integration test + workflow.
+- `38b8b5d4c276079a998f905c4f90b85012b36fa8` — catatan verifikasi backend dan blocker terbaru yang ditemukan pada audit.
+
+### Workflow evidence
+- Run `51562745574`: PostgreSQL integration, Go tests, vet, build, Docker build lulus.
+- Run `51562824652`: verifikasi final backend setelah API mode config; semua langkah backend tercatat success.
+- Run `51562996656`: GitHub Pages static deployment success. Tidak menjalankan Go server/database.
+- Run `51562996746`: website validation umum belum memiliki status final yang terkonfirmasi dalam catatan sebelumnya; periksa ulang di GitHub sebelum memperbarui status.
+
+## Keputusan production-first
+
+Mas Bagus menegaskan bahwa CMS tidak boleh berhenti pada demo/localStorage. Bangun jalur operasional sesungguhnya menggunakan Go + PostgreSQL dan uji lewat penggunaan nyata. Karena VPS belum tersedia, jangan mengklaim data permanen sudah aktif. Jangan menyimpan data bisnis di layanan sementara/retensi tidak jelas. Jangan provision layanan berbayar tanpa persetujuan.
+
+## Temuan audit kode saat snapshot 24 Desember 2026
+
+Temuan berikut adalah pekerjaan terbuka, bukan klaim bahwa aplikasi sudah gagal:
+1. `migrate()` menjalankan file schema dengan `CREATE TABLE IF NOT EXISTS`, tetapi belum ada migration ledger/version tracking untuk migrasi berikutnya.
+2. Login belum memiliki rate limiting/brute-force protection yang terlihat pada implementasi saat audit.
+3. `decodeJSON()` melakukan satu Decode tetapi belum menolak trailing JSON kedua.
+4. Dashboard API adapter membuat payload paket dengan status draft; alur edit/publish status harus dibuat eksplisit agar perubahan tidak diam-diam mengubah status publik.
+5. `admin/index.html` masih berisi copy lama tentang penyimpanan browser/localStorage dan teks preview; perlu dirapikan untuk mode server tanpa merusak tampilan legacy GitHub Pages.
+6. Import backup dinonaktifkan pada API mode sampai migrasi aman tersedia.
+7. Test PostgreSQL yang terlihat menguji migration + seed idempotent; perlu perluasan ke HTTP auth/CSRF/CRUD/status/slug.
+8. Belum ada script backup/restore PostgreSQL dan uji restore yang terdokumentasi.
+9. Belum ada VPS, domain HTTPS, atau database produksi. CI PostgreSQL hanya database sementara selama workflow.
+10. Frontend publik belum terhubung ke data published; perlu keputusan API runtime vs static build/export dengan mempertahankan SEO dan URL.
+
+Temuan ini sudah dimasukkan sebagai backlog pada `CHECKLIST.md`.
+
+## Aturan mempertahankan riwayat
+
+- Jangan menghapus bukti commit/run lama saat checklist dirapikan.
+- Jika workflow lama sudah tidak relevan, pertahankan di sini sebagai riwayat dan jangan tampilkan sebagai status terkini.
+- Setiap pekerjaan baru menambahkan catatan tanggal, commit SHA, test/run ID, hasil, dan blocker.
