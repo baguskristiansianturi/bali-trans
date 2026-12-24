@@ -432,21 +432,21 @@ INSERT INTO auth_login_attempts(bucket_key, attempts, window_started_at, blocked
 VALUES($1, 1, NOW(), NULL, NOW())
 ON CONFLICT (bucket_key) DO UPDATE SET
     attempts = CASE
-        WHEN auth_login_attempts.window_started_at <= NOW() - INTERVAL '15 minutes' THEN 1
+        WHEN auth_login_attempts.window_started_at <= NOW() - ($2::bigint * INTERVAL '1 second') THEN 1
         ELSE auth_login_attempts.attempts + 1
     END,
     window_started_at = CASE
-        WHEN auth_login_attempts.window_started_at <= NOW() - INTERVAL '15 minutes' THEN NOW()
+        WHEN auth_login_attempts.window_started_at <= NOW() - ($2::bigint * INTERVAL '1 second') THEN NOW()
         ELSE auth_login_attempts.window_started_at
     END,
     blocked_until = CASE
         WHEN (CASE
-            WHEN auth_login_attempts.window_started_at <= NOW() - INTERVAL '15 minutes' THEN 1
+            WHEN auth_login_attempts.window_started_at <= NOW() - ($2::bigint * INTERVAL '1 second') THEN 1
             ELSE auth_login_attempts.attempts + 1
-        END) >= $2 THEN NOW() + INTERVAL '15 minutes'
+        END) >= $3 THEN NOW() + ($4::bigint * INTERVAL '1 second')
         ELSE NULL
     END,
-    updated_at = NOW()`, key, loginAttemptLimit)
+    updated_at = NOW()`, key, int64(loginAttemptWindow.Seconds()), loginAttemptLimit, int64(loginBlockDuration.Seconds()))
 		if err != nil {
 			return err
 		}
