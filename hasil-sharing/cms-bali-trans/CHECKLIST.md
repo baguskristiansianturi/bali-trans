@@ -110,7 +110,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Buat fixture paket kedua untuk membuktikan template reusable; jangan dipublikasikan.
 - [ ] Tentukan migrasi dan sinkronisasi data paket ke katalog komersial bersama tanpa menggandakan source of truth.
 - [ ] Regression test Bedugul dan paket kedua pada mobile/desktop.
-- [ ] Periksa dan perbaiki kegagalan smoke test tab hari terakhir pada halaman paket 8 hari (run `51564264390`, `scripts/package-page-smoke.mjs:117`); lanjutkan uji 8–10 hari tanpa mengubah desain yang sudah disetujui.
+- [x] Validasi ulang regresi tab hari terakhir paket 8 hari; run `51565602914` lulus untuk paket 8D7N, 9D8N, dan 10D9N pada 390px. Kegagalan sebelumnya tidak terulang.
 
 ## P4 — Media Library
 
@@ -165,9 +165,9 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - Backend CI run `51565602890`: success; PostgreSQL migration 001+002, idempotence, catalog/pricing/promotion/homepage offer, alokasi armada, dan penolakan double booking lulus; Go race tests, vet, build, dan Docker build juga lulus.
 - GitHub Pages deployment run `51562996656`: success untuk website statis/dokumen saja, **bukan** deployment Go API.
 - Backend CI run `51564264400`: success.
-- Source validation run `51564264390`: failure pada mobile smoke test, tepatnya tab hari terakhir paket 8 hari tidak aktif; shared shell/footer dan admin Bedugul edit test lulus.
+- Source validation run `51565602914`: shared shell/footer (58 halaman), Admin Bedugul edit flow, Things To Do, dan mobile smoke tests 3D2N serta 4D3N–10D9N lulus. Workflow tetap failure pada audit global HTML/CSS karena noindex/sitemap, inline styles/scripts, dan referensi merek pra-launch yang tercatat di progress log.
 - SEO Monitor run `51564264369`: failure pada temuan site-wide yang dirinci di `PROGRESS-LOG.md`.
-- Website validation run `51562996746`: status terakhir pada catatan lama masih berjalan; harus diperiksa ulang sebelum menyatakan lulus/gagal.
+- Website validation run `51562996746`: catatan historis lama, telah digantikan oleh hasil run `51565602914`.
 - Commit terakhir yang diperiksa saat pembaruan dokumen: `38b8b5d4c276079a998f905c4f90b85012b36fa8`.
 
 ## Aturan pembaruan
