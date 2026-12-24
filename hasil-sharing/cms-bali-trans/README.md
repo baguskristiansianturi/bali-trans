@@ -35,7 +35,7 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 - `backend/`: Go 1.23 HTTP API.
 - PostgreSQL schema untuk admin, session, tour packages, dan audit events.
-- Migration `002_commerce_fleet_availability.sql` menambahkan fondasi model armada, unit fisik, katalog produk lintas layanan, booking/alokasi, harga, promosi, dan penawaran homepage. Migration runner kini dirancang memakai ledger, urutan SQL, transaksi, dan advisory lock; hasil CI migration terbaru masih harus diverifikasi.
+- Migration `002_commerce_fleet_availability.sql` menambahkan fondasi model armada, unit fisik, katalog produk lintas layanan, booking/alokasi, harga, promosi, dan penawaran homepage. Migration runner kini dirancang memakai ledger, urutan SQL, transaksi, dan advisory lock; migration runner menggunakan ledger, transaksi, dan advisory lock; CI run `51565602890` berhasil.
 - Endpoint health/readiness, login/logout/session, CRUD paket admin, dan read-only paket published.
 - Password bcrypt, session token acak tersimpan sebagai hash, cookie HttpOnly, CSRF untuk mutasi, CORS allow-origin eksplisit, dan security headers dasar.
 - Seed Bedugul berstatus draft dan idempotent.
