@@ -98,3 +98,5 @@
 #invoiceDetail .toolbar{margin-top:14px;align-items:center;flex-wrap:wrap}
 #invoiceDetail .toolbar small{max-width:560px}
 @media(max-width:700px){#view-finance .grid-two{grid-template-columns:minmax(0,1fr)}}
+
+.catalog-economics{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:11px;background:#fbfcfd}.catalog-margin{margin-top:12px;padding:12px;border-radius:8px;background:#eef3f7;color:var(--navy);font-size:12px;font-weight:700}.catalog-margin[data-negative="true"]{background:#fff1f0;color:#b42318}@media(max-width:700px){.catalog-economics{padding:12px}}
