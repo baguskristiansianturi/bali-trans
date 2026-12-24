@@ -181,6 +181,13 @@ Do not call the foundation complete until:
 
 ## 11. Current implementation baseline
 
+### Backend dashboard workspace registry
+
+- The authenticated `GET /api/v1/admin/dashboard/structure` endpoint is the canonical backend registry for the 15 company workspaces defined in the architecture.
+- Each workspace exposes a stable key, display name, grouping, responsibility, capabilities and implementation status (`partial`, `schema_only`, or `planned`).
+- This registry is descriptive contract data; it does not implement the underlying domain services, dashboard frontend, staff RBAC or approval workflows.
+- PR #62 CI run `51650577220` passed; merge and Railway deployment are pending.
+
 Existing repository already includes:
 - Go API, PostgreSQL migrations 001–003, login/session, package CRUD/publish/unpublish and public published-package reads;
 - schema foundations for shared catalogue, fleet models/units, bookings/items/allocations, pricing/promotions/homepage offers;
