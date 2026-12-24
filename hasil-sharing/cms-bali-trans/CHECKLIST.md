@@ -9,11 +9,11 @@ Dokumen kerja ini adalah checklist kanonis. Status awal dicatat sesuai bukti pad
 - [x] Hasil sharing dan keputusan dasar proyek didokumentasikan di folder ini.
 - [x] Repository Bali Trans dan arsitektur statis yang ada telah ditinjau untuk perencanaan.
 - [x] Desain Bedugul Bali Tour ditetapkan oleh Mas Bagus sebagai master template keluarga Bali One Day Tour.
-- [ ] Backend Go belum dibangun.
-- [~] UI Admin Workspace statis tahap awal sudah dibuat di `admin/`; autentikasi dan backend belum tersedia.
+- [x] Fondasi backend Go + PostgreSQL schema + container sudah dibuat; API operasional masih menunggu integrasi dashboard dan server aktif.
+- [!] UI admin/ yang ada masih localStorage dan belum terhubung ke API; jangan gunakan untuk data operasional permanen.
 - [ ] CMS blog belum dibangun.
 - [ ] CMS produk/tour belum dibangun.
-- [ ] Penyimpanan konten persisten untuk masa pra-server belum dipilih/diimplementasikan.
+- [x] Kontrak dan implementasi penyimpanan PostgreSQL sudah disiapkan; database belum diprovisikan atau dijalankan pada server.
 - [ ] Belum ada migrasi PostgreSQL atau deployment backend produksi.
 
 ## Tahap 0 — Tata kelola proyek dan audit (mulai dari sini)
@@ -322,3 +322,38 @@ Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kos
 - Admin Workspace: https://baguskristiansianturi.github.io/bali-trans/admin/
 
 **Status yang boleh diklaim:** Mas Bagus sudah dapat mencoba edit paket Bedugul pada Admin Workspace statis; penyimpanan teruji di browser yang sama. Ini belum CMS backend, belum sinkron antarperangkat, dan belum memublikasikan perubahan ke halaman paket publik.
+
+
+## Perubahan arah — CMS production-first (24 Desember 2026)
+
+Mas Bagus menegaskan bahwa proyek tidak boleh berhenti pada demo atau penyimpanan browser. Sistem harus dibangun langsung sebagai produk operasional dengan data permanen dan diuji melalui penggunaan nyata. Keputusan ini menggantikan target prototipe penyimpanan lokal sebagai jalur utama.
+
+### Implementasi backend yang sudah masuk repository
+
+- [x] Tambahkan Go module 1.23 pada backend/.
+- [x] Tambahkan schema PostgreSQL untuk admin users, server sessions, tour packages, dan audit events.
+- [x] Tambahkan Go HTTP API: health/readiness, login/logout, current session, CRUD paket admin, serta read-only paket publik berstatus published.
+- [x] Tambahkan password hashing bcrypt, session token acak yang disimpan sebagai hash, cookie HttpOnly, validasi CSRF untuk mutasi, CORS allow-origin eksplisit, dan security headers dasar.
+- [x] Tambahkan Dockerfile multi-stage dan Docker Compose dengan named PostgreSQL volume.
+- [x] Container membawa folder admin/ yang ada dan Go server menyajikannya di origin yang sama.
+- [x] Tambahkan CI backend: go test -race -cover, go vet, go build, dan Docker image build.
+- [x] Backend CI run 51561865249 lulus seluruh langkah.
+
+### Status integrasi dan aktivasi
+
+- [ ] Ganti penyimpanan localStorage pada dashboard dengan API Go; tambahkan login/logout UI dan state session.
+- [ ] Pastikan dashboard hanya dapat mengubah data melalui endpoint admin terautentikasi; tidak ada fallback localStorage pada mode produksi.
+- [ ] Tambahkan test integrasi API dengan PostgreSQL untuk create/read/update/archive dan autentikasi/CSRF.
+- [ ] Siapkan mekanisme migrasi/import data Bedugul yang tidak menggandakan record.
+- [ ] Provision server dan PostgreSQL pada Hostinger setelah detail paket/akses dan biaya disetujui.
+- [ ] Konfigurasi domain, HTTPS, environment secrets, firewall, backup otomatis di lokasi terpisah, dan uji restore.
+- [ ] Uji dashboard dari HP: login, edit Bedugul, simpan, refresh, buka dari perangkat/browser lain, dan pastikan perubahan berasal dari database server.
+- [ ] Integrasikan data published ke renderer halaman publik tanpa mengubah master desain Bedugul atau URL yang sudah ada.
+
+### Batasan dan keputusan infrastruktur
+
+- Belum ada server/backend atau database yang aktif; tidak ada data permanen yang bisa dipakai dari dashboard sekarang.
+- Workspace Render yang diperiksa pada 24 Desember 2026 tidak memiliki service maupun PostgreSQL. Tidak ada resource berbayar yang dibuat.
+- Hosting produksi tetap Hostinger sesuai keputusan Mas Bagus. Jangan memindahkan proyek ke Supabase atau membuat resource berbayar lain tanpa persetujuan.
+- Dashboard GitHub Pages yang lama masih localStorage. Ia adalah artefak transisi, bukan CMS operasional dan bukan tempat menyimpan data penting.
+- Belum boleh menandai CMS selesai sampai dashboard terintegrasi, database aktif, backup/restore, dan alur nyata diverifikasi.
