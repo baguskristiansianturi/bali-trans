@@ -176,3 +176,30 @@ func TestLegacyPackagePublishSynchronizesCanonicalCatalog(t *testing.T) {
 		t.Fatalf("unpublished Bedugul public detail status=%d body=%s", hiddenRec.Code, hiddenRec.Body.String())
 	}
 }
+
+func TestActivityProductPublishActivatesRateAndHidesInternalCost(t *testing.T){
+ dsn:=os.Getenv("TEST_DATABASE_URL");if dsn==""{t.Skip("TEST_DATABASE_URL is not configured")}
+ ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
+ db,err:=pgxpool.New(ctx,dsn);if err!=nil{t.Fatal(err)};defer db.Close();if err:=migrate(ctx,db);err!=nil{t.Fatal(err)}
+ suffix:=time.Now().UTC().Format("20060102150405000000000")
+ var actorID,categoryID string
+ if err:=db.QueryRow(ctx,"INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-only') RETURNING id::text","ci-publish-"+suffix).Scan(&actorID);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"SELECT id::text FROM catalog_categories WHERE slug='watersport' AND status='active' LIMIT 1").Scan(&categoryID);err!=nil{t.Fatal(err)}
+ var productID,rateID string
+ defer func(){if productID!=""{_,_=db.Exec(ctx,"DELETE FROM catalog_product_categories WHERE product_id=$1",productID);_,_=db.Exec(ctx,"DELETE FROM pricing_rates WHERE product_id=$1",productID);_,_=db.Exec(ctx,"DELETE FROM catalog_products WHERE id=$1",productID)};_,_=db.Exec(ctx,"DELETE FROM admin_users WHERE id=$1",actorID)}()
+ a:=&app{db:db}
+ productBody:=fmt.Sprintf(`{"product_type":"activity","slug":"ci-activity-%s","name":"CI Banana Boat","summary":"Water activity","content":{"description":"Private water activity"},"category_ids":[%q],"itinerary_days":[],"faqs":[],"seo":{"meta_title":"CI Banana Boat","meta_description":"Water activity test","robots_directive":"noindex,nofollow","structured_data":{}}}`,suffix,categoryID)
+ createReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/catalog/products",strings.NewReader(productBody)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));createRec:=httptest.NewRecorder();a.createCatalogProduct(createRec,createReq)
+ if createRec.Code!=http.StatusCreated{t.Fatalf("create activity=%d %s",createRec.Code,createRec.Body.String())}
+ var created struct{Product struct{ID string `json:"id"`} `json:"product"`};if err:=json.Unmarshal(createRec.Body.Bytes(),&created);err!=nil{t.Fatal(err)};productID=created.Product.ID
+ rateReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/catalog/products/"+productID+"/rates",strings.NewReader(`{"label":"Per person","amount":"100000","cost_amount":"80000","compare_at_amount":"120000","currency":"IDR","rate_unit":"per_person"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));rateReq.SetPathValue("id",productID);rateRec:=httptest.NewRecorder();a.createCatalogRate(rateRec,rateReq)
+ if rateRec.Code!=http.StatusCreated{t.Fatalf("create economics rate=%d %s",rateRec.Code,rateRec.Body.String())}
+ if err:=db.QueryRow(ctx,"SELECT id::text FROM pricing_rates WHERE product_id=$1",productID).Scan(&rateID);err!=nil{t.Fatal(err)}
+ publishReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/catalog/products/"+productID+"/publish",nil).WithContext(context.WithValue(ctx,sessionUserKey,actorID));publishReq.SetPathValue("id",productID);publishRec:=httptest.NewRecorder();a.publishCatalogProduct(publishRec,publishReq)
+ if publishRec.Code!=http.StatusOK{t.Fatalf("publish activity=%d %s",publishRec.Code,publishRec.Body.String())}
+ var productStatus,rateStatus,robots string;var cost,compare string
+ if err:=db.QueryRow(ctx,`SELECT p.status,r.status,r.cost_amount::text,r.compare_at_amount::text,s.robots_directive FROM catalog_products p JOIN pricing_rates r ON r.product_id=p.id JOIN catalog_product_seo s ON s.product_id=p.id WHERE p.id=$1`,productID).Scan(&productStatus,&rateStatus,&cost,&compare,&robots);err!=nil{t.Fatal(err)}
+ if productStatus!="published"||rateStatus!="active"||cost!="80000.00"||compare!="120000.00"||robots!="index,follow"{t.Fatalf("published economics state mismatch: product=%s rate=%s cost=%s compare=%s robots=%s",productStatus,rateStatus,cost,compare,robots)}
+ publicReq:=httptest.NewRequest(http.MethodGet,"/api/v1/catalog/products/ci-activity-"+suffix,nil);publicReq.SetPathValue("slug","ci-activity-"+suffix);publicRec:=httptest.NewRecorder();a.publicCatalogProduct(publicRec,publicReq)
+ if publicRec.Code!=http.StatusOK{t.Fatalf("public product=%d %s",publicRec.Code,publicRec.Body.String())};if strings.Contains(publicRec.Body.String(),"80000.00")||strings.Contains(publicRec.Body.String(),"cost_amount"){t.Fatalf("internal cost leaked to public catalogue: %s",publicRec.Body.String())};if !strings.Contains(publicRec.Body.String(),"120000.00"){t.Fatalf("compare-at price missing from public catalogue: %s",publicRec.Body.String())}
+}
