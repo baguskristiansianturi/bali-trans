@@ -291,3 +291,10 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Status setiap modul dibedakan menjadi `partial`, `schema_only`, atau `planned`; database schema tidak dianggap sebagai fitur operasional.
 - Backend CI PR #62 run `51650577220` PASS: PostgreSQL integration tests, Go race, vet, API build, OpenAPI YAML, JavaScript syntax, dan Docker image.
 - PR #62 telah digabung ke `main` melalui merge commit `92471fdf2f5440ee450538eae60632432c624983`. Railway deployment `f58dc28f-958d-4cd2-8512-2f0273744a91` SUCCESS pada commit `653cc9778c83d07fbeacdbc8c24b058637a58651`. Verifier `baec8f10-8b21-46fb-8ce5-9213ff967119` memastikan endpoint registry menolak akses tanpa sesi (401); verifier `d936e2e5-0635-4cb0-8b42-c3afe050f5ad` memastikan `/readyz` 200. Tidak ada perubahan frontend.
+
+
+## Perbaikan autentikasi admin — 25 Desember 2026
+
+- Commit `385039f7bd2ffa400f9a25373849bc2a64f98915` mengubah bootstrap admin menjadi insert-only: `ADMIN_PASSWORD` hanya dipakai saat akun pertama kali dibuat dan tidak lagi menimpa hash password yang sudah diganti dari dashboard setiap deploy/restart.
+- Endpoint `POST /api/v1/admin/password` dan menu **Pengaturan Akun → Ganti password** sudah ada pada kode; perubahan ini memperbaiki persistensi password melewati restart Railway.
+- Status saat pencatatan: menunggu backend CI dan deployment Railway untuk commit perbaikan. Reset kredensial admin yang saat ini terlupa belum dilakukan; jangan mengarang atau menampilkan password. Reset operasional perlu dilakukan melalui secret/bootstrap yang terotorisasi setelah jalur pemulihan ditetapkan.
