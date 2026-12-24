@@ -271,3 +271,14 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Live Neon confirms Bedugul linked to canonical `one_day_tour`, status draft, 2 draft rates (IDR 700000 per vehicle; IDR 490000 per person), 1 itinerary day/5 stops, 6 FAQs and `noindex,nofollow`. Legacy package JSON remains present.
 - Current DB snapshot: 4 migrations, 52 tables, 1 legacy package, 1 canonical product, 2 rates; customers/vendors/bookings/invoices/payments remain 0.
 - Canonical CRUD/pricing APIs, synchronization of legacy writes, media storage and frontend integration remain pending. Do not present this as a completed catalogue module.
+
+
+## Backend milestone — canonical catalogue and draft pricing APIs (25 Dec 2026)
+
+- PR #61 merged: `436e9829dd7b3d7de0827f82af83102c34a1d09e`; backend CI `51648035220` PASS and main backend CI `51648237295` PASS (PostgreSQL integration, race, vet, API build, Docker).
+- Railway deployment `a400416b-ba74-4489-a42e-0ef94fdda74d` SUCCESS on commit `436e9829dd7b3d7de0827f82af83102c34a1d09e`.
+- Verifier `2cd2083f-c48b-43fe-9005-b800b40bf295` VERIFIED: GET `/api/v1/admin/catalog/products` returns 401 when unauthenticated; verifier `09652967-4e21-4fbc-982b-c6037fd10ef8` VERIFIED: `/readyz` 200.
+- Implemented admin catalogue list/search/detail/create/update, transactional itinerary/FAQ/SEO replacement, exact-decimal draft rate create/update/archive, and audit events.
+- Draft products are forced `noindex,nofollow`; only draft products can be edited; active rates cannot be overwritten/deleted by draft-rate endpoints.
+- Live Neon contains no test products from the API CI; Bedugul remains the only canonical product with two draft rates, one day/five stops and six FAQs.
+- Still pending: canonical publish/rate activation workflow, legacy `tour_packages` dual-write/cutover, public canonical reads, media storage, and frontend integration. This is a first API slice, not the full catalogue module.
