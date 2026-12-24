@@ -243,3 +243,14 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Shared shell regression and Admin Workspace persistence smoke both passed.
 - GitHub Pages deployment run `51584577663` completed successfully for commit `32d4aba8696887bcfebc761e881c22e4e28209f3`. Live routes: `/bali-activity/` and all existing `watersport-*.html` detail pages.
 - The broader existing package mobile smoke and repository-wide audit are still running/pending in validation run `51584577624`; no result is claimed for those checks yet.
+
+
+## 24 Desember 2026 — penyempurnaan visual responsif Bali Activity
+
+- Audit ulang menemukan QA sebelumnya terlalu berfokus pada tidak adanya horizontal overflow dan jumlah kolom; belum menguji keterbacaan tipografi serta proporsi kartu pada layar kecil.
+- `assets/css/pages/bali-activity.css` diperbaiki: ukuran teks kartu mobile dinaikkan, rasio gambar/teks diseimbangkan, ruang sentuh dan jarak antarbagian diperbaiki, dan grid kategori/promo disesuaikan untuk layar kecil.
+- `assets/css/watersport-detail.css` diperbaiki sebagai satu master Banana Boat: skala teks lebih terbaca, panel dan harga lebih konsisten, fakta memakai grid dua kolom pada ponsel, galeri swipe lebih lega, serta breakpoint tablet khusus.
+- `scripts/bali-activity-smoke.mjs` diperluas ke 320, 360, 390, 768, dan 1440px. Tes kini memeriksa ukuran huruf minimum, grid fakta mobile, shell bersama, template master, fungsi pencarian/filter, dan overflow.
+- Commit CSS katalog: `c9febdff155d6a48dc67db6f542a2b6e38da64b2`; commit CSS detail: `f7d2f5adba1bfa60624ea4ac3568f58f943bdd8e`; commit QA: `6e83c0467908d39a86d576255eb49159fc30ce76`.
+- Validation run `51588667236` dan Pages deployment run `51588667223` berjalan setelah commit QA; hasil browser dan deployment harus diperiksa sebelum menyatakan revisi selesai.
+- Batas verifikasi: tes browser otomatis bukan pengganti pemeriksaan visual pada perangkat Android fisik. Jangan menyebut hasil live terverifikasi sampai deployment dan URL publik diperiksa.
