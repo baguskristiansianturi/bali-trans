@@ -299,6 +299,13 @@ func (a *app) ready(w http.ResponseWriter, r *http.Request) {
 func (a *app) cors(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := strings.TrimRight(r.Header.Get("Origin"), "/")
+		// Public package reads contain no session data, so static marketing pages
+		// may consume the published catalogue cross-origin without credentials.
+		if strings.HasPrefix(r.URL.Path, "/api/v1/packages") && (r.Method == http.MethodGet || r.Method == http.MethodOptions) {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+		}
 		if origin != "" && a.adminOrigin != "" && origin == a.adminOrigin {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
