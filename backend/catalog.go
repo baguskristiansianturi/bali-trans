@@ -74,12 +74,6 @@ func normalizeCatalogRateInput(w http.ResponseWriter,r *http.Request)(catalogRat
 	return in,true
 }
 
-func (a *app) adminCatalogCategories(w http.ResponseWriter,r *http.Request){
- rows,err:=a.db.Query(r.Context(),"SELECT c.id::text,COALESCE(c.parent_id::text,''),c.name,c.slug,c.status FROM catalog_categories c LEFT JOIN catalog_categories p ON p.id=c.parent_id WHERE c.status='active' ORDER BY COALESCE(p.sort_order,c.sort_order),p.name,c.sort_order,c.name")
- if err!=nil{writeError(w,500,"gagal membaca kategori katalog");return};defer rows.Close();items:=[]map[string]any{}
- for rows.Next(){var id,parent,name,slug,status string;if err:=rows.Scan(&id,&parent,&name,&slug,&status);err!=nil{writeError(w,500,"gagal membaca kategori");return};items=append(items,map[string]any{"id":id,"parent_id":parent,"name":name,"slug":slug,"status":status})}
- if rows.Err()!=nil{writeError(w,500,"gagal membaca kategori");return};writeJSON(w,200,map[string]any{"items":items})
-}
 func replaceCatalogCategories(ctx context.Context,tx pgx.Tx,productID string,categoryIDs []string)error{
  if _,err:=tx.Exec(ctx,"DELETE FROM catalog_product_categories WHERE product_id=$1",productID);err!=nil{return err};seen:=map[string]bool{}
  for _,id:=range categoryIDs{id=strings.TrimSpace(id);if id==""||seen[id]{continue};seen[id]=true;var active bool;if err:=tx.QueryRow(ctx,"SELECT status='active' FROM catalog_categories WHERE id=$1",id).Scan(&active);err!=nil||!active{return errors.New("kategori tidak ditemukan atau tidak aktif")};if _,err:=tx.Exec(ctx,"INSERT INTO catalog_product_categories(product_id,category_id) VALUES($1,$2)",productID,id);err!=nil{return err}}
