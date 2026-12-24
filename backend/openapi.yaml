@@ -1,0 +1,232 @@
+openapi: 3.1.0
+info:
+  title: Bali Trans API
+  version: 1.0.0
+  description: >
+    Contract for the current Go API. Admin mutations require the server-side
+    session cookie and CSRF header. Business endpoints are added to this
+    contract as their backend domains are implemented.
+servers:
+  - url: https://bali-trans-api-production.up.railway.app
+    description: Transition environment only; not production-qualified.
+  - url: http://localhost:8080
+    description: Local development
+tags:
+  - name: System
+  - name: Admin Authentication
+  - name: Admin Packages
+  - name: Public Catalogue
+  - name: Admin Customers
+paths:
+  /healthz:
+    get:
+      tags: [System]
+      summary: Liveness check
+      responses:
+        '200':
+          description: Process is alive
+  /readyz:
+    get:
+      tags: [System]
+      summary: Readiness check
+      responses:
+        '200':
+          description: Database and service are ready
+        '503':
+          description: Service is not ready
+  /api/v1/admin/login:
+    post:
+      tags: [Admin Authentication]
+      summary: Create an admin session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [username, password]
+              properties:
+                username: { type: string, minLength: 1, maxLength: 120 }
+                password: { type: string, minLength: 1, maxLength: 256 }
+      responses:
+        '200': { description: Authenticated; session and CSRF cookies are set }
+        '401': { description: Invalid credentials }
+        '429': { description: Login rate limit reached }
+  /api/v1/admin/logout:
+    post:
+      tags: [Admin Authentication]
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '204': { description: Session ended }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+  /api/v1/admin/me:
+    get:
+      tags: [Admin Authentication]
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200':
+          description: Current admin identity
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: { type: string, format: uuid }
+        '401': { description: Authentication required }
+  /api/v1/admin/customers:
+    get:
+      tags: [Admin Customers]
+      summary: List and search customers
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 120 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - in: query
+          name: offset
+          schema: { type: integer, minimum: 0, maximum: 10000, default: 0 }
+      responses:
+        '200':
+          description: Bounded customer result page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total, limit, offset]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Customer' }
+                  total: { type: integer, minimum: 0 }
+                  limit: { type: integer }
+                  offset: { type: integer }
+        '400': { description: Invalid query parameters }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Customers]
+      summary: Create a customer
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CustomerInput' }
+      responses:
+        '201':
+          description: Customer created; audit event committed in the same transaction
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '400': { description: Invalid customer data }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+  /api/v1/admin/customers/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Admin Customers]
+      summary: Read a customer
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200':
+          description: Customer record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '400': { description: Invalid customer ID }
+        '401': { description: Authentication required }
+        '404': { description: Customer not found }
+    put:
+      tags: [Admin Customers]
+      summary: Update a customer
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CustomerInput' }
+      responses:
+        '200':
+          description: Updated customer; audit event committed in the same transaction
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '400': { description: Invalid customer data or ID }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '404': { description: Customer not found }
+  /api/v1/admin/packages:
+    get:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Admin package collection }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Package created as draft }
+        '400': { description: Invalid package data }
+        '401': { description: Authentication required }
+  /api/v1/packages:
+    get:
+      tags: [Public Catalogue]
+      summary: List published packages only
+      responses:
+        '200': { description: Published package collection }
+  /api/v1/packages/{slug}:
+    get:
+      tags: [Public Catalogue]
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Published package detail }
+        '404': { description: Published package not found }
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: bt_admin_session
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+  schemas:
+    CustomerInput:
+      type: object
+      additionalProperties: false
+      required: [full_name]
+      anyOf:
+        - required: [email]
+        - required: [phone]
+      properties:
+        full_name: { type: string, minLength: 1, maxLength: 200 }
+        email: { type: string, format: email, maxLength: 254 }
+        phone: { type: string, maxLength: 40 }
+        country_code: { type: string, pattern: '^[A-Z]{2}$' }
+        preferred_language: { type: string, maxLength: 12, default: id }
+        notes: { type: string, maxLength: 5000 }
+    Customer:
+      allOf:
+        - $ref: '#/components/schemas/CustomerInput'
+        - type: object
+          required: [id, status, created_at, updated_at]
+          properties:
+            id: { type: string, format: uuid }
+            status: { type: string, enum: [active, inactive, merged] }
+            created_at: { type: string, format: date-time }
+            updated_at: { type: string, format: date-time }

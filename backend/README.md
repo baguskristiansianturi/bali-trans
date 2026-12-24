@@ -16,6 +16,10 @@ Akun admin awal dibuat hanya ketika tabel admin masih kosong. Kredensial dibaca 
 - `POST /api/v1/admin/login` — login; membuat sesi server-side.
 - `POST /api/v1/admin/logout` — menghapus sesi.
 - `GET /api/v1/admin/me` — sesi aktif.
+- `GET /api/v1/admin/customers` — daftar dan pencarian pelanggan dengan pagination terbatas.
+- `POST /api/v1/admin/customers` — membuat pelanggan.
+- `GET /api/v1/admin/customers/{id}` — detail pelanggan.
+- `PUT /api/v1/admin/customers/{id}` — memperbarui pelanggan; audit dicatat atomik.
 - `GET /api/v1/admin/packages` — semua paket (admin).
 - `POST /api/v1/admin/packages` — membuat draft/paket.
 - `GET /api/v1/admin/packages/{id}` — detail admin.
@@ -66,3 +70,8 @@ Upgrade kompatibilitas diuji pada schema lama yang sudah menjalankan migration 0
 ## Business management foundation — migration 004
 
 Migration `004_business_management_foundation.sql` adds an initial normalized schema layer for customers/consents, CRM leads/follow-ups, suppliers, booking channel/customer and price snapshots, booking status history, operational assignments, fleet maintenance, media metadata, product itinerary/FAQ/SEO, quotations/invoices, payment attempts/payments/provider webhooks/refunds, accounting periods/chart of accounts/journals/cash accounts/expenses/vendor bills, notification templates/jobs/attempts, business settings and private document references. It creates schema only and inserts no fabricated business records. It does not yet provide the corresponding complete APIs, services, workers, OpenAPI contracts or dashboard modules. Migration 004 passed PostgreSQL integration CI run `51639988738` and is now applied to the transition Neon database. Live verification confirmed 52 public tables and no customer/vendor/invoice/payment business records. This is schema only, not a complete business module.
+
+
+## OpenAPI and first CRM domain
+
+The current API contract is in `backend/openapi.yaml`. The first CRM API slice supports admin-only customer create/list/search/read/update, bounded list pagination, normalized phone lookup field, strict JSON input validation, and audit events in the same PostgreSQL transaction as create/update. No customer delete/merge workflow, consent API, lead pipeline or follow-up API is implemented yet. The customer endpoints use the existing session+CSRF protection; fine-grained staff roles remain deferred.
