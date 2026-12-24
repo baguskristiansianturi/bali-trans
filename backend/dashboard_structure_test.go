@@ -34,7 +34,7 @@ func TestDashboardStructureContract(t *testing.T) {
 	if reservations == nil || reservations.Status != "partial" {
 		t.Fatalf("reservation module must report partial implementation, got %#v", reservations)
 	}
-	for _, endpoint := range []string{"GET /api/v1/admin/bookings","POST /api/v1/admin/bookings","GET /api/v1/admin/bookings/{id}","POST /api/v1/admin/bookings/{id}/status"} {
+	for _, endpoint := range []string{"GET /api/v1/admin/bookings","POST /api/v1/admin/bookings","GET /api/v1/admin/bookings/{id}","POST /api/v1/admin/bookings/{id}/status","POST /api/v1/admin/bookings/{id}/allocate","POST /api/v1/admin/bookings/{id}/allocations/{allocation_id}/release"} {
 		found := false
 		for _, actual := range reservations.Endpoints { if actual == endpoint { found = true } }
 		if !found { t.Errorf("reservation endpoint %q missing from dashboard registry", endpoint) }
@@ -42,7 +42,7 @@ func TestDashboardStructureContract(t *testing.T) {
 	var fleet *dashboardModule
 	for i := range got.Modules { if got.Modules[i].Key == "fleet_assets" { fleet = &got.Modules[i]; break } }
 	if fleet == nil || fleet.Status != "partial" { t.Fatalf("fleet module must report partial implementation, got %#v", fleet) }
-	for _, endpoint := range []string{"GET /api/v1/admin/fleet/models","POST /api/v1/admin/fleet/models","GET /api/v1/admin/fleet/units","POST /api/v1/admin/fleet/units","POST /api/v1/admin/fleet/units/{id}/status"} {
+	for _, endpoint := range []string{"GET /api/v1/admin/fleet/models","POST /api/v1/admin/fleet/models","GET /api/v1/admin/fleet/units","POST /api/v1/admin/fleet/units","POST /api/v1/admin/fleet/units/{id}/status","GET /api/v1/admin/availability"} {
 		found := false; for _, actual := range fleet.Endpoints { if actual == endpoint { found = true } }; if !found { t.Errorf("fleet endpoint %q missing from registry", endpoint) }
 	}
 	seen := map[string]bool{}
