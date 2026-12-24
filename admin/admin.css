@@ -91,3 +91,10 @@
  .view{max-width:none}
  .heading h1{font-size:23px}
 }
+
+#view-finance .workspace-form{margin-top:12px}
+#view-finance .grid-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#invoiceDetail{margin-top:18px;min-width:0}
+#invoiceDetail .toolbar{margin-top:14px;align-items:center;flex-wrap:wrap}
+#invoiceDetail .toolbar small{max-width:560px}
+@media(max-width:700px){#view-finance .grid-two{grid-template-columns:minmax(0,1fr)}}
