@@ -167,3 +167,35 @@ Commit dokumentasi penting:
 3. Bangun API CRUD fleet models/units, catalog, booking/allocation, pricing, promotion, homepage offers.
 4. Implementasikan availability query dan proses hold expiry.
 5. Hubungkan dashboard dan frontend ke API tunggal; lakukan pengujian kalender dan double-booking.
+
+
+## Validasi terbaru setelah penambahan schema armada — 24 Desember 2026
+
+### Backend CI run 51565602890 — SUCCESS
+- PostgreSQL service berhasil disiapkan.
+- Backend tests termasuk migration 001+002 dan reapply migration lulus.
+- Integration test katalog, rental model/unit, rate, promo target tanpa rate khusus, homepage offer tanpa diskon, booking item, alokasi kendaraan, dan pencegahan double allocation lulus.
+- Go race tests, vet, API build, dan Docker image build lulus.
+
+### Source validation run 51565602914 — FAILURE pada audit global, bukan mobile smoke
+Langkah yang lulus:
+- JavaScript syntax dan route/content references.
+- Shared shell/footer untuk 58 halaman.
+- Admin Bedugul edit/persistence test pada 360/390/430px.
+- Things To Do mobile smoke.
+- Paket 3D2N dan 4D3N–10D9N mobile smoke pada ukuran yang diuji; termasuk 8D7N, 9D8N, dan 10D9N.
+
+Kegagalan berada pada langkah audit HTML/CSS global:
+- referensi merek pra-launch pada beberapa file dokumentasi publik;
+- halaman publik masih noindex pada fase preview dan sitemap/robots belum konsisten dengan kebijakan preview;
+- inline style block pada `tiket-atraksi-bali.html`;
+- inline executable scripts pada `detail-mobil-bali.html`, `full-day-tour-bali.html`, `private-transport.html`;
+- inline style attributes pada markup yang dihasilkan `assets/js/views/detail.js`.
+
+Temuan tersebut adalah backlog audit website terpisah. Jangan mengubah noindex preview atau menghapus konten secara membabi buta hanya untuk membuat audit hijau.
+
+### GitHub Pages deployment run 51565602876 — SUCCESS
+Build dan deploy static website berhasil untuk commit yang memuat migration/schema dan dokumentasi pada saat workflow dijalankan. Ini **bukan** deployment Go API atau PostgreSQL. Tidak ada perubahan desain frontend yang dilakukan dalam pekerjaan domain ini.
+
+### Batas klaim
+Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ada endpoint, dashboard, atau frontend live untuk CRUD armada, kalender availability, booking, kalkulasi harga/promo, dan homepage offers. VPS belum tersedia.
