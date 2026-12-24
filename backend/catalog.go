@@ -18,6 +18,7 @@ var catalogCurrencyPattern = regexp.MustCompile("^[A-Z]{3}$")
 
 type catalogProductInput struct {
 	ProductType string `json:"product_type"`
+	CategoryIDs []string `json:"category_ids"`
 	Slug string `json:"slug"`
 	Name string `json:"name"`
 	Summary string `json:"summary"`
@@ -35,7 +36,7 @@ type catalogRateInput struct { Label string `json:"label"`; Amount string `json:
 type catalogProductRecord struct { ID string `json:"id"`; ProductType string `json:"product_type"`; Slug string `json:"slug"`; Name string `json:"name"`; Status string `json:"status"`; Summary string `json:"summary"`; Content json.RawMessage `json:"content"`; FleetVehicleModelID string `json:"fleet_vehicle_model_id,omitempty"`; CreatedAt string `json:"created_at"`; UpdatedAt string `json:"updated_at"` }
 type catalogRateRecord struct { ID string `json:"id"`; Label string `json:"label"`; Amount string `json:"amount"`; CostAmount string `json:"cost_amount,omitempty"`; CompareAtAmount string `json:"compare_at_amount,omitempty"`; Currency string `json:"currency"`; RateUnit string `json:"rate_unit"`; ValidFrom string `json:"valid_from,omitempty"`; ValidUntil string `json:"valid_until,omitempty"`; Status string `json:"status"` }
 
-func supportedCatalogType(v string) bool { switch v { case "car_rental","airport_transfer","port_transfer","intercity_transfer","private_tour","one_day_tour","multi_day_tour": return true }; return false }
+func supportedCatalogType(v string) bool { switch v { case "car_rental","airport_transfer","port_transfer","intercity_transfer","private_tour","one_day_tour","multi_day_tour","activity": return true }; return false }
 func normalizeCatalogTime(v string)(string,bool){v=strings.TrimSpace(v);if v==""{return "",true};for _,layout:=range []string{"15:04","15:04:05"}{if t,e:=time.Parse(layout,v);e==nil{return t.Format("15:04:05"),true}};return "",false}
 
 func normalizeCatalogProductInput(w http.ResponseWriter,r *http.Request)(catalogProductInput,bool){
@@ -45,7 +46,7 @@ func normalizeCatalogProductInput(w http.ResponseWriter,r *http.Request)(catalog
 	if !supportedCatalogType(in.ProductType)||!slugPattern.MatchString(in.Slug)||in.Name==""||len(in.Name)>200||len(in.Summary)>500{writeError(w,http.StatusBadRequest,"jenis, slug, nama, atau ringkasan produk tidak valid");return in,false}
 	if in.ProductType=="car_rental"&&in.FleetVehicleModelID==""{writeError(w,http.StatusBadRequest,"produk rental wajib terhubung ke model kendaraan");return in,false}
 	if in.ProductType!="car_rental"&&in.FleetVehicleModelID!=""{writeError(w,http.StatusBadRequest,"model kendaraan hanya berlaku untuk produk rental");return in,false}
-	if len(in.Content)==0{in.Content=json.RawMessage("{}")};var content map[string]json.RawMessage
+	if len(in.CategoryIDs)>10{writeError(w,http.StatusBadRequest,"maksimal 10 kategori per produk");return in,false};if len(in.Content)==0{in.Content=json.RawMessage("{}")};var content map[string]json.RawMessage
 	if e:=json.Unmarshal(in.Content,&content);e!=nil||content==nil{writeError(w,http.StatusBadRequest,"content harus berupa objek JSON");return in,false}
 	if len(in.ItineraryDays)>60||len(in.FAQs)>100{writeError(w,http.StatusBadRequest,"jumlah itinerary atau FAQ melebihi batas");return in,false}
 	seen:=map[int]bool{}
@@ -73,6 +74,17 @@ func normalizeCatalogRateInput(w http.ResponseWriter,r *http.Request)(catalogRat
 	return in,true
 }
 
+func (a *app) adminCatalogCategories(w http.ResponseWriter,r *http.Request){
+ rows,err:=a.db.Query(r.Context(),"SELECT c.id::text,COALESCE(c.parent_id::text,''),c.name,c.slug,c.status FROM catalog_categories c LEFT JOIN catalog_categories p ON p.id=c.parent_id WHERE c.status='active' ORDER BY COALESCE(p.sort_order,c.sort_order),p.name,c.sort_order,c.name")
+ if err!=nil{writeError(w,500,"gagal membaca kategori katalog");return};defer rows.Close();items:=[]map[string]any{}
+ for rows.Next(){var id,parent,name,slug,status string;if err:=rows.Scan(&id,&parent,&name,&slug,&status);err!=nil{writeError(w,500,"gagal membaca kategori");return};items=append(items,map[string]any{"id":id,"parent_id":parent,"name":name,"slug":slug,"status":status})}
+ if rows.Err()!=nil{writeError(w,500,"gagal membaca kategori");return};writeJSON(w,200,map[string]any{"items":items})
+}
+func replaceCatalogCategories(ctx context.Context,tx pgx.Tx,productID string,categoryIDs []string)error{
+ if _,err:=tx.Exec(ctx,"DELETE FROM catalog_product_categories WHERE product_id=$1",productID);err!=nil{return err};seen:=map[string]bool{}
+ for _,id:=range categoryIDs{id=strings.TrimSpace(id);if id==""||seen[id]{continue};seen[id]=true;var active bool;if err:=tx.QueryRow(ctx,"SELECT status='active' FROM catalog_categories WHERE id=$1",id).Scan(&active);err!=nil||!active{return errors.New("kategori tidak ditemukan atau tidak aktif")};if _,err:=tx.Exec(ctx,"INSERT INTO catalog_product_categories(product_id,category_id) VALUES($1,$2)",productID,id);err!=nil{return err}}
+ return nil
+}
 func (a *app) adminCatalogProducts(w http.ResponseWriter,r *http.Request){
 	limit,offset:=50,0
 	if v:=r.URL.Query().Get("limit");v!=""{n,e:=strconv.Atoi(v);if e!=nil||n<1||n>100{writeError(w,http.StatusBadRequest,"limit harus 1–100");return};limit=n}
@@ -104,7 +116,7 @@ func (a *app) createCatalogProduct(w http.ResponseWriter,r *http.Request){
 	tx,e:=a.db.Begin(r.Context());if e!=nil{writeError(w,http.StatusInternalServerError,"gagal memulai pembuatan produk");return};defer tx.Rollback(r.Context());var id string
 	e=tx.QueryRow(r.Context(),`INSERT INTO catalog_products(product_type,slug,name,status,summary,content,fleet_vehicle_model_id) VALUES($1,$2,$3,'draft',$4,$5,NULLIF($6,'')::uuid) RETURNING id::text`,in.ProductType,in.Slug,in.Name,in.Summary,[]byte(in.Content),in.FleetVehicleModelID).Scan(&id)
 	if e!=nil{if strings.Contains(strings.ToLower(e.Error()),"unique"){writeError(w,http.StatusConflict,"slug sudah digunakan")}else{writeError(w,http.StatusBadRequest,"produk katalog tidak dapat disimpan")};return}
-	if e:=replaceCatalogEditorial(r.Context(),tx,id,in);e!=nil{writeError(w,http.StatusBadRequest,"konten itinerary, FAQ, atau SEO tidak valid");return};if e:=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","catalog_product",id);e!=nil{writeError(w,http.StatusInternalServerError,"gagal mencatat audit produk");return};if e:=tx.Commit(r.Context());e!=nil{writeError(w,http.StatusInternalServerError,"gagal menyelesaikan pembuatan produk");return}
+	if e:=replaceCatalogEditorial(r.Context(),tx,id,in);e!=nil{writeError(w,http.StatusBadRequest,"konten itinerary, FAQ, atau SEO tidak valid");return};if e:=replaceCatalogCategories(r.Context(),tx,id,in.CategoryIDs);e!=nil{writeError(w,http.StatusBadRequest,"kategori produk tidak valid");return};if e:=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","catalog_product",id);e!=nil{writeError(w,http.StatusInternalServerError,"gagal mencatat audit produk");return};if e:=tx.Commit(r.Context());e!=nil{writeError(w,http.StatusInternalServerError,"gagal menyelesaikan pembuatan produk");return}
 	out,e:=readCatalogProductDetail(r.Context(),a.db,id);if e!=nil{writeError(w,http.StatusInternalServerError,"produk tersimpan tetapi gagal dibaca");return};writeJSON(w,http.StatusCreated,out)
 }
 func (a *app) updateCatalogProduct(w http.ResponseWriter,r *http.Request){
