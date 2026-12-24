@@ -48,11 +48,11 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if memberTables != 2 {
 		t.Fatalf("expected customer account and session tables, got %d", memberTables)
 	}
-	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='pricing_rates' AND column_name IN ('cost_amount','compare_at_amount')").Scan(&economicsColumns); err != nil {
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='pricing_rates' AND column_name IN ('cost_amount','operational_cost_amount','compare_at_amount')").Scan(&economicsColumns); err != nil {
 		t.Fatalf("check product economics columns: %v", err)
 	}
-	if economicsColumns != 2 {
-		t.Fatalf("expected internal cost and compare-at columns, got %d", economicsColumns)
+	if economicsColumns != 3 {
+		t.Fatalf("expected internal cost, operational cost and compare-at columns, got %d", economicsColumns)
 	}
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM catalog_categories child JOIN catalog_categories parent ON parent.id=child.parent_id WHERE parent.slug='activity' AND child.slug='watersport'").Scan(&watersportCategory); err != nil {
 		t.Fatalf("check Activity / Watersport category seed: %v", err)
