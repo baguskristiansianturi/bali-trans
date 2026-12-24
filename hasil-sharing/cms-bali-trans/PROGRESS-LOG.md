@@ -753,3 +753,10 @@ Status verifikasi:
 - Endpoint dilindungi middleware sesi admin. Kontrak OpenAPI ditambahkan; unit test memeriksa 15 workspace, kelengkapan metadata, key unik dan enum status. Frontend tidak diubah.
 - Perubahan dibuat pada branch `feat/backend-dashboard-structure`; CI/review/deploy belum dijalankan saat catatan ini ditulis.
 - Batas berikutnya: jalankan CI, merge setelah lulus, deploy dan verifikasi route; setelah itu lanjutkan implementasi service/API per domain, dimulai dari CRM pipeline/follow-up dan katalog lifecycle/compatibility sync sesuai urutan backend-first. RBAC rinci tetap ditunda.
+
+
+### Validasi CI — PR #62
+
+- Backend CI run `51650577220` selesai dengan conclusion `success`.
+- Langkah yang lulus: admin JavaScript syntax, OpenAPI YAML parse, Go dependency resolution, PostgreSQL integration test suite (termasuk dashboard structure contract test), Go race/coverage, vet, API build, dan Docker production image build.
+- PR #62 masih terbuka; merge, deployment Railway, dan pemeriksaan live endpoint belum dilakukan.
