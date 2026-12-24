@@ -254,3 +254,52 @@ Semua pemesanan—website, WhatsApp, Instagram, telepon, walk-in, dan input admi
 6. Uji konflik bersamaan, booking multi-hari, unit maintenance, kanal eksternal, pembatalan, dan pergantian zona waktu.
 
 Fitur di atas adalah spesifikasi yang disetujui untuk implementasi; bukan klaim bahwa UI/API-nya sudah tersedia.
+
+## 12. Data unit armada: identitas kendaraan dan foto
+
+- Foto kendaraan adalah aset visual katalog frontend. Foto utama/galeri disimpan pada master model kendaraan (contoh Toyota Avanza), bukan sebagai pengganti identitas unit.
+- Identitas terpenting unit fisik adalah nomor polisi. Field `plate_region` (contoh DK) dan `plate_number` harus tersedia, tetapi boleh kosong saat unit pertama kali dibuat. Admin mengisi sesuai kendaraan nyata; jangan membuat nomor polisi contoh/fiktif.
+- `unit_code` tetap menjadi kode internal unik untuk kalender dan relasi booking (mis. AVZ-01); bukan nomor polisi dan tidak perlu ditampilkan ke pelanggan.
+- Data model menyimpan make, model, kategori/kapasitas, deskripsi publik, foto utama, galeri, alt text, dan status model. Data unit menyimpan model, kode internal, nomor polisi opsional, status operasional, serta catatan internal.
+- Foto identifikasi unit (jika kelak dibutuhkan) dipisahkan dari foto katalog dan hanya dapat dilihat admin berizin. Nomor polisi dan data unit tidak otomatis dipublikasikan ke halaman sewa mobil.
+
+## 13. Ketersediaan produk tur berbeda dari ketersediaan unit sewa
+
+- Produk paket tour (One Day Tour dan Multi-Day Tour) tetap dapat ditawarkan/dipesan sebagai produk. Ketersediaan paket tidak boleh otomatis menjadi sold out hanya karena kalender unit rental penuh.
+- Kebutuhan kendaraan untuk tour adalah proses fulfillment operasional. Admin dapat menyiapkan kendaraan sendiri, mengalokasikan unit armada, atau mengatur penyediaan operasional terpisah setelah pesanan masuk.
+- Ketersediaan produk tour tetap mengikuti aturan penjualan yang dikelola admin (aktif/nonaktif, tanggal penjualan, kapasitas peserta bila ditetapkan), bukan stok unit rental.
+- Jika kendaraan tertentu dibutuhkan untuk memenuhi booking tour, sistem boleh membuat kebutuhan/penugasan operasional terpisah. Jangan mengunci atau menolak penjualan paket secara otomatis hanya karena tidak ada unit rental yang cocok.
+- Sewa mobil tetap menggunakan availability unit fisik agar kendaraan yang sama tidak terjual dua kali. Pisahkan aturan availability produk dari alokasi sumber daya operasional.
+
+## 14. Harga, harga coret, dan promosi dari backend
+
+- Harga dasar, harga jual aktif, harga pembanding/coret, diskon nominal/persentase, periode berlaku, target produk/opsi, prioritas promo, dan aturan kombinasi dikendalikan backend.
+- Frontend tidak menghitung atau mengarang diskon. API mengembalikan harga final, harga pembanding bila sah ditampilkan, nilai/label promo, mata uang, periode dan metadata yang dibutuhkan UI.
+- Harga coret hanya tampil bila ada harga pembanding yang valid dan aturan promo aktif untuk produk/opsi serta tanggal pemesanan tersebut. Jangan menampilkan harga coret permanen sebagai dekorasi.
+- Tour dapat memiliki variasi harga berdasarkan opsi/ukuran grup/tanggal atau kondisi yang disetujui; struktur harga perlu mendukung beberapa rate tanpa menggandakan halaman produk.
+- Pengujian satu produk One Day Tour harus memeriksa harga normal, promo aktif, promo belum mulai, promo kedaluwarsa, perubahan harga backend, serta tampilan mobile dan desktop.
+
+## 15. Modul dashboard admin dan area pelanggan
+
+Dashboard admin disusun sebagai modul kerja yang terpisah tetapi berbagi backend, autentikasi, audit, dan data relasional:
+
+1. **Pemesanan & Operasional** — booking semua kanal, status, pembayaran, jadwal, alokasi armada, blok kalender, perubahan/pembatalan, dan riwayat.
+2. **Konten & Katalog** — editor blog, kategori/tag/media, produk One Day Tour, Multi-Day Tour, Private Tour, aktivitas, FAQ, itinerary, SEO, preview, draft, dan publikasi.
+3. **Armada** — master model, foto katalog, unit fisik, nomor polisi opsional, status operasional, kalender dan perawatan.
+4. **Harga & Promosi** — rate, opsi harga, harga pembanding, diskon, periode, target, aturan kombinasi dan audit perubahan.
+5. **Pelanggan & Member** — pendaftaran, verifikasi, login, profil, alamat/kontak, riwayat booking dan preferensi dengan akses yang aman.
+6. **Commerce** — wishlist, cart, checkout, kupon bila disetujui, pembayaran, konfirmasi, dan status pesanan.
+7. **Pengaturan** — pengguna admin/role, kanal booking, konfigurasi layanan, log aktivitas, serta status integrasi.
+
+Area pelanggan/member terpisah dari admin. Wishlist, cart, checkout, dan riwayat pelanggan menggunakan identitas member bila login; kebijakan guest checkout harus diputuskan sebelum implementasi. Jangan menyimpan data pembayaran sensitif sendiri; integrasi payment gateway dan aturan privasi harus ditetapkan sebelum transaksi uang nyata.
+
+## 16. Strategi implementasi vertikal: satu produk sampai tuntas
+
+- Implementasi tidak dilakukan dengan membuat banyak layar mockup sekaligus. Pilih satu produk representatif: One Day Tour.
+- Selesaikan alur vertikal dari database/migration, API admin, editor data, API publik, integrasi frontend, harga/promo, itinerary/FAQ/SEO, preview/publikasi, hingga pemesanan dan pencatatan operasional yang relevan.
+- Uji backend dan frontend sebagai satu perjalanan pengguna: admin membuat/mengubah produk, mengatur harga dan promo, mempublikasikan, pelanggan membuka halaman, melihat harga yang benar, memilih opsi/tanggal, dan mengirim pemesanan.
+- Lakukan regression test mobile/desktop, validasi respons API, keamanan admin, data persistence, audit, dan aturan bisnis sebelum produk berikutnya dibuat.
+- Setelah pola One Day Tour terbukti, gunakan model data/komponen yang sama untuk produk berikutnya; jangan menduplikasi sistem harga, media, atau booking.
+- Railway Free dipakai untuk menguji batas operasional dan biaya aktual tanpa upgrade atau pembayaran otomatis. Catat cold start/sleep, batas kredit, stabilitas, dan perilaku deploy. Jangan gunakan untuk transaksi/data pelanggan kritis sampai backup/restore dan ketersediaan produksi terbukti; target migrasi tetap VPS Hostinger.
+
+Ketentuan ini adalah keputusan arsitektur dan backlog. Modul yang belum memiliki implementasi serta bukti pengujian tetap berstatus belum selesai.
