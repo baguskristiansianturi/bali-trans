@@ -108,6 +108,10 @@ jobs:
         shell: bash
         run: node scripts/admin-workspace-smoke.mjs
 
+      - name: Run authenticated booking and fleet workspace tests
+        shell: bash
+        run: node scripts/admin-api-workspace-smoke.mjs
+
       - name: Run Bali Activity responsive browser tests
         shell: bash
         run: node scripts/bali-activity-smoke.mjs
