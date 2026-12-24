@@ -471,3 +471,14 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [x] Railway browser verifier c45e31f4-5279-4f15-85f6-46d04c26176a VERIFIED: /admin/ menampilkan login server dengan form #apiLoginForm, username, dan password.
 - [ ] Login memakai kredensial admin yang sudah dikonfigurasi dan uji end-to-end create/edit harga/copy paket Bedugul setelah login.
 - [ ] Jangan tandai dashboard ERP selesai: modul lain masih bertahap; finance/accounting, invoice/payment, CRM lengkap, media upload, supplier, HR, reporting/BI, granular RBAC dan approval masih backlog.
+
+
+## 25 Desember 2026 — rotasi akses admin produksi
+
+- [x] Kredensial bootstrap admin lama tidak dapat dibaca dari koneksi Railway OAuth; jangan menebak atau mengungkap nilai secret lama.
+- [x] Rotasi ADMIN_USERNAME menjadi akun admin operasional baru dan set ADMIN_PASSWORD acak kuat (30 karakter) melalui secret manager Railway; nilai password tidak ditulis ke repository atau log proyek.
+- [x] Railway deployment 0bf4161c-ec50-440a-bfb4-a4c90a460393 SUCCESS; service online 1/1, tanpa warning/critical.
+- [x] Verifier 47fb81a9-8274-4dae-8f79-62a63d3a1499 VERIFIED: login page /admin/ tampil dan form username/password tersedia.
+- [x] Verifier bfba5fa6-74d5-428b-b76a-84de5e5b8ac7 VERIFIED: /readyz mengembalikan ready (database readiness).
+- [ ] Login dengan kredensial baru dan lakukan uji CRUD paket di browser; uji end-to-end dengan kredensial belum dapat dijalankan otomatis karena alat verifikasi tidak mengizinkan secret dimasukkan ke langkah browser.
+- [ ] Selesaikan validasi sinkronisasi rate legacy ke normalized pricing_rates pada setiap edit harga, sebelum menyatakan seluruh katalog One Day Tour cutover selesai.
