@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
-  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,loggedIn=false,requests=[];
+  let models=[],units=[],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -21,6 +21,14 @@ try{
    if(path==='/api/v1/admin/login'){loggedIn=true;return json(200,{id:'ci-admin'},{'set-cookie':'bt_admin_csrf=ci-token; Path=/; SameSite=Lax'})}
    if(path==='/api/v1/admin/logout')return route.fulfill({status:204,body:''});
    if(path==='/api/v1/admin/packages')return json(200,[]);
+   if(path==='/api/v1/admin/customers'&&method==='GET')return json(200,{items:customers,total:customers.length,limit:100,offset:0});
+   if(path==='/api/v1/admin/customers'&&method==='POST'){const b=req.postDataJSON(),item={id:'customer-ci-1',...b,status:'active',member_account_status:'not_registered',member_last_login_at:'',created_at:new Date().toISOString(),updated_at:new Date().toISOString()};customers=[item];return json(201,item)}
+   if(path==='/api/v1/admin/customers/customer-ci-1'&&method==='GET')return json(200,customers[0]);
+   if(path==='/api/v1/admin/customers/customer-ci-1'&&method==='PUT'){customers[0]={...customers[0],...req.postDataJSON(),updated_at:new Date().toISOString()};return json(200,customers[0])}
+   if(path==='/api/v1/admin/leads'&&method==='GET')return json(200,{items:leads,total:leads.length,limit:100,offset:0});
+   if(path==='/api/v1/admin/leads'&&method==='POST'){const b=req.postDataJSON(),item={id:'lead-ci-1',...b,created_at:new Date().toISOString(),updated_at:new Date().toISOString()};leads=[item];return json(201,item)}
+   if(path==='/api/v1/admin/leads/lead-ci-1'&&method==='GET')return json(200,leads[0]);
+   if(path==='/api/v1/admin/leads/lead-ci-1'&&method==='PUT'){leads[0]={...leads[0],...req.postDataJSON(),updated_at:new Date().toISOString()};return json(200,leads[0])}
    if(path==='/api/v1/admin/bookings'&&method==='GET')return json(200,{items:bookings,total:bookings.length,limit:100,offset:0});
    if(path==='/api/v1/admin/bookings'&&method==='POST'){const body=req.postDataJSON();createdBooking={id:'booking-ci-1',booking_code:'BT-CI-001',status:'inquiry',customer_name:body.customer_name,total_amount:'375000.00',currency:'IDR',source_channel:body.source_channel,created_at:new Date().toISOString()};bookings=[createdBooking];return json(201,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]})}
    if(path==='/api/v1/admin/bookings/booking-ci-1'&&method==='GET')return json(200,{booking:createdBooking,items:[{id:'item-ci-1',product_id:'product-ci-1',product_name:'CI Bedugul Tour',product_type:'car_rental',rate_label:'Per vehicle',line_total:'375000.00',currency:'IDR',starts_at:'2027-01-05T08:00:00Z',ends_at:'2027-01-05T16:00:00Z',passenger_count:3}],status_history:[{id:1,new_status:createdBooking.status,created_at:new Date().toISOString()}],allocations:allocated?[{id:'allocation-ci-1',booking_item_id:'item-ci-1',fleet_unit_id:'unit-ci-1',unit_code:'CI-UNIT-001',license_plate:'',status:allocationStatus,hold_expires_at:allocationStatus==='held'?new Date(Date.now()+1800000).toISOString():''}]:[]});
@@ -53,12 +61,37 @@ try{
    return json(404,{error:'Unmocked '+method+' '+path});
   });
   await page.goto('http://127.0.0.1:4175/admin/',{waitUntil:'domcontentloaded'});
-  const openView=async name=>{await page.waitForFunction(()=>{const b=document.querySelector('.menu-toggle'),t=document.querySelector('.topbar');return b&&t&&!document.body.classList.contains('api-locked')&&getComputedStyle(t).display!=='none'&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().width>0});const state=await page.locator('.menu-toggle').evaluate(el=>({display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,topbar:getComputedStyle(el.parentElement).display,rect:el.getBoundingClientRect().toJSON(),bodyClass:document.body.className}));if(state.visibility==='hidden'||Number(state.opacity)===0||state.rect.width===0)throw new Error('Mobile menu visibility state: '+JSON.stringify(state));await page.locator('.menu-toggle').click();await page.waitForFunction(()=>document.body.classList.contains('sidebar-open'));await page.waitForSelector('.side-link[data-view="'+name+'"]',{state:'visible',timeout:10000});await page.locator('.side-link[data-view="'+name+'"]').click()};
+  const openView=async name=>{await page.waitForFunction(()=>{const b=document.querySelector('.menu-toggle'),t=document.querySelector('.topbar');return b&&t&&!document.body.classList.contains('api-locked')&&getComputedStyle(t).display!=='none'&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().width>0});const state=await page.locator('.menu-toggle').evaluate(el=>({display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,topbar:getComputedStyle(el.parentElement).display,rect:el.getBoundingClientRect().toJSON(),bodyClass:document.body.className}));if(state.visibility==='hidden'||Number(state.opacity)===0||state.rect.width===0)throw new Error('Mobile menu visibility state: '+JSON.stringify(state));await page.locator('.menu-toggle').click();await page.waitForFunction(()=>document.body.classList.contains('sidebar-open'));const link=page.locator('.side-link[data-view="'+name+'"]').first();await link.waitFor({state:'attached',timeout:10000});await link.scrollIntoViewIfNeeded();await link.waitFor({state:'visible',timeout:10000});await link.click()};
   await page.locator('#apiLoginForm').waitFor();
   await page.waitForFunction(()=>{const b=document.querySelector('#apiLoginForm button[type="submit"]');return b&&!b.disabled},{timeout:10000}).catch(async error=>{const state=await page.evaluate(()=>({boot:window.__BALI_ADMIN_BOOT_COMPLETE,body:document.body.className,buttonDisabled:document.querySelector('#apiLoginForm button[type="submit"]')?.disabled,scriptErrors:window.__BALI_ADMIN_BOOT_ERROR||null}));throw new Error('Admin bootstrap did not finish: '+JSON.stringify({state,errors,requests})+'; '+error.message)});
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
+  await openView('crm');
+  await page.locator('#crmNewCustomer').click();
+  await page.locator('#crmCustomerForm [name=full_name]').fill('CI CRM Customer');
+  await page.locator('#crmCustomerForm [name=email]').fill('crm-ci@example.test');
+  await page.locator('#crmCustomerForm [name=phone]').fill('+628123450001');
+  await page.locator('#crmCustomerForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer'));
+  await page.locator('[data-crm-edit-customer="customer-ci-1"]').click();
+  await page.locator('#crmCustomerForm [name=full_name]').fill('CI CRM Customer Updated');
+  await page.locator('#crmCustomerForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer Updated'));
+  await page.locator('#crmNewLead').click();
+  await page.locator('#crmLeadForm [name=subject]').fill('CI family tour enquiry');
+  await page.locator('#crmLeadForm [name=source_channel]').selectOption('whatsapp');
+  await page.locator('#crmLeadForm [name=customer_id]').selectOption('customer-ci-1');
+  await page.locator('#crmLeadForm [name=requested_service]').fill('Private tour Bali');
+  await page.locator('#crmLeadForm [name=estimated_value]').fill('2500000');
+  await page.locator('#crmLeadForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry'));
+  await page.locator('[data-crm-lead-stage="lead-ci-1"]').selectOption('contacted');
+  await page.waitForFunction(()=>document.querySelector('[data-crm-lead-stage="lead-ci-1"]')?.value==='contacted');
+  await page.locator('[data-crm-edit-lead="lead-ci-1"]').click();
+  await page.locator('#crmLeadForm [name=subject]').fill('CI family tour enquiry updated');
+  await page.locator('#crmLeadForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry updated'));
   await openView('bookings');
   await page.waitForFunction(()=>document.querySelector('#bookingProduct')?.options.length>1);
   await page.locator('#bookingNew').click();
@@ -143,11 +176,11 @@ try{
   await page.locator('#invoicePaymentForm [name=reference]').fill('CI-RECEIPT-1');
   await page.locator('#invoicePaymentForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.textContent.includes('paid'));
-  const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001')}));
+  const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'),crmCustomerVisible:!!document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer Updated'),crmLeadVisible:!!document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry updated')}));
   if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
-  if(!result.bookingVisible||!result.fleetVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
+  if(!result.bookingVisible||!result.fleetVisible||!result.crmCustomerVisible||!result.crmLeadVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
-  console.log('PASS API-mode booking, fleet, pricing, promotion, catalog economics/category, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
+  console.log('PASS API-mode CRM customer/lead create-edit-stage, booking, fleet, pricing, promotion, catalog economics/category, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
   await page.close();
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
