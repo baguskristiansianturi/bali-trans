@@ -102,9 +102,10 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ### Bali Activity catalogue
 - [x] Build responsive `/bali-activity/` catalogue using page-scoped CSS/JS and the existing Global Shell.
 - [x] Add hero search, eight category shortcuts, popular activity cards, promotional banner, category tiles, area discovery, and SEO introduction.
-- [x] Automated Playwright smoke passed at 360px, 390px, and 1440px: shared shell, all catalogue sections, search/category filtering, mobile horizontal activity cards, and no horizontal overflow.
-- [x] Standardize 14 individual watersport detail pages on the shared Banana Boat detail template; automated responsive checks at 360px, 390px, and 1440px are included.\n- [ ] Verify external photo URL reliability and complete physical Android/Vivo visual approval.
-- [x] GitHub Pages deployment succeeded for the shared responsive catalogue/detail update; targeted Playwright checks passed for 360px, 390px and 1440px.
+- [~] Improve visual quality of catalogue cards on mobile: readable typography, balanced image/text ratio, spacing, and tablet behavior; expanded Playwright checks now cover 320/360/390/768/1440px.
+- [~] Refine the 14 watersport detail pages on the shared Banana Boat master: balanced mobile facts grid, readable body copy, gallery/related cards, and tablet layout; expanded Playwright checks pending.
+- [ ] Verify external photo URL reliability and complete physical Android/Vivo visual approval.
+- [ ] Confirm the current responsive revision deployment and browser-visible result after the new workflow completes.
 - [ ] Replace editorial sample cards with verified activity/product data when catalogue inventory and commercial details are approved.
 
 
