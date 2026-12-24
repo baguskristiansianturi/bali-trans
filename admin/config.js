@@ -1,9 +1,13 @@
 (function () {
   'use strict';
-  // GitHub Pages is a static preview only. Send staff to the server-backed CMS.
+  // The static GitHub Pages host is only a legacy entry point.
+  // Send staff to the authenticated server-backed CMS.
   if (window.location.hostname === 'baguskristiansianturi.github.io') {
     window.location.replace('https://bali-trans-api-production.up.railway.app/admin/');
     return;
   }
-  window.BALI_TRANS_API_MODE = false;
+
+  // The admin HTML and API are served from the same Railway origin.
+  // Never fall back to localStorage on the server-backed admin host.
+  window.BALI_TRANS_API_MODE = true;
 })();
