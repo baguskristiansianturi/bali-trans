@@ -5,7 +5,7 @@
 - Repository: `baguskristiansianturi/bali-trans`
 - Branch kerja: `main`
 - Folder sharing: `hasil-sharing/cms-bali-trans/`
-- Status snapshot: 24 Desember 2026
+- Status snapshot: 25 Desember 2026
 - Baseline audit kode sebelum hardening JSON: `38b8b5d4c276079a998f905c4f90b85012b36fa8`
 - Keputusan hosting produksi: Hostinger VPS ketika dana tersedia; VPS belum dimiliki atau diprovisikan.
 - Fase transisi sebelum VPS: backend Go dijalankan di Render Free dan PostgreSQL ditempatkan pada layanan eksternal gratis yang dapat dikelola melalui konektor yang tersedia. Penyedia database final belum dipilih sampai akses pengelolaan, batas gratis, retensi, backup, dan ekspor/migrasinya diverifikasi.
