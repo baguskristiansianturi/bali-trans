@@ -107,7 +107,7 @@ try{
   });
   if((await page.locator('#bedugul-title').innerText()).trim()!=='Bedugul Tour Bali')throw Error('Bedugul CMS hero title mismatch');
   const priceText=await page.locator('.bedugul-plan-grid').innerText();
-  if(!priceText.includes('Paket Reguler')||!priceText.includes('Paket All Inclusive')||!priceText.includes('700.000')||!priceText.includes('490.000'))throw Error('Bedugul CMS price options did not render: '+priceText);
+  if(!priceText.includes('Paket Reguler')||!priceText.includes('Paket All Inclusive')||!priceText.includes('690.000')||!priceText.includes('490.000'))throw Error('Bedugul CMS price options did not render: '+priceText);
   if(await page.locator('.dolphin-timeline .dolphin-timeline-item').count()!==5)throw Error('Bedugul must render all five CMS itinerary stops');
   if(await page.locator('.dolphin-faq-grid details').count()!==6)throw Error('Bedugul must render all six CMS FAQs');
   const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
