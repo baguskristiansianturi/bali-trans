@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const INTERNAL_HOSTS = new Set(['baguskristiansianturi.github.io', 'localhost', '127.0.0.1']);
+const INTERNAL_HOSTS = new Set(['baguskristiansianturi.github.io', 'bali-trans-api-production.up.railway.app', 'localhost', '127.0.0.1']);
 const APPROVED_ACTION_HOSTS = new Set(['wa.me', 'api.whatsapp.com']);
 const EXTENSIONS = new Set(['.html', '.js', '.json']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.next', 'dist']);
