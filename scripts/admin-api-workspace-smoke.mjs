@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',loggedIn=false,requests=[];
+  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -32,6 +32,11 @@ try{
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
    if(path==='/api/v1/admin/pricing/quote')return json(200,{pricing:{unit_price:'125000.00',quantity:'3.000',subtotal:'375000.00',discount:'37500.00',total:'337500.00',currency:'IDR',promotion_code:'CI10'},tax_note:'Tax not configured'});
    if(path==='/api/v1/admin/promotions'&&method==='GET')return json(200,{items:promotions,total:promotions.length,limit:100});
+   if(path==='/api/v1/admin/invoices'&&method==='GET')return json(200,{items:invoiceCreated?[{id:'invoice-ci-1',invoice_number:invoiceIssued?'INV-CI-001':'DRAFT-CI-001',document_type:'commercial_invoice',status:invoicePaid?'paid':invoiceIssued?'issued':'draft',currency:'IDR',total_amount:'375000.00',amount_paid:invoicePaid?'375000.00':'0.00',customer_name:'CI Customer',issue_date:invoiceIssued?'2026-12-26':'',due_date:'2027-01-10'}]:[],total:invoiceCreated?1:0,limit:100});
+   if(path==='/api/v1/admin/bookings/booking-ci-1/invoices'&&method==='POST'){invoiceCreated=true;return json(201,{id:'invoice-ci-1'})}
+   if(path==='/api/v1/admin/invoices/invoice-ci-1'&&method==='GET')return json(200,{id:'invoice-ci-1',invoice_number:invoiceIssued?'INV-CI-001':'DRAFT-CI-001',document_type:'commercial_invoice',status:invoicePaid?'paid':invoiceIssued?'issued':'draft',currency:'IDR',issue_date:invoiceIssued?'2026-12-26':'',due_date:'2027-01-10',subtotal_amount:'375000.00',discount_amount:'0.00',tax_amount:'0.00',total_amount:'375000.00',amount_paid:invoicePaid?'375000.00':'0.00',balance_due:invoicePaid?'0.00':'375000.00',bill_to:{name:'CI Customer',email:'ci@example.test',phone:'08123456789'},lines:[{id:'line-ci-1',description:'CI Bedugul Tour',quantity:'3.000',unit_price:'125000.00',line_total:'375000.00'}],payments:invoicePaid?[{id:'payment-ci-1',payment_method:'bank_transfer',amount:'375000.00',currency:'IDR',status:'succeeded',paid_at:new Date().toISOString(),reference:{reference:'CI-RECEIPT-1'}}]:[]});
+   if(path==='/api/v1/admin/invoices/invoice-ci-1/issue'&&method==='POST'){invoiceIssued=true;return json(200,{id:'invoice-ci-1',status:'issued',invoice_number:'INV-CI-001'})}
+   if(path==='/api/v1/admin/invoices/invoice-ci-1/payments'&&method==='POST'){invoicePaid=true;return json(201,{payment_id:'payment-ci-1',invoice_status:'paid'})}
    if(path==='/api/v1/admin/promotions'&&method==='POST'){const b=req.postDataJSON();const item={id:'promotion-ci-1',name:b.name,code:b.code,discount_type:b.discount_type,discount_value:b.discount_value,currency:b.currency,starts_at:b.starts_at,ends_at:b.ends_at,status:b.status,usage_count:0,usage_limit:b.usage_limit};promotions=[item];return json(201,item)}
    if(path==='/api/v1/admin/promotions/promotion-ci-1/status'&&method==='POST'){promotions[0].status=req.postDataJSON().status;return json(200,{id:'promotion-ci-1',status:promotions[0].status})}
    if(path==='/api/v1/admin/fleet/models'&&method==='GET')return json(200,{items:models,total:models.length});
@@ -101,11 +106,25 @@ try{
   await page.locator('#promotionProduct').selectOption('product-ci-1');
   await page.locator('#promotionForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#promotionList')?.textContent.includes('CI10'));
+  await page.locator('.side-link[data-view="finance"]').click();
+  await page.waitForFunction(()=>document.querySelector('#invoiceBooking')?.options.length>1);
+  await page.locator('#invoiceBooking').selectOption('booking-ci-1');
+  await page.locator('#invoiceCreateForm [name=document_type]').selectOption('commercial_invoice');
+  await page.locator('#invoiceCreateForm [name=due_date]').fill('2027-01-10');
+  await page.locator('#invoiceCreateForm [name=notes]').fill('CI invoice');
+  await page.locator('#invoiceCreateForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.textContent.includes('DRAFT-CI-001'));
+  await page.locator('[data-issue-invoice]').click();
+  await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.textContent.includes('INV-CI-001'));
+  await page.locator('#invoicePaymentForm [name=amount]').fill('375000');
+  await page.locator('#invoicePaymentForm [name=reference]').fill('CI-RECEIPT-1');
+  await page.locator('#invoicePaymentForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.textContent.includes('paid'));
   const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001')}));
   if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
   if(!result.bookingVisible||!result.fleetVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
-  console.log('PASS API-mode booking, fleet and pricing workspaces with allocation at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
+  console.log('PASS API-mode booking, fleet, pricing, promotion, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
   await page.close();
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
