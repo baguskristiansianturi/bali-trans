@@ -695,3 +695,11 @@ Status verifikasi:
 - OpenAPI baseline added at `backend/openapi.yaml`; YAML syntax CI validation remains open.
 - Railway deployment `cfa1f543-ddb8-4086-a101-693afe956809` SUCCESS; verifier `48890a61-2423-4436-9f65-11759be17d66` VERIFIED: unauthenticated GET customer route returns 401 in 348ms.
 - No real customer records inserted. CRM consent/leads/follow-up/communication history/merge remain incomplete; frontend remains unchanged.
+
+
+## 25 Desember 2026 — OpenAPI contract validation di CI
+
+- PR #59 merged: `3c1738a5d10f65a1e2758112b6a42d8d44d909d9`.
+- Menambahkan langkah backend CI untuk mem-parse `backend/openapi.yaml` menggunakan Ruby standard YAML parser.
+- PR CI `51641409350` SUCCESS; langkah `Validate OpenAPI YAML syntax`, PostgreSQL integration tests, Go vet, API build, Docker build semuanya lulus.
+- Ini membuktikan sintaks YAML valid, bukan semantic conformance untuk seluruh API. OpenAPI harus diperluas per domain dan diuji terhadap handler.
