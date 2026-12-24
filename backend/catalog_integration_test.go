@@ -62,3 +62,103 @@ func TestCanonicalCatalogAndDraftPricingLifecycle(t *testing.T) {
 	if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM audit_events WHERE resource_id IN ($1,$2)",productID,rate.ID).Scan(&auditCount);err!=nil{t.Fatalf("count catalogue audit events: %v",err)}
 	if auditCount!=5{t.Fatalf("expected five transactional catalogue/rate audit events, got %d",auditCount)}
 }
+
+func TestLegacyPackagePublishSynchronizesCanonicalCatalog(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect test database: %v", err)
+	}
+	defer db.Close()
+	if err := migrate(ctx, db); err != nil {
+		t.Fatalf("migrate test database: %v", err)
+	}
+	if err := ensureBedugulSeed(ctx, db); err != nil {
+		t.Fatalf("ensure Bedugul seed: %v", err)
+	}
+	if _, err := db.Exec(ctx, `
+		UPDATE tour_packages
+		SET status='draft', data=jsonb_set(data,'{status}','"draft"'::jsonb),
+		    published_at=NULL, updated_at=NOW()
+		WHERE slug='bedugul-tour-bali'
+	`); err != nil {
+		t.Fatalf("reset Bedugul publication state: %v", err)
+	}
+	if err := syncLegacyTourPackagesToCatalog(ctx, db); err != nil {
+		t.Fatalf("bridge Bedugul into canonical catalogue: %v", err)
+	}
+
+	var packageID, productID string
+	if err := db.QueryRow(ctx, `
+		SELECT id::text, catalog_product_id::text
+		FROM tour_packages WHERE slug='bedugul-tour-bali'
+	`).Scan(&packageID, &productID); err != nil {
+		t.Fatalf("read Bedugul package link: %v", err)
+	}
+	suffix := time.Now().UTC().Format("20060102150405000000000")
+	var actorID string
+	if err := db.QueryRow(ctx, "INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-test-only') RETURNING id::text", "ci-bedugul-publish-"+suffix).Scan(&actorID); err != nil {
+		t.Fatalf("create test actor: %v", err)
+	}
+	defer func() {
+		_, _ = db.Exec(ctx, "UPDATE tour_packages SET status='draft',data=jsonb_set(data,'{status}','"draft"'::jsonb),published_at=NULL WHERE id=$1", packageID)
+		_, _ = db.Exec(ctx, "UPDATE catalog_products SET status='draft' WHERE id=$1", productID)
+		_, _ = db.Exec(ctx, "UPDATE pricing_rates SET status='draft' WHERE product_id=$1 AND status <> 'archived'", productID)
+		_, _ = db.Exec(ctx, "UPDATE catalog_product_seo SET robots_directive='noindex,nofollow' WHERE product_id=$1", productID)
+		_, _ = db.Exec(ctx, "DELETE FROM admin_users WHERE id=$1", actorID)
+	}()
+
+	a := &app{db: db}
+	withActor := func(req *http.Request) *http.Request {
+		return req.WithContext(context.WithValue(req.Context(), sessionUserKey, actorID))
+	}
+	publishReq := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/packages/"+packageID+"/publish", nil))
+	publishReq.SetPathValue("id", packageID)
+	publishRec := httptest.NewRecorder()
+	a.publishPackage(publishRec, publishReq)
+	if publishRec.Code != http.StatusNoContent {
+		t.Fatalf("publish Bedugul status=%d body=%s", publishRec.Code, publishRec.Body.String())
+	}
+
+	var legacyStatus, productStatus, rateStatus, robots string
+	if err := db.QueryRow(ctx, "SELECT status FROM tour_packages WHERE id=$1", packageID).Scan(&legacyStatus); err != nil {
+		t.Fatalf("read legacy publish status: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT status FROM catalog_products WHERE id=$1", productID).Scan(&productStatus); err != nil {
+		t.Fatalf("read canonical publish status: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT MIN(status) FROM pricing_rates WHERE product_id=$1", productID).Scan(&rateStatus); err != nil {
+		t.Fatalf("read canonical rate status: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT robots_directive FROM catalog_product_seo WHERE product_id=$1", productID).Scan(&robots); err != nil {
+		t.Fatalf("read canonical SEO visibility: %v", err)
+	}
+	if legacyStatus != "published" || productStatus != "published" || rateStatus != "active" || robots != "index,follow" {
+		t.Fatalf("publication was not synchronized: legacy=%q product=%q rate=%q robots=%q", legacyStatus, productStatus, rateStatus, robots)
+	}
+
+	unpublishReq := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/packages/"+packageID+"/unpublish", nil))
+	unpublishReq.SetPathValue("id", packageID)
+	unpublishRec := httptest.NewRecorder()
+	a.unpublishPackage(unpublishRec, unpublishReq)
+	if unpublishRec.Code != http.StatusNoContent {
+		t.Fatalf("unpublish Bedugul status=%d body=%s", unpublishRec.Code, unpublishRec.Body.String())
+	}
+	if err := db.QueryRow(ctx, "SELECT status FROM catalog_products WHERE id=$1", productID).Scan(&productStatus); err != nil {
+		t.Fatalf("read canonical unpublish status: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT MIN(status) FROM pricing_rates WHERE product_id=$1", productID).Scan(&rateStatus); err != nil {
+		t.Fatalf("read canonical rate unpublish status: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT robots_directive FROM catalog_product_seo WHERE product_id=$1", productID).Scan(&robots); err != nil {
+		t.Fatalf("read canonical SEO unpublish visibility: %v", err)
+	}
+	if productStatus != "draft" || rateStatus != "draft" || robots != "noindex,nofollow" {
+		t.Fatalf("unpublish was not synchronized: product=%q rate=%q robots=%q", productStatus, rateStatus, robots)
+	}
+}
