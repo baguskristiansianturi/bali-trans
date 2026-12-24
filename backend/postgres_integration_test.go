@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -349,5 +350,85 @@ func TestPackageMutationsAndAuditAreAtomic(t *testing.T) {
 	}
 	if goodDeleteRec.Code != http.StatusNoContent || finalStatus != "archived" || countAudit(packageID) != 3 {
 		t.Fatalf("valid archive should commit with audit, status_code=%d status=%q audit=%d", goodDeleteRec.Code, finalStatus, countAudit(packageID))
+	}
+}
+
+
+func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	baseDB, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect base test database: %v", err)
+	}
+	defer baseDB.Close()
+
+	schemaName := fmt.Sprintf("legacy_upgrade_%d", time.Now().UnixNano())
+	if _, err := baseDB.Exec(ctx, "CREATE SCHEMA "+schemaName); err != nil {
+		t.Fatalf("create isolated legacy schema: %v", err)
+	}
+	if _, err := baseDB.Exec(ctx, "CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public"); err != nil {
+		_, _ = baseDB.Exec(ctx, "DROP SCHEMA "+schemaName+" CASCADE")
+		t.Fatalf("ensure pgcrypto extension: %v", err)
+	}
+
+	config, err := pgxpool.ParseConfig(dsn)
+	if err != nil {
+		_, _ = baseDB.Exec(ctx, "DROP SCHEMA "+schemaName+" CASCADE")
+		t.Fatalf("parse legacy test database config: %v", err)
+	}
+	if config.ConnConfig.RuntimeParams == nil {
+		config.ConnConfig.RuntimeParams = map[string]string{}
+	}
+	config.ConnConfig.RuntimeParams["search_path"] = schemaName + ",public"
+	legacyDB, err := pgxpool.NewWithConfig(ctx, config)
+	if err != nil {
+		_, _ = baseDB.Exec(ctx, "DROP SCHEMA "+schemaName+" CASCADE")
+		t.Fatalf("connect isolated legacy schema: %v", err)
+	}
+	defer func() {
+		legacyDB.Close()
+		cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cleanupCancel()
+		_, _ = baseDB.Exec(cleanupCtx, "DROP SCHEMA "+schemaName+" CASCADE")
+	}()
+
+	legacySchema, err := embeddedFiles.ReadFile("migrations/001_init.sql")
+	if err != nil {
+		t.Fatalf("read legacy schema migration: %v", err)
+	}
+	if _, err := legacyDB.Exec(ctx, string(legacySchema)); err != nil {
+		t.Fatalf("create legacy schema without ledger: %v", err)
+	}
+	var ledgerBefore *string
+	if err := legacyDB.QueryRow(ctx, "SELECT to_regclass('schema_migrations')::text").Scan(&ledgerBefore); err != nil {
+		t.Fatalf("check missing legacy migration ledger: %v", err)
+	}
+	if ledgerBefore != nil {
+		t.Fatalf("legacy fixture should not have a migration ledger, got %q", *ledgerBefore)
+	}
+
+	if err := migrate(ctx, legacyDB); err != nil {
+		t.Fatalf("upgrade legacy schema without ledger: %v", err)
+	}
+	var migrationCount int
+	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
+		t.Fatalf("read upgraded migration ledger: %v", err)
+	}
+	if migrationCount != 3 {
+		t.Fatalf("expected all three migrations recorded after legacy upgrade, got %d", migrationCount)
+	}
+	if err := migrate(ctx, legacyDB); err != nil {
+		t.Fatalf("reapply legacy upgrade idempotently: %v", err)
+	}
+	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
+		t.Fatalf("read migration ledger after reapply: %v", err)
+	}
+	if migrationCount != 3 {
+		t.Fatalf("reapply must not duplicate migration rows, got %d", migrationCount)
 	}
 }
