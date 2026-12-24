@@ -718,6 +718,10 @@ WHERE id=$1`, id, slug, name, data)
 		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
 		return
 	}
+	if err := syncLegacyCatalogLifecycle(r.Context(), tx, id, currentStatus); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyinkronkan status katalog")
+		return
+	}
 	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "update", id); err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal mencatat audit perubahan paket")
 		return
@@ -827,6 +831,10 @@ func (a *app) publishPackage(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "gagal mempublikasikan paket")
 		return
 	}
+	if err := syncLegacyCatalogLifecycle(r.Context(), tx, id, "published"); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyinkronkan publikasi katalog")
+		return
+	}
 	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "publish", id); err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal mencatat audit publikasi paket")
 		return
@@ -877,6 +885,10 @@ func (a *app) unpublishPackage(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "gagal menarik paket dari publik")
 		return
 	}
+	if err := syncLegacyCatalogLifecycle(r.Context(), tx, id, "draft"); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyinkronkan penarikan katalog")
+		return
+	}
 	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "unpublish", id); err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal mencatat audit penarikan paket")
 		return
@@ -904,6 +916,10 @@ func (a *app) deletePackage(w http.ResponseWriter, r *http.Request) {
 	}
 	if tag.RowsAffected() == 0 {
 		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	if err := syncLegacyCatalogLifecycle(r.Context(), tx, id, "archived"); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyinkronkan arsip katalog")
 		return
 	}
 	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "archive", id); err != nil {
