@@ -10,7 +10,7 @@ Dokumen kerja ini adalah checklist kanonis. Status awal dicatat sesuai bukti pad
 - [x] Repository Bali Trans dan arsitektur statis yang ada telah ditinjau untuk perencanaan.
 - [x] Desain Bedugul Bali Tour ditetapkan oleh Mas Bagus sebagai master template keluarga Bali One Day Tour.
 - [ ] Backend Go belum dibangun.
-- [ ] Dashboard admin belum dibangun.
+- [~] UI Admin Workspace statis tahap awal sudah dibuat di `admin/`; autentikasi dan backend belum tersedia.
 - [ ] CMS blog belum dibangun.
 - [ ] CMS produk/tour belum dibangun.
 - [ ] Penyimpanan konten persisten untuk masa pra-server belum dipilih/diimplementasikan.
@@ -218,3 +218,29 @@ Prinsip: selesaikan fondasi struktur SEO Bedugul tanpa mengubah desain visual at
 ## Koreksi ruang lingkup — dukungan gambar dari CMS
 
 Pada 24 Desember 2026, Mas Bagus menegaskan bahwa kebutuhan utama bukan memeriksa foto produk yang sekarang bersumber dari URL eksternal. Yang diminta adalah memastikan kerangka frontend, backend Go, dan dashboard admin mendukung gambar dinamis yang diunggah dari CMS. Karena itu `MEDIA-LIBRARY-CONTRACT.md` menjadi acuan. Tidak ada foto/URL/markup/CSS halaman Bedugul yang diubah. Spesifikasi media telah dibuat, tetapi implementasi upload, storage, media picker, image processing, dan renderer masih belum selesai.
+
+
+## Progres implementasi — 24 Desember 2026
+
+### GitHub Pages Admin Workspace (tahap UI sementara)
+- [x] Mengganti prototipe admin lama yang memakai Supabase dengan UI statis tanpa dependensi Supabase.
+- [x] Membuat ringkasan, navigasi, daftar paket, dan editor paket wisata.
+- [x] Menambahkan field dasar paket, template, kategori, harga, itinerary berbasis waktu perkiraan, inclusions/exclusions, fasilitas, FAQ, dan SEO.
+- [x] Menambahkan simpan/edit/hapus draft lokal melalui browser `localStorage`.
+- [x] Menambahkan ekspor dan impor backup JSON.
+- [x] Menambahkan meta `noindex,nofollow` dan keterangan jelas bahwa ini mode pengembangan.
+- [x] Memperbarui service worker cache agar perubahan UI tidak tertahan cache versi lama.
+- [ ] Uji JavaScript, alur form, ekspor/impor, dan tampilan pada browser nyata.
+- [ ] Verifikasi URL GitHub Pages live dan tampilan HP setelah workflow selesai.
+- [ ] Tambahkan screenshot/hasil uji visual setelah tersedia.
+
+**Commit implementasi UI (perubahan berurutan):**
+- `7a8a1e0416f3a98ab278af546748f9f55d7e6edd` — admin HTML.
+- `2d6334a97fcffd244e0accb8ae975c349cbaace0` — admin CSS.
+- `f77f019595625ca39e25e30588c89d20141db2c5` — admin JavaScript tanpa Supabase.
+- `7cc0bc6c9e309ccaa0541f9b32669cf24ecd43fb` — service worker cache.
+
+**Batasan:** ini UI/workflow prototipe. Data disimpan lokal pada browser yang sama dan tidak tersinkron, tidak ada login aman, backend/API Go, database bersama, upload media permanen, atau publish ke frontend publik. Tidak menandai dashboard CMS maupun media upload sebagai selesai.
+
+### Catatan arsitektur sementara
+GitHub Pages dipakai hanya untuk menayangkan file frontend. Jangan menganggap localStorage sebagai database CMS atau penyimpanan backup tunggal. Ekspor JSON secara berkala adalah mekanisme pemindahan draft sementara, bukan backup otomatis. Implementasi berikutnya harus menyediakan backend Go dan storage persisten yang aman, kemudian menghubungkan dashboard melalui API tanpa mengubah master desain Bedugul.
