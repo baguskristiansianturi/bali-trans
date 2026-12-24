@@ -259,3 +259,5 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Admin API implemented: GET/POST `/api/v1/admin/customers`, GET/PUT `/api/v1/admin/customers/{id}`. Requires existing admin session + CSRF for mutations, strict input validation, bounded pagination/search, transactional audit event.
 - OpenAPI baseline: `backend/openapi.yaml`. Live Railway deploy `cfa1f543-ddb8-4086-a101-693afe956809` SUCCESS; verifier `48890a61-2423-4436-9f65-11759be17d66` VERIFIED: unauthenticated GET customer route returns 401, confirming route exists and is protected. Actual CRUD lifecycle was proven by PostgreSQL integration CI, not by a live production customer fixture.
 - CRM is not complete: consent management, leads, follow-up, conversation timeline, customer merge/deduplication and CRM reports remain pending. No customer fixture was inserted in Neon.
+
+- OpenAPI contract syntax validation is now included in backend CI; PR #59 merged as `3c1738a5d10f65a1e2758112b6a42d8d44d909d9`, PR CI `51641409350` SUCCESS. Contract coverage remains partial and will expand alongside each backend domain.
