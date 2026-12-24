@@ -36,6 +36,7 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 ### Sudah ada di repository
 
 - `backend/`: Go 1.23 HTTP API.
+- `render.yaml`: Render Blueprint untuk backend Go pada paket Free, Dockerfile `backend/Dockerfile`, region Singapore, health check `/healthz`; database dan kredensial admin diisi sebagai secret setelah Neon terhubung.
 - PostgreSQL schema untuk admin, session, tour packages, dan audit events.
 - Migration `002_commerce_fleet_availability.sql` menambahkan fondasi model armada, unit fisik, katalog produk lintas layanan, booking/alokasi, harga, promosi, dan penawaran homepage. Migration runner kini dirancang memakai ledger, urutan SQL, transaksi, dan advisory lock; migration runner menggunakan ledger, transaksi, dan advisory lock; CI run `51565602890` berhasil.
 - Endpoint health/readiness, login/logout/session, CRUD paket admin, dan read-only paket published.
@@ -47,7 +48,8 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 ### Belum tersedia / belum boleh dianggap selesai
 
-- Belum ada VPS/server Go atau PostgreSQL produksi yang aktif. Render Free + PostgreSQL gratis eksternal adalah keputusan fase transisi yang belum diprovisikan.
+- Belum ada layanan Render atau database eksternal yang diprovisikan. Workspace Render yang terhubung saat audit masih kosong (tidak ada service maupun Postgres).
+- Neon tersedia sebagai konektor yang dapat disambungkan, tetapi belum terhubung; pembuatan database dan verifikasi kuota/retensi/backup menunggu koneksi Neon. Render service juga menunggu DATABASE_URL dan kredensial bootstrap admin.
 - Belum ada akun admin produksi, domain/HTTPS, reverse proxy, firewall, atau secret production.
 - Belum ada backup PostgreSQL off-server terjadwal dan restore drill yang terbukti.
 - CRUD API/dashboard untuk master model/unit armada, availability, booking, harga, promo, dan homepage offers belum tersedia.
@@ -95,5 +97,5 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 ## 6. Batas pekerjaan sebelum VPS tersedia
 
-Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scripts, dan simulasi migrasi dapat dilanjutkan. Backend Go boleh diaktifkan lebih dahulu di Render Free agar CMS dapat dijalankan dan diuji dari percakapan ini. PostgreSQL transisi harus berasal dari layanan gratis yang konektornya benar-benar dapat saya operasikan; verifikasi dulu kuota, masa retensi, kebijakan pause/sleep, backup, ekspor, dan pemulihan sebelum dipilih. Gunakan data uji/non-kritis, bukan data pelanggan atau transaksi produksi. Siapkan dump PostgreSQL standar dan uji restore agar pemindahan ke Hostinger VPS tidak mengubah aplikasi atau desain master. Ketika dana hosting tersedia (diharapkan sekitar satu bulan, tanpa tenggat pasti), provision VPS setelah persetujuan biaya, migrasikan database dan backend, uji hasilnya, lalu cutover hanya setelah Mas Bagus menyetujui.
+Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scripts, dan simulasi migrasi dapat dilanjutkan. Blueprint Render Free sudah disiapkan di repository. Backend Go baru boleh dibuat/deploy setelah Neon terhubung dan database PostgreSQL transisi siap; jangan deploy API yang belum memiliki DATABASE_URL dan kredensial bootstrap. PostgreSQL transisi harus berasal dari layanan gratis yang konektornya benar-benar dapat saya operasikan; verifikasi dulu kuota, masa retensi, kebijakan pause/sleep, backup, ekspor, dan pemulihan sebelum dipilih. Gunakan data uji/non-kritis, bukan data pelanggan atau transaksi produksi. Siapkan dump PostgreSQL standar dan uji restore agar pemindahan ke Hostinger VPS tidak mengubah aplikasi atau desain master. Ketika dana hosting tersedia (diharapkan sekitar satu bulan, tanpa tenggat pasti), provision VPS setelah persetujuan biaya, migrasikan database dan backend, uji hasilnya, lalu cutover hanya setelah Mas Bagus menyetujui.
 
