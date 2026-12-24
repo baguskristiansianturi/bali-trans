@@ -13,7 +13,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Perbaiki Go server agar memakai `PORT` dari platform (dengan `HTTP_ADDR` sebagai override dan default lokal 8080); unit test ditambahkan.
 - [x] Backend CI pada commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f` lulus (run `51614800592`), termasuk unit test pemilihan `PORT`.
 - [x] Hubungkan Neon; project `bali-trans-postgres` PostgreSQL 17 Free berhasil dibuat di Singapore (database `bali_trans`, branch `production`). Batas history retention akun 6 jam; compute suspend timeout tidak dapat diubah pada akun ini.
-- [!] Database Neon sudah diprovisikan, tetapi migrasi schema belum dijalankan dan belum ada data. Render Blueprint `exs-dcmjljeq1p3s73dh19bg` gagal planning dengan `need_payment_info`; belum ada Render service/deploy. Perlu penyelesaian payment info di Render dan secret bootstrap admin minimal 14 karakter; jangan aktifkan paket berbayar.
+- [!] Database Neon sudah diprovisikan, tetapi migrasi schema belum dijalankan dan belum ada data. Render Blueprint dan percobaan pembuatan Web Service langsung paket Free ditolak dengan kebutuhan payment info (HTTP 402); belum ada Render service/deploy. Jangan meminta pengguna menambahkan kartu atau mengaktifkan paket berbayar. Cari jalur hosting Go gratis tanpa kartu; pertahankan Neon dan kode Go.
 - [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
 - [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
 - [!] VPS produksi, database permanen produksi, domain/HTTPS, backup off-server, dan cutover belum tersedia. Fase gratis sementara baru memiliki project database Neon; API belum live.
