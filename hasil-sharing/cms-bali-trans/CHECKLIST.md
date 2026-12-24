@@ -7,7 +7,7 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ## Status ringkas
 
 - [x] Keputusan produksi: Go + PostgreSQL + Hostinger VPS setelah dana tersedia.
-- [x] Keputusan fase transisi: jalankan backend Go di Render Free dan gunakan PostgreSQL eksternal gratis yang dapat dikelola melalui konektor; penyedia database final menunggu verifikasi kemampuan operasional, kuota, retensi, backup, dan migrasi.
+- [x] Keputusan fase transisi terbaru: backend Go di Railway Free + Neon Free Singapore untuk pengembangan/uji non-kritis; target produksi tetap Hostinger VPS.
 - [x] Audit workspace Render: workspace `Bali bagus` (type `team`) adalah workspace lama untuk proyek Bagusin, bukan workspace Bali Trans. Daftar service pada workspace itu kosong.
 - [!] Pisahkan workspace: Bali Trans memerlukan workspace Render baru khusus Bali Trans. Konektor saat ini tidak menyediakan operasi membuat/menghapus workspace; jangan deploy ke workspace Bagusin. Tunggu workspace Bali Trans tersedia melalui jalur resmi.
 - [x] Siapkan `render.yaml` untuk Go API Free di Singapore, Dockerfile backend, health check `/healthz`, dan secret env vars (tanpa kredensial di repository).
@@ -251,3 +251,18 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Buat service `bali-trans-api` dari branch `main`, Dockerfile `backend/Dockerfile`, Docker context root.
 - [ ] Konfigurasikan DATABASE_URL Neon dan kredensial admin melalui secret manager Railway; jangan masukkan secret ke Git.
 - [ ] Deploy dan uji /healthz, /readyz, login, CSRF, CRUD, serta persistensi database.
+
+
+## P1 — Setup Railway (25 Desember 2026)
+
+- [x] Railway project dan environment `production` dibuat pada workspace yang terhubung.
+- [x] Source GitHub `baguskristiansianturi/bali-trans` branch `main` terhubung ke service `bali-trans-api`.
+- [x] Service diarahkan ke Dockerfile `backend/Dockerfile`, healthcheck `/healthz`, region Singapore, restart policy ON_FAILURE, dan domain Railway.
+- [x] Secret variables database dan bootstrap admin dipasang di Railway (nilai tidak dicatat di GitHub).
+- [!] Build image belum berhasil: dua deployment gagal di `BUILD_IMAGE`; deployment setelah penambahan `RAILWAY_DOCKERFILE_PATH=backend/Dockerfile` juga gagal menurut verifier. Build logs dari konektor kosong dan diagnosis belum menunjukkan penyebab spesifik.
+- [!] Verifikasi `/healthz` dan `/readyz` gagal sebelum aplikasi live. Jangan tandai backend aktif.
+- [!] Neon `bali-trans-postgres` / database `bali_trans` masih kosong, migration belum berjalan.
+- [x] Pemeriksaan billing Railway: plan trial/free allowance, penggunaan $0, proyeksi $0, kredit $5; tidak ada upgrade/pembayaran yang diaktifkan.
+- [ ] Baca log build lengkap / tentukan akar masalah Docker build context, lalu perbaiki satu kali berdasarkan bukti.
+- [ ] Setelah deployment sukses, verifikasi health/readiness, schema migration, admin bootstrap, login/CSRF, CRUD paket, dan persistensi.
+- [ ] Jangan bagikan kredensial admin sampai API benar-benar live dan lulus tes.
