@@ -790,3 +790,11 @@ Status verifikasi:
 - Menambahkan route pada `backend/main.go`, kontrak pada `backend/openapi.yaml`, serta PostgreSQL integration test lifecycle + audit.
 - Commit: `5d1aaf993351c7840acdc86ea771a2034fc2039f` (handler), `f8ec243a81d1f79907b660b02fd23024af5f5c82` (routes), `686ec46ace76d8939dd6d0743a01427ad48b335b` (OpenAPI), `acd8244a7d4eb368ab3d5e47b6cf86f0f582166e` (integration test).
 - Status: implementasi sudah masuk branch `main`; GitHub Actions run belum muncul saat pemeriksaan, dan Railway masih menjalankan deployment lama `653cc9778c83d07fbeacdbc8c24b058637a58651`. **Jangan tandai selesai atau anggap live sebelum CI PostgreSQL PASS, deployment baru SUCCESS, dan endpoint terverifikasi.**
+
+
+### Koreksi validasi OpenAPI — 25 Desember 2026
+
+- Backend CI run `51651922696` pertama menemukan syntax error pada blok schema `LeadInput`; langkah YAML gagal sehingga tes Go belum dijalankan.
+- Schema diperbaiki pada commit `c8062addc09ad1443015cb8770e9afb5c58879ae` dengan pola nominal desimal yang valid.
+- Backend CI run `51652077529` (run #78) terpicu ulang; status terakhir saat handoff: **in progress**, belum ada hasil PostgreSQL test/race/vet/build.
+- Deployment Railway masih pada commit lama `653cc9778c83d07fbeacdbc8c24b058637a58651`; jangan klaim lead API live sebelum deployment baru dan endpoint check berhasil.
