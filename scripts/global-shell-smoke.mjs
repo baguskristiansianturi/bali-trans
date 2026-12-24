@@ -104,7 +104,7 @@ try {
   const redirects = [
     { from: '/detail-mobil-bali.html?vehicle=xpander', to: '/kendaraan-mitsubishi-xpander.html' },
     { from: '/private-transport.html', to: '/sewa-mobil-bali.html' },
-    { from: '/bali-adventure-activities.html', to: '/things-to-do-bali.html', query: 'category=experience-group-0' },
+    { from: '/bali-adventure-activities.html', to: '/bali-activity/' },
     { from: '/blog/pustaka-blok.html', to: '/blog/pustaka-blok/' },
     { from: '/?page=packages', to: '/full-day-tour-bali.html' },
     { from: '/?page=package-3-hari-2-malam', to: '/paket-wisata-bali-3-hari-2-malam.html' },
