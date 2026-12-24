@@ -287,22 +287,22 @@
 
         function renderImageCreditsView() {
             const credits = [
-                {name:'Cliff at Uluwatu Temple, Bali',author:'Emma THERY',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Cliff_at_Uluwatu_temple,_Bali.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Rice Terraces, Ubud, Bali',author:'Vyacheslav Argenberg',license:'CC BY 4.0',file:'https://commons.wikimedia.org/wiki/File:Rice_terraces,_Ubud,_Bali.jpg',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},
-                {name:'Tirta Gangga',author:'Umar Khatab Eko Putrawan',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Tirta_Gangga.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Lovina Beach Bali',author:'Tisa0603',license:'CC0 1.0',file:'https://commons.wikimedia.org/wiki/File:Lovina_Beach_Bali.jpg',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'},
-                {name:'West Bali National Park Beach from Bali Strait',author:'F. H. Panggabean',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:West_Bali_National_Park_Beach_from_Bali_Strait.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Kelingking Beach',author:'Siapus',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Kelingking_Beach.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Lovina Dolphins',author:'Kahadni',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Lovina-dauphins.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Dolphins and Sunrise in Lovina, Indonesia Bali',author:'Michelle Maria',license:'CC BY 3.0',file:'https://commons.wikimedia.org/wiki/File:Dolphins_and_Sunrise_in_Lovina,_Indonesia_Bali_-_panoramio_(3).jpg',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
-                {name:'Beach at Lovina, Bali',author:'Ken Eckert',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Beach_at_Lovina,_Bali.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Pantai Lovina',author:'Tisa0603',license:'CC0 1.0',file:'https://commons.wikimedia.org/wiki/File:Pantai_Lovina.jpg',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'},
-                {name:'Bali coastal landscape (article illustration)',author:'Unsplash contributor; photo ID photo-1537996194471-e657df975ab4',license:'Unsplash License',file:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80',licenseUrl:'https://unsplash.com/license'},
-                {name:'Balinese food (article illustration)',author:'Unsplash contributor; photo ID photo-1555400038-63f5ba517a47',license:'Unsplash License',file:'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=800&q=80',licenseUrl:'https://unsplash.com/license'},
-                {name:'Pantai Kelingking, Nusa Penida',author:'Kresnanta',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Pantai_Kelingking,_Nusa_Penida.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Crystal Bay Beach',author:'Siapus',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Crystal_Bay_Beach.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Diamond Beach in Nusa Penida, Bali',author:'Stryn',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Diamond_Beach_in_Nusa_Penida,_Bali.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-                {name:'Atuh Beach, Nusa Penida Bali',author:'Hendrojkson',license:'CC BY-SA 4.0',file:'https://commons.wikimedia.org/wiki/File:Atuh_Beach,_Nusa_Penida_Bali.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'}
+                {name:'Cliff at Uluwatu Temple, Bali',author:'Emma THERY',license:'CC BY-SA 4.0'},
+                {name:'Rice Terraces, Ubud, Bali',author:'Vyacheslav Argenberg',license:'CC BY 4.0'},
+                {name:'Tirta Gangga',author:'Umar Khatab Eko Putrawan',license:'CC BY-SA 4.0'},
+                {name:'Lovina Beach Bali',author:'Tisa0603',license:'CC0 1.0'},
+                {name:'West Bali National Park Beach from Bali Strait',author:'F. H. Panggabean',license:'CC BY-SA 4.0'},
+                {name:'Kelingking Beach',author:'Siapus',license:'CC BY-SA 4.0'},
+                {name:'Lovina Dolphins',author:'Kahadni',license:'CC BY-SA 4.0'},
+                {name:'Dolphins and Sunrise in Lovina, Indonesia Bali',author:'Michelle Maria',license:'CC BY 3.0'},
+                {name:'Beach at Lovina, Bali',author:'Ken Eckert',license:'CC BY-SA 4.0'},
+                {name:'Pantai Lovina',author:'Tisa0603',license:'CC0 1.0'},
+                {name:'Bali coastal landscape (article illustration)',author:'Unsplash contributor; photo ID photo-1537996194471-e657df975ab4',license:'Unsplash License'},
+                {name:'Balinese food (article illustration)',author:'Unsplash contributor; photo ID photo-1555400038-63f5ba517a47',license:'Unsplash License'},
+                {name:'Pantai Kelingking, Nusa Penida',author:'Kresnanta',license:'CC BY-SA 4.0'},
+                {name:'Crystal Bay Beach',author:'Siapus',license:'CC BY-SA 4.0'},
+                {name:'Diamond Beach in Nusa Penida, Bali',author:'Stryn',license:'CC BY-SA 4.0'},
+                {name:'Atuh Beach, Nusa Penida Bali',author:'Hendrojkson',license:'CC BY-SA 4.0'}
             ];
             return `
                 <section class="bg-slate-950 text-white"><div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
