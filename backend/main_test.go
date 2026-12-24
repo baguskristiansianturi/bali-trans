@@ -70,3 +70,34 @@ func TestDecodeJSONAcceptsExactlyOneDocument(t *testing.T) {
 		})
 	}
 }
+
+func TestRequestClientIPTrustsProxyHeadersOnlyWhenEnabled(t *testing.T) {
+	req := httptest.NewRequest("POST", "/api/v1/admin/login", strings.NewReader("{}"))
+	req.RemoteAddr = "10.0.0.2:8080"
+	req.Header.Set("X-Forwarded-For", "203.0.113.8, 10.0.0.1")
+	req.Header.Set("X-Real-IP", "203.0.113.9")
+
+	if got := requestClientIP(req, false); got != "10.0.0.2" {
+		t.Fatalf("untrusted proxy headers must be ignored, got %q", got)
+	}
+	if got := requestClientIP(req, true); got != "203.0.113.8" {
+		t.Fatalf("trusted X-Forwarded-For first hop should be used, got %q", got)
+	}
+}
+
+func TestLoginRateLimitKeysAreHashedAndStable(t *testing.T) {
+	req := httptest.NewRequest("POST", "/api/v1/admin/login", strings.NewReader("{}"))
+	req.RemoteAddr = "192.0.2.10:4321"
+	first := loginRateLimitKeys(req, "Admin", false)
+	second := loginRateLimitKeys(req, " admin ", false)
+	if len(first) != 2 || len(first[0]) != 32 || len(first[1]) != 32 {
+		t.Fatalf("expected two SHA-256 bucket keys, got %#v", first)
+	}
+	if string(first[0]) != string(second[0]) || string(first[1]) != string(second[1]) {
+		t.Fatal("normalized login bucket keys should be stable")
+	}
+	if string(first[0]) == "192.0.2.10" || string(first[1]) == "admin" {
+		t.Fatal("rate-limit bucket keys must not expose raw IP or username")
+	}
+}
+
