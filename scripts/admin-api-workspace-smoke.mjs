@@ -53,7 +53,7 @@ try{
    return json(404,{error:'Unmocked '+method+' '+path});
   });
   await page.goto('http://127.0.0.1:4175/admin/',{waitUntil:'domcontentloaded'});
-  const openView=async name=>{await page.locator('.menu-toggle').click();await page.locator('.side-link[data-view="'+name+'"]').click()};
+  const openView=async name=>{await page.waitForFunction(()=>{const b=document.querySelector('.menu-toggle');return b&&!document.body.classList.contains('api-locked')&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().width>0});await page.locator('.menu-toggle').click();await page.waitForFunction(()=>document.body.classList.contains('sidebar-open'));await page.locator('.side-link[data-view="'+name+'"]').click()};
   await page.locator('#apiLoginForm').waitFor();
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
