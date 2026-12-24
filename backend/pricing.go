@@ -116,7 +116,7 @@ func (a *app) createPromotion(w http.ResponseWriter,r *http.Request){
  var starts,ends time.Time;var err error
  starts,err=time.Parse(time.RFC3339,strings.TrimSpace(in.StartsAt));if err!=nil{writeError(w,400,"starts_at harus RFC3339");return};ends,err=time.Parse(time.RFC3339,strings.TrimSpace(in.EndsAt));if err!=nil||!ends.After(starts){writeError(w,400,"ends_at harus setelah starts_at");return}
  var amount string
- if _,err=a.db.QueryRow(r.Context(),"SELECT $1::numeric(14,2)::text",strings.TrimSpace(in.DiscountValue)).Scan(&amount);err!=nil{writeError(w,400,"nilai diskon harus nominal desimal yang valid");return}
+ if err=a.db.QueryRow(r.Context(),"SELECT $1::numeric(14,2)::text",strings.TrimSpace(in.DiscountValue)).Scan(&amount);err!=nil{writeError(w,400,"nilai diskon harus nominal desimal yang valid");return}
  var positive bool;if err=a.db.QueryRow(r.Context(),"SELECT $1::numeric > 0 AND ($2 <> 'percentage' OR $1::numeric <= 100)",amount,in.DiscountType).Scan(&positive);err!=nil||!positive{writeError(w,400,"nilai diskon harus positif dan persentase maksimal 100");return}
  if in.UsageLimit!=nil&&(*in.UsageLimit<1||*in.UsageLimit>10000000){writeError(w,400,"usage_limit tidak valid");return}
  terms:=in.Terms;if len(terms)==0{terms=json.RawMessage("{}")};if !json.Valid(terms)||len(terms)>8000{writeError(w,400,"terms harus JSON valid maksimal 8 KB");return}
