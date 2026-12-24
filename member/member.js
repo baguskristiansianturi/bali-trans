@@ -1,8 +1,8 @@
 (()=>{'use strict';
-const API='https://bali-trans-api-production.up.railway.app/api/v1';
+const API='https://bali-trans-api-production.up.railway.app/api/v1';let csrfToken='';
 const $=id=>document.getElementById(id);
-const csrf=()=>{const item=document.cookie.split('; ').find(x=>x.startsWith('bt_member_csrf='));return item?decodeURIComponent(item.split('=').slice(1).join('=')):''};
-const request=async(path,body)=>{const headers={'Content-Type':'application/json'};if(body&&csrf())headers['X-CSRF-Token']=csrf();const r=await fetch(API+path,{method:body?'POST':'GET',credentials:'include',headers,body:body?JSON.stringify(body):undefined});if(r.status===204)return null;const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Permintaan gagal');return d};
+const csrf=()=>csrfToken;
+const request=async(path,body)=>{const headers={'Content-Type':'application/json'};if(body&&csrf())headers['X-CSRF-Token']=csrf();const r=await fetch(API+path,{method:body?'POST':'GET',credentials:'include',headers,body:body?JSON.stringify(body):undefined});if(r.status===204)return null;const nextToken=r.headers.get('X-CSRF-Token');if(nextToken)csrfToken=nextToken;const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Permintaan gagal');return d};
 const showAccount=d=>{$('authPanel').classList.add('hidden');$('accountPanel').classList.remove('hidden');$('memberName').textContent=d.full_name;$('memberEmail').textContent=d.email;$('memberCountry').textContent=d.country_code||'Belum diisi';$('memberLanguage').textContent=d.preferred_language||'id'};
 const load=async()=>{try{const d=await request('/member/me');showAccount(d)}catch{$('authPanel').classList.remove('hidden');$('accountPanel').classList.add('hidden')}};
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('loginForm').classList.toggle('hidden',b.dataset.tab!=='login');$('registerForm').classList.toggle('hidden',b.dataset.tab!=='register')}));
