@@ -880,3 +880,10 @@ Status verifikasi:
 - Status saat pencatatan: source committed; deployment dan verifikasi live belum dilakukan. Pusat Kendali adalah indeks modul dan bukan bukti bahwa seluruh 15 domain telah selesai. Modul yang belum punya API/workspace tetap ditandai belum aktif.
 
 - Dashboard final live commit: `dee0544fe40d4744e9a168c129e09be29050ec1d` is deployed in Railway deployment `41f58365-862f-4d2e-892d-21cc6140810d` (SUCCESS).
+
+
+## CRM admin workspace — 25 Desember 2026
+- Commit `4bbca6e512b5f2b8cf8048ec5d04f7d21f97f2d1` menambahkan halaman CRM yang menggunakan endpoint PostgreSQL: daftar dan pencarian pelanggan, pembuatan pelanggan, daftar prospek, pembuatan prospek.
+- Railway deployment `c19c8587-b5e1-45fc-bba2-d87ed836cc56` SUCCESS.
+- Verifier `9439cc59-1256-4a11-bff2-9e0060d65083` VERIFIED: script memeriksa asset JS admin live, form pelanggan/prospek, endpoint customers/leads, pengaturan password, dan Pusat Kendali.
+- CRM UI belum mencakup update customer/lead, follow-up, consent, merge/deduplication, dan timeline; status tetap in-progress.
