@@ -1,5 +1,19 @@
 (()=>{'use strict';
 if(!window.BALI_TRANS_API_MODE)return;
+// The same HTML is used by the legacy GitHub Pages workspace and the
+// production Railway CMS. Only show server-backed wording in API mode.
+document.querySelector('.mode')?.replaceChildren('SERVER TERHUBUNG');
+document.querySelector('.side-note b')?.replaceChildren('Database server');
+document.querySelector('.side-note p')?.replaceChildren('Perubahan paket tersimpan di database Bali Trans.');
+document.querySelector('#view-overview .heading .muted')?.replaceChildren('Kelola draft paket wisata yang tersimpan di server Bali Trans.');
+const productionNotice=document.querySelector('#view-overview .notice');
+productionNotice?.querySelector('b')?.replaceChildren('CMS terhubung ke server');
+productionNotice?.querySelector('p')?.replaceChildren('Data paket disimpan di database Bali Trans. Gunakan akun admin untuk mengelola draft.');
+const productionTotal=document.querySelector('.stats .stat:first-child');
+productionTotal?.querySelector('span')?.replaceChildren('Total paket');
+productionTotal?.querySelector('small')?.replaceChildren('Di database server');
+document.querySelector('#view-packages .heading .muted')?.replaceChildren('Daftar paket yang tersimpan di database server.');
+document.querySelector('.footer')?.replaceChildren('Bali Trans CMS · Draft tersimpan di database server');
 const $=id=>document.getElementById(id);
 let items=[],busy=false;
 const api=async(path,options={})=>{
