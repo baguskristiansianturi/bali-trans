@@ -98,7 +98,7 @@
         '<div class="bt-footer-navigation-left">' +
           '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
             '<a href="' + routes.destinations + '">Destinasi</a>' +
-            '<a href="' + page('things-to-do-bali.html') + '">Atraksi</a>' +
+            '<a href="' + page('things-to-do-bali.html') + '">Aktivitas &amp; Pengalaman</a>' +
             '<a href="' + routes.tours + '">Tour</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
           '</nav>' +
@@ -113,7 +113,6 @@
         '</div>' +
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-            '<a href="' + page('tiket-atraksi-bali.html') + '">Tiket Atraksi</a>' +
             '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
             '<a href="' + page('transport-service.html') + '">Private Transport</a>' +
