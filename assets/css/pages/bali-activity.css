@@ -30,6 +30,7 @@
 .ba-view-all{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #c9d9eb;border-radius:999px;color:#15518b;text-decoration:none;font-size:11px;font-weight:750}
 .ba-view-all:hover{background:#f3f8fd;border-color:#9ebcdd}
 .ba-activity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ba-activity-card[hidden]{display:none!important}
 .ba-activity-card{min-width:0;overflow:hidden;border:1px solid #e7edf2;border-radius:12px;background:#fff;box-shadow:0 4px 13px rgba(15,43,71,.07);transition:transform .2s,box-shadow .2s}
 .ba-activity-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,43,71,.11)}
 .ba-card-image{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:#e9f1f6}
