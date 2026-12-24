@@ -150,7 +150,15 @@ for (const file of htmlFiles) {
       if (!/\bwidth=["']\d+["']/i.test(img) || !/\bheight=["']\d+["']/i.test(img)) add('error', file, 'image-dimensions', 'Gambar harus memiliki width dan height asli.');
       const imageSrc = attr(img, 'src');
       if (!imageSrc || /^(?:https?:)?\/\//i.test(imageSrc)) {
-        add('error', file, 'image-not-local', 'Gambar artikel harus berasal dari aset lokal repository: ' + (imageSrc || '(src kosong)'));
+        const caption = cover.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1] || '';
+        let approvedExternal = false;
+        try {
+          const externalUrl = new URL(imageSrc);
+          approvedExternal = externalUrl.protocol === 'https:' &&
+            externalUrl.hostname === 'upload.wikimedia.org' &&
+            /Wikimedia Commons/i.test(textContent(caption));
+        } catch {}
+        if (!approvedExternal) add('error', file, 'image-not-local', 'Gambar artikel harus berasal dari aset lokal atau sumber Wikimedia Commons HTTPS yang dicantumkan pada kredit foto: ' + (imageSrc || '(src kosong)'));
       } else {
         try {
           const resolvedImage = new URL(imageSrc, siteBase);
