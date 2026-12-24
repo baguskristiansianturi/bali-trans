@@ -197,3 +197,12 @@ Migration 004 begins the broader normalized business schema (customers/CRM, vend
 
 
 Fine-grained staff permissions and approval workflows are intentionally not part of this initial implementation batch.
+
+
+### Canonical catalogue/pricing API — first backend slice
+- [x] Admin list/search/detail/create/update for normalized catalogue products.
+- [x] Draft product edits transactionally replace itinerary, FAQ and SEO children; audit writes commit in the same transaction.
+- [x] Draft product SEO is forced to `noindex,nofollow`; direct edits are restricted to draft products.
+- [x] Exact-decimal draft pricing create/update/archive APIs; active rates cannot be overwritten or deleted by these endpoints.
+- [ ] Product publish/review lifecycle, rate activation/supersession, public canonical read APIs, media asset storage and legacy package dual-write/cutover remain pending.
+- [ ] The API slice is backend-only; no frontend/dashboard integration is performed yet.
