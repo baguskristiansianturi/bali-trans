@@ -83,7 +83,10 @@ try{
   if(await root.locator('.bt4p-note-item').count()!==days*3)throw Error(days+'D structured notes count mismatch');
   const nav10=page.locator('.bt4p-day-nav [data-day="'+days+'"]');
   await nav10.click();
-  if(!(await nav10.evaluate(el=>el.classList.contains('is-active'))))throw Error(days+'D final day tab did not become active');
+  await page.waitForFunction(day=>document.querySelector('.bt4p-day-nav [data-day="'+day+'"]')?.classList.contains('is-active'),days,{timeout:5000}).catch(async()=>{
+   const state=await page.evaluate(day=>({active:document.querySelector('.bt4p-day-nav .is-active')?.dataset.day||'',scrollY:window.scrollY,targetTop:document.querySelector('#bt4-day-'+day+'-description')?.getBoundingClientRect().top??null}),days);
+   throw Error(days+'D final day tab did not become active after smooth scroll: '+JSON.stringify(state));
+  });
   await page.locator('.bt4p-switch').click();
   await page.locator('#bt4-hotel').selectOption('3');
   await page.locator('#bt4-guests').selectOption('3');
