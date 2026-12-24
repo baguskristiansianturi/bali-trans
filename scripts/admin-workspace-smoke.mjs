@@ -58,6 +58,7 @@ try {
   }
 
   await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('.side-link[data-view="packages"]').click();
   await page.waitForFunction(() => document.querySelector('#packageList')?.textContent.includes('Bedugul Tour Bali - Uji Edit'));
   await page.locator('#packageList [data-edit="bedugul-bali-tour"]').click();
   if (await page.locator('#name').inputValue() !== 'Bedugul Tour Bali - Uji Edit') throw new Error('Edited name did not survive refresh');
