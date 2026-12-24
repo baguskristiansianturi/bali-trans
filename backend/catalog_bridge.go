@@ -272,3 +272,58 @@ func normalizeLegacyRateUnit(value string) (string, error) {
 		return "", fmt.Errorf("unsupported legacy price unit %q", value)
 	}
 }
+
+// syncLegacyCatalogLifecycle keeps the normalized catalogue publication state
+// in the same transaction as the temporary legacy package API.
+func syncLegacyCatalogLifecycle(ctx context.Context, tx pgx.Tx, legacyPackageID, nextStatus string) error {
+	switch nextStatus {
+	case "draft", "published", "archived":
+	default:
+		return fmt.Errorf("unsupported catalogue lifecycle status %q", nextStatus)
+	}
+
+	var productID string
+	err := tx.QueryRow(ctx, `
+		SELECT COALESCE(catalog_product_id::text, '')
+		FROM tour_packages
+		WHERE id=$1
+	`, legacyPackageID).Scan(&productID)
+	if err != nil {
+		return fmt.Errorf("read linked catalogue product: %w", err)
+	}
+	if productID == "" {
+		return nil
+	}
+
+	rateStatus := "draft"
+	robots := "noindex,nofollow"
+	if nextStatus == "published" {
+		rateStatus = "active"
+		robots = "index,follow"
+	} else if nextStatus == "archived" {
+		rateStatus = "archived"
+	}
+
+	if _, err := tx.Exec(ctx, `
+		UPDATE catalog_products
+		SET status=$2, updated_at=NOW()
+		WHERE id=$1
+	`, productID, nextStatus); err != nil {
+		return fmt.Errorf("synchronize catalogue product status: %w", err)
+	}
+	if _, err := tx.Exec(ctx, `
+		UPDATE pricing_rates
+		SET status=$2, updated_at=NOW()
+		WHERE product_id=$1 AND status <> 'archived'
+	`, productID, rateStatus); err != nil {
+		return fmt.Errorf("synchronize catalogue rate status: %w", err)
+	}
+	if _, err := tx.Exec(ctx, `
+		UPDATE catalog_product_seo
+		SET robots_directive=$2, updated_at=NOW()
+		WHERE product_id=$1
+	`, productID, robots); err != nil {
+		return fmt.Errorf("synchronize catalogue SEO visibility: %w", err)
+	}
+	return nil
+}
