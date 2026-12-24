@@ -173,6 +173,14 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Hubungkan frontend publik; uji SEO, URL, redirects, canonical, sitemap, robots, dan cache.
 - [ ] Cutover hanya setelah persetujuan Mas Bagus dan seluruh acceptance test lulus.
 
+## Audit tautan keluar
+
+- [x] Menghapus tautan ke Google Maps, Maps Gallery, Indonesia Travel, halaman sumber foto Wikimedia, dan halaman lisensi eksternal dari UI publik.
+- [x] Menghapus metadata sourceUrl kompetitor dari data paket 5–10 hari.
+- [x] Menjaga CTA booking/berbagi WhatsApp; bukan link katalog/halaman website pihak lain.
+- [x] Menambahkan guard scripts/no-external-links.mjs ke CI; hasil workflow terbaru masih menunggu.
+- [ ] Verifikasi hasil guard CI, crawl tautan setelah deployment, dan pastikan tidak ada external anchor baru.
+
 ## Bukti terbaru yang sudah tercatat
 
 - Backend CI run `51562824652`: success; PostgreSQL integration, Go race tests, vet, build, dan Docker image build lulus.
