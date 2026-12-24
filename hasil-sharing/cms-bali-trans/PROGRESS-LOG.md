@@ -210,3 +210,11 @@ Build dan deploy static website berhasil untuk commit yang memuat migration/sche
 
 ### Batas klaim
 Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ada endpoint, dashboard, atau frontend live untuk CRUD armada, kalender availability, booking, kalkulasi harga/promo, dan homepage offers. VPS belum tersedia.
+
+## 24 Desember 2026 — Bali Activity validation follow-up
+
+- Source validation run `51573372036` completed with **failure only at the repository-wide HTML/CSS audit**. JavaScript syntax, route/content references, shared header/footer regression, Admin Workspace browser tests, and the existing multi-day mobile browser suite all passed.
+- The global audit failure reports existing site-wide items already tracked in the CMS checklist: legacy pre-launch brand references, many existing root HTML pages missing noindex, preview sitemap/robots inconsistency, inline CSS/JS on unrelated legacy pages, and inline style attributes in the existing generic detail renderer. These are not Bali Activity page-specific findings and were not changed as part of this scoped task.
+- The Pages deployment run `51573372160` was cancelled by a later push before publishing. Therefore no deployment success or live-page visual verification is claimed yet.
+- Follow-up CSS/JS refinements after the validation checkout: mobile activity cards now use the full-width image-over-content arrangement from the approved mockup, and category filtering is bound only to category anchor links.
+- Current release gate: trigger a fresh Pages deployment after the final code/doc commit, then verify `/bali-activity/` and the shared header/footer on the live site. Physical Android/Vivo visual QA remains pending.
