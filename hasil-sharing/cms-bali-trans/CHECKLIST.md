@@ -11,6 +11,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Audit workspace Render: workspace Bali bagus terkonfirmasi dan belum memiliki service maupun database.
 - [x] Siapkan `render.yaml` untuk Go API Free di Singapore, Dockerfile backend, health check `/healthz`, dan secret env vars (tanpa kredensial di repository).
 - [x] Perbaiki Go server agar memakai `PORT` dari platform (dengan `HTTP_ADDR` sebagai override dan default lokal 8080); unit test ditambahkan.
+- [~] Backend CI sempat gagal karena test baru tersisip sebelum deklarasi `package`; posisi test sudah diperbaiki pada commit `91cd683e8ff60705ac5debe63445cc930f68b499`. Menunggu workflow ulang yang lulus.
 - [!] Hubungkan Neon agar database eksternal gratis dapat dibuat dan dikelola; setelah terhubung verifikasi paket, kuota, retensi/pause, backup/restore, dan koneksi.
 - [ ] Provision PostgreSQL Neon dan Render backend Free setelah prasyarat database serta secret siap; gunakan data uji/non-kritis dan pastikan tidak ada resource berbayar.
 - [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
