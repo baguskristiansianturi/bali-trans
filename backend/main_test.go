@@ -1,3 +1,11 @@
+package main
+
+import (
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
 func TestHTTPListenAddress(t *testing.T) {
 	t.Run("platform PORT", func(t *testing.T) {
 		t.Setenv("HTTP_ADDR", "")
@@ -21,14 +29,6 @@ func TestHTTPListenAddress(t *testing.T) {
 		}
 	})
 }
-
-package main
-
-import (
-	"net/http/httptest"
-	"strings"
-	"testing"
-)
 
 func TestReadPackageInputAcceptsBedugulDraft(t *testing.T) {
 	body := `{"name":"Bedugul Tour Bali","slug":"bedugul-tour-bali","status":"draft","prices":[{"label":"Paket Reguler","amount":"700000"}]}`
