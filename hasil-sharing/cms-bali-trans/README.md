@@ -1,11 +1,11 @@
 # Pengembangan Bali Trans
 
-> **Status terbaru — 25 Desember 2026.** Backend Go sudah live pada Railway Free dan terhubung ke PostgreSQL Neon Free. Ini lingkungan transisi untuk uji/non-kritis, bukan hosting produksi final. Target produksi tetap Hostinger VPS setelah dana tersedia.
+> **Status terbaru — 26 Desember 2026.** Backend Go sudah live pada Railway Free dan terhubung ke PostgreSQL Neon Free. Ini lingkungan transisi untuk uji/non-kritis, bukan hosting produksi final. Target produksi tetap Hostinger VPS setelah dana tersedia.
 
 - API: [https://bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app)
 - Admin CMS: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/)
-- Deployment aktif: `cfa1f543-ddb8-4086-a101-693afe956809` — SUCCESS, Singapore.
-- Commit aplikasi yang terdeploy: `79218ba3c2d0110445fba22b478abb34c3125831`. Dokumen proyek (`README.md`, `CHECKLIST.md`, `PROGRESS-LOG.md`) sudah diperbarui dengan status dan bukti terbaru.
+- Deployment aktif: `f58dc28f-958d-4cd2-8512-2f0273744a91` — SUCCESS, Singapore.
+- Commit aplikasi yang terdeploy: `653cc9778c83d07fbeacdbc8c24b058637a58651`. Registry backend dashboard 15 workspace sudah live; `GET /api/v1/admin/dashboard/structure` tanpa sesi mengembalikan 401 (diharapkan), `/readyz` 200. Verifier: `baec8f10-8b21-46fb-8ce5-9213ff967119` dan `d936e2e5-0635-4cb0-8b42-c3afe050f5ad`.
 - Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 4 migrations, 52 public application tables, 1 active admin, 1 Bedugul draft; new business foundation records (customers/vendors/invoices/payments) remain empty.
 - Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, `/admin/config.js` mengaktifkan API mode, endpoint admin tanpa sesi 401, endpoint publik hanya menampilkan paket published.
 - Penyebab build sebelumnya: repository tidak memiliki `backend/go.sum`; Dockerfile mengunduh hanya dari `go.mod`. Dockerfile sekarang menjalankan `go mod tidy` sebelum kompilasi sehingga checksum modul tersedia.
@@ -19,7 +19,7 @@
 - Repository: `baguskristiansianturi/bali-trans`
 - Branch kerja: `main`
 - Folder sharing: `hasil-sharing/cms-bali-trans/`
-- Status snapshot: 25 Desember 2026
+- Status snapshot: 26 Desember 2026
 - Baseline audit kode sebelum hardening JSON: `38b8b5d4c276079a998f905c4f90b85012b36fa8`
 - Keputusan hosting produksi: Hostinger VPS ketika dana tersedia; VPS belum dimiliki atau diprovisikan.
 - Fase transisi sebelum VPS: backend Go di Railway Free dan PostgreSQL eksternal Neon Free (Singapore), hanya untuk uji/non-kritis. Hostinger VPS tetap target produksi saat dana tersedia.

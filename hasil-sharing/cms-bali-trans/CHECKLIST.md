@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API deployed. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, canonical draft catalogue API, dan registry struktur dashboard 15 workspace deployed. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
@@ -14,7 +14,7 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Tetapkan prinsip API-first, backend-authoritative, exact decimal money, timezone-aware timestamps, idempotency, pagination, immutable financial history, dan portability.
 - [x] Buat capability register awal Railway/Neon/Hostinger; fakta terverifikasi, batas Free, dan hal yang belum diuji sudah dipisahkan. Pengujian kapasitas/produksi masih terbuka.
 - [ ] Audit struktur Go saat ini dan pecah package/domain secara bertahap tanpa mengubah perilaku endpoint CMS yang sudah live.
-- [x] Tambahkan kontrak registry 15 workspace dashboard perusahaan pada backend (`GET /api/v1/admin/dashboard/structure`) dengan status implementasi terukur; akses dilindungi sesi admin. Backend CI PR #62 run `51650577220` PASS (JS syntax, OpenAPI YAML, PostgreSQL integration, Go race, vet, build, Docker).
+- [x] Tambahkan kontrak registry 15 workspace dashboard perusahaan pada backend (`GET /api/v1/admin/dashboard/structure`) dengan status implementasi terukur; akses dilindungi sesi admin. Backend CI PR #62 final run `51650884881` PASS (JS syntax, OpenAPI YAML, PostgreSQL integration, Go race, vet, build, Docker).
 - [ ] Pecah handler dan service ke package/domain boundaries secara bertahap; registry ini belum menggantikan pemisahan package Go.
 - [ ] Tambahkan config validation, structured logging, request ID, graceful shutdown, shared error envelope, bounded pagination, dan version/concurrency contract.
 - [~] OpenAPI baseline tersedia dan YAML syntax sudah divalidasi CI (PR #59, run `51641409350` PASS); cakupan endpoint dan semantic contract-vs-handler tests masih perlu dilengkapi per domain.
