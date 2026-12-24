@@ -264,3 +264,12 @@ Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kos
 **Implementasi kode:** `admin/admin.js`, commit `5ed935577efb3efe1d5428c241cc88812bdae711` (seed fixture), dilanjutkan commit `693bf4f261800833db3700dbd145c8ed74805685` (field inklusi/eksklusi per harga dan pemuatan ulang field editor). Panduan diperbarui pada commit `f9b1f01df32a77017dd318544e060061a3068807`.
 
 **Catatan data:** harga dan isi paket disalin sebagai data latihan dari halaman Bedugul yang saat ini ada di repository; verifikasi komersial tetap diperlukan sebelum dipakai untuk penawaran publik. Seed tidak menimpa fixture yang sudah tersimpan. Penyimpanan tetap lokal di browser dan belum menjadi CMS server.
+### Deployment paket contoh Bedugul — 24 Desember 2026
+
+- [x] GitHub Pages deployment workflow untuk commit `e4add33e244c93141fcc8ad0bc86b870c58fd60c` berstatus **success** (run `51556528781`).
+- [x] Pemeriksaan JavaScript syntax, route/content references, dan shared shell/footer regression pada validation run `51556528733` telah lulus.
+- [~] Mobile browser smoke test dan pemeriksaan seluruh HTML assets/CSS references pada run `51556528733` masih berjalan saat catatan ini dibuat; belum ditandai selesai.
+- [!] SEO Monitor run `51556528826` gagal pada strict audit: 68 halaman diperiksa, ditemukan 7 error dan 35 warning. Temuan termasuk referensi internal/base path dan gambar artikel Pantai Kuta; perlu ditriase sebagai pekerjaan SEO/site-wide terpisah, bukan disembunyikan dari checklist.
+- [ ] Setelah validation selesai, catat hasil akhir semua step dan lakukan pemeriksaan visual live dari HP.
+
+**URL workspace:** https://baguskristiansianturi.github.io/bali-trans/admin/ . Deployment workflow sukses tidak menggantikan pemeriksaan tampilan nyata di browser.
