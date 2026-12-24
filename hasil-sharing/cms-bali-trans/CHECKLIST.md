@@ -99,6 +99,12 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Pastikan navigasi, tombol, form, toast, dan aksesibilitas keyboard/screen reader bekerja.
 
 ## P3 — Data paket dan template publik
+### Bali Activity catalogue
+- [x] Build responsive `/bali-activity/` catalogue using page-scoped CSS/JS and the existing Global Shell.
+- [x] Add hero search, eight category shortcuts, popular activity cards, promotional banner, category tiles, area discovery, and SEO introduction.
+- [ ] Verify external photo URLs, mobile/desktop visual match, keyboard/search behavior, and no horizontal overflow in browser.
+- [ ] Replace editorial sample cards with verified activity/product data when catalogue inventory and commercial details are approved.
+
 
 - [x] Tetapkan jenis produk One Day Tour dan Multi-Day Tour pada fondasi katalog; detail schema konten dan integrasi renderer masih terbuka.
 - [ ] Audit pemetaan data Bedugul dari HTML master ke seed; jangan mengubah desain.
