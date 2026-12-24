@@ -3,7 +3,6 @@ package main
 import (
  "errors"
  "net/http"
- "strconv"
  "strings"
 
  "github.com/jackc/pgx/v5"
@@ -42,8 +41,12 @@ func (a *app) createFleetModel(w http.ResponseWriter,r *http.Request){
  if in.ModelYear!=nil&&(*in.ModelYear<1950||*in.ModelYear>2100){writeError(w,400,"tahun model tidak valid");return}
  if in.PassengerCapacity!=nil&&(*in.PassengerCapacity<1||*in.PassengerCapacity>100){writeError(w,400,"kapasitas penumpang tidak valid");return}
  if in.SeatCount!=nil&&(*in.SeatCount<1||*in.SeatCount>120){writeError(w,400,"jumlah kursi tidak valid");return}
- var id string;err:=a.db.QueryRow(r.Context(),`INSERT INTO fleet_vehicle_models(make,model,variant,model_year,passenger_capacity,seat_count,status) VALUES($1,$2,NULLIF($3,''),$4,$5,$6,$7) RETURNING id::text`,in.Make,in.Model,in.Variant,in.ModelYear,in.PassengerCapacity,in.SeatCount,in.Status).Scan(&id)
- if err!=nil{writeError(w,409,"model kendaraan gagal disimpan; periksa duplikasi atau data");return};writeJSON(w,201,map[string]any{"id":id,"make":in.Make,"model":in.Model,"variant":in.Variant,"model_year":in.ModelYear,"passenger_capacity":in.PassengerCapacity,"seat_count":in.SeatCount,"status":in.Status})
+ tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi");return};defer tx.Rollback(r.Context())
+ var id string;err=tx.QueryRow(r.Context(),`INSERT INTO fleet_vehicle_models(make,model,variant,model_year,passenger_capacity,seat_count,status) VALUES($1,$2,NULLIF($3,''),$4,$5,$6,$7) RETURNING id::text`,in.Make,in.Model,in.Variant,in.ModelYear,in.PassengerCapacity,in.SeatCount,in.Status).Scan(&id)
+ if err!=nil{writeError(w,409,"model kendaraan gagal disimpan; periksa duplikasi atau data");return}
+ if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","fleet_vehicle_model",id);err!=nil{writeError(w,500,"gagal mencatat audit model kendaraan");return}
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan model kendaraan");return}
+ writeJSON(w,201,map[string]any{"id":id,"make":in.Make,"model":in.Model,"variant":in.Variant,"model_year":in.ModelYear,"passenger_capacity":in.PassengerCapacity,"seat_count":in.SeatCount,"status":in.Status})
 }
 func (a *app) adminFleetUnits(w http.ResponseWriter,r *http.Request){
  status:=strings.TrimSpace(r.URL.Query().Get("status"));if status!=""&&!validFleetUnitStatus(status){writeError(w,400,"status unit kendaraan tidak valid");return}
@@ -55,11 +58,21 @@ func (a *app) adminFleetUnits(w http.ResponseWriter,r *http.Request){
 func (a *app) createFleetUnit(w http.ResponseWriter,r *http.Request){
  var in fleetUnitInput;if !decodeJSON(w,r,&in,16<<10){return};in.VehicleModelID=strings.TrimSpace(in.VehicleModelID);in.UnitCode=strings.TrimSpace(in.UnitCode);in.LicensePlate=strings.ToUpper(strings.TrimSpace(in.LicensePlate));in.OwnershipType=strings.TrimSpace(in.OwnershipType);in.OperationalStatus=strings.TrimSpace(in.OperationalStatus);in.InternalNotes=strings.TrimSpace(in.InternalNotes);if in.OperationalStatus==""{in.OperationalStatus="active"}
  if len(in.VehicleModelID)!=36||in.UnitCode==""||len(in.UnitCode)>80||len(in.LicensePlate)>20||len(in.InternalNotes)>2000||!(in.OwnershipType=="owned"||in.OwnershipType=="partner"||in.OwnershipType=="on_demand")||!validFleetUnitStatus(in.OperationalStatus){writeError(w,400,"data unit kendaraan tidak valid");return}
- var id string;err:=a.db.QueryRow(r.Context(),`INSERT INTO fleet_units(vehicle_model_id,unit_code,license_plate,ownership_type,operational_status,internal_notes) SELECT id,$2,NULLIF($3,''),$4,$5,NULLIF($6,'') FROM fleet_vehicle_models WHERE id=$1 AND status='active' RETURNING id::text`,in.VehicleModelID,in.UnitCode,in.LicensePlate,in.OwnershipType,in.OperationalStatus,in.InternalNotes).Scan(&id)
+ tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi");return};defer tx.Rollback(r.Context())
+ var id string;err=tx.QueryRow(r.Context(),`INSERT INTO fleet_units(vehicle_model_id,unit_code,license_plate,ownership_type,operational_status,internal_notes) SELECT id,$2,NULLIF($3,''),$4,$5,NULLIF($6,'') FROM fleet_vehicle_models WHERE id=$1 AND status='active' RETURNING id::text`,in.VehicleModelID,in.UnitCode,in.LicensePlate,in.OwnershipType,in.OperationalStatus,in.InternalNotes).Scan(&id)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,409,"master model kendaraan belum aktif atau tidak ditemukan");return};if err!=nil{writeError(w,409,"unit gagal disimpan; kode unit atau nomor polisi mungkin sudah digunakan");return}
+ if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","fleet_unit",id);err!=nil{writeError(w,500,"gagal mencatat audit unit armada");return}
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan unit armada");return}
  writeJSON(w,201,map[string]any{"id":id,"vehicle_model_id":in.VehicleModelID,"unit_code":in.UnitCode,"license_plate":in.LicensePlate,"ownership_type":in.OwnershipType,"operational_status":in.OperationalStatus})
 }
 func (a *app) updateFleetUnitStatus(w http.ResponseWriter,r *http.Request){
  var in struct{Status string `json:"status"`};if !decodeJSON(w,r,&in,4<<10){return};in.Status=strings.TrimSpace(in.Status);if !validFleetUnitStatus(in.Status){writeError(w,400,"status unit tidak valid");return}
- tag,err:=a.db.Exec(r.Context(),"UPDATE fleet_units SET operational_status=$1,updated_at=NOW() WHERE id=$2",in.Status,r.PathValue("id"));if err!=nil{writeError(w,400,"ID unit kendaraan tidak valid");return};if tag.RowsAffected()==0{writeError(w,404,"unit kendaraan tidak ditemukan");return};writeJSON(w,200,map[string]string{"id":r.PathValue("id"),"operational_status":in.Status})
+ tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi");return};defer tx.Rollback(r.Context())
+ var previous string;err=tx.QueryRow(r.Context(),"SELECT operational_status FROM fleet_units WHERE id=$1 FOR UPDATE",r.PathValue("id")).Scan(&previous)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"unit kendaraan tidak ditemukan");return};if err!=nil{writeError(w,400,"ID unit kendaraan tidak valid");return}
+ if previous==in.Status{writeJSON(w,200,map[string]string{"id":r.PathValue("id"),"operational_status":in.Status});return}
+ if _,err=tx.Exec(r.Context(),"UPDATE fleet_units SET operational_status=$1,updated_at=NOW() WHERE id=$2",in.Status,r.PathValue("id"));err!=nil{writeError(w,500,"gagal memperbarui status unit");return}
+ if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"status_change","fleet_unit",r.PathValue("id"));err!=nil{writeError(w,500,"gagal mencatat audit status unit");return}
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan status unit");return}
+ writeJSON(w,200,map[string]string{"id":r.PathValue("id"),"operational_status":in.Status})
 }
