@@ -20,10 +20,10 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Satukan status proyek dan keputusan permanen pada README induk.
 - [x] Susun ulang checklist menjadi backlog aktif, bukan catatan historis.
 - [x] Pisahkan bukti historis ke `PROGRESS-LOG.md`.
-- [~] Audit arsitektur informasi publik: route, halaman fokus, duplikasi katalog, navbar/footer, breadcrumb, internal links, canonical, sitemap, dan relasi area. Tetapkan keputusan per URL sebelum migrasi massal.
-- [ ] Buat matriks route kanonis `keep / merge / redirect / noindex / retire` dan uji semua inbound link sebelum menutup halaman lama.
+- [~] Audit arsitektur informasi publik: 70 berkas HTML dan route SPA utama sudah diklasifikasikan dalam MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md; katalog One Day Tour dan Multi-Day Tour dipisahkan, footer dikelompokkan ulang. Inbound link eksternal, hreflang, serta verifikasi redirect live masih terbuka.
+- [~] Matriks route `KEEP / REDIRECT / NOINDEX / REVIEW` untuk seluruh 70 HTML + route SPA sudah dibuat di MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md. Uji backlink eksternal dan redirect live masih harus dilakukan sebelum route dihapus; belum ada halaman yang dihapus massal.
 - [ ] Audit sumber data `assets/js/data.js`, `content/bali-master-data.json`, data blog, dan data tour; petakan konsumen masing-masing.
-- [ ] Audit route publik, canonical, sitemap, robots, preview, dan strategi SEO/static rendering setelah matriks arsitektur informasi selesai. SEO Monitor run `51564264369` masih gagal pada temuan site-wide: `private-transport.html` noindex tetapi masuk sitemap, duplicate title/description, beberapa halaman kehilangan H1/meta description, deskripsi terlalu panjang, serta broken local reference di `project-preview/index.html`. Temuan ini perlu dipilah per halaman; jangan mengubah desain master untuk memperbaiki audit.
+- [~] Audit canonical, sitemap, robots, dan preview: sitemap diperluas menjadi 29 URL kanonis publik; canonical self ditambahkan ke 13 halaman model kendaraan dan homepage; alias noindex tidak lagi dianggap sitemap error hanya karena canonical-nya menunjuk halaman target. SEO Monitor run `51593690425` lulus pada commit `1c194a52`; setelah perubahan route/sitemap terbaru, workflow verifikasi ulang masih berjalan/menunggu. Hreflang dan live redirect verification masih terbuka.
 - [ ] Audit master blog dan minta persetujuan desain sebelum mengunci template blog.
 
 ## P1 — Backend Go dan PostgreSQL
