@@ -55,3 +55,6 @@ Volume PostgreSQL bernama `bali_trans_postgres`. Volume Docker bukan pengganti b
 ## Catatan
 
 GitHub Pages tidak menjalankan Go. API harus dijalankan pada server/container yang mendukung Go/Docker dan PostgreSQL. Jangan arahkan dashboard publik ke API ini sebelum domain, HTTPS, CORS, cookie, backup, dan proses pemulihan dikonfigurasi.
+
+
+Mutasi paket create/update/archive dan penulisan audit event berjalan dalam satu transaksi PostgreSQL. Jika audit event gagal disimpan, perubahan paket ikut di-rollback; integration test menguji kegagalan ini pada ketiga operasi.
