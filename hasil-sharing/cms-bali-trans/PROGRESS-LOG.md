@@ -710,3 +710,14 @@ Status verifikasi:
 - Read-only audit Neon setelah deployment: migration ledger 4, 52 public tables; customers/vendors/invoices/payments = 0; `tour_packages` = 1 (Bedugul Tour Bali draft); `catalog_products` = 0. `pricing_rates` juga masih kosong.
 - Temuan arsitektur penting: data paket lama masih disimpan dalam `tour_packages.data` JSONB, termasuk harga, itinerary, FAQ dan SEO; tabel katalog/pricing normalized sudah tersedia tetapi belum terhubung. Jangan membuat CRUD katalog baru yang menghasilkan data ganda.
 - Langkah backend berikutnya adalah bridge teruji dan transaksional dari legacy package ke canonical catalog product/rates/itinerary/FAQ/SEO, tetap draft dan mempertahankan isi Bedugul. Setelah itu baru catalogue/pricing services dan API diselesaikan. Frontend tetap tidak disentuh.
+
+
+## 25 Desember 2026 — bridge katalog legacy ke canonical
+
+- PR #60 merged: `cbb9981c98c4fe268bd6b745dc0c005000b6805a`.
+- Menambahkan `backend/catalog_bridge.go`; startup menjalankan bridge setelah seed agar clean install dan database lama sama-sama ter-cover.
+- Bridge memakai transaksi PostgreSQL dan advisory transaction lock; menolak slug conflict yang ambigu, unit harga tidak dikenal, nominal tidak valid, itinerary time rusak, atau FAQ kosong sehingga seluruh import rollback.
+- Data `tour_packages.data` dipertahankan; `catalog_products` menjadi record canonical awal, harga dipetakan ke `pricing_rates` tanpa float conversion, itinerary/FAQ/SEO ke tabel normalized. Draft Bedugul tetap draft + noindex. External image URL hanya disimpan sebagai metadata content, belum menjadi media asset.
+- PostgreSQL integration test menguji dua harga draft exact, satu itinerary day/lima items, enam FAQ, SEO noindex dan idempotent second run.
+- CI `51646552569` PASS (Go tests/race, vet, API build, Docker); CI `51646612757` PASS pada head dokumentasi terbaru.
+- Belum ada catalogue CRUD API dan legacy package write belum dual-write; jangan konsumsi tabel canonical dari frontend sebelum write synchronization dan API cutover selesai.
