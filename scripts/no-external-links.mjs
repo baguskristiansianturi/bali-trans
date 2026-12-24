@@ -4,8 +4,8 @@
  * External image/font/CDN resources are intentionally not checked here.
  * WhatsApp booking and sharing actions remain allowed.
  */
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const ROOT = process.cwd();
 const INTERNAL_HOSTS = new Set(['baguskristiansianturi.github.io', 'localhost', '127.0.0.1']);
