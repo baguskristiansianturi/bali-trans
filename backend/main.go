@@ -117,6 +117,9 @@ func run() error {
 
 	mux := http.NewServeMux()
 	adminFiles := http.FileServer(http.Dir(envOr("ADMIN_STATIC_DIR", "./admin")))
+	memberFiles := http.FileServer(http.Dir(envOr("MEMBER_STATIC_DIR", "./member")))
+	mux.Handle("GET /member/", http.StripPrefix("/member/", memberFiles))
+	mux.HandleFunc("GET /member", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/member/", http.StatusTemporaryRedirect) })
 	mux.Handle("GET /admin/", http.StripPrefix("/admin/", adminFiles))
 	mux.HandleFunc("GET /admin/config.js", func(w http.ResponseWriter, r *http.Request) { w.Header().Set("Content-Type", "application/javascript; charset=utf-8"); w.Header().Set("Cache-Control", "no-store"); _, _ = io.WriteString(w, "window.BALI_TRANS_API_MODE = true;") })
 	mux.HandleFunc("GET /admin", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/admin/", http.StatusTemporaryRedirect) })
