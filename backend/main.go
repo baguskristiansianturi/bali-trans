@@ -30,10 +30,11 @@ import (
 )
 
 type app struct {
-	db             *pgxpool.Pool
-	adminOrigin    string
-	cookieSecure   bool
-	sessionTTL     time.Duration
+	db                *pgxpool.Pool
+	adminOrigin       string
+	cookieSecure      bool
+	sessionTTL        time.Duration
+	trustProxyHeaders bool
 }
 
 type apiError struct {
