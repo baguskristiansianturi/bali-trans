@@ -1,0 +1,191 @@
+# Master Blueprint — Bali Trans Business Management System
+
+> Status: master design baseline, 25 December 2026. This document defines the business system and backend-first delivery order. It is not a claim that every module/API is already implemented. Frontend reconstruction and detailed UI validation intentionally follow the backend contracts.
+
+## 1. Product definition
+
+Bali Trans is to be operated through one integrated **Tourism Business Management System** (tour operator / travel agency / DMC back-office pattern), not a CMS with unrelated booking pages.
+
+The system has:
+- one authoritative Go application/API and PostgreSQL database;
+- one internal Admin Dashboard with modular workspaces;
+- the existing public Bali Trans website as a separate consumer of the same API;
+- future customer and partner portals as separate clients, not separate sources of truth;
+- provider adapters for payments, email, WhatsApp, storage and hosting.
+
+Start as a **modular monolith**. Keep domain boundaries explicit inside one deployable backend. Do not introduce microservices until independently scaling/operating a domain is justified by measured load, team size or reliability requirements.
+
+## 2. The house plan — required business areas
+
+| Domain / dashboard workspace | Minimum responsibility | Core records |
+|---|---|---|
+| Command Center | Operational and commercial overview, due work, exceptions, freshness timestamps | KPI definitions, dashboard queries |
+| Sales & CRM | Leads, customer 360, source channels, pipeline, follow-up and communication timeline | customers, consents, leads, tasks, conversations |
+| Reservations & Commerce | One booking ledger for website, WhatsApp, Instagram, phone, walk-in, agents and admin | bookings, items, status history, orders |
+| Product & Catalogue | Rental, transfers, private tour, One Day Tour, multi-day tour, activities; content, itinerary, FAQ, SEO, media | catalog products, packages, itinerary, FAQ, SEO, media |
+| Pricing & Promotions | Rate units, validity periods, discounts, promotion targets, snapshots and calculation trace | rates, promotions, targets, price snapshots |
+| Operations & Dispatch | Service schedule, manifests, assignments, pickup, driver/guide/vendor instructions and service completion | assignments, operational tasks, manifests |
+| Fleet & Assets | Vehicle models separate from physical units, unit identity, availability, blocks, maintenance | models, units, allocations, blocks, maintenance |
+| Suppliers & Partners | Hotels, restaurants, drivers, guides, transport, tickets and activity providers | vendors, contacts, bills, service assignments |
+| Documents & Invoices | Quotation, commercial invoice, receipt, credit note, customer/vendor documents | invoices, lines, document records |
+| Payments & Settlement | Payment attempts, manual payment verification, provider events, refunds and settlement reconciliation | attempts, payments, webhook events, refunds, payouts |
+| Finance & Accounting | Cash/bank, AR/AP, customer deposits, expenses, chart of accounts, balanced journals, close, cash flow, P&L | accounts, journals, periods, cash accounts, expenses, bills |
+| Content & Marketing | Blog, pages, CMS, media, SEO, campaigns, coupon and merchandising | content records, media, campaigns, coupons |
+| Communication & Automation | Transactional email, official WhatsApp, templates, queue, retry, delivery/bounce, opt-out | templates, jobs, attempts, events, consents |
+| Reporting & BI | Sales, margin, channel, product, utilization, receivable, payable, cash flow and audit trace | reporting views/queries, definitions |
+| System Foundation | Identity, sessions, configuration, integrations, audit, backups, observability | admin users, sessions, audit, settings, integration config |
+
+The workspaces are modules in one application. Do not create a separate finance app, booking database or CRM database just because those are separate departments. A future portal may have its own UI and API surface while sharing the same domain services and records.
+
+## 3. Canonical business rules
+
+1. **One customer identity:** customer records are reusable across leads, bookings, invoices, payments and follow-ups. Deduplication is assisted and auditable; never merge uncertain identities automatically.
+2. **One booking ledger:** all sales channels create/update the same booking domain. Store source channel, external reference and the staff/member that originated the record.
+3. **Inquiry is not inventory consumption:** an inquiry does not reserve a physical fleet unit. Only explicit holds/confirmed allocations block availability.
+4. **Tour sellability is independent of rental fleet availability:** tour products remain sellable while operations arrange fulfilment; do not mark tours sold out because rental units are unavailable.
+5. **Snapshot commercial agreement:** booking items and invoices preserve accepted description, quantity, currency, rate, discount, tax treatment and total. Later catalogue edits do not rewrite historical orders.
+6. **Backend is authoritative:** all prices, discounts, totals, eligibility, booking status, availability, payment state and financial balances are calculated/validated server-side.
+7. **Provider is not the ledger:** Midtrans collects money and sends status events; Bali Trans records the order, invoice, payment, fee, refund, settlement and journal.
+8. **Money states are distinct:** booked sales, issued invoices, received cash, customer deposits, earned revenue, receivables, gateway clearing and bank settlement are not interchangeable.
+9. **Double-entry accounting:** every posted journal balances; posted entries are immutable and corrected by reversal/adjustment.
+10. **No destructive financial history:** never hard-delete issued invoice, payment, refund, journal or reconciliation source records.
+11. **Consent is purpose-specific:** transactional messages are distinct from marketing; store channel, purpose, source, timestamp, version and revocation.
+12. **No fake business records:** no fabricated customers, bookings, fleet units, payments, expenses, invoices, vendor bills or prices. Test fixtures must be clearly synthetic, isolated and removed.
+13. **Timezone:** store timestamps with timezone; business scheduling defaults to Asia/Makassar but preserve offsets and render local time intentionally.
+14. **Privacy:** public product media and private internal documents are separate; registration documents, bank data and internal notes are never public.
+15. **Portability:** PostgreSQL standard SQL, documented migrations, export/restore, storage abstraction and provider adapters; avoid platform-specific database dependencies.
+
+## 4. System topology
+
+Public Bali Trans Website ─┐
+Admin Dashboard ───────────┤
+Future Customer Portal ────┼── Go API / Domain Services ── PostgreSQL
+Future Partner Portal ─────┘             │
+                                         ├── Object Storage Adapter
+                                         ├── Payment Provider Adapter (Midtrans first)
+                                         ├── Email Provider Adapter
+                                         ├── WhatsApp Business Platform / BSP Adapter
+                                         ├── Background Job Queue / Scheduler
+                                         └── Logs, Metrics, Backup and Alerts
+
+Use a modular monolith initially:
+- identity (authentication/session; fine-grained authorization and approval policies are a later governance layer);
+- catalog, pricing, crm, booking, operations, fleet, suppliers, documents, payments, finance, messaging, reporting, media, settings.
+- HTTP handlers are adapters; business rules live in domain/service functions; persistence is behind repository/query boundaries.
+- Avoid a generic CRUD-only architecture. Each domain owns validation, lifecycle transitions, transactions and audit events.
+
+## 5. Backend-first contract
+
+For every module, complete these artifacts before frontend implementation:
+1. business glossary and lifecycle/state diagram;
+2. normalized PostgreSQL schema, foreign keys, unique/check/exclusion constraints and migration/rollback notes;
+3. OpenAPI contract with request/response/error examples and pagination/filter conventions;
+4. domain service and transaction boundaries;
+5. idempotency and concurrency strategy where operations can repeat/race;
+6. audit/event requirements and data-retention classification;
+7. unit + PostgreSQL integration + API contract tests;
+8. sample synthetic fixtures isolated from real customer/business data;
+9. readiness, metrics, logs and backup/restore implications;
+10. acceptance criteria for later mobile and desktop frontend integration.
+
+Frontend work starts only after the backend contract and persistence tests for that vertical slice are stable. The frontend then consumes the API; it must not duplicate authoritative pricing, inventory or workflow rules.
+
+## 6. API conventions
+
+- Prefix: /api/v1; separate public, customer, partner and admin namespaces.
+- JSON request/response; strict decoding; stable error envelope with machine-readable code, human message and request ID.
+- Use UUID resource IDs; human-readable booking/invoice codes are separate identifiers.
+- List endpoints support bounded pagination, explicit sorting and filters; never return unbounded customer/ledger collections.
+- Mutations validate state transitions server-side and run related writes in one database transaction.
+- Use idempotency keys for booking submission, payment creation, webhook processing, invoice issuance and notification jobs.
+- Use optimistic concurrency/version fields for edits that may conflict.
+- Dates use ISO 8601; money uses exact NUMERIC/decimal values and ISO currency code, never binary floating point.
+- Public API returns only published/safe fields; private/admin fields are separate DTOs.
+- OpenAPI is the contract source; generated docs/client types must not become a second hand-maintained truth.
+
+## 7. Financial foundation
+
+Required distinctions and reports:
+- revenue by service/product/channel and service date;
+- cash receipts by actual receipt/settlement date;
+- customer deposit liability until earned/released under the chosen accounting policy;
+- receivables and aging by due date;
+- vendor payables and expense commitments;
+- gross sales, discounts, refunds, gateway fees, net settlement;
+- direct service costs (driver/guide, fuel, parking, toll, tickets, meals, commissions, hotel/activity/vendor);
+- operating expenses, cash flow, management P&L and balance sheet;
+- reconciliation from booking → invoice → payment → provider settlement → bank → journal.
+
+The chart of accounts, tax treatment, invoice numbering, revenue recognition and accounting policies are configurable decisions requiring owner/accountant review. Do not invent account codes, tax rates or legal tax-invoice claims. A commercial invoice/receipt is not automatically an Indonesian official tax invoice.
+
+## 8. External platform strategy and credibility review
+
+Do not assume the current transition host is the final platform:
+- Railway Free + Neon Free is a temporary development/test environment only; do not put production customer/payment-critical records there.
+- Hostinger VPS is the intended portable production target when approved/funded.
+- Evaluate each platform on measured: database connectivity, persistent storage, object storage, background workers, scheduled jobs, secrets, TLS/custom domains, network egress, logs/metrics, backups/restore, scaling, deployment rollback, regional latency, cost ceiling and exportability.
+- Record evidence and limitations in PLATFORM-CAPABILITY-REGISTER.md; never mark a capability supported based only on marketing pages or a successful hello-world deployment.
+- Keep app/database/storage portable. Avoid committing to a platform-specific queue or database feature without a migration path.
+
+## 9. Build sequence (backend before frontend)
+
+### B0 — Foundation and domain contracts
+- Repository map, backend package boundaries, environment/config validation, structured logging, request IDs, graceful shutdown, health/readiness, database migration discipline, OpenAPI generation/validation and CI.
+- Customer, catalogue/product, pricing, booking and channel data model.
+- API conventions and shared error/pagination/validation primitives.
+
+### B1 — Core business data and operations
+- CRM/customer/consent/lead/follow-up.
+- Product/content/media/itinerary/FAQ/SEO.
+- Price and promotion calculation service + immutable booking price snapshot.
+- Booking lifecycle, channel ingestion, status history and customer/order relationships.
+- Operations schedule, assignment, fleet models/units/blocks/maintenance, vendor/partner data.
+- Concurrency, availability, idempotency and integration tests.
+
+### B2 — Documents, payments and financial records
+- Quotations/invoices/receipts/credit notes, numbering policy and immutable issued documents.
+- Payment attempt/payment/refund/provider event adapter; sandbox first; webhook signature, status inquiry, replay protection and reconciliation.
+- Chart of accounts, accounting periods, journal lines, expenses, vendor bills, cash/bank and double-entry posting/reversal.
+- Reconciliation and finance reporting queries.
+
+### B3 — Messaging, media and reporting
+- Media storage abstraction and private/public access policy.
+- Notification queue, provider adapters, template versioning, consent, retry, delivery and suppression.
+- Reporting definitions, query/index strategy, exports and audit traceability.
+- Scheduled jobs/background worker with retry/dead-letter strategy.
+
+### B4 — Hardening and platform qualification
+- Performance/load/concurrency, security review, data export, backup off-server, restore drill, observability, failure recovery, cost and capability register.
+- Verify Hostinger VPS fit and deployment plan before production cutover.
+- Fine-grained staff permissions, approvals, maker-checker and governance controls are a distinct later phase as requested; database and service design must remain extensible for them.
+
+### B5 — Frontend integration
+Only after the relevant backend domains are accepted: admin workspace, public website API integration, customer/partner portal if justified, mobile/desktop accessibility and full end-to-end tests.
+
+## 10. Definition of backend-foundation complete
+
+Do not call the foundation complete until:
+- all core domain tables and migrations exist, are repeatable, tested on clean and upgrade databases;
+- all core APIs are documented in OpenAPI and validated against implementation;
+- create/read/update/archive and lifecycle transitions persist in PostgreSQL for each domain;
+- pricing, promotion, booking and availability logic is server-authoritative and concurrency-tested;
+- invoice/payment/refund and accounting models reconcile and have immutable history;
+- every posted journal is balanced by a transactional database/service invariant;
+- notification jobs are idempotent and have retry/delivery records;
+- media is stored outside ephemeral container disk and private documents are protected;
+- backup/restore and data export are proven on a separate target;
+- platform capability register records measured limits and costs;
+- CI tests migrations, Go tests/race, vet, build, OpenAPI, security/static checks and container build;
+- no production-critical data is stored on Free transition services;
+- frontend has not been redesigned prematurely; it waits for stable backend contracts.
+
+## 11. Current implementation baseline
+
+Existing repository already includes:
+- Go API, PostgreSQL migrations 001–003, login/session, package CRUD/publish/unpublish and public published-package reads;
+- schema foundations for shared catalogue, fleet models/units, bookings/items/allocations, pricing/promotions/homepage offers;
+- basic health/readiness, strict JSON decoding, login rate limiting and audit for package mutations.
+
+Migration 004 begins the broader normalized business schema (customers/CRM, vendors, booking extensions, operations assignments, fleet maintenance, media/product content, invoices, payments, finance, messaging and business settings). It is **schema foundation only**; corresponding complete services, API endpoints, workers, OpenAPI and operational UI remain outstanding until tested and implemented.
+
+Fine-grained staff permissions and approval workflows are intentionally not part of this initial implementation batch.
