@@ -432,6 +432,71 @@ paths:
       responses:
         '200': { description: Status updated with audit event }
         '404': { description: Fleet unit not found }
+  /api/v1/admin/availability:
+    get:
+      tags: [Admin Fleet]
+      summary: Check live compatible fleet units for a published service and time window
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: product_id, required: true, schema: { type: string, format: uuid } }
+        - { in: query, name: starts_at, required: true, schema: { type: string, format: date-time } }
+        - { in: query, name: ends_at, required: true, schema: { type: string, format: date-time } }
+        - { in: query, name: passenger_count, required: true, schema: { type: integer, minimum: 1, maximum: 1000 } }
+      responses:
+        '200': { description: Availability by compatible model; partner inventory requires manual confirmation }
+        '400': { description: Invalid query values }
+        '401': { description: Authentication required }
+        '404': { description: Published product not found }
+  /api/v1/admin/bookings/{id}/allocate:
+    post:
+      tags: [Admin Bookings]
+      summary: Hold or confirm compatible physical fleet units for a booking item
+      description: Uses row locks and exclusion constraints; expired holds are released before allocation. Only owned units can be automatically allocated.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [booking_item_id, fleet_unit_ids]
+              properties:
+                booking_item_id: { type: string, format: uuid }
+                fleet_unit_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 10
+                  items: { type: string, format: uuid }
+                hold_minutes: { type: integer, minimum: 5, maximum: 240, default: 30 }
+      responses:
+        '201': { description: Fleet units held or confirmed for the booking item }
+        '400': { description: Invalid allocation request }
+        '401': { description: Authentication required }
+        '409': { description: Booking state, capacity, compatibility or unit availability conflict }
+  /api/v1/admin/bookings/{id}/allocations/{allocation_id}/release:
+    post:
+      tags: [Admin Bookings]
+      summary: Release an unconfirmed fleet hold
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: path
+          name: allocation_id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Hold released and audited }
+        '401': { description: Authentication required }
+        '409': { description: Allocation not found or already confirmed }
   /api/v1/admin/bookings:
     get:
       tags: [Admin Bookings]
