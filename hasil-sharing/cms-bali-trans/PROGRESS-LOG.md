@@ -532,3 +532,13 @@ Status verifikasi:
 - Rencana: setelah Railway terhubung, deploy backend Go dari repository baguskristiansianturi/bali-trans, gunakan database Neon bali_trans yang sudah ada, dan jangan membuat resource berbayar. Uji cold start, health/readiness, login, CRUD, serta persistensi sebelum menyatakan berhasil.
 - Google Cloud Run tidak dipilih sebagai langkah pertama karena Google mensyaratkan Cloud Billing account untuk menggunakan Free Tier; berpotensi meminta pengaturan billing.
 - Status saat catatan dibuat: belum ada koneksi Railway yang dikonfirmasi, belum ada service/deployment Railway, dan tidak ada perubahan database.
+
+
+## 25 Desember 2026 — Railway terhubung dan project Bali Trans dibuat
+
+- Pemeriksaan plugin menunjukkan Railway sudah terpasang dan aktif pada ChatGPT.
+- `list_workspaces` mengembalikan workspace personal `Bagus Kristian Sianturi's Projects`, sebelumnya memiliki 0 project; `list_projects` sebelumnya kosong.
+- Berhasil membuat project `Bali Trans` dan environment `production`. Project ID: `1d7ff409-60f4-4be7-8730-88aa6e89137a`; environment ID: `1f56ba6b-58b2-42dd-a04d-a8facc9af975`.
+- Percobaan `create_deployment` untuk repo `baguskristiansianturi/bali-trans`, branch `main`, service `bali-trans-api` ditolak Railway sebelum service dibuat: Railway tidak dapat membaca repository melalui akun GitHub pengguna. Pesan error meminta memeriksa nama repo dan akses GitHub App Railway.
+- Tidak ada service atau deployment yang dibuat, tidak ada perubahan pada Neon, dan tidak ada paket berbayar/upgrade yang diaktifkan.
+- Prasyarat berikutnya: pengguna perlu memberi GitHub App Railway akses ke repository `baguskristiansianturi/bali-trans` melalui konfigurasi instalasi GitHub App. Setelah akses terbukti, lanjutkan deploy dengan Dockerfile `backend/Dockerfile` dan context root. Setelah itu barulah konfigurasi secret database/admin dan uji deployment.
