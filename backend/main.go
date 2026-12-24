@@ -159,6 +159,7 @@ func run() error {
 	mux.Handle("GET /api/v1/admin/leads/{id}", a.requireAdmin(http.HandlerFunc(a.adminLead)))
 	mux.Handle("PUT /api/v1/admin/leads/{id}", a.requireAdmin(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){ a.saveLead(w,r,false) })))
 	mux.Handle("GET /api/v1/admin/catalog/categories", a.requireAdmin(http.HandlerFunc(a.adminCatalogCategories)))
+	mux.Handle("GET /api/v1/admin/catalog/categories", a.requireAdmin(http.HandlerFunc(a.adminCatalogCategories)))
 	mux.Handle("GET /api/v1/admin/catalog/products", a.requireAdmin(http.HandlerFunc(a.adminCatalogProducts)))
 	mux.Handle("POST /api/v1/admin/catalog/products", a.requireAdmin(http.HandlerFunc(a.createCatalogProduct)))
 	mux.Handle("GET /api/v1/admin/catalog/products/{id}", a.requireAdmin(http.HandlerFunc(a.adminCatalogProduct)))
