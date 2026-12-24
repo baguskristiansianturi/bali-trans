@@ -308,7 +308,7 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Tambahkan filter status Draft, Review, Published, Archived.
 - [x] JavaScript syntax check lulus pada backend CI run `51636809975`; Go tests/race, vet, API build, dan Docker image build juga lulus.
 - [x] GitHub Pages deployment run `51636809948` sukses. SEO Monitor run `51636809953` sukses.
-- [x] Railway deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` SUCCESS, satu replica online; browser verifier `87693a2f-7d4f-407f-bda9-8e2809234583` PASS untuk layar login admin, HTTP verifier `0a884799-1308-4f33-8a23-0e98c412d1f2` PASS untuk API publik 200. Login dengan akun admin dan aksi publish/unpublish belum diverifikasi.
+- [x] Railway deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` SUCCESS, satu replica online; browser verifier `87693a2f-7d4f-407f-bda9-8e2809234583` PASS untuk layar login admin, HTTP verifier `0a884799-1308-4f33-8a23-0e98c412d1f2` PASS untuk API publik 200. Verifier HTTP `270056a9-63d3-454c-a83b-7cf69c581ce0` PASS untuk aset `/admin/api-admin.js` yang memuat aksi Publikasikan/Tarik Publikasi. Login dengan akun admin dan alur klik publish/unpublish tetap belum diverifikasi.
 - [!] Browser workflow run `51636809979` gagal pada Bali Activity responsive 320px. Shared shell/footer dan Admin Workspace edit/persistence lulus; publish/unpublish browser test belum dilakukan.
 - [ ] Verifikasi publish/unpublish melalui dashboard Railway dan pastikan paket published tampil di halaman publik setelah frontend API integration tersedia.
 - [ ] Lanjutkan vertical slice: harga/promo backend, frontend One Day Tour terhubung API, booking/order, Media Library, dan operasional admin.
