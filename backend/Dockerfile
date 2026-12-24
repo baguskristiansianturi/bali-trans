@@ -1,9 +1,10 @@
 FROM golang:1.23-alpine AS build
 WORKDIR /src
-COPY backend/go.mod ./go.mod
-RUN go mod download
 COPY backend/ ./
-# Keep peak compiler resource usage predictable on small/free container builders.
+# Generate the complete module checksum file before compiling. The repository
+# currently tracks go.mod but not go.sum; CI does this with go mod tidy as well.
+RUN go mod tidy
+# Limit compiler parallelism for small/free container builders.
 RUN GOMAXPROCS=2 CGO_ENABLED=0 GOOS=linux go build -p=1 -trimpath -ldflags="-s -w" -o /out/bali-trans-api .
 
 FROM alpine:3.21
