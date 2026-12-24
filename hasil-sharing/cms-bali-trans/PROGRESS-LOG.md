@@ -651,4 +651,5 @@ Status verifikasi:
 - Railway service online pada deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` (commit `2bafba6dd5ec934819928486e2452ec2ee8d613b`).
 - Browser verifier `87693a2f-7d4f-407f-bda9-8e2809234583`: VERIFIED; layar masuk CMS, form login, field username/password tampil di `/admin/`.
 - HTTP verifier `0a884799-1308-4f33-8a23-0e98c412d1f2`: VERIFIED; `GET /api/v1/packages` → 200 dalam 256 ms dengan body `[]`, konsisten karena draft Bedugul belum dipublikasikan.
+- HTTP verifier `270056a9-63d3-454c-a83b-7cf69c581ce0`: VERIFIED; `GET /admin/api-admin.js` → 200 dalam 281 ms dan aset memuat teks aksi Tarik publikasi (serta kode aksi Publikasikan). Ini memastikan aset admin terbaru benar-benar disajikan deployment baru.
 - Belum ada verifikasi dengan sesi admin untuk login/publish/unpublish, dan halaman detail Bedugul belum membaca data API. Jangan menyebut vertical slice One Day Tour selesai.
