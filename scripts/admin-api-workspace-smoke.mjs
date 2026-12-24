@@ -12,13 +12,13 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let models=[],units=[],bookings=[],createdBooking=null;
+  let models=[],units=[],bookings=[],createdBooking=null,loggedIn=false;
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();
    const json=(status,data,headers={})=>route.fulfill({status,contentType:'application/json',headers,body:JSON.stringify(data)});
-   if(path==='/api/v1/admin/me')return json(200,{id:'ci-admin'});
-   if(path==='/api/v1/admin/login')return json(200,{id:'ci-admin'},{'set-cookie':'bt_admin_csrf=ci-token; Path=/; SameSite=Lax'});
+   if(path==='/api/v1/admin/me')return json(loggedIn?200:401,loggedIn?{id:'ci-admin'}:{error:'login required'});
+   if(path==='/api/v1/admin/login'){loggedIn=true;return json(200,{id:'ci-admin'},{'set-cookie':'bt_admin_csrf=ci-token; Path=/; SameSite=Lax'})}
    if(path==='/api/v1/admin/logout')return route.fulfill({status:204,body:''});
    if(path==='/api/v1/admin/packages')return json(200,[]);
    if(path==='/api/v1/admin/bookings'&&method==='GET')return json(200,{items:bookings,total:bookings.length,limit:100,offset:0});
