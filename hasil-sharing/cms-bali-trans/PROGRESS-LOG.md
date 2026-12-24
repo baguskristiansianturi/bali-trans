@@ -300,3 +300,46 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Master navbar/footer dan system map diperbarui. Belum dilakukan redirect massal pada halaman paket/layanan karena perlu audit hubungan detail-vs-katalog, canonical, inbound links, dan SEO sebelum memutuskan.
 - Temuan penting yang perlu audit lanjutan: banyak halaman mandiri dan SPA route yang berpotensi tumpang tindih pada paket wisata, layanan, destinasi gabungan, dan kategori. Sitemap saat ini hanya berisi homepage, sewa mobil, dan artikel Pantai Kuta; blog catalog masih `noindex`; halaman kanonis aktivitas perlu diperiksa sitemap/SEO. Ini bukan alasan untuk menghapus URL sebelum matriks route selesai.
 - Next: susun matriks seluruh URL publik/SPA/query route, temukan duplikat fungsi, audit global link references, tentukan keep/merge/redirect/noindex/retire, kemudian browser smoke + canonical/sitemap/robots validation + deploy.
+
+## 24 Desember 2026 — audit route, SEO, katalog, dan regresi ulang
+
+### Hasil audit dan keputusan navigasi
+- Inventaris repository mencatat 70 berkas HTML. Matriks KEEP / REDIRECT / NOINDEX / REVIEW untuk seluruh berkas dan route SPA ditambahkan pada `MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md`.
+- Katalog Aktivitas & Pengalaman tetap tunggal di `things-to-do-bali.html`; route lama `bali-activity/` dan `bali-adventure-activities.html` tetap menjadi alias, bukan katalog tambahan.
+- One Day Tour ditetapkan pada `full-day-tour-bali.html`; Multi-Day Tour ditetapkan pada `paket-wisata-bali.html`.
+- Route SPA lama `?page=packages` sekarang diarahkan ke katalog One Day Tour. Navbar/footer untuk Paket Wisata Multi-Hari diarahkan ke katalog Multi-Day, bukan katalog SPA generik.
+- Footer dipisah sesuai keputusan: Jelajah = Destinasi, Aktivitas & Pengalaman, Blog; Produk & Layanan = One Day Tour, Paket Wisata Multi-Hari, Transportasi Privat, Transfer Bandara, Transfer Pelabuhan, Sewa Mobil.
+- Tiket Atraksi belum ditautkan sebagai produk aktif karena halaman masih placeholder noindex.
+
+### Perbaikan route paket 3D/4D
+- Ditemukan dua URL detail paket statis 3D/4D memiliki app container kosong dan boot recovery jatuh ke homepage karena tidak membaca nama file.
+- Boot recovery kini mengenali `paket-wisata-bali-3-hari-2-malam.html` dan `paket-wisata-bali-4-hari-3-malam.html`, lalu memanggil route renderer yang benar tanpa mengubah URL.
+- Katalog Multi-Day kini menautkan detail 3D/4D ke URL statis kanonis.
+- Route SPA lama 3D/4D diarahkan ke URL statis kanonis; route 5D–10D tetap memakai route detail SPA yang sudah ada.
+- Smoke test paket diubah agar menguji URL statis 3D/4D. Blok tes Things to Do yang sudah usang dihapus dari smoke test paket karena katalog memiliki pengujian mandiri yang lebih sesuai.
+
+### SEO dan sitemap
+- Referensi internal artikel Pantai Kuta yang keluar dari base path diperbaiki; tautan ke Pasar Seni yang belum memiliki halaman diarahkan ke katalog blog yang tersedia.
+- Foto cover Pantai Kuta tetap memakai foto Wikimedia Commons yang memiliki kredit pada caption. SEO audit menerima pengecualian HTTPS terbatas hanya untuk upload.wikimedia.org dengan kredit Wikimedia Commons yang terlihat; aset lokal tetap menjadi pilihan utama.
+- SEO audit diperbaiki agar halaman noindex tidak menghasilkan warning metadata/duplikat yang tidak relevan dan alias noindex tidak dianggap masuk sitemap hanya karena canonical-nya menunjuk URL target.
+- Canonical self ditambahkan pada homepage dan 13 halaman detail model kendaraan.
+- Sitemap diperluas menjadi 29 URL publik kanonis; checkout, admin, preview, alias, placeholder tiket, dan halaman noindex tetap dikecualikan.
+- SEO Monitor run `51593690425` berhasil dan Pages deploy run `51593690543` berhasil pada commit `1c194a52f50cb26b685cce6555db4f181f63b75f`. Ini adalah bukti untuk snapshot tersebut, bukan bukti deployment untuk perubahan route/sitemap yang lebih baru.
+
+### Regresi browser dan status saat handoff
+- Pada run `51593226240`, shared shell/footer 57 halaman, Admin Workspace, dan katalog Activity & Experience lulus. Mobile smoke gagal karena blok pengujian paket masih mengharapkan struktur Things to Do yang sudah berubah; pemeriksaan terpisah katalog Activity lulus.
+- Pada commit `6af1770e`, smoke test ditambah diagnostik; penyebab sebenarnya kemudian ditemukan pada blok Things to Do lama di awal `package-page-smoke.mjs`. Blok duplikat/usang dihapus karena sudah dicakup `bali-activity-smoke.mjs`.
+- SEO Monitor sempat gagal pada commit `24a70f8f` karena regex route-audit salah escape; regex diperbaiki pada commit `0159d23a`.
+- Perubahan route, sitemap, dan smoke test terbaru sedang menunggu workflow validasi, SEO, serta deployment baru. Jangan menyebutnya selesai sampai run terbaru sukses dan URL publik diperiksa.
+- Tool pembaca web pada sesi ini tidak dapat mengambil halaman GitHub Pages untuk verifikasi visual langsung. Deployment workflow sukses dapat membuktikan upload, tetapi tidak menggantikan pemeriksaan render pada perangkat fisik.
+
+### Commit perubahan utama
+- `ae9ca432` — perbaikan base path dan tautan internal artikel Pantai Kuta.
+- `1c194a52` — SEO audit menerima kredit Wikimedia Commons yang dibatasi.
+- `da655ac4`, `24a70f8f` — pembaruan struktur footer Produk & Layanan.
+- `3e54faff` — boot recovery untuk halaman detail paket 3D/4D.
+- `9d810fc5`, `1740b426` — katalog Multi-Day dan smoke test memakai URL detail statis.
+- `3eb09ed4`, `94b57fdb`, `acc67ee1`, `130dd0c8` — normalisasi route paket dan pengalihan route lama.
+- `4da53cd3` sampai `37ffa1ec` — canonical self untuk 13 halaman model kendaraan.
+- `df52f11c` — sitemap 29 URL publik kanonis.
+- `8dca82b7` — matriks audit 70 HTML dan route SPA.
