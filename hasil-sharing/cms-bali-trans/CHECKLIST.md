@@ -516,3 +516,19 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [ ] Hosting produksi Hostinger VPS, secrets management, monitoring, backup off-server dan uji restore sebelum data pelanggan/transaksi penting digunakan. Railway/Neon Free tetap lingkungan transisi/non-kritis.
 
 Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual yang dimasukkan. Jangan membuat data palsu. ERP keseluruhan belum selesai; status modul tetap harus dibuktikan per domain.
+
+
+## Dashboard perusahaan, katalog bermargin, dan Member Area (25 Desember 2026)
+- [x] Landing dashboard menggunakan KPI dari PostgreSQL: pemasukan bulan ini dari pembayaran sukses, booking bulan ini, booking perlu tindakan, pelanggan aktif, piutang invoice, prospek aktif, booking mendatang, armada aktif, produk publik, dan follow-up jatuh tempo. Nol berasal dari tabel kosong, bukan data dummy.
+- [x] Menu admin mobile menggunakan drawer hamburger; desktop tetap sidebar.
+- [x] Katalog produk generik mendukung jenis `activity`, kategori hierarkis `Activity → Watersport`, serta pemetaan produk rental ke master model armada.
+- [x] Rate katalog menyimpan `cost_amount` (modal internal), `amount` (harga jual), dan `compare_at_amount` (harga coret). Admin melihat estimasi laba kotor per unit; public catalogue API tidak mengirim biaya modal.
+- [x] Alur produk baru: simpan draft, tambahkan rate, atau simpan dan publikasikan dengan validasi kategori/armada/rate. Public catalogue API hanya mengeluarkan produk published dan rate active.
+- [x] Master armada tetap memisahkan model kendaraan (merek/model/varian/tahun/kapasitas) dari unit fisik (kode unit/nomor polisi/status/kepemilikan).
+- [x] Member account schema dan sesi terpisah dari admin; registrasi, login, logout, profil, country code, dan bahasa; password bcrypt, rate limiting login, CSRF dan cookie sesi.
+- [x] Halaman Member Area baru tersedia di `/member/`; jalur lama `member-area.html` diarahkan ke halaman akun server-backed. Navigasi publik mengarah ke Member Area.
+- [ ] Jalankan seluruh Go integration tests setelah migration 008/009; validasi schema dan route serta deploy Railway masih menunggu PASS.
+- [ ] Atur CORS dan cookie produksi melalui `PUBLIC_ORIGIN=https://baguskristiansianturi.github.io`, `COOKIE_SECURE=true` (variabel sudah diset; deploy belum dilakukan).
+- [ ] Uji daftar/login member dari browser lintas-origin, verifikasi pelanggan dan negara muncul di CRM.
+- [ ] Wishlist, cart, checkout dan itinerary member belum diaktifkan; tetap roadmap sampai endpoint dan persistence diuji.
+- [ ] Katalog aktivitas publik belum menggantikan seluruh prototipe/daftar statis di frontend; public API tersedia, integrasi halaman per kategori dilakukan bertahap.
