@@ -124,6 +124,10 @@ func run() error {
 	mux.HandleFunc("GET /healthz", a.health)
 	mux.HandleFunc("GET /readyz", a.ready)
 	mux.HandleFunc("POST /api/v1/admin/login", a.login)
+	mux.HandleFunc("POST /api/v1/member/register", a.memberRegister)
+	mux.HandleFunc("POST /api/v1/member/login", a.memberLogin)
+	mux.Handle("POST /api/v1/member/logout", a.requireMember(http.HandlerFunc(a.memberLogout)))
+	mux.Handle("GET /api/v1/member/me", a.requireMember(http.HandlerFunc(a.memberMe)))
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
 	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
@@ -158,7 +162,6 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/leads", a.requireAdmin(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){ a.saveLead(w,r,true) })))
 	mux.Handle("GET /api/v1/admin/leads/{id}", a.requireAdmin(http.HandlerFunc(a.adminLead)))
 	mux.Handle("PUT /api/v1/admin/leads/{id}", a.requireAdmin(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){ a.saveLead(w,r,false) })))
-	mux.Handle("GET /api/v1/admin/catalog/categories", a.requireAdmin(http.HandlerFunc(a.adminCatalogCategories)))
 	mux.Handle("GET /api/v1/admin/catalog/categories", a.requireAdmin(http.HandlerFunc(a.adminCatalogCategories)))
 	mux.Handle("GET /api/v1/admin/catalog/products", a.requireAdmin(http.HandlerFunc(a.adminCatalogProducts)))
 	mux.Handle("POST /api/v1/admin/catalog/products", a.requireAdmin(http.HandlerFunc(a.createCatalogProduct)))
@@ -334,7 +337,8 @@ func (a *app) cors(next http.Handler) http.Handler {
 			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 		}
-		if origin != "" && a.adminOrigin != "" && origin == a.adminOrigin {
+		publicOrigin := strings.TrimRight(strings.TrimSpace(os.Getenv("PUBLIC_ORIGIN")), "/")
+		if origin != "" && ((a.adminOrigin != "" && origin == a.adminOrigin) || (publicOrigin != "" && origin == publicOrigin)) {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
 			w.Header().Set("Vary", "Origin")
