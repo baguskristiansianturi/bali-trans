@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, canonical draft catalogue API, registry 15 workspace, serta reservation API slice sedang divalidasi CI. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical catalogue API, registry 15 workspace, reservation API slice, dan fleet master/unit API telah deployed; domain bisnis lain tetap bertahap. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
@@ -22,6 +22,9 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 
 ### B1 — Data inti perusahaan dan operasional
 - [x] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; CI PostgreSQL PASS dan live Neon terverifikasi: 52 tabel).
+- [x] Reservation ledger API slice deployed: create/list/detail/filter inquiry, customer linkage, active-rate server calculation, item price snapshot, lifecycle status history, audit, idempotency fingerprint + advisory lock. Backend CI #108 PASS; Railway verifier `b323266d-5831-4d48-8362-0c029d23f5a9` VERIFIED. Belum ada booking bisnis yang dibuat; booking tetap kosong.
+- [x] Fleet master/unit API deployed: create/list model dan physical unit, unit operational status, private `license_plate` nullable/blank by default, transactional audit. Integration test memastikan plate tetap NULL hingga diisi dan tidak membuat unit palsu. Backend CI #108 PASS; Railway verifier sama VERIFIED. Belum ada unit fisik aktual yang dimasukkan.
+
 - [x] Implementasikan customer create/list/search/read/update API pertama dengan validasi, pagination terbatas, transactional audit, dan PostgreSQL lifecycle integration test (PR #58, CI PASS, Railway route verifier 401).
 - [~] CRM lead pipeline: API admin create/list/filter/read/update stage telah ditambahkan; menunggu PostgreSQL CI dan verifikasi deployment. Contacts, consent, follow-up tasks, conversation timeline, deduplication/merge, dan repository/service boundary tetap terbuka.
 - [x] Audit dan bridge transactional model legacy `tour_packages.data` ke canonical `catalog_products`/`pricing_rates` + itinerary/FAQ/SEO; PR #60 merged, CI `51646552569` PASS dan `51646612757` PASS. Exact draft prices/status preserved; original legacy JSON untouched.
