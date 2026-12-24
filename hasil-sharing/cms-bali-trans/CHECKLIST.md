@@ -183,7 +183,7 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 - [x] Bedugul detail page fetches the published CMS package by slug and updates title, summary, image, description, prices, itinerary, FAQ, and SEO without changing the master layout.
 - [x] One Day Tour catalogue's Bedugul card fetches published CMS data; static card remains the safe fallback when no published record exists.
 - [x] Public package API is deployed with read-only wildcard CORS; Railway verifier confirmed HTTP 200, valid array payload, and no draft leakage.
-- [ ] Publish the existing Bedugul record through an authenticated admin session, then verify `GET /api/v1/packages/bedugul-tour-bali` returns 200 and the live page reflects the published database content. The record is still draft; public API currently returns an empty array.
+- [x] Bedugul record `bedugul-tour-bali` published in Neon; canonical product and both pricing rates active; SEO `index,follow`; audit event recorded. Public detail and list APIs verified HTTP 200; payload includes 2 rates, 5 itinerary stops, and 6 FAQs.
 
 ## P3 — Data paket dan template publik
 ### Bali Activity catalogue
