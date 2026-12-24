@@ -22,7 +22,8 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; CI PostgreSQL PASS dan live Neon terverifikasi: 52 tabel).
 - [x] Implementasikan customer create/list/search/read/update API pertama dengan validasi, pagination terbatas, transactional audit, dan PostgreSQL lifecycle integration test (PR #58, CI PASS, Railway route verifier 401).
 - [ ] Lanjutkan contacts, consent, lead pipeline, follow-up, conversation timeline, deduplication/merge dan repository/service boundary CRM.
-- [ ] Audit dan satukan model legacy `tour_packages.data` dengan canonical `catalog_products`/`pricing_rates`; saat audit live: 1 Bedugul draft di `tour_packages`, 0 `catalog_products`, 0 `pricing_rates`. Bridge harus transactional, mempertahankan status draft dan price snapshot.
+- [x] Audit dan bridge transactional model legacy `tour_packages.data` ke canonical `catalog_products`/`pricing_rates` + itinerary/FAQ/SEO; PR #60 merged, CI `51646552569` PASS dan `51646612757` PASS. Exact draft prices/status preserved; original legacy JSON untouched.
+- [ ] Implementasikan dual-write/synchronization yang aman untuk legacy package update/publish/archive selama masa transisi, atau hentikan legacy write setelah canonical API siap. Hindari data ganda/tidak sinkron.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle; jangan buat editor/record duplikat.
 - [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
 - [ ] Implementasikan booking lifecycle, channel attribution, booking items, status history, price snapshots, customer relationship dan idempotent create.
@@ -404,3 +405,12 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [ ] Complete CRM domain (consents, leads, follow-up, conversation history, merge/dedupe), then product/catalogue and pricing APIs. Do not start frontend implementation yet.
 
 - [x] OpenAPI YAML syntax validation ditambahkan ke backend CI melalui PR #59 (`3c1738a5d10f65a1e2758112b6a42d8d44d909d9`); PR CI `51641409350` PASS. Semantic conformance dan cakupan seluruh domain masih terbuka.
+
+
+## Katalog — bridge legacy ke canonical (25 Desember 2026)
+
+- [x] PR #60 merged: `cbb9981c98c4fe268bd6b745dc0c005000b6805a`.
+- [x] CI run `51646552569` PASS untuk Go/PostgreSQL integration, race, vet, API build dan Docker image. CI ulang pada dokumentasi/head terbaru `51646612757` juga PASS.
+- [x] Startup setelah seed menjalankan bridge transaksional + advisory lock untuk record `tour_packages` yang belum memiliki `catalog_product_id`.
+- [x] Normalisasi `one_day_tour`, harga exact decimal, itinerary, FAQ dan SEO; draft tetap draft dan `noindex,nofollow`; source JSON tidak dihapus/diubah.
+- [ ] Deploy dan verifikasi live Neon; setelah itu bangun canonical catalogue CRUD/pricing API dan safe write synchronization sebelum frontend.
