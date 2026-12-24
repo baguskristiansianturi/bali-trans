@@ -46,19 +46,27 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 .bedugul-landing-page .dolphin-package-principle{display:flex;flex-wrap:wrap;gap:18px;margin-top:17px}
 .bedugul-landing-page .dolphin-package-principle span{display:flex;align-items:center;gap:8px;color:#53687b;font-size:12px;font-weight:500}
 .bedugul-landing-page .dolphin-package-principle i{color:#6f8798}
-.bedugul-landing-page .bedugul-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
-.bedugul-landing-page .dolphin-package-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
-.bedugul-landing-page .dolphin-package-card-body{padding:22px}
-.bedugul-landing-page .dolphin-package-tag{display:inline-block;margin-bottom:10px;padding:4px 7px;border-radius:4px;background:#f0f3f6;color:#61778a;font-size:9px;font-weight:600;letter-spacing:.08em}
-.bedugul-landing-page .dolphin-package-card h3{margin:0 0 8px;color:var(--ink);font-size:18px;font-weight:600;line-height:1.3}
-.bedugul-landing-page .dolphin-package-card p{margin:0 0 15px;color:var(--body);font-size:12px;line-height:1.65}
-.bedugul-landing-page .bedugul-package-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 8px;margin:5px 0 14px;padding:13px 14px;border:1px solid #e7edf2;border-radius:8px;background:#f8fafc}
+.bedugul-landing-page .bedugul-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch}
+.bedugul-landing-page .dolphin-package-card{display:flex;min-width:0;overflow:hidden;border:1px solid #dfe6ed;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(23,43,77,.045)}
+.bedugul-landing-page .dolphin-package-card-body{display:flex;flex:1;flex-direction:column;padding:24px}
+.bedugul-landing-page .bedugul-package-heading{padding-bottom:17px;border-bottom:1px solid #edf0f3}
+.bedugul-landing-page .dolphin-package-tag{display:block;margin:0 0 10px;padding:0;background:none;color:#8291a1;font-size:10px;font-weight:650;letter-spacing:.13em}
+.bedugul-landing-page .dolphin-package-card h3{margin:0 0 6px;color:var(--ink);font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.3}
+.bedugul-landing-page .bedugul-package-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.bedugul-landing-page .bedugul-package-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0;padding:20px 0 18px;border-bottom:1px solid #edf0f3;background:none}
 .bedugul-landing-page .bedugul-package-price small{flex-basis:100%;color:var(--muted);font-size:11px;line-height:1.3}
-.bedugul-landing-page .bedugul-package-price strong{color:var(--ink);font-size:25px;font-weight:700;letter-spacing:-.04em;line-height:1.2}
-.bedugul-landing-page .bedugul-package-price span{color:var(--body);font-size:12px;font-weight:500}
-.bedugul-landing-page .bedugul-inclusion-group{margin:0 0 14px}
-.bedugul-landing-page .bedugul-inclusion-group h4{margin:0 0 9px;color:var(--ink);font-size:12px;font-weight:650}
+.bedugul-landing-page .bedugul-package-price strong{color:var(--ink);font-size:30px;font-weight:700;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
+.bedugul-landing-page .bedugul-package-price span{color:var(--body);font-size:13px;font-weight:500}
+.bedugul-landing-page .bedugul-package-inclusions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:19px 0 20px;flex:1}
+.bedugul-landing-page .bedugul-inclusion-group{min-width:0;margin:0}
+.bedugul-landing-page .bedugul-inclusion-group h4{margin:0 0 12px;color:var(--ink);font-size:12px;font-weight:650}
 .bedugul-landing-page .bedugul-inclusion-group .dolphin-inclusion-list{margin:0}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li{position:relative;padding-left:23px;color:var(--body);font-size:11px;line-height:1.55}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li::before{position:absolute;left:0;top:0;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:10px;font-weight:800}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li.is-included::before{content:"✓";background:#e8f3ec;color:#24734d}
+.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li.is-excluded::before{content:"×";background:#fcebec;color:#b42318}
+.bedugul-landing-page .bedugul-package-cta{width:100%;min-height:46px;margin-top:auto;border-radius:7px;text-align:center}
 .bedugul-landing-page .dolphin-package-card ul{display:grid;gap:8px;margin:0 0 16px;padding-left:18px;color:var(--body);font-size:12px;line-height:1.5}
 .bedugul-landing-page .dolphin-package-card li::marker{color:#70899b}
 /* Inclusion status icons: this page intentionally does not load the legacy Dolphin stylesheet. */
@@ -124,11 +132,13 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-section-intro{padding:18px 15px}
  .bedugul-landing-page .dolphin-package-principle{gap:10px 14px}
  .bedugul-landing-page .dolphin-package-principle span{font-size:10px}
- .bedugul-landing-page .bedugul-plan-grid{grid-template-columns:minmax(0,1fr);gap:11px}
- .bedugul-landing-page .dolphin-package-card-body{padding:18px}
- .bedugul-landing-page .dolphin-package-card h3{font-size:17px}
- .bedugul-landing-page .bedugul-package-price{padding:12px}
- .bedugul-landing-page .bedugul-package-price strong{font-size:24px}
+ .bedugul-landing-page .bedugul-plan-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .bedugul-landing-page .dolphin-package-card-body{padding:20px}
+ .bedugul-landing-page .bedugul-package-price{padding:17px 0}
+ .bedugul-landing-page .bedugul-package-price strong{font-size:28px}
+ .bedugul-landing-page .bedugul-package-inclusions{gap:12px;padding:17px 0}
+ .bedugul-landing-page .bedugul-package-cta{min-height:45px}
+ .bedugul-landing-page .dolphin-package-card h3{font-size:18px}
  .bedugul-landing-page .dolphin-details-grid,.bedugul-landing-page .dolphin-faq-grid{grid-template-columns:minmax(0,1fr);gap:10px}
  .bedugul-landing-page .dolphin-info-panel{padding:17px}
  .bedugul-landing-page .dolphin-info-panel h2{font-size:20px}
