@@ -93,3 +93,14 @@ The authenticated `/api/v1/admin/catalog/products` API now reads/searches/pagina
 Nested `POST /api/v1/admin/catalog/products/{id}/rates` adds an exact-decimal draft rate. `PUT .../rates/{rate_id}` edits only a draft rate; `DELETE .../rates/{rate_id}` archives a draft rate instead of deleting it. Active rates cannot be overwritten or deleted by these endpoints. Amounts are accepted as decimal strings and written to PostgreSQL `NUMERIC`, never through binary floating point.
 
 This is the first canonical catalogue/pricing API slice. It does not yet publish products, activate rates, manage media uploads, expose public canonical catalogue reads, or dual-write legacy `tour_packages` updates. Existing public package routes remain on the legacy compatibility model until a tested cutover. Fine-grained staff roles remain deferred.
+
+
+## Backend dashboard structure registry
+
+Authenticated `GET /api/v1/admin/dashboard/structure` returns the canonical 15-workspace company dashboard map from the backend. Each module includes a stable key, display name, grouping, responsibility, capability list and an implementation status:
+
+- `partial`: at least one working API slice exists; the module is not complete.
+- `schema_only`: database foundation exists, but its operational API/service is not yet implemented.
+- `planned`: domain query/service is not yet implemented.
+
+The registry is descriptive metadata, not a permissions system and not a claim that every module is operational. Business timezone defaults to `Asia/Makassar`. Staff RBAC and approval workflows remain deferred. The admin frontend has not been changed by this backend contract.

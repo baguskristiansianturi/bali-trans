@@ -126,6 +126,7 @@ func run() error {
 	mux.HandleFunc("POST /api/v1/admin/login", a.login)
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
+	mux.Handle("GET /api/v1/admin/dashboard/structure", a.requireAdmin(http.HandlerFunc(a.adminDashboardStructure)))
 	mux.Handle("GET /api/v1/admin/customers", a.requireAdmin(http.HandlerFunc(a.adminCustomers)))
 	mux.Handle("POST /api/v1/admin/customers", a.requireAdmin(http.HandlerFunc(a.createCustomer)))
 	mux.Handle("GET /api/v1/admin/customers/{id}", a.requireAdmin(http.HandlerFunc(a.adminCustomer)))

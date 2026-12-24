@@ -1,0 +1,55 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http"
+)
+
+type dashboardModule struct {
+	Key         string   `json:"key"`
+	Name        string   `json:"name"`
+	Group       string   `json:"group"`
+	Description string   `json:"description"`
+	Status      string   `json:"status"`
+	Capabilities []string `json:"capabilities"`
+	Endpoints   []string `json:"endpoints,omitempty"`
+}
+
+type dashboardStructureResponse struct {
+	Version  string            `json:"version"`
+	Timezone string            `json:"business_timezone"`
+	Modules  []dashboardModule `json:"modules"`
+}
+
+// dashboardModules is the backend-owned module registry. Status describes
+// implementation evidence, not user permissions or frontend visibility.
+func dashboardModules() []dashboardModule {
+	return []dashboardModule{
+		{Key:"command_center", Name:"Ringkasan", Group:"Manajemen", Description:"KPI operasional, pekerjaan jatuh tempo, dan pengecualian yang perlu ditangani.", Status:"planned", Capabilities:[]string{"operational_kpis","commercial_overview","exception_queue"}},
+		{Key:"sales_crm", Name:"Penjualan & CRM", Group:"Pelanggan", Description:"Data pelanggan, prospek, pipeline penjualan, follow-up, dan riwayat komunikasi.", Status:"partial", Capabilities:[]string{"customer_records","customer_search","customer_audit"}, Endpoints:[]string{"GET /api/v1/admin/customers","POST /api/v1/admin/customers","GET /api/v1/admin/customers/{id}","PUT /api/v1/admin/customers/{id}"}},
+		{Key:"reservations_commerce", Name:"Reservasi & Commerce", Group:"Penjualan", Description:"Satu ledger reservasi untuk website, WhatsApp, Instagram, telepon, walk-in, dan admin.", Status:"schema_only", Capabilities:[]string{"multi_channel_booking_schema","booking_items_schema","booking_status_history_schema"}},
+		{Key:"product_catalogue", Name:"Produk & Katalog", Group:"Produk", Description:"Produk rental, transfer, private tour, One Day Tour, multi-day tour, aktivitas, itinerary, FAQ, dan SEO.", Status:"partial", Capabilities:[]string{"canonical_product_records","draft_product_crud","itinerary_faq_seo","legacy_package_compatibility"}, Endpoints:[]string{"GET /api/v1/admin/catalog/products","POST /api/v1/admin/catalog/products","GET /api/v1/admin/catalog/products/{id}","PUT /api/v1/admin/catalog/products/{id}"}},
+		{Key:"pricing_promotions", Name:"Harga & Promosi", Group:"Produk", Description:"Rate, satuan harga, masa berlaku, promo, target, dan kalkulasi harga server-side.", Status:"partial", Capabilities:[]string{"draft_rate_create_update_archive","promotion_schema","price_snapshot_schema"}, Endpoints:[]string{"POST /api/v1/admin/catalog/products/{id}/rates","PUT /api/v1/admin/catalog/products/{id}/rates/{rate_id}","DELETE /api/v1/admin/catalog/products/{id}/rates/{rate_id}"}},
+		{Key:"operations_dispatch", Name:"Operasional & Dispatch", Group:"Operasional", Description:"Jadwal layanan, manifest, penugasan driver/guide/mitra, pickup, dan penyelesaian layanan.", Status:"schema_only", Capabilities:[]string{"operational_assignments_schema","booking_operations_schema"}},
+		{Key:"fleet_assets", Name:"Armada & Aset", Group:"Operasional", Description:"Model kendaraan, unit fisik, kalender ketersediaan, blokir, alokasi, dan perawatan.", Status:"schema_only", Capabilities:[]string{"vehicle_models_schema","physical_units_schema","availability_constraints","maintenance_schema"}},
+		{Key:"suppliers_partners", Name:"Supplier & Mitra", Group:"Operasional", Description:"Profil vendor, driver, guide, pemasok, dokumen, tagihan, dan relasi layanan.", Status:"schema_only", Capabilities:[]string{"supplier_records_schema","vendor_bills_schema"}},
+		{Key:"documents_invoices", Name:"Dokumen & Invoice", Group:"Keuangan", Description:"Penawaran, invoice komersial, kuitansi, credit note, dan dokumen terkait booking.", Status:"schema_only", Capabilities:[]string{"quotation_schema","invoice_schema","invoice_line_schema","credit_note_schema"}},
+		{Key:"payments_settlement", Name:"Pembayaran & Settlement", Group:"Keuangan", Description:"Percobaan pembayaran, pembayaran terverifikasi, webhook provider, refund, dan rekonsiliasi settlement.", Status:"schema_only", Capabilities:[]string{"payment_attempt_schema","provider_webhook_schema","refund_schema","settlement_schema"}},
+		{Key:"finance_accounting", Name:"Keuangan & Akuntansi", Group:"Keuangan", Description:"Kas/bank, piutang, hutang, chart of accounts, jurnal berpasangan, pengeluaran, dan arus kas.", Status:"schema_only", Capabilities:[]string{"chart_of_accounts_schema","accounting_period_schema","journal_schema","cash_account_schema","expense_schema"}},
+		{Key:"content_marketing", Name:"Konten & Marketing", Group:"Konten", Description:"CMS halaman dan blog, media, SEO, kampanye, kupon, serta merchandising.", Status:"partial", Capabilities:[]string{"legacy_tour_package_cms","catalogue_content_schema","blog_cms_pending","media_upload_pending"}, Endpoints:[]string{"GET /api/v1/admin/packages","POST /api/v1/admin/packages","GET /api/v1/admin/packages/{id}","PUT /api/v1/admin/packages/{id}"}},
+		{Key:"communication_automation", Name:"Komunikasi & Otomasi", Group:"Konten", Description:"Template email/WhatsApp resmi, antrean notifikasi, retry, status delivery, dan opt-out.", Status:"schema_only", Capabilities:[]string{"notification_template_schema","notification_job_schema","delivery_attempt_schema","consent_schema"}},
+		{Key:"reporting_bi", Name:"Laporan & BI", Group:"Manajemen", Description:"Penjualan, margin, kanal, utilisasi armada, piutang, hutang, cash flow, dan jejak audit.", Status:"planned", Capabilities:[]string{"report_definitions_pending","report_queries_pending"}},
+		{Key:"system_foundation", Name:"Sistem & Pengaturan", Group:"Sistem", Description:"Autentikasi, sesi, konfigurasi, integrasi, audit, keamanan, backup, dan observability.", Status:"partial", Capabilities:[]string{"admin_session_auth","csrf_protection","login_rate_limit","audit_events","business_settings_schema"}, Endpoints:[]string{"POST /api/v1/admin/login","POST /api/v1/admin/logout","GET /api/v1/admin/me"}},
+	}
+}
+
+func (a *app) adminDashboardStructure(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Vary", "Cookie")
+	_ = json.NewEncoder(w).Encode(dashboardStructureResponse{
+		Version:  "1",
+		Timezone: "Asia/Makassar",
+		Modules:  dashboardModules(),
+	})
+}

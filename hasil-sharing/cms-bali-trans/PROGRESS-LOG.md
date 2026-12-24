@@ -742,3 +742,21 @@ Status verifikasi:
 - Railway deployment `a400416b-ba74-4489-a42e-0ef94fdda74d` SUCCESS. Verifier `2cd2083f-c48b-43fe-9005-b800b40bf295` VERIFIED: unauthenticated GET `/api/v1/admin/catalog/products` returns 401 in 324ms. Verifier `09652967-4e21-4fbc-982b-c6037fd10ef8` VERIFIED: `/readyz` 200 in 339ms.
 - Live Neon read-only check: 1 canonical product, 2 draft rates, 1 itinerary day/5 items, 6 FAQs; no test catalogue records persisted; customer/vendor/booking/invoice/payment counts remain zero.
 - Known boundary: legacy package API is not dual-writing canonical product edits; canonical publish/rate activation and public reads not implemented. Do not expose this API to frontend until deliberate cutover is ready.
+
+
+## 26 Desember 2026 — backend dashboard workspace registry
+
+- Memeriksa kondisi `main` (commit awal `89b713750770311633e347ef1927c87574a2386a`), README, CHECKLIST, MASTER-BACKEND-FOUNDATION, ADMIN-OPERATING-SYSTEM-ARCHITECTURE, OpenAPI, Go route registration, serta migration 004.
+- Audit memastikan peta domain perusahaan sudah didefinisikan dalam blueprint dan schema 004, tetapi schema bukan layanan operasional. API yang benar-benar tersedia pada baseline hanya authentication/session, customer CRUD, legacy package CMS, canonical draft product/rate CRUD.
+- Membuat registry backend untuk 15 workspace standar dan endpoint admin `GET /api/v1/admin/dashboard/structure`. Setiap workspace menyatakan key stabil, nama, grup, tanggung jawab, capability, status implementasi dan endpoint yang sudah tersedia bila ada.
+- Status registry menggunakan `partial`, `schema_only`, dan `planned`; ini mencegah modul finance/booking/fleet dan lainnya tampil seolah sudah operasional hanya karena tabelnya ada.
+- Endpoint dilindungi middleware sesi admin. Kontrak OpenAPI ditambahkan; unit test memeriksa 15 workspace, kelengkapan metadata, key unik dan enum status. Frontend tidak diubah.
+- Perubahan dibuat pada branch `feat/backend-dashboard-structure`; CI/review/deploy belum dijalankan saat catatan ini ditulis.
+- Batas berikutnya: jalankan CI, merge setelah lulus, deploy dan verifikasi route; setelah itu lanjutkan implementasi service/API per domain, dimulai dari CRM pipeline/follow-up dan katalog lifecycle/compatibility sync sesuai urutan backend-first. RBAC rinci tetap ditunda.
+
+
+### Validasi CI — PR #62
+
+- Backend CI run `51650577220` selesai dengan conclusion `success`.
+- Langkah yang lulus: admin JavaScript syntax, OpenAPI YAML parse, Go dependency resolution, PostgreSQL integration test suite (termasuk dashboard structure contract test), Go race/coverage, vet, API build, dan Docker production image build.
+- PR #62 masih terbuka; merge, deployment Railway, dan pemeriksaan live endpoint belum dilakukan.
