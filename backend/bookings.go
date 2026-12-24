@@ -60,6 +60,7 @@ type bookingRecord struct {
  CreatedAt string `json:"created_at"`
  UpdatedAt string `json:"updated_at"`
 }
+type bookingHistoryRecord struct { ID int64 `json:"id"`; PreviousStatus string `json:"previous_status,omitempty"`; NewStatus string `json:"new_status"`; Reason string `json:"reason,omitempty"`; CreatedAt string `json:"created_at"` }
 type bookingItemRecord struct {
  ID string `json:"id"`
  ProductID string `json:"product_id"`
@@ -175,7 +176,11 @@ func readBooking(ctx context.Context,a *app,id string)(map[string]any,error){
  if err!=nil{return nil,err};defer rows.Close();items:=[]bookingItemRecord{}
  for rows.Next(){var it bookingItemRecord;if err:=rows.Scan(&it.ID,&it.ProductID,&it.ProductName,&it.RateID,&it.RateLabel,&it.RateUnit,&it.StartsAt,&it.EndsAt,&it.PassengerCount,&it.Quantity,&it.UnitPrice,&it.LineTotal,&it.Currency);err!=nil{return nil,err};items=append(items,it)}
  if rows.Err()!=nil{return nil,rows.Err()}
- return map[string]any{"booking":x,"items":items},nil
+ historyRows,hErr:=a.db.Query(ctx,"SELECT id,COALESCE(previous_status,''),new_status,COALESCE(reason,''),created_at::text FROM booking_status_history WHERE booking_id=$1 ORDER BY created_at,id",id)
+ if hErr!=nil{return nil,hErr};defer historyRows.Close();history:=[]bookingHistoryRecord{}
+ for historyRows.Next(){var h bookingHistoryRecord;if err:=historyRows.Scan(&h.ID,&h.PreviousStatus,&h.NewStatus,&h.Reason,&h.CreatedAt);err!=nil{return nil,err};history=append(history,h)}
+ if historyRows.Err()!=nil{return nil,historyRows.Err()}
+ return map[string]any{"booking":x,"items":items,"status_history":history},nil
 }
 func readBookingTx(ctx context.Context,tx pgx.Tx,id string)(map[string]any,error){
  var x bookingRecord
