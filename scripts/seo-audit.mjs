@@ -62,12 +62,13 @@ for (const file of htmlFiles) {
   const canonical = canonicalOf(source);
   const h1Count = count(source, /<h1\b/gi);
 
+  const isNoindex = /noindex/.test(robots);
   if (!title) add('error', file, 'missing-title', 'Halaman tidak memiliki elemen title.');
-  if (!description) add('warning', file, 'missing-description', 'Meta description belum tersedia.');
-  if (description.length > 160) add('warning', file, 'long-description', 'Meta description lebih dari 160 karakter.');
-  if (h1Count === 0) add('warning', file, 'missing-h1', 'Tidak ditemukan H1 pada HTML sumber.');
-  if (h1Count > 1) add('warning', file, 'multiple-h1', 'Ditemukan lebih dari satu H1 pada HTML sumber.');
-  if (/noindex/.test(robots)) add('info', file, 'noindex-internal', 'Halaman internal/preview noindex; harus tetap di luar sitemap.');
+  if (!description && !isNoindex) add('warning', file, 'missing-description', 'Meta description belum tersedia.');
+  if (description.length > 160 && !isNoindex) add('warning', file, 'long-description', 'Meta description lebih dari 160 karakter.');
+  if (h1Count === 0 && !isNoindex) add('warning', file, 'missing-h1', 'Tidak ditemukan H1 pada HTML sumber.');
+  if (h1Count > 1 && !isNoindex) add('warning', file, 'multiple-h1', 'Ditemukan lebih dari satu H1 pada HTML sumber.');
+  if (isNoindex) add('info', file, 'noindex-internal', 'Halaman internal/preview noindex; harus tetap di luar sitemap.');
 
   const links = [...source.matchAll(/(?:href|src)=["']([^"']+)["']/gi)].map(match => match[1]);
   const baseHref = attr(source.match(/<base\b[^>]*>/i)?.[0], 'href') || './';
@@ -223,9 +224,11 @@ for (const file of htmlFiles) {
 
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, 'utf8');
-  const canonical = canonicalOf(source);
-  if (/noindex/.test(robotsContent(source)) && canonical && sitemapUrls.has(canonical)) {
-    add(path.relative(root, file).replaceAll(path.sep, '/').startsWith('blog/') ? 'error' : 'warning', file, 'noindex-in-sitemap', 'Halaman noindex tidak boleh tercantum di sitemap.');
+  if (!/noindex/.test(robotsContent(source))) continue;
+  const rel = path.relative(root, file).replaceAll(path.sep, '/');
+  const publicUrl = new URL(rel.replace(/(^|\\/)index\\.html$/i, '$1'), 'https://baguskristiansianturi.github.io/bali-trans/').href;
+  if (sitemapUrls.has(publicUrl)) {
+    add(rel.startsWith('blog/') ? 'error' : 'warning', file, 'noindex-in-sitemap', 'URL halaman noindex sendiri tidak boleh tercantum di sitemap: ' + publicUrl);
   }
 }
 for (const url of sitemapUrls) {
@@ -237,6 +240,7 @@ for (const url of sitemapUrls) {
 const duplicateGroups = key => {
   const groups = new Map();
   for (const page of pages) {
+    if (/noindex/.test(page.robots)) continue;
     const value = normalize(page[key]).toLowerCase();
     if (value) groups.set(value, [...(groups.get(value) || []), page.file]);
   }
