@@ -11,9 +11,9 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 ## Struktur yang diterapkan
 
 1. Identitas Bali Trans, deskripsi singkat, dan tautan Tentang Kami.
-2. Navigasi **Jelajah**: Destinasi, Aktivitas & Pengalaman, Paket Wisata, dan Blog Bali Trans.
+2. Navigasi **Jelajah**: Destinasi, Aktivitas & Pengalaman, dan Blog Bali Trans.
 3. Navigasi **Layanan Pelanggan**: Bantuan, Kontak Kami, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi.
-4. Navigasi **Produk & Layanan**: One Day Tour, Paket Wisata Multi-Hari, Private Transport, dan Sewa Mobil Bali. Tiket atraksi hanya ditampilkan setelah katalog tiket/transaksi benar-benar aktif.
+4. Navigasi **Produk & Layanan**: One Day Tour, Paket Wisata Multi-Hari, Transportasi Privat, Transfer Bandara, Transfer Pelabuhan, dan Sewa Mobil Bali. Tiket Atraksi masuk kelompok ini setelah katalog tiket/transaksi benar-benar aktif; saat ini tidak ditautkan karena halaman tiket masih placeholder noindex.
 5. Area media sosial.
 6. Metode pembayaran.
 7. Baris hak cipta dan penutup.
