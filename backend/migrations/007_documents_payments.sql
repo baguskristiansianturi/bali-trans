@@ -57,17 +57,19 @@ FOR EACH ROW EXECUTE FUNCTION protect_issued_invoice_financial_fields();
 CREATE OR REPLACE FUNCTION protect_issued_invoice_lines()
 RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
-  target_invoice uuid;
   target_status text;
 BEGIN
-  IF TG_OP='DELETE' THEN
-    target_invoice := OLD.invoice_id;
-  ELSE
-    target_invoice := NEW.invoice_id;
+  IF TG_OP IN ('UPDATE','DELETE') THEN
+    SELECT status INTO target_status FROM invoices WHERE id=OLD.invoice_id;
+    IF target_status IS DISTINCT FROM 'draft' THEN
+      RAISE EXCEPTION 'invoice lines are immutable after issue' USING ERRCODE='55000';
+    END IF;
   END IF;
-  SELECT status INTO target_status FROM invoices WHERE id=target_invoice;
-  IF target_status IS DISTINCT FROM 'draft' THEN
-    RAISE EXCEPTION 'invoice lines are immutable after issue' USING ERRCODE='55000';
+  IF TG_OP IN ('INSERT','UPDATE') THEN
+    SELECT status INTO target_status FROM invoices WHERE id=NEW.invoice_id;
+    IF target_status IS DISTINCT FROM 'draft' THEN
+      RAISE EXCEPTION 'invoice lines are immutable after issue' USING ERRCODE='55000';
+    END IF;
   END IF;
   IF TG_OP='DELETE' THEN RETURN OLD; END IF;
   RETURN NEW;
