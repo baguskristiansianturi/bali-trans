@@ -36,3 +36,8 @@
 #bookingDetail ul{padding-left:18px;color:#506276;font-size:12px;line-height:1.8}
 #bookingDetail h3{font-size:14px;margin:18px 0 8px}
 @media(max-width:700px){.grid-two{grid-template-columns:1fr;gap:12px}.workspace-form .field-grid{grid-template-columns:1fr}.workspace-form .field-grid .wide{grid-column:auto}.workspace-table{font-size:11px}.workspace-table th,.workspace-table td{padding:10px 8px}.workspace-form input,.workspace-form select,.workspace-form textarea{font-size:16px;min-height:44px}}
+
+.price-breakdown{margin-top:12px;padding:14px;border:1px solid #dce5ed;border-radius:10px;background:#f8fafc;font-size:12px}
+.price-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:#51677b}
+.price-breakdown .price-total{border-top:1px solid #dce5ed;margin-top:5px;padding-top:10px;color:#12334d;font-size:14px}
+.price-breakdown small{display:block;color:#728398;margin-top:8px}
