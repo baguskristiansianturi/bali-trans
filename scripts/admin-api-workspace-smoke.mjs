@@ -47,7 +47,7 @@ try{
    if(path==='/api/v1/admin/fleet/models'&&method==='GET')return json(200,{items:models,total:models.length});
    if(path==='/api/v1/admin/fleet/models'&&method==='POST'){const b=req.postDataJSON();const item={id:'model-ci-1',make:b.make,model:b.model,variant:b.variant||'',passenger_capacity:b.passenger_capacity,status:b.status};models=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units'&&method==='GET')return json(200,{items:units,total:units.length});
-   if(path==='/api/v1/admin/fleet/units'&&method==='POST'){const b=req.postDataJSON();const item={id:'unit-ci-1',vehicle_model_id:b.vehicle_model_id,unit_code:b.unit_code,license_plate:b.license_plate||'',ownership_type:b.ownership_type,operational_status:b.operational_status,make:'Toyota',model:'Avanza'};units=[item];return json(201,item)}
+   if(path==='/api/v1/admin/fleet/units'&&method==='POST'){const b=req.postDataJSON();const item={id:'unit-ci-1',vehicle_model_id:b.vehicle_model_id,unit_code:b.unit_code,license_plate:b.license_plate||'',model_year:b.model_year,ownership_type:b.ownership_type,operational_status:b.operational_status,make:'Toyota',model:'Avanza'};units=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/status')return json(200,{id:'unit-ci-1',operational_status:req.postDataJSON().status});
    if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]});
    return json(404,{error:'Unmocked '+method+' '+path});
@@ -83,8 +83,9 @@ try{
   await page.locator('#fleetUnitForm [name=vehicle_model_id]').selectOption('model-ci-1');
   await page.locator('#fleetUnitForm [name=unit_code]').fill('CI-UNIT-001');
   await page.locator('#fleetUnitForm [name=license_plate]').fill('');
+  await page.locator('#fleetUnitForm [name=model_year]').fill('2022');
   await page.locator('#fleetUnitForm button[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'));
+  await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001')&&document.querySelector('#fleetUnitsList')?.textContent.includes('2022'));
   await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
