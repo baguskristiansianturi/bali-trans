@@ -56,3 +56,11 @@ A platform is production-qualified only when all mandatory tests have evidence, 
 ## Current conclusion
 
 Railway + Neon prove that the current Go API can run and connect to PostgreSQL in a transition environment. They do **not** yet prove production uptime, complete business-system capacity, durable media storage, worker/scheduler reliability, backup recovery, finance/payment readiness or acceptable production cost. Hostinger VPS remains a candidate target, not a tested or purchased environment.
+
+
+## Latest measured evidence — 25 December 2026
+
+- [x] Railway Go API deployment `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` for foundation schema: SUCCESS; health/readiness/public package HTTP verifiers passed.
+- [x] Railway Go API deployment `cfa1f543-ddb8-4086-a101-693afe956809` for first CRM customer API: SUCCESS; unauthenticated customer endpoint returns expected 401 (verifier `48890a61-2423-4436-9f65-11759be17d66`).
+- [x] Neon transition DB: migration ledger 4, 52 public tables; customers/vendors/invoices/payments remain empty. No customer data was added by deployment.
+- [!] These tests prove deployment and schema/API route behavior, not production SLA, CRM full CRUD through a live authenticated browser, worker/storage/backup, finance or payment processing.
