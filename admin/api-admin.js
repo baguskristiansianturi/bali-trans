@@ -138,9 +138,9 @@ const renderDirectory=async()=>{
   const data=await api('/admin/dashboard/structure');
   grid.innerHTML=(data.modules||[]).map(info=>{
    const view=workspaceByModule[info.key],label=moduleStatusLabel(info.status),caps=(info.capabilities||[]).slice(0,4).join(' · ');
-   return '<article class="section-card module-card"><div class="section-head"><div><p class="eyebrow">'+esc(info.group||'MODUL')+'</p><h2>'+esc(info.name)+'</h2></div><span class="status">'+esc(label)+'</span></div><p class="muted">'+esc(info.description)+'</p><small>'+esc(caps)+'</small>'+(view?'<button class="mini-button" data-view="'+view+'">Buka workspace →</button>':'')+'</article>';
+   return '<article class="section-card module-card"><div class="section-head"><div><p class="eyebrow">'+escapeHTML(info.group||'MODUL')+'</p><h2>'+escapeHTML(info.name)+'</h2></div><span class="status">'+escapeHTML(label)+'</span></div><p class="muted">'+escapeHTML(info.description)+'</p><small>'+escapeHTML(caps)+'</small>'+(view?'<button class="mini-button" data-view="'+view+'">Buka workspace →</button>':'')+'</article>';
   }).join('');
- }catch(e){grid.innerHTML='<div class="empty">Registry modul belum dapat dimuat: '+esc(e.message)+'</div>'}
+ }catch(e){grid.innerHTML='<div class="empty">Registry modul belum dapat dimuat: '+escapeHTML(e.message)+'</div>'}
 };
 const formatDashboardMoney=v=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(v||0));
 const loadDashboard=async()=>{
