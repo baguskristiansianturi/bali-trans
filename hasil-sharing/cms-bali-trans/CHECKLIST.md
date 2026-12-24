@@ -15,7 +15,7 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Buat capability register awal Railway/Neon/Hostinger; fakta terverifikasi, batas Free, dan hal yang belum diuji sudah dipisahkan. Pengujian kapasitas/produksi masih terbuka.
 - [ ] Audit struktur Go saat ini dan pecah package/domain secara bertahap tanpa mengubah perilaku endpoint CMS yang sudah live.
 - [ ] Tambahkan config validation, structured logging, request ID, graceful shutdown, shared error envelope, bounded pagination, dan version/concurrency contract.
-- [ ] Tetapkan OpenAPI sebagai kontrak API; CI harus memvalidasi spesifikasi dan implementasi.
+- [~] OpenAPI baseline tersedia dan YAML syntax sudah divalidasi CI (PR #59, run `51641409350` PASS); cakupan endpoint dan semantic contract-vs-handler tests masih perlu dilengkapi per domain.
 - [x] Uji clean-install, upgrade schema lama, migration lock, dan idempotence untuk migration 001–004 melalui PostgreSQL CI; backup/export dan rollback/cutover masih terbuka.
 
 ### B1 — Data inti perusahaan dan operasional
@@ -401,3 +401,5 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Railway verifier `48890a61-2423-4436-9f65-11759be17d66` VERIFIED: unauthenticated GET `/api/v1/admin/customers` returns 401 in 348ms, proving route exists and is protected.
 - [x] OpenAPI baseline added at `backend/openapi.yaml`; YAML syntax validation in CI remains to be added.
 - [ ] Complete CRM domain (consents, leads, follow-up, conversation history, merge/dedupe), then product/catalogue and pricing APIs. Do not start frontend implementation yet.
+
+- [x] OpenAPI YAML syntax validation ditambahkan ke backend CI melalui PR #59 (`3c1738a5d10f65a1e2758112b6a42d8d44d909d9`); PR CI `51641409350` PASS. Semantic conformance dan cakupan seluruh domain masih terbuka.
