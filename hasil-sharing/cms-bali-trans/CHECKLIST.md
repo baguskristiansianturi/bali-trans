@@ -415,4 +415,16 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Normalisasi `one_day_tour`, harga exact decimal, itinerary, FAQ dan SEO; draft tetap draft dan `noindex,nofollow`; source JSON tidak dihapus/diubah.
 - [x] Deploy Railway `49affa31-23f6-47dd-901c-cd3261ff3d5b` SUCCESS; `/readyz` 200 and existing public package API 200 verifiers passed.
 - [x] Live Neon verification: Bedugul canonical product linked, 2 exact draft rates, 1 itinerary day/5 stops, 6 FAQs, SEO noindex; original legacy row retained.
-- [ ] Build canonical catalogue CRUD + pricing API, synchronize legacy writes safely or retire old write interface, then add media storage contract before frontend.
+- [x] First canonical catalogue CRUD + draft pricing API deployed (PR #61; CI PASS; Railway route auth verifier 401; readiness 200).
+- [ ] Complete publish/unpublish and rate activation lifecycle; synchronize legacy writes safely or retire old write interface; public canonical read API; media storage contract before frontend.
+
+
+## Canonical catalogue API — 25 Desember 2026
+
+- [x] PR #61 merged: `436e9829dd7b3d7de0827f82af83102c34a1d09e`.
+- [x] PR CI `51648035220` PASS; main backend CI `51648237295` PASS: PostgreSQL integration lifecycle, Go race, vet, API build, Docker image.
+- [x] Railway deployment `a400416b-ba74-4489-a42e-0ef94fdda74d` SUCCESS.
+- [x] Verifier `2cd2083f-c48b-43fe-9005-b800b40bf295` VERIFIED: GET `/api/v1/admin/catalog/products` returns expected 401 unauthenticated; verifier `09652967-4e21-4fbc-982b-c6037fd10ef8` VERIFIED: `/readyz` 200.
+- [x] Implemented admin product list/search/detail/create/update; normalized itinerary/FAQ/SEO in same transaction; exact decimal draft price create/update/archive; audit events.
+- [x] CI verifies product lifecycle, normalized child rows, exact rate amounts, archived status and five audit events. Live Neon checked: no CI fixture/test product persisted; only Bedugul canonical record remains.
+- [ ] Still not implemented: canonical publish/activation, public catalogue API, media uploads, legacy write synchronization/cutover, fine-grained roles, frontend integration.
