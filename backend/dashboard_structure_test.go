@@ -23,6 +23,16 @@ func TestDashboardStructureContract(t *testing.T) {
 	if len(got.Modules) != 15 {
 		t.Fatalf("got %d modules, want 15", len(got.Modules))
 	}
+	var reservations *dashboardModule
+	for i := range got.Modules { if got.Modules[i].Key == "reservations_commerce" { reservations = &got.Modules[i]; break } }
+	if reservations == nil || reservations.Status != "partial" {
+		t.Fatalf("reservation module must report partial implementation, got %#v", reservations)
+	}
+	for _, endpoint := range []string{"GET /api/v1/admin/bookings","POST /api/v1/admin/bookings","GET /api/v1/admin/bookings/{id}","POST /api/v1/admin/bookings/{id}/status"} {
+		found := false
+		for _, actual := range reservations.Endpoints { if actual == endpoint { found = true } }
+		if !found { t.Errorf("reservation endpoint %q missing from dashboard registry", endpoint) }
+	}
 	seen := map[string]bool{}
 	valid := map[string]bool{"planned":true,"schema_only":true,"partial":true}
 	for _, module := range got.Modules {
