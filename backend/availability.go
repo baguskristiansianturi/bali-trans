@@ -11,6 +11,7 @@ import (
  "github.com/jackc/pgx/v5"
 )
 
+func valueOrEmpty(v *string)string{if v==nil{return ""};return *v}
 type availableFleetUnit struct { ID string `json:"id"`; UnitCode string `json:"unit_code"`; LicensePlate string `json:"license_plate"`; Capacity int `json:"passenger_capacity"`; OwnershipType string `json:"ownership_type"` }
 type availabilityModelOption struct { ModelID string `json:"model_id"`; ModelName string `json:"model_name"`; MinimumUnits int `json:"minimum_units"`; AvailableUnits []availableFleetUnit `json:"available_units"`; PartnerUnits []availableFleetUnit `json:"partner_units"`; Status string `json:"status"` }
 func (a *app) adminAvailability(w http.ResponseWriter,r *http.Request){
@@ -23,10 +24,10 @@ func (a *app) adminAvailability(w http.ResponseWriter,r *http.Request){
  rows,err:=a.db.Query(r.Context(),`SELECT m.id::text,m.make,m.model,COALESCE(c.minimum_units,1),u.id::text,u.unit_code,COALESCE(u.license_plate,''),COALESCE(m.passenger_capacity,0),u.ownership_type FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' LEFT JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND a.period && tstzrange($2,$3,'[)') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW())) WHERE c.product_id=$1 ORDER BY c.is_default DESC,m.make,m.model,u.unit_code`,productID,start,end)
  if err!=nil{writeError(w,500,"gagal memeriksa ketersediaan armada");return};defer rows.Close()
  options:=[]availabilityModelOption{};index:=map[string]int{}
- for rows.Next(){var modelID,make,model string;var minimum int;var unitID,unitCode,plate,ownership string;var capacity int
+ for rows.Next(){var modelID,make,model string;var minimum int;var unitID,unitCode,plate,ownership *string;var capacity int
   if err:=rows.Scan(&modelID,&make,&model,&minimum,&unitID,&unitCode,&plate,&capacity,&ownership);err!=nil{writeError(w,500,"gagal membaca opsi armada");return}
   pos,ok:=index[modelID];if !ok{pos=len(options);index[modelID]=pos;options=append(options,availabilityModelOption{ModelID:modelID,ModelName:strings.TrimSpace(make+" "+model),MinimumUnits:minimum,AvailableUnits:[]availableFleetUnit{},PartnerUnits:[]availableFleetUnit{},Status:"unavailable"})}
-  if unitID!=""{unit:=availableFleetUnit{ID:unitID,UnitCode:unitCode,LicensePlate:plate,Capacity:capacity,OwnershipType:ownership};if ownership=="owned"{options[pos].AvailableUnits=append(options[pos].AvailableUnits,unit)}else{options[pos].PartnerUnits=append(options[pos].PartnerUnits,unit)}}
+  if unitID!=nil{unit:=availableFleetUnit{ID:*unitID,UnitCode:valueOrEmpty(unitCode),LicensePlate:valueOrEmpty(plate),Capacity:capacity,OwnershipType:valueOrEmpty(ownership)};if unit.OwnershipType=="owned"{options[pos].AvailableUnits=append(options[pos].AvailableUnits,unit)}else{options[pos].PartnerUnits=append(options[pos].PartnerUnits,unit)}}
  }
  if rows.Err()!=nil{writeError(w,500,"gagal membaca opsi armada");return}
  if len(options)==0{writeJSON(w,200,map[string]any{"product_id":productID,"product_name":productName,"status":"not_configured","inventory_required":true,"options":options});return}
