@@ -149,3 +149,9 @@ Implementasi awal berada di folder `admin/`:
 Foto pada tahap ini hanya berupa URL gambar publik. Upload file dari galeri dan penyimpanan permanen akan dibuat pada Media Library backend Go sesuai `MEDIA-LIBRARY-CONTRACT.md`.
 
 Rincian implementasi, uji, dan status deploy dicatat pada `CHECKLIST.md`. Dashboard ini adalah prototipe UI/workflow, bukan CMS produksi dan tidak menggantikan keputusan arsitektur Go + PostgreSQL + Hostinger.
+
+## 12. Paket contoh awal untuk latihan editor
+
+Admin Workspace memuat Bedugul Tour Bali sebagai fixture pertama secara otomatis jika record tersebut belum ada pada localStorage browser. Data fixture mengikuti halaman master `bedugul-tour.html`, termasuk dua opsi harga (Reguler Rp700.000/mobil dan All Inclusive Rp490.000/orang), isi/tidak termasuk per opsi, itinerary dengan waktu perkiraan, fasilitas, FAQ, foto + alt, dan SEO.
+
+Fixture tidak menimpa data Bedugul yang telah diedit dan tidak menghapus draft lain. Pada browser yang telah memiliki draft lama, Bedugul akan ditambahkan satu kali. Pengguna dapat membuka Paket wisata → Edit untuk mencoba alur perubahan. Ini tetap data latihan di localStorage, bukan database bersama; pengujian pertama kali yang benar-benar bersih memerlukan browser/site storage yang belum pernah dipakai.
