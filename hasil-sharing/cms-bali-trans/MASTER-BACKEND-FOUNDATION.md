@@ -186,7 +186,7 @@ Do not call the foundation complete until:
 - The authenticated `GET /api/v1/admin/dashboard/structure` endpoint is the canonical backend registry for the 15 company workspaces defined in the architecture.
 - Each workspace exposes a stable key, display name, grouping, responsibility, capabilities and implementation status (`partial`, `schema_only`, or `planned`).
 - This registry is descriptive contract data; it does not implement the underlying domain services, dashboard frontend, staff RBAC or approval workflows.
-- PR #62 CI run `51650884881` passed and the change was merged as `92471fdf2f5440ee450538eae60632432c624983`; Railway deployment and live endpoint verification are pending.
+- PR #62 CI run `51650884881` passed and the change was merged as `92471fdf2f5440ee450538eae60632432c624983`; Railway deployment `f58dc28f-958d-4cd2-8512-2f0273744a91` is SUCCESS; unauthenticated route protection and readiness are VERIFIED. The module registry is deployed, while underlying schema-only/planned domains remain incomplete.
 
 Existing repository already includes:
 - Go API, PostgreSQL migrations 001–003, login/session, package CRUD/publish/unpublish and public published-package reads;

@@ -77,3 +77,12 @@ Railway + Neon prove that the current Go API can run and connect to PostgreSQL i
 - [x] CI `51648035220` and `51648237295` PASS including canonical product/rate lifecycle PostgreSQL integration tests, Go race, vet, build and Docker.
 - [x] Live Neon remains clean: 1 canonical Bedugul product, 2 draft rates, 1 itinerary day/5 items, 6 FAQs; no test product, customer, vendor, booking, invoice or payment records.
 - [!] These checks prove backend route protection, startup readiness, CI CRUD lifecycle and DB state—not authenticated browser workflows, public canonical publishing, media storage, production SLA or backup restore.
+
+
+## Dashboard structure registry — measured deployment evidence (26 December 2026)
+
+- [x] PR #62 backend CI run `51650884881` SUCCESS: PostgreSQL integration tests, Go race, vet, API build, OpenAPI YAML, admin JavaScript syntax and Docker build.
+- [x] Railway deployment `f58dc28f-958d-4cd2-8512-2f0273744a91` SUCCESS for commit `653cc9778c83d07fbeacdbc8c24b058637a58651`.
+- [x] Verifier `baec8f10-8b21-46fb-8ce5-9213ff967119` VERIFIED: unauthenticated dashboard structure endpoint returns 401, as required.
+- [x] Verifier `d936e2e5-0635-4cb0-8b42-c3afe050f5ad` VERIFIED: API readiness returns 200.
+- [!] These checks prove route protection and service readiness. The registry's full 15-module response is covered by backend unit tests; no authenticated browser inspection was performed. Domain services for schema-only/planned modules remain pending.

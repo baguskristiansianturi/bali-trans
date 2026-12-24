@@ -769,3 +769,14 @@ Status verifikasi:
 - CI terakhir pada head PR `4be31a2c8a29a5cdcfffc859f9c958cf00bbc1a4`: run `51650884881` SUCCESS.
 - Merge mencakup backend registry, route auth, OpenAPI, unit test dan update dokumen acuan.
 - Railway deployment serta live endpoint check belum dilakukan pada saat catatan ini dibuat.
+
+
+### Deployment dan verifikasi live — dashboard structure registry
+
+- Merge commit aplikasi/docs: `653cc9778c83d07fbeacdbc8c24b058637a58651` (PR #62 source merged at `92471fdf2f5440ee450538eae60632432c624983`).
+- Railway deployment `f58dc28f-958d-4cd2-8512-2f0273744a91`: SUCCESS, service `bali-trans-api`, environment `production`, Singapore.
+- Verifier `baec8f10-8b21-46fb-8ce5-9213ff967119`: VERIFIED, unauthenticated `GET /api/v1/admin/dashboard/structure` → HTTP 401 (expected; admin session required), 346 ms.
+- Verifier `d936e2e5-0635-4cb0-8b42-c3afe050f5ad`: VERIFIED, `GET /readyz` → HTTP 200, 339 ms.
+- CI PR #62 final run `51650884881`: SUCCESS, including PostgreSQL integration, Go race, vet, API build, OpenAPI YAML, JavaScript syntax and Docker image.
+- Registry implementation and API are deployed. The 15 workspaces are not all operational: status metadata explicitly distinguishes partial APIs, schema-only domains and planned reporting/command-center services. Authenticated payload inspection remains covered by CI handler tests; no admin credential was used for the live HTTP check.
+- No frontend changes, no synthetic business records and no paid platform resources were created.

@@ -289,4 +289,4 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - PR #62 menambahkan registry backend untuk 15 workspace perusahaan dan endpoint admin terautentikasi `GET /api/v1/admin/dashboard/structure`.
 - Status setiap modul dibedakan menjadi `partial`, `schema_only`, atau `planned`; database schema tidak dianggap sebagai fitur operasional.
 - Backend CI PR #62 run `51650577220` PASS: PostgreSQL integration tests, Go race, vet, API build, OpenAPI YAML, JavaScript syntax, dan Docker image.
-- PR #62 telah digabung ke `main` melalui merge commit `92471fdf2f5440ee450538eae60632432c624983`. Deployment Railway dan verifikasi endpoint live masih menunggu. Tidak ada perubahan frontend.
+- PR #62 telah digabung ke `main` melalui merge commit `92471fdf2f5440ee450538eae60632432c624983`. Railway deployment `f58dc28f-958d-4cd2-8512-2f0273744a91` SUCCESS pada commit `653cc9778c83d07fbeacdbc8c24b058637a58651`. Verifier `baec8f10-8b21-46fb-8ce5-9213ff967119` memastikan endpoint registry menolak akses tanpa sesi (401); verifier `d936e2e5-0635-4cb0-8b42-c3afe050f5ad` memastikan `/readyz` 200. Tidak ada perubahan frontend.
