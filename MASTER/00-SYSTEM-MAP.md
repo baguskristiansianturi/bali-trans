@@ -162,3 +162,12 @@ Status implementasi tautan diperiksa pada assets/js/global-shell.js. Setiap peru
 ## 10. Audit route lengkap
 
 Matriks keputusan seluruh 70 berkas HTML dan route SPA/query disimpan di MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md. Dokumen tersebut menjadi acuan KEEP, REDIRECT, NOINDEX, dan REVIEW. Perbarui matriks setiap kali route, canonical, sitemap, alias, atau status publik berubah. Jangan menghapus route sebelum pemeriksaan inbound link dan redirect selesai.
+
+## 11. Kebijakan tautan keluar
+
+- Navigasi publik, kartu destinasi/aktivitas/produk, rekomendasi artikel, dan komponen informasi harus tetap berada di domain Bali Trans.
+- Jangan mengarahkan pengunjung ke website operator, OTA, kompetitor, sumber foto, peta, atau situs referensi pihak lain melalui tautan navigasi.
+- CTA pemesanan dan berbagi melalui WhatsApp tetap diperbolehkan karena merupakan kanal komunikasi pelanggan, bukan tautan ke katalog/halaman website pihak lain.
+- Sumber gambar, kredit fotografer, dan jenis lisensi boleh ditampilkan sebagai teks; jangan menjadikannya tautan keluar.
+- Gambar, font, dan resource teknis eksternal bukan tautan navigasi; jangan mengubah atau menghapusnya hanya karena berasal dari CDN/sumber gambar, kecuali ada keputusan terpisah untuk self-host.
+- Semua tautan dinamis harus divalidasi agar hanya menerima path internal. Aturan ini ditegakkan melalui scripts/no-external-links.mjs pada workflow validasi.
