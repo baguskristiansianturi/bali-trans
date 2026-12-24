@@ -7,8 +7,10 @@
 - Folder sharing: `hasil-sharing/cms-bali-trans/`
 - Status snapshot: 24 Desember 2026
 - Baseline audit kode sebelum hardening JSON: `38b8b5d4c276079a998f905c4f90b85012b36fa8`
-- Keputusan hosting: Hostinger VPS ketika siap; VPS belum dimiliki atau diprovisikan.
-- Backend: Go 1.23; database: PostgreSQL; **tidak menggunakan Supabase**.
+- Keputusan hosting produksi: Hostinger VPS ketika dana tersedia; VPS belum dimiliki atau diprovisikan.
+- Fase transisi sebelum VPS: backend Go dijalankan di Render Free dan PostgreSQL ditempatkan pada layanan eksternal gratis yang dapat dikelola melalui konektor yang tersedia. Penyedia database final belum dipilih sampai akses pengelolaan, batas gratis, retensi, backup, dan ekspor/migrasinya diverifikasi.
+- Backend: Go 1.23; database: PostgreSQL; **tidak menggunakan Supabase kecuali ada keputusan baru dari Mas Bagus**.
+- Target waktu pembelian hosting: diharapkan sekitar satu bulan jika dana tersedia; ini perkiraan/harapan, bukan tenggat atau janji.
 
 ## 1. Tujuan
 
@@ -20,10 +22,10 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 1. Pertahankan website Bali Trans dan URL publik yang sudah ada. Jangan melakukan redesign atau refactor frontend yang tidak diminta.
 2. **Bedugul Bali Tour adalah master template** keluarga Bali One Day Tour. Gunakan kembali desain dan komponen yang sudah disetujui.
-3. Backend memakai Go; database PostgreSQL; hosting produksi direncanakan Hostinger VPS. Jangan pindah ke Supabase.
+3. Backend memakai Go dan database PostgreSQL. Fase transisi boleh memakai Render Free untuk Go + layanan PostgreSQL eksternal gratis yang sudah diverifikasi dapat dikelola langsung melalui konektor. Hosting produksi tetap direncanakan Hostinger VPS setelah dana tersedia. Jangan mengunci penyedia database transisi sebelum verifikasi batas gratis, retensi, backup, akses operasional, dan jalur migrasi.
 4. Dashboard harus mobile-first dan nyaman dari HP.
 5. Konten dipisahkan dari markup, CSS, dan template. Editor mengubah data; template/layout dikendalikan kode.
-6. Jangan membuat data operasional bergantung pada localStorage, disk sementara, atau database gratis yang bisa kedaluwarsa.
+6. Jangan membuat data bisnis produksi bergantung pada localStorage atau disk sementara. Database gratis hanya boleh dipakai sebagai lingkungan transisi/pengembangan dengan data uji atau konten non-kritis, backup/ekspor teratur, dan rencana migrasi yang diuji; jangan menganggapnya sebagai penyimpanan produksi permanen.
 7. Jangan membuat atau mengaktifkan resource berbayar tanpa persetujuan eksplisit.
 8. Jangan mengklaim backend/CMS live hanya karena CI atau GitHub Pages deployment sukses.
 9. Harga seed Bedugul adalah fixture draft, bukan harga komersial terverifikasi.
@@ -45,7 +47,7 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 ### Belum tersedia / belum boleh dianggap selesai
 
-- Belum ada VPS/server Go atau PostgreSQL produksi yang aktif.
+- Belum ada VPS/server Go atau PostgreSQL produksi yang aktif. Render Free + PostgreSQL gratis eksternal adalah keputusan fase transisi yang belum diprovisikan.
 - Belum ada akun admin produksi, domain/HTTPS, reverse proxy, firewall, atau secret production.
 - Belum ada backup PostgreSQL off-server terjadwal dan restore drill yang terbukti.
 - CRUD API/dashboard untuk master model/unit armada, availability, booking, harga, promo, dan homepage offers belum tersedia.
@@ -93,5 +95,5 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 ## 6. Batas pekerjaan sebelum VPS tersedia
 
-Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scripts, dan simulasi migrasi dapat dilanjutkan. Jangan menyimpan konten bisnis nyata di database sementara yang tidak memiliki jaminan retensi. Aktivasi produksi, pengujian lintas perangkat terhadap database permanen, dan cutover menunggu VPS serta persetujuan biaya.
+Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scripts, dan simulasi migrasi dapat dilanjutkan. Backend Go boleh diaktifkan lebih dahulu di Render Free agar CMS dapat dijalankan dan diuji dari percakapan ini. PostgreSQL transisi harus berasal dari layanan gratis yang konektornya benar-benar dapat saya operasikan; verifikasi dulu kuota, masa retensi, kebijakan pause/sleep, backup, ekspor, dan pemulihan sebelum dipilih. Gunakan data uji/non-kritis, bukan data pelanggan atau transaksi produksi. Siapkan dump PostgreSQL standar dan uji restore agar pemindahan ke Hostinger VPS tidak mengubah aplikasi atau desain master. Ketika dana hosting tersedia (diharapkan sekitar satu bulan, tanpa tenggat pasti), provision VPS setelah persetujuan biaya, migrasikan database dan backend, uji hasilnya, lalu cutover hanya setelah Mas Bagus menyetujui.
 
