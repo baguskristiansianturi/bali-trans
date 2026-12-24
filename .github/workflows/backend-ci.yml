@@ -50,7 +50,8 @@ jobs:
         run: node --check ../admin/api-admin.js && node --check ../admin/admin.js
 
       - name: Validate OpenAPI YAML syntax
-        run: ruby -e 'require "yaml"; YAML.load_file("openapi.yaml", aliases: true)'
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file("openapi.yaml", aliases: true)'
 
       - name: Resolve Go dependencies
         run: go mod tidy
