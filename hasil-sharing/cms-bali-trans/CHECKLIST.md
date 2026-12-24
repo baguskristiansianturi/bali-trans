@@ -102,7 +102,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ### Bali Activity catalogue
 - [x] Build responsive `/bali-activity/` catalogue using page-scoped CSS/JS and the existing Global Shell.
 - [x] Add hero search, eight category shortcuts, popular activity cards, promotional banner, category tiles, area discovery, and SEO introduction.
-- [ ] Verify external photo URLs, mobile/desktop visual match, keyboard/search behavior, and no horizontal overflow in browser.
+- [x] Automated Playwright smoke passed at 360px, 390px, and 1440px: shared shell, all catalogue sections, search/category filtering, mobile stacked cards, and no horizontal overflow.\n- [ ] Verify external photo URL reliability and complete physical Android/Vivo visual approval.
 - [ ] Replace editorial sample cards with verified activity/product data when catalogue inventory and commercial details are approved.
 
 
