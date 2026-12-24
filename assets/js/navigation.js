@@ -94,8 +94,9 @@
                     container.innerHTML = renderServiceInfoView(params);
                     break;
                 case 'packages':
-                    container.innerHTML = renderPackagesCatalogView();
-                    break;
+                    // Legacy generic tour catalogue now forwards to the dedicated One Day Tour hub.
+                    window.location.href = 'full-day-tour-bali.html';
+                    return;
                 case 'package-3-hari-2-malam':
                     container.innerHTML = renderThreeDayPackageView();
                     break;
