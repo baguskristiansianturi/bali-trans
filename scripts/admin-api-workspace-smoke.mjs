@@ -31,7 +31,7 @@ try{
    if(path==='/api/v1/admin/catalog/categories'&&method==='GET')return json(200,{items:[{id:'category-activity',parent_id:'',name:'Activity',slug:'activity',status:'active'},{id:'category-watersport',parent_id:'category-activity',name:'Watersport',slug:'watersport',status:'active'}],total:2});
    if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'},...(catalogCreated?[{id:'catalog-new-ci',product_type:'activity',name:'CI Banana Boat',slug:'ci-banana-boat',status:'published'}]:[])],total:catalogCreated?2:1,limit:100,offset:0});
    if(path==='/api/v1/admin/catalog/products'&&method==='POST'){catalogCreated=true;return json(201,{product:{id:'catalog-new-ci',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}})}
-   if((path==='/api/v1/admin/catalog/products/product-ci-1'||path==='/api/v1/admin/catalog/products/catalog-new-ci')&&method==='GET'){const isNew=path.endsWith('catalog-new-ci');return json(200,{product:{id:isNew?'catalog-new-ci':'product-ci-1',name:isNew?'CI Banana Boat':'CI Bedugul Tour',slug:isNew?'ci-banana-boat':'ci-bedugul-tour',status:isNew?'published':'published',product_type:isNew?'activity':'one_day_tour'},rates:[{id:isNew?'rate-new-ci':'rate-ci-1',label:'Harga reguler',amount:isNew?'100000.00':'125000.00',cost_amount:isNew?'80000.00':'90000.00',compare_at_amount:isNew?'120000.00':'150000.00',currency:'IDR',rate_unit:'per_person'}],categories:isNew?[{id:'category-watersport',name:'Watersport',slug:'watersport'}]:[]})}
+   if((path==='/api/v1/admin/catalog/products/product-ci-1'||path==='/api/v1/admin/catalog/products/catalog-new-ci')&&method==='GET'){const isNew=path.endsWith('catalog-new-ci');return json(200,{product:{id:isNew?'catalog-new-ci':'product-ci-1',name:isNew?'CI Banana Boat':'CI Bedugul Tour',slug:isNew?'ci-banana-boat':'ci-bedugul-tour',status:isNew?'published':'published',product_type:isNew?'activity':'one_day_tour'},rates:[{id:isNew?'rate-new-ci':'rate-ci-1',label:'Harga reguler',amount:isNew?'100000.00':'125000.00',cost_amount:isNew?'80000.00':'90000.00',operational_cost_amount:isNew?'5000.00':'0.00',compare_at_amount:isNew?'120000.00':'150000.00',currency:'IDR',rate_unit:'per_person'}],categories:isNew?[{id:'category-watersport',name:'Watersport',slug:'watersport'}]:[]})}
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&method==='POST')return json(201,{id:'rate-new-ci',amount:'100000.00',cost_amount:'80000.00',compare_at_amount:'120000.00',status:'draft'});
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'&&method==='POST')return json(200,{id:'catalog-new-ci',status:'published'});
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
@@ -84,23 +84,7 @@ try{
   await page.locator('#fleetUnitForm [name=license_plate]').fill('');
   await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'));
-  await openView('catalog');
-  await page.locator('#catalogProductForm').waitFor();
-  await page.locator('#catalogType').selectOption('activity');
-  await page.locator('#catalogCategory').selectOption('category-watersport');
-  await page.locator('#catalogName').fill('CI Banana Boat');
-  await page.locator('#catalogSlug').fill('ci-banana-boat');
-  await page.locator('#catalogProductForm [name=cost_amount]').fill('80000');
-  await page.locator('#catalogProductForm [name=operational_cost_amount]').fill('5000');
-  await page.locator('#catalogProductForm [name=amount]').fill('100000');
-  await page.locator('#catalogProductForm [name=compare_at_amount]').fill('120000');
-  await page.locator('#catalogProductForm button[data-publish="true"]').click();
-  await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
-  const catalogRequest=requests.find(x=>x.path==='/api/v1/admin/catalog/products'&&x.method==='POST');
-  const rateRequest=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&x.method==='POST');
-  if(!catalogRequest||!rateRequest||!JSON.parse(rateRequest.body).operational_cost_amount)throw new Error('Catalogue cost/rate fields were not submitted');
-
-  await page.locator('.side-link[data-view="bookings"]').click();
+  await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
   await page.locator('#bookingStatusApply').click();
@@ -115,7 +99,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('CI-UNIT-001'));
   await page.locator('[data-release-allocation]').click();
   await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('released'));
-  await page.locator('.side-link[data-view="pricing"]').click();
+  await openView('pricing');
   await page.waitForFunction(()=>document.querySelector('#promotionProduct')?.options.length>1);
   await page.locator('#promotionForm [name=name]').fill('CI Campaign');
   await page.locator('#promotionForm [name=code]').fill('CI10');
@@ -128,7 +112,7 @@ try{
   await page.locator('#promotionProduct').selectOption('product-ci-1');
   await page.locator('#promotionForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#promotionList')?.textContent.includes('CI10'));
-  await page.locator('.side-link[data-view="catalog"]').click();
+  await openView('catalog');
   await page.waitForFunction(()=>document.querySelector('#catalogCategory')?.options.length>1);
   await page.locator('#catalogProductForm [name=category_id]').selectOption('category-watersport');
   await page.locator('#catalogProductForm [name=name]').fill('CI Banana Boat');
@@ -136,11 +120,14 @@ try{
   await page.locator('#catalogProductForm [name=summary]').fill('CI watersport product');
   await page.locator('#catalogProductForm [name=description]').fill('CI description');
   await page.locator('#catalogProductForm [name=cost_amount]').fill('80000');
+  await page.locator('#catalogProductForm [name=operational_cost_amount]').fill('5000');
   await page.locator('#catalogProductForm [name=amount]').fill('100000');
   await page.locator('#catalogProductForm [name=compare_at_amount]').fill('120000');
   await page.locator('#catalogProductForm button[data-publish="true"]').click();
   await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
-  await page.locator('.side-link[data-view="finance"]').click();
+  const rateRequest=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&x.method==='POST');
+  if(!rateRequest||JSON.parse(rateRequest.body).cost_amount!=='80000'||JSON.parse(rateRequest.body).operational_cost_amount!=='5000'||JSON.parse(rateRequest.body).compare_at_amount!=='120000')throw new Error('Catalogue economics were not submitted correctly');
+  await openView('finance');
   await page.waitForFunction(()=>document.querySelector('#invoiceBooking')?.options.length>1);
   await page.locator('#invoiceBooking').selectOption('booking-ci-1');
   await page.locator('#invoiceCreateForm [name=document_type]').selectOption('commercial_invoice');
