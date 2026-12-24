@@ -13,3 +13,26 @@
 .api-login-card input{display:block;width:100%;margin-top:7px;min-height:46px;padding:11px 12px;border:1px solid #dce3eb;border-radius:9px;font:inherit}
 .api-login-card .button{width:100%;margin-top:20px;min-height:46px}
 .api-login-error{min-height:18px;margin:10px 0 0;color:#b42318;font-size:13px}
+
+
+/* Operational dashboard workspaces */
+.grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.workspace-form{display:grid;gap:13px}
+.workspace-form label{display:block;font-size:12px;font-weight:600;color:#30465a}
+.workspace-form input,.workspace-form select,.workspace-form textarea{display:block;width:100%;margin-top:6px;min-height:42px;padding:10px 11px;border:1px solid #dce3eb;border-radius:8px;background:#fff;color:#173650;font:inherit;font-size:12px;max-width:100%}
+.workspace-table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
+.workspace-table th,.workspace-table td{padding:12px 10px;text-align:left;border-bottom:1px solid #e9edf2;vertical-align:middle}
+.workspace-table th{color:#6a7b8d;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#f8fafc}
+.workspace-table td b,.workspace-table td small{display:block}
+.workspace-table td small{margin-top:4px;color:#758497;font-size:10px}
+.table-wrap{width:100%;overflow-x:auto}
+.workspace-form .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.workspace-form .field-grid .wide{grid-column:1/-1}
+.workspace-form .muted{font-size:11px;line-height:1.55}
+#view-bookings .toolbar{margin:14px 0}
+#view-bookings .section-card,#view-fleet .section-card{margin-bottom:16px}
+#view-bookings .status,#view-fleet .status{white-space:nowrap}
+#view-bookings .workspace-table select,#view-fleet .workspace-table select{max-width:145px;padding:7px;border:1px solid #dce3eb;border-radius:7px;font-size:11px}
+#bookingDetail ul{padding-left:18px;color:#506276;font-size:12px;line-height:1.8}
+#bookingDetail h3{font-size:14px;margin:18px 0 8px}
+@media(max-width:700px){.grid-two{grid-template-columns:1fr;gap:12px}.workspace-form .field-grid{grid-template-columns:1fr}.workspace-form .field-grid .wide{grid-column:auto}.workspace-table{font-size:11px}.workspace-table th,.workspace-table td{padding:10px 8px}.workspace-form input,.workspace-form select,.workspace-form textarea{font-size:16px;min-height:44px}}
