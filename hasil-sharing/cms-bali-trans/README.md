@@ -217,3 +217,13 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Strategi pengerjaan: satu produk One Day Tour dibangun end-to-end dan diuji dari admin sampai halaman pelanggan, termasuk harga/promo, API, frontend mobile/desktop, pemesanan dan persistensi. Setelah lulus, baru perluas ke produk lain.
 - Railway Free tetap lingkungan eksperimen/transisi tanpa upgrade atau pembayaran otomatis. Ukur sleep/cold start, kredit, stabilitas dan deploy; jangan tempatkan transaksi/data kritis sebelum backup/restore dan hosting produksi aman.
 - Rincian lengkap ada di `COMMERCE-INVENTORY-ARCHITECTURE.md` bagian 12–16 dan checklist aktif.
+
+## Update 25 Desember 2026 — aksi publikasi CMS
+
+- CMS API mode kini menampilkan aksi **Publikasikan** untuk paket draft/review dan **Tarik publikasi** untuk paket published, dengan filter status Draft, Review, Published, dan Archived.
+- Aksi memakai endpoint admin Go yang sudah ada (`/publish` dan `/unpublish`), sehingga validasi konten, transaksi, dan audit event tetap dijalankan backend. Tidak ada perubahan status lokal/browser-only.
+- Commit UI: `0d14252091aae8b5a13344dcec3a4635a2c41277`; filter status: `d15e922f68c9733832560a9c795e7f46d141a2d9`; rebuild Docker image: `2bafba6dd5ec934819928486e2452ec2ee8d613b`.
+- Backend CI run `51636809975` lulus termasuk syntax JS, Go tests/race, vet, build, dan Docker image build. SEO Monitor run `51636809953` sukses; GitHub Pages deploy run `51636809948` sukses.
+- Source structure/browser run `51636809979` gagal pada tes responsif Bali Activity viewport 320px; shared shell/footer dan Admin Workspace edit/persistence lulus sebelum step tersebut. Ini tidak membuktikan alur publikasi UI.
+- Deployment Railway `269095c3-3962-4cb6-91e0-ebca30282ffb` sedang BUILDING saat catatan ini dibuat. Jangan klaim UI server sudah live sampai deployment SUCCESS dan halaman admin/API diverifikasi ulang.
+- Belum selesai: browser end-to-end publish/unpublish pada Railway, publikasi produk One Day Tour dari admin sampai halaman publik, kalkulasi promo backend, checkout/order, Media Library, dan backup/restore. Perubahan ini adalah satu langkah pada vertical slice, bukan penyelesaian seluruh CMS.
