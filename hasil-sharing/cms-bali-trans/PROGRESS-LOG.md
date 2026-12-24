@@ -730,3 +730,15 @@ Status verifikasi:
 - Railway verifier `0060e1a9-cbb3-4a2b-9037-cc28eafe4b3e` VERIFIED: GET `/readyz` 200 in 354ms. Verifier `7189f2cf-926d-4953-84a2-c3f00fcd1701` VERIFIED: GET `/api/v1/packages` 200 in 275ms.
 - Live Neon verification: 4 migration rows, 52 public tables; 1 legacy Bedugul draft linked to 1 canonical `one_day_tour`; 2 draft rates exactly IDR 700000/per_vehicle and IDR 490000/per_person; 1 itinerary day/5 items; 6 FAQs; SEO `noindex,nofollow`. Customers/vendors/bookings/invoices/payments remain 0.
 - No frontend changes. The canonical catalogue has not yet been exposed to frontend; legacy writes are not yet dual-written. Next: canonical catalogue/pricing APIs and safe compatibility write cutover.
+
+
+## 25 Desember 2026 — canonical catalogue and draft pricing API deployed
+
+- PR #61 merged as `436e9829dd7b3d7de0827f82af83102c34a1d09e`.
+- Backend PR CI `51648035220` PASS; main CI `51648237295` PASS, including PostgreSQL integration lifecycle, Go race, vet, API build and Docker image.
+- Added `backend/catalog.go`: admin list/search/detail/create/update product endpoints; transactional normalized itinerary days/items, FAQs and SEO; draft-only product edits; draft SEO forced to `noindex,nofollow`.
+- Added exact-decimal draft pricing endpoints: create, update draft only, archive draft only. Active rates cannot be overwritten or deleted by these handlers. Audit events share the product/rate mutation transaction.
+- Added OpenAPI path/schema coverage and backend README. No frontend changes.
+- Railway deployment `a400416b-ba74-4489-a42e-0ef94fdda74d` SUCCESS. Verifier `2cd2083f-c48b-43fe-9005-b800b40bf295` VERIFIED: unauthenticated GET `/api/v1/admin/catalog/products` returns 401 in 324ms. Verifier `09652967-4e21-4fbc-982b-c6037fd10ef8` VERIFIED: `/readyz` 200 in 339ms.
+- Live Neon read-only check: 1 canonical product, 2 draft rates, 1 itinerary day/5 items, 6 FAQs; no test catalogue records persisted; customer/vendor/booking/invoice/payment counts remain zero.
+- Known boundary: legacy package API is not dual-writing canonical product edits; canonical publish/rate activation and public reads not implemented. Do not expose this API to frontend until deliberate cutover is ready.
