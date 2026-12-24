@@ -29,6 +29,8 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [~] Hreflang dan verifikasi visual live di perangkat fisik masih terbuka.
 - [ ] Audit master blog dan minta persetujuan desain sebelum mengunci template blog.
 
+- [x] Pisahkan arsitektur publik Things to Do (`/things-to-do-bali.html`) dan Aktivitas & Pengalaman (`/bali-activity/`), pulihkan katalog aktivitas mandiri, keluarkan kuliner dari kedua katalog, dan perbarui navigasi/canonical/sitemap. Source structure + browser validation dan deployment masih harus dibuktikan pada workflow commit terbaru.
+
 ## P1 — Backend Go dan PostgreSQL
 
 ### Fondasi yang telah diverifikasi
