@@ -868,3 +868,13 @@ Status verifikasi:
 - Verifier `47fb81a9-8274-4dae-8f79-62a63d3a1499` VERIFIED: login page + username/password inputs tampil.
 - Verifier `bfba5fa6-74d5-428b-b76a-84de5e5b8ac7` VERIFIED: `/readyz` mengembalikan `ready`.
 - Login menggunakan password baru dan pengujian edit harga/copy/create paket belum diklaim lulus; lanjutkan pengujian browser dengan pemilik. Temuan kode: `updatePackage` menyimpan harga dalam JSON legacy dan hanya menyinkronkan status ke catalogue normalized; sinkronisasi child pricing rate pada edit perlu dibereskan sebelum dual-model dianggap konsisten.
+
+
+## 25 Desember 2026 — dashboard perusahaan dan pengaturan akun
+- Repository `baguskristiansianturi/bali-trans`, branch `main`.
+- Commit `d0c31f355558c9a936fe8f2185b5200ba6b60b47`: endpoint perubahan password admin terautentikasi; password lama diverifikasi, password baru minimum 14 karakter dan disimpan sebagai bcrypt hash; sesi lain dicabut.
+- Commit `54d008bd75d82df36284b42473cb8ac6a9a966e2`: UI pengaturan akun dan form ganti password.
+- Commit `5320395b037444b7d9d74eb653ffb8b747738917`: direktori Pusat Kendali 15 domain.
+- Commit `38b83a1a00676a3cb1dbfff6919b377235a60d85`: login diarahkan ke Pusat Kendali.
+- Commit `140b83eb4c570a437934c2cdd0cba23ebc47ee7d`: styling direktori responsif.
+- Status saat pencatatan: source committed; deployment dan verifikasi live belum dilakukan. Pusat Kendali adalah indeks modul dan bukan bukti bahwa seluruh 15 domain telah selesai. Modul yang belum punya API/workspace tetap ditandai belum aktif.
