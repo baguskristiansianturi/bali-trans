@@ -300,3 +300,6 @@ Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kos
 - `185b0e12a0d16ad15f51927f964b840d8d8cc140` — perbaikan serialisasi pilihan harga dan pengurutan record.
 - `5bb9530a7c33783bddc54b4793ee79be5ddde09a` — browser regression test Admin Workspace.
 - `cca76ed472c443e5245ef6693e516f218fb6074f` — workflow menjalankan test editor admin.
+
+- [x] Naikkan versi cache service worker Admin Workspace ke `bali-trans-admin-shell-v3` agar browser HP tidak terus memakai `admin.js` lama setelah pembaruan.
+- [ ] Validasi ulang pada workflow yang berjalan untuk commit `ed65430abd98a56fbc83037b4ad2fe1c93427e3a`; deployment final harus memakai commit ini atau commit sesudahnya.
