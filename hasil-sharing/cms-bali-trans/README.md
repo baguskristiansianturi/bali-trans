@@ -126,3 +126,11 @@ Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scri
 Keputusan terbaru Mas Bagus menggantikan keputusan pemisahan workspace sebelumnya: gunakan workspace Render yang sudah tersedia, **Bali bagus** (ID `tea-datu1atg1s2s73aogpog`), untuk deployment Bali Trans. Tidak perlu membuat workspace baru. Nama workspace boleh tetap Bali bagus apabila tidak dapat diganti; identitas proyek ditentukan oleh repository dan resource di dalamnya. Jangan menghapus workspace atau aset lama. Service Bali Trans tetap harus bernama `bali-trans-api` dan bersumber dari repository `baguskristiansianturi/bali-trans`.
 
 Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/Free/Singapore dan health check `/healthz`, ditolak Render dengan HTTP 402: `Payment information is required to complete this request`. Service belum tercipta. Ini adalah blokir provisioning Render, bukan alasan untuk membuat workspace lain. Tidak ada biaya atau resource baru.
+
+
+## Alternatif hosting setelah Render terblokir — 25 Desember 2026
+
+- Evaluasi awal menemukan Railway Free sebagai kandidat paling sesuai: dokumentasi resminya menyatakan $0/bulan, tanpa kartu kredit, kredit penggunaan $5 per bulan, satu project hingga tiga service, dan service container tidur setelah 5–10 menit tanpa aktivitas. Saat kredit habis, service berhenti sampai siklus berikutnya. Karena ada batas penggunaan dan cold start, ini hanya lingkungan transisi; jangan menganggapnya selalu aktif atau cocok untuk transaksi produksi.
+- Arsitektur yang direncanakan: deploy Go API dari repository yang sama ke Railway; tetap gunakan PostgreSQL Neon bali_trans yang sudah ada agar tidak memindahkan database. Belum ada koneksi Railway yang terkonfirmasi dan belum ada deployment.
+- Koneksi Railway melalui ChatGPT perlu diaktifkan agar saya dapat mengelola project/deployment langsung. Setelah tersambung, periksa batas akun/kuota dan buat service hanya pada Free plan; jangan upgrade atau membuat biaya tanpa persetujuan.
+- Google Cloud Run juga punya free tier, tetapi dokumentasi Google mewajibkan Cloud Billing account, sehingga bukan kandidat pertama untuk kebutuhan tanpa kartu/biaya tak disengaja.
