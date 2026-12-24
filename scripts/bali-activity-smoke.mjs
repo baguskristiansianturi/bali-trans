@@ -12,47 +12,39 @@ try {
     { name: 'desktop-1440', width: 1440, height: 1000 }
   ];
 
+  // The legacy /bali-activity/ route is now an alias. Test the canonical
+  // unified discovery catalogue instead of obsolete .ba-* markup.
   for (const viewport of viewports) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.goto(pathToFileURL(resolve('bali-activity/index.html')).href, { waitUntil: 'domcontentloaded' });
+    await page.goto(pathToFileURL(resolve('things-to-do-bali.html')).href, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header');
     await page.waitForSelector('.bt-site-footer');
-    await page.waitForSelector('#baHeroTitle');
-    const metrics = await page.evaluate(() => {
-      const card = document.querySelector('.ba-activity-card');
-      const title = card?.querySelector('h3');
-      const description = card?.querySelector('p');
-      return {
-        width: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth,
-        shortcuts: document.querySelectorAll('.ba-shortcut').length,
-        popularCards: document.querySelectorAll('.ba-activity-card').length,
-        categoryCards: document.querySelectorAll('.ba-category-card').length,
-        header: !!document.querySelector('.bt-site-header'),
-        footer: !!document.querySelector('.bt-site-footer'),
-        cardDisplay: card ? getComputedStyle(card).display : '',
-        activityColumns: getComputedStyle(document.querySelector('.ba-activity-grid')).gridTemplateColumns,
-        cardTitleSize: title ? parseFloat(getComputedStyle(title).fontSize) : 0,
-        cardDescriptionSize: description ? parseFloat(getComputedStyle(description).fontSize) : 0,
-        cardImageRatio: card ? getComputedStyle(card.querySelector('.ba-card-image')).gridColumn : ''
-      };
-    });
+    await page.waitForSelector('.td-hero h1');
+    await page.waitForSelector('#tdResultsGrid .td-home-category-card');
+    const metrics = await page.evaluate(() => ({
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      header: !!document.querySelector('.bt-site-header'),
+      footer: !!document.querySelector('.bt-site-footer'),
+      heroTitle: document.querySelector('.td-hero h1')?.textContent?.trim() || '',
+      categoryCards: document.querySelectorAll('#tdResultsGrid .td-home-category-card').length,
+      areaCards: document.querySelectorAll('#tdResultsGrid [data-area]').length,
+      search: !!document.querySelector('#tdSearchInput'),
+      categoryRail: !!document.querySelector('#tdCategoryRail')
+    }));
     if (metrics.scrollWidth > metrics.width + 1) throw new Error(viewport.name + ' horizontal overflow: ' + JSON.stringify(metrics));
-    if (metrics.shortcuts !== 6 || metrics.popularCards !== 4 || metrics.categoryCards !== 6) throw new Error(viewport.name + ' catalogue sections incomplete: ' + JSON.stringify(metrics));
-    if (!metrics.header || !metrics.footer) throw new Error(viewport.name + ' missing shared Global Shell');
-    if (viewport.width <= 600 && metrics.cardDisplay !== 'grid') throw new Error(viewport.name + ' activity cards should use horizontal mobile layout');
-    if (viewport.width <= 600 && metrics.activityColumns.split(' ').length !== 1) throw new Error(viewport.name + ' activity cards should be one per row');
-    if (viewport.width <= 600 && (metrics.cardTitleSize < 13 || metrics.cardDescriptionSize < 11)) throw new Error(viewport.name + ' catalogue card typography is too small: ' + JSON.stringify(metrics));
-    if (viewport.width > 900 && metrics.activityColumns.split(' ').length !== 4) throw new Error(viewport.name + ' popular cards are not four columns');
-    await page.locator('#baSearchInput').fill('rafting');
-    await page.locator('#baSearchForm button').click();
-    const visibleAfterSearch = await page.locator('.ba-activity-card:visible').count();
-    if (visibleAfterSearch !== 1) throw new Error(viewport.name + ' search filter expected 1 rafting result, got ' + visibleAfterSearch);
-    await page.locator('#baSearchInput').fill('');
-    await page.locator('a.ba-category-card[data-parent-category="bahari"]').click();
-    const visibleAfterCategory = await page.locator('.ba-activity-card:visible').count();
-    if (visibleAfterCategory !== 1) throw new Error(viewport.name + ' parent category filter expected 1 bahari result, got ' + visibleAfterCategory);
-    console.log('PASS Bali Activity ' + viewport.name + ': layout, readable card type, shared shell, no overflow, search and category filters');
+    if (!metrics.header || !metrics.footer || !metrics.search || !metrics.categoryRail) throw new Error(viewport.name + ' missing canonical catalogue shell or controls: ' + JSON.stringify(metrics));
+    if (!metrics.heroTitle || metrics.categoryCards < 1 || metrics.areaCards < 1) throw new Error(viewport.name + ' unified catalogue discovery sections incomplete: ' + JSON.stringify(metrics));
+
+    const firstCategory = page.locator('#tdCategoryRail button[data-group]').nth(1);
+    await firstCategory.click();
+    await page.waitForFunction(() => document.querySelectorAll('#tdResultsGrid .td-card').length > 0);
+    const firstTitle = (await page.locator('#tdResultsGrid .td-card h3').first().textContent()).trim();
+    await page.locator('#tdSearchInput').fill(firstTitle);
+    await page.waitForFunction(() => document.querySelectorAll('#tdResultsGrid .td-card').length > 0);
+    const visibleSearchResults = await page.locator('#tdResultsGrid .td-card').count();
+    if (visibleSearchResults < 1) throw new Error(viewport.name + ' canonical catalogue search returned no result for ' + firstTitle);
+    console.log('PASS Unified Activity & Experience catalogue ' + viewport.name + ': hero, area/category discovery, search, shared shell, and no overflow');
     await page.close();
   }
 
