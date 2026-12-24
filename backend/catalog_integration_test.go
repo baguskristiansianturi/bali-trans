@@ -141,6 +141,13 @@ func TestLegacyPackagePublishSynchronizesCanonicalCatalog(t *testing.T) {
 	if legacyStatus != "published" || productStatus != "published" || rateStatus != "active" || robots != "index,follow" {
 		t.Fatalf("publication was not synchronized: legacy=%q product=%q rate=%q robots=%q", legacyStatus, productStatus, rateStatus, robots)
 	}
+	publicReq := httptest.NewRequest(http.MethodGet, "/api/v1/packages/bedugul-tour-bali", nil)
+	publicReq.SetPathValue("slug", "bedugul-tour-bali")
+	publicRec := httptest.NewRecorder()
+	a.publicPackage(publicRec, publicReq)
+	if publicRec.Code != http.StatusOK || !strings.Contains(publicRec.Body.String(), "\"status\":\"published\"") {
+		t.Fatalf("published Bedugul public detail status=%d body=%s", publicRec.Code, publicRec.Body.String())
+	}
 
 	unpublishReq := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/packages/"+packageID+"/unpublish", nil))
 	unpublishReq.SetPathValue("id", packageID)
@@ -160,5 +167,12 @@ func TestLegacyPackagePublishSynchronizesCanonicalCatalog(t *testing.T) {
 	}
 	if productStatus != "draft" || rateStatus != "draft" || robots != "noindex,nofollow" {
 		t.Fatalf("unpublish was not synchronized: product=%q rate=%q robots=%q", productStatus, rateStatus, robots)
+	}
+	hiddenReq := httptest.NewRequest(http.MethodGet, "/api/v1/packages/bedugul-tour-bali", nil)
+	hiddenReq.SetPathValue("slug", "bedugul-tour-bali")
+	hiddenRec := httptest.NewRecorder()
+	a.publicPackage(hiddenRec, hiddenReq)
+	if hiddenRec.Code != http.StatusNotFound {
+		t.Fatalf("unpublished Bedugul public detail status=%d body=%s", hiddenRec.Code, hiddenRec.Body.String())
 	}
 }
