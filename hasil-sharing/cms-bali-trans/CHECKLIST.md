@@ -100,14 +100,14 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 ## P3 — Data paket dan template publik
 ### Bali Activity catalogue
-- [x] Build responsive `/bali-activity/` catalogue using page-scoped CSS/JS and the existing Global Shell.
-- [x] Add hero search, six parent-category shortcuts, popular activity cards, promotional banner, parent-category tiles, area discovery, and SEO introduction.
-- [x] Establish category hierarchy: Bahari & Aktivitas Air; Petualangan & Outdoor; Satwa & Konservasi; Rekreasi & Hiburan; Budaya & Tradisi; Relaksasi & Wellness. Zoo/Safari are subcategory/place types, not parent categories.
+- [x] Consolidate activity and experience discovery into one canonical `/things-to-do-bali.html` catalogue; legacy `/bali-activity/` and `/bali-adventure-activities.html` routes redirect to it.
+- [x] Add unified category discovery, activity/experience search, and area-based browsing in the canonical catalogue.
+- [x] Consolidate overlapping experience groups into shared parent categories; keep destinations/places separate from activity categories.
 - [x] Improve catalogue card visual quality: readable mobile typography, balanced image/text ratio, spacing, and tablet behavior; Playwright passed at 320/360/390/768/1440px.
 - [x] Refine 14 watersport detail pages on the shared Banana Boat master: readable body copy, two-column mobile facts, swipe gallery, related cards, and tablet layout; Playwright passed at 320/360/390/768/1440px.
 - [x] GitHub Pages deployment run `51588748465` completed successfully with the responsive revision.
 - [ ] Verify external photo URL reliability and complete physical Android/Vivo visual approval.
-- [ ] Replace editorial sample cards with verified activity/product data when catalogue inventory and commercial details are approved.
+- [~] Audit and validate activity-to-location relationships across the complete catalogue; do not claim availability without verification.
 
 
 - [x] Tetapkan jenis produk One Day Tour dan Multi-Day Tour pada fondasi katalog; detail schema konten dan integrasi renderer masih terbuka.
