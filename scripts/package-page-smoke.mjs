@@ -39,9 +39,13 @@ try{
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:390,height:900}});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:4173/paket-wisata-bali-3-hari-2-malam.html',{waitUntil:'domcontentloaded'});
- await page.waitForSelector('.bt4p #cara-pesan',{timeout:20000});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text());});
+ const response=await page.goto('http://127.0.0.1:4173/paket-wisata-bali-3-hari-2-malam.html',{waitUntil:'domcontentloaded'});
+ try { await page.waitForSelector('.bt4p #cara-pesan',{timeout:20000}); }
+ catch(error) {
+  const state=await page.evaluate(()=>({pathname:location.pathname,title:document.title,app:document.querySelector('#appContainer')?.innerText?.slice(0,1400)||'',hasData:!!window.BALI_TOUR_PACKAGE_3D_DATA,render:typeof window.renderThreeDayPackageView,navigate:typeof window.navigateTo}));
+  throw Error('3D2N route did not render; HTTP '+response?.status()+'; state='+JSON.stringify(state)+'; browser errors='+errors.join(' | ')+'; wait='+error.message);
+ }
  await page.waitForTimeout(250);
  const title=(await page.locator('.bt4p-hero h1').innerText()).replace(/\s+/g,' ').trim();
  if(title!=='Paket Wisata Bali 3 Hari 2 Malam')throw Error('Unexpected 3D2N hero title: '+title);
