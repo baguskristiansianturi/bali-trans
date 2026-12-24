@@ -373,7 +373,7 @@ components:
             meta_title: { type: string, maxLength: 200 }
             meta_description: { type: string, maxLength: 500 }
             canonical_url: { type: string, maxLength: 1000 }
-            robots_directive: { type: string, enum: [noindex,nofollow] }
+            robots_directive: { type: string, enum: ["noindex,nofollow"] }
             structured_data: { type: object }
     CatalogRateInput:
       type: object
