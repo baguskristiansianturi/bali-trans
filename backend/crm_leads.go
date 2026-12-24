@@ -11,7 +11,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-var leadMoneyPattern = regexp.MustCompile(`^[0-9]+(?:\\.[0-9]{1,2})?$`)
+var leadMoneyPattern = regexp.MustCompile(`^[0-9]+(?:\.[0-9]{1,2})?$`)
 var leadCurrencyPattern = regexp.MustCompile(`^[A-Z]{3}$`)
 
 var leadChannels = map[string]bool{"website":true,"whatsapp":true,"instagram":true,"phone":true,"walk_in":true,"agent":true,"referral":true,"other":true}
