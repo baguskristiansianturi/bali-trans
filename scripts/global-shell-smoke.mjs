@@ -100,6 +100,26 @@ try {
     await page.close();
   }
   console.log('PASS all ' + shellPages.length + ' HTML pages that load the shared shell.');
+
+  const redirects = [
+    { from: '/detail-mobil-bali.html?vehicle=xpander', to: '/kendaraan-mitsubishi-xpander.html' },
+    { from: '/private-transport.html', to: '/sewa-mobil-bali.html' },
+    { from: '/bali-adventure-activities.html', to: '/things-to-do-bali.html', query: 'category=experience-group-0' },
+    { from: '/blog/pustaka-blok.html', to: '/blog/pustaka-blok/' },
+    { from: '/?page=packages', to: '/full-day-tour-bali.html' },
+    { from: '/?page=package-3-hari-2-malam', to: '/paket-wisata-bali-3-hari-2-malam.html' },
+    { from: '/?page=package-4-hari-3-malam', to: '/paket-wisata-bali-4-hari-3-malam.html' }
+  ];
+  for (const route of redirects) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto('http://127.0.0.1:4174' + prefix + route.from, { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(url => url.pathname === prefix + route.to || url.pathname.replace(/\\/$/, '') === (prefix + route.to).replace(/\\/$/, ''), { timeout: 12000 });
+    const current = new URL(page.url());
+    assert.ok(current.pathname.endsWith(route.to.replace(prefix, '')) || current.pathname === prefix + route.to, route.from + ': redirect target mismatch: ' + current.pathname);
+    if (route.query) assert.equal(current.searchParams.get('category'), 'experience-group-0', route.from + ': category query must be preserved');
+    console.log('PASS legacy route ' + route.from + ' -> ' + current.pathname + current.search);
+    await page.close();
+  }
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
