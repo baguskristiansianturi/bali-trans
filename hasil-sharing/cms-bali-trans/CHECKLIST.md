@@ -585,3 +585,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] CI backend untuk migration dan Owner bootstrap harus PASS.
 - [ ] Deploy source Owner-only ke Railway dan uji login Owner dari browser.
 - [ ] Setelah Owner berhasil login, implementasikan pengelolaan Admin/Staff dan izin per modul dari akun Owner.
+
+- [x] Database diverifikasi: hanya akun `owner` aktif dengan role `owner`; akun lama nonaktif dan sesi lama telah dicabut.
+- [x] Login gate diperjelas: permintaan API memiliki batas waktu 12 detik dan menampilkan pesan saat server tidak merespons.
+- [ ] Build Go, tes integrasi, validasi workspace, deploy Railway, dan login Owner browser harus PASS sebelum akses dinyatakan pulih.
