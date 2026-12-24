@@ -157,12 +157,12 @@ Commit dokumentasi penting:
 - `796fa58b567a6c830deedbaf88c7cbaceb846133` — checklist backend/domain diperbarui.
 
 ### CI
-- Backend workflow run `51565602890` berjalan setelah migration runner dan integration test ditambahkan. Status harus diperiksa ulang sebelum migration dianggap terverifikasi.
+- Backend workflow run `51565602890` completed with **success**. PostgreSQL migration 001+002, migration reapply/idempotence, catalog/rates/promotions/homepage offers, fleet allocation conflict, Go race tests, vet, build, and Docker image build all passed.
 - Source validation dan SEO workflow juga dipicu oleh perubahan; tidak mengubah status temuan terdahulu.
-- Sampai CI selesai, schema baru dianggap **ditambahkan tetapi belum terverifikasi oleh CI**.
+- Schema 002 and migration runner are **verified by CI integration test**. This does not yet verify API CRUD, dashboard forms, live availability queries, booking workflows, or frontend synchronization.
 
 ### Pekerjaan berikutnya
-1. Verifikasi dan perbaiki CI migration 002 bila gagal.
+1. Tambahkan integration test upgrade dari database lama yang telah memiliki migration 001 tanpa migration ledger.
 2. Sinkronkan CRUD/seed `tour_packages` dengan `catalog_products`.
 3. Bangun API CRUD fleet models/units, catalog, booking/allocation, pricing, promotion, homepage offers.
 4. Implementasikan availability query dan proses hold expiry.
