@@ -1,0 +1,183 @@
+# Checklist Pembangunan CMS Bali Trans
+
+Dokumen kerja ini adalah checklist kanonis. Status awal dicatat sesuai bukti pada 24 Desember 2026. Jangan mengubah status menjadi selesai hanya karena rencana atau kode sudah dibuat; wajib ada bukti pengujian.
+
+**Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan diverifikasi · `[!]` terhambat/menunggu keputusan.
+
+## Status awal
+
+- [x] Hasil sharing dan keputusan dasar proyek didokumentasikan di folder ini.
+- [x] Repository Bali Trans dan arsitektur statis yang ada telah ditinjau untuk perencanaan.
+- [x] Desain Bedugul Bali Tour ditetapkan oleh Mas Bagus sebagai master template keluarga Bali One Day Tour.
+- [ ] Backend Go belum dibangun.
+- [ ] Dashboard admin belum dibangun.
+- [ ] CMS blog belum dibangun.
+- [ ] CMS produk/tour belum dibangun.
+- [ ] Penyimpanan konten persisten untuk masa pra-server belum dipilih/diimplementasikan.
+- [ ] Belum ada migrasi PostgreSQL atau deployment backend produksi.
+
+## Tahap 0 — Tata kelola proyek dan audit (mulai dari sini)
+
+- [x] Buat folder hasil sharing proyek CMS.
+- [x] Catat tujuan: CMS operasional sebelum server berbayar, siap migrasi saat dana tersedia.
+- [x] Catat keputusan Go, rencana PostgreSQL, Hostinger, dan larangan Supabase.
+- [x] Catat master desain Bedugul untuk One Day Tour.
+- [ ] Audit struktur lengkap repository dan dependensi frontend yang akan dihubungkan.
+- [ ] Audit semua sumber data yang ada: `assets/js/data.js`, `content/bali-master-data.json`, data blog, dan data tour; petakan konsumen masing-masing.
+- [ ] Audit route/URL saat ini, sitemap, canonical, SEO, dan strategi preview.
+- [ ] Audit template blog yang ada dan tetapkan master blog setelah persetujuan Mas Bagus.
+- [ ] Buat peta data konten dan kontrak API sebelum coding backend.
+
+## Tahap 1 — Desain arsitektur dan kontrak data
+
+- [ ] Tentukan struktur monorepo/folder backend tanpa memindahkan file frontend publik secara gegabah.
+- [ ] Tetapkan versi Go dan struktur package (config, server, handler, service, repository, model, middleware).
+- [ ] Definisikan model dan schema validasi untuk artikel, kategori/label, tour product, price option, itinerary stop, inclusion/exclusion, fasilitas, FAQ, media, SEO, dan status publikasi.
+- [ ] Definisikan status workflow: draft, review, published, archived (sesuaikan kebutuhan).
+- [ ] Tetapkan aturan slug unik, URL, tanggal, timezone, bahasa, mata uang, dan format harga.
+- [ ] Definisikan kontrak REST API dan format error yang konsisten.
+- [ ] Definisikan repository interface agar penyimpanan development dapat diganti PostgreSQL tanpa mengubah handler/dashboard.
+- [ ] Tetapkan pemisahan konten privat/draft dari data publik.
+- [ ] Tentukan cara frontend statis memperoleh konten: API runtime atau static build/export. Putuskan berdasarkan SEO, hosting, dan kebutuhan GitHub Pages.
+- [ ] Buat threat model dan baseline keamanan sebelum dashboard menerima konten nyata.
+
+## Tahap 2 — Lingkungan pengembangan tanpa server berbayar
+
+- [ ] Evaluasi lingkungan cloud development yang bisa diakses melalui browser HP (termasuk Codespaces dan batas kuotanya).
+- [ ] Pastikan cara membuka dashboard dari HP dan cara menjalankan Go server/port forwarding.
+- [ ] Rancang penyimpanan persisten untuk konten dan media yang tidak hilang ketika environment berhenti/dihapus.
+- [ ] Sediakan backup/ekspor berkala dan prosedur restore yang sudah diuji.
+- [ ] Pisahkan konfigurasi development, test, dan production; rahasia hanya melalui secret manager/environment variables.
+- [ ] Siapkan README instruksi menjalankan, menghentikan, dan memulihkan environment.
+- [ ] Verifikasi bahwa data tetap ada setelah environment dihentikan dan dijalankan kembali.
+
+## Tahap 3 — Backend Golang
+
+- [ ] Buat Go module dan server HTTP dasar.
+- [ ] Tambahkan konfigurasi environment dan graceful shutdown.
+- [ ] Implementasikan health/readiness endpoint.
+- [ ] Implementasikan model, validasi, service layer, dan repository interface.
+- [ ] Implementasikan penyimpanan development yang persisten dan aman; JSON hanya jika strategi locking/backup/konkurensi sesuai untuk lingkupnya.
+- [ ] Implementasikan API CRUD artikel dan kategori/label.
+- [ ] Implementasikan API CRUD produk tour dan relasi data paket.
+- [ ] Implementasikan draft/review/publish/unpublish.
+- [ ] Implementasikan pencarian, filter, pagination, dan sorting.
+- [ ] Implementasikan validasi slug unik dan pencegahan duplikasi.
+- [ ] Implementasikan error handling, logging, audit trail, dan backup/export.
+- [ ] Tulis unit test dan integration test untuk seluruh endpoint.
+- [ ] Uji data invalid, duplikat, akses tanpa login, dan kegagalan penyimpanan.
+
+## Tahap 4 — Dashboard admin mobile-first
+
+- [ ] Buat halaman login dan logout.
+- [ ] Implementasikan autentikasi sesi aman dan otorisasi server-side.
+- [ ] Buat dashboard ringkasan.
+- [ ] Buat navigasi admin yang nyaman pada layar HP.
+- [ ] Buat daftar artikel dengan pencarian, filter status, dan pagination.
+- [ ] Buat form artikel: judul, slug, ringkasan, isi, gambar, alt text, kategori, label, author, tanggal, internal link, SEO.
+- [ ] Buat editor konten yang aman dan nyaman di HP.
+- [ ] Buat daftar produk wisata dengan pencarian dan filter.
+- [ ] Buat form produk: nama, slug, jenis/kategori, ringkasan, deskripsi, hero, galeri, harga, itinerary, inclusions/exclusions, fasilitas, FAQ, SEO.
+- [ ] Buat pengelolaan media dan upload foto dengan validasi.
+- [ ] Buat indikator tersimpan, validasi form, pesan error, dan pencegahan kehilangan input.
+- [ ] Uji dashboard pada lebar 360px dan perangkat Android yang tersedia.
+
+## Tahap 5 — Workflow editorial dan media
+
+- [ ] Implementasikan autosave atau penyimpanan draft yang aman.
+- [ ] Implementasikan preview privat/noindex sebelum publikasi.
+- [ ] Implementasikan review dan persetujuan publikasi.
+- [ ] Implementasikan riwayat perubahan dan rollback.
+- [ ] Implementasikan media library dengan alt text, caption, dan metadata.
+- [ ] Pastikan file media tidak tersimpan hanya pada filesystem sementara.
+- [ ] Uji upload file besar, format tidak didukung, nama file aneh, dan akses tanpa izin.
+- [ ] Uji ekspor dan restore konten beserta referensi media.
+
+## Tahap 6 — Master template dan integrasi frontend
+
+- [ ] Audit kode Bedugul Tour dan dependensinya: HTML, CSS, JS, data, gambar, komponen, dan breakpoint.
+- [ ] Dokumentasikan kontrak field data yang dibutuhkan master Bali One Day Tour.
+- [ ] Pisahkan data Bedugul dari markup/layout tanpa mengubah desain yang disetujui.
+- [ ] Buat renderer/template Bali One Day Tour yang dapat menerima data paket.
+- [ ] Pastikan H1/H2/H3, urutan section, kartu harga, itinerary, fasilitas, FAQ, CTA, dan desain mobile tetap dikendalikan kode.
+- [ ] Buat fixture paket kedua (misalnya Ubud) untuk membuktikan template reusable tanpa mendesain ulang.
+- [ ] Uji Bedugul dan paket fixture berdampingan pada mobile dan desktop.
+- [ ] Pastikan konten kosong/opsional memiliki fallback yang rapi dan tidak merusak layout.
+- [ ] Pertahankan URL lama dan buat strategi route/slug baru yang diuji.
+- [ ] Integrasikan data published ke frontend melalui API atau static build/export yang dipilih.
+- [ ] Uji SEO: satu H1, heading hierarchy, title/description, canonical, Open Graph, schema, sitemap, internal links, dan crawlability.
+- [ ] Catat master template dan status persetujuannya di `TEMPLATE-REGISTRY.md`.
+
+## Tahap 7 — CMS Blog dan template artikel
+
+- [ ] Audit renderer blog dan desain artikel yang ada.
+- [ ] Presentasikan template blog untuk persetujuan Mas Bagus sebelum dikunci.
+- [ ] Definisikan schema artikel dan taxonomy.
+- [ ] Buat renderer artikel terpisah dari template destination place detail.
+- [ ] Hubungkan artikel published ke katalog blog dan navigasi terkait.
+- [ ] Implementasikan draft, preview, review, publish, update, dan archive.
+- [ ] Implementasikan SEO, internal links, image alt text, author, tanggal, dan sumber/fact-check notes.
+- [ ] Uji satu artikel contoh dari dashboard sampai tampil di frontend.
+- [ ] Pastikan preview/draft tidak terindeks.
+
+## Tahap 8 — CMS produk wisata lainnya
+
+- [ ] Perluas model dari One Day Tour ke paket multi-day (3–10 malam) tanpa merusak master One Day Tour.
+- [ ] Rancang tipe produk untuk sewa mobil, private tour, watersport, transfer, dan layanan lain sesuai kebutuhan.
+- [ ] Gunakan template keluarga masing-masing; jangan memaksakan satu layout untuk semua jenis produk.
+- [ ] Buat field konfigurasi yang aman dan terstruktur, bukan page builder bebas.
+- [ ] Uji pembuatan produk baru hanya dari dashboard tanpa membuat file HTML/CSS baru.
+- [ ] Pastikan katalog dan halaman detail menggunakan data produk yang sama dan konsisten.
+
+## Tahap 9 — Pengujian, keamanan, dan kesiapan operasional
+
+- [ ] Unit, integration, browser, responsive, accessibility, link, SEO, dan regression test lulus.
+- [ ] Uji seluruh alur create/edit/delete/archive/draft/review/publish/unpublish.
+- [ ] Uji role/permission dan akses lintas akun.
+- [ ] Uji XSS, CSRF, injection, upload abuse, rate limiting, session expiry, dan secret leakage.
+- [ ] Uji backup, restore, ekspor, impor, dan pemulihan setelah environment dihapus.
+- [ ] Uji tampilan dari HP Android dan desktop.
+- [ ] Buat SOP penulisan artikel dan pembuatan paket dari dashboard.
+- [ ] Buat SOP pembaruan template melalui coding dan regression test.
+- [ ] Buat panduan operasional untuk admin non-developer.
+- [ ] Buat daftar seluruh variabel konfigurasi dan secret untuk produksi.
+
+## Tahap 10 — Migrasi produksi saat dana tersedia
+
+- [ ] Siapkan server Hostinger dan domain/subdomain.
+- [ ] Siapkan PostgreSQL dan user/permission database minimum.
+- [ ] Siapkan penyimpanan media persisten dan backup.
+- [ ] Migrasikan schema dan data development yang disetujui.
+- [ ] Migrasikan file media dan verifikasi jumlah/checksum.
+- [ ] Konfigurasikan HTTPS, DNS, CORS, session cookie, environment variables, firewall, dan logging.
+- [ ] Deploy backend Go dan dashboard.
+- [ ] Jalankan migration test, smoke test, dan security check.
+- [ ] Uji seluruh konten/URL, redirect, canonical, sitemap, robots, dan noindex policy.
+- [ ] Uji backup produksi dan prosedur rollback.
+- [ ] Lakukan cutover setelah persetujuan Mas Bagus.
+- [ ] Verifikasi halaman live dari browser/HP; baru nyatakan launch selesai setelah hasil nyata diperiksa.
+
+## Tahap 11 — Operasional setelah launching
+
+- [ ] Pantau health, error, log, backup, kapasitas disk, database, dan sertifikat TLS.
+- [ ] Buat jadwal backup dan uji restore berkala.
+- [ ] Catat perubahan template dan versi aplikasi.
+- [ ] Jalankan pemeriksaan link, SEO, media, dan konten usang.
+- [ ] Buat laporan status berkala dan backlog pengembangan.
+
+## Catatan progres
+
+### 24 Desember 2026
+- Folder hasil sharing dan dokumen acuan dibuat.
+- Checklist awal disusun.
+- Keputusan desain Bedugul sebagai master Bali One Day Tour dicatat.
+- Implementasi backend/CMS belum dimulai. Langkah berikutnya: selesaikan audit repository, data sources, routes, dan template; kemudian tetapkan kontrak data/API sebelum coding.
+
+## Aturan update checklist
+
+Setiap kali pekerjaan dilakukan:
+1. Periksa kondisi repository terkini.
+2. Ubah `[ ]` menjadi `[~]` hanya ketika benar-benar mulai dikerjakan.
+3. Ubah menjadi `[x]` hanya setelah pengujian dan bukti dicatat.
+4. Catat commit SHA, workflow/test, URL preview bila ada, dan masalah yang belum selesai.
+5. Jangan menghapus item gagal/tertunda; beri catatan dan langkah penyelesaian.
