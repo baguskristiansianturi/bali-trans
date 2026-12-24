@@ -171,7 +171,10 @@ jobs:
                   if not clean or clean.startswith("/"):
                       continue
                   html_refs += 1
-                  if not (html_file.parent / clean).is_file():
+                  target = html_file.parent / clean
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.is_file():
                       missing_html.append(f"{html_file}: {ref}")
           for html_file, inventory in html_inventory.items():
               for href in inventory.hrefs:
