@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 25 Desember 2026 — backend foundation schema deployed. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API deployed. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
@@ -20,7 +20,8 @@ Snapshot: 25 Desember 2026 — backend foundation schema deployed. Checklist ini
 
 ### B1 — Data inti perusahaan dan operasional
 - [x] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; CI PostgreSQL PASS dan live Neon terverifikasi: 52 tabel).
-- [ ] Implementasikan domain services + repository/query boundaries untuk customer, contacts, consent, lead pipeline dan follow-up.
+- [x] Implementasikan customer create/list/search/read/update API pertama dengan validasi, pagination terbatas, transactional audit, dan PostgreSQL lifecycle integration test (PR #58, CI PASS, Railway route verifier 401).
+- [ ] Lanjutkan contacts, consent, lead pipeline, follow-up, conversation timeline, deduplication/merge dan repository/service boundary CRM.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle.
 - [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
 - [ ] Implementasikan booking lifecycle, channel attribution, booking items, status history, price snapshots, customer relationship dan idempotent create.
@@ -61,10 +62,10 @@ Snapshot: 25 Desember 2026 — backend foundation schema deployed. Checklist ini
 
 - [x] Hosting transisi aktif: Railway Free + Neon Free Singapore; target produksi tetap Hostinger VPS.
 - [x] Railway project `Bali Trans`, environment `production`, service `bali-trans-api`, domain publik, Dockerfile `backend/Dockerfile`, dan region Singapore aktif.
-- [x] Deployment aktif `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` pada commit `81c73b1ad0ebbc994c2000da60f6a950e93feb5b` berstatus SUCCESS.
+- [x] Deployment aktif `cfa1f543-ddb8-4086-a101-693afe956809` pada commit `79218ba3c2d0110445fba22b478abb34c3125831` berstatus SUCCESS.
 - [x] Neon PostgreSQL terhubung; 4 migrations sudah dijalankan, 52 tabel publik tersedia, satu admin aktif, dan draft Bedugul Tour Bali tersimpan. Tabel customer/vendor/invoice/payment baru kosong.
 - [x] Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, config API mode true, endpoint admin tanpa sesi 401, dan API publik hanya menampilkan paket published.
-- [x] Backend CI run `51639988738` lulus: migration 001–004 clean/legacy/idempotence, domain-table checks, Go race tests, vet, build, dan Docker image.
+- [x] Backend CI run `51640790538` lulus: migration 001–004, CRM customer create/list/update/audit integration, Go race tests, vet, build, dan Docker image. (Foundation migration CI sebelumnya: `51639988738`.)
 - [x] Billing saat pemeriksaan: penggunaan/proyeksi $0, kredit $5, tanpa upgrade atau resource berbayar.
 - [!] Railway/Neon Free hanya transisi/uji non-kritis; VPS, backup off-server, restore drill, media storage, worker/scheduler, dan cutover belum tersedia.
 - [~] CMS tahap awal: API CRUD draft paket beserta harga, itinerary, FAQ, dan SEO tersimpan di Neon; live API exercise create/read/update/archive lulus secara fungsional dan data uji dibersihkan. Browser automation untuk edit/archive UI belum memperoleh PASS, jadi alur dashboard perlu verifikasi lanjutan. Media Library upload, UI publikasi, editor blog, booking/fleet dashboard, dan integrasi frontend publik masih perlu dikerjakan.
@@ -390,3 +391,13 @@ Snapshot: 25 Desember 2026 — backend foundation schema deployed. Checklist ini
 - [x] Live verifier `/healthz` 200, `/readyz` 200, `/api/v1/packages` 200.
 - [x] Neon read-only verification: 4 migration rows, 52 public tables; customers/vendors/invoices/payments = 0.
 - [ ] Jangan menandai B1 domain services/API selesai: schema saja belum cukup. Lanjutkan backend domain implementation dan OpenAPI sebelum frontend.
+
+
+## CRM customer API progress — 25 Desember 2026
+
+- [x] PR #58 merged: `79218ba3c2d0110445fba22b478abb34c3125831`.
+- [x] Backend CI `51640790538` SUCCESS including CRM PostgreSQL create/list/update/audit lifecycle test.
+- [x] Railway deploy `cfa1f543-ddb8-4086-a101-693afe956809` SUCCESS.
+- [x] Railway verifier `48890a61-2423-4436-9f65-11759be17d66` VERIFIED: unauthenticated GET `/api/v1/admin/customers` returns 401 in 348ms, proving route exists and is protected.
+- [x] OpenAPI baseline added at `backend/openapi.yaml`; YAML syntax validation in CI remains to be added.
+- [ ] Complete CRM domain (consents, leads, follow-up, conversation history, merge/dedupe), then product/catalogue and pricing APIs. Do not start frontend implementation yet.
