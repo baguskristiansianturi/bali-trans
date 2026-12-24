@@ -47,7 +47,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Audit transaction boundary, error handling, context timeout, koneksi DB, dan graceful shutdown.
 - [ ] Tambahkan rate limiting/brute-force protection untuk login.
 - [ ] Audit session expiry, cleanup sesi lama, cookie flags, CSRF, CORS, dan deployment di balik reverse proxy HTTPS.
-- [ ] Perketat JSON decoder (tolak trailing JSON, tipe/field invalid, dan payload berlebih).
+- [~] Perketat JSON decoder (perubahan kode + test sudah dibuat; menunggu hasil backend CI untuk menandai selesai).
 - [ ] Audit validasi data paket secara mendalam: nested price, itinerary, FAQ, SEO, image URL, panjang field, status, dan slug.
 - [ ] Pastikan perubahan status publish/unpublish eksplisit dan tercatat; jangan sampai edit konten tanpa sengaja mengubah status.
 - [ ] Pastikan audit event gagal/berhasil ditangani konsisten dan tidak diam-diam hilang.
