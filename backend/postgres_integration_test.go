@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
-	"os"
+	"net/http"
 	"net/http/httptest"
+	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -182,6 +184,13 @@ func TestLoginRateLimitAndExpiredRecordCleanup(t *testing.T) {
 	}
 	if !blocked {
 		t.Fatal("expected login buckets to be blocked after the configured failure limit")
+	}
+	loginReq := httptest.NewRequest("POST", "/api/v1/admin/login", strings.NewReader(`{"username":"`+username+`","password":"wrong"}`))
+	loginReq.RemoteAddr = req.RemoteAddr
+	loginRec := httptest.NewRecorder()
+	app.login(loginRec, loginReq)
+	if loginRec.Code != http.StatusTooManyRequests || loginRec.Header().Get("Retry-After") != "900" {
+		t.Fatalf("blocked login should return 429 and Retry-After, status=%d retry=%q body=%s", loginRec.Code, loginRec.Header().Get("Retry-After"), loginRec.Body.String())
 	}
 	if err := app.clearLoginFailures(ctx, keys); err != nil {
 		t.Fatalf("clear successful login buckets: %v", err)
