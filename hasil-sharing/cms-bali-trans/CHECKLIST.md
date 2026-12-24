@@ -181,3 +181,28 @@ Setiap kali pekerjaan dilakukan:
 3. Ubah menjadi `[x]` hanya setelah pengujian dan bukti dicatat.
 4. Catat commit SHA, workflow/test, URL preview bila ada, dan masalah yang belum selesai.
 5. Jangan menghapus item gagal/tertunda; beri catatan dan langkah penyelesaian.
+
+
+## Tahap Pra-CMS — Penyempurnaan struktur SEO master Bedugul
+
+Prinsip: selesaikan fondasi struktur SEO Bedugul tanpa mengubah desain visual atau copy yang terlihat. Lihat `BEDUGUL-SEO-AUDIT.md` untuk temuan dan standar.
+
+- [x] Audit awal H1/H2/H3/H4 dari source HTML; satu H1 dan hierarki section telah dipetakan.
+- [x] Audit metadata title, description, canonical, Open Graph, dan structured data.
+- [x] Tambahkan robots directive, Open Graph URL/locale/image/alt, dan Twitter large-image metadata.
+- [x] Tambahkan image ke TouristTrip JSON-LD dan BreadcrumbList JSON-LD sesuai breadcrumb yang terlihat.
+- [x] Catat kondisi atribut alt pada gambar konten dan gambar background CSS.
+- [ ] Periksa visual semua foto dan pastikan alt benar-benar sesuai isi foto.
+- [ ] Pilih foto final Bedugul; hindari foto generik/tidak relevan.
+- [ ] Pindahkan foto final ke media Bali Trans dengan nama file deskriptif.
+- [ ] Tambahkan dimensi intrinsik gambar dan optimasi ukuran/format/loading tanpa mengubah desain.
+- [ ] Validasi JSON-LD dan metadata dari URL yang bisa diakses.
+- [ ] Uji crawlability, canonical, sitemap, internal links, dan indexability.
+- [ ] Regression test tampilan mobile/desktop untuk memastikan tidak ada perubahan desain.
+- [ ] Setelah semua item selesai, tetapkan struktur SEO Bedugul sebagai kontrak SEO master untuk Bali One Day Tour.
+
+### Catatan progres — 24 Desember 2026
+- Commit metadata HTML: `bf5cf11245ba6f912c761d6e6bdbb0458bc64a0f`.
+- Audit rinci: `BEDUGUL-SEO-AUDIT.md`.
+- Belum dinyatakan final: foto aktual belum diverifikasi visual, filename foto masih berasal dari URL Unsplash, dan validasi live/browser/Search Console belum dilakukan.
+- Desain dan copy terlihat tidak diubah; hanya metadata SEO dan JSON-LD di head yang ditambahkan.
