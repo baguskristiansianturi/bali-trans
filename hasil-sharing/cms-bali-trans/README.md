@@ -6,7 +6,7 @@ Dokumen ini adalah sumber acuan proyek untuk membangun dan mengoperasikan CMS Ba
 - **Folder proyek:** `hasil-sharing/cms-bali-trans/`
 - **Dokumen utama:** `README.md`
 - **Checklist kerja:** `CHECKLIST.md`
-- **Status per 24 Desember 2026:** Fondasi Go API + PostgreSQL dan container dashboard sudah masuk repository serta lulus CI. Server/database belum diprovisikan; integrasi dashboard ke API dan aktivasi data operasional masih berjalan.
+- **Status per 24 Desember 2026:** Fondasi Go API + PostgreSQL, seed Bedugul draft, dan adapter dashboard berbasis API sudah masuk repository serta lulus CI. Server/database produksi belum diprovisikan.
 - **Pemilik keputusan produk/desain:** Mas Bagus.
 
 ## 1. Tujuan proyek
@@ -175,3 +175,16 @@ Batasan yang masih nyata:
 - Blog CMS dan Media Library belum diimplementasikan.
 
 **Aturan lanjut:** jangan mengklaim CMS operasional hanya karena backend berhasil dibangun. Selesaikan integrasi dashboard, provision server/database yang disetujui, konfigurasi HTTPS dan backup, migrasikan Bedugul, lalu verifikasi create/edit/reopen/publish dari browser HP terhadap database yang sama.
+
+
+## 14. Integrasi dashboard API dan seed Bedugul — 24 Desember 2026
+
+Pekerjaan lanjutan:
+- admin/api-admin.js menjadi adapter dashboard untuk mode backend: login, cek sesi, logout, daftar paket, edit, simpan, arsip, filter, dan ekspor backup melalui Go API.
+- Go server menyediakan admin/config.js yang mengaktifkan mode API hanya ketika dashboard disajikan dari backend. GitHub Pages/local smoke test tetap memakai mode preview; data pada GitHub Pages tetap bukan data operasional.
+- Dashboard produksi disajikan dari origin Go yang sama dengan API untuk menghindari ketergantungan pada third-party cookies.
+- backend/seeds/bedugul.json menyediakan Bedugul sebagai draft awal. Seed dijalankan idempotent dan tidak menimpa record yang sudah ada. Harga pada seed tetap berstatus draft dan bukan harga final yang boleh dipublikasikan otomatis.
+- Backend CI menambahkan PostgreSQL service dan integration test migrasi + seed; test memverifikasi Bedugul hanya tersimpan satu kali dan statusnya draft.
+- Backend CI run 51562745574 lulus JavaScript syntax, PostgreSQL integration tests, Go tests, vet, build, dan Docker build. Perubahan terakhir pada mode config sedang diverifikasi pada run 51562824652.
+
+Dashboard dan API kini memiliki jalur integrasi kode, tetapi belum ada server aktif. Jangan menggunakan URL GitHub Pages admin sebagai CMS produksi.
