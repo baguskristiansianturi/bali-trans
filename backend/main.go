@@ -13,6 +13,7 @@ import (
 	"io"
 	"io/fs"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -99,8 +100,16 @@ func run() error {
 		db:           db,
 		adminOrigin:  strings.TrimRight(strings.TrimSpace(os.Getenv("ADMIN_ORIGIN")), "/"),
 		cookieSecure: secure,
-		sessionTTL:   time.Duration(ttlHours) * time.Hour,
+		sessionTTL:        time.Duration(ttlHours) * time.Hour,
+		trustProxyHeaders: strings.EqualFold(os.Getenv("TRUST_PROXY_HEADERS"), "true"),
 	}
+
+	cleanupCtx, cleanupCancel := context.WithTimeout(ctx, 5*time.Second)
+	if err := a.cleanupExpiredRecords(cleanupCtx); err != nil {
+		log.Printf("initial expired-record cleanup failed: %v", err)
+	}
+	cleanupCancel()
+	go a.cleanupLoop(ctx)
 
 	mux := http.NewServeMux()
 	adminFiles := http.FileServer(http.Dir(envOr("ADMIN_STATIC_DIR", "./admin")))
@@ -286,15 +295,48 @@ func (a *app) login(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &input, 8<<10) {
 		return
 	}
+	username := strings.TrimSpace(input.Username)
+	keys := loginRateLimitKeys(r, username, a.trustProxyHeaders)
+	limited, err := a.loginRateLimited(r.Context(), keys)
+	if err != nil {
+		log.Printf("login rate-limit check failed: %v", err)
+		writeError(w, http.StatusServiceUnavailable, "layanan login sementara tidak tersedia")
+		return
+	}
+	if limited {
+		w.Header().Set("Retry-After", strconv.Itoa(int(loginBlockDuration.Seconds())))
+		writeError(w, http.StatusTooManyRequests, "terlalu banyak percobaan login; coba lagi nanti")
+		return
+	}
+
 	var userID, hash string
 	var active bool
-	err := a.db.QueryRow(r.Context(),
-		"SELECT id::text,password_hash,active FROM admin_users WHERE username=$1", strings.TrimSpace(input.Username),
+	err = a.db.QueryRow(r.Context(),
+		"SELECT id::text,password_hash,active FROM admin_users WHERE username=$1", username,
 	).Scan(&userID, &hash, &active)
-	if err != nil || !active || bcrypt.CompareHashAndPassword([]byte(hash), []byte(input.Password)) != nil {
+	invalidCredentials := errors.Is(err, pgx.ErrNoRows)
+	if err == nil {
+		invalidCredentials = !active || bcrypt.CompareHashAndPassword([]byte(hash), []byte(input.Password)) != nil
+	}
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusServiceUnavailable, "layanan login sementara tidak tersedia")
+		return
+	}
+	if invalidCredentials {
+		if rateErr := a.recordLoginFailure(r.Context(), keys); rateErr != nil {
+			log.Printf("record login failure failed: %v", rateErr)
+			writeError(w, http.StatusServiceUnavailable, "layanan login sementara tidak tersedia")
+			return
+		}
 		writeError(w, http.StatusUnauthorized, "username atau password tidak valid")
 		return
 	}
+	if err := a.clearLoginFailures(r.Context(), keys); err != nil {
+		log.Printf("clear login failures failed: %v", err)
+		writeError(w, http.StatusServiceUnavailable, "layanan login sementara tidak tersedia")
+		return
+	}
+
 	token, err := randomToken(32)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membuat sesi")
@@ -316,7 +358,143 @@ func (a *app) login(w http.ResponseWriter, r *http.Request) {
 	}
 	a.setCookie(w, "bt_admin_session", token, int(a.sessionTTL.Seconds()), true)
 	a.setCookie(w, "bt_admin_csrf", csrf, int(a.sessionTTL.Seconds()), false)
-	writeJSON(w, http.StatusOK, map[string]any{"user": map[string]string{"id": userID, "username": input.Username}, "expiresAt": expires})
+	writeJSON(w, http.StatusOK, map[string]any{"user": map[string]string{"id": userID, "username": username}, "expiresAt": expires})
+}
+
+const (
+	loginAttemptLimit = 5
+	loginAttemptWindow = 15 * time.Minute
+	loginBlockDuration = 15 * time.Minute
+)
+
+func requestClientIP(r *http.Request, trustProxyHeaders bool) string {
+	if trustProxyHeaders {
+		forwarded := strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-For"), ",")[0])
+		if ip := net.ParseIP(forwarded); ip != nil {
+			return ip.String()
+		}
+		if ip := net.ParseIP(strings.TrimSpace(r.Header.Get("X-Real-IP"))); ip != nil {
+			return ip.String()
+		}
+	}
+	if host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr)); err == nil {
+		if ip := net.ParseIP(host); ip != nil {
+			return ip.String()
+		}
+	}
+	if ip := net.ParseIP(strings.TrimSpace(r.RemoteAddr)); ip != nil {
+		return ip.String()
+	}
+	return "unknown"
+}
+
+func loginRateLimitKeys(r *http.Request, username string, trustProxyHeaders bool) [][]byte {
+	ipKey := hashRateLimitBucket("ip:" + requestClientIP(r, trustProxyHeaders))
+	userKey := hashRateLimitBucket("user:" + strings.ToLower(strings.TrimSpace(username)))
+	return [][]byte{ipKey, userKey}
+}
+
+func hashRateLimitBucket(value string) []byte {
+	sum := sha256.Sum256([]byte(value))
+	return sum[:]
+}
+
+func (a *app) loginRateLimited(ctx context.Context, keys [][]byte) (bool, error) {
+	for _, key := range keys {
+		var blocked bool
+		err := a.db.QueryRow(ctx, `
+SELECT COALESCE(blocked_until > NOW(), FALSE)
+FROM auth_login_attempts
+WHERE bucket_key=$1`, key).Scan(&blocked)
+		if errors.Is(err, pgx.ErrNoRows) {
+			continue
+		}
+		if err != nil {
+			return false, err
+		}
+		if blocked {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+func (a *app) recordLoginFailure(ctx context.Context, keys [][]byte) error {
+	tx, err := a.db.Begin(ctx)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback(ctx)
+	for _, key := range keys {
+		_, err = tx.Exec(ctx, `
+INSERT INTO auth_login_attempts(bucket_key, attempts, window_started_at, blocked_until, updated_at)
+VALUES($1, 1, NOW(), NULL, NOW())
+ON CONFLICT (bucket_key) DO UPDATE SET
+    attempts = CASE
+        WHEN auth_login_attempts.window_started_at <= NOW() - INTERVAL '15 minutes' THEN 1
+        ELSE auth_login_attempts.attempts + 1
+    END,
+    window_started_at = CASE
+        WHEN auth_login_attempts.window_started_at <= NOW() - INTERVAL '15 minutes' THEN NOW()
+        ELSE auth_login_attempts.window_started_at
+    END,
+    blocked_until = CASE
+        WHEN (CASE
+            WHEN auth_login_attempts.window_started_at <= NOW() - INTERVAL '15 minutes' THEN 1
+            ELSE auth_login_attempts.attempts + 1
+        END) >= $2 THEN NOW() + INTERVAL '15 minutes'
+        ELSE NULL
+    END,
+    updated_at = NOW()`, key, loginAttemptLimit)
+		if err != nil {
+			return err
+		}
+	}
+	return tx.Commit(ctx)
+}
+
+func (a *app) clearLoginFailures(ctx context.Context, keys [][]byte) error {
+	tx, err := a.db.Begin(ctx)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback(ctx)
+	for _, key := range keys {
+		if _, err := tx.Exec(ctx, "DELETE FROM auth_login_attempts WHERE bucket_key=$1", key); err != nil {
+			return err
+		}
+	}
+	return tx.Commit(ctx)
+}
+
+func (a *app) cleanupExpiredRecords(ctx context.Context) error {
+	if _, err := a.db.Exec(ctx, "DELETE FROM admin_sessions WHERE expires_at <= NOW()"); err != nil {
+		return fmt.Errorf("delete expired admin sessions: %w", err)
+	}
+	if _, err := a.db.Exec(ctx, `
+DELETE FROM auth_login_attempts
+WHERE updated_at < NOW() - INTERVAL '24 hours'
+  AND (blocked_until IS NULL OR blocked_until <= NOW())`); err != nil {
+		return fmt.Errorf("delete stale login attempts: %w", err)
+	}
+	return nil
+}
+
+func (a *app) cleanupLoop(ctx context.Context) {
+	ticker := time.NewTicker(time.Hour)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			cleanupCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+			if err := a.cleanupExpiredRecords(cleanupCtx); err != nil {
+				log.Printf("scheduled expired-record cleanup failed: %v", err)
+			}
+			cancel()
+		}
+	}
 }
 
 type sessionContextKey string
