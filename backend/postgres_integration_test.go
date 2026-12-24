@@ -652,3 +652,34 @@ func TestBootstrapAdminPasswordTracksConfiguredSecret(t *testing.T) {
 		t.Fatal("previous bootstrap password should no longer authenticate")
 	}
 }
+
+
+func TestCRMLeadLifecycleAndAudit(t *testing.T) {
+	dsn:=os.Getenv("TEST_DATABASE_URL");if dsn==""{t.Skip("TEST_DATABASE_URL is not configured")}
+	ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
+	db,err:=pgxpool.New(ctx,dsn);if err!=nil{t.Fatalf("connect test database: %v",err)};defer db.Close()
+	if err:=migrate(ctx,db);err!=nil{t.Fatalf("apply migrations: %v",err)}
+	suffix:=time.Now().UTC().Format("20060102150405000000000")
+	var actorID string
+	if err:=db.QueryRow(ctx,"INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-test-only') RETURNING id::text","ci-lead-"+suffix).Scan(&actorID);err!=nil{t.Fatalf("create admin actor: %v",err)}
+	app:=&app{db:db}
+	withActor:=func(req *http.Request)*http.Request{return req.WithContext(context.WithValue(req.Context(),sessionUserKey,actorID))}
+	body:=`{"source_channel":"whatsapp","stage":"new","subject":"Bedugul family tour","requested_service":"one_day_tour","requested_start_at":"2027-01-15T01:00:00Z","requested_end_at":"2027-01-15T09:00:00Z","passenger_count":4,"estimated_value":"1250000.00","currency":"IDR"}`
+	createReq:=withActor(httptest.NewRequest(http.MethodPost,"/api/v1/admin/leads",strings.NewReader(body)))
+	createRec:=httptest.NewRecorder();app.saveLead(createRec,createReq,true)
+	if createRec.Code!=http.StatusCreated{t.Fatalf("create lead status=%d body=%s",createRec.Code,createRec.Body.String())}
+	var created leadRecord;if err:=json.Unmarshal(createRec.Body.Bytes(),&created);err!=nil{t.Fatalf("decode lead: %v",err)}
+	if created.ID==""||created.Stage!="new"||created.EstimatedValue!="1250000.00"{t.Fatalf("unexpected created lead: %#v",created)}
+	listReq:=withActor(httptest.NewRequest(http.MethodGet,"/api/v1/admin/leads?source_channel=whatsapp&q=Bedugul",nil))
+	listRec:=httptest.NewRecorder();app.adminLeads(listRec,listReq)
+	if listRec.Code!=http.StatusOK||!strings.Contains(listRec.Body.String(),created.ID){t.Fatalf("lead list failed: status=%d body=%s",listRec.Code,listRec.Body.String())}
+	updated:=`{"source_channel":"whatsapp","stage":"qualified","subject":"Bedugul family tour","requested_service":"one_day_tour","requested_start_at":"2027-01-15T01:00:00Z","requested_end_at":"2027-01-15T09:00:00Z","passenger_count":4,"estimated_value":"1250000.00","currency":"IDR"}`
+	updateReq:=withActor(httptest.NewRequest(http.MethodPut,"/api/v1/admin/leads/"+created.ID,strings.NewReader(updated)));updateReq.SetPathValue("id",created.ID)
+	updateRec:=httptest.NewRecorder();app.saveLead(updateRec,updateReq,false)
+	if updateRec.Code!=http.StatusOK||!strings.Contains(updateRec.Body.String(),"\"qualified\""){t.Fatalf("update lead failed: status=%d body=%s",updateRec.Code,updateRec.Body.String())}
+	var audits int;if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM audit_events WHERE resource_type='lead' AND resource_id=$1",created.ID).Scan(&audits);err!=nil{t.Fatalf("count lead audit: %v",err)}
+	if audits!=2{t.Fatalf("expected create/update audit events, got %d",audits)}
+	badReq:=withActor(httptest.NewRequest(http.MethodPost,"/api/v1/admin/leads",strings.NewReader(`{"source_channel":"website","stage":"lost","subject":"Invalid lost lead"}`)))
+	badRec:=httptest.NewRecorder();app.saveLead(badRec,badReq,true)
+	if badRec.Code!=http.StatusBadRequest{t.Fatalf("lost lead without reason should be rejected, got %d",badRec.Code)}
+}
