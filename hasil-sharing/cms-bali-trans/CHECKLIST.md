@@ -177,6 +177,7 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 - [x] Label penyimpanan pada server mode dibedakan menjadi “Simpan ke database”; publikasi tetap merupakan tindakan terpisah.
 - [x] Publish/unpublish/archive pada API paket menyinkronkan status produk katalog, status harga ter-normalisasi, dan robots directive dalam transaksi yang sama.
 - [x] PostgreSQL integration test Bedugul memverifikasi draft → published (produk published, rate active, index,follow) → draft (rate draft, noindex); backend CI run #85 lulus.
+- [x] Integration test juga memastikan detail publik Bedugul mengembalikan HTTP 200 saat published dan HTTP 404 setelah unpublish; backend CI run #86 lulus.
 - [ ] Browser end-to-end dengan autentikasi admin: login, edit/simpan Bedugul, publish, dan verifikasi data bertahan setelah refresh.
 
 - [x] Bedugul detail page fetches the published CMS package by slug and updates title, summary, image, description, prices, itinerary, FAQ, and SEO without changing the master layout.
