@@ -63,7 +63,7 @@ Khusus halaman utama SPA, terdapat tindakan menu tambahan:
 
 ## Perilaku dan Ketergantungan
 
-- Tujuan rute bersama diatur dalam objek `routes` pada `global-shell.js`.
+- Tujuan rute bersama diatur dalam objek `routes` pada `global-shell.js`. Menu discovery harus mengarah ke satu hub kanonis per jenis informasi: Destinasi, Aktivitas & Pengalaman, Paket Wisata, dan Blog. Jangan membuat menu paralel Activity, Adventure, Experience, atau Things to Do.
 - Label dan tujuan tautan menu dibuat dari daftar `links` di berkas yang sama.
 - Interaksi pencarian, akun, bahasa/wilayah, dan menu seluler dihubungkan melalui perilaku aplikasi bersama; periksa `assets/js/interactions.js` sebelum mengubahnya.
 - Kerangka bersama disisipkan oleh `global-shell.js`; jangan menggandakan markup header di halaman masing-masing.
