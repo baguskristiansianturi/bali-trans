@@ -482,3 +482,14 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [x] Verifier bfba5fa6-74d5-428b-b76a-84de5e5b8ac7 VERIFIED: /readyz mengembalikan ready (database readiness).
 - [ ] Login dengan kredensial baru dan lakukan uji CRUD paket di browser; uji end-to-end dengan kredensial belum dapat dijalankan otomatis karena alat verifikasi tidak mengizinkan secret dimasukkan ke langkah browser.
 - [ ] Selesaikan validasi sinkronisasi rate legacy ke normalized pricing_rates pada setiap edit harga, sebelum menyatakan seluruh katalog One Day Tour cutover selesai.
+
+
+## Admin dashboard — command center dan account security (25 Desember 2026)
+- [x] Tambahkan endpoint `POST /api/v1/admin/password`: autentikasi sesi aktif, verifikasi password lama, minimum 14 karakter, bcrypt hash, dan pencabutan sesi admin lain.
+- [x] Tambahkan UI Pengaturan Akun di panel server-backed: form password saat ini/password baru/konfirmasi, validasi, dan feedback hasil API.
+- [x] Tambahkan Pusat Kendali dengan direktori 15 domain sesuai blueprint perusahaan; kartu menandai secara jujur modul yang punya endpoint dan modul yang belum siap operasional.
+- [x] Buka dashboard pada Pusat Kendali setelah sesi terautentikasi dan tata letak direktori responsif untuk layar mobile.
+- [ ] Build/test Go + JavaScript syntax CI untuk commit `140b83eb4c570a437934c2cdd0cba23ebc47ee7d`.
+- [ ] Deploy Railway dan verifikasi browser: command center, menu Pengaturan Akun, serta form ganti password terlihat.
+- [ ] Uji end-to-end perubahan password memakai akun admin secara aman; jangan menyatakan berhasil sebelum test autentikasi nyata PASS.
+- [ ] Implementasi layar operasional penuh per domain (CRM, promosi/pricing, dispatch, supplier, invoice, payment, finance, content, automation, reporting) sebelum modul tersebut diberi status siap.
