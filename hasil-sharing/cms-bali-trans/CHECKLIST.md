@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
