@@ -85,9 +85,10 @@ func (a *app) recordManualPayment(w http.ResponseWriter,r *http.Request){
  if in.Method!="cash"&&in.Method!="bank_transfer"&&in.Method!="edc"&&in.Method!="other"{writeError(w,400,"payment_method tidak valid");return};if len(in.Reference)>200||len(in.Notes)>500{writeError(w,400,"reference/notes terlalu panjang");return}
  paidAt:=time.Now().UTC();if strings.TrimSpace(in.PaidAt)!=""{d,err:=time.Parse(time.RFC3339,in.PaidAt);if err!=nil{writeError(w,400,"paid_at harus RFC3339");return};paidAt=d}
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi pembayaran");return};defer tx.Rollback(r.Context())
- var existingID,existingInvoice,existingAmount string
- err=tx.QueryRow(r.Context(),"SELECT id::text,COALESCE(invoice_id::text,''),amount::text FROM payments WHERE idempotency_key=$1",key).Scan(&existingID,&existingInvoice,&existingAmount)
- if err==nil{if existingInvoice!=r.PathValue("id")||existingAmount!=strings.TrimSpace(in.Amount){writeError(w,409,"Idempotency-Key sudah dipakai untuk pembayaran lain");return};if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal membaca pembayaran sebelumnya");return};writeJSON(w,200,map[string]any{"payment_id":existingID,"idempotent_replay":true});return}
+ var existingID string
+ var samePayment bool
+ err=tx.QueryRow(r.Context(),"SELECT id::text,(invoice_id=$2 AND amount=$3::numeric) FROM payments WHERE idempotency_key=$1",key,r.PathValue("id"),strings.TrimSpace(in.Amount)).Scan(&existingID,&samePayment)
+ if err==nil{if !samePayment{writeError(w,409,"Idempotency-Key sudah dipakai untuk pembayaran lain");return};if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal membaca pembayaran sebelumnya");return};writeJSON(w,200,map[string]any{"payment_id":existingID,"idempotent_replay":true});return}
  if !errors.Is(err,pgx.ErrNoRows){writeError(w,500,"gagal memeriksa idempotensi pembayaran");return}
  var status,currency,total,paid string
  err=tx.QueryRow(r.Context(),"SELECT status,currency::text,total_amount::text,amount_paid::text FROM invoices WHERE id=$1 FOR UPDATE",r.PathValue("id")).Scan(&status,&currency,&total,&paid)
