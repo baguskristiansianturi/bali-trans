@@ -9,29 +9,6 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-func (a *app) publishCatalogProduct(w http.ResponseWriter, r *http.Request) {
-	id := r.PathValue("id")
-	tx, err := a.db.Begin(r.Context())
-	if err != nil { writeError(w, 500, "gagal memulai publikasi produk"); return }
-	defer tx.Rollback(r.Context())
-	var productType, status string
-	err = tx.QueryRow(r.Context(), "SELECT product_type,status FROM catalog_products WHERE id=$1 FOR UPDATE", id).Scan(&productType,&status)
-	if errors.Is(err, pgx.ErrNoRows) { writeError(w,404,"produk tidak ditemukan"); return }
-	if err != nil { writeError(w,400,"ID produk tidak valid"); return }
-	if status != "draft" && status != "review" { writeError(w,409,"hanya produk draft atau review yang dapat dipublikasikan"); return }
-	var rateCount int
-	if err=tx.QueryRow(r.Context(),"SELECT COUNT(*) FROM pricing_rates WHERE product_id=$1 AND status IN ('draft','active')",id).Scan(&rateCount);err!=nil||rateCount==0 { writeError(w,409,"produk harus memiliki minimal satu pilihan harga"); return }
-	if productType=="activity" {
-		var categoryCount int
-		if err=tx.QueryRow(r.Context(),"SELECT COUNT(*) FROM catalog_product_categories WHERE product_id=$1",id).Scan(&categoryCount);err!=nil||categoryCount==0 { writeError(w,409,"aktivitas harus dimasukkan ke kategori terlebih dahulu"); return }
-	}
-	if _,err=tx.Exec(r.Context(),"UPDATE pricing_rates SET status='active',updated_at=NOW() WHERE product_id=$1 AND status='draft'",id);err!=nil { writeError(w,500,"gagal mengaktifkan harga"); return }
-	if _,err=tx.Exec(r.Context(),"UPDATE catalog_products SET status='published',updated_at=NOW() WHERE id=$1",id);err!=nil { writeError(w,500,"gagal mempublikasikan produk"); return }
-	if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"publish","catalog_product",id);err!=nil { writeError(w,500,"gagal mencatat audit publikasi"); return }
-	if err=tx.Commit(r.Context());err!=nil { writeError(w,500,"gagal menyelesaikan publikasi"); return }
-	writeJSON(w,200,map[string]any{"id":id,"status":"published","active_rates":rateCount})
-}
-
 type publicCatalogRate struct {
 	ID string `json:"id"`
 	Label string `json:"label"`
