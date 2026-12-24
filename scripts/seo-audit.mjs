@@ -226,7 +226,7 @@ for (const file of htmlFiles) {
   const source = fs.readFileSync(file, 'utf8');
   if (!/noindex/.test(robotsContent(source))) continue;
   const rel = path.relative(root, file).replaceAll(path.sep, '/');
-  const publicUrl = new URL(rel.replace(/(^|\\/)index\\.html$/i, '$1'), 'https://baguskristiansianturi.github.io/bali-trans/').href;
+  const publicUrl = new URL(rel.replace(/(^|\/)index\.html$/i, '$1'), 'https://baguskristiansianturi.github.io/bali-trans/').href;
   if (sitemapUrls.has(publicUrl)) {
     add(rel.startsWith('blog/') ? 'error' : 'warning', file, 'noindex-in-sitemap', 'URL halaman noindex sendiri tidak boleh tercantum di sitemap: ' + publicUrl);
   }
