@@ -685,3 +685,13 @@ Status verifikasi:
 - Railway deployment `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` SUCCESS untuk commit merge. Verifier healthz `5dc2072f-a83c-4936-9ae5-da9e8a49184a` VERIFIED: HTTP 200 (1980ms); readyz `2a2215bb-b550-4513-ba72-17545598421f` VERIFIED: HTTP 200 (378ms); public packages `f9261cba-95cd-4fc0-be43-294484ee7bee` VERIFIED: HTTP 200 (366ms), body `[]` karena tidak ada paket published.
 - Platform assessment: Railway + Neon terbukti menjalankan Go API dan PostgreSQL serta menjalankan migration 004. Belum membuktikan production uptime/SLA, backup/restore, object storage, worker/scheduler, kapasitas beban, payment/finance readiness atau Hostinger VPS. Tetap transition/test-only.
 - Pekerjaan ini menambahkan schema dasar, bukan domain CRUD/services. Berikutnya backend-only: modular domain boundaries, OpenAPI, customer/CRM APIs, product/catalogue APIs, pricing service, booking/availability, operations/fleet/vendor, invoice/payment/accounting, media storage, notification worker dan reporting. Frontend tetap ditunda sampai kontrak dan integration tests tiap domain stabil.
+
+
+## 25 Desember 2026 — CRM customer API deployed
+
+- PR #58 merged as `79218ba3c2d0110445fba22b478abb34c3125831`.
+- CI `51640790538` SUCCESS including PostgreSQL customer create/list/update and audit integration test, Go race, vet, build and Docker image.
+- API routes GET/POST `/api/v1/admin/customers`, GET/PUT `/api/v1/admin/customers/{id}`; strict validation, bounded pagination/search and audit in mutation transaction.
+- OpenAPI baseline added at `backend/openapi.yaml`; YAML syntax CI validation remains open.
+- Railway deployment `cfa1f543-ddb8-4086-a101-693afe956809` SUCCESS; verifier `48890a61-2423-4436-9f65-11759be17d66` VERIFIED: unauthenticated GET customer route returns 401 in 348ms.
+- No real customer records inserted. CRM consent/leads/follow-up/communication history/merge remain incomplete; frontend remains unchanged.
