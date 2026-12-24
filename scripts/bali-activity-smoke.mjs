@@ -25,12 +25,13 @@ try {
       scrollWidth: document.documentElement.scrollWidth,
       title: document.querySelector('.td-hero h1')?.textContent?.trim() || '',
       categoryCards: document.querySelectorAll('#tdResultsGrid .td-home-category-card').length,
+      destinationCards: document.querySelectorAll('#tdResultsGrid .td-home-destination-card').length,
       activityRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href') === 'bali-activity/'),
       destinationRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href')?.includes('page=destinations')),
       search: !!document.querySelector('#tdSearchInput')
     }));
     if (thingsMetrics.scrollWidth > thingsMetrics.width + 1) throw new Error(viewport.name + ' Things to Do horizontal overflow: ' + JSON.stringify(thingsMetrics));
-    if (!thingsMetrics.title || thingsMetrics.categoryCards < 1 || !thingsMetrics.activityRoute || !thingsMetrics.destinationRoute || !thingsMetrics.search) throw new Error(viewport.name + ' Things to Do hub is missing its discovery routes or search: ' + JSON.stringify(thingsMetrics));
+    if (!thingsMetrics.title || thingsMetrics.categoryCards < 1 || thingsMetrics.destinationCards < 1 || !thingsMetrics.activityRoute || !thingsMetrics.destinationRoute || !thingsMetrics.search) throw new Error(viewport.name + ' Things to Do hub is missing destination cards, discovery routes or search: ' + JSON.stringify(thingsMetrics));
 
     for (const query of ['Pantai Kuta', 'Belajar surfing']) {
       await thingsPage.locator('#tdSearchInput').fill(query);
