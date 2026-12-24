@@ -32,6 +32,9 @@ jobs:
           cache: true
           cache-dependency-path: backend/go.mod
 
+      - name: Check admin JavaScript syntax
+        run: node --check ../admin/api-admin.js && node --check ../admin/admin.js
+
       - name: Resolve Go dependencies
         run: go mod tidy
 
