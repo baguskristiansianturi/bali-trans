@@ -703,3 +703,10 @@ Status verifikasi:
 - Menambahkan langkah backend CI untuk mem-parse `backend/openapi.yaml` menggunakan Ruby standard YAML parser.
 - PR CI `51641409350` SUCCESS; langkah `Validate OpenAPI YAML syntax`, PostgreSQL integration tests, Go vet, API build, Docker build semuanya lulus.
 - Ini membuktikan sintaks YAML valid, bukan semantic conformance untuk seluruh API. OpenAPI harus diperluas per domain dan diuji terhadap handler.
+
+
+## 25 Desember 2026 — audit model katalog live untuk backend-first
+
+- Read-only audit Neon setelah deployment: migration ledger 4, 52 public tables; customers/vendors/invoices/payments = 0; `tour_packages` = 1 (Bedugul Tour Bali draft); `catalog_products` = 0. `pricing_rates` juga masih kosong.
+- Temuan arsitektur penting: data paket lama masih disimpan dalam `tour_packages.data` JSONB, termasuk harga, itinerary, FAQ dan SEO; tabel katalog/pricing normalized sudah tersedia tetapi belum terhubung. Jangan membuat CRUD katalog baru yang menghasilkan data ganda.
+- Langkah backend berikutnya adalah bridge teruji dan transaksional dari legacy package ke canonical catalog product/rates/itinerary/FAQ/SEO, tetap draft dan mempertahankan isi Bedugul. Setelah itu baru catalogue/pricing services dan API diselesaikan. Frontend tetap tidak disentuh.
