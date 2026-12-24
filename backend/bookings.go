@@ -160,6 +160,7 @@ func (a *app) changeBookingStatus(w http.ResponseWriter,r *http.Request) {
  if !bookingTransitions[previous][in.Status]{writeError(w,409,"perubahan status booking tidak diizinkan");return}
  if _,err=tx.Exec(r.Context(),"UPDATE bookings SET status=$1,updated_at=NOW() WHERE id=$2",in.Status,r.PathValue("id"));err!=nil{writeError(w,500,"gagal memperbarui status booking");return}
  if _,err=tx.Exec(r.Context(),"INSERT INTO booking_status_history(booking_id,previous_status,new_status,reason,actor_admin_id) VALUES($1,$2,$3,NULLIF($4,''),$5)",r.PathValue("id"),previous,in.Status,in.Reason,r.Context().Value(sessionUserKey));err!=nil{writeError(w,500,"gagal menyimpan riwayat status");return}
+ if in.Status=="cancelled"||in.Status=="completed"{if _,err=tx.Exec(r.Context(),"UPDATE booking_vehicle_allocations SET status='released',hold_expires_at=NULL WHERE booking_item_id IN (SELECT id FROM booking_items WHERE booking_id=$1) AND status IN ('held','confirmed')",r.PathValue("id"));err!=nil{writeError(w,500,"gagal melepaskan alokasi armada");return}}
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"status_change","booking",r.PathValue("id"));err!=nil{writeError(w,500,"gagal mencatat audit status");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"perubahan status gagal disimpan");return}
  result,err:=readBooking(r.Context(),a,r.PathValue("id"));if err!=nil{writeError(w,500,"gagal membaca booking");return};writeJSON(w,200,result)
