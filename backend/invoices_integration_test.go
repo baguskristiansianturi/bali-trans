@@ -1,0 +1,52 @@
+package main
+
+import (
+ "context"
+ "encoding/json"
+ "fmt"
+ "net/http"
+ "net/http/httptest"
+ "os"
+ "strings"
+ "testing"
+ "time"
+
+ "github.com/jackc/pgx/v5/pgxpool"
+)
+
+func TestBookingInvoiceIssueAndManualPaymentLifecycle(t *testing.T){
+ dsn:=os.Getenv("TEST_DATABASE_URL");if dsn==""{t.Skip("TEST_DATABASE_URL is not configured")}
+ ctx,cancel:=context.WithTimeout(context.Background(),45*time.Second);defer cancel()
+ db,err:=pgxpool.New(ctx,dsn);if err!=nil{t.Fatal(err)};defer db.Close();if err:=migrate(ctx,db);err!=nil{t.Fatal(err)}
+ suffix:=time.Now().UTC().Format("20060102150405000000000")
+ var actorID,productID,rateID,bookingID,customerID,itemID,invoiceID string
+ if err:=db.QueryRow(ctx,"INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-only') RETURNING id::text","ci-invoice-"+suffix).Scan(&actorID);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"INSERT INTO catalog_products(product_type,slug,name,status) VALUES('car_rental',$1,'CI Invoice Rental','published') RETURNING id::text","ci-invoice-"+suffix).Scan(&productID);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"INSERT INTO pricing_rates(product_id,label,amount,currency,rate_unit,status) VALUES($1,'Per vehicle',500000,'IDR','per_vehicle','active') RETURNING id::text",productID).Scan(&rateID);err!=nil{t.Fatal(err)}
+ defer func(){if invoiceID!=""{_,_=db.Exec(ctx,"ALTER TABLE invoice_lines DISABLE TRIGGER invoice_lines_protect_after_issue");_,_=db.Exec(ctx,"DELETE FROM payments WHERE invoice_id=$1",invoiceID);_,_=db.Exec(ctx,"DELETE FROM invoice_lines WHERE invoice_id=$1",invoiceID);_,_=db.Exec(ctx,"DELETE FROM invoices WHERE id=$1",invoiceID);_,_=db.Exec(ctx,"ALTER TABLE invoice_lines ENABLE TRIGGER invoice_lines_protect_after_issue")};if bookingID!=""{_,_=db.Exec(ctx,"DELETE FROM booking_vehicle_allocations WHERE booking_item_id IN (SELECT id FROM booking_items WHERE booking_id=$1)",bookingID);_,_=db.Exec(ctx,"DELETE FROM booking_status_history WHERE booking_id=$1",bookingID);_,_=db.Exec(ctx,"DELETE FROM booking_items WHERE booking_id=$1",bookingID);_,_=db.Exec(ctx,"DELETE FROM bookings WHERE id=$1",bookingID)};if customerID!=""{_,_=db.Exec(ctx,"DELETE FROM customers WHERE id=$1",customerID)};if rateID!=""{_,_=db.Exec(ctx,"DELETE FROM pricing_rates WHERE id=$1",rateID)};if productID!=""{_,_=db.Exec(ctx,"DELETE FROM catalog_products WHERE id=$1",productID)};_,_=db.Exec(ctx,"DELETE FROM admin_users WHERE id=$1",actorID)}()
+ a:=&app{db:db};start:=time.Now().UTC().Add(96*time.Hour).Truncate(time.Minute);end:=start.Add(8*time.Hour)
+ bookingBody:=fmt.Sprintf(`{"customer_name":"CI Invoice Customer","customer_email":"ci-%s@example.test","source_channel":"admin","item":{"product_id":"%s","rate_id":"%s","starts_at":"%s","ends_at":"%s","passenger_count":2}}`,suffix,productID,rateID,start.Format(time.RFC3339),end.Format(time.RFC3339))
+ bookingReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings",strings.NewReader(bookingBody));bookingReq.Header.Set("Idempotency-Key","ci-invoice-booking-"+suffix);bookingReq=bookingReq.WithContext(context.WithValue(ctx,sessionUserKey,actorID));bookingRec:=httptest.NewRecorder();a.createBooking(bookingRec,bookingReq)
+ if bookingRec.Code!=http.StatusCreated{t.Fatalf("create booking=%d %s",bookingRec.Code,bookingRec.Body.String())}
+ var created struct{Booking struct{ID string `json:"id"`} `json:"booking"`};if err:=json.Unmarshal(bookingRec.Body.Bytes(),&created);err!=nil{t.Fatal(err)};bookingID=created.Booking.ID
+ if err:=db.QueryRow(ctx,"SELECT customer_id::text FROM bookings WHERE id=$1",bookingID).Scan(&customerID);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"SELECT id::text FROM booking_items WHERE booking_id=$1",bookingID).Scan(&itemID);err!=nil{t.Fatal(err)}
+ invoiceReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/invoices",strings.NewReader(`{"document_type":"commercial_invoice","due_date":"2027-01-10","notes":"CI invoice test"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));invoiceReq.SetPathValue("id",bookingID);invoiceRec:=httptest.NewRecorder();a.createBookingInvoice(invoiceRec,invoiceReq)
+ if invoiceRec.Code!=http.StatusCreated{t.Fatalf("create invoice=%d %s",invoiceRec.Code,invoiceRec.Body.String())}
+ var draft struct{ID string `json:"id"`;Status string `json:"status"`;Total string `json:"total_amount"`;Lines []any `json:"lines"`};if err:=json.Unmarshal(invoiceRec.Body.Bytes(),&draft);err!=nil{t.Fatal(err)};invoiceID=draft.ID
+ if draft.Status!="draft"||draft.Total!="500000.00"||len(draft.Lines)!=1{t.Fatalf("draft invoice snapshot wrong: %+v",draft)}
+ issueReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/invoices/"+invoiceID+"/issue",strings.NewReader(`{"issue_date":"2026-12-26","due_date":"2027-01-10"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));issueReq.SetPathValue("id",invoiceID);issueRec:=httptest.NewRecorder();a.issueInvoice(issueRec,issueReq)
+ if issueRec.Code!=http.StatusOK{t.Fatalf("issue invoice=%d %s",issueRec.Code,issueRec.Body.String())}
+ var issued struct{InvoiceNumber string `json:"invoice_number"`;Status string `json:"status"`;Balance string `json:"balance_due"`};if err:=json.Unmarshal(issueRec.Body.Bytes(),&issued);err!=nil{t.Fatal(err)}
+ if issued.Status!="issued"||!strings.HasPrefix(issued.InvoiceNumber,"INV-202612-")||issued.Balance!="500000.00"{t.Fatalf("issued invoice state wrong: %+v",issued)}
+ if _,err:=db.Exec(ctx,"UPDATE invoice_lines SET description='tampered' WHERE invoice_id=$1",invoiceID);err==nil{t.Fatal("issued invoice lines must be immutable")}
+ if _,err:=db.Exec(ctx,"UPDATE invoices SET notes='tampered' WHERE id=$1",invoiceID);err==nil{t.Fatal("issued invoice financial/document fields must be immutable")}
+ record:=func(key,amount string,wantStatus int)map[string]any{body:=fmt.Sprintf(`{"amount":%q,"payment_method":"bank_transfer","reference":"CI-%s"}`,amount,key);req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/invoices/"+invoiceID+"/payments",strings.NewReader(body)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));req.SetPathValue("id",invoiceID);req.Header.Set("Idempotency-Key",key);rec:=httptest.NewRecorder();a.recordManualPayment(rec,req);if rec.Code!=wantStatus{t.Fatalf("payment %s status=%d body=%s",key,rec.Code,rec.Body.String())};var out map[string]any;if err:=json.Unmarshal(rec.Body.Bytes(),&out);err!=nil{t.Fatal(err)};return out}
+ first:=record("ci-invoice-payment-1-"+suffix,"200000",http.StatusCreated);if first["invoice_status"]!="partially_paid"{t.Fatalf("partial payment state: %+v",first)}
+ replay:=record("ci-invoice-payment-1-"+suffix,"200000",http.StatusOK);if replay["idempotent_replay"]!=true{t.Fatalf("idempotent payment replay failed: %+v",replay)}
+ second:=record("ci-invoice-payment-2-"+suffix,"300000",http.StatusCreated);if second["invoice_status"]!="paid"{t.Fatalf("final payment state: %+v",second)}
+ record("ci-invoice-payment-3-"+suffix,"1",http.StatusConflict)
+ detailReq:=httptest.NewRequest(http.MethodGet,"/api/v1/admin/invoices/"+invoiceID,nil);detailReq.SetPathValue("id",invoiceID);detailRec:=httptest.NewRecorder();a.getInvoice(detailRec,detailReq);if detailRec.Code!=http.StatusOK{t.Fatalf("get invoice=%d %s",detailRec.Code,detailRec.Body.String())}
+ var detail struct{Status string `json:"status"`;Paid string `json:"amount_paid"`;Balance string `json:"balance_due"`;Payments []any `json:"payments"`};if err:=json.Unmarshal(detailRec.Body.Bytes(),&detail);err!=nil{t.Fatal(err)}
+ if detail.Status!="paid"||detail.Paid!="500000.00"||detail.Balance!="0.00"||len(detail.Payments)!=2{t.Fatalf("final invoice ledger incorrect: %+v",detail)}
+}
