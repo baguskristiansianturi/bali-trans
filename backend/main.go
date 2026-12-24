@@ -82,7 +82,7 @@ func run() error {
 	if err := migrate(ctx, db); err != nil {
 		return fmt.Errorf("database migration: %w", err)
 	}
-	if err := ensureInitialOwner(ctx, db, adminPass); err != nil {
+	if err := ensureInitialOwner(ctx, db, adminPass, strings.EqualFold(os.Getenv("OWNER_PASSWORD_RESET_ONCE"), "true")); err != nil {
 		return fmt.Errorf("initialize Owner account: %w", err)
 	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
