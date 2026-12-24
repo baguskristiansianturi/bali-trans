@@ -1,6 +1,7 @@
 -- Product economics and reusable hierarchical catalogue taxonomy.
 ALTER TABLE pricing_rates
   ADD COLUMN IF NOT EXISTS cost_amount NUMERIC(14,2) CHECK (cost_amount IS NULL OR cost_amount >= 0),
+  ADD COLUMN IF NOT EXISTS operational_cost_amount NUMERIC(14,2) CHECK (operational_cost_amount IS NULL OR operational_cost_amount >= 0),
   ADD COLUMN IF NOT EXISTS compare_at_amount NUMERIC(14,2) CHECK (compare_at_amount IS NULL OR compare_at_amount >= amount);
 
 ALTER TABLE catalog_products DROP CONSTRAINT IF EXISTS catalog_products_product_type_check;
