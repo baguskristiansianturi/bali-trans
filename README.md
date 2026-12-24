@@ -1,8 +1,10 @@
-# Bali Trans — Travel Website Prototype
+# Bali Trans — Travel Website & CMS
 
-This repository is being prepared as a **structural and UX prototype** for the Bali Trans travel website. The public copy, brand presentation, and offers in this phase are temporary working content: they help us validate page hierarchy, navigation, responsive layouts, and user journeys. They must not be treated as final launch claims.
+Repository utama untuk website publik Bali Trans dan pengembangan CMS operasional. Frontend publik saat ini masih disajikan sebagai website statis melalui GitHub Pages. Fondasi backend Go + PostgreSQL tersedia di folder backend dan sedang disempurnakan; belum ada VPS/database produksi yang terhubung. Karena itu, checkout dan booking publik belum boleh dianggap sebagai transaksi produksi.
 
-## Prototype priorities
+Pengembangan mengikuti pendekatan production-first: bangun backend Go dan PostgreSQL yang persisten, uji alur nyata secara bertahap, dan integrasikan ke frontend yang sudah ada tanpa membuat ulang desain yang telah disetujui. Supabase tidak digunakan. Konten, harga, ketersediaan armada, dan klaim komersial tetap harus diverifikasi sebelum dipublikasikan sebagai penawaran aktif.
+
+## Prioritas pengembangan
 
 - Validate the homepage discovery flow and horizontal swipe/carousel behavior on mobile.
 - Validate breadcrumb hierarchy and back-navigation for every detail view.
@@ -57,16 +59,16 @@ The project has two delivery patterns: a query-routed client-rendered SPA in `in
 
 For page-specific work, edit the page's own HTML/CSS/JS where possible. Shared files such as `assets/js/global-shell.js`, `assets/js/navigation.js`, `assets/js/interactions.js`, `assets/js/data.js` and `assets/css/styles.css` have a larger blast radius and require regression checks. The homepage renderer `assets/js/views/home.js` is protected unless homepage changes are explicitly requested.
 
-## Not production-ready
+## Batasan produksi yang masih terbuka
 
-- Package/activity cards are prototype content, not verified inventory or bookable offers.
+- Kartu paket/aktivitas belum seluruhnya terhubung ke inventaris dan availability backend; jangan menyatakan semua produk dapat dipesan langsung.
 - Search is client-side and filters local prototype data; it is not live inventory search.
-- Checkout does not submit a real booking or process payment.
+- Checkout publik belum membuat booking persisten di backend produksi dan belum memproses pembayaran nyata.
 - Voucher/QR output is illustrative and is not a valid ticket.
 - Any visitor counts, reviews, verification badges, instant-confirmation claims, guarantees, payment logos, exchange rates, contact numbers, social links, or policy links must be verified, replaced, or removed before launch.
 - The actual WhatsApp number and final legal/business details must be confirmed before launch.
 - Remote Unsplash images need final selection and licensing/use review.
-- Keep the preview noindex until launch policy is reviewed.
+- Preview proyek dan halaman internal tetap noindex serta di luar sitemap.
 
 ## Audit and release discipline
 
