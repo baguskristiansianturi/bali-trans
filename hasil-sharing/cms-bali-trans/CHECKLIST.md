@@ -493,3 +493,26 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [x] Deploy Railway `41f58365-862f-4d2e-892d-21cc6140810d` SUCCESS; verifier login page `0371d129-5650-4008-8ddb-1c670bc901b4` VERIFIED dan source verifier settings/15-domain `d986704f-ba69-4f3a-b546-1ae62455f264` VERIFIED.
 - [ ] Uji end-to-end perubahan password memakai akun admin secara aman; jangan menyatakan berhasil sebelum test autentikasi nyata PASS.
 - [ ] Implementasi layar operasional penuh per domain (CRM, promosi/pricing, dispatch, supplier, invoice, payment, finance, content, automation, reporting) sebelum modul tersebut diberi status siap.
+
+## Snapshot implementasi terverifikasi — 26 Desember 2026
+
+### Sudah selesai dan live
+- [x] Admin CMS server menjadi runtime aktif; legacy localStorage admin script tidak lagi dimuat pada halaman produksi.
+- [x] Booking workspace: daftar/filter, detail, create inquiry dari produk/rate published, server-calculated price, status lifecycle, alasan perubahan, dan riwayat status.
+- [x] Fleet workspace: master model, registrasi unit fisik, status operasional, plate optional/blank default; foto katalog tidak dianggap sebagai unit armada.
+- [x] Pricing workspace: quote harga server, promosi create/list/status, target produk/rate, diskon percentage/fixed/override, usage limit dan audit; booking menyimpan subtotal/diskon/total snapshot serta konsumsi kuota promo atomik. Kalkulator saat ini memakai satu kode promo per transaksi; pajak belum dikonfigurasi.
+- [x] Availability & allocation: cek unit kompatibel per rentang waktu, maintenance blocks dan alokasi aktif dihormati, owned unit dapat di-hold/confirmed secara transaksional, hold kedaluwarsa dibersihkan, hold dapat dilepas, dan alokasi dilepas saat booking cancelled/completed. Unit mitra/on-demand tetap perlu konfirmasi manual.
+- [x] Bedugul published; public detail API HTTP 200; dua rate aktif Rp690.000/mobil dan Rp490.000/orang, lima itinerary, enam FAQ, SEO index/follow. Rate kanonis diselaraskan dengan harga publik dan diaudit.
+- [x] GitHub Pages deploy run #4328 (51663263059) SUCCESS; Railway deployment c8061007-1ede-4dc2-9738-eb1512ac13e3 SUCCESS; verifier 30739bda-5ee4-4fe2-ac22-331da6a6c078 VERIFIED.
+- [x] Backend CI #137 (51662026211) PASS; source validation #4440 (51663263033) PASS termasuk browser smoke mobile dan alur admin API.
+
+### Masih harus dibangun sebelum sistem perusahaan besar dinyatakan lengkap
+- [ ] Invoice, payment gateway/collection, refund, reconciliation, general ledger, accounts payable/receivable, cash/bank, budgeting, tax dan laporan laba-rugi.
+- [ ] Driver/guide operations, dispatch, assignment calendar, driver payout/commission, attendance dan HR.
+- [ ] Supplier, partner/reseller portal, kontrak, komisi, settlement dan rekonsiliasi partner.
+- [ ] CRM lifecycle lengkap, membership/loyalty, customer support/case management, WhatsApp/email automation.
+- [ ] Reporting/BI, forecasting, audit console lengkap, role/permission approval matrix, backup off-site dan restore drill.
+- [ ] Checkout/member/cart/wishlist dan customer self-service end-to-end.
+- [ ] Hosting produksi Hostinger VPS, secrets management, monitoring, backup off-server dan uji restore sebelum data pelanggan/transaksi penting digunakan. Railway/Neon Free tetap lingkungan transisi/non-kritis.
+
+Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual yang dimasukkan. Jangan membuat data palsu. ERP keseluruhan belum selesai; status modul tetap harus dibuktikan per domain.
