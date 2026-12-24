@@ -555,6 +555,9 @@ func (a *app) cleanupExpiredRecords(ctx context.Context) error {
 	if _, err := a.db.Exec(ctx, "DELETE FROM admin_sessions WHERE expires_at <= NOW()"); err != nil {
 		return fmt.Errorf("delete expired admin sessions: %w", err)
 	}
+	if _, err := a.db.Exec(ctx, "DELETE FROM customer_sessions WHERE expires_at <= NOW()"); err != nil {
+		return fmt.Errorf("delete expired member sessions: %w", err)
+	}
 	if _, err := a.db.Exec(ctx, `
 DELETE FROM auth_login_attempts
 WHERE updated_at < NOW() - INTERVAL '24 hours'
