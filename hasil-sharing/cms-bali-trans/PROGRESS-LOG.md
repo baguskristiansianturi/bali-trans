@@ -473,3 +473,14 @@ Status verifikasi:
 
 - Backend CI pertama setelah perubahan port menemukan kesalahan penempatan test baru (test berada sebelum deklarasi `package`). Ini diperbaiki pada commit `91cd683e8ff60705ac5debe63445cc930f68b499`; test kini berada setelah import. Run sebelumnya `51614583345` gagal pada parse test file sebelum menjalankan test, jadi belum menjadi bukti kegagalan aplikasi maupun kelulusan. CI harus dijalankan ulang dan lulus sebelum perubahan dianggap terverifikasi.
 - Catatan akses: Neon connector tersedia untuk disambungkan; belum ada resource Neon yang bisa dikelola sampai koneksi disetujui. Render workspace terkonfirmasi kosong. Tidak ada deployment yang dilakukan dan tidak ada resource berbayar dibuat.
+
+
+## 24 Desember 2026 — Neon database provisioned; Render blocked
+
+- Neon connector connected. Organization Free: Bagus Kristian (`org-rough-math-58291437`).
+- Created project `bali-trans-postgres` (`shiny-shape-01435072`) in `aws-ap-southeast-1`, PostgreSQL 17, database `bali_trans`, branch `production`, role `bali_trans_app`. Compute bounds: 0.25–1 CU. Account rejected custom suspend timeout and rejected requested 24-hour history retention; actual allowed history retention is 21,600 seconds (6 hours). The project is empty; no migrations or operational data have been written.
+- Connection string retrieved for later service configuration; never copy it into repository, progress log, or public output.
+- Created Render Blueprint `exs-dcmjljeq1p3s73dh19bg` from repository `render.yaml`. Planning failed with `need_payment_info`; no Render service was created and no deployment was started. The Blueprint remains configured for Free. Do not change to paid resources or add payment details without user approval.
+- GitHub backend workflow run `51614800592` succeeded on commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f`.
+- Source validation workflow run `51614800591` failed at `scripts/bali-activity-smoke.mjs:41`: at 320px, Things To Do search query “Belajar surfing” returned four matches including a broad destination and unrelated sunset/play cards. Shared shell tests across 57 pages and Admin Workspace persistence/responsive tests passed before the failure. Later workflow steps were skipped. This is a current frontend search regression/test mismatch to investigate separately; it is not evidence of a backend failure.
+- Updated `README.md` and `CHECKLIST.md` with the above evidence. No live API claim is made. Next infra gate: Render requires payment information before it will plan even the Free Blueprint; the Go API also requires `ADMIN_USERNAME` and `ADMIN_PASSWORD` (minimum 14 characters) before startup. After service creation, run DB migrations via startup and verify health/readiness, login, CSRF, CRUD, and persistence.
