@@ -918,3 +918,12 @@ Status verifikasi:
 - Current source validation workflow 4584: shared-shell route tests PASS; authenticated admin workspace smoke test still running at this update. The smoke test waits for admin bootstrap to finish before login to avoid a stale-auth race.
 
 - Per-unit vehicle year: migration 012 and Fleet Unit form/list store `model_year` on each physical vehicle unit, alongside its own DK plate. Backend CI run 213 passed; Railway deployment a1651842-5084-42e0-af36-94a7c3b3731f SUCCESS; verifier d91180c6-a375-4466-8ea6-91aef587f08c VERIFIED.
+
+
+## 25 Desember 2026 — dashboard, member, dan verifikasi terbaru
+
+- Membersihkan konflik CSS hamburger; deployed dan memverifikasi aset responsive navigation. Registry backend dashboard kini mengakui Ringkasan Bisnis sebagai partial karena summary/preferences/structure sudah tersedia, dan kartu registry diarahkan ke workspace Ringkasan.
+- Menambahkan guard pada tombol login: tombol dinonaktifkan sampai pemeriksaan sesi admin awal selesai. Production deployment `96561bdc-2191-4a87-b51e-ce1d3b0caec7` SUCCESS. Verifier login admin `4c71c062-ae0b-44a4-b312-a1ccb2d922f4`, Member registration UI `89b4cbd1-f29c-499f-959d-b8234d3a8dbf`, dan responsive/dashboard assets `d7393d82-20e9-447c-8a9d-d723e3ffd39f` semuanya VERIFIED.
+- Automated admin workspace smoke test masih gagal sebelum menyelesaikan bootstrap request `/api/v1/admin/me`; penyebab runtime belum teridentifikasi. Jangan klaim semua alur admin sudah lolos hanya dari pemeriksaan halaman login.
+- Belum end-to-end: login dengan kredensial riil, ganti password, transaksi pendaftaran member nyata, dan edit/publish paket Bedugul. Member registration form sudah tampil tetapi belum disubmit dengan email pelanggan sungguhan.
+- Scope yang masih perlu dibangun: wishlist/cart/checkout/itinerary member, email verification, dispatch dan penugasan, supplier/mitra, finance ledger, refund/settlement, upload media, automation, granular RBAC, dan laporan BI.
