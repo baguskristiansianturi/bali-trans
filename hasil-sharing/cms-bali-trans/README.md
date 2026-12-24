@@ -205,3 +205,15 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Foto utama/galeri dan alt text berada pada master model untuk katalog sewa mobil; foto identifikasi unit bersifat internal dan tidak boleh mempublikasikan dokumen atau nomor polisi.
 - Spesifikasi rinci dan urutan implementasi ada di COMMERCE-INVENTORY-ARCHITECTURE.md bagian 11. Ini keputusan desain, bukan klaim bahwa endpoint/UI armada sudah berfungsi.
 - Pemeriksaan workflow source structure terakhir (run 51634034525) berakhir failure; GitHub Pages docs deploy run 51634034497 sukses. Deployment aplikasi Railway tetap pada versi sebelumnya; belum ada implementasi armada yang dideploy.
+
+
+## Keputusan lanjutan produk dan dashboard — 25 Desember 2026
+
+- Foto armada adalah aset visual katalog pada master model. Identitas unit terutama nomor polisi; field wilayah/nomor plat boleh kosong sampai admin mengisi data kendaraan nyata. Kode unit internal tetap terpisah untuk penjadwalan.
+- Produk One Day Tour/Multi-Day Tour tetap dapat dijual walaupun kalender unit rental penuh. Pemenuhan kendaraan tour diatur sebagai operasional terpisah; jangan otomatis menandai paket sold out akibat stok rental.
+- Harga dasar, harga jual, harga coret/pembanding, diskon, dan masa promosi wajib dikelola backend. Frontend menampilkan hasil API, bukan menentukan diskon.
+- Dashboard ditata sebagai modul: Pemesanan & Operasional; Konten & Katalog (blog, paket tour, aktivitas); Armada; Harga & Promosi; Pelanggan & Member; Commerce (wishlist, cart, checkout); Pengaturan.
+- Area member mencakup pendaftaran, verifikasi/login, profil dan riwayat. Wishlist/cart/checkout dibangun setelah fondasi order, keamanan dan keputusan guest checkout/payment gateway jelas.
+- Strategi pengerjaan: satu produk One Day Tour dibangun end-to-end dan diuji dari admin sampai halaman pelanggan, termasuk harga/promo, API, frontend mobile/desktop, pemesanan dan persistensi. Setelah lulus, baru perluas ke produk lain.
+- Railway Free tetap lingkungan eksperimen/transisi tanpa upgrade atau pembayaran otomatis. Ukur sleep/cold start, kredit, stabilitas dan deploy; jangan tempatkan transaksi/data kritis sebelum backup/restore dan hosting produksi aman.
+- Rincian lengkap ada di `COMMERCE-INVENTORY-ARCHITECTURE.md` bagian 12–16 dan checklist aktif.
