@@ -798,3 +798,13 @@ Status verifikasi:
 - Schema diperbaiki pada commit `c8062addc09ad1443015cb8770e9afb5c58879ae` dengan pola nominal desimal yang valid.
 - Backend CI run `51652077529` (run #78) terpicu ulang; status terakhir saat handoff: **in progress**, belum ada hasil PostgreSQL test/race/vet/build.
 - Deployment Railway masih pada commit lama `653cc9778c83d07fbeacdbc8c24b058637a58651`; jangan klaim lead API live sebelum deployment baru dan endpoint check berhasil.
+
+## 25 Desember 2026 — CMS server dan integrasi Bedugul / One Day Tour
+
+- Audit menemukan Admin Workspace di GitHub Pages masih memakai `localStorage`, sedangkan CMS server yang benar berada di Railway `/admin/`. `admin/config.js` kini mengarahkan jalur Admin GitHub Pages ke CMS server; Pages deploy run `51653124815` (run #4192) SUCCESS.
+- Label simpan pada server mode diperjelas menjadi “Simpan ke database”; setelah tersimpan, status publikasi tetap dilakukan terpisah melalui aksi Publikasikan.
+- Memperbaiki pola validasi nominal lead desimal (`7f8edc72`). Backend CI run #79 SUCCESS; deployment Railway `5442a463-838d-40ee-9ad8-51664b5868d5` SUCCESS. Verifier `/readyz` VERIFIED (HTTP 200) dan browser verifier CMS VERIFIED: halaman `/admin/` menampilkan “Masuk ke CMS” beserta form login.
+- Menambahkan sinkronisasi lifecycle legacy package → canonical catalog: publish mengaktifkan produk/harga dan `index,follow`; unpublish mengembalikan draft/noindex; archive mengarsipkan produk/harga. Mutasi dilakukan dalam transaksi yang sama. PostgreSQL integration test khusus Bedugul lulus pada backend CI run #85.
+- Public package GET API diberi CORS read-only tanpa kredensial. Halaman `bedugul-tour.html` dan kartu Bedugul pada `full-day-tour-bali.html` sekarang mengambil data CMS saat statusnya published; master layout dan fallback HTML tetap dipertahankan. GitHub Pages deploy run #4203 SUCCESS.
+- **Status yang belum boleh diklaim selesai:** record Bedugul di database masih berstatus draft pada saat catatan ini dibuat; publikasi produksi dan pemeriksaan endpoint publik HTTP 200 masih menunggu aksi publish terautentikasi. Renderer generic untuk semua produk One Day Tour, Media Library, preview privat, dan uji fisik Android tetap terbuka.
+- Backend deployment terbaru yang memuat sinkronisasi lifecycle dan CORS sedang diproses pada saat catatan ini dibuat; belum boleh disebut live sampai Railway menyatakan SUCCESS dan verifier lulus.
