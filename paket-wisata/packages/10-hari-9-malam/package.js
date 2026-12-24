@@ -9,7 +9,6 @@
   "priceWithoutHotel": 7850000,
   "minGuests": 2,
   "source": "Bali Golden Tour",
-  "sourceUrl": "https://www.baligoldentour.com/bali-tour-packages-10-days-9-nights.php",
   "daysData": [
     {
       "n": "01",
