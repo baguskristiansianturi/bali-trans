@@ -11,6 +11,7 @@ func (a *app) adminDashboardSummary(w http.ResponseWriter, r *http.Request) {
 	var out struct {
 		BusinessDate string `json:"business_date"`
 		Customers int64 `json:"customers"`
+		MemberAccounts int64 `json:"member_accounts"`
 		NewCustomersMonth int64 `json:"new_customers_month"`
 		LeadsOpen int64 `json:"leads_open"`
 		BookingsMonth int64 `json:"bookings_month"`
@@ -29,6 +30,7 @@ func (a *app) adminDashboardSummary(w http.ResponseWriter, r *http.Request) {
 SELECT
   (NOW() AT TIME ZONE 'Asia/Makassar')::date::text,
   (SELECT COUNT(*) FROM customers WHERE status='active'),
+  (SELECT COUNT(*) FROM customer_accounts WHERE status='active'),
   (SELECT COUNT(*) FROM customers WHERE status='active' AND created_at >= (date_trunc('month', NOW() AT TIME ZONE 'Asia/Makassar') AT TIME ZONE 'Asia/Makassar')),
   (SELECT COUNT(*) FROM leads WHERE stage NOT IN ('won','lost')),
   (SELECT COUNT(*) FROM bookings WHERE created_at >= (date_trunc('month', NOW() AT TIME ZONE 'Asia/Makassar') AT TIME ZONE 'Asia/Makassar')),
@@ -42,7 +44,7 @@ SELECT
   (SELECT COUNT(*) FROM catalog_products WHERE status='published'),
   (SELECT COUNT(*) FROM follow_up_tasks WHERE status IN ('open','in_progress') AND due_at IS NOT NULL AND due_at <= NOW()),
   'IDR'
-`).Scan(&out.BusinessDate,&out.Customers,&out.NewCustomersMonth,&out.LeadsOpen,&out.BookingsMonth,&out.BookingsNeedAction,&out.BookingsUpcoming,&out.RevenueMonth,&out.RevenueMonthUSD,&out.OutstandingInvoices,&out.OutstandingInvoicesUSD,&out.ActiveFleetUnits,&out.PublishedProducts,&out.FollowUpsDue,&out.Currency)
+`).Scan(&out.BusinessDate,&out.Customers,&out.MemberAccounts,&out.NewCustomersMonth,&out.LeadsOpen,&out.BookingsMonth,&out.BookingsNeedAction,&out.BookingsUpcoming,&out.RevenueMonth,&out.RevenueMonthUSD,&out.OutstandingInvoices,&out.OutstandingInvoicesUSD,&out.ActiveFleetUnits,&out.PublishedProducts,&out.FollowUpsDue,&out.Currency)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal menghitung ringkasan dashboard")
 		return
