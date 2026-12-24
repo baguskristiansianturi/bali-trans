@@ -106,7 +106,7 @@ func TestLegacyPackagePublishSynchronizesCanonicalCatalog(t *testing.T) {
 		t.Fatalf("create test actor: %v", err)
 	}
 	defer func() {
-		_, _ = db.Exec(ctx, "UPDATE tour_packages SET status='draft',data=jsonb_set(data,'{status}','"draft"'::jsonb),published_at=NULL WHERE id=$1", packageID)
+		_, _ = db.Exec(ctx, `UPDATE tour_packages SET status='draft',data=jsonb_set(data,'{status}','"draft"'::jsonb),published_at=NULL WHERE id=$1`, packageID)
 		_, _ = db.Exec(ctx, "UPDATE catalog_products SET status='draft' WHERE id=$1", productID)
 		_, _ = db.Exec(ctx, "UPDATE pricing_rates SET status='draft' WHERE product_id=$1 AND status <> 'archived'", productID)
 		_, _ = db.Exec(ctx, "UPDATE catalog_product_seo SET robots_directive='noindex,nofollow' WHERE product_id=$1", productID)
