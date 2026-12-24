@@ -38,7 +38,7 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 8 {
+	if migrationCount != 10 {
 		t.Fatalf("expected ten recorded migrations, got %d", migrationCount)
 	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
