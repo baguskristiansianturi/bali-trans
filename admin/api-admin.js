@@ -28,7 +28,7 @@ const api=async(path,options={})=>{
   const csrf=document.cookie.split('; ').find(x=>x.startsWith('bt_admin_csrf='))?.split('=').slice(1).join('=');
   if(csrf)headers.set('X-CSRF-Token',decodeURIComponent(csrf));
  }
- const response=await fetch('/api/v1'+path,{...options,method,headers,credentials:'same-origin'});
+ const response=await fetch('/api/v1'+path,{...options,method,headers,credentials:'same-origin',signal:options.signal||AbortSignal.timeout(12000)});
  if(response.status===204)return null;
  const type=response.headers.get('content-type')||'';
  const body=type.includes('application/json')?await response.json():null;
@@ -254,7 +254,7 @@ menuScrim.addEventListener('click',closeMobileMenu);
 document.querySelector('.sidebar')?.addEventListener('click',e=>{if(e.target.closest('[data-view]'))closeMobileMenu()});
 const exportData=()=>{const blob=new Blob([JSON.stringify({format:'bali-trans-cms-backup',version:1,exportedAt:new Date().toISOString(),packages:items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bali-trans-cms-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup database diunduh.')};
 const save=async event=>{event.preventDefault();if(busy)return;const p=collect(),error=valid(p);if(error){notify(error);return}busy=true;try{if(p.id){await api('/admin/packages/'+encodeURIComponent(p.id),{method:'PUT',body:JSON.stringify(p)})}else{const created=await api('/admin/packages',{method:'POST',body:JSON.stringify(p)});p.id=created.id}$('saveStatus').textContent='Tersimpan di database server';await load();notify('Paket berhasil disimpan ke database.');view('packages')}catch(e){notify(e.message||'Gagal menyimpan paket.')}finally{busy=false}};
-$('apiLoginForm').addEventListener('submit',async event=>{event.preventDefault();const error=$('apiLoginError');error.textContent='';const button=event.submitter;button.disabled=true;try{await api('/admin/login',{method:'POST',body:JSON.stringify({username:$('apiUsername').value.trim(),password:$('apiPassword').value})});$('apiPassword').value='';showApp();await load();view('command');await Promise.all([renderDirectory(),loadDashboard(),loadDashboardPreferences()]);window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){error.textContent=e.message||'Login gagal.'}finally{button.disabled=false}});
+$('apiLoginForm').addEventListener('submit',async event=>{event.preventDefault();const error=$('apiLoginError');error.textContent='';error.setAttribute('aria-live','polite');const button=event.submitter;button.disabled=true;try{await api('/admin/login',{method:'POST',body:JSON.stringify({username:$('apiUsername').value.trim(),password:$('apiPassword').value})});$('apiPassword').value='';showApp();await load();view('command');await Promise.all([renderDirectory(),loadDashboard(),loadDashboardPreferences()]);window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){error.textContent=e.name==='TimeoutError'?'Server CMS tidak merespons dalam 12 detik. Periksa koneksi server lalu coba lagi.':(e.message||'Login gagal.')}finally{button.disabled=false}});
 const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}items=[];showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
 document.addEventListener('click',async event=>{
  const v=event.target.closest('[data-view]');if(v){if(v.dataset.view==='editor')clearForm();view(v.dataset.view);return}
@@ -275,5 +275,5 @@ $('filterStatus')?.addEventListener('change',renderPackages);
 ['exportTop','exportSide','quickBackup'].forEach(id=>$(id)?.addEventListener('click',exportData));
 $('importButton')?.setAttribute('disabled','disabled');
 $('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah mekanisme migrasi tervalidasi');
-(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){showGate()}finally{if(loginButton)loginButton.disabled=false;window.__BALI_ADMIN_BOOT_COMPLETE=true}})();
+(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){showGate();if(e.name==='TimeoutError')$('apiLoginError').textContent='Server CMS belum merespons. Form login tetap tersedia; coba lagi setelah server aktif.';else if(e.status&&e.status!==401)$('apiLoginError').textContent=e.message||'Server CMS belum siap.'}finally{if(loginButton)loginButton.disabled=false;window.__BALI_ADMIN_BOOT_COMPLETE=true}})();
 })();
