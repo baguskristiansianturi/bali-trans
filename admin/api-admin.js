@@ -168,8 +168,8 @@ catalogView.innerHTML='<div class="heading"><div><p class="eyebrow">PRODUCT & SE
 document.querySelector('.content')?.append(catalogView);
 const loadCatalogCategories=async()=>{
  const d=await api('/admin/catalog/categories');const rows=d.items||[];const byId=Object.fromEntries(rows.map(x=>[x.id,x]));
- $('catalogCategory').innerHTML='<option value="">Pilih kategori</option>'+rows.map(x=>{const parent=byId[x.parent_id];return '<option value="'+escapeHTML(x.id)+'">'+escapeHTML(parent?parent.name+' / '+x.name:x.name)+'</option>'}).join('');
- $('catalogCategoryParent').innerHTML='<option value="">Kategori utama</option>'+rows.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML((byId[x.parent_id]?byId[x.parent_id].name+' / ':'')+x.name)+'</option>').join('');
+ $('catalogCategory').innerHTML='<option value="">Pilih kategori</option>'+rows.filter(x=>rows.some(y=>y.parent_id===x.id)===false).filter(x=>!!x.parent_id).map(x=>{const parent=byId[x.parent_id];return '<option value="'+escapeHTML(x.id)+'">'+escapeHTML(parent?parent.name+' / '+x.name:x.name)+'</option>'}).join('');
+ $('catalogCategoryParent').innerHTML='<option value="">Kategori utama</option>'+rows.filter(x=>!x.parent_id).map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+'</option>').join('');
 };
 const loadCatalogFleetModels=async()=>{
  const d=await api('/admin/fleet/models?status=active');const rows=d.items||[];
