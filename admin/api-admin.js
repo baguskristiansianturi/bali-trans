@@ -1,6 +1,5 @@
 (()=>{'use strict';
-if(location.hostname.endsWith('github.io'))return;
-window.BALI_TRANS_API_MODE=true;
+if(!window.BALI_TRANS_API_MODE)return;
 const $=id=>document.getElementById(id);
 let items=[],busy=false;
 const api=async(path,options={})=>{
