@@ -85,6 +85,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Hubungkan data published ke katalog dan halaman detail publik tanpa mengubah URL atau master UI.
 - [ ] Buat fixture paket kedua untuk membuktikan template reusable; jangan dipublikasikan.
 - [ ] Regression test Bedugul dan paket kedua pada mobile/desktop.
+- [ ] Periksa dan perbaiki kegagalan smoke test tab hari terakhir pada halaman paket 8 hari (run `51564264390`, `scripts/package-page-smoke.mjs:117`); lanjutkan uji 8–10 hari tanpa mengubah desain yang sudah disetujui.
 
 ## P4 — Media Library
 
@@ -137,6 +138,9 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - Backend CI run `51562824652`: success; PostgreSQL integration, Go race tests, vet, build, dan Docker image build lulus.
 - Backend CI run `51564264400`: success; test strict JSON tambahan, Go race tests, vet, build, dan Docker image build lulus.
 - GitHub Pages deployment run `51562996656`: success untuk website statis/dokumen saja, **bukan** deployment Go API.
+- Backend CI run `51564264400`: success.
+- Source validation run `51564264390`: failure pada mobile smoke test, tepatnya tab hari terakhir paket 8 hari tidak aktif; shared shell/footer dan admin Bedugul edit test lulus.
+- SEO Monitor run `51564264369`: failure pada temuan site-wide yang dirinci di `PROGRESS-LOG.md`.
 - Website validation run `51562996746`: status terakhir pada catatan lama masih berjalan; harus diperiksa ulang sebelum menyatakan lulus/gagal.
 - Commit terakhir yang diperiksa saat pembaruan dokumen: `38b8b5d4c276079a998f905c4f90b85012b36fa8`.
 
