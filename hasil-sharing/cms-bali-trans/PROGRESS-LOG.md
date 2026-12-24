@@ -381,3 +381,30 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Integration test baru membuat schema PostgreSQL terisolasi dari migration 001 tanpa schema_migrations, lalu menjalankan migration runner. Runner membuat ledger, mengadopsi schema lama melalui migration 001 idempotent, dan menerapkan migration 002 serta 003.
 - Test memastikan ledger berisi tiga versi, lalu menjalankan migrate kembali dan memastikan tidak ada duplikasi version row.
 - Backend CI run 51599312525 lulus seluruh rangkaian: PostgreSQL integration tests termasuk legacy upgrade, Go race+coverage, go vet, API build, dan production Docker image build.
+
+## 24 Desember 2026 — audit dan pembersihan tautan keluar
+
+Permintaan: tidak boleh ada navigasi publik Bali Trans yang mengirim pengunjung ke halaman website pihak lain.
+
+Temuan dan perubahan:
+- Katalog Aktivitas & Pengalaman: tautan foto/kredit ke halaman file Wikimedia diubah menjadi kredit teks; tautan Google Maps pada header detail dan bagian lokasi diubah menjadi informasi area non-klik.
+- Halaman Sewa Mobil: tautan kredit peta ke Maps Gallery diubah menjadi kredit teks.
+- Halaman kredit foto: tautan ke halaman lisensi Creative Commons dan halaman file sumber dihapus; nama fotografer dan jenis lisensi tetap tampil sebagai teks.
+- Konten legacy Lovina: tautan rujukan Indonesia Travel dihapus dan kalimat disusun ulang tanpa tautan keluar.
+- Data paket 5–10 hari: metadata sourceUrl ke situs Bali Golden Tour dihapus dari bundle publik; tidak digunakan oleh template tampilan.
+- Template itinerary multi-day: tautan tempat hanya dibuat bila target berupa path internal (./, /, #, atau ?); URL eksternal tidak dirender sebagai tautan.
+- CTA booking dan berbagi WhatsApp dipertahankan karena merupakan kanal komunikasi pelanggan. Gambar, font, dan CDN eksternal tidak diubah karena bukan tautan navigasi.
+- Guard baru scripts/no-external-links.mjs memeriksa HTML/JS/JSON dan dihubungkan ke workflow validate-prototype.yml.
+
+Commit utama:
+- be252ecd — hapus tautan peta dan sumber foto dari detail aktivitas.
+- 1ad3390c dan 469e208c — kredit foto menjadi teks tanpa tautan eksternal.
+- 9b3f95ea — hapus tautan kredit peta pada katalog sewa mobil.
+- 0bb609f0 — hapus tautan referensi Indonesia Travel dari konten legacy.
+- 415b570d–09917d01 — hapus sourceUrl kompetitor dari data paket 5–10 hari.
+- 5a8c90ed — batasi link tempat pada template itinerary ke path internal.
+- 39c34702, abd0cb8a, 72258ab9 — tambahkan dan koreksi guard CI untuk tautan keluar.
+
+Status verifikasi:
+- Belum menyatakan audit final lulus sampai workflow terbaru menjalankan guard, semua smoke test lulus, dan halaman live diperiksa kembali.
+- Tautan WhatsApp booking/share adalah pengecualian yang disengaja; tidak ada tautan keluar ke halaman operator, OTA, kompetitor, peta, atau sumber foto yang dimaksudkan untuk navigasi publik.
