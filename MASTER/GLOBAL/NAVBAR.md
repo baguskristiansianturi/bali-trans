@@ -90,3 +90,13 @@ Dampak tinggi. Perubahan dapat memengaruhi rute SPA dan halaman mandiri yang mem
 - Susunan navigasi utama desktop yang diharapkan perlu dikonfirmasi terhadap halaman yang tayang.
 - Kumpulan ikon final yang disetujui, ukuran area sentuh, dan perilaku tablet terperinci belum dicatat sebagai standar tetap.
 - Pemeriksaan visual pada perangkat nyata tidak boleh diklaim hanya berdasarkan pemeriksaan kode.
+
+## Rute fokus yang berlaku — 24 Desember 2026
+
+- Destinasi: hub destinasi SPA yang sudah ada.
+- Aktivitas: satu katalog kanonis /things-to-do-bali.html.
+- Paket Tour: katalog Paket Wisata Multi-Hari /paket-wisata-bali.html.
+- Sewa Mobil: /sewa-mobil-bali.html.
+- Blog: katalog /blog/.
+
+Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut sekarang diteruskan ke katalog One Day Tour /full-day-tour-bali.html. One Day Tour dan Multi-Day Tour adalah dua jenis produk berbeda dan tidak boleh saling menggantikan.
