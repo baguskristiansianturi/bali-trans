@@ -112,7 +112,11 @@ Perhatikan bahwa `assets/js/data.js` dan `content/bali-master-data.json` saat in
 
 Jangan mengasumsikan bahwa seluruh frontend langsung dapat diubah menjadi API-driven dalam satu langkah. Lakukan integrasi bertahap, pertahankan URL publik, dan sediakan fallback/build strategy yang jelas selama masa transisi.
 
-## 8. Cara melanjutkan proyek pada chat baru
+## 8. Audit SEO master Bedugul
+
+Sebelum pembangunan CMS, struktur SEO halaman Bedugul sedang disempurnakan tanpa perubahan desain visual maupun copy yang terlihat. Catatan temuan, perubahan metadata, standar gambar, serta pekerjaan yang belum selesai ada di `BEDUGUL-SEO-AUDIT.md`. Status tahapannya ada di bagian **Tahap Pra-CMS — Penyempurnaan struktur SEO master Bedugul** pada `CHECKLIST.md`. Struktur SEO ini akan menjadi acuan awal untuk keluarga template Bali One Day Tour setelah audit foto dan validasi teknis selesai.
+
+## 9. Cara melanjutkan proyek pada chat baru
 
 Jika Mas Bagus meminta melanjutkan CMS Bali Trans:
 1. Buka dokumen ini dan `CHECKLIST.md`.
