@@ -263,3 +263,15 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Pages deployment run `51588748465`: build dan deploy **success** setelah perubahan CSS dan QA.
 - Satu kegagalan yang tersisa pada run validasi adalah audit global HTML/SEO/struktur yang sudah ada di luar cakupan halaman ini: brand references internal di file publik, halaman preview yang belum noindex, sitemap/robots preview, halaman publik yang belum masuk sitemap, inline CSS/JS pada halaman lain, serta inline style pada `assets/js/views/detail.js`. Tidak ada temuan audit tersebut yang menunjuk ke katalog Bali Activity atau 14 detail watersport yang diperbaiki.
 - URL publik: `https://baguskristiansianturi.github.io/bali-trans/bali-activity/` dan `https://baguskristiansianturi.github.io/bali-trans/watersport-banana-boat.html`. Automated Pages deployment success sudah terkonfirmasi; pemeriksaan visual manual pada perangkat Android fisik masih belum dilakukan.
+
+
+## 24 Desember 2026 — audit dan penataan taksonomi Bali Activity
+
+- Temuan: katalog mencampur kategori induk dengan jenis aktivitas dan nama destinasi. Contoh keliru: Zoo & Safari diperlakukan setara dengan kategori induk, padahal Bali Safari dan Bali Zoo adalah destinasi; kebun binatang/safari adalah subkategori/jenis atraksi.
+- Taksonomi induk diseragamkan menjadi enam kelompok: (1) Bahari & Aktivitas Air; (2) Petualangan & Outdoor; (3) Satwa & Konservasi; (4) Rekreasi & Hiburan; (5) Budaya & Tradisi; (6) Relaksasi & Wellness.
+- Contoh pemetaan: 14 halaman detail watersport berada di Bahari & Aktivitas Air; surfing/watersport/snorkeling/diving/cruise adalah subkategori/aktivitas. ATV, rafting, jeep tour, trekking, zipline berada di Petualangan & Outdoor. Bali Safari dan Bali Zoo berada di Satwa & Konservasi; nama tempat disimpan sebagai place/destination, bukan category.
+- Shortcut dan tile kategori katalog sekarang menampilkan enam kategori induk. Kartu contoh aktivitas memakai atribut terpisah `data-parent-category`, `data-subcategory`, `data-place`, dan `data-location`. Filter induk menampilkan semua kartu yang berada di bawah induk itu; pencarian dapat mencari aktivitas maupun destinasi.
+- Implementasi: `bali-activity/index.html`, `assets/js/pages/bali-activity.js`, `assets/css/pages/bali-activity.css`; smoke test `scripts/bali-activity-smoke.mjs` diperbarui untuk enam induk.
+- Batasan data: katalog saat ini hanya memiliki empat kartu contoh editorial. Kategori induk sudah ditetapkan, tetapi Rekreasi & Hiburan, Budaya & Tradisi, dan Relaksasi & Wellness belum memiliki inventaris kartu produk yang terverifikasi. Jangan mengisi destinasi/produk rekaan; tambahkan setelah data aktivitas disetujui.
+- Perubahan ini menata taksonomi katalog Bali Activity. Landing page Watersport Tanjung Benoa dan Adventure adalah halaman subkategori/kelompok, bukan kategori induk tersendiri.
+- Deployment dan hasil browser workflow untuk commit taksonomi masih perlu dikonfirmasi sebelum menyatakan live.
