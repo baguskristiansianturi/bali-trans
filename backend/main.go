@@ -127,6 +127,8 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/packages", a.requireAdmin(http.HandlerFunc(a.createPackage)))
 	mux.Handle("GET /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.adminPackage)))
 	mux.Handle("PUT /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.updatePackage)))
+	mux.Handle("POST /api/v1/admin/packages/{id}/publish", a.requireAdmin(http.HandlerFunc(a.publishPackage)))
+	mux.Handle("POST /api/v1/admin/packages/{id}/unpublish", a.requireAdmin(http.HandlerFunc(a.unpublishPackage)))
 	mux.Handle("DELETE /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.deletePackage)))
 	mux.HandleFunc("GET /api/v1/packages", a.publicPackages)
 	mux.HandleFunc("GET /api/v1/packages/{slug}", a.publicPackage)
@@ -598,6 +600,10 @@ func (a *app) createPackage(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if status != "draft" {
+		writeError(w, http.StatusBadRequest, "paket baru harus disimpan sebagai draft")
+		return
+	}
 	tx, err := a.db.Begin(r.Context())
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal memulai penyimpanan paket")
@@ -630,7 +636,7 @@ RETURNING id::text`, slug, name, status, data).Scan(&id)
 }
 
 func (a *app) updatePackage(w http.ResponseWriter, r *http.Request) {
-	data, slug, name, status, ok := readPackageInput(w, r)
+	data, slug, name, _, ok := readPackageInput(w, r)
 	if !ok {
 		return
 	}
@@ -642,10 +648,31 @@ func (a *app) updatePackage(w http.ResponseWriter, r *http.Request) {
 	}
 	defer tx.Rollback(r.Context())
 
+	var currentStatus string
+	err = tx.QueryRow(r.Context(), "SELECT status FROM tour_packages WHERE id=$1 FOR UPDATE", id).Scan(&currentStatus)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca status paket")
+		return
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(data, &payload); err != nil {
+		writeError(w, http.StatusBadRequest, "data paket tidak valid")
+		return
+	}
+	payload["status"] = currentStatus
+	data, err = json.Marshal(payload)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "data paket tidak dapat diproses")
+		return
+	}
+
 	tag, err := tx.Exec(r.Context(), `
-UPDATE tour_packages SET slug=$2,name=$3,status=$4,data=$5,
-published_at=CASE WHEN $4='published' THEN COALESCE(published_at,NOW()) ELSE NULL END,
-updated_at=NOW() WHERE id=$1`, id, slug, name, status, data)
+UPDATE tour_packages SET slug=$2,name=$3,data=$4,updated_at=NOW()
+WHERE id=$1`, id, slug, name, data)
 	if err != nil {
 		if strings.Contains(strings.ToLower(err.Error()), "unique") {
 			writeError(w, http.StatusConflict, "slug sudah digunakan")
@@ -664,6 +691,165 @@ updated_at=NOW() WHERE id=$1`, id, slug, name, status, data)
 	}
 	if err := tx.Commit(r.Context()); err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan pembaruan paket")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func validatePublishablePackage(data []byte) error {
+	var payload map[string]any
+	if err := json.Unmarshal(data, &payload); err != nil {
+		return errors.New("data paket tidak valid")
+	}
+	for _, field := range []string{"name", "slug", "summary", "description", "imageAlt", "seoTitle", "seoDescription"} {
+		value, _ := payload[field].(string)
+		if strings.TrimSpace(value) == "" {
+			return fmt.Errorf("field %s wajib diisi sebelum publikasi", field)
+		}
+	}
+	imageURL, _ := payload["imageUrl"].(string)
+	if !strings.HasPrefix(strings.TrimSpace(imageURL), "https://") && !strings.HasPrefix(strings.TrimSpace(imageURL), "/") {
+		return errors.New("foto utama harus menggunakan URL HTTPS atau path lokal")
+	}
+	if len(strings.TrimSpace(payload["seoTitle"].(string))) > 70 {
+		return errors.New("SEO title maksimal 70 karakter")
+	}
+	if len(strings.TrimSpace(payload["seoDescription"].(string))) > 180 {
+		return errors.New("SEO description maksimal 180 karakter")
+	}
+	prices, ok := payload["prices"].([]any)
+	if !ok || len(prices) == 0 {
+		return errors.New("minimal satu pilihan harga wajib diisi")
+	}
+	for index, raw := range prices {
+		price, ok := raw.(map[string]any)
+		if !ok {
+			return fmt.Errorf("pilihan harga %d tidak valid", index+1)
+		}
+		label, _ := price["label"].(string)
+		unit, _ := price["unit"].(string)
+		amount, err := strconv.ParseFloat(fmt.Sprint(price["amount"]), 64)
+		if strings.TrimSpace(label) == "" || strings.TrimSpace(unit) == "" || err != nil || amount <= 0 {
+			return fmt.Errorf("nama, harga positif, dan satuan wajib diisi pada pilihan harga %d", index+1)
+		}
+	}
+	itinerary, ok := payload["itinerary"].([]any)
+	if !ok || len(itinerary) == 0 {
+		return errors.New("minimal satu titik itinerary wajib diisi")
+	}
+	for index, raw := range itinerary {
+		stop, ok := raw.(map[string]any)
+		if !ok {
+			return fmt.Errorf("itinerary %d tidak valid", index+1)
+		}
+		timeValue, _ := stop["time"].(string)
+		title, _ := stop["title"].(string)
+		if strings.TrimSpace(timeValue) == "" || strings.TrimSpace(title) == "" {
+			return fmt.Errorf("waktu dan lokasi wajib diisi pada itinerary %d", index+1)
+		}
+	}
+	return nil
+}
+
+func (a *app) publishPackage(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	tx, err := a.db.Begin(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memulai publikasi paket")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
+	var currentStatus string
+	var data []byte
+	err = tx.QueryRow(r.Context(), "SELECT status,data FROM tour_packages WHERE id=$1 FOR UPDATE", id).Scan(&currentStatus, &data)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	if currentStatus == "published" || currentStatus == "archived" {
+		writeError(w, http.StatusConflict, "status paket tidak dapat dipublikasikan dari kondisi saat ini")
+		return
+	}
+	if err := validatePublishablePackage(data); err != nil {
+		writeError(w, http.StatusUnprocessableEntity, err.Error())
+		return
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(data, &payload); err != nil {
+		writeError(w, http.StatusUnprocessableEntity, "data paket tidak valid")
+		return
+	}
+	payload["status"] = "published"
+	publishedData, err := json.Marshal(payload)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyiapkan data publikasi")
+		return
+	}
+	if _, err := tx.Exec(r.Context(), "UPDATE tour_packages SET status='published',data=$2,published_at=COALESCE(published_at,NOW()),updated_at=NOW() WHERE id=$1", id, publishedData); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mempublikasikan paket")
+		return
+	}
+	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "publish", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mencatat audit publikasi paket")
+		return
+	}
+	if err := tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan publikasi paket")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (a *app) unpublishPackage(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	tx, err := a.db.Begin(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memulai penarikan paket")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
+	var currentStatus string
+	var data []byte
+	err = tx.QueryRow(r.Context(), "SELECT status,data FROM tour_packages WHERE id=$1 FOR UPDATE", id).Scan(&currentStatus, &data)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	if currentStatus != "published" {
+		writeError(w, http.StatusConflict, "hanya paket terpublikasi yang dapat ditarik")
+		return
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(data, &payload); err != nil {
+		writeError(w, http.StatusInternalServerError, "data paket tidak valid")
+		return
+	}
+	payload["status"] = "draft"
+	draftData, err := json.Marshal(payload)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyiapkan data penarikan")
+		return
+	}
+	if _, err := tx.Exec(r.Context(), "UPDATE tour_packages SET status='draft',data=$2,published_at=NULL,updated_at=NOW() WHERE id=$1", id, draftData); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menarik paket dari publik")
+		return
+	}
+	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "unpublish", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mencatat audit penarikan paket")
+		return
+	}
+	if err := tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan penarikan paket")
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
