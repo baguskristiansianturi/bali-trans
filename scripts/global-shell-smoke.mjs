@@ -113,7 +113,8 @@ try {
   for (const route of redirects) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto('http://127.0.0.1:4174' + prefix + route.from, { waitUntil: 'domcontentloaded' });
-    await page.waitForURL(url => url.pathname === prefix + route.to || url.pathname.replace(/\\/$/, '') === (prefix + route.to).replace(/\\/$/, ''), { timeout: 12000 });
+    const normalizePath = value => value.endsWith('/') ? value.slice(0, -1) : value;
+    await page.waitForURL(url => normalizePath(url.pathname) === normalizePath(prefix + route.to), { timeout: 12000 });
     const current = new URL(page.url());
     assert.ok(current.pathname.endsWith(route.to.replace(prefix, '')) || current.pathname === prefix + route.to, route.from + ': redirect target mismatch: ' + current.pathname);
     if (route.query) assert.equal(current.searchParams.get('category'), 'experience-group-0', route.from + ': category query must be preserved');
