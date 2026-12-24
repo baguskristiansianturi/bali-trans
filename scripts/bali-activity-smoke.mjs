@@ -38,7 +38,7 @@ try {
       };
     });
     if (metrics.scrollWidth > metrics.width + 1) throw new Error(viewport.name + ' horizontal overflow: ' + JSON.stringify(metrics));
-    if (metrics.shortcuts !== 8 || metrics.popularCards !== 4 || metrics.categoryCards !== 8) throw new Error(viewport.name + ' catalogue sections incomplete: ' + JSON.stringify(metrics));
+    if (metrics.shortcuts !== 6 || metrics.popularCards !== 4 || metrics.categoryCards !== 6) throw new Error(viewport.name + ' catalogue sections incomplete: ' + JSON.stringify(metrics));
     if (!metrics.header || !metrics.footer) throw new Error(viewport.name + ' missing shared Global Shell');
     if (viewport.width <= 600 && metrics.cardDisplay !== 'grid') throw new Error(viewport.name + ' activity cards should use horizontal mobile layout');
     if (viewport.width <= 600 && metrics.activityColumns.split(' ').length !== 1) throw new Error(viewport.name + ' activity cards should be one per row');
@@ -49,9 +49,9 @@ try {
     const visibleAfterSearch = await page.locator('.ba-activity-card:visible').count();
     if (visibleAfterSearch !== 1) throw new Error(viewport.name + ' search filter expected 1 rafting result, got ' + visibleAfterSearch);
     await page.locator('#baSearchInput').fill('');
-    await page.locator('a.ba-category-card[data-category~="water-sport"]').click();
+    await page.locator('a.ba-category-card[data-parent-category="bahari"]').click();
     const visibleAfterCategory = await page.locator('.ba-activity-card:visible').count();
-    if (visibleAfterCategory !== 1) throw new Error(viewport.name + ' category filter expected 1 water sport result, got ' + visibleAfterCategory);
+    if (visibleAfterCategory !== 1) throw new Error(viewport.name + ' parent category filter expected 1 bahari result, got ' + visibleAfterCategory);
     console.log('PASS Bali Activity ' + viewport.name + ': layout, readable card type, shared shell, no overflow, search and category filters');
     await page.close();
   }
