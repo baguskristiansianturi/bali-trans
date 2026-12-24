@@ -405,7 +405,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 		t.Fatalf("create legacy schema without ledger: %v", err)
 	}
 	var ledgerExists bool
-	if err := legacyDB.QueryRow(ctx, "SELECT to_regclass('schema_migrations') IS NOT NULL").Scan(&ledgerExists); err != nil {
+	if err := legacyDB.QueryRow(ctx, "SELECT EXISTS(SELECT 1 FROM information_schema.tables WHERE table_schema=$1 AND table_name='schema_migrations')", schemaName).Scan(&ledgerExists); err != nil {
 		t.Fatalf("check missing legacy migration ledger: %v", err)
 	}
 	if ledgerExists {
