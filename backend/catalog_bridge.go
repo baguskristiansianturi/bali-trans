@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -47,8 +48,7 @@ func syncLegacyTourPackagesToCatalog(ctx context.Context, db *pgxpool.Pool) erro
 	}
 
 	rows, err := tx.Query(ctx, `
-		SELECT id::text, slug, name, status, data, created_at, updated_at,
-		       COALESCE(catalog_product_id::text, '')
+		SELECT id::text, slug, name, status, data, created_at, updated_at
 		FROM tour_packages
 		WHERE catalog_product_id IS NULL
 		ORDER BY created_at, id
@@ -64,8 +64,7 @@ func syncLegacyTourPackagesToCatalog(ctx context.Context, db *pgxpool.Pool) erro
 	var packages []legacyRow
 	for rows.Next() {
 		var item legacyRow
-		var ignoredLink string
-		if err := rows.Scan(&item.id, &item.slug, &item.name, &item.status, &item.data, &item.createdAt, &item.updatedAt, &ignoredLink); err != nil {
+		if err := rows.Scan(&item.id, &item.slug, &item.name, &item.status, &item.data, &item.createdAt, &item.updatedAt); err != nil {
 			rows.Close()
 			return fmt.Errorf("scan legacy tour package: %w", err)
 		}
@@ -88,9 +87,188 @@ func syncLegacyTourPackagesToCatalog(ctx context.Context, db *pgxpool.Pool) erro
 	return nil
 }
 
-func bridgeOneLegacyTourPackage(ctx context.Context, tx interface {
-	Exec(context.Context, string, ...any) (pgconnCommandTag, error)
-	QueryRow(context.Context, string, ...any) pgxRow
-}, id, slug, name, status string, data []byte, createdAt, updatedAt time.Time) error {
-	return fmt.Errorf("unreachable")
+func bridgeOneLegacyTourPackage(ctx context.Context, tx pgx.Tx, id, slug, name, status string, data []byte, createdAt, updatedAt time.Time) error {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return fmt.Errorf("decode legacy JSON: %w", err)
+	}
+	if slug == "" || name == "" {
+		return fmt.Errorf("legacy package is missing slug or name")
+	}
+	switch status {
+	case "draft", "review", "published", "archived":
+	default:
+		return fmt.Errorf("unsupported legacy status %q", status)
+	}
+
+	var existingID string
+	err := tx.QueryRow(ctx, "SELECT id::text FROM catalog_products WHERE slug=$1", slug).Scan(&existingID)
+	if err == nil {
+		return fmt.Errorf("catalog product with slug %q already exists but legacy package is not linked; refusing to guess identity", slug)
+	}
+	if err != pgx.ErrNoRows {
+		return fmt.Errorf("check catalogue slug conflict: %w", err)
+	}
+
+	contentFields := make(map[string]json.RawMessage, len(fields))
+	for key, value := range fields {
+		switch key {
+		case "id", "slug", "name", "status", "summary", "description", "prices", "itinerary", "faqs", "seoTitle", "seoDescription", "updatedAt":
+			continue
+		default:
+			contentFields[key] = value
+		}
+	}
+	if description, ok := fields["description"]; ok {
+		contentFields["description"] = description
+	}
+	contentJSON, err := json.Marshal(contentFields)
+	if err != nil {
+		return fmt.Errorf("encode canonical content: %w", err)
+	}
+	summary := rawJSONText(fields["summary"])
+	var productID string
+	if err := tx.QueryRow(ctx, `
+		INSERT INTO catalog_products(product_type,slug,name,status,summary,content,created_at,updated_at)
+		VALUES('one_day_tour',$1,$2,$3,$4,$5,$6,$7)
+		RETURNING id::text
+	`, slug, name, status, summary, contentJSON, createdAt, updatedAt).Scan(&productID); err != nil {
+		return fmt.Errorf("create canonical catalogue product: %w", err)
+	}
+
+	var prices []legacyPackagePrice
+	if raw := fields["prices"]; len(raw) > 0 && string(raw) != "null" {
+		if err := json.Unmarshal(raw, &prices); err != nil {
+			return fmt.Errorf("decode legacy prices: %w", err)
+		}
+	}
+	rateStatus := "draft"
+	if status == "published" {
+		rateStatus = "active"
+	} else if status == "archived" {
+		rateStatus = "archived"
+	}
+	for index, price := range prices {
+		label := strings.TrimSpace(price.Label)
+		amount := strings.TrimSpace(rawJSONText(price.Amount))
+		if label == "" || !legacyMoneyPattern.MatchString(amount) {
+			return fmt.Errorf("price row %d has missing label or invalid exact decimal amount", index+1)
+		}
+		unit, err := normalizeLegacyRateUnit(price.Unit)
+		if err != nil {
+			return fmt.Errorf("price row %d: %w", index+1, err)
+		}
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO pricing_rates(product_id,label,amount,currency,rate_unit,status)
+			VALUES($1,$2,$3::numeric,'IDR',$4,$5)
+		`, productID, label, amount, unit, rateStatus); err != nil {
+			return fmt.Errorf("insert normalized price row %d: %w", index+1, err)
+		}
+	}
+
+	var itinerary []legacyPackageItineraryItem
+	if raw := fields["itinerary"]; len(raw) > 0 && string(raw) != "null" {
+		if err := json.Unmarshal(raw, &itinerary); err != nil {
+			return fmt.Errorf("decode legacy itinerary: %w", err)
+		}
+	}
+	if len(itinerary) > 0 {
+		var dayID string
+		if err := tx.QueryRow(ctx, `
+			INSERT INTO catalog_product_itinerary_days(product_id,day_number,title,description,sort_order)
+			VALUES($1,1,'Itinerary','',1) RETURNING id::text
+		`, productID).Scan(&dayID); err != nil {
+			return fmt.Errorf("create itinerary day: %w", err)
+		}
+		for index, stop := range itinerary {
+			title := strings.TrimSpace(stop.Title)
+			if title == "" {
+				return fmt.Errorf("itinerary item %d has no title", index+1)
+			}
+			var startTime any
+			if strings.TrimSpace(stop.Time) != "" {
+				parsed, err := time.Parse("15.04", strings.TrimSpace(stop.Time))
+				if err != nil {
+					return fmt.Errorf("itinerary item %d has invalid time %q", index+1, stop.Time)
+				}
+				startTime = parsed.Format("15:04:05")
+			}
+			if _, err := tx.Exec(ctx, `
+				INSERT INTO catalog_product_itinerary_items(itinerary_day_id,title,description,start_time,sort_order)
+				VALUES($1,$2,$3,$4,$5)
+			`, dayID, title, stop.Note, startTime, index+1); err != nil {
+				return fmt.Errorf("insert itinerary item %d: %w", index+1, err)
+			}
+		}
+	}
+
+	var faqs []legacyPackageFAQ
+	if raw := fields["faqs"]; len(raw) > 0 && string(raw) != "null" {
+		if err := json.Unmarshal(raw, &faqs); err != nil {
+			return fmt.Errorf("decode legacy FAQs: %w", err)
+		}
+	}
+	for index, faq := range faqs {
+		question, answer := strings.TrimSpace(faq.Question), strings.TrimSpace(faq.Answer)
+		if question == "" || answer == "" {
+			return fmt.Errorf("FAQ row %d has an empty question or answer", index+1)
+		}
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO catalog_product_faqs(product_id,question,answer,sort_order)
+			VALUES($1,$2,$3,$4)
+		`, productID, question, answer, index+1); err != nil {
+			return fmt.Errorf("insert FAQ row %d: %w", index+1, err)
+		}
+	}
+
+	robots := "noindex,nofollow"
+	if status == "published" {
+		robots = "index,follow"
+	}
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO catalog_product_seo(product_id,meta_title,meta_description,robots_directive)
+		VALUES($1,NULLIF($2,''),NULLIF($3,''),$4)
+	`, productID, rawJSONText(fields["seoTitle"]), rawJSONText(fields["seoDescription"]), robots); err != nil {
+		return fmt.Errorf("insert canonical SEO metadata: %w", err)
+	}
+
+	tag, err := tx.Exec(ctx, `
+		UPDATE tour_packages SET catalog_product_id=$1
+		WHERE id=$2 AND catalog_product_id IS NULL
+	`, productID, id)
+	if err != nil {
+		return fmt.Errorf("link legacy package to canonical product: %w", err)
+	}
+	if tag.RowsAffected() != 1 {
+		return fmt.Errorf("legacy package link changed concurrently")
+	}
+	return nil
+}
+
+func rawJSONText(raw json.RawMessage) string {
+	if len(raw) == 0 || string(raw) == "null" {
+		return ""
+	}
+	var value string
+	if err := json.Unmarshal(raw, &value); err == nil {
+		return value
+	}
+	return strings.TrimSpace(string(raw))
+}
+
+func normalizeLegacyRateUnit(value string) (string, error) {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "per mobil", "per vehicle", "per kendaraan":
+		return "per_vehicle", nil
+	case "per orang", "per person":
+		return "per_person", nil
+	case "per hari", "per day":
+		return "per_day", nil
+	case "per trip", "per perjalanan":
+		return "per_trip", nil
+	case "per paket", "per package":
+		return "per_package", nil
+	default:
+		return "", fmt.Errorf("unsupported legacy price unit %q", value)
+	}
 }
