@@ -75,3 +75,12 @@ Migration `004_business_management_foundation.sql` adds an initial normalized sc
 ## OpenAPI and first CRM domain
 
 The current API contract is in `backend/openapi.yaml`. The first CRM API slice supports admin-only customer create/list/search/read/update, bounded list pagination, normalized phone lookup field, strict JSON input validation, and audit events in the same PostgreSQL transaction as create/update. No customer delete/merge workflow, consent API, lead pipeline or follow-up API is implemented yet. The customer endpoints use the existing session+CSRF protection; fine-grained staff roles remain deferred. PostgreSQL integration CI verifies create/list/update and audit atomicity; Railway verifier confirms the live route returns 401 when unauthenticated.
+
+
+## Legacy package to canonical catalogue bridge
+
+At startup, after the idempotent Bedugul seed, the backend runs a one-way transactional bridge for `tour_packages` rows that do not yet have `catalog_product_id`. It creates a canonical `one_day_tour` product and normalizes its price rows, itinerary, FAQs and SEO into `pricing_rates`, `catalog_product_itinerary_*`, `catalog_product_faqs` and `catalog_product_seo`, then links the legacy row. An advisory transaction lock prevents concurrent instances from importing the same row.
+
+The bridge preserves the original legacy JSON and package row. Exact decimal prices are copied without floating-point conversion; known Indonesian/English rate units are normalized. Draft/review packages remain draft in pricing and receive `noindex,nofollow`; published packages retain published product status and active rates. External image URLs remain metadata in product content: this bridge does not download or register external media assets.
+
+Ambiguous existing catalogue slugs, unsupported price units, malformed amounts, invalid itinerary times or incomplete FAQ rows fail the entire transaction rather than guessing. The bridge is idempotent for already-linked records. The old package API remains a compatibility interface for now; canonical catalogue APIs and a deliberate read/write cutover are still pending. Do not treat this bridge as completion of the catalogue module.
