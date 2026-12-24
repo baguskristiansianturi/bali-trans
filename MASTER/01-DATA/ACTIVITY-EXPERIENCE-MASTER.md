@@ -5,7 +5,7 @@
 | Keterangan | Catatan |
 |---|---|
 | ID Dokumen | AE-001 |
-| Status | SUMBER KEBENARAN TAKSONOMI — KATALOG AKTIVITAS & PENGALAMAN TERPADU |
+| Status | SUMBER KEBENARAN TAKSONOMI — KATALOG AKTIVITAS & PENGALAMAN TERPISAH DARI THINGS TO DO |
 | Pertama dicatat | 2026-11-01 |
 | Terakhir diperbarui | 2026-11-01 |
 | Dokumen terkait | [Master Destinasi Bali](./DESTINATION-MASTER.md), [Fondasi Produk](../PRODUCT-FOUNDATION.md), [Daftar Pekerjaan](../WORK-REGISTER.md) |
@@ -93,9 +93,7 @@ Daftar berikut adalah contoh awal untuk memandu pencarian, **bukan inventaris fi
 - Canyoning
 - Camping
 
-### Budaya, kuliner, dan pembelajaran
-- Cooking class
-- Balinese cooking experience
+### Budaya dan pembelajaran
 - Traditional craft workshop
 - Batik-making class
 - Silver-making workshop
@@ -149,19 +147,36 @@ Jangan membuat entri destinasi baru hanya karena ditemukan nama aktivitas. Sebal
 **Aturan penggunaan:** Gunakan dokumen ini sebagai dasar untuk mengetahui ragam aktivitas wisata Bali yang mungkin menjadi bagian dari pengetahuan produk Bali Trans. Periksa akurasi dan tanggal data sebelum informasi dipublikasikan.
 
 
-## 9. Keputusan arsitektur katalog terpadu
+## 9. Keputusan arsitektur informasi: Things to Do dan Aktivitas & Pengalaman
 
-**Aktivitas dan pengalaman adalah satu katalog publik, bukan dua katalog atau dua jenis halaman yang bersaing.** Istilah aktivitas dan pengalaman dipakai bersama dalam judul, pencarian, navigasi, serta penjelasan produk. Tidak dibuat halaman katalog terpisah untuk “Experience”.
+Dua halaman publik ini memiliki tujuan, isi, dan URL yang berbeda. Keduanya saling terhubung, tetapi tidak digabung menjadi satu katalog.
 
-Model data membedakan:
-- **Kategori induk:** kelompok besar berdasarkan karakter kegiatan, misalnya Petualangan & Outdoor, Bahari & Aktivitas Air, Budaya & Kreativitas, Kuliner, Satwa & Rekreasi, serta Wellness.
-- **Subkategori/jenis aktivitas:** rafting, ATV, surfing, snorkeling, kelas memasak, workshop perak, melukis, menari, pertunjukan, safari, kebun binatang, dan sejenisnya.
-- **Aktivitas/pengalaman:** hal spesifik yang dapat dipilih, misalnya mengikuti kelas memasak Bali atau rafting di Sungai Ayung.
-- **Destinasi/lokasi:** Ubud, Tanjung Benoa, Bali Safari, Bali Zoo, sungai, pantai, studio, atau tempat penyedia. Nama tempat tidak boleh menjadi kategori induk.
-- **Wilayah:** kawasan geografis untuk penelusuran, misalnya Ubud/Gianyar; satu aktivitas dapat mempunyai beberapa lokasi bila sudah diverifikasi.
+### A. Things to Do Bali — portal penjelajahan umum
 
-Satu katalog publik kanonis: `things-to-do-bali.html` (label UI: **Aktivitas & Pengalaman Bali**). Semua navigasi, kartu kategori, dan tautan kategori di halaman detail harus kembali ke katalog ini, dengan filter kategori/lokasi bila tersedia. Halaman katalog lama `bali-activity/` dan landing kelompok adventure tidak boleh menjadi katalog duplikat; pertahankan URL lama hanya sebagai redirect kompatibilitas. Halaman detail produk tetap boleh berdiri sendiri untuk informasi dan pemesanan, tetapi breadcrumb/kategori harus mengarah kembali ke katalog kanonis.
+- URL kanonis: `/things-to-do-bali.html`.
+- Fungsi: pintu masuk luas untuk menemukan berbagai hal menarik di Bali.
+- Cakupan: destinasi/tempat menarik, atraksi, alam dan lanskap, rekreasi, hiburan, serta hal seru atau unik untuk dilihat dan dinikmati.
+- Bukan katalog khusus aktivitas dan bukan tempat untuk kategori kuliner.
+- Halaman ini dapat menampilkan tautan ke destinasi dan katalog Aktivitas & Pengalaman.
 
-Contoh pemetaan Ubud: rafting, ATV, Bali Swing, Bali Zoo/Bali Safari (lokasi destinasi wisata satwa di Gianyar), cooking class, silver workshop, painting class, dance class, dan pertunjukan budaya dapat muncul dalam hasil jelajah area Ubud/Gianyar. Hubungan tempat-aktivitas harus diverifikasi per produk; jangan menampilkan semua kegiatan sebagai tersedia di Ubud hanya karena sama-sama populer di Bali.
+### B. Aktivitas & Pengalaman Bali — katalog kegiatan khusus
 
-Katalog mencakup kegiatan berbayar, kelas, atraksi, pertunjukan, dan pengalaman santai. Destinasi murni tanpa aktivitas tetap menjadi entitas destinasi dan dapat ditautkan dari aktivitas terkait, bukan otomatis menjadi kartu aktivitas.
+- URL kanonis: `/bali-activity/`.
+- Fungsi: katalog terfokus untuk kegiatan yang dilakukan atau pengalaman yang diikuti wisatawan.
+- Cakupan kategori: Bahari & Aktivitas Air; Petualangan & Outdoor; Satwa & Konservasi; Rekreasi & Hiburan; Budaya & Tradisi; Relaksasi & Wellness.
+- Contoh: surfing, rafting, ATV, trekking, snorkeling, diving, cycling, workshop kerajinan, kelas budaya, dan wellness.
+- Setiap aktivitas dihubungkan ke lokasi terkait bila lokasi tersebut telah diperiksa. Nama tempat tidak otomatis menjadi nama aktivitas.
+- Kategori dan pengalaman kuliner, restoran, food tour, kelas memasak, dan aktivitas makan tidak dimasukkan ke katalog ini.
+
+### C. Kuliner — jalur terpisah
+
+Kuliner bukan kategori Things to Do dan bukan bagian katalog Aktivitas & Pengalaman. Restoran, tempat makan, makanan, food tour, kelas memasak, dan pengalaman bersantap harus dikelola melalui arsitektur/jalur kuliner tersendiri. Jangan menyisipkan kategori kuliner ke salah satu dari dua halaman di atas.
+
+### D. Aturan URL, navigasi, dan relasi
+
+1. `/things-to-do-bali.html` dan `/bali-activity/` adalah dua alamat publik yang berdiri sendiri, masing-masing dengan canonical, metadata, navigasi, dan sitemap entry sendiri.
+2. Header dan footer menampilkan dua tautan terpisah: Things to Do serta Aktivitas & Pengalaman.
+3. Things to Do boleh mengarahkan pengguna ke katalog Aktivitas & Pengalaman; katalog aktivitas boleh mengarahkan kembali ke Things to Do untuk penjelajahan yang lebih luas.
+4. Jangan redirect salah satu URL ke URL lainnya, jangan memakai canonical silang, dan jangan menggabungkan keduanya kembali.
+5. Detail destinasi/atraksi dan detail aktivitas tetap memakai identitas/kategori masing-masing. Hubungan lokasi-aktivitas harus jelas, bukan duplikasi halaman katalog.
+6. Hindari tautan keluar ke website operator atau pihak ketiga pada kartu katalog. Gunakan jalur internal Bali Trans; pengecualian eksternal harus disetujui secara khusus.
