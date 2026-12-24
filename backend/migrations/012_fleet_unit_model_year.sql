@@ -1,0 +1,1 @@
+ALTER TABLE fleet_units ADD COLUMN IF NOT EXISTS model_year SMALLINT CHECK (model_year IS NULL OR model_year BETWEEN 1950 AND 2100);
