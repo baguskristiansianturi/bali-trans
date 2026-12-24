@@ -194,3 +194,14 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - CMS tahap awal: draft paket, harga, itinerary, FAQ, SEO, login/session/CSRF, audit event, dan database. Media Library upload, UI publikasi, editor artikel/blog, pengelolaan booking/fleet, backup otomatis/off-server, serta integrasi frontend publik masih perlu dibangun dan diuji.
 - Hostinger VPS tetap target produksi saat dana tersedia. Dockerfile, Go API, PostgreSQL migrations, dan dump/restore standar dipertahankan agar migrasi tidak mengubah desain frontend.
 - Catatan regresi terpisah: source structure workflow masih gagal pada uji pencarian Bali Activity di viewport 320px untuk query “Belajar surfing”; Admin Workspace edit/persistence test lulus. Kegagalan ini bukan kegagalan backend CMS dan tidak diubah dalam pekerjaan setup ini.
+
+
+## Status lanjutan armada — 25 Desember 2026
+
+- Kebutuhan operasional dikunci: seluruh booking dari website, WhatsApp, Instagram, telepon, walk-in, dan admin menggunakan satu kalender serta satu sumber data booking/alokasi.
+- Inventaris dimodelkan sebagai master model kendaraan (mis. Avanza) dan unit fisik unik (Avanza 1/2/3). Jumlah unit aktif berasal dari record unit nyata; jangan membuat jumlah armada asumsi.
+- Admin perlu dapat membuat booking manual atau blok pemakaian/perawatan. Booking manual yang menahan/confirmed mengunci unit sama seperti booking website; inquiry tidak mengunci.
+- Reschedule dan pembatalan harus transaksional, diaudit, dan dilindungi constraint anti-double-booking. Kalender admin menampilkan status, kanal, dan ketersediaan agregat.
+- Foto utama/galeri dan alt text berada pada master model untuk katalog sewa mobil; foto identifikasi unit bersifat internal dan tidak boleh mempublikasikan dokumen atau nomor polisi.
+- Spesifikasi rinci dan urutan implementasi ada di COMMERCE-INVENTORY-ARCHITECTURE.md bagian 11. Ini keputusan desain, bukan klaim bahwa endpoint/UI armada sudah berfungsi.
+- Pemeriksaan workflow source structure terakhir (run 51634034525) berakhir failure; GitHub Pages docs deploy run 51634034497 sukses. Deployment aplikasi Railway tetap pada versi sebelumnya; belum ada implementasi armada yang dideploy.
