@@ -173,6 +173,12 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 - [ ] Uji responsif 360/390/430px dan perangkat Android yang tersedia.
 - [ ] Pastikan navigasi, tombol, form, toast, dan aksesibilitas keyboard/screen reader bekerja.
 
+- [x] Admin publik di GitHub Pages diarahkan ke CMS server Railway; workspace localStorage tidak lagi menjadi jalur admin utama.
+- [x] Label penyimpanan pada server mode dibedakan menjadi “Simpan ke database”; publikasi tetap merupakan tindakan terpisah.
+- [x] Publish/unpublish/archive pada API paket menyinkronkan status produk katalog, status harga ter-normalisasi, dan robots directive dalam transaksi yang sama.
+- [x] PostgreSQL integration test Bedugul memverifikasi draft → published (produk published, rate active, index,follow) → draft (rate draft, noindex); backend CI run #85 lulus.
+- [ ] Browser end-to-end dengan autentikasi admin: login, edit/simpan Bedugul, publish, dan verifikasi data bertahan setelah refresh.
+
 ## P3 — Data paket dan template publik
 ### Bali Activity catalogue
 - [x] Consolidate activity and experience discovery into one canonical `/things-to-do-bali.html` catalogue; legacy `/bali-activity/` and `/bali-adventure-activities.html` routes redirect to it.
