@@ -273,5 +273,5 @@ $('filterStatus')?.addEventListener('change',renderPackages);
 ['exportTop','exportSide','quickBackup'].forEach(id=>$(id)?.addEventListener('click',exportData));
 $('importButton')?.setAttribute('disabled','disabled');
 $('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah mekanisme migrasi tervalidasi');
-(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){showGate()}})();
+(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){showGate()}finally{window.__BALI_ADMIN_BOOT_COMPLETE=true}})();
 })();
