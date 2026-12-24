@@ -10,7 +10,8 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
 - [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
 - [!] VPS, database permanen, domain/HTTPS, backup off-server, dan uji penggunaan nyata belum tersedia.
-- [~] Audit dan penyelesaian dashboard API, workflow paket, dan kualitas backend.
+- [~] Audit dan penyelesaian dashboard API, workflow paket, kualitas backend, serta fondasi komersial/armada.
+- [~] Schema domain katalog, armada, availability, booking, pricing, promotions, dan homepage offers sudah ditambahkan; menunggu hasil CI migration.
 - [ ] Integrasi frontend publik, Media Library, Blog CMS, dan produk lain belum selesai.
 
 ## P0 — Audit dan handoff proyek
@@ -57,6 +58,28 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Dokumentasikan semua environment variable dan validasi konfigurasi saat startup.
 - [ ] Sediakan endpoint/alat bootstrap admin yang aman; jangan mengandalkan password default atau seed rahasia.
 
+### Domain komersial, armada, dan ketersediaan (fondasi database baru)
+
+- [x] Tetapkan taksonomi: Sewa Mobil, transfer bandara/pelabuhan/antarkota, Private Tour, One Day Tour, dan Multi-Day Tour (Paket Wisata Multi-Hari).
+- [x] Pisahkan master model kendaraan dari unit fisik yang benar-benar dimiliki/tersedia.
+- [x] Tetapkan satu relasi kompatibilitas produk ke model armada untuk semua jenis layanan.
+- [~] Tambahkan migration untuk katalog produk, model/unit armada, booking, alokasi unit, blok operasional, rate harga, promosi, dan penawaran homepage; tunggu CI.
+- [~] Migration runner berurutan dengan schema ledger, transaksi, dan advisory lock; tunggu CI.
+- [ ] Sinkronkan `tour_packages` dengan `catalog_products` secara transaksional pada create/update/archive dan seed Bedugul.
+- [ ] Implementasikan CRUD API model kendaraan, unit fisik, produk, kompatibilitas, dan blok kalender.
+- [ ] Implementasikan availability service berdasarkan tanggal+jam, kapasitas, kompatibilitas, blok unit, alokasi, dan konfirmasi mitra.
+- [ ] Pastikan inquiry tidak memblokir unit; held/confirmed memblokir; cancellation/release mengosongkan alokasi.
+- [ ] Implementasikan proses pelepasan hold kedaluwarsa dan pemulihan alokasi secara aman.
+- [ ] Gunakan transaksi dan constraint database untuk mencegah double booking pada unit yang sama.
+- [ ] Implementasikan API booking dan assignment kendaraan untuk seluruh jenis layanan.
+- [ ] Implementasikan rate harga dengan satuan per kendaraan/orang/hari/trip/paket dan periode berlaku.
+- [ ] Implementasikan promo harga terpisah dari penempatan homepage; backend mengembalikan rincian harga dasar/diskon/total.
+- [ ] Implementasikan homepage offers: produk target, urutan carousel, copy override, jadwal, status, dan promo opsional.
+- [ ] Hubungkan seluruh halaman publik ke satu availability/pricing/product API; hapus kalender perkiraan dan duplikasi data.
+- [ ] Uji konflik dua booking pada satu unit, batas interval, booking multi-hari, unit maintenance, mitra belum konfirmasi, dan pergantian zona waktu Bali.
+- [ ] Input daftar model dari Master Armada hanya setelah validasi; jangan membuat unit fisik dummy atau menandai semua model aktif.
+
+
 ## P2 — Dashboard admin API (prioritas kerja berikutnya)
 
 - [x] Adapter API untuk login, cek sesi, logout, list/create/update/archive paket, dan ekspor data.
@@ -76,7 +99,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 ## P3 — Data paket dan template publik
 
-- [ ] Tetapkan schema kontrak data final untuk One Day Tour.
+- [x] Tetapkan jenis produk One Day Tour dan Multi-Day Tour pada fondasi katalog; detail schema konten dan integrasi renderer masih terbuka.
 - [ ] Audit pemetaan data Bedugul dari HTML master ke seed; jangan mengubah desain.
 - [ ] Konfirmasi harga dan isi paket Bedugul sebelum publikasi.
 - [ ] Buat editor dan validasi field lengkap: foto/alt, price options, termasuk/tidak termasuk per harga, itinerary berdasarkan waktu, fasilitas, FAQ, SEO.
@@ -84,6 +107,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Buat strategi renderer/API atau static build/export yang ramah SEO.
 - [ ] Hubungkan data published ke katalog dan halaman detail publik tanpa mengubah URL atau master UI.
 - [ ] Buat fixture paket kedua untuk membuktikan template reusable; jangan dipublikasikan.
+- [ ] Tentukan migrasi dan sinkronisasi data paket ke katalog komersial bersama tanpa menggandakan source of truth.
 - [ ] Regression test Bedugul dan paket kedua pada mobile/desktop.
 - [ ] Periksa dan perbaiki kegagalan smoke test tab hari terakhir pada halaman paket 8 hari (run `51564264390`, `scripts/package-page-smoke.mjs:117`); lanjutkan uji 8–10 hari tanpa mengubah desain yang sudah disetujui.
 
@@ -137,6 +161,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - Backend CI run `51562824652`: success; PostgreSQL integration, Go race tests, vet, build, dan Docker image build lulus.
 - Backend CI run `51564264400`: success; test strict JSON tambahan, Go race tests, vet, build, dan Docker image build lulus.
+- Backend CI run `51565602890`: status terakhir masih berjalan untuk migration 002 + integration test inventory; jangan tandai lulus sebelum hasil final.
 - GitHub Pages deployment run `51562996656`: success untuk website statis/dokumen saja, **bukan** deployment Go API.
 - Backend CI run `51564264400`: success.
 - Source validation run `51564264390`: failure pada mobile smoke test, tepatnya tab hari terakhir paket 8 hari tidak aktif; shared shell/footer dan admin Bedugul edit test lulus.
