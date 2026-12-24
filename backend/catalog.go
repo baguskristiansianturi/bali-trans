@@ -74,6 +74,18 @@ func normalizeCatalogRateInput(w http.ResponseWriter,r *http.Request)(catalogRat
 	return in,true
 }
 
+func (a *app) createCatalogCategory(w http.ResponseWriter,r *http.Request){
+ var in struct{Name string `json:"name"`;Slug string `json:"slug"`;ParentID string `json:"parent_id"`;Description string `json:"description"`}
+ if !decodeJSON(w,r,&in,8<<10){return};in.Name=strings.TrimSpace(in.Name);in.Slug=strings.ToLower(strings.TrimSpace(in.Slug));in.ParentID=strings.TrimSpace(in.ParentID);in.Description=strings.TrimSpace(in.Description)
+ if in.Name==""||len(in.Name)>100||!slugPattern.MatchString(in.Slug)||len(in.Description)>500{writeError(w,400,"nama, slug, atau deskripsi kategori tidak valid");return}
+ tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai pembuatan kategori");return};defer tx.Rollback(r.Context())
+ if in.ParentID!=""{var active bool;if err=tx.QueryRow(r.Context(),"SELECT status='active' FROM catalog_categories WHERE id=$1",in.ParentID).Scan(&active);err!=nil||!active{writeError(w,400,"kategori induk tidak ditemukan atau tidak aktif");return}}
+ var id string;err=tx.QueryRow(r.Context(),"INSERT INTO catalog_categories(parent_id,name,slug,description) VALUES(NULLIF($1,'')::uuid,$2,$3,$4) RETURNING id::text",in.ParentID,in.Name,in.Slug,in.Description).Scan(&id)
+ if err!=nil{writeError(w,409,"kategori gagal disimpan; nama slug mungkin sudah digunakan pada induk yang sama");return}
+ if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","catalog_category",id);err!=nil{writeError(w,500,"gagal mencatat audit kategori");return}
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan kategori");return}
+ writeJSON(w,201,map[string]any{"id":id,"name":in.Name,"slug":in.Slug,"parent_id":in.ParentID,"description":in.Description,"status":"active"})
+}
 func replaceCatalogCategories(ctx context.Context,tx pgx.Tx,productID string,categoryIDs []string)error{
  if _,err:=tx.Exec(ctx,"DELETE FROM catalog_product_categories WHERE product_id=$1",productID);err!=nil{return err};seen:=map[string]bool{}
  for _,id:=range categoryIDs{id=strings.TrimSpace(id);if id==""||seen[id]{continue};seen[id]=true;var active bool;if err:=tx.QueryRow(ctx,"SELECT status='active' FROM catalog_categories WHERE id=$1",id).Scan(&active);err!=nil||!active{return errors.New("kategori tidak ditemukan atau tidak aktif")};if _,err:=tx.Exec(ctx,"INSERT INTO catalog_product_categories(product_id,category_id) VALUES($1,$2)",productID,id);err!=nil{return err}}
