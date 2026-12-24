@@ -50,8 +50,8 @@ try{
   await page.locator('[name=customer_phone]').fill('+628123456789');
   await page.locator('#bookingProduct').selectOption('product-ci-1');
   await page.locator('#bookingRate').selectOption('rate-ci-1');
-  await page.locator('#promotionForm [name=starts_at]').fill('2027-01-05T08:00');
-  await page.locator('#promotionForm [name=ends_at]').fill('2027-01-05T16:00');
+  await page.locator('#bookingCreateForm [name=starts_at]').fill('2027-01-05T08:00');
+  await page.locator('#bookingCreateForm [name=ends_at]').fill('2027-01-05T16:00');
   await page.locator('[name=passenger_count]').fill('3');
   await page.locator('#bookingQuote').click();
   await page.waitForFunction(()=>document.querySelector('#bookingQuoteResult')?.textContent.includes('337.500'));
