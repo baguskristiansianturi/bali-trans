@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"golang.org/x/crypto/bcrypt"
 )
 
 func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
@@ -430,5 +431,49 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	}
 	if migrationCount != 3 {
 		t.Fatalf("reapply must not duplicate migration rows, got %d", migrationCount)
+	}
+}
+
+
+func TestBootstrapAdminPasswordTracksConfiguredSecret(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect test database: %v", err)
+	}
+	defer db.Close()
+	if err := migrate(ctx, db); err != nil {
+		t.Fatalf("apply migrations: %v", err)
+	}
+
+	username := "ci-bootstrap-" + time.Now().UTC().Format("20060102150405000000000")
+	if err := ensureInitialAdmin(ctx, db, username, "first-bootstrap-password"); err != nil {
+		t.Fatalf("create bootstrap admin: %v", err)
+	}
+	var firstHash string
+	if err := db.QueryRow(ctx, "SELECT password_hash FROM admin_users WHERE username=$1", username).Scan(&firstHash); err != nil {
+		t.Fatalf("read first bootstrap hash: %v", err)
+	}
+	if err := bcrypt.CompareHashAndPassword([]byte(firstHash), []byte("first-bootstrap-password")); err != nil {
+		t.Fatalf("first configured password should authenticate: %v", err)
+	}
+
+	if err := ensureInitialAdmin(ctx, db, username, "rotated-bootstrap-password"); err != nil {
+		t.Fatalf("rotate bootstrap admin password: %v", err)
+	}
+	var rotatedHash string
+	if err := db.QueryRow(ctx, "SELECT password_hash FROM admin_users WHERE username=$1", username).Scan(&rotatedHash); err != nil {
+		t.Fatalf("read rotated bootstrap hash: %v", err)
+	}
+	if err := bcrypt.CompareHashAndPassword([]byte(rotatedHash), []byte("rotated-bootstrap-password")); err != nil {
+		t.Fatalf("rotated configured password should authenticate: %v", err)
+	}
+	if err := bcrypt.CompareHashAndPassword([]byte(rotatedHash), []byte("first-bootstrap-password")); err == nil {
+		t.Fatal("previous bootstrap password should no longer authenticate")
 	}
 }
