@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
+	"embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -35,6 +36,9 @@ type app struct {
 type apiError struct {
 	Error string `json:"error"`
 }
+
+//go:embed migrations/001_init.sql seeds/bedugul.json
+var embeddedFiles embed.FS
 
 var slugPattern = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
 
@@ -77,6 +81,9 @@ func run() error {
 	}
 	if err := ensureInitialAdmin(ctx, db, adminUser, adminPass); err != nil {
 		return fmt.Errorf("initialize admin: %w", err)
+	}
+	if err := ensureBedugulSeed(ctx, db); err != nil {
+		return fmt.Errorf("initialize Bedugul package: %w", err)
 	}
 
 	ttlHours := 12
@@ -140,34 +147,37 @@ func envOr(key, fallback string) string {
 }
 
 func migrate(ctx context.Context, db *pgxpool.Pool) error {
-	const schema = `
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE TABLE IF NOT EXISTS admin_users (
- id UUID PRIMARY KEY DEFAULT gen_random_uuid(), username TEXT NOT NULL UNIQUE,
- password_hash TEXT NOT NULL, active BOOLEAN NOT NULL DEFAULT TRUE,
- created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE TABLE IF NOT EXISTS admin_sessions (
- id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
- token_hash BYTEA NOT NULL UNIQUE, csrf_hash BYTEA NOT NULL, expires_at TIMESTAMPTZ NOT NULL,
- created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS admin_sessions_expires_at_idx ON admin_sessions(expires_at);
-CREATE TABLE IF NOT EXISTS tour_packages (
- id UUID PRIMARY KEY DEFAULT gen_random_uuid(), slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
- status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','published','archived')),
- data JSONB NOT NULL, published_at TIMESTAMPTZ,
- created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS tour_packages_status_updated_idx ON tour_packages(status, updated_at DESC);
-CREATE TABLE IF NOT EXISTS audit_events (
- id BIGSERIAL PRIMARY KEY, actor_id UUID REFERENCES admin_users(id) ON DELETE SET NULL,
- action TEXT NOT NULL, resource_type TEXT NOT NULL, resource_id TEXT,
- details JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS audit_events_created_at_idx ON audit_events(created_at DESC);
-`
-	_, err := db.Exec(ctx, schema)
+	schema, err := embeddedFiles.ReadFile("migrations/001_init.sql")
+	if err != nil {
+		return err
+	}
+	_, err = db.Exec(ctx, string(schema))
+	return err
+}
+
+func ensureBedugulSeed(ctx context.Context, db *pgxpool.Pool) error {
+	seed, err := embeddedFiles.ReadFile("seeds/bedugul.json")
+	if err != nil {
+		return err
+	}
+	var data map[string]any
+	if err := json.Unmarshal(seed, &data); err != nil {
+		return err
+	}
+	slug, _ := data["slug"].(string)
+	name, _ := data["name"].(string)
+	status, _ := data["status"].(string)
+	if slug == "" || name == "" {
+		return errors.New("Bedugul seed is missing name or slug")
+	}
+	if status == "" {
+		data["status"] = "draft"
+	}
+	encoded, err := json.Marshal(data)
+	if err != nil {
+		return err
+	}
+	_, err = db.Exec(ctx, "INSERT INTO tour_packages(slug,name,status,data) VALUES($1,$2,'draft',$3) ON CONFLICT (slug) DO NOTHING", slug, name, encoded)
 	return err
 }
 
