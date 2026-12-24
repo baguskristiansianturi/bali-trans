@@ -20,9 +20,10 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Satukan status proyek dan keputusan permanen pada README induk.
 - [x] Susun ulang checklist menjadi backlog aktif, bukan catatan historis.
 - [x] Pisahkan bukti historis ke `PROGRESS-LOG.md`.
-- [ ] Audit penuh repository: route, halaman, asset, data sources, dependency, workflow, dan perubahan tak terdokumentasi.
+- [~] Audit arsitektur informasi publik: route, halaman fokus, duplikasi katalog, navbar/footer, breadcrumb, internal links, canonical, sitemap, dan relasi area. Tetapkan keputusan per URL sebelum migrasi massal.
+- [ ] Buat matriks route kanonis `keep / merge / redirect / noindex / retire` dan uji semua inbound link sebelum menutup halaman lama.
 - [ ] Audit sumber data `assets/js/data.js`, `content/bali-master-data.json`, data blog, dan data tour; petakan konsumen masing-masing.
-- [ ] Audit route publik, canonical, sitemap, robots, preview, dan strategi SEO/static rendering. SEO Monitor run `51564264369` masih gagal pada temuan site-wide: `private-transport.html` noindex tetapi masuk sitemap, duplicate title/description, beberapa halaman kehilangan H1/meta description, deskripsi terlalu panjang, serta broken local reference di `project-preview/index.html`. Temuan ini perlu dipilah per halaman; jangan mengubah desain master untuk memperbaiki audit.
+- [ ] Audit route publik, canonical, sitemap, robots, preview, dan strategi SEO/static rendering setelah matriks arsitektur informasi selesai. SEO Monitor run `51564264369` masih gagal pada temuan site-wide: `private-transport.html` noindex tetapi masuk sitemap, duplicate title/description, beberapa halaman kehilangan H1/meta description, deskripsi terlalu panjang, serta broken local reference di `project-preview/index.html`. Temuan ini perlu dipilah per halaman; jangan mengubah desain master untuk memperbaiki audit.
 - [ ] Audit master blog dan minta persetujuan desain sebelum mengunci template blog.
 
 ## P1 — Backend Go dan PostgreSQL
