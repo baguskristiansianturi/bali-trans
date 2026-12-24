@@ -407,7 +407,7 @@ updated_at=NOW() WHERE id=$1`, id, slug, name, status, data)
 
 func (a *app) deletePackage(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
-	tag, err := a.db.Exec(r.Context(), "UPDATE tour_packages SET status='archived',updated_at=NOW() WHERE id=$1", id)
+	tag, err := a.db.Exec(r.Context(), "UPDATE tour_packages SET status='archived',data=jsonb_set(data,'{status}','\"archived\"'::jsonb),updated_at=NOW() WHERE id=$1", id)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal mengarsipkan paket")
 		return
@@ -429,12 +429,13 @@ func (a *app) publicPackages(w http.ResponseWriter, r *http.Request) {
 	defer rows.Close()
 	result := make([]json.RawMessage, 0)
 	for rows.Next() {
+		var id string
 		var data []byte
-		if err := rows.Scan(&data); err != nil {
+		if err := rows.Scan(&id, &data); err != nil {
 			writeError(w, http.StatusInternalServerError, "gagal membaca paket")
 			return
 		}
-		result = append(result, json.RawMessage(data))
+		result = append(result, withPackageID(data, id))
 	}
 	writeJSON(w, http.StatusOK, result)
 }
@@ -452,7 +453,7 @@ func (a *app) publicPackage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	_, _ = w.Write(data)
+	_, _ = w.Write(withPackageID(data, id))
 }
 
 func withPackageID(data []byte, id string) json.RawMessage {
