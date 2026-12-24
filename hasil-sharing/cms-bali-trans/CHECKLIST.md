@@ -273,3 +273,31 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Siapkan backup otomatis off-server dan lakukan restore drill.
 - [ ] Migrasikan backend/database ke Hostinger VPS setelah dana tersedia dan persetujuan biaya; uji sebelum cutover.
 - [!] Jangan simpan data pelanggan/transaksi penting pada Railway/Neon Free sebelum batas retensi, backup, restore, dan ketersediaan produksi divalidasi.
+
+
+## Keputusan produk dan backlog dashboard — 25 Desember 2026
+
+### Armada dan kendaraan
+- [ ] Foto katalog/galeri berada pada master model kendaraan sebagai aset visual frontend.
+- [ ] Field nomor polisi per unit tersedia dan boleh kosong saat unit dibuat; admin mengisi nomor DK/plat aktual sendiri. Tidak boleh mengarang data plat.
+- [ ] Kode unit internal unik digunakan untuk kalender; pisahkan dari nomor polisi dan jangan tampilkan ke publik.
+- [ ] Unit fisik memiliki status operasional; foto identifikasi unit bersifat internal dan opsional.
+
+### Produk tour dan harga
+- [ ] Paket tour tetap dapat dijual meskipun kalender unit rental penuh; ketersediaan produk tour dipisahkan dari ketersediaan armada rental.
+- [ ] Kendaraan untuk tour ditangani sebagai fulfillment operasional, bukan alasan otomatis menandai paket sold out.
+- [ ] Harga dasar, harga final, harga pembanding/coret, diskon, masa promo, target produk/opsi, dan aturan kombinasi dikelola backend.
+- [ ] API publik mengembalikan hasil perhitungan harga; frontend tidak membuat perhitungan promo sendiri.
+
+### Dashboard dan member
+- [ ] Modul Pemesanan & Operasional: semua kanal, pembayaran, jadwal, armada, blok, perubahan/pembatalan, riwayat.
+- [ ] Modul Konten & Katalog: blog, One Day Tour, Multi-Day Tour, Private Tour, aktivitas, itinerary, FAQ, SEO, media, preview, publikasi.
+- [ ] Modul Armada; Modul Harga & Promosi; Modul Pelanggan & Member; Modul Commerce; dan Modul Pengaturan memiliki batas fungsi yang jelas.
+- [ ] Registrasi, verifikasi, login, profil, riwayat booking, wishlist, cart, checkout dan status pesanan dibangun dengan keamanan serta privasi yang sesuai.
+- [ ] Kebijakan guest checkout dan payment gateway diputuskan sebelum transaksi uang nyata.
+
+### Cara implementasi dan pengujian
+- [ ] Bangun satu produk One Day Tour secara vertikal sampai database, API admin, editor, harga/promo, API publik, frontend, booking dan operasional teruji bersama.
+- [ ] Uji perubahan konten/harga dari admin hingga tampilan halaman pelanggan; uji promo aktif, belum mulai, kedaluwarsa, dan tanpa promo.
+- [ ] Uji responsive mobile/desktop, persistensi, audit, keamanan, serta alur pemesanan sebelum memperluas ke produk lain.
+- [ ] Evaluasi Railway Free (sleep/cold start, kredit, stabilitas, deployment) tanpa upgrade atau pembayaran otomatis; tetap siapkan perpindahan ke VPS sebelum data/transaksi kritis.
