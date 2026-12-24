@@ -54,12 +54,10 @@ func calculatePricing(ctx context.Context,q pricingQueryer,productID,rateID stri
  if len(promoCode)>40{return out,errPromotionUnavailable}
  query:=`SELECT p.id::text,p.name,p.code,p.discount_type,p.discount_value::text,p.currency::text FROM promotions p JOIN promotion_targets pt ON pt.promotion_id=p.id AND pt.product_id=$2 AND (pt.pricing_rate_id IS NULL OR pt.pricing_rate_id=$3) WHERE upper(p.code)=upper($1) AND p.status='active' AND p.starts_at <= $4 AND p.ends_at >= $4 AND (p.usage_limit IS NULL OR p.usage_count < p.usage_limit) ORDER BY (pt.pricing_rate_id IS NOT NULL) DESC LIMIT 1`
  if lockPromotion{query+=" FOR UPDATE OF p"}
- var discountValue string
- err=q.QueryRow(ctx,query,promoCode,out.ProductID,out.RateID,start).Scan(&out.PromotionID,&out.PromotionName,&out.PromotionCode,&out.DiscountType,&discountValue,&out.Currency)
+ var discountValue,promoCurrency string
+ err=q.QueryRow(ctx,query,promoCode,out.ProductID,out.RateID,start).Scan(&out.PromotionID,&out.PromotionName,&out.PromotionCode,&out.DiscountType,&discountValue,&promoCurrency)
  if errors.Is(err,pgx.ErrNoRows){return out,errPromotionUnavailable};if err!=nil{return out,err}
  out.DiscountValue=discountValue
- var promoCurrency string
- err=q.QueryRow(ctx,"SELECT currency::text FROM promotions WHERE id=$1",out.PromotionID).Scan(&promoCurrency);if err!=nil{return out,err}
  if strings.TrimSpace(promoCurrency)!=strings.TrimSpace(out.Currency){return out,errPromotionUnavailable}
  switch out.DiscountType {
  case "percentage":err=q.QueryRow(ctx,"SELECT LEAST($1::numeric,ROUND($1::numeric*$2::numeric/100,2))::text",out.Subtotal,discountValue).Scan(&out.Discount)
