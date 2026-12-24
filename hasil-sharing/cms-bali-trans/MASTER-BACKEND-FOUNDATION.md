@@ -190,9 +190,9 @@ Migration 004 begins the broader normalized business schema (customers/CRM, vend
 
 ### Legacy catalogue bridge — discovered during live schema audit
 - The current CMS still stores the Bedugul Tour Bali draft in `tour_packages.data` (one row), including price, itinerary, FAQ and SEO JSON.
-- The normalized `catalog_products` and `pricing_rates` tables are currently empty. Do not build another product editor or assume the legacy JSON is already normalized.
 - [x] A tested startup bridge now creates/links canonical `catalog_products`, normalizes rates into `pricing_rates`, and maps itinerary/FAQ/SEO into normalized tables (PR #60; PostgreSQL CI PASS).
 - Bedugul remains draft, exact draft price values are preserved, SEO is `noindex,nofollow`, and original `tour_packages.data` remains unchanged. No external image URL is downloaded into media storage.
+- Live verification after deployment: one canonical Bedugul product, two exact draft rates, one itinerary day/five stops, six FAQs and SEO `noindex,nofollow`; original legacy JSON remains in place.
 - The old package API remains a temporary compatibility interface. It is not yet dual-writing edits into normalized tables; do not treat the canonical catalogue as ready for frontend consumption until catalogue CRUD, transactional edit synchronization and deliberate API cutover are complete.
 
 
