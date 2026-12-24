@@ -641,5 +641,14 @@ Status verifikasi:
 - Commit berurutan: `0d14252091aae8b5a13344dcec3a4635a2c41277` (aksi UI), `d15e922f68c9733832560a9c795e7f46d141a2d9` (filter), `2bafba6dd5ec934819928486e2452ec2ee8d613b` (Docker rebuild trigger).
 - Backend CI `51636809975`: SUCCESS, termasuk JS syntax, Go tests/race, vet, build, Docker image build. SEO Monitor `51636809953`: SUCCESS. GitHub Pages deploy `51636809948`: SUCCESS.
 - Source validation `51636809979`: FAILURE pada Bali Activity responsive viewport 320px; shared shell/footer dan Admin Workspace edit/persistence tests PASS. Jangan menganggap failure ini sebagai bukti CMS publish UI gagal; publish/unpublish browser flow belum diuji.
-- Railway deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` masih BUILDING pada waktu pencatatan. Deployment lama `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` tetap versi live sampai deploy baru sukses.
+- Railway deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` SUCCESS; environment status menunjukkan service `bali-trans-api` online dengan satu replica running dan tanpa warning/critical aktif. Deployment lama sudah digantikan.
+- Verifier browser `87693a2f-7d4f-407f-bda9-8e2809234583` VERIFIED: `/admin/` menampilkan `Masuk ke CMS`, form login, username, dan password. Verifier HTTP `0a884799-1308-4f33-8a23-0e98c412d1f2` VERIFIED: `GET /api/v1/packages` → 200 (256 ms), body `[]` karena belum ada paket published. Verifikasi ini tidak menguji autentikasi dengan kredensial admin atau aksi publish/unpublish.
 - Status pekerjaan: kontrol UI dibuat dan CI lulus; live dashboard publish/unpublish, frontend One Day Tour yang membaca API, harga/promo, checkout/order, Media Library, dan backup/restore masih belum selesai. Tidak ada data unit armada atau transaksi pelanggan yang dibuat.
+
+
+### Verifikasi pascadeploy CMS — 25 Desember 2026
+
+- Railway service online pada deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` (commit `2bafba6dd5ec934819928486e2452ec2ee8d613b`).
+- Browser verifier `87693a2f-7d4f-407f-bda9-8e2809234583`: VERIFIED; layar masuk CMS, form login, field username/password tampil di `/admin/`.
+- HTTP verifier `0a884799-1308-4f33-8a23-0e98c412d1f2`: VERIFIED; `GET /api/v1/packages` → 200 dalam 256 ms dengan body `[]`, konsisten karena draft Bedugul belum dipublikasikan.
+- Belum ada verifikasi dengan sesi admin untuk login/publish/unpublish, dan halaman detail Bedugul belum membaca data API. Jangan menyebut vertical slice One Day Tour selesai.
