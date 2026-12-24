@@ -19,12 +19,12 @@ Dokumen ini menginventarisasi 70 berkas HTML repository dan route SPA utama. Kep
 | blog/contoh-artikel/index.html | NOINDEX | Contoh artikel/template, bukan konten editorial publik. |
 | blog/index.html | NOINDEX / REVIEW | Katalog blog dapat dibuka pengguna, tetapi masih memuat kartu/editorial contoh; buka indeks setelah konten nyata dan internal link siap. |
 | blog/pantai-kuta-bali/index.html | KEEP | Artikel editorial publik; canonical dan schema artikel self. |
-| blog/pustaka-blok.html | NOINDEX | Pustaka komponen internal; duplikat fungsi dengan folder pustaka blok. |
+| blog/pustaka-blok.html | REDIRECT / NOINDEX | Alias internal diarahkan ke /blog/pustaka-blok/; versi folder menjadi satu-satunya pustaka komponen. |
 | blog/pustaka-blok/index.html | NOINDEX | Pustaka komponen internal; pilih satu lokasi internal kanonis pada perapian berikutnya. |
 | blog/template/preview/index.html | NOINDEX | Preview template artikel. |
 | booking-form.html | NOINDEX | Formulir transaksi/pemesanan. |
 | car-rental-booking.html | NOINDEX | Formulir transaksi rental. |
-| detail-mobil-bali.html | REDIRECT / NOINDEX | Alias lama; canonical menuju sewa-mobil-calya-bali.html. |
+| detail-mobil-bali.html | REDIRECT / NOINDEX | Alias kompatibilitas; parameter vehicle diarahkan ke halaman model kendaraan kanonis (Calya sebagai fallback). |
 | full-day-tour-bali.html | KEEP | Katalog One Day Tour kanonis, termasuk kelompok Normal, Long, Combination, dan Antar Pulau. |
 | index.html | KEEP | Homepage SPA; canonical root. |
 | invoice-generator.html | NOINDEX | Alat internal pembuatan invoice. |
