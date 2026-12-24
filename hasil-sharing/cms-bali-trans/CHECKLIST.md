@@ -283,3 +283,20 @@ Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kos
 - [ ] Belum ada automated test khusus yang mengisi form Bedugul, menyimpan, refresh, dan memeriksa semua field fixture. Tambahkan pengujian khusus tersebut sebelum menandai alur edit Bedugul selesai.
 
 **Kesimpulan:** deployment GitHub Pages untuk aplikasi pada commit `e4add33e244c93141fcc8ad0bc86b870c58fd60c` berhasil (run `51556528781`). Ini memastikan workflow upload/publish selesai, bukan bukti visual manual atau lulus semua quality gates. Commit `50052b8d9bda8377ca78dd95a3beb62c8b63f388` hanya memperbarui dokumentasi checklist setelah deployment dan tidak mengubah aplikasi.
+
+## Penyempurnaan alur edit paket Bedugul — 24 Desember 2026
+
+- [x] Perbaiki serialisasi pilihan harga: field termasuk/tidak termasuk yang diedit dari textarea tetap disimpan sebagai array item, konsisten dengan fixture awal dan kontrak data.
+- [x] Perkuat pengurutan paket terbaru agar record hasil impor tanpa `updatedAt` tidak memicu error saat dashboard dibuka.
+- [x] Tambahkan browser regression test khusus Admin Workspace: seed satu paket Bedugul, muat seluruh field utama, edit nama/ringkasan/harga/termasuk, simpan, verifikasi bentuk data, refresh, buka ulang, ekspor backup, dan audit lebar mobile 360/390/430px.
+- [x] Hubungkan test Admin Workspace ke workflow `validate-prototype.yml` setelah instalasi Playwright/Chromium.
+- [ ] Tunggu dan verifikasi hasil CI untuk commit implementasi ini; jangan menandai alur edit terverifikasi sebelum test baru lulus.
+- [ ] Verifikasi deployment Pages untuk commit final dan URL live.
+- [ ] Mas Bagus tetap perlu melakukan uji visual nyata pada HP Android; automated Chromium tidak menggantikan perangkat fisik.
+
+**Batasan tetap:** editor masih menyimpan draft pada `localStorage` browser. Backend Go, login aman, database bersama, upload media, dan sinkronisasi lintas perangkat belum tersedia. Tujuan tahap ini adalah memastikan Mas Bagus dapat menguji dan mengedit fixture Bedugul pada dashboard statis dengan data yang tersimpan di browser yang sama.
+
+**Commit tahap ini:**
+- `185b0e12a0d16ad15f51927f964b840d8d8cc140` — perbaikan serialisasi pilihan harga dan pengurutan record.
+- `5bb9530a7c33783bddc54b4793ee79be5ddde09a` — browser regression test Admin Workspace.
+- `cca76ed472c443e5245ef6693e516f218fb6074f` — workflow menjalankan test editor admin.
