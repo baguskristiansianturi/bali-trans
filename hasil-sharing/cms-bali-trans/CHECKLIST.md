@@ -49,7 +49,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ### Audit/penyempurnaan wajib sebelum disebut production-ready
 
 - [x] Tambahkan migration ledger/versioning, urutan SQL, transaksi, dan advisory lock; fresh install + reapply idempotence lulus CI.
-- [ ] Uji upgrade database lama yang sudah memiliki schema 001 tetapi belum memiliki migration ledger.
+- [x] Uji upgrade database lama yang sudah memiliki schema 001 tetapi belum memiliki migration ledger; isolated PostgreSQL schema berhasil diadopsi, migration 001–003 tercatat, dan reapply idempotent pada backend CI run `51599312525`.
 - [~] Audit transaction boundary, error handling, context timeout, koneksi DB, dan graceful shutdown: mutasi paket dan audit sudah transaksional serta diuji rollback; context timeout per-handler, pool tuning, dan uji shutdown masih perlu dituntaskan.
 - [x] Tambahkan rate limiting/brute-force protection untuk login: 5 kegagalan per IP dan per username dalam 15 menit, blokir 15 menit, HTTP 429 + Retry-After; PostgreSQL integration dan unit tests lulus pada backend CI run `51598757116`.
 - [x] Cleanup sesi kedaluwarsa saat startup dan setiap jam; cleanup bucket rate-limit usang juga diuji pada backend CI run `51598757116`.
