@@ -336,7 +336,7 @@ func (a *app) cors(next http.Handler) http.Handler {
 		origin := strings.TrimRight(r.Header.Get("Origin"), "/")
 		// Public package reads contain no session data, so static marketing pages
 		// may consume the published catalogue cross-origin without credentials.
-		if strings.HasPrefix(r.URL.Path, "/api/v1/packages") && (r.Method == http.MethodGet || r.Method == http.MethodOptions) {
+		if (strings.HasPrefix(r.URL.Path, "/api/v1/packages") || strings.HasPrefix(r.URL.Path, "/api/v1/catalog/products")) && (r.Method == http.MethodGet || r.Method == http.MethodOptions) {
 			w.Header().Set("Access-Control-Allow-Origin", "*")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
