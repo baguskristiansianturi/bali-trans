@@ -553,3 +553,51 @@ Status verifikasi:
 - Verifiers for `/healthz` and `/readyz` did not pass because the deployment failed before going live. Neon project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans` remains empty with no migrations.
 - Billing check: workspace plan trial, current and projected bill $0, $5 credit; no paid upgrade or payment method was enabled.
 - Current state: source and infrastructure configuration are present, but API is NOT live and CMS is NOT operational. Next action is evidence-led diagnosis of Docker build context/path; only then redeploy and test health, readiness, migrations, admin login and CRUD.
+
+## 25 Desember 2026 — Railway API live, Neon migrations, admin bootstrap
+
+### Perbaikan akar masalah Docker build
+- Deployment lama gagal pada `BUILD_IMAGE`. Log build lengkap akhirnya ditemukan melalui query RailQL dengan rentang waktu deployment yang benar.
+- Akar masalah: repository tidak memiliki `backend/go.sum`; Dockerfile lama hanya menyalin `go.mod` lalu menjalankan `go mod download`. Go 1.23 belum memperoleh checksum paket lengkap untuk `pgx` dan `x/crypto`, sehingga kompilasi gagal. CI sebelumnya lolos karena workflow menjalankan `go mod tidy` sebelum build dan menghasilkan `go.sum` di workspace CI.
+- Dockerfile diperbaiki: salin folder `backend/`, jalankan `go mod tidy`, lalu build dengan `GOMAXPROCS=2` dan `go build -p=1` untuk menjaga penggunaan resource builder Free.
+- Commit Dockerfile: `aabe1e866ccd2fbc4176a22bb5733f629f7c8702`. Backend CI run `51629109127` lulus dan Docker image berhasil dibangun di Railway.
+
+### Bootstrap admin
+- Tes login awal menemukan bahwa `ensureInitialAdmin` hanya membuat admin jika tabel kosong; perubahan secret `ADMIN_PASSWORD` di Railway tidak memperbarui hash akun yang sudah ada.
+- `ensureInitialAdmin` sekarang melakukan upsert hash bcrypt untuk username bootstrap yang dikonfigurasi pada setiap startup. Akun yang dinonaktifkan tidak otomatis diaktifkan kembali.
+- Integration test `TestBootstrapAdminPasswordTracksConfiguredSecret` ditambahkan untuk membuktikan password lama tidak berlaku setelah secret diputar.
+- Commit implementasi: `b0e0e8b410455d37dbfc0dd4adea59ec25181177`; commit test: `828b3483815ad7766270d2d75b32149f69089129`.
+- Backend CI run `51630293425` lulus: Go tests, Go vet, API build, dan production Docker build.
+- Secret `ADMIN_PASSWORD` di Railway diputar menjadi nilai baru yang kuat. Pada startup deployment `5c6f4a8e-9337-4ebf-bd21-2e0f05008cba`, timestamp admin berubah dan query read-only mengonfirmasi password tersebut cocok dengan bcrypt hash database. Nilai password tidak dicatat di log ini.
+
+### Deployment dan verifikasi live
+- Deployment `c71183e9-fb61-44e8-9568-d75b3e41c686` berhasil setelah Dockerfile checksum fix.
+- Deployment `5c6f4a8e-9337-4ebf-bd21-2e0f05008cba` berhasil setelah bootstrap password sync.
+- Admin copy kemudian disesuaikan agar teks “server terhubung” hanya muncul saat `BALI_TRANS_API_MODE=true`; GitHub Pages legacy tetap memakai label workspace lokal. Commit UI final `a48a368fddfe66ab84488a5621bf4172053046a5`.
+- Deployment aktif terakhir: `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a`, status SUCCESS, region Singapore, commit `a48a368fddfe66ab84488a5621bf4172053046a5`.
+- API domain: `https://bali-trans-api-production.up.railway.app`; admin: `https://bali-trans-api-production.up.railway.app/admin/`.
+- Verifier aktif pada deployment terakhir:
+  - `e079c0c5-542b-4fe5-81ec-6912a0d41adb`: `/healthz` HTTP 200.
+  - `a3cb2899-39d1-4413-8ee7-cad75daa70b4`: `/readyz` HTTP 200; koneksi Neon siap.
+  - `efa36b74-d6b7-4ee9-ba10-0fe9eb2421ab`: halaman `/admin/` menampilkan form login.
+  - `7f1f77ab-a758-43df-ade6-c5a36f0cf3d7`: `/admin/config.js` mengembalikan `window.BALI_TRANS_API_MODE = true;`.
+  - `7cd6e588-3c54-471d-bd5b-b62886069437`: `/api/v1/admin/packages` tanpa sesi mengembalikan 401.
+  - `8d2749ae-bd57-4e2d-97fc-b8b5b6568f94`: `/api/v1/packages` mengembalikan 200 dan hanya paket published; draft Bedugul tidak terekspos.
+- Login flow sebelumnya lulus browser verifier pada deployment awal; setelah rotasi, hash bcrypt Railway/Neon cocok dan halaman login kembali diverifikasi. Jangan mengklaim browser login pasca-rotasi sebagai verifier PASS terpisah.
+
+### Neon database
+- Neon project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`, PostgreSQL 17 Singapore.
+- Migration ledger mencatat 3 migration: `001_init.sql`, `002_commerce_fleet_availability.sql`, `003_auth_rate_limits.sql`.
+- 19 tabel aplikasi tersedia; `admin_users` memiliki satu akun aktif `baliadmin`; `tour_packages` memiliki satu draft `bedugul-tour-bali` / Bedugul Tour Bali.
+- Public API mengembalikan `[]` karena seed Bedugul masih berstatus draft; ini disengaja dan mencegah draft muncul di frontend publik.
+
+### UI admin dan cakupan
+- `admin/index.html` tetap mempertahankan label workspace lokal pada GitHub Pages; `admin/api-admin.js` mengganti label menjadi status server hanya saat API mode produksi aktif. Desain tidak dirombak.
+- Admin Workspace edit/persistence browser test pada source workflow `51630859737` lulus.
+- Source structure workflow `51630859737` gagal pada uji pencarian Bali Activity viewport 320px untuk query `Belajar surfing`; kegagalan tersebut terpisah dari backend CMS. Langkah mobile smoke dan outbound-link guard dilewati setelah test itu gagal.
+- CMS tahap awal menyediakan login/session/CSRF, draft package, harga, itinerary, FAQ, SEO, audit event, dan API publik published-only. UI publikasi, Media Library upload, editor artikel/blog, CRUD booking/fleet, backup off-server, dan integrasi frontend publik belum selesai.
+
+### Billing dan batas operasi
+- Pemeriksaan Railway workspace: plan `trial`, penggunaan $0, projected bill $0, kredit $5; tidak ada upgrade atau pembayaran.
+- Railway Free dapat tidur saat idle dan berhenti bila kredit habis; Neon Free memiliki history retention 6 jam. Ini lingkungan transisi/uji non-kritis, bukan produksi untuk transaksi atau data pelanggan.
+- Hostinger VPS tetap target produksi. Sebelum cutover: siapkan backup off-server, uji restore, ekspor PostgreSQL standar, pindahkan service, uji endpoint/login, baru cutover dengan persetujuan pengguna.
