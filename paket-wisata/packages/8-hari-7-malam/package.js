@@ -9,7 +9,6 @@
   "priceWithoutHotel": 6250000,
   "minGuests": 2,
   "source": "Bali Golden Tour",
-  "sourceUrl": "https://www.baligoldentour.com/bali-tour-packages-8-days-7-nights.php",
   "daysData": [
     {
       "n": "01",
