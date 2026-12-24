@@ -408,3 +408,11 @@ Commit utama:
 Status verifikasi:
 - Belum menyatakan audit final lulus sampai workflow terbaru menjalankan guard, semua smoke test lulus, dan halaman live diperiksa kembali.
 - Tautan WhatsApp booking/share adalah pengecualian yang disengaja; tidak ada tautan keluar ke halaman operator, OTA, kompetitor, peta, atau sumber foto yang dimaksudkan untuk navigasi publik.
+
+
+## 24 Desember 2026 — perbaikan ukuran lokasi kartu Things to Do
+
+- Temuan dari screenshot Android: ikon pin dan label lokasi pada kartu aktivitas tampil jauh lebih besar daripada judul karena `.td-card-location` dibuat di renderer JavaScript tetapi belum memiliki aturan CSS eksplisit.
+- Perbaikan pada `assets/css/things-to-do-bali.css`: `.td-card-location` kini memakai font 10px, ikon pin juga 10px, jarak 4px, warna sekunder, dan line-height rapat. Perubahan dibatasi pada metadata lokasi kartu katalog; judul, wishlist, foto, dan detail tidak diubah.
+- Commit implementasi: `c51de521f53f5092bd4dda13357dcef792222d82`.
+- Verifikasi visual pada perangkat Android/Vivo dan workflow browser setelah commit masih perlu dilakukan; jangan mengklaim tampilan live sudah terverifikasi sebelum pemeriksaan tersebut.
