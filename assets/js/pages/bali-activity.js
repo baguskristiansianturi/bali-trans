@@ -21,7 +21,7 @@
   }
   form.addEventListener('submit',event=>{event.preventDefault();filter(input.value);document.getElementById('aktivitas').scrollIntoView({behavior:'smooth',block:'start'});});
   input.addEventListener('input',()=>filter(input.value));
-  document.querySelectorAll('[data-category]').forEach(link=>{
+  document.querySelectorAll('a[data-category]').forEach(link=>{
     link.addEventListener('click',()=>{
       const terms=(link.dataset.category||'').split(/\s+/).filter(Boolean);
       cards.forEach(card=>{
