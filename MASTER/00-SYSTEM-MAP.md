@@ -158,3 +158,7 @@ Navigasi harus memisahkan tujuan penelusuran dari produk yang dapat dipesan. Jan
 Footer tidak boleh menampilkan Paket Wisata di kelompok Jelajah sekaligus Produk & Layanan. Katalog aktivitas adalah jalur discovery; halaman tiket dan paket adalah produk/transaksi yang berbeda. Halaman detail destinasi atau area boleh menautkan keduanya secara kontekstual, tetapi bukan membuat katalog duplikat.
 
 Status implementasi tautan diperiksa pada assets/js/global-shell.js. Setiap perubahan struktur wajib menjalankan scripts/global-shell-smoke.mjs dan seluruh workflow validasi.
+
+## 10. Audit route lengkap
+
+Matriks keputusan seluruh 70 berkas HTML dan route SPA/query disimpan di MASTER/01-DATA/PUBLIC-ROUTE-AUDIT.md. Dokumen tersebut menjadi acuan KEEP, REDIRECT, NOINDEX, dan REVIEW. Perbarui matriks setiap kali route, canonical, sitemap, alias, atau status publik berubah. Jangan menghapus route sebelum pemeriksaan inbound link dan redirect selesai.
