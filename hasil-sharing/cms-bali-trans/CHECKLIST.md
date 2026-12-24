@@ -273,3 +273,13 @@ Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kos
 - [ ] Setelah validation selesai, catat hasil akhir semua step dan lakukan pemeriksaan visual live dari HP.
 
 **URL workspace:** https://baguskristiansianturi.github.io/bali-trans/admin/ . Deployment workflow sukses tidak menggantikan pemeriksaan tampilan nyata di browser.
+### Hasil akhir automated checks untuk commit `e4add33e244c93141fcc8ad0bc86b870c58fd60c`
+
+- [x] Mobile browser smoke tests pada workflow validation lulus.
+- [x] JavaScript syntax, route/content references, dan shared shell/footer regression lulus.
+- [!] Job validation keseluruhan berstatus failure hanya pada pemeriksaan HTML/CSS lintas repository. Temuan yang dicatat runner: private pre-launch brand references pada file dokumentasi/sharing publik; puluhan halaman publik tanpa noindex pada pemeriksaan yang mengharapkan mode preview; sitemap/robots preview tidak sesuai mode noindex; banyak halaman publik belum tercantum di sitemap; inline style/script masih ada pada sejumlah halaman; dan inline style attributes masih dibuat oleh `assets/js/views/detail.js`. Temuan ini perlu audit kebijakan preview-vs-public dan backlog refactor tersendiri. Jangan mengubah halaman publik menjadi noindex secara massal tanpa memastikan kebijakan launch.
+- [!] SEO strict monitor gagal dengan 7 error dan 35 warning pada 68 halaman. Error termasuk link relatif keluar dari base path dan link/gambar pada artikel Pantai Kuta. Buat item terpisah pada audit SEO; bukan alasan untuk mengubah desain Bedugul.
+- [ ] Belum dilakukan pemeriksaan visual manual pada HP Android. Automated Chromium mobile smoke test bukan pengganti pemeriksaan visual perangkat nyata.
+- [ ] Belum ada automated test khusus yang mengisi form Bedugul, menyimpan, refresh, dan memeriksa semua field fixture. Tambahkan pengujian khusus tersebut sebelum menandai alur edit Bedugul selesai.
+
+**Kesimpulan:** deployment GitHub Pages untuk aplikasi pada commit `e4add33e244c93141fcc8ad0bc86b870c58fd60c` berhasil (run `51556528781`). Ini memastikan workflow upload/publish selesai, bukan bukti visual manual atau lulus semua quality gates. Commit `50052b8d9bda8377ca78dd95a3beb62c8b63f388` hanya memperbarui dokumentasi checklist setelah deployment dan tidak mengubah aplikasi.
