@@ -18,6 +18,7 @@ tags:
   - name: Admin Packages
   - name: Public Catalogue
   - name: Admin Customers
+  - name: Admin Catalogue
 paths:
   /healthz:
     get:
@@ -196,6 +197,99 @@ paths:
       responses:
         '200': { description: Published package detail }
         '404': { description: Published package not found }
+
+  /api/v1/admin/catalog/products:
+    get:
+      tags: [Admin Catalogue]
+      summary: List and filter canonical catalogue products
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: type, schema: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] } }
+        - { in: query, name: status, schema: { type: string, enum: [draft, review, published, archived] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated catalogue products }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Catalogue]
+      summary: Create a draft catalogue product with itinerary, FAQs and SEO
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '201': { description: Draft product created with normalized editorial records }
+        '400': { description: Invalid product or editorial data }
+        '409': { description: Slug already exists }
+  /api/v1/admin/catalog/products/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Catalogue]
+      summary: Read canonical product, rates, itinerary, FAQs and SEO
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Complete canonical product detail }
+        '404': { description: Product not found }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update draft product and replace editorial children atomically
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '200': { description: Updated product detail }
+        '400': { description: Invalid product data }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can be edited }
+  /api/v1/admin/catalog/products/{id}/rates:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Admin Catalogue]
+      summary: Add a draft exact-decimal price rate
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '201': { description: Draft rate created }
+        '400': { description: Invalid amount, currency, unit or validity date }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can receive new rates }
+  /api/v1/admin/catalog/products/{id}/rates/{rate_id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      - { in: path, name: rate_id, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update a draft rate; active rates cannot be overwritten
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '200': { description: Updated draft rate }
+        '409': { description: Rate is missing or no longer draft }
+    delete:
+      tags: [Admin Catalogue]
+      summary: Archive a draft rate without deleting financial history
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '204': { description: Draft rate archived }
+        '409': { description: Only draft rates can be archived }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -231,3 +325,64 @@ components:
             status: { type: string, enum: [active, inactive, merged] }
             created_at: { type: string, format: date-time }
             updated_at: { type: string, format: date-time }
+
+    CatalogProductInput:
+      type: object
+      additionalProperties: false
+      required: [product_type, slug, name]
+      properties:
+        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] }
+        slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        summary: { type: string, maxLength: 500 }
+        content: { type: object, additionalProperties: true }
+        fleet_vehicle_model_id: { type: string, format: uuid }
+        itinerary_days:
+          type: array
+          maxItems: 60
+          items:
+            type: object
+            required: [day_number, title]
+            properties:
+              day_number: { type: integer, minimum: 1, maximum: 60 }
+              title: { type: string }
+              description: { type: string }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [title]
+                  properties:
+                    title: { type: string }
+                    description: { type: string }
+                    start_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    end_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    location_name: { type: string }
+        faqs:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            required: [question, answer]
+            properties:
+              question: { type: string, maxLength: 500 }
+              answer: { type: string, maxLength: 5000 }
+        seo:
+          type: object
+          properties:
+            meta_title: { type: string, maxLength: 200 }
+            meta_description: { type: string, maxLength: 500 }
+            canonical_url: { type: string, maxLength: 1000 }
+            robots_directive: { type: string, enum: ["noindex,nofollow"] }
+            structured_data: { type: object }
+    CatalogRateInput:
+      type: object
+      additionalProperties: false
+      required: [label, amount, rate_unit]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+        amount: { type: string, pattern: '^[0-9]+(\\.[0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        rate_unit: { type: string, enum: [per_vehicle, per_person, per_day, per_trip, per_package] }
+        valid_from: { type: string, format: date }
+        valid_until: { type: string, format: date }
