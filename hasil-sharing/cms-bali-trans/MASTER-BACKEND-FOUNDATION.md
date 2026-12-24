@@ -179,6 +179,15 @@ Do not call the foundation complete until:
 - no production-critical data is stored on Free transition services;
 - frontend has not been redesigned prematurely; it waits for stable backend contracts.
 
+
+## Status implementasi terbaru — 26 Desember 2026
+
+- Bedugul Tour Bali sudah published di Neon; public detail API dan katalog mengembalikan HTTP 200. Paket Reguler Rp690.000/mobil dan All Inclusive Rp490.000/orang. Canonical pricing rate diselaraskan ke harga publik dan audit event dicatat.
+- Booking ledger API + admin workspace, pricing quote/promotions, fleet master/unit, availability check, transactional hold/allocation dan release telah diuji dengan PostgreSQL integration tests. Backend CI #137 PASS; source validation #4440 PASS; Railway deployment c8061007-1ede-4dc2-9738-eb1512ac13e3 SUCCESS; GitHub Pages run #4328 SUCCESS.
+- Admin CMS sekarang API-authenticated; runtime localStorage legacy tidak dimuat pada halaman produksi. Browser smoke mencakup create inquiry, status lifecycle, price quote, promo campaign, fleet unit, availability, allocation hold/release, dan mobile layout.
+- B2 (quotation/invoice/payment/refund/accounting), dispatch/driver/HR, partner/supplier, communication automation, BI, complete CRM/member, object storage, backup/restore, security governance dan production VPS tetap belum lengkap. Registry workspace tidak berarti domain itu sudah selesai.
+- Railway Free + Neon Free tetap lingkungan transisi/non-kritis. Jangan simpan transaksi atau data pelanggan penting sebelum VPS produksi, off-site backup, restore drill, monitoring, dan security review selesai.
+
 ## 11. Current implementation baseline
 
 ### Backend dashboard workspace registry
@@ -198,8 +207,8 @@ Migration 004 begins the broader normalized business schema (customers/CRM, vend
 ### Legacy catalogue bridge — discovered during live schema audit
 - The current CMS still stores the Bedugul Tour Bali draft in `tour_packages.data` (one row), including price, itinerary, FAQ and SEO JSON.
 - [x] A tested startup bridge now creates/links canonical `catalog_products`, normalizes rates into `pricing_rates`, and maps itinerary/FAQ/SEO into normalized tables (PR #60; PostgreSQL CI PASS).
-- Bedugul remains draft, exact draft price values are preserved, SEO is `noindex,nofollow`, and original `tour_packages.data` remains unchanged. No external image URL is downloaded into media storage.
-- Live verification after deployment: one canonical Bedugul product, two exact draft rates, one itinerary day/five stops, six FAQs and SEO `noindex,nofollow`; original legacy JSON remains in place.
+- Bedugul record is now published. The canonical product has two active rates (Rp690.000/mobil and Rp490.000/orang), five itinerary stops, six FAQs and SEO `index,follow`; the original legacy JSON remains available as a compatibility record. The canonical regular rate was aligned to the already-published legacy price and an audit event records the previous/new value.
+- Live verification after deployment: public detail and catalogue APIs return HTTP 200 and the Bedugul page consumes the published CMS payload.
 - The old package API remains a temporary compatibility interface. It is not yet dual-writing edits into normalized tables; do not treat the canonical catalogue as ready for frontend consumption until catalogue CRUD, transactional edit synchronization and deliberate API cutover are complete.
 
 
