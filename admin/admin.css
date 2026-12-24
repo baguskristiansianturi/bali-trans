@@ -41,3 +41,11 @@
 .price-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:#51677b}
 .price-breakdown .price-total{border-top:1px solid #dce5ed;margin-top:5px;padding-top:10px;color:#12334d;font-size:14px}
 .price-breakdown small{display:block;color:#728398;margin-top:8px}
+
+/* Keep wide promotion tables inside their own scroll region on narrow screens. */
+.grid-two,.grid-two>*,.section-card,.workspace-form,.table-wrap{min-width:0;max-width:100%}
+#view-pricing{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+#view-pricing .grid-two{grid-template-columns:minmax(0,1fr)}
+#view-pricing .workspace-form label{min-width:0;overflow-wrap:anywhere}
+#view-pricing .workspace-form input,#view-pricing .workspace-form select{min-width:0;max-width:100%}
+#promotionList{min-width:0;max-width:100%;overflow-x:auto}
