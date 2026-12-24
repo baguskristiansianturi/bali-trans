@@ -8,7 +8,7 @@
 - Status snapshot: 25 Desember 2026
 - Baseline audit kode sebelum hardening JSON: `38b8b5d4c276079a998f905c4f90b85012b36fa8`
 - Keputusan hosting produksi: Hostinger VPS ketika dana tersedia; VPS belum dimiliki atau diprovisikan.
-- Fase transisi sebelum VPS: backend Go dijalankan di Render Free dan PostgreSQL ditempatkan pada layanan eksternal gratis yang dapat dikelola melalui konektor yang tersedia. Penyedia database final belum dipilih sampai akses pengelolaan, batas gratis, retensi, backup, dan ekspor/migrasinya diverifikasi.
+- Fase transisi sebelum VPS: backend Go di Railway Free dan PostgreSQL eksternal Neon Free (Singapore), hanya untuk uji/non-kritis. Hostinger VPS tetap target produksi saat dana tersedia.
 - Backend: Go 1.23; database: PostgreSQL; **tidak menggunakan Supabase kecuali ada keputusan baru dari Mas Bagus**.
 - Target waktu pembelian hosting: diharapkan sekitar satu bulan jika dana tersedia; ini perkiraan/harapan, bukan tenggat atau janji.
 
@@ -144,3 +144,14 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Percobaan membuat service `bali-trans-api` dari repository `baguskristiansianturi/bali-trans`, branch `main`, gagal sebelum service dibuat. Pesan Railway: tidak dapat membaca repository dengan akun GitHub pengguna; periksa nama repo dan akses GitHub App Railway ke repository.
 - Status aktual: project ada; service belum ada; deployment belum dimulai; tidak ada database/service Railway baru dan tidak ada biaya/upgrade yang diminta.
 - Langkah berikutnya: berikan akses repository `baguskristiansianturi/bali-trans` kepada GitHub App Railway melalui pengaturan GitHub App installation/repository access. Setelah akses tersedia, buat service dari repo tersebut dengan Dockerfile `backend/Dockerfile` dan context root, lalu konfigurasi secret Neon serta kredensial admin secara aman. Jangan mencatat secret di dokumen.
+
+
+## Update infrastruktur — 25 Desember 2026 (Railway)
+
+- Railway project **Bali Trans** berhasil dibuat: `1d7ff409-60f4-4be7-8730-88aa6e89137a`, environment `production` (`1f56ba6b-58b2-42dd-a04d-a8facc9af975`).
+- GitHub source berhasil dihubungkan: `baguskristiansianturi/bali-trans`, branch `main`; service `bali-trans-api` (`d59a98fc-9d19-4b9f-bea2-73928cef1f3f`).
+- Konfigurasi live service: Dockerfile `backend/Dockerfile`, healthcheck `/healthz`, region Singapore (`asia-southeast1`), satu replica, domain `https://bali-trans-api-production.up.railway.app`, restart policy ON_FAILURE. Variabel environment disetel secara rahasia; nama yang terpasang meliputi `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `APP_ENV`, `ADMIN_ORIGIN`, `COOKIE_SECURE`, `SESSION_TTL_HOURS`, `TRUST_PROXY_HEADERS`, dan `RAILWAY_DOCKERFILE_PATH`. Tidak ada nilai rahasia di repository.
+- Deployment build belum berhasil. Dua deployment terakhir `242f96e0-d4dc-4b4b-a278-926cb08f5e89` dan `c6393579-0081-4765-bce5-b5fe569d5cd9` gagal pada tahap `BUILD_IMAGE`; deployment setelah konfigurasi Dockerfile path `150f91ca-3b76-4176-b1ae-96bd1d4e1c2a` juga gagal menurut verifier. Penyebab rinci tidak tersedia dari log query konektor (baris build log kosong) dan diagnosis Railway hanya menyebut image build gagal. Hentikan percobaan deploy berulang sampai sumber error build dapat dibaca/diperbaiki.
+- Verifier HTTP `/healthz` dan `/readyz` belum lulus karena deployment gagal sebelum service hidup. API belum live; Neon database `bali_trans` masih kosong (belum ada tabel/migration). Jangan mengklaim CMS operasional.
+- Billing Railway saat pemeriksaan: plan workspace `trial`, usage $0, projected bill $0, kredit $5; tidak ada upgrade atau pembayaran yang diaktifkan. Pertahankan batas tanpa resource berbayar.
+- Langkah berikutnya: dapatkan build log yang lengkap atau perbaiki konfigurasi Docker build/context berdasarkan bukti, lalu deploy sekali dan verifikasi `/healthz`, `/readyz`, login, migrasi, serta seed. Domain dan secret sudah siap, tetapi jangan bagikan kredensial admin sebelum API live dan diuji.
