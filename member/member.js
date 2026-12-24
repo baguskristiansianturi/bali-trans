@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const API='https://bali-trans-api-production.up.railway.app/api/v1';let csrfToken='';
+const API=window.location.origin+'/api/v1';let csrfToken='';
 const $=id=>document.getElementById(id);
 const csrf=()=>csrfToken;
 const request=async(path,body)=>{const headers={'Content-Type':'application/json'};if(body&&csrf())headers['X-CSRF-Token']=csrf();const r=await fetch(API+path,{method:body?'POST':'GET',credentials:'include',headers,body:body?JSON.stringify(body):undefined});if(r.status===204)return null;const nextToken=r.headers.get('X-CSRF-Token');if(nextToken)csrfToken=nextToken;const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Permintaan gagal');return d};
