@@ -428,3 +428,7 @@ Status verifikasi:
 - Perbarui `sitemap.xml` agar kedua URL kanonis terdaftar. Perbarui `MASTER/01-DATA/ACTIVITY-EXPERIENCE-MASTER.md` dan dokumen handoff.
 - Commit implementasi terakhir saat pencatatan: `51ffe658ccd27f547cdfa6eeabe21af6b9f7a62e` (perubahan JS Things to Do). Beberapa file terkait masuk melalui commit sebelumnya pada rangkaian perubahan ini.
 - Wajib lanjut: audit syntax JS, uji navigasi desktop/mobile, uji pencarian destinasi dan aktivitas, pastikan tidak ada kuliner di dua katalog, validasi sitemap/canonical, lalu tunggu GitHub Actions source validation dan Pages deployment sukses sebelum menyatakan selesai.
+
+- Follow-up validation caught one remaining outbound Google Maps anchor in the Things to Do detail overlay. Removed it and retained the location as non-clickable information to comply with the internal-navigation rule.
+- Corrected legacy `/bali-adventure-activities.html` to redirect to `/bali-activity/` instead of the broad Things to Do portal.
+- Earlier workflow `51606788235` confirmed JS syntax, route/content references, shared shell/footer, Admin Workspace, Bali Activity responsive tests (320/360/390/768/1440px), and mobile package smoke tests passed; outbound-link guard correctly failed on the Google Maps anchor. The external-link removal and legacy-route correction are in later commits and require a fresh full validation.
