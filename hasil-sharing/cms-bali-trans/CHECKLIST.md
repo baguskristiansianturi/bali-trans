@@ -179,6 +179,11 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 - [x] PostgreSQL integration test Bedugul memverifikasi draft → published (produk published, rate active, index,follow) → draft (rate draft, noindex); backend CI run #85 lulus.
 - [ ] Browser end-to-end dengan autentikasi admin: login, edit/simpan Bedugul, publish, dan verifikasi data bertahan setelah refresh.
 
+- [x] Bedugul detail page fetches the published CMS package by slug and updates title, summary, image, description, prices, itinerary, FAQ, and SEO without changing the master layout.
+- [x] One Day Tour catalogue's Bedugul card fetches published CMS data; static card remains the safe fallback when no published record exists.
+- [x] Public package API is deployed with read-only wildcard CORS; Railway verifier confirmed HTTP 200, valid array payload, and no draft leakage.
+- [ ] Publish the existing Bedugul record through an authenticated admin session, then verify `GET /api/v1/packages/bedugul-tour-bali` returns 200 and the live page reflects the published database content. The record is still draft; public API currently returns an empty array.
+
 ## P3 — Data paket dan template publik
 ### Bali Activity catalogue
 - [x] Consolidate activity and experience discovery into one canonical `/things-to-do-bali.html` catalogue; legacy `/bali-activity/` and `/bali-adventure-activities.html` routes redirect to it.
