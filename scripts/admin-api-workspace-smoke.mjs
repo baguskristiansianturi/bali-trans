@@ -82,7 +82,7 @@ try{
   await page.locator('#promotionForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#promotionList')?.textContent.includes('CI10'));
   const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001')}));
-  if(result.width>result.viewport+2)throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify(result));
+  if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
   if(!result.bookingVisible||!result.fleetVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
   console.log('PASS API-mode booking, fleet and pricing workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
