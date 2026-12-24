@@ -134,7 +134,7 @@ func run() error {
 	mux.HandleFunc("GET /api/v1/packages/{slug}", a.publicPackage)
 
 	server := &http.Server{
-		Addr:              envOr("HTTP_ADDR", ":8080"),
+		Addr:              httpListenAddress(),
 		Handler:           a.securityHeaders(a.cors(mux)),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
@@ -152,6 +152,20 @@ func run() error {
 		return err
 	}
 	return nil
+}
+
+func httpListenAddress() string {
+	if configured := strings.TrimSpace(os.Getenv("HTTP_ADDR")); configured != "" {
+		return configured
+	}
+	port := strings.TrimSpace(os.Getenv("PORT"))
+	if port == "" {
+		port = "8080"
+	}
+	if strings.HasPrefix(port, ":") {
+		return port
+	}
+	return ":" + port
 }
 
 func envOr(key, fallback string) string {
