@@ -50,14 +50,15 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - [x] Tambahkan migration ledger/versioning, urutan SQL, transaksi, dan advisory lock; fresh install + reapply idempotence lulus CI.
 - [ ] Uji upgrade database lama yang sudah memiliki schema 001 tetapi belum memiliki migration ledger.
-- [ ] Audit transaction boundary, error handling, context timeout, koneksi DB, dan graceful shutdown.
-- [ ] Tambahkan rate limiting/brute-force protection untuk login.
-- [ ] Audit session expiry, cleanup sesi lama, cookie flags, CSRF, CORS, dan deployment di balik reverse proxy HTTPS.
+- [~] Audit transaction boundary, error handling, context timeout, koneksi DB, dan graceful shutdown: mutasi paket dan audit sudah transaksional serta diuji rollback; context timeout per-handler, pool tuning, dan uji shutdown masih perlu dituntaskan.
+- [x] Tambahkan rate limiting/brute-force protection untuk login: 5 kegagalan per IP dan per username dalam 15 menit, blokir 15 menit, HTTP 429 + Retry-After; PostgreSQL integration dan unit tests lulus pada backend CI run `51598757116`.
+- [x] Cleanup sesi kedaluwarsa saat startup dan setiap jam; cleanup bucket rate-limit usang juga diuji pada backend CI run `51598757116`.
+- [~] Audit cookie flags, CSRF, CORS, konfigurasi trusted proxy, dan deployment di balik reverse proxy HTTPS; `TRUST_PROXY_HEADERS` default false dan hanya diaktifkan setelah reverse proxy dipercaya dikonfigurasi.
 - [x] Perketat JSON decoder agar hanya menerima satu dokumen JSON; trailing JSON/garbage dan unknown fields ditolak. Test backend lulus pada run `51564264400`.
 - [ ] Audit validasi data paket secara mendalam: nested price, itinerary, FAQ, SEO, image URL, panjang field, status, dan slug.
 - [ ] Pastikan perubahan status publish/unpublish eksplisit dan tercatat; jangan sampai edit konten tanpa sengaja mengubah status.
-- [ ] Pastikan audit event gagal/berhasil ditangani konsisten dan tidak diam-diam hilang.
-- [ ] Tambahkan test HTTP handler untuk login, session, CSRF, CRUD, slug duplikat, archive, publish, dan akses publik.
+- [x] Mutasi paket create/update/archive dan audit event berada dalam satu transaksi; kegagalan insert audit membatalkan perubahan paket. PostgreSQL integration test menguji rollback create/update/archive pada backend CI run `51598757116`.
+- [~] Test HTTP handler/integration: login 429 + Retry-After dan CRUD paket dengan audit atomik sudah diuji; session, CSRF, slug duplikat, publish, dan akses publik masih perlu cakupan tambahan.
 - [ ] Tambahkan pagination/filter/sorting server-side untuk daftar paket.
 - [ ] Tambahkan version/concurrency control agar edit bersamaan tidak saling menimpa.
 - [ ] Dokumentasikan semua environment variable dan validasi konfigurasi saat startup.
