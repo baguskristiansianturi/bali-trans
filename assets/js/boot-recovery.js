@@ -7,6 +7,23 @@
     if (!app || app.textContent.trim().length > 30) return;
 
     const query = new URLSearchParams(window.location.search);
+    const pathname = window.location.pathname.toLowerCase();
+    const standalonePackageRoutes = {
+      'paket-wisata-bali-3-hari-2-malam.html': 'package-3-hari-2-malam',
+      'paket-wisata-bali-4-hari-3-malam.html': 'package-4-hari-3-malam'
+    };
+    const standalonePackage = Object.entries(standalonePackageRoutes).find(([filename]) => pathname.endsWith('/' + filename))?.[1];
+
+    // Canonical standalone duration URLs must render their own package, not the SPA homepage.
+    if (standalonePackage && typeof window.navigateTo === 'function') {
+      try {
+        window.navigateTo(standalonePackage, null, { history: false });
+      } catch (error) {
+        console.error('Bali Trans standalone package route failed:', error);
+      }
+      return;
+    }
+
     const requestedView = query.get('page') || 'home';
     const requestedItem = query.get('item');
 
