@@ -39,3 +39,34 @@ func TestReadPackageInputRejectsUnknownStatus(t *testing.T) {
 		t.Fatalf("expected 400 for invalid status, got ok=%v status=%d", ok, rec.Code)
 	}
 }
+
+
+func TestDecodeJSONAcceptsExactlyOneDocument(t *testing.T) {
+	t.Run("valid document", func(t *testing.T) {
+		req := httptest.NewRequest("POST", "/", strings.NewReader(`{"username":"admin"}`))
+		rec := httptest.NewRecorder()
+		var input struct {
+			Username string `json:"username"`
+		}
+		if !decodeJSON(rec, req, &input, 1024) || input.Username != "admin" {
+			t.Fatalf("expected one valid JSON document, status=%d body=%s", rec.Code, rec.Body.String())
+		}
+	})
+
+	for name, body := range map[string]string{
+		"second document": `{"username":"admin"} {"username":"attacker"}`,
+		"trailing garbage": `{"username":"admin"} trailing`,
+		"unknown field": `{"username":"admin","role":"root"}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			req := httptest.NewRequest("POST", "/", strings.NewReader(body))
+			rec := httptest.NewRecorder()
+			var input struct {
+				Username string `json:"username"`
+			}
+			if decodeJSON(rec, req, &input, 1024) || rec.Code != 400 {
+				t.Fatalf("expected strict JSON rejection, got accepted=%v status=%d body=%s", rec.Code == 200, rec.Code, rec.Body.String())
+			}
+		})
+	}
+}
