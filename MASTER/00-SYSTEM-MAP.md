@@ -134,3 +134,26 @@ Halaman area harus menghubungkan ke daftar kanonis tiap jenis informasi dengan f
 3. Temukan pasangan/kelompok halaman dengan tujuan dan konten tumpang tindih; pilih satu kanonis berdasarkan data dan alur yang sudah ada.
 4. Tetapkan keputusan per route: keep, merge, redirect, noindex, atau retire. Jangan hapus URL yang sudah dipakai tanpa redirect dan pemeriksaan SEO.
 5. Jalankan crawl link internal, route/browser smoke test, canonical/sitemap/robots audit, lalu verifikasi deployment dan tampilan live.
+
+## 9. Kategori navigasi publik — keputusan final 24 Desember 2026
+
+Navigasi harus memisahkan tujuan penelusuran dari produk yang dapat dipesan. Jangan menempatkan satu produk sekaligus di dua kelompok footer.
+
+- **Jelajah**
+  - Destinasi
+  - Aktivitas & Pengalaman (satu katalog gabungan)
+  - Blog Bali Trans
+- **Produk & Layanan**
+  - Tiket Atraksi (hanya setelah katalog tiket/transaksi aktif; saat ini placeholder noindex dan tidak ditautkan)
+  - One Day Tour
+  - Paket Wisata Multi-Hari
+  - Sewa Mobil Bali
+  - Transportasi Privat
+  - Transfer Bandara
+  - Transfer Pelabuhan
+- **Layanan Pelanggan**
+  - Bantuan, Kontak, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, Kebijakan Privasi
+
+Footer tidak boleh menampilkan Paket Wisata di kelompok Jelajah sekaligus Produk & Layanan. Katalog aktivitas adalah jalur discovery; halaman tiket dan paket adalah produk/transaksi yang berbeda. Halaman detail destinasi atau area boleh menautkan keduanya secara kontekstual, tetapi bukan membuat katalog duplikat.
+
+Status implementasi tautan diperiksa pada assets/js/global-shell.js. Setiap perubahan struktur wajib menjalankan scripts/global-shell-smoke.mjs dan seluruh workflow validasi.
