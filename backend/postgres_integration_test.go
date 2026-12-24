@@ -713,27 +713,17 @@ func TestCRMLeadLifecycleAndAudit(t *testing.T) {
 
 func TestHTTPRoutePatternsAreUnique(t *testing.T) {
 	source, err := os.ReadFile("main.go")
-	if err != nil {
-		t.Fatalf("read HTTP route registrations: %v", err)
-	}
+	if err != nil { t.Fatalf("read HTTP route registrations: %v", err) }
 	seen := map[string]int{}
 	for lineNo, line := range strings.Split(string(source), "\n") {
-		if !strings.Contains(line, "mux.Handle") {
-			continue
-		}
-		start := strings.Index(line, "(\\"")
-		if start < 0 {
-			continue
-		}
+		if !strings.Contains(line, "mux.Handle") { continue }
+		start := strings.Index(line, "(")
+		if start < 0 || len(line) < start+2 || line[start+1] != 34 { continue }
 		rest := line[start+2:]
-		end := strings.Index(rest, "\\"")
-		if end < 0 {
-			continue
-		}
+		end := strings.IndexByte(rest, 34)
+		if end < 0 { continue }
 		pattern := rest[:end]
 		seen[pattern]++
-		if seen[pattern] > 1 {
-			t.Fatalf("duplicate HTTP route %q at main.go line %d", pattern, lineNo+1)
-		}
+		if seen[pattern] > 1 { t.Fatalf("duplicate HTTP route %q at main.go line %d", pattern, lineNo+1) }
 	}
 }
