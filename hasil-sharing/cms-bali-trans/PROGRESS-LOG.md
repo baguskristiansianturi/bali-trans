@@ -94,3 +94,21 @@ The source validation workflow completed with **failure**, while several precedi
 - Treat this as a separate existing multi-day frontend regression. Inspect the 8–10 day template/tab data and event wiring before changing CSS or layout. Do not assume the CMS API work caused it.
 
 GitHub Pages deployment run `51564264406` was cancelled after later commits superseded the push. It is not a deployment success.
+
+
+## Dokumentasi handoff yang dirapikan — 24 Desember 2026
+
+Dokumen kanonis telah dipisahkan berdasarkan fungsi:
+- `README.md`: keputusan permanen, arsitektur, status, dan instruksi melanjutkan dari chat baru.
+- `CHECKLIST.md`: backlog aktif yang sudah dikoreksi terhadap kode dan bukti terbaru.
+- `PROGRESS-LOG.md`: histori commit, hasil workflow, audit, dan blocker.
+- `GITHUB-PAGES-WORKSPACE.md`: penjelasan legacy preview dan batasan API mode.
+- `BEDUGUL-SEO-AUDIT.md` dan `MEDIA-LIBRARY-CONTRACT.md`: audit/kontrak khusus yang tetap dipertahankan.
+
+Commit dokumentasi penting:
+- `6c7b93db341b5b17baa8461cb756924cb7e297c2` — README induk dirapikan.
+- `14bc9f4cf86bcfbf90fc1dcb2fd059cff815297b` — checklist aktif ditulis ulang.
+- `f76b2f4b831f1540ca5245188cdd1db8484c0522` — status GitHub Pages diperjelas sebagai legacy.
+- `c3bc5bb8e2015a4914919310ce228b18cc906bfe` — progress log ditambahkan.
+- `2138dfa7b753e42ed84d963916a6032362e1279a` — catatan kegagalan validasi mobile 8 hari disimpan.
+
