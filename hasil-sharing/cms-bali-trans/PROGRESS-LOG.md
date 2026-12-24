@@ -859,3 +859,12 @@ Status verifikasi:
 - Browser verifier c45e31f4-5279-4f15-85f6-46d04c26176a VERIFIED: URL https://bali-trans-api-production.up.railway.app/admin/; halaman menampilkan Masuk ke CMS dan form login server (#apiLoginForm, #apiUsername, #apiPassword).
 - Batas verifikasi: login memakai kredensial admin dan alur create/edit/publish harga paket belum diuji dalam sesi ini. Dashboard bukan localStorage lagi pada origin Railway, tetapi tidak boleh disebut sebagai ERP lengkap.
 - Prioritas uji berikutnya: login admin, buka daftar draft Bedugul, ubah copy dan harga, simpan, refresh, pastikan nilai tetap sama dari database; lalu buat draft One Day Tour baru dan uji persistensi serta validasi slug/harga.
+
+
+## 25 Desember 2026 — rotasi akun admin dan verifikasi produksi
+
+- Admin bootstrap diputar melalui Railway secret manager; username operasional baru adalah `bagus.admin`. Password sementara diberikan langsung kepada pemilik melalui percakapan, tidak disimpan di repo/checklist.
+- Deployment Railway `0bf4161c-ec50-440a-bfb4-a4c90a460393` SUCCESS, service `bali-trans-api` online 1/1.
+- Verifier `47fb81a9-8274-4dae-8f79-62a63d3a1499` VERIFIED: login page + username/password inputs tampil.
+- Verifier `bfba5fa6-74d5-428b-b76a-84de5e5b8ac7` VERIFIED: `/readyz` mengembalikan `ready`.
+- Login menggunakan password baru dan pengujian edit harga/copy/create paket belum diklaim lulus; lanjutkan pengujian browser dengan pemilik. Temuan kode: `updatePackage` menyimpan harga dalam JSON legacy dan hanya menyinkronkan status ke catalogue normalized; sinkronisasi child pricing rate pada edit perlu dibereskan sebelum dual-model dianggap konsisten.
