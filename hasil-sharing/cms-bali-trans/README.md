@@ -6,7 +6,7 @@ Dokumen ini adalah sumber acuan proyek untuk membangun dan mengoperasikan CMS Ba
 - **Folder proyek:** `hasil-sharing/cms-bali-trans/`
 - **Dokumen utama:** `README.md`
 - **Checklist kerja:** `CHECKLIST.md`
-- **Status:** Perencanaan disepakati; implementasi CMS belum dimulai.
+- **Status:** Workspace dashboard statis tahap awal sudah dibuat di `admin/`; backend Go dan CMS operasional belum tersedia.
 - **Pemilik keputusan produk/desain:** Mas Bagus.
 
 ## 1. Tujuan proyek
@@ -131,3 +131,21 @@ Jika Mas Bagus meminta melanjutkan CMS Bali Trans:
 6. Setelah setiap tahap, update checklist dengan hasil, commit, pengujian, keterbatasan, dan langkah berikutnya.
 7. Jangan meminta Mas Bagus mengulang konteks yang sudah tercatat di sini kecuali ada keputusan baru yang memang belum ditetapkan.
 
+
+
+## 11. Tahap sementara GitHub Pages — Admin Workspace
+
+Pada 24 Desember 2026, Mas Bagus menyetujui GitHub Pages sebagai tempat menayangkan **UI workspace admin sementara**, karena server dan domain produksi belum dibeli.
+
+Implementasi awal berada di folder `admin/`:
+- Ringkasan workspace dan daftar paket wisata.
+- Form paket dengan keluarga template, kategori, slug, durasi, deskripsi, URL foto + alt, pilihan harga, itinerary berbasis waktu perkiraan, termasuk/tidak termasuk, fasilitas, FAQ, dan SEO.
+- Simpan/edit/hapus draft secara lokal pada browser menggunakan `localStorage`.
+- Ekspor dan impor backup JSON.
+- Layout responsif untuk desktop dan HP.
+
+**Batasan wajib dipahami:** GitHub Pages hanya mengirim file statis. Workspace ini tidak memiliki autentikasi aman, API Go, database bersama, upload media permanen, sinkronisasi antarperangkat, atau publikasi konten ke website utama. Data draft hanya berada pada browser/perangkat yang dipakai. Membersihkan data situs/browser atau berganti perangkat dapat membuat draft tidak tersedia; ekspor backup JSON secara berkala. Jangan masukkan password, token, data pelanggan, atau draft rahasia. Halaman memakai `noindex,nofollow`, tetapi itu bukan mekanisme akses privat.
+
+Foto pada tahap ini hanya berupa URL gambar publik. Upload file dari galeri dan penyimpanan permanen akan dibuat pada Media Library backend Go sesuai `MEDIA-LIBRARY-CONTRACT.md`.
+
+Rincian implementasi, uji, dan status deploy dicatat pada `CHECKLIST.md`. Dashboard ini adalah prototipe UI/workflow, bukan CMS produksi dan tidak menggantikan keputusan arsitektur Go + PostgreSQL + Hostinger.
