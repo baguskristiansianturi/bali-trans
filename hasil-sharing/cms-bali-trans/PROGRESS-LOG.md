@@ -810,3 +810,8 @@ Status verifikasi:
 - Backend deployment `07798301-6719-44de-aab5-ec087a2b9268` kemudian SUCCESS pada commit `5d724bee36f2a85fc68cad9d91227eb75f57535e`. Verifier live: `/readyz` 200, CMS login screen visible, public packages API 200, CORS wildcard read-only aktif, dan draft tidak bocor. Public API mengembalikan `[]` karena Bedugul masih draft.
 
 - Catatan autentikasi: publikasi Bedugul belum dieksekusi. Upaya otomasi publikasi menggunakan variabel kredensial admin tersimpan ditolak oleh pemeriksaan keamanan; jangan membaca atau menyalin secret. Publikasikan melalui sesi admin yang sah, lalu jalankan verifier GET detail publik dan browser page. User tidak perlu mengirim password ke chat.
+
+### Verifikasi tambahan — 25 Desember 2026
+
+- Backend CI run `51654304506` (run #86) SUCCESS setelah integration test diperluas: public detail Bedugul harus 200 saat published dan 404 setelah unpublish. Go tests, vet, API build, dan Docker image build seluruhnya lulus.
+- Memperbaiki race pada browser smoke test Things to Do: tes sekarang menunggu judul hasil yang cocok, bukan sekadar menunggu jumlah kartu > 0. Commit `0313a5c1cbf42428e1461c659dc8183467a8082e`; source validation run #4322 masih berjalan saat catatan ini diperbarui.
