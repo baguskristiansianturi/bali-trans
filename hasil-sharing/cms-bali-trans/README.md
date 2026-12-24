@@ -11,7 +11,7 @@
 - Penyebab build sebelumnya: repository tidak memiliki `backend/go.sum`; Dockerfile mengunduh hanya dari `go.mod`. Dockerfile sekarang menjalankan `go mod tidy` sebelum kompilasi sehingga checksum modul tersedia.
 - Backend CI run `51630293425` lulus, termasuk tes rotasi password bootstrap. Password admin dari Railway disinkronkan ke hash database saat startup; nilai rahasia tidak dicatat di dokumen.
 - Billing Railway saat pemeriksaan: plan trial, penggunaan/proyeksi $0, kredit $5, tidak ada upgrade atau resource berbayar.
-- Batas tahap sekarang: dashboard mendukung pengelolaan draft paket dan penyimpanan database. Upload Media Library, UI publikasi, editor blog, backup off-server, uji restore, dan cutover VPS belum selesai. Jangan simpan data pelanggan/transaksi penting pada lingkungan Free.
+- Pengujian CRUD live 25 Desember: authenticated API login, create (201), read/detail (200), update (204), re-read/persistensi, isolasi draft dari API publik, archive (204), dan hidden detail (404) berhasil. Audit mencatat create/update/archive; seluruh record uji sudah dibersihkan dan hanya draft Bedugul tersisa. Pengujian otomatis browser untuk alur edit/archive dashboard belum memperoleh PASS, jadi jangan mengklaim UI end-to-end selesai. Upload Media Library, UI publikasi, editor blog, backup off-server, uji restore, dan cutover VPS belum selesai. Jangan simpan data pelanggan/transaksi penting pada lingkungan Free.
 
 
 > **Dokumen induk proyek.** Baca dokumen ini dan `CHECKLIST.md` sebelum melanjutkan pekerjaan pada chat baru. Judul pekerjaan lintas percakapan: **Pengembangan Bali Trans**.
