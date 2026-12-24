@@ -575,3 +575,13 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Tunggu backend CI dan deployment Railway untuk commit perbaikan persistensi password.
 - [ ] Uji login dan ganti password end-to-end menggunakan akun admin yang sah; verifikasi password tetap berlaku setelah restart.
 - [ ] Pulihkan akses admin yang terlupa melalui mekanisme bootstrap/reset terotorisasi; jangan menampilkan password lama atau menganggap reset sudah selesai.
+
+
+## Owner-first access — 25 Desember 2026
+- [x] Tetapkan username pemilik sebagai `owner`; tidak membuat jalur login admin paralel.
+- [x] Tambahkan role `owner/admin/staff` melalui migration 013 dan bootstrap Owner idempotent tanpa menimpa password yang telah diganti.
+- [x] Batasi autentikasi dan sesi admin hanya untuk role Owner pada source baru.
+- [x] Buat akun Owner aktif di Neon; nonaktifkan `baliadmin` dan `bagus.admin`, cabut seluruh sesi lama. Data bisnis dan dashboard tidak dihapus.
+- [ ] CI backend untuk migration dan Owner bootstrap harus PASS.
+- [ ] Deploy source Owner-only ke Railway dan uji login Owner dari browser.
+- [ ] Setelah Owner berhasil login, implementasikan pengelolaan Admin/Staff dan izin per modul dari akun Owner.
