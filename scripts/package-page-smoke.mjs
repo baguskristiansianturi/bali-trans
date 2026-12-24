@@ -10,7 +10,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text());});
-  const response=await page.goto('http://127.0.0.1:4173/?page=package-4-hari-3-malam',{waitUntil:'domcontentloaded'});
+  const response=await page.goto('http://127.0.0.1:4173/paket-wisata-bali-4-hari-3-malam.html',{waitUntil:'domcontentloaded'});
   try {
    await page.waitForSelector('.bt4p #bt4-with-hotel',{timeout:20000});
   } catch(error) {
@@ -40,7 +40,7 @@ try{
  }
  const page=await browser.newPage({viewport:{width:390,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:4173/?page=package-3-hari-2-malam',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:4173/paket-wisata-bali-3-hari-2-malam.html',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('.bt4p #cara-pesan',{timeout:20000});
  await page.waitForTimeout(250);
  const title=(await page.locator('.bt4p-hero h1').innerText()).replace(/\s+/g,' ').trim();
