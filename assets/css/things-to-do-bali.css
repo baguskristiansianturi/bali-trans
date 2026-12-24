@@ -281,3 +281,11 @@ body.td-page{margin:0;background:#fff;color:var(--td-ink);font-family:Inter,syst
  .td-category-visual-card{height:124px}
 }
 @media(prefers-reduced-motion:reduce){.td-home-carousel{scroll-behavior:auto}}
+
+/* Unified catalogue: area discovery and linked category on detail pages */
+.td-home-area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.td-home-area-grid>[data-area]{min-width:0;min-height:76px;padding:13px;text-align:left;border:1px solid #e7edf3;border-radius:11px;background:#fff;cursor:pointer}
+.td-home-area-grid>[data-area]:hover{border-color:#b9d2dc;background:#f8fbfc}
+.td-detail-category-link{display:inline-flex;align-items:center;gap:7px;margin:12px 0 4px;padding:7px 11px;border:1px solid #dce7ec;border-radius:999px;color:#176b91;font-size:12px;font-weight:600;text-decoration:none}
+.td-detail-category-link:hover{background:#f3f8fa}
+@media(max-width:640px){.td-home-area-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.td-home-area-grid>[data-area]{min-height:66px;padding:10px}}
