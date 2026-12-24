@@ -29,6 +29,8 @@ type customerRecord struct {
 	PreferredLanguage string `json:"preferred_language"`
 	Notes             string `json:"notes"`
 	Status            string `json:"status"`
+	MemberAccountStatus string `json:"member_account_status"`
+	MemberLastLoginAt string `json:"member_last_login_at"`
 	CreatedAt         string `json:"created_at"`
 	UpdatedAt         string `json:"updated_at"`
 }
@@ -131,11 +133,12 @@ WHERE status <> 'merged'
 		return
 	}
 	rows, err := a.db.Query(r.Context(), `
-SELECT id::text,full_name,COALESCE(email,''),COALESCE(phone,''),COALESCE(country_code,''),preferred_language,COALESCE(notes,''),status,created_at::text,updated_at::text
-FROM customers
-WHERE status <> 'merged'
-  AND ($1 = '' OR full_name ILIKE '%' || $1 || '%' OR email ILIKE '%' || $1 || '%' OR phone ILIKE '%' || $1 || '%')
-ORDER BY updated_at DESC,id
+SELECT c.id::text,c.full_name,COALESCE(c.email,''),COALESCE(c.phone,''),COALESCE(c.country_code,''),c.preferred_language,COALESCE(c.notes,''),c.status,COALESCE(a.status,'not_registered'),COALESCE(a.last_login_at::text,''),c.created_at::text,c.updated_at::text
+FROM customers c
+LEFT JOIN customer_accounts a ON a.customer_id=c.id
+WHERE c.status <> 'merged'
+  AND ($1 = '' OR c.full_name ILIKE '%' || $1 || '%' OR c.email ILIKE '%' || $1 || '%' OR c.phone ILIKE '%' || $1 || '%')
+ORDER BY c.updated_at DESC,c.id
 LIMIT $2 OFFSET $3`, query, limit, offset)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membaca pelanggan")
@@ -145,7 +148,7 @@ LIMIT $2 OFFSET $3`, query, limit, offset)
 	items := make([]customerRecord, 0, limit)
 	for rows.Next() {
 		var item customerRecord
-		if err := rows.Scan(&item.ID, &item.FullName, &item.Email, &item.Phone, &item.CountryCode, &item.PreferredLanguage, &item.Notes, &item.Status, &item.CreatedAt, &item.UpdatedAt); err != nil {
+		if err := rows.Scan(&item.ID, &item.FullName, &item.Email, &item.Phone, &item.CountryCode, &item.PreferredLanguage, &item.Notes, &item.Status, &item.MemberAccountStatus, &item.MemberLastLoginAt, &item.CreatedAt, &item.UpdatedAt); err != nil {
 			writeError(w, http.StatusInternalServerError, "gagal membaca pelanggan")
 			return
 		}
@@ -161,8 +164,8 @@ LIMIT $2 OFFSET $3`, query, limit, offset)
 func (a *app) adminCustomer(w http.ResponseWriter, r *http.Request) {
 	var item customerRecord
 	err := a.db.QueryRow(r.Context(), `
-SELECT id::text,full_name,COALESCE(email,''),COALESCE(phone,''),COALESCE(country_code,''),preferred_language,COALESCE(notes,''),status,created_at::text,updated_at::text
-FROM customers WHERE id=$1`, r.PathValue("id")).Scan(&item.ID, &item.FullName, &item.Email, &item.Phone, &item.CountryCode, &item.PreferredLanguage, &item.Notes, &item.Status, &item.CreatedAt, &item.UpdatedAt)
+SELECT c.id::text,c.full_name,COALESCE(c.email,''),COALESCE(c.phone,''),COALESCE(c.country_code,''),c.preferred_language,COALESCE(c.notes,''),c.status,COALESCE(a.status,'not_registered'),COALESCE(a.last_login_at::text,''),c.created_at::text,c.updated_at::text
+FROM customers c LEFT JOIN customer_accounts a ON a.customer_id=c.id WHERE c.id=$1`, r.PathValue("id")).Scan(&item.ID, &item.FullName, &item.Email, &item.Phone, &item.CountryCode, &item.PreferredLanguage, &item.Notes, &item.Status, &item.MemberAccountStatus, &item.MemberLastLoginAt, &item.CreatedAt, &item.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, "pelanggan tidak ditemukan")
 		return
