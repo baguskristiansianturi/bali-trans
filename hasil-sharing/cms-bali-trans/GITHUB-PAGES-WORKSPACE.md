@@ -11,9 +11,26 @@ Admin Workspace adalah frontend statis untuk menyusun dan mengelola draft paket 
 - Field paket, pilihan harga, itinerary per waktu perkiraan, termasuk/tidak termasuk, fasilitas, FAQ, dan SEO.
 - Ekspor dan impor file backup JSON.
 
+## Paket contoh awal — Bedugul Tour Bali
+
+Pada pembukaan workspace, sistem menambahkan **Bedugul Tour Bali** sebagai satu-satunya paket contoh awal jika ID paket tersebut belum ada di penyimpanan browser. Data contoh diambil dari halaman master `bedugul-tour.html`:
+- Informasi utama, ringkasan, deskripsi, slug, kategori Normal, dan template Bali One Day Tour.
+- Foto utama berupa URL publik beserta alt text.
+- Dua pilihan harga: Paket Reguler (Rp700.000 per mobil) dan Paket All Inclusive (Rp490.000 per orang).
+- Isi dan pengecualian masing-masing pilihan harga.
+- Lima titik itinerary dengan waktu perkiraan.
+- Fasilitas, FAQ, dan metadata SEO.
+
+Paket contoh ini adalah **fixture untuk latihan**, bukan konfirmasi harga komersial terbaru. Edit salinan draftnya untuk menguji alur CMS. Seed hanya ditambahkan satu kali per browser dan tidak menimpa perubahan yang sudah disimpan. Jika browser sudah menyimpan data lama, paket contoh akan ditambahkan tanpa menghapus draft lain.
+
 ## Cara menggunakan
 1. Buka halaman Admin Workspace dari URL GitHub Pages repository.
-2. Pilih **Paket baru** untuk membuat draft.
+2. Buka **Paket wisata**, lalu pilih **Edit** pada Bedugul Tour Bali untuk mencoba alur pengeditan.
+3. Ubah informasi utama, foto/alt text, harga, isi tiap pilihan harga, itinerary, fasilitas, FAQ, atau SEO.
+4. Tekan **Simpan draft**.
+5. Pilih **Ekspor data** secara berkala untuk mengunduh backup JSON.
+6. Untuk memulihkan data di browser lain, buka Admin Workspace lalu pilih **Impor backup** dan pilih file JSON hasil ekspor.
+7. Pilih **Paket baru** jika ingin mencoba membuat paket kedua.
 3. Isi informasi paket dan pilihan harga. Untuk itinerary, masukkan waktu perkiraan pada setiap lokasi.
 4. Tekan **Simpan draft**.
 5. Gunakan **Ekspor data** secara berkala untuk mengunduh backup JSON.
