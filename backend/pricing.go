@@ -12,6 +12,7 @@ import (
  "time"
 
  "github.com/jackc/pgx/v5"
+ "github.com/jackc/pgx/v5/pgconn"
 )
 
 var errPromotionUnavailable=errors.New("kode promo tidak aktif, tidak berlaku untuk produk/rate ini, atau kuotanya habis")
