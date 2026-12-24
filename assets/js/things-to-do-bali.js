@@ -47,31 +47,31 @@
 
  const photoSets={
   'pantai-kuta':[
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunset_on_Kuta_Beach%2C_Bali.jpg/960px-Sunset_on_Kuta_Beach%2C_Bali.jpg',alt:'Suasana matahari terbenam di Pantai Kuta, Bali',credit:'Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Sunset_on_Kuta_Beach,_Bali.jpg'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kuta_Beach_at_sunset.jpg/960px-Kuta_Beach_at_sunset.jpg',alt:'Pantai Kuta saat matahari terbenam',credit:'Photowiki1 · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Kuta_Beach_at_sunset.jpg'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Bali_-_Sunset_at_Kuta_Beach.JPG/960px-Bali_-_Sunset_at_Kuta_Beach.JPG',alt:'Pemandangan senja di Pantai Kuta, Bali',credit:'Azreey · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Bali_-_Sunset_at_Kuta_Beach.JPG'}
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunset_on_Kuta_Beach%2C_Bali.jpg/960px-Sunset_on_Kuta_Beach%2C_Bali.jpg',alt:'Suasana matahari terbenam di Pantai Kuta, Bali',credit:'Wikimedia Commons · CC BY-SA 4.0'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kuta_Beach_at_sunset.jpg/960px-Kuta_Beach_at_sunset.jpg',alt:'Pantai Kuta saat matahari terbenam',credit:'Photowiki1 · Wikimedia Commons · CC BY-SA 4.0'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Bali_-_Sunset_at_Kuta_Beach.JPG/960px-Bali_-_Sunset_at_Kuta_Beach.JPG',alt:'Pemandangan senja di Pantai Kuta, Bali',credit:'Azreey · Wikimedia Commons · CC BY-SA 4.0'}
   ],
   'pasar-seni-kuta':[
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/UbudMarket.jpg/960px-UbudMarket.jpg',alt:'Foto representatif suasana pasar kerajinan Bali, bukan dokumentasi Pasar Seni Kuta',credit:'Wikimedia Commons · CC BY-SA 1.0',source:'https://commons.wikimedia.org/wiki/File:UbudMarket.jpg',representative:true},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bali_026_-_Ubud_-_hand-made_baskets.jpg/1280px-Bali_026_-_Ubud_-_hand-made_baskets.jpg',alt:'Foto representatif kerajinan anyaman Bali, bukan dokumentasi Pasar Seni Kuta',credit:'mckaysavage · Wikimedia Commons · CC BY 2.0',source:'https://commons.wikimedia.org/wiki/File:Bali_026_-_Ubud_-_hand-made_baskets.jpg',representative:true}
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/UbudMarket.jpg/960px-UbudMarket.jpg',alt:'Foto representatif suasana pasar kerajinan Bali, bukan dokumentasi Pasar Seni Kuta',credit:'Wikimedia Commons · CC BY-SA 1.0',representative:true},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bali_026_-_Ubud_-_hand-made_baskets.jpg/1280px-Bali_026_-_Ubud_-_hand-made_baskets.jpg',alt:'Foto representatif kerajinan anyaman Bali, bukan dokumentasi Pasar Seni Kuta',credit:'mckaysavage · Wikimedia Commons · CC BY 2.0',representative:true}
   ],
   'pura-uluwatu':[
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Cliff_at_Uluwatu_temple%2C_Bali.jpg/1280px-Cliff_at_Uluwatu_temple%2C_Bali.jpg',alt:'Tebing dan kawasan Pura Uluwatu di Bali',credit:'Emma THERY · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Cliff_at_Uluwatu_temple,_Bali.jpg'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Uluwatu_Temple_Cliff%2C_Bali.jpg/960px-Uluwatu_Temple_Cliff%2C_Bali.jpg',alt:'Pemandangan tebing Pura Uluwatu, Bali',credit:'Ken Eckert · Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Uluwatu_Temple_Cliff,_Bali.jpg'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Uluwatu_Temple_Cliff%2C_Bali.jpg/960px-Uluwatu_Temple_Cliff%2C_Bali.jpg',alt:'Panorama tebing Uluwatu di Pecatu, Bali',credit:'Wikimedia Commons · CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Tebing_Uluwatu_Bali.jpg'}
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Cliff_at_Uluwatu_temple%2C_Bali.jpg/1280px-Cliff_at_Uluwatu_temple%2C_Bali.jpg',alt:'Tebing dan kawasan Pura Uluwatu di Bali',credit:'Emma THERY · Wikimedia Commons · CC BY-SA 4.0'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Uluwatu_Temple_Cliff%2C_Bali.jpg/960px-Uluwatu_Temple_Cliff%2C_Bali.jpg',alt:'Pemandangan tebing Pura Uluwatu, Bali',credit:'Ken Eckert · Wikimedia Commons · CC BY-SA 4.0'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Uluwatu_Temple_Cliff%2C_Bali.jpg/960px-Uluwatu_Temple_Cliff%2C_Bali.jpg',alt:'Panorama tebing Uluwatu di Pecatu, Bali',credit:'Wikimedia Commons · CC BY-SA 4.0'}
   ],
   'ubud':[
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rice_Terrace_in_Ubud.jpg/960px-Rice_Terrace_in_Ubud.jpg',alt:'Sawah terasering di kawasan Ubud, Bali',credit:'Rudolph A. Furtado · Wikimedia Commons · CC0',source:'https://commons.wikimedia.org/wiki/File:Rice_terraced_fields_in_Ubud.JPG'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rice_Terrace_in_Ubud.jpg/960px-Rice_Terrace_in_Ubud.jpg',alt:'Hamparan sawah terasering Tegallalang, Ubud, Bali',credit:'Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Rice_terraces,_Ubud,_Bali.jpg'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rice_Terrace_in_Ubud.jpg/960px-Rice_Terrace_in_Ubud.jpg',alt:'Pemandangan sawah di sekitar Ubud, Bali',credit:'Jos Dielis · Wikimedia Commons · CC BY 2.0',source:'https://commons.wikimedia.org/wiki/File:Ubud_Rice_Fields.jpg'}
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rice_Terrace_in_Ubud.jpg/960px-Rice_Terrace_in_Ubud.jpg',alt:'Sawah terasering di kawasan Ubud, Bali',credit:'Rudolph A. Furtado · Wikimedia Commons · CC0'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rice_Terrace_in_Ubud.jpg/960px-Rice_Terrace_in_Ubud.jpg',alt:'Hamparan sawah terasering Tegallalang, Ubud, Bali',credit:'Wikimedia Commons'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rice_Terrace_in_Ubud.jpg/960px-Rice_Terrace_in_Ubud.jpg',alt:'Pemandangan sawah di sekitar Ubud, Bali',credit:'Jos Dielis · Wikimedia Commons · CC BY 2.0'}
   ],
   'water-sports':[
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tanjung_Benoa.JPG/960px-Tanjung_Benoa.JPG',alt:'Pemandangan pesisir Tanjung Benoa, Bali',credit:'Anton Leddin · Wikimedia Commons · CC BY-SA 3.0',source:'https://commons.wikimedia.org/wiki/File:Tanjung_Benoa.JPG'},
-   {src:'https://upload.wikimedia.org/wikipedia/commons/6/68/Tanjung_Benoa.JPG',alt:'Pantai Tanjung Benoa, Bali',credit:'Balitours1 · Wikimedia Commons · CC BY-SA 3.0',source:'https://commons.wikimedia.org/wiki/File:Tanjung.jpg'}
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tanjung_Benoa.JPG/960px-Tanjung_Benoa.JPG',alt:'Pemandangan pesisir Tanjung Benoa, Bali',credit:'Anton Leddin · Wikimedia Commons · CC BY-SA 3.0'},
+   {src:'https://upload.wikimedia.org/wikipedia/commons/6/68/Tanjung_Benoa.JPG',alt:'Pantai Tanjung Benoa, Bali',credit:'Balitours1 · Wikimedia Commons · CC BY-SA 3.0'}
   ],
   'spa-bali':[
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg/960px-YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg',alt:'Suasana spa di kawasan Ubud, Bali',credit:'Jeong seolah · Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Bali_Ubud_spa.jpg'},
-   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg/960px-YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg',alt:'Perawatan pijat tradisional di Bali',credit:'Peter van der Sluijs · Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Massage_in_Bali_Indonesia.jpg'}
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg/960px-YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg',alt:'Suasana spa di kawasan Ubud, Bali',credit:'Jeong seolah · Wikimedia Commons'},
+   {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg/960px-YHI_Spa_treatment_room_at_Paradisus_by_Meli%C3%A1_Bali.jpg',alt:'Perawatan pijat tradisional di Bali',credit:'Peter van der Sluijs · Wikimedia Commons'}
   ]
  };
  function photosFor(p){
