@@ -23,6 +23,7 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('http://127.0.0.1:4174/admin/', { waitUntil: 'domcontentloaded' });
+  await page.locator('.side-link[data-view="packages"]').click();
   await page.waitForFunction(() => document.querySelector('#packageList')?.textContent.includes('Bedugul Tour Bali'));
   const initial = await page.evaluate(() => ({
     cards: document.querySelectorAll('#packageList .package-item').length,
