@@ -19,6 +19,7 @@ tags:
   - name: Public Catalogue
   - name: Admin Customers
   - name: Admin Bookings
+  - name: Admin Fleet
   - name: Admin Catalogue
 paths:
   /healthz:
@@ -211,6 +212,97 @@ paths:
         '401': { description: Authentication required }
         '403': { description: Invalid CSRF token }
         '404': { description: Customer not found }
+  /api/v1/admin/fleet/models:
+    get:
+      tags: [Admin Fleet]
+      summary: List vehicle model master records
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [draft, active, archived] } }
+      responses:
+        '200': { description: Vehicle model master list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Create a vehicle model without inventing a physical unit
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [make, model]
+              properties:
+                make: { type: string, maxLength: 100 }
+                model: { type: string, maxLength: 120 }
+                variant: { type: string, maxLength: 120 }
+                model_year: { type: integer, minimum: 1950, maximum: 2100 }
+                passenger_capacity: { type: integer, minimum: 1, maximum: 100 }
+                seat_count: { type: integer, minimum: 1, maximum: 120 }
+                status: { type: string, enum: [draft, active, archived], default: draft }
+      responses:
+        '201': { description: Vehicle model created and audited }
+        '400': { description: Invalid model data }
+        '401': { description: Authentication required }
+  /api/v1/admin/fleet/units:
+    get:
+      tags: [Admin Fleet]
+      summary: List physical fleet units and private registration plate values
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [active, maintenance, inactive, retired] } }
+      responses:
+        '200': { description: Physical fleet unit list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Register an actual physical vehicle unit
+      description: License plate is optional and remains blank until staff enters a verified real registration.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicle_model_id, unit_code, ownership_type]
+              properties:
+                vehicle_model_id: { type: string, format: uuid }
+                unit_code: { type: string, maxLength: 80 }
+                license_plate: { type: string, maxLength: 20 }
+                ownership_type: { type: string, enum: [owned, partner, on_demand] }
+                operational_status: { type: string, enum: [active, maintenance, inactive, retired], default: active }
+                internal_notes: { type: string, maxLength: 2000 }
+      responses:
+        '201': { description: Physical unit created and audited }
+        '400': { description: Invalid unit data }
+        '409': { description: Model inactive or unit identity conflict }
+  /api/v1/admin/fleet/units/{id}/status:
+    post:
+      tags: [Admin Fleet]
+      summary: Update physical vehicle operational status
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [active, maintenance, inactive, retired] }
+      responses:
+        '200': { description: Status updated with audit event }
+        '404': { description: Fleet unit not found }
   /api/v1/admin/bookings:
     get:
       tags: [Admin Bookings]
