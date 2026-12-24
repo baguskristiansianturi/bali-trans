@@ -316,7 +316,7 @@ func (a *app) me(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *app) adminPackages(w http.ResponseWriter, r *http.Request) {
-	rows, err := a.db.Query(r.Context(), "SELECT data FROM tour_packages ORDER BY updated_at DESC")
+	rows, err := a.db.Query(r.Context(), "SELECT id::text,data FROM tour_packages ORDER BY updated_at DESC")
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
 		return
@@ -324,12 +324,13 @@ func (a *app) adminPackages(w http.ResponseWriter, r *http.Request) {
 	defer rows.Close()
 	result := make([]json.RawMessage, 0)
 	for rows.Next() {
+		var id string
 		var data []byte
-		if err := rows.Scan(&data); err != nil {
+		if err := rows.Scan(&id, &data); err != nil {
 			writeError(w, http.StatusInternalServerError, "gagal membaca paket")
 			return
 		}
-		result = append(result, json.RawMessage(data))
+		result = append(result, withPackageID(data, id))
 	}
 	if rows.Err() != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
@@ -339,8 +340,9 @@ func (a *app) adminPackages(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *app) adminPackage(w http.ResponseWriter, r *http.Request) {
+	var id string
 	var data []byte
-	err := a.db.QueryRow(r.Context(), "SELECT data FROM tour_packages WHERE id=$1", r.PathValue("id")).Scan(&data)
+	err := a.db.QueryRow(r.Context(), "SELECT id::text,data FROM tour_packages WHERE id=$1", r.PathValue("id")).Scan(&id, &data)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
 		return
@@ -351,7 +353,7 @@ func (a *app) adminPackage(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write(data)
+	_, _ = w.Write(withPackageID(data, id))
 }
 
 func (a *app) createPackage(w http.ResponseWriter, r *http.Request) {
@@ -419,7 +421,7 @@ func (a *app) deletePackage(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *app) publicPackages(w http.ResponseWriter, r *http.Request) {
-	rows, err := a.db.Query(r.Context(), "SELECT data FROM tour_packages WHERE status='published' ORDER BY published_at DESC")
+	rows, err := a.db.Query(r.Context(), "SELECT id::text,data FROM tour_packages WHERE status='published' ORDER BY published_at DESC")
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
 		return
@@ -438,8 +440,9 @@ func (a *app) publicPackages(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *app) publicPackage(w http.ResponseWriter, r *http.Request) {
+	var id string
 	var data []byte
-	err := a.db.QueryRow(r.Context(), "SELECT data FROM tour_packages WHERE slug=$1 AND status='published'", r.PathValue("slug")).Scan(&data)
+	err := a.db.QueryRow(r.Context(), "SELECT id::text,data FROM tour_packages WHERE slug=$1 AND status='published'", r.PathValue("slug")).Scan(&id, &data)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
 		return
@@ -450,6 +453,19 @@ func (a *app) publicPackage(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_, _ = w.Write(data)
+}
+
+func withPackageID(data []byte, id string) json.RawMessage {
+	var payload map[string]any
+	if err := json.Unmarshal(data, &payload); err != nil {
+		return json.RawMessage(data)
+	}
+	payload["id"] = id
+	encoded, err := json.Marshal(payload)
+	if err != nil {
+		return json.RawMessage(data)
+	}
+	return json.RawMessage(encoded)
 }
 
 func readPackageInput(w http.ResponseWriter, r *http.Request) ([]byte, string, string, string, bool) {
