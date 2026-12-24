@@ -4,6 +4,59 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
+## P0 — Backend-first foundation (urutan kerja aktif sebelum frontend)
+
+**Aturan proyek:** selesaikan dan uji kontrak backend per domain terlebih dahulu. Jangan memulai redesign/admin frontend atau integrasi halaman publik sampai API, skema, lifecycle, dan persistensi domain yang sedang dikerjakan lulus. Frontend lama dipertahankan sebagai baseline dan baru diadaptasi setelah kontrak stabil.
+
+### B0 — Platform, arsitektur, dan kontrak
+- [x] Tetapkan satu Tourism Business Management System terpadu: satu Go API + PostgreSQL, modular monolith, admin sebagai client internal, website publik sebagai client terpisah.
+- [x] Tetapkan daftar domain minimum dan hubungan antardomain pada MASTER-BACKEND-FOUNDATION.md.
+- [x] Tetapkan prinsip API-first, backend-authoritative, exact decimal money, timezone-aware timestamps, idempotency, pagination, immutable financial history, dan portability.
+- [~] Buat capability register Railway/Neon/Hostinger berdasarkan bukti uji; bedakan fakta terverifikasi, batas Free, dan hal yang belum diuji.
+- [ ] Audit struktur Go saat ini dan pecah package/domain secara bertahap tanpa mengubah perilaku endpoint CMS yang sudah live.
+- [ ] Tambahkan config validation, structured logging, request ID, graceful shutdown, shared error envelope, bounded pagination, dan version/concurrency contract.
+- [ ] Tetapkan OpenAPI sebagai kontrak API; CI harus memvalidasi spesifikasi dan implementasi.
+- [ ] Pastikan clean-install dan upgrade migration test, migration lock, idempotence, backup/export, serta rollback/cutover notes.
+
+### B1 — Data inti perusahaan dan operasional
+- [~] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; belum dianggap lulus sebelum CI PostgreSQL integration).
+- [ ] Implementasikan domain services + repository/query boundaries untuk customer, contacts, consent, lead pipeline dan follow-up.
+- [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle.
+- [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
+- [ ] Implementasikan booking lifecycle, channel attribution, booking items, status history, price snapshots, customer relationship dan idempotent create.
+- [ ] Implementasikan availability service; inquiry tidak memblok unit; held/confirmed allocation anti-overlap; tour sellability tidak bergantung pada rental fleet.
+- [ ] Implementasikan operasional: jadwal, manifest, assignment kendaraan/driver/guide/vendor, task, service status dan maintenance.
+- [ ] Implementasikan supplier/vendor profile, contact, contract/document reference, payable source dan supplier cost per service.
+- [ ] Tambahkan PostgreSQL integration tests untuk lifecycle, FK/constraint, concurrency, timezone, idempotency dan rollback transaksi.
+
+### B2 — Dokumen, pembayaran, dan akuntansi
+- [ ] Implementasikan quotation, commercial invoice, receipt, credit note, immutable issued snapshot, numbering policy configurable dan document delivery history.
+- [ ] Implementasikan payment adapter + Midtrans sandbox; signature validation, status inquiry, webhook replay/duplicate/out-of-order safety, idempotency, expiry, refund state dan reconciliation.
+- [ ] Implementasikan manual cash/transfer/EDC recording dengan bukti dan verifikasi, tanpa menjadikan screenshot sebagai sumber kebenaran.
+- [ ] Implementasikan chart of accounts configurable, accounting periods, double-entry journal, balanced posting invariant, reversal, cash/bank/gateway clearing.
+- [ ] Implementasikan customer deposits/liabilities, receivable aging, vendor bills/payables, expense claims, reimbursements dan cash movement.
+- [ ] Implementasikan bank statement import/reconciliation, gateway payout reconciliation, P&L, balance sheet, cash flow dan margin per product/channel.
+- [ ] Review invoice/tax/accounting policy bersama akuntan; jangan hardcode tax rate, account codes atau menganggap commercial invoice sebagai faktur pajak.
+
+### B3 — Media, komunikasi, pelaporan
+- [ ] Implementasikan object storage adapter (bukan container disk), public/private media policy, upload validation, checksum, image metadata dan signed access untuk dokumen privat.
+- [ ] Implementasikan notification queue, template versioning, provider adapters, retry/backoff, idempotency, delivery/bounce logs dan suppression.
+- [ ] Implementasikan email transaksional dan WhatsApp Business Platform/BSP resmi; consent/opt-out; mulai manual-send template sebelum automation.
+- [ ] Implementasikan task scheduler/background worker, dead-letter handling dan operational monitoring.
+- [ ] Implementasikan definisi KPI/reporting queries, export, source traceability dan performance indexes.
+
+### B4 — Pengujian, kredibilitas platform, kesiapan produksi
+- [ ] Jalankan load/concurrency test untuk booking, pricing, payments dan reporting.
+- [ ] Uji security baseline, data privacy, secret rotation, dependency/container scan, API contract dan failure recovery.
+- [ ] Uji export data penuh, backup terenkripsi di luar host, restore drill ke environment terpisah, dan rollback deployment.
+- [ ] Uji Railway/Neon Free: cold start, sleep, quota/credit, connection limits, persistence, backup/restore, job scheduling, storage, observability dan egress; jangan gunakan untuk transaksi kritis.
+- [ ] Uji rencana Hostinger VPS: Docker/Go, PostgreSQL, TLS, reverse proxy, firewall, backup target terpisah, object storage, worker, scheduler, monitoring dan restore.
+- [ ] Catat hasil dan batas platform di PLATFORM-CAPABILITY-REGISTER.md; jangan menyimpulkan kapasitas dari klaim marketing saja.
+- [ ] Baru setelah backend foundation dan platform readiness lulus, mulai frontend admin/public/customer integration per vertical slice.
+
+### Deferred by explicit direction
+- [ ] Fine-grained staff RBAC, approval matrix, maker-checker, MFA enforcement, role escalation, break-glass and detailed staff authority UI. Data model must remain extensible; implement this governance layer after the core business foundation.
+
 ## Status ringkas — 25 Desember 2026
 
 - [x] Hosting transisi aktif: Railway Free + Neon Free Singapore; target produksi tetap Hostinger VPS.
