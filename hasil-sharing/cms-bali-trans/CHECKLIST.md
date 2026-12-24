@@ -104,6 +104,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Add hero search, eight category shortcuts, popular activity cards, promotional banner, category tiles, area discovery, and SEO introduction.
 - [x] Automated Playwright smoke passed at 360px, 390px, and 1440px: shared shell, all catalogue sections, search/category filtering, mobile horizontal activity cards, and no horizontal overflow.
 - [x] Standardize 14 individual watersport detail pages on the shared Banana Boat detail template; automated responsive checks at 360px, 390px, and 1440px are included.\n- [ ] Verify external photo URL reliability and complete physical Android/Vivo visual approval.
+- [x] GitHub Pages deployment succeeded for the shared responsive catalogue/detail update; targeted Playwright checks passed for 360px, 390px and 1440px.
 - [ ] Replace editorial sample cards with verified activity/product data when catalogue inventory and commercial details are approved.
 
 
