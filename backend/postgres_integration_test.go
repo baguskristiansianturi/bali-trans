@@ -41,6 +41,25 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if migrationCount != 10 {
 		t.Fatalf("expected ten recorded migrations, got %d", migrationCount)
 	}
+	var memberTables, economicsColumns, watersportCategory int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('customer_accounts','customer_sessions')").Scan(&memberTables); err != nil {
+		t.Fatalf("check member account tables: %v", err)
+	}
+	if memberTables != 2 {
+		t.Fatalf("expected customer account and session tables, got %d", memberTables)
+	}
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='pricing_rates' AND column_name IN ('cost_amount','compare_at_amount')").Scan(&economicsColumns); err != nil {
+		t.Fatalf("check product economics columns: %v", err)
+	}
+	if economicsColumns != 2 {
+		t.Fatalf("expected internal cost and compare-at columns, got %d", economicsColumns)
+	}
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM catalog_categories child JOIN catalog_categories parent ON parent.id=child.parent_id WHERE parent.slug='activity' AND child.slug='watersport'").Scan(&watersportCategory); err != nil {
+		t.Fatalf("check Activity / Watersport category seed: %v", err)
+	}
+	if watersportCategory != 1 {
+		t.Fatalf("expected seeded Activity / Watersport category, got %d", watersportCategory)
+	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		t.Fatalf("insert Bedugul seed: %v", err)
 	}
