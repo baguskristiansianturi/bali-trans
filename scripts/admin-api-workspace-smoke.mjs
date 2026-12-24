@@ -52,11 +52,10 @@ try{
    if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]});
    return json(404,{error:'Unmocked '+method+' '+path});
   });
-  const adminBootstrapResponse=page.waitForResponse(response=>response.url().endsWith('/api/v1/admin/me'));
   await page.goto('http://127.0.0.1:4175/admin/',{waitUntil:'domcontentloaded'});
   const openView=async name=>{await page.waitForFunction(()=>{const b=document.querySelector('.menu-toggle'),t=document.querySelector('.topbar');return b&&t&&!document.body.classList.contains('api-locked')&&getComputedStyle(t).display!=='none'&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().width>0});const state=await page.locator('.menu-toggle').evaluate(el=>({display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,topbar:getComputedStyle(el.parentElement).display,rect:el.getBoundingClientRect().toJSON(),bodyClass:document.body.className}));if(state.visibility==='hidden'||Number(state.opacity)===0||state.rect.width===0)throw new Error('Mobile menu visibility state: '+JSON.stringify(state));await page.locator('.menu-toggle').click();await page.waitForFunction(()=>document.body.classList.contains('sidebar-open'));await page.locator('.side-link[data-view="'+name+'"]').click()};
   await page.locator('#apiLoginForm').waitFor();
-  await adminBootstrapResponse;
+  await page.waitForFunction(()=>{const b=document.querySelector('#apiLoginForm button[type="submit"]');return b&&!b.disabled},{timeout:10000}).catch(async error=>{const state=await page.evaluate(()=>({boot:window.__BALI_ADMIN_BOOT_COMPLETE,body:document.body.className,buttonDisabled:document.querySelector('#apiLoginForm button[type="submit"]')?.disabled,scriptErrors:window.__BALI_ADMIN_BOOT_ERROR||null}));throw new Error('Admin bootstrap did not finish: '+JSON.stringify({state,errors,requests})+'; '+error.message)});
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
