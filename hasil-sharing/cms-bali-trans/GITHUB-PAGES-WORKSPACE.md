@@ -57,3 +57,10 @@ Dashboard tetap menjadi frontend yang sama. Setelah backend tersedia, ganti adap
 Mas Bagus telah mengubah arah proyek menjadi production-first. Dashboard GitHub Pages berbasis localStorage di dokumen ini adalah implementasi transisi/legacy dan **bukan lagi target CMS operasional**. Jangan menyimpan data bisnis penting di dalamnya.
 
 Fondasi Go API + PostgreSQL telah dibuat di backend/, dan image container menyertakan folder dashboard agar aplikasi dapat dijalankan pada satu origin. Dashboard belum terhubung ke API dan backend belum dijalankan di server. Gunakan dashboard ini hanya sebagai referensi UI sampai integrasi API dan aktivasi server selesai.
+
+
+## API dashboard mode
+
+Ketika folder admin/ disajikan oleh Go backend, endpoint /admin/config.js mengaktifkan mode API. Dalam mode tersebut, dashboard memakai login server, session cookie, CSRF token, dan endpoint paket PostgreSQL; penyimpanan localStorage tidak dijalankan. File admin/config.js statis di GitHub Pages menetapkan mode false agar preview lama dan browser smoke tests tetap terisolasi.
+
+Bedugul tersedia sebagai seed draft idempotent pada backend/seeds/bedugul.json. Seed tidak menimpa paket yang sudah ada dan tidak dipublikasikan otomatis. Server tetap harus diprovisikan sebelum dashboard mode API bisa digunakan.
