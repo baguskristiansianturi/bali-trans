@@ -9,5 +9,5 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('loginMessage');msg.textContent='';try{await request('/member/login',{email:f.get('email'),password:f.get('password')});e.currentTarget.reset();await load()}catch(err){msg.textContent=err.message}});
 $('registerForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('registerMessage');msg.textContent='';let country=String(f.get('country_code'));if(country==='OTHER')country='';try{await request('/member/register',{full_name:f.get('full_name'),email:f.get('email'),phone:f.get('phone'),country_code:country,preferred_language:f.get('preferred_language'),password:f.get('password')});e.currentTarget.reset();await load()}catch(err){msg.textContent=err.message}});
 $('logoutButton').addEventListener('click',async()=>{try{await request('/member/logout',{})}catch{}document.cookie='bt_member_session=; Max-Age=0; path=/';document.cookie='bt_member_csrf=; Max-Age=0; path=/';await load()});
-load();
+if(new URLSearchParams(location.search).get('mode')==='register'){document.querySelector('[data-tab="register"]')?.click()}load();
 })();
