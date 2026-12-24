@@ -3,8 +3,7 @@
   'use strict';
 
   // Single source of truth for the shared site identity. Keep brand changes here first.
-  // All activity and experience discovery links use one unified catalogue.
-  // Both the desktop navigation and shared footer use this same destination.
+  // Things to Do is the broad discovery hub; Activities & Experiences has its own focused catalogue.
   const siteConfig = Object.freeze({ brandName: 'Bali Trans', shortName: 'Bali', whatsappNumber: '628218187917' });
   window.BALI_TRANS_WHATSAPP_NUMBER = siteConfig.whatsappNumber;
   const brandName = siteConfig.brandName;
@@ -56,7 +55,8 @@
         '</a>' +
         '<nav class="bt-home-nav" aria-label="Main navigation">' +
           '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="' + page('things-to-do-bali.html') + '">Aktivitas <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="' + page('things-to-do-bali.html') + '">Things to Do <i class="fas fa-chevron-down"></i></a>' +
+          '<a href="' + page('bali-activity/') + '">Aktivitas &amp; Pengalaman</a>' +
           '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
           '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil</a>' +
           '<a href="' + routes.about + '">Tentang Kami</a>' +
@@ -98,7 +98,8 @@
         '<div class="bt-footer-navigation-left">' +
           '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
             '<a href="' + routes.destinations + '">Destinasi</a>' +
-            '<a href="' + page('things-to-do-bali.html') + '">Aktivitas &amp; Pengalaman</a>' +
+            '<a href="' + page('things-to-do-bali.html') + '">Things to Do</a>' +
+            '<a href="' + page('bali-activity/') + '">Aktivitas &amp; Pengalaman</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
           '</nav>' +
           '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
