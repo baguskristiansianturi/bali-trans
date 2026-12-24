@@ -18,6 +18,6 @@ func ensureInitialOwner(ctx context.Context, db *pgxpool.Pool, password string) 
     _, err = db.Exec(ctx, `
 INSERT INTO admin_users(username, password_hash, role)
 VALUES('owner', $1, 'owner')
-ON CONFLICT(username) DO NOTHING`, string(hash))
+ON CONFLICT(username) DO UPDATE SET role='owner'`, string(hash))
     return err
 }
