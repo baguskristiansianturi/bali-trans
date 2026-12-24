@@ -413,4 +413,6 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] CI run `51646552569` PASS untuk Go/PostgreSQL integration, race, vet, API build dan Docker image. CI ulang pada dokumentasi/head terbaru `51646612757` juga PASS.
 - [x] Startup setelah seed menjalankan bridge transaksional + advisory lock untuk record `tour_packages` yang belum memiliki `catalog_product_id`.
 - [x] Normalisasi `one_day_tour`, harga exact decimal, itinerary, FAQ dan SEO; draft tetap draft dan `noindex,nofollow`; source JSON tidak dihapus/diubah.
-- [ ] Deploy dan verifikasi live Neon; setelah itu bangun canonical catalogue CRUD/pricing API dan safe write synchronization sebelum frontend.
+- [x] Deploy Railway `49affa31-23f6-47dd-901c-cd3261ff3d5b` SUCCESS; `/readyz` 200 and existing public package API 200 verifiers passed.
+- [x] Live Neon verification: Bedugul canonical product linked, 2 exact draft rates, 1 itinerary day/5 stops, 6 FAQs, SEO noindex; original legacy row retained.
+- [ ] Build canonical catalogue CRUD + pricing API, synchronize legacy writes safely or retire old write interface, then add media storage contract before frontend.
