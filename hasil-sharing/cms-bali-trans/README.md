@@ -48,8 +48,8 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 ### Belum tersedia / belum boleh dianggap selesai
 
-- Belum ada layanan Render atau database eksternal yang diprovisikan. Workspace Render yang terhubung saat audit masih kosong (tidak ada service maupun Postgres).
-- Neon tersedia sebagai konektor yang dapat disambungkan, tetapi belum terhubung; pembuatan database dan verifikasi kuota/retensi/backup menunggu koneksi Neon. Render service juga menunggu DATABASE_URL dan kredensial bootstrap admin.
+- Database PostgreSQL eksternal Neon sudah diprovisikan (PostgreSQL 17, Singapore, database `bali_trans`, branch `production`), tetapi schema migration belum dijalankan dan belum ada data operasional.
+- Workspace Render masih kosong. Blueprint planning dan percobaan Direct Creation Web Service dengan `plan: free` ditolak HTTP 402 karena payment information; tidak ada service atau deploy yang dibuat. Lihat status infrastruktur terbaru di bagian bawah dokumen.
 - Belum ada akun admin produksi, domain/HTTPS, reverse proxy, firewall, atau secret production.
 - Belum ada backup PostgreSQL off-server terjadwal dan restore drill yang terbukti.
 - CRUD API/dashboard untuk master model/unit armada, availability, booking, harga, promo, dan homepage offers belum tersedia.
@@ -97,7 +97,7 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 ## 6. Batas pekerjaan sebelum VPS tersedia
 
-Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scripts, dan simulasi migrasi dapat dilanjutkan. Blueprint Render Free sudah disiapkan di repository. Backend Go baru boleh dibuat/deploy setelah Neon terhubung dan database PostgreSQL transisi siap; jangan deploy API yang belum memiliki DATABASE_URL dan kredensial bootstrap. PostgreSQL transisi harus berasal dari layanan gratis yang konektornya benar-benar dapat saya operasikan; verifikasi dulu kuota, masa retensi, kebijakan pause/sleep, backup, ekspor, dan pemulihan sebelum dipilih. Gunakan data uji/non-kritis, bukan data pelanggan atau transaksi produksi. Siapkan dump PostgreSQL standar dan uji restore agar pemindahan ke Hostinger VPS tidak mengubah aplikasi atau desain master. Ketika dana hosting tersedia (diharapkan sekitar satu bulan, tanpa tenggat pasti), provision VPS setelah persetujuan biaya, migrasikan database dan backend, uji hasilnya, lalu cutover hanya setelah Mas Bagus menyetujui.
+Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scripts, dan simulasi migrasi dapat dilanjutkan. Blueprint Render Free sudah disiapkan di repository. Neon sudah terhubung dan database PostgreSQL transisi sudah diprovisikan; namun Render menolak pembuatan service Free dengan HTTP 402. Jangan deploy API tanpa DATABASE_URL dan kredensial bootstrap. PostgreSQL transisi harus berasal dari layanan gratis yang konektornya benar-benar dapat saya operasikan; verifikasi dulu kuota, masa retensi, kebijakan pause/sleep, backup, ekspor, dan pemulihan sebelum dipilih. Gunakan data uji/non-kritis, bukan data pelanggan atau transaksi produksi. Siapkan dump PostgreSQL standar dan uji restore agar pemindahan ke Hostinger VPS tidak mengubah aplikasi atau desain master. Ketika dana hosting tersedia (diharapkan sekitar satu bulan, tanpa tenggat pasti), provision VPS setelah persetujuan biaya, migrasikan database dan backend, uji hasilnya, lalu cutover hanya setelah Mas Bagus menyetujui.
 
 
 
