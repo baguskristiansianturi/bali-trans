@@ -126,6 +126,7 @@ func run() error {
 	mux.HandleFunc("POST /api/v1/admin/login", a.login)
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
+	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
 	mux.Handle("GET /api/v1/admin/dashboard/structure", a.requireAdmin(http.HandlerFunc(a.adminDashboardStructure)))
 	mux.Handle("GET /api/v1/admin/customers", a.requireAdmin(http.HandlerFunc(a.adminCustomers)))
 	mux.Handle("POST /api/v1/admin/customers", a.requireAdmin(http.HandlerFunc(a.createCustomer)))
@@ -600,6 +601,45 @@ func (a *app) logout(w http.ResponseWriter, r *http.Request) {
 
 func (a *app) me(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"id": r.Context().Value(sessionUserKey).(string)})
+}
+
+func (a *app) changeAdminPassword(w http.ResponseWriter, r *http.Request) {
+	var input struct {
+		CurrentPassword string `json:"currentPassword"`
+		NewPassword string `json:"newPassword"`
+	}
+	if !decodeJSON(w, r, &input, 8<<10) { return }
+	if len(input.NewPassword) < 14 {
+		writeError(w, http.StatusBadRequest, "password baru minimal 14 karakter")
+		return
+	}
+	if input.CurrentPassword == "" || input.NewPassword == input.CurrentPassword {
+		writeError(w, http.StatusBadRequest, "password baru harus berbeda dari password saat ini")
+		return
+	}
+	userID := r.Context().Value(sessionUserKey).(string)
+	var currentHash string
+	if err := a.db.QueryRow(r.Context(), "SELECT password_hash FROM admin_users WHERE id=$1 AND active=true", userID).Scan(&currentHash); err != nil {
+		writeError(w, http.StatusUnauthorized, "akun admin tidak aktif")
+		return
+	}
+	if bcrypt.CompareHashAndPassword([]byte(currentHash), []byte(input.CurrentPassword)) != nil {
+		writeError(w, http.StatusUnauthorized, "password saat ini tidak benar")
+		return
+	}
+	newHash, err := bcrypt.GenerateFromPassword([]byte(input.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mengamankan password baru")
+		return
+	}
+	if _, err := a.db.Exec(r.Context(), "UPDATE admin_users SET password_hash=$1 WHERE id=$2 AND active=true", string(newHash), userID); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyimpan password baru")
+		return
+	}
+	if cookie, err := r.Cookie("bt_admin_session"); err == nil {
+		_, _ = a.db.Exec(r.Context(), "DELETE FROM admin_sessions WHERE user_id=$1 AND token_hash<>$2", userID, hashToken(cookie.Value))
+	}
+	writeJSON(w, http.StatusOK, map[string]bool{"changed": true})
 }
 
 func (a *app) adminPackages(w http.ResponseWriter, r *http.Request) {
