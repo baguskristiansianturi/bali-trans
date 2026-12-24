@@ -35,6 +35,7 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 
 - `backend/`: Go 1.23 HTTP API.
 - PostgreSQL schema untuk admin, session, tour packages, dan audit events.
+- Migration `002_commerce_fleet_availability.sql` menambahkan fondasi model armada, unit fisik, katalog produk lintas layanan, booking/alokasi, harga, promosi, dan penawaran homepage. Migration runner kini dirancang memakai ledger, urutan SQL, transaksi, dan advisory lock; hasil CI migration terbaru masih harus diverifikasi.
 - Endpoint health/readiness, login/logout/session, CRUD paket admin, dan read-only paket published.
 - Password bcrypt, session token acak tersimpan sebagai hash, cookie HttpOnly, CSRF untuk mutasi, CORS allow-origin eksplisit, dan security headers dasar.
 - Seed Bedugul berstatus draft dan idempotent.
@@ -47,6 +48,8 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 - Belum ada VPS/server Go atau PostgreSQL produksi yang aktif.
 - Belum ada akun admin produksi, domain/HTTPS, reverse proxy, firewall, atau secret production.
 - Belum ada backup PostgreSQL off-server terjadwal dan restore drill yang terbukti.
+- CRUD API/dashboard untuk master model/unit armada, availability, booking, harga, promo, dan homepage offers belum tersedia.
+- Belum ada data unit armada fisik yang terverifikasi; daftar pada Master Armada adalah model/kandidat, bukan jumlah kendaraan aktif.
 - Belum ada uji end-to-end dashboard dari HP ke database server aktif.
 - Dashboard API adapter sudah ada di kode, tetapi alur UI dan workflow produk masih perlu audit/pengujian browser menyeluruh. HTML dashboard masih memuat beberapa teks warisan yang menyebut mode lokal.
 - Import data lama ke database belum tersedia; tombol import dinonaktifkan pada mode API sampai migrasi aman dibuat.
@@ -65,6 +68,7 @@ Targetnya bukan demo. Dashboard harus menyimpan ke database server yang sama, da
 | `GITHUB-PAGES-WORKSPACE.md` | Batasan dan status dashboard GitHub Pages legacy/preview |
 | `BEDUGUL-SEO-AUDIT.md` | Audit metadata/structured data dan pekerjaan SEO master Bedugul |
 | `MEDIA-LIBRARY-CONTRACT.md` | Kontrak data, upload, storage, varian gambar, keamanan, renderer |
+| `COMMERCE-INVENTORY-ARCHITECTURE.md` | Kontrak katalog produk, armada, availability, booking, harga, promo, dan penawaran homepage |
 | `../../ARCHITECTURE.md`, `../../AGENT-OPERATIONS.md`, `../../HANDOFF.md`, `../../TEMPLATE-REGISTRY.md`, `../../docs/architecture/REPOSITORY_MAP.md` | Arsitektur dan aturan operasi repository utama; periksa sebelum menyentuh bagian terkait |
 
 ## 5. Cara kerja wajib untuk setiap chat baru
