@@ -566,3 +566,12 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Automated admin workspace smoke test masih gagal pada penantian respons awal `/api/v1/admin/me`; jangan tandai alur login, CRUD booking/fleet/catalogue/invoice sebagai PASS sebelum penyebab runtime ditemukan dan tes lolos.
 - [ ] Login admin riil, submit ganti password, transaksi pendaftaran member riil, dan perubahan paket Bedugul belum diuji end-to-end dengan akun/data produksi.
 - [ ] Wishlist, cart, checkout, itinerary tersimpan, email verification, dispatch penuh, supplier, accounting ledger, refund/settlement, media upload, automation, RBAC granular, dan BI masih belum lengkap.
+
+
+## Keamanan akun admin — 25 Desember 2026
+
+- [x] Perbaiki bootstrap admin agar password dari database tidak ditimpa oleh `ADMIN_PASSWORD` setiap server restart/deploy (commit `385039f7bd2ffa400f9a25373849bc2a64f98915`).
+- [x] Menu **Pengaturan Akun → Ganti password** dan endpoint autentikasi ganti password sudah tersedia di kode.
+- [ ] Tunggu backend CI dan deployment Railway untuk commit perbaikan persistensi password.
+- [ ] Uji login dan ganti password end-to-end menggunakan akun admin yang sah; verifikasi password tetap berlaku setelah restart.
+- [ ] Pulihkan akses admin yang terlupa melalui mekanisme bootstrap/reset terotorisasi; jangan menampilkan password lama atau menganggap reset sudah selesai.
