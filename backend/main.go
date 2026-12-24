@@ -128,6 +128,10 @@ func run() error {
 	mux.HandleFunc("POST /api/v1/member/login", a.memberLogin)
 	mux.Handle("POST /api/v1/member/logout", a.requireMember(http.HandlerFunc(a.memberLogout)))
 	mux.Handle("GET /api/v1/member/me", a.requireMember(http.HandlerFunc(a.memberMe)))
+	mux.HandleFunc("POST /api/v1/member/register", a.memberRegister)
+	mux.HandleFunc("POST /api/v1/member/login", a.memberLogin)
+	mux.Handle("POST /api/v1/member/logout", a.requireMember(http.HandlerFunc(a.memberLogout)))
+	mux.Handle("GET /api/v1/member/me", a.requireMember(http.HandlerFunc(a.memberMe)))
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
 	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
@@ -343,6 +347,7 @@ func (a *app) cors(next http.Handler) http.Handler {
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
 			w.Header().Set("Vary", "Origin")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-CSRF-Token")
+			w.Header().Set("Access-Control-Expose-Headers", "X-CSRF-Token")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 		}
 		if r.Method == http.MethodOptions {
