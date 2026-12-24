@@ -12,40 +12,60 @@ try {
     { name: 'desktop-1440', width: 1440, height: 1000 }
   ];
 
-  // The legacy /bali-activity/ route is now an alias. Test the canonical
-  // unified discovery catalogue instead of obsolete .ba-* markup.
   for (const viewport of viewports) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.goto(pathToFileURL(resolve('things-to-do-bali.html')).href, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.bt-site-header');
-    await page.waitForSelector('.bt-site-footer');
-    await page.waitForSelector('.td-hero h1');
-    await page.waitForSelector('#tdResultsGrid .td-home-category-card');
-    const metrics = await page.evaluate(() => ({
+    // Broad discovery hub: destinations, attractions and interesting things.
+    const thingsPage = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    await thingsPage.goto(pathToFileURL(resolve('things-to-do-bali.html')).href, { waitUntil: 'domcontentloaded' });
+    await thingsPage.waitForSelector('.bt-site-header');
+    await thingsPage.waitForSelector('.bt-site-footer');
+    await thingsPage.waitForSelector('.td-hero h1');
+    await thingsPage.waitForSelector('#tdResultsGrid .td-home-category-card');
+    const thingsMetrics = await thingsPage.evaluate(() => ({
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth,
-      header: !!document.querySelector('.bt-site-header'),
-      footer: !!document.querySelector('.bt-site-footer'),
-      heroTitle: document.querySelector('.td-hero h1')?.textContent?.trim() || '',
+      title: document.querySelector('.td-hero h1')?.textContent?.trim() || '',
       categoryCards: document.querySelectorAll('#tdResultsGrid .td-home-category-card').length,
-      areaCards: document.querySelectorAll('#tdResultsGrid [data-area]').length,
-      search: !!document.querySelector('#tdSearchInput'),
-      categoryRail: !!document.querySelector('#tdCategoryRail')
+      activityRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href') === 'bali-activity/'),
+      destinationRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href')?.includes('page=destinations')),
+      search: !!document.querySelector('#tdSearchInput')
     }));
-    if (metrics.scrollWidth > metrics.width + 1) throw new Error(viewport.name + ' horizontal overflow: ' + JSON.stringify(metrics));
-    if (!metrics.header || !metrics.footer || !metrics.search || !metrics.categoryRail) throw new Error(viewport.name + ' missing canonical catalogue shell or controls: ' + JSON.stringify(metrics));
-    if (!metrics.heroTitle || metrics.categoryCards < 1 || metrics.areaCards < 1) throw new Error(viewport.name + ' unified catalogue discovery sections incomplete: ' + JSON.stringify(metrics));
+    if (thingsMetrics.scrollWidth > thingsMetrics.width + 1) throw new Error(viewport.name + ' Things to Do horizontal overflow: ' + JSON.stringify(thingsMetrics));
+    if (!thingsMetrics.title || thingsMetrics.categoryCards < 1 || !thingsMetrics.activityRoute || !thingsMetrics.destinationRoute || !thingsMetrics.search) throw new Error(viewport.name + ' Things to Do hub is missing its discovery routes or search: ' + JSON.stringify(thingsMetrics));
 
-    const firstCategory = page.locator('#tdCategoryRail button[data-group]').nth(1);
-    await firstCategory.click();
-    await page.waitForFunction(() => document.querySelectorAll('#tdResultsGrid .td-card').length > 0);
-    const firstTitle = (await page.locator('#tdResultsGrid .td-card h3').first().textContent()).trim();
-    await page.locator('#tdSearchInput').fill(firstTitle);
-    await page.waitForFunction(() => document.querySelectorAll('#tdResultsGrid .td-card').length > 0);
-    const visibleSearchResults = await page.locator('#tdResultsGrid .td-card').count();
-    if (visibleSearchResults < 1) throw new Error(viewport.name + ' canonical catalogue search returned no result for ' + firstTitle);
-    console.log('PASS Unified Activity & Experience catalogue ' + viewport.name + ': hero, area/category discovery, search, shared shell, and no overflow');
-    await page.close();
+    for (const query of ['Pantai Kuta', 'Belajar surfing']) {
+      await thingsPage.locator('#tdSearchInput').fill(query);
+      await thingsPage.waitForFunction(() => document.querySelectorAll('#tdResultsGrid .td-card').length > 0);
+      const matches = await thingsPage.locator('#tdResultsGrid .td-card h3').allTextContents();
+      if (!matches.some(title => title.toLocaleLowerCase('id').includes(query.toLocaleLowerCase('id')))) {
+        throw new Error(viewport.name + ' Things to Do search failed for ' + query + ': ' + JSON.stringify(matches));
+      }
+    }
+    console.log('PASS Things to Do hub ' + viewport.name + ': destinations + experiences search, separate activity route, shared shell, and no overflow');
+    await thingsPage.close();
+
+    // Dedicated activity and experience catalogue, with its own page and search.
+    const activityPage = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    await activityPage.goto(pathToFileURL(resolve('bali-activity/index.html')).href, { waitUntil: 'domcontentloaded' });
+    await activityPage.waitForSelector('.bt-site-header');
+    await activityPage.waitForSelector('.bt-site-footer');
+    await activityPage.waitForSelector('.ba-hero h1');
+    await activityPage.waitForSelector('#baActivityGrid .ba-activity-card');
+    const activityMetrics = await activityPage.evaluate(() => ({
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      title: document.querySelector('.ba-hero h1')?.textContent?.trim() || '',
+      cards: document.querySelectorAll('#baActivityGrid .ba-activity-card').length,
+      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+      robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
+    }));
+    if (activityMetrics.scrollWidth > activityMetrics.width + 1) throw new Error(viewport.name + ' Activity catalogue horizontal overflow: ' + JSON.stringify(activityMetrics));
+    if (!activityMetrics.title || activityMetrics.cards < 1 || !activityMetrics.canonical.endsWith('/bali-activity/') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' dedicated Activity & Experience page is incomplete: ' + JSON.stringify(activityMetrics));
+    await activityPage.locator('#baSearchInput').fill('rafting');
+    await activityPage.waitForFunction(() => [...document.querySelectorAll('#baActivityGrid .ba-activity-card')].some(card => !card.hidden));
+    const visibleActivityCards = await activityPage.locator('#baActivityGrid .ba-activity-card:not([hidden])').count();
+    if (visibleActivityCards < 1) throw new Error(viewport.name + ' Activity & Experience search returned no rafting result');
+    console.log('PASS Activity & Experience catalogue ' + viewport.name + ': dedicated URL, independent search, responsive cards, shared shell, and no overflow');
+    await activityPage.close();
   }
 
   const detailPages = [
