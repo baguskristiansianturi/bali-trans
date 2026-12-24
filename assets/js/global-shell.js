@@ -23,7 +23,7 @@
   const routes = {
     home,
     destinations: home + '?page=destinations',
-    tours: home + '?page=packages',
+    tours: page('paket-wisata-bali.html'),
     guides: page('blog/'),
     about: page('about-us.html'),
     contact: home + '?page=contact',
