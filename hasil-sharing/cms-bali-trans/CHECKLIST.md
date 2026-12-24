@@ -31,14 +31,14 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [x] Audit dan bridge transactional model legacy `tour_packages.data` ke canonical `catalog_products`/`pricing_rates` + itinerary/FAQ/SEO; PR #60 merged, CI `51646552569` PASS dan `51646612757` PASS. Exact draft prices/status preserved; original legacy JSON untouched.
 - [ ] Implementasikan dual-write/synchronization yang aman untuk legacy package update/publish/archive selama masa transisi, atau hentikan legacy write setelah canonical API siap. Hindari data ganda/tidak sinkron.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle; jangan buat editor/record duplikat.
-- [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
-- [~] Reservation API vertical slice: list/filter, create inquiry dari published product + active rate (harga dihitung server), customer linkage/create, booking item + price snapshot, status history/audit, lifecycle transition, idempotency key + payload fingerprint, pagination. Migration 005 dan PostgreSQL integration test ditambahkan; menunggu CI PASS dan deployment/verifikasi live. Belum mencakup multi-item/cart, availability hold/allocation, quotation/invoice, promo calculation, dan booking publik lintas kanal.
-- [ ] Implementasikan availability service; inquiry tidak memblok unit; held/confirmed allocation anti-overlap; tour sellability tidak bergantung pada rental fleet.
+- [~] Pricing engine inti LIVE: server quote per_vehicle/per_trip/per_package/per_person/per_day; promotion targeting, percentage/fixed/override, date/currency eligibility, usage limit dan booking snapshot. Belum mendukung stacking beberapa kode dalam satu transaksi; pajak belum dikonfigurasi.
+- [~] Reservation API vertical slice LIVE: list/filter, create inquiry, customer linkage, server pricing, price snapshot, status history/audit, lifecycle, idempotency, pagination, availability hold/allocation dan release. Masih belum multi-item/cart, public booking lintas kanal, quotation/invoice dan payment.
+- [~] Availability service inti LIVE: inquiry tidak memblok unit; compatibility/capacity, overlap dan maintenance blocks dihormati; owned unit dapat di-hold/confirmed, hold expired/release, cancellation cleanup. Partner inventory manual confirmation; calendar/dispatch dan seluruh service-specific sellability masih perlu dilengkapi.
 - [ ] Implementasikan operasional: jadwal, manifest, assignment kendaraan/driver/guide/vendor, task, service status dan maintenance.
 - [ ] Implementasikan supplier/vendor profile, contact, contract/document reference, payable source dan supplier cost per service.
 - [ ] Tambahkan PostgreSQL integration tests untuk lifecycle, FK/constraint, concurrency, timezone, idempotency dan rollback transaksi.
 
-### B2 — Dokumen, pembayaran, dan akuntansi
+### B2 — Dokumen, pembayaran, dan akuntansi (prioritas berikutnya)
 - [ ] Implementasikan quotation, commercial invoice, receipt, credit note, immutable issued snapshot, numbering policy configurable dan document delivery history.
 - [ ] Implementasikan payment adapter + Midtrans sandbox; signature validation, status inquiry, webhook replay/duplicate/out-of-order safety, idempotency, expiry, refund state dan reconciliation.
 - [ ] Implementasikan manual cash/transfer/EDC recording dengan bukti dan verifikasi, tanpa menjadikan screenshot sebagai sumber kebenaran.
