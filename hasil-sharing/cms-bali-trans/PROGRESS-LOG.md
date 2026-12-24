@@ -416,3 +416,15 @@ Status verifikasi:
 - Perbaikan pada `assets/css/things-to-do-bali.css`: `.td-card-location` kini memakai font 10px, ikon pin juga 10px, jarak 4px, warna sekunder, dan line-height rapat. Perubahan dibatasi pada metadata lokasi kartu katalog; judul, wishlist, foto, dan detail tidak diubah.
 - Commit implementasi: `c51de521f53f5092bd4dda13357dcef792222d82`.
 - Verifikasi visual pada perangkat Android/Vivo dan workflow browser setelah commit masih perlu dilakukan; jangan mengklaim tampilan live sudah terverifikasi sebelum pemeriksaan tersebut.
+
+
+## 24 Desember 2026 — pemisahan Things to Do dan Aktivitas & Pengalaman
+
+- Koreksi keputusan produk: Things to Do adalah portal penjelajahan luas untuk destinasi/tempat menarik, atraksi, alam, rekreasi, dan hal seru. Aktivitas & Pengalaman adalah katalog khusus kegiatan. Keduanya memiliki URL dan tujuan yang berdiri sendiri.
+- Pulihkan `bali-activity/index.html` sebagai katalog mandiri (canonical `/bali-activity/`, index/follow); sebelumnya halaman tersebut redirect ke Things to Do.
+- Perbarui `things-to-do-bali.html` menjadi portal Things to Do dengan metadata/copy yang sesuai, tautan internal ke Destinasi dan Aktivitas & Pengalaman, dan pencarian lintas destinasi serta pengalaman.
+- Perbarui `assets/js/global-shell.js`: header dan footer menampilkan Things to Do dan Aktivitas & Pengalaman sebagai tautan terpisah.
+- Keluarkan Food & Culinary, item kuliner, dan subtautan kuliner dari data Things to Do; kategori restoran/kuliner/food tour/kelas memasak/bersantap ditetapkan sebagai jalur terpisah.
+- Perbarui `sitemap.xml` agar kedua URL kanonis terdaftar. Perbarui `MASTER/01-DATA/ACTIVITY-EXPERIENCE-MASTER.md` dan dokumen handoff.
+- Commit implementasi terakhir saat pencatatan: `51ffe658ccd27f547cdfa6eeabe21af6b9f7a62e` (perubahan JS Things to Do). Beberapa file terkait masuk melalui commit sebelumnya pada rangkaian perubahan ini.
+- Wajib lanjut: audit syntax JS, uji navigasi desktop/mobile, uji pencarian destinasi dan aktivitas, pastikan tidak ada kuliner di dua katalog, validasi sitemap/canonical, lalu tunggu GitHub Actions source validation dan Pages deployment sukses sebelum menyatakan selesai.
