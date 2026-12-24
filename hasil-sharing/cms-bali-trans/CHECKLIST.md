@@ -109,6 +109,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Add unified category discovery, activity/experience search, and area-based browsing in the canonical catalogue.
 - [x] Consolidate overlapping experience groups into shared parent categories; keep destinations/places separate from activity categories.
 - [x] Improve catalogue card visual quality: readable mobile typography, balanced image/text ratio, spacing, and tablet behavior; Playwright passed at 320/360/390/768/1440px.
+- [x] Set Things to Do card location pin and label to a consistent 10px size; added explicit `.td-card-location` styles so the location metadata cannot inherit oversized default typography.
 - [x] Refine 14 watersport detail pages on the shared Banana Boat master: readable body copy, two-column mobile facts, swipe gallery, related cards, and tablet layout; Playwright passed at 320/360/390/768/1440px.
 - [x] GitHub Pages deployment run `51588748465` completed successfully with the responsive revision.
 - [ ] Verify external photo URL reliability and complete physical Android/Vivo visual approval.
