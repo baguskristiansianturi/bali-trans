@@ -632,3 +632,14 @@ Status verifikasi:
 - Menetapkan strategi vertical-slice: bangun satu produk One Day Tour end-to-end dari database/API admin hingga halaman pelanggan dan pemesanan; uji backend+frontend bersama, harga normal/promo, persistensi, responsive dan keamanan sebelum memperluas produk.
 - Railway Free tetap untuk uji batas sleep/cold start, kredit, stabilitas, dan deploy tanpa upgrade atau pembayaran otomatis. Bukan tempat transaksi kritis sebelum backup/restore serta hosting produksi tervalidasi.
 - Memperbarui COMMERCE-INVENTORY-ARCHITECTURE.md bagian 12–16, CHECKLIST.md, dan README.md. Perubahan dokumentasi ini belum mengimplementasikan modul atau mengubah deployment.
+
+## 25 Desember 2026 — implementasi kontrol publikasi CMS
+
+- Menambahkan tombol Publikasikan untuk paket draft/review dan Tarik publikasi untuk paket published pada `admin/api-admin.js`. Tombol memanggil endpoint admin Go `/publish` dan `/unpublish`; backend tetap menjalankan validasi konten, transaksi status, dan audit event.
+- Menambahkan filter status Draft, Review, Published, Archived di `admin/index.html`.
+- Mengubah komentar Dockerfile agar perubahan aset `admin/` ikut memicu rebuild image Railway; deployment CMS memakai aset admin yang sama dengan versi API.
+- Commit berurutan: `0d14252091aae8b5a13344dcec3a4635a2c41277` (aksi UI), `d15e922f68c9733832560a9c795e7f46d141a2d9` (filter), `2bafba6dd5ec934819928486e2452ec2ee8d613b` (Docker rebuild trigger).
+- Backend CI `51636809975`: SUCCESS, termasuk JS syntax, Go tests/race, vet, build, Docker image build. SEO Monitor `51636809953`: SUCCESS. GitHub Pages deploy `51636809948`: SUCCESS.
+- Source validation `51636809979`: FAILURE pada Bali Activity responsive viewport 320px; shared shell/footer dan Admin Workspace edit/persistence tests PASS. Jangan menganggap failure ini sebagai bukti CMS publish UI gagal; publish/unpublish browser flow belum diuji.
+- Railway deployment `269095c3-3962-4cb6-91e0-ebca30282ffb` masih BUILDING pada waktu pencatatan. Deployment lama `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` tetap versi live sampai deploy baru sukses.
+- Status pekerjaan: kontrol UI dibuat dan CI lulus; live dashboard publish/unpublish, frontend One Day Tour yang membaca API, harga/promo, checkout/order, Media Library, dan backup/restore masih belum selesai. Tidak ada data unit armada atau transaksi pelanggan yang dibuat.
