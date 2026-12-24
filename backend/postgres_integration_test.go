@@ -37,8 +37,8 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 3 {
-		t.Fatalf("expected three recorded migrations, got %d", migrationCount)
+	if migrationCount != 4 {
+		t.Fatalf("expected four recorded migrations, got %d", migrationCount)
 	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		t.Fatalf("insert Bedugul seed: %v", err)
@@ -151,6 +151,59 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	}
 }
 
+
+
+func TestBusinessFoundationMigrationCreatesCoreDomainsWithoutBusinessFixtures(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect test database: %v", err)
+	}
+	defer db.Close()
+	if err := migrate(ctx, db); err != nil {
+		t.Fatalf("apply migrations: %v", err)
+	}
+
+	required := []string{
+		"customers", "customer_consents", "leads", "follow_up_tasks",
+		"vendors", "vendor_contacts", "booking_status_history",
+		"operational_assignments", "fleet_maintenance_records",
+		"media_assets", "catalog_product_media", "catalog_product_itinerary_days",
+		"catalog_product_itinerary_items", "catalog_product_faqs", "catalog_product_seo",
+		"invoices", "invoice_lines", "payment_attempts", "payments",
+		"provider_webhook_events", "refunds", "chart_of_accounts",
+		"accounting_periods", "journal_entries", "journal_lines", "cash_accounts",
+		"expense_claims", "vendor_bills", "notification_templates",
+		"notification_jobs", "notification_attempts", "business_settings", "document_records",
+	}
+	for _, table := range required {
+		var exists bool
+		if err := db.QueryRow(ctx, "SELECT to_regclass('public.' || $1) IS NOT NULL", table).Scan(&exists); err != nil {
+			t.Fatalf("check table %s: %v", table, err)
+		}
+		if !exists {
+			t.Errorf("required business foundation table %q is missing", table)
+		}
+	}
+
+	var customerCount, vendorCount, invoiceCount, paymentCount int
+	for table, target := range map[string]*int{
+		"customers": &customerCount, "vendors": &vendorCount,
+		"invoices": &invoiceCount, "payments": &paymentCount,
+	} {
+		if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM "+table).Scan(target); err != nil {
+			t.Fatalf("count %s: %v", table, err)
+		}
+	}
+	if customerCount != 0 || vendorCount != 0 || invoiceCount != 0 || paymentCount != 0 {
+		t.Fatalf("migration must not create fake business records: customers=%d vendors=%d invoices=%d payments=%d", customerCount, vendorCount, invoiceCount, paymentCount)
+	}
+}
 
 func TestLoginRateLimitAndExpiredRecordCleanup(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
@@ -420,8 +473,8 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
-	if migrationCount != 3 {
-		t.Fatalf("expected all three migrations recorded after legacy upgrade, got %d", migrationCount)
+	if migrationCount != 4 {
+		t.Fatalf("expected all four migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
 		t.Fatalf("reapply legacy upgrade idempotently: %v", err)
