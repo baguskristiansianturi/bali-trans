@@ -108,6 +108,10 @@ jobs:
         shell: bash
         run: node scripts/package-page-smoke.mjs
 
+      - name: Run Admin Workspace edit and persistence tests
+        shell: bash
+        run: node scripts/admin-workspace-smoke.mjs
+
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
         run: |
