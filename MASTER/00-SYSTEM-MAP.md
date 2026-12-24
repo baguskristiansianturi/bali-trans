@@ -110,8 +110,9 @@ Halaman area harus menghubungkan ke daftar kanonis tiap jenis informasi dengan f
 | Jelajah destinasi | SPA `?page=destinations` dan discovery route yang ada | Satu hub destinasi; satu record/halaman detail untuk tempat fisik yang sudah siap |
 | Aktivitas & Pengalaman | `/things-to-do-bali.html` | Satu katalog gabungan; pencarian kategori dan area berada di sini |
 | Blog | `/blog/` | Satu katalog artikel; artikel individual tetap detail |
-| Paket wisata | SPA `?page=packages` sebagai kandidat hub | Audit tuntas semua halaman paket lama sebelum memutuskan redirect atau detail; jangan publikasikan katalog paralel |
-| Layanan transportasi | halaman layanan transportasi/rental yang sudah ada | Satu fokus per jenis layanan; halaman kendaraan adalah detail/model, bukan katalog transportasi baru |
+| One Day Tour | `/full-day-tour-bali.html` | Katalog 22 rute satu hari; SPA lama `?page=packages` diarahkan ke hub ini. Detail Lovina tetap merupakan produk yang berbeda dari katalog multi-day. |
+| Paket Wisata Multi-Hari | `/paket-wisata-bali.html` | Katalog kanonis 3–10 hari. Detail 3D/4D memakai URL statis masing-masing; 5D–10D memakai route detail SPA yang sudah ada. Header/footer harus menuju katalog ini, bukan SPA generik lama. |
+| Layanan transportasi | hub transportasi dan halaman transfer yang telah ditinjau | Satu fokus per jenis layanan; halaman kendaraan adalah detail/model, bukan katalog transportasi baru. Halaman noindex tetap perlu status readiness sebelum diindeks atau dijadikan landing SEO utama. |
 | Tiket atraksi | `tiket-atraksi-bali.html` belum menjadi katalog aktif | Saat ini placeholder noindex. Jangan tampilkan sebagai jalur penemuan kedua. Bila kelak aktif, fungsinya hanya katalog produk tiket/transaksi yang menautkan aktivitas/destinasi kanonis, bukan duplikat aktivitas. |
 
 ### Aturan route dan tautan
