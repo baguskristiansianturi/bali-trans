@@ -512,3 +512,13 @@ Status verifikasi:
 - Keputusan: siapkan workspace Render baru khusus Bali Trans. Jangan deploy ke workspace Bagusin.
 - Pemeriksaan tool: konektor yang tersedia memiliki `list_workspaces` tetapi tidak menyediakan operasi create workspace maupun delete workspace. Karena itu tidak mungkin membuat/menghapus workspace secara langsung dari konektor ini. Tidak ada workspace atau resource yang dihapus.
 - Berikutnya: buat workspace baru Bali Trans melalui mekanisme resmi Render; setelah workspace muncul pada `list_workspaces`, gunakan workspaceId baru tersebut untuk membuat service `bali-trans-api` dari repo `baguskristiansianturi/bali-trans` branch `main` dengan Dockerfile `backend/Dockerfile`, paket Free, Singapore. Pertahankan workspace Bagusin lama sampai asetnya dipastikan tidak diperlukan.
+
+
+## 25 Desember 2026 — koreksi keputusan workspace dan percobaan terbaru
+
+- Mas Bagus mengoreksi arahan sebelumnya: gunakan workspace Render yang sudah ada, `Bali bagus`; tidak perlu membuat workspace baru atau menghapus workspace lama. Nama workspace tidak menentukan proyek yang dideploy. Resource Bali Trans akan memakai nama service `bali-trans-api` dan repository `baguskristiansianturi/bali-trans`.
+- Memeriksa ulang workspace melalui konektor: hanya workspace `Bali bagus` yang terlihat, ID `tea-datu1atg1s2s73aogpog`; `list_services` masih kosong.
+- Menjalankan ulang `create_web_service` dengan workspace ID tersebut, repository Bali Trans, branch `main`, runtime Docker, Dockerfile `./backend/Dockerfile`, context root, plan `free`, region Singapore, health check `/healthz`, auto deploy aktif.
+- Hasil aktual: Render menolak pembuatan service dengan HTTP 402, `Payment information is required to complete this request`. Penolakan terjadi sebelum service dibuat; tidak ada deploy, biaya, atau perubahan resource.
+- Status: workspace yang dipakai sudah sesuai keputusan terbaru. Hambatan saat ini adalah provisioning Render pada akun/workspace, bukan kebutuhan membuat workspace lain. Jangan mengklaim service sudah dibuat/live dan jangan meminta pengguna menambahkan kartu atau menyetujui paket berbayar.
+- Kebutuhan berikutnya setelah blokir teratasi: set secret `DATABASE_URL`, `ADMIN_USERNAME`, dan `ADMIN_PASSWORD` (minimal 14 karakter), lalu verifikasi deploy, `/healthz`, `/readyz`, login, dan CRUD.
