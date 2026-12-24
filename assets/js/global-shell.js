@@ -99,7 +99,6 @@
           '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
             '<a href="' + routes.destinations + '">Destinasi</a>' +
             '<a href="' + page('things-to-do-bali.html') + '">Aktivitas &amp; Pengalaman</a>' +
-            '<a href="' + routes.tours + '">Tour</a>' +
             '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
           '</nav>' +
           '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
@@ -114,8 +113,10 @@
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
             '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
-            '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-            '<a href="' + page('transport-service.html') + '">Private Transport</a>' +
+            '<a href="' + routes.tours + '">Paket Wisata Multi-Hari</a>' +
+            '<a href="' + page('transport-service.html') + '">Transportasi Privat</a>' +
+            '<a href="' + page('bali-airport-transfer.html') + '">Transfer Bandara</a>' +
+            '<a href="' + page('bali-port-transfer.html') + '">Transfer Pelabuhan</a>' +
             '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
           '</nav>' +
           '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
