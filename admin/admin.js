@@ -1,4 +1,4 @@
-(()=>{'use strict';
+(()=>{'use strict';if(window.BALI_TRANS_API_MODE)return;
 const KEY='baliTransCmsWorkspace.v1';let items=[];let toastTimer;
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
