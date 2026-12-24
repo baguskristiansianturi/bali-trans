@@ -439,5 +439,6 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Setiap workspace mencatat deskripsi, capability dan status `partial`, `schema_only`, atau `planned` agar schema tidak disalahartikan sebagai fitur operasional.
 - [x] Tambahkan endpoint sesi-admin `GET /api/v1/admin/dashboard/structure`, kontrak OpenAPI, dan unit test untuk jumlah modul, key unik, metadata, serta status.
 - [x] Backend CI PR #62 run `51650577220` SUCCESS: JS syntax, OpenAPI YAML, PostgreSQL integration tests, Go race, vet, API build, Docker image build.
-- [ ] Review/merge, deployment Railway dan verifikasi endpoint live masih menunggu.
+- [x] PR #62 digabung ke `main` melalui merge commit `92471fdf2f5440ee450538eae60632432c624983`.
+- [ ] Deployment Railway dan verifikasi endpoint live masih menunggu.
 - [ ] Ini fondasi kontrak backend; belum membangun tampilan navigasi frontend, CRUD semua domain, RBAC rinci, atau workflow approval.

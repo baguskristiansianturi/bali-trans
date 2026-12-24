@@ -760,3 +760,12 @@ Status verifikasi:
 - Backend CI run `51650577220` selesai dengan conclusion `success`.
 - Langkah yang lulus: admin JavaScript syntax, OpenAPI YAML parse, Go dependency resolution, PostgreSQL integration test suite (termasuk dashboard structure contract test), Go race/coverage, vet, API build, dan Docker production image build.
 - PR #62 masih terbuka; merge, deployment Railway, dan pemeriksaan live endpoint belum dilakukan.
+
+
+### Merge PR #62
+
+- PR #62 `Add backend-owned standard dashboard structure` berhasil di-squash merge ke `main`.
+- Merge commit: `92471fdf2f5440ee450538eae60632432c624983`.
+- CI terakhir pada head PR `4be31a2c8a29a5cdcfffc859f9c958cf00bbc1a4`: run `51650884881` SUCCESS.
+- Merge mencakup backend registry, route auth, OpenAPI, unit test dan update dokumen acuan.
+- Railway deployment serta live endpoint check belum dilakukan pada saat catatan ini dibuat.
