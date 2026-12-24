@@ -27,12 +27,15 @@ Dokumen kerja ini adalah checklist kanonis. Status awal dicatat sesuai bukti pad
 - [ ] Audit route/URL saat ini, sitemap, canonical, SEO, dan strategi preview.
 - [ ] Audit template blog yang ada dan tetapkan master blog setelah persetujuan Mas Bagus.
 - [ ] Buat peta data konten dan kontrak API sebelum coding backend.
+- [x] Susun kontrak Media Library: model media, alur upload, API target, storage adapter, varian gambar, keamanan, dan kriteria penerimaan (spesifikasi; belum implementasi).
 
 ## Tahap 1 — Desain arsitektur dan kontrak data
 
 - [ ] Tentukan struktur monorepo/folder backend tanpa memindahkan file frontend publik secara gegabah.
 - [ ] Tetapkan versi Go dan struktur package (config, server, handler, service, repository, model, middleware).
 - [ ] Definisikan model dan schema validasi untuk artikel, kategori/label, tour product, price option, itinerary stop, inclusion/exclusion, fasilitas, FAQ, media, SEO, dan status publikasi.
+- [x] Rancang kontrak konseptual Media: ID stabil, storage key, metadata, alt/caption/credit, dimensi, varian, status, relasi konten, dan audit actor (lihat MEDIA-LIBRARY-CONTRACT.md).
+- [ ] Turunkan kontrak media konseptual menjadi schema Go dan migration database.
 - [ ] Definisikan status workflow: draft, review, published, archived (sesuaikan kebutuhan).
 - [ ] Tetapkan aturan slug unik, URL, tanggal, timezone, bahasa, mata uang, dan format harga.
 - [ ] Definisikan kontrak REST API dan format error yang konsisten.
@@ -79,6 +82,7 @@ Dokumen kerja ini adalah checklist kanonis. Status awal dicatat sesuai bukti pad
 - [ ] Buat daftar produk wisata dengan pencarian dan filter.
 - [ ] Buat form produk: nama, slug, jenis/kategori, ringkasan, deskripsi, hero, galeri, harga, itinerary, inclusions/exclusions, fasilitas, FAQ, SEO.
 - [ ] Buat pengelolaan media dan upload foto dengan validasi.
+- [ ] Implementasikan media picker untuk hero, galeri, itinerary, kartu paket, dan cover artikel berdasarkan media ID.
 - [ ] Buat indikator tersimpan, validasi form, pesan error, dan pencegahan kehilangan input.
 - [ ] Uji dashboard pada lebar 360px dan perangkat Android yang tersedia.
 
@@ -88,7 +92,10 @@ Dokumen kerja ini adalah checklist kanonis. Status awal dicatat sesuai bukti pad
 - [ ] Implementasikan preview privat/noindex sebelum publikasi.
 - [ ] Implementasikan review dan persetujuan publikasi.
 - [ ] Implementasikan riwayat perubahan dan rollback.
-- [ ] Implementasikan media library dengan alt text, caption, dan metadata.
+- [ ] Implementasikan media library dengan alt text, caption, credit, focal point, dimensi, status proses, dan metadata.
+- [ ] Implementasikan pipeline validasi file, penghapusan EXIF GPS, pemrosesan varian WebP/AVIF/fallback, serta dimensi intrinsik.
+- [ ] Implementasikan MediaStorage adapter agar development dan produksi dapat berganti tanpa mengubah media ID.
+- [ ] Implementasikan media resolver/manifest dan renderer responsif (srcset, sizes, loading priority, fallback) pada template yang dipilih.
 - [ ] Pastikan file media tidak tersimpan hanya pada filesystem sementara.
 - [ ] Uji upload file besar, format tidak didukung, nama file aneh, dan akses tanpa izin.
 - [ ] Uji ekspor dan restore konten beserta referensi media.
@@ -206,3 +213,8 @@ Prinsip: selesaikan fondasi struktur SEO Bedugul tanpa mengubah desain visual at
 - Audit rinci: `BEDUGUL-SEO-AUDIT.md`.
 - Belum dinyatakan final: foto aktual belum diverifikasi visual, filename foto masih berasal dari URL Unsplash, dan validasi live/browser/Search Console belum dilakukan.
 - Desain dan copy terlihat tidak diubah; hanya metadata SEO dan JSON-LD di head yang ditambahkan.
+
+
+## Koreksi ruang lingkup — dukungan gambar dari CMS
+
+Pada 24 Desember 2026, Mas Bagus menegaskan bahwa kebutuhan utama bukan memeriksa foto produk yang sekarang bersumber dari URL eksternal. Yang diminta adalah memastikan kerangka frontend, backend Go, dan dashboard admin mendukung gambar dinamis yang diunggah dari CMS. Karena itu `MEDIA-LIBRARY-CONTRACT.md` menjadi acuan. Tidak ada foto/URL/markup/CSS halaman Bedugul yang diubah. Spesifikasi media telah dibuat, tetapi implementasi upload, storage, media picker, image processing, dan renderer masih belum selesai.
