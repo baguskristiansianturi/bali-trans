@@ -343,3 +343,20 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - `4da53cd3` sampai `37ffa1ec` — canonical self untuk 13 halaman model kendaraan.
 - `df52f11c` — sitemap 29 URL publik kanonis.
 - `8dca82b7` — matriks audit 70 HTML dan route SPA.
+## 24 Desember 2026 — validasi akhir tranche route dan frontend
+
+- Route startup 3D diperbaiki di assets/js/interactions.js setelah smoke test membuktikan boot-recovery saja belum cukup: startup SPA lebih dulu membaca URL dan mengembalikan homepage. Kini URL statis 3D dikenali oleh parser route utama; detail 3D dan 4D sama-sama dirender.
+- Smoke test itinerary hari terakhir kini menunggu status aktif setelah smooth scroll selesai. Paket 5–10 hari lolos pemeriksaan tab hari terakhir, termasuk paket 8 hari.
+- Shared shell smoke test diperluas untuk memeriksa 7 redirect/alias: detail kendaraan lama, private transport, adventure activities, pustaka blok blog, katalog packages lama, serta route query 3D dan 4D.
+- Halaman detail kendaraan lama kini memakai redirect eksternal berbasis parameter vehicle; kartu kendaraan terkait dari landing Calya langsung menuju halaman model kanonis. Pustaka blok blog versi .html diarahkan ke versi folder sehingga hanya satu pustaka internal dipelihara.
+- Script filter One Day Tour dipindah ke assets/js/full-day-tour-bali.js; CSS placeholder tiket dipindah ke assets/css/tiket-atraksi.css; redirect lama tidak lagi menggunakan inline script; CSS background gambar detail Lovina menggunakan data attributes + CSS custom properties, bukan style attributes.
+- CI diselaraskan dengan status website publik: sitemap publik harus berisi URL kanonis dan robots.txt mengiklankan sitemap; hanya route preview/admin yang diwajibkan noindex; dokumen Markdown internal tidak dianggap konten publik; pemeriksaan inline style/script tetap berlaku pada HTML publik.
+- Validasi sumber dan browser run 51597373843 lulus pada commit 9440ae1ccb9ccf960c80e12cf0eff705c16c9682.
+- SEO Monitor run 51597373850 lulus pada commit yang sama.
+- GitHub Pages deploy run 51597373841 lulus pada commit yang sama; upload dan deploy jobs keduanya sukses.
+- Browser suite yang lulus mencakup shared header/footer 57 halaman, redirect regression, Admin Workspace edit/persistence/export, katalog Aktivitas & Pengalaman 320–1440 px, 14 detail watersport pada lima viewport, serta detail paket 3–10 hari pada mobile.
+- Deployment workflow berhasil, tetapi pengambilan halaman publik untuk inspeksi visual langsung tidak tersedia melalui pembaca web sesi ini. Jangan mengklaim inspeksi visual live di perangkat fisik telah dilakukan.
+
+### Pekerjaan lanjutan di luar tranche frontend
+- Backend Go + PostgreSQL masih harus dituntaskan untuk operasional produksi: rate limiting login, cleanup session/expired records, audit log transaksional, transisi status booking, pagination/filter konsisten, concurrency/idempotency, backup/restore test, dan integration test end-to-end.
+- Koneksi VPS Hostinger, database produksi, TLS/domain, backup terjadwal, secrets, dan uji booking operasional tetap membutuhkan konfigurasi/akses hosting yang belum tersedia di repository. Frontend GitHub Pages bukan bukti bahwa booking sudah production-ready.
