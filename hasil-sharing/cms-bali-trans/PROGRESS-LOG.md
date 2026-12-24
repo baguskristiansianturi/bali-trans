@@ -3,6 +3,17 @@
 Dokumen ini menyimpan bukti implementasi, commit, workflow, dan keputusan historis yang penting untuk melanjutkan proyek lintas chat. Status terkini tetap mengacu pada `README.md` dan `CHECKLIST.md`.
 
 ## 24 Desember 2026 — fondasi CMS
+## 24 Desember 2026 — Bali Activity catalogue
+
+- Added `/bali-activity/` as a dedicated static catalogue entry point, keeping the existing SPA homepage untouched.
+- Added page-scoped `assets/css/pages/bali-activity.css` and `assets/js/pages/bali-activity.js` for the mockup-aligned hero/search, eight shortcut categories, four popular activity cards, image banner, category grid, area links and SEO copy.
+- Reused the existing Global Shell. Shared navigation and footer activity/attraction links now point to `/bali-activity/`; no duplicate header/footer was created.
+- SEO title, description, canonical and Open Graph metadata are included. Search filters the sample cards client-side; this remains a discovery catalogue, not live inventory or booking.
+- Cards intentionally avoid fabricated ratings, review counts, instant-confirmation claims and unverified commercial prices. Current card copy/images are editorial placeholders pending verified product data.
+- Commit sequence: `d414c32f` (page), `d44d4899` (page CSS), `b13efcf9` (page JS), followed by shared-shell route update (see commit returned by GitHub in this run).
+- Browser QA, asset URL verification, workflow validation, deployment and live URL verification remain pending; do not mark this page production/live-bookable.
+
+
 
 ### Admin Workspace lokal (legacy GitHub Pages)
 - Dashboard statis pernah dibuat untuk menyusun/edit paket dan menyimpan data ke localStorage.
