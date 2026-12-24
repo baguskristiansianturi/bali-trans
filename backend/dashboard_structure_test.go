@@ -33,6 +33,12 @@ func TestDashboardStructureContract(t *testing.T) {
 		for _, actual := range reservations.Endpoints { if actual == endpoint { found = true } }
 		if !found { t.Errorf("reservation endpoint %q missing from dashboard registry", endpoint) }
 	}
+	var fleet *dashboardModule
+	for i := range got.Modules { if got.Modules[i].Key == "fleet_assets" { fleet = &got.Modules[i]; break } }
+	if fleet == nil || fleet.Status != "partial" { t.Fatalf("fleet module must report partial implementation, got %#v", fleet) }
+	for _, endpoint := range []string{"GET /api/v1/admin/fleet/models","POST /api/v1/admin/fleet/models","GET /api/v1/admin/fleet/units","POST /api/v1/admin/fleet/units","POST /api/v1/admin/fleet/units/{id}/status"} {
+		found := false; for _, actual := range fleet.Endpoints { if actual == endpoint { found = true } }; if !found { t.Errorf("fleet endpoint %q missing from registry", endpoint) }
+	}
 	seen := map[string]bool{}
 	valid := map[string]bool{"planned":true,"schema_only":true,"partial":true}
 	for _, module := range got.Modules {
