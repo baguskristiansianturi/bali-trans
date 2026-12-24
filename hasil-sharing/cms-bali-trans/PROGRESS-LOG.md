@@ -254,3 +254,12 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Commit CSS katalog: `c9febdff155d6a48dc67db6f542a2b6e38da64b2`; commit CSS detail: `f7d2f5adba1bfa60624ea4ac3568f58f943bdd8e`; commit QA: `6e83c0467908d39a86d576255eb49159fc30ce76`.
 - Validation run `51588667236` dan Pages deployment run `51588667223` berjalan setelah commit QA; hasil browser dan deployment harus diperiksa sebelum menyatakan revisi selesai.
 - Batas verifikasi: tes browser otomatis bukan pengganti pemeriksaan visual pada perangkat Android fisik. Jangan menyebut hasil live terverifikasi sampai deployment dan URL publik diperiksa.
+
+
+### Hasil verifikasi penyempurnaan responsif
+
+- Validation run `51588748434`: JavaScript syntax, route/content references, shared shell/footer regression, Admin Workspace persistence smoke, Bali Activity responsive browser tests, dan general mobile browser smoke **success**.
+- Bali Activity responsive Playwright test mencakup katalog serta 14 halaman detail pada viewport 320, 360, 390, 768, dan 1440px. Pemeriksaan mencakup ukuran teks minimum, layout katalog, dua kolom fakta mobile, layout detail, shared shell, pencarian/filter, dan horizontal overflow. Semua tes terarah **success**.
+- Pages deployment run `51588748465`: build dan deploy **success** setelah perubahan CSS dan QA.
+- Satu kegagalan yang tersisa pada run validasi adalah audit global HTML/SEO/struktur yang sudah ada di luar cakupan halaman ini: brand references internal di file publik, halaman preview yang belum noindex, sitemap/robots preview, halaman publik yang belum masuk sitemap, inline CSS/JS pada halaman lain, serta inline style pada `assets/js/views/detail.js`. Tidak ada temuan audit tersebut yang menunjuk ke katalog Bali Activity atau 14 detail watersport yang diperbaiki.
+- URL publik: `https://baguskristiansianturi.github.io/bali-trans/bali-activity/` dan `https://baguskristiansianturi.github.io/bali-trans/watersport-banana-boat.html`. Automated Pages deployment success sudah terkonfirmasi; pemeriksaan visual manual pada perangkat Android fisik masih belum dilakukan.
