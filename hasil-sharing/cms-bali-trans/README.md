@@ -261,3 +261,13 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - CRM is not complete: consent management, leads, follow-up, conversation timeline, customer merge/deduplication and CRM reports remain pending. No customer fixture was inserted in Neon.
 
 - OpenAPI contract syntax validation is now included in backend CI; PR #59 merged as `3c1738a5d10f65a1e2758112b6a42d8d44d909d9`, PR CI `51641409350` SUCCESS. Contract coverage remains partial and will expand alongside each backend domain.
+
+
+## Backend milestone — canonical catalogue bridge deployed (25 Dec 2026)
+
+- PR #60 merged: `cbb9981c98c4fe268bd6b745dc0c005000b6805a`; main backend CI run `51646829190` SUCCESS.
+- Railway deployment `49affa31-23f6-47dd-901c-cd3261ff3d5b` SUCCESS on latest main commit `2247e2797dd3c3f59e31bcf8a789ec3697c1c7d1`.
+- Verifier `0060e1a9-cbb3-4a2b-9037-cc28eafe4b3e` VERIFIED: `/readyz` 200 (354ms); verifier `7189f2cf-926d-4953-84a2-c3f00fcd1701` VERIFIED: `/api/v1/packages` 200 (275ms).
+- Live Neon confirms Bedugul linked to canonical `one_day_tour`, status draft, 2 draft rates (IDR 700000 per vehicle; IDR 490000 per person), 1 itinerary day/5 stops, 6 FAQs and `noindex,nofollow`. Legacy package JSON remains present.
+- Current DB snapshot: 4 migrations, 52 tables, 1 legacy package, 1 canonical product, 2 rates; customers/vendors/bookings/invoices/payments remain 0.
+- Canonical CRUD/pricing APIs, synchronization of legacy writes, media storage and frontend integration remain pending. Do not present this as a completed catalogue module.
