@@ -94,6 +94,10 @@ func run() error {
 	}
 
 	mux := http.NewServeMux()
+	adminFiles := http.FileServer(http.Dir(envOr("ADMIN_STATIC_DIR", "./admin")))
+	mux.Handle("GET /admin/", http.StripPrefix("/admin/", adminFiles))
+	mux.HandleFunc("GET /admin", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/admin/", http.StatusTemporaryRedirect) })
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/admin/", http.StatusTemporaryRedirect) })
 	mux.HandleFunc("GET /healthz", a.health)
 	mux.HandleFunc("GET /readyz", a.ready)
 	mux.HandleFunc("POST /api/v1/admin/login", a.login)
