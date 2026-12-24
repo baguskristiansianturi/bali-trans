@@ -86,3 +86,51 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 ## 7. Aturan Pembaruan
 
 Setiap perubahan pada kelompok halaman, komponen global, rute, berkas data acuan, atau alur penerapan harus diikuti pembaruan catatan Master terkait. Jika perubahan memengaruhi beberapa komponen, sebutkan semuanya. Jangan tandai peta ini terkini sebelum penerapan yang berubah benar-benar diperiksa.
+
+
+## 8. Arsitektur informasi publik — keputusan 24 Desember 2026
+
+Bali Trans menggunakan **satu halaman kanonis untuk setiap tujuan penelusuran**, bukan beberapa katalog dengan isi yang saling tumpang tindih. Halaman lain boleh menjadi sumber tautan kontekstual, landing kampanye, atau detail produk, tetapi tidak boleh menjadi katalog tandingan.
+
+### Model informasi berbasis lokasi
+
+Setiap area/wilayah (contoh Ubud) menjadi simpul penghubung yang menampilkan relasi ke empat jenis informasi:
+1. **Destinasi** — tempat fisik yang dapat dikunjungi. Satu tempat memiliki satu identitas/record kanonis; nama area bukan pengganti daftar tempat individual.
+2. **Aktivitas & Pengalaman** — satu katalog kanonis untuk semua kegiatan, atraksi, kelas, workshop, pertunjukan, rekreasi, kuliner, wellness, dan petualangan. Area/lokasi adalah filter/relasi, bukan katalog kedua.
+3. **Cerita & Panduan** — artikel blog yang terkait dengan area, destinasi, aktivitas, atau layanan.
+4. **Paket & Layanan** — produk yang benar-benar dapat diminta/dipesan, tetap dipisahkan dari konten inspirasi dan katalog penemuan.
+
+Halaman area harus menghubungkan ke daftar kanonis tiap jenis informasi dengan filter yang relevan. Jangan menyalin seluruh konten ke halaman area dan jangan membuat halaman “Ubud Activity”, “Ubud Experience”, atau “Ubud Things to Do” yang saling menduplikasi. Ubud adalah konteks lokasi yang menghubungkan destinasi, kegiatan, artikel, dan produk.
+
+### Halaman fokus kanonis yang ditetapkan
+
+| Kebutuhan | Halaman/route fokus | Aturan |
+|---|---|---|
+| Beranda | `/` | Pintu masuk global; bukan katalog pengganti |
+| Jelajah destinasi | SPA `?page=destinations` dan discovery route yang ada | Satu hub destinasi; satu record/halaman detail untuk tempat fisik yang sudah siap |
+| Aktivitas & Pengalaman | `/things-to-do-bali.html` | Satu katalog gabungan; pencarian kategori dan area berada di sini |
+| Blog | `/blog/` | Satu katalog artikel; artikel individual tetap detail |
+| Paket wisata | SPA `?page=packages` sebagai kandidat hub | Audit tuntas semua halaman paket lama sebelum memutuskan redirect atau detail; jangan publikasikan katalog paralel |
+| Layanan transportasi | halaman layanan transportasi/rental yang sudah ada | Satu fokus per jenis layanan; halaman kendaraan adalah detail/model, bukan katalog transportasi baru |
+| Tiket atraksi | `tiket-atraksi-bali.html` belum menjadi katalog aktif | Saat ini placeholder noindex. Jangan tampilkan sebagai jalur penemuan kedua. Bila kelak aktif, fungsinya hanya katalog produk tiket/transaksi yang menautkan aktivitas/destinasi kanonis, bukan duplikat aktivitas. |
+
+### Aturan route dan tautan
+
+- Navbar desktop, menu seluler, footer, pencarian, kartu, breadcrumb, dan tautan kategori/detail harus memakai tujuan kanonis yang sama.
+- Tautan kategori pada halaman detail kembali ke `/things-to-do-bali.html?category=...`; tautan lokasi kembali ke konteks area/katalog dengan filter lokasi yang benar.
+- URL lama dipertahankan untuk kompatibilitas hanya jika diperlukan; gunakan redirect/noindex/canonical secara konsisten dan keluarkan route alias dari sitemap.
+- Jangan membuat link publik ke halaman placeholder/noindex seolah-olah layanan aktif.
+- Satu footer dan satu navbar bersama; kelompok tautan footer menjelaskan hirarki yang sama, tidak menciptakan kategori atau halaman fokus baru.
+- Detail produk boleh terpisah karena fungsi transaksi, tetapi metadata kategori, area, dan internal link harus mengarah kembali ke katalog/area kanonis.
+
+### Prinsip pemisahan data
+
+`Area/Region` adalah geografi; `Destination/Place` adalah tempat fisik; `Activity/Experience` adalah hal yang dilakukan; `Article` adalah konten editorial; `Product/Service` adalah penawaran komersial; `Ticket` adalah instrumen transaksi untuk akses produk. Jangan memakai satu jenis record untuk menggantikan jenis lainnya, dan jangan membuat route katalog baru hanya karena label/kategori berbeda.
+
+### Tahap audit wajib sebelum migrasi route massal
+
+1. Inventaris semua HTML, SPA route, query route, canonical, sitemap, redirect, CTA, footer/navbar, dan link silang.
+2. Kelompokkan setiap halaman sebagai hub kanonis, halaman area, detail entitas, detail produk, transaksi/checkout, editorial, utility/internal, atau alias.
+3. Temukan pasangan/kelompok halaman dengan tujuan dan konten tumpang tindih; pilih satu kanonis berdasarkan data dan alur yang sudah ada.
+4. Tetapkan keputusan per route: keep, merge, redirect, noindex, atau retire. Jangan hapus URL yang sudah dipakai tanpa redirect dan pemeriksaan SEO.
+5. Jalankan crawl link internal, route/browser smoke test, canonical/sitemap/robots audit, lalu verifikasi deployment dan tampilan live.
