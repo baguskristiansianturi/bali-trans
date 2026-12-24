@@ -58,3 +58,6 @@ GitHub Pages tidak menjalankan Go. API harus dijalankan pada server/container ya
 
 
 Mutasi paket create/update/archive dan penulisan audit event berjalan dalam satu transaksi PostgreSQL. Jika audit event gagal disimpan, perubahan paket ikut di-rollback; integration test menguji kegagalan ini pada ketiga operasi.
+
+
+Upgrade kompatibilitas diuji pada schema lama yang sudah menjalankan migration 001 tetapi belum memiliki `schema_migrations`: runner membuat ledger, mengadopsi schema lama melalui reapply idempotent 001, lalu menerapkan 002 dan 003. Integration test memastikan ledger berisi tiga versi dan reapply tidak menggandakan record.
