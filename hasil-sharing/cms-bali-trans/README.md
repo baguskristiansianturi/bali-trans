@@ -132,5 +132,15 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 
 - Evaluasi awal menemukan Railway Free sebagai kandidat paling sesuai: dokumentasi resminya menyatakan $0/bulan, tanpa kartu kredit, kredit penggunaan $5 per bulan, satu project hingga tiga service, dan service container tidur setelah 5–10 menit tanpa aktivitas. Saat kredit habis, service berhenti sampai siklus berikutnya. Karena ada batas penggunaan dan cold start, ini hanya lingkungan transisi; jangan menganggapnya selalu aktif atau cocok untuk transaksi produksi.
 - Arsitektur yang direncanakan: deploy Go API dari repository yang sama ke Railway; tetap gunakan PostgreSQL Neon bali_trans yang sudah ada agar tidak memindahkan database. Belum ada koneksi Railway yang terkonfirmasi dan belum ada deployment.
-- Koneksi Railway melalui ChatGPT perlu diaktifkan agar saya dapat mengelola project/deployment langsung. Setelah tersambung, periksa batas akun/kuota dan buat service hanya pada Free plan; jangan upgrade atau membuat biaya tanpa persetujuan.
+- Koneksi Railway melalui ChatGPT telah aktif pada 25 Desember 2026. Project `Bali Trans` berhasil dibuat di workspace personal. Percobaan membuat service dari GitHub ditolak karena Railway belum dapat membaca repository `baguskristiansianturi/bali-trans` melalui koneksi GitHub akun pengguna. Belum ada service atau deployment. Lihat catatan terbaru di bagian akhir README.
 - Google Cloud Run juga punya free tier, tetapi dokumentasi Google mewajibkan Cloud Billing account, sehingga bukan kandidat pertama untuk kebutuhan tanpa kartu/biaya tak disengaja.
+
+
+## Status Railway — 25 Desember 2026 (pemeriksaan langsung)
+
+- Railway berhasil terhubung dan diotorisasi di ChatGPT; pemeriksaan dependency mengonfirmasi aplikasi Railway terpasang dan aktif.
+- Workspace yang terlihat: `Bagus Kristian Sianturi's Projects` (personal). Sebelum tindakan, workspace berisi 0 project.
+- Project `Bali Trans` berhasil dibuat dengan environment `production`. Project ID: `1d7ff409-60f4-4be7-8730-88aa6e89137a`; environment ID: `1f56ba6b-58b2-42dd-a04d-a8facc9af975`.
+- Percobaan membuat service `bali-trans-api` dari repository `baguskristiansianturi/bali-trans`, branch `main`, gagal sebelum service dibuat. Pesan Railway: tidak dapat membaca repository dengan akun GitHub pengguna; periksa nama repo dan akses GitHub App Railway ke repository.
+- Status aktual: project ada; service belum ada; deployment belum dimulai; tidak ada database/service Railway baru dan tidak ada biaya/upgrade yang diminta.
+- Langkah berikutnya: berikan akses repository `baguskristiansianturi/bali-trans` kepada GitHub App Railway melalui pengaturan GitHub App installation/repository access. Setelah akses tersedia, buat service dari repo tersebut dengan Dockerfile `backend/Dockerfile` dan context root, lalu konfigurasi secret Neon serta kredensial admin secara aman. Jangan mencatat secret di dokumen.
