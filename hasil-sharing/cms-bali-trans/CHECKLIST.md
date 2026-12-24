@@ -8,7 +8,11 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - [x] Keputusan produksi: Go + PostgreSQL + Hostinger VPS setelah dana tersedia.
 - [x] Keputusan fase transisi: jalankan backend Go di Render Free dan gunakan PostgreSQL eksternal gratis yang dapat dikelola melalui konektor; penyedia database final menunggu verifikasi kemampuan operasional, kuota, retensi, backup, dan migrasi.
-- [ ] Provision backend Render Free + PostgreSQL transisi; gunakan data uji/non-kritis dan pastikan tidak ada resource berbayar tanpa persetujuan.
+- [x] Audit workspace Render: workspace Bali bagus terkonfirmasi dan belum memiliki service maupun database.
+- [x] Siapkan `render.yaml` untuk Go API Free di Singapore, Dockerfile backend, health check `/healthz`, dan secret env vars (tanpa kredensial di repository).
+- [x] Perbaiki Go server agar memakai `PORT` dari platform (dengan `HTTP_ADDR` sebagai override dan default lokal 8080); unit test ditambahkan.
+- [!] Hubungkan Neon agar database eksternal gratis dapat dibuat dan dikelola; setelah terhubung verifikasi paket, kuota, retensi/pause, backup/restore, dan koneksi.
+- [ ] Provision PostgreSQL Neon dan Render backend Free setelah prasyarat database serta secret siap; gunakan data uji/non-kritis dan pastikan tidak ada resource berbayar.
 - [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
 - [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
 - [!] VPS produksi, database permanen produksi, domain/HTTPS, backup off-server, dan cutover belum tersedia. Fase gratis sementara belum diprovisikan.
