@@ -552,3 +552,17 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Smoke test workspace admin mobile lengkap di GitHub Actions run 4587 masih berjalan pada saat pencatatan; jangan tandai PASS sebelum workflow selesai.
 - [ ] Wishlist, cart, checkout, itinerary member, email verification, dan integrasi seluruh katalog statis frontend masih tahap berikutnya.
 
+
+
+## Addendum pengerjaan dashboard lanjutan — 25 Desember 2026
+
+- [x] Konflik aturan CSS hamburger dibersihkan; aturan dasar desktop dan drawer mobile dipisahkan tanpa override display berulang.
+- [x] Dashboard registry menandai Ringkasan Bisnis sebagai partial/live sesuai endpoint summary, preferences, dan structure; kartu modul terhubung ke workspace Ringkasan.
+- [x] Login gate menahan tombol masuk sampai pemeriksaan sesi awal selesai untuk mengurangi race antara bootstrap sesi dan submit login.
+- [x] Railway deployment `96561bdc-2191-4a87-b51e-ce1d3b0caec7` SUCCESS pada commit `6504526f6b27d2468d080845408ccafb75db0e5f`.
+- [x] Verifier `4c71c062-ae0b-44a4-b312-a1ccb2d922f4` VERIFIED: halaman login admin menampilkan form dan field username/password.
+- [x] Verifier `89b4cbd1-f29c-499f-959d-b8234d3a8dbf` VERIFIED: Member Area dapat membuka form pendaftaran beserta nama dan negara.
+- [x] Verifier `d7393d82-20e9-447c-8a9d-d723e3ffd39f` VERIFIED: aset navigasi responsif, shortcut dashboard, dan readiness backend tersedia.
+- [ ] Automated admin workspace smoke test masih gagal pada penantian respons awal `/api/v1/admin/me`; jangan tandai alur login, CRUD booking/fleet/catalogue/invoice sebagai PASS sebelum penyebab runtime ditemukan dan tes lolos.
+- [ ] Login admin riil, submit ganti password, transaksi pendaftaran member riil, dan perubahan paket Bedugul belum diuji end-to-end dengan akun/data produksi.
+- [ ] Wishlist, cart, checkout, itinerary tersimpan, email verification, dispatch penuh, supplier, accounting ledger, refund/settlement, media upload, automation, RBAC granular, dan BI masih belum lengkap.
