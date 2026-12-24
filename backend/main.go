@@ -1,0 +1,532 @@
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"regexp"
+	"strconv"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"golang.org/x/crypto/bcrypt"
+)
+
+type app struct {
+	db             *pgxpool.Pool
+	adminOrigin    string
+	cookieSecure   bool
+	sessionTTL     time.Duration
+}
+
+type apiError struct {
+	Error string `json:"error"`
+}
+
+var slugPattern = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+
+func main() {
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() error {
+	databaseURL := strings.TrimSpace(os.Getenv("DATABASE_URL"))
+	adminUser := strings.TrimSpace(os.Getenv("ADMIN_USERNAME"))
+	adminPass := os.Getenv("ADMIN_PASSWORD")
+	if databaseURL == "" || adminUser == "" || len(adminPass) < 14 {
+		return errors.New("DATABASE_URL, ADMIN_USERNAME, and ADMIN_PASSWORD (minimum 14 characters) are required")
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	cfg, err := pgxpool.ParseConfig(databaseURL)
+	if err != nil {
+		return fmt.Errorf("parse DATABASE_URL: %w", err)
+	}
+	cfg.MaxConns = 10
+	cfg.MinConns = 1
+	db, err := pgxpool.NewWithConfig(ctx, cfg)
+	if err != nil {
+		return fmt.Errorf("connect database: %w", err)
+	}
+	defer db.Close()
+
+	pingCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	if err := db.Ping(pingCtx); err != nil {
+		return fmt.Errorf("database unavailable: %w", err)
+	}
+	if err := migrate(ctx, db); err != nil {
+		return fmt.Errorf("database migration: %w", err)
+	}
+	if err := ensureInitialAdmin(ctx, db, adminUser, adminPass); err != nil {
+		return fmt.Errorf("initialize admin: %w", err)
+	}
+
+	ttlHours := 12
+	if raw := os.Getenv("SESSION_TTL_HOURS"); raw != "" {
+		if parsed, parseErr := strconv.Atoi(raw); parseErr == nil && parsed >= 1 && parsed <= 168 {
+			ttlHours = parsed
+		}
+	}
+	secure := strings.EqualFold(os.Getenv("COOKIE_SECURE"), "true")
+	a := &app{
+		db:           db,
+		adminOrigin:  strings.TrimRight(strings.TrimSpace(os.Getenv("ADMIN_ORIGIN")), "/"),
+		cookieSecure: secure,
+		sessionTTL:   time.Duration(ttlHours) * time.Hour,
+	}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /healthz", a.health)
+	mux.HandleFunc("GET /readyz", a.ready)
+	mux.HandleFunc("POST /api/v1/admin/login", a.login)
+	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
+	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
+	mux.Handle("GET /api/v1/admin/packages", a.requireAdmin(http.HandlerFunc(a.adminPackages)))
+	mux.Handle("POST /api/v1/admin/packages", a.requireAdmin(http.HandlerFunc(a.createPackage)))
+	mux.Handle("GET /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.adminPackage)))
+	mux.Handle("PUT /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.updatePackage)))
+	mux.Handle("DELETE /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.deletePackage)))
+	mux.HandleFunc("GET /api/v1/packages", a.publicPackages)
+	mux.HandleFunc("GET /api/v1/packages/{slug}", a.publicPackage)
+
+	server := &http.Server{
+		Addr:              envOr("HTTP_ADDR", ":8080"),
+		Handler:           a.securityHeaders(a.cors(mux)),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       60 * time.Second,
+	}
+	go func() {
+		<-ctx.Done()
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		_ = server.Shutdown(shutdownCtx)
+	}()
+	log.Printf("Bali Trans API listening on %s", server.Addr)
+	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}
+
+func envOr(key, fallback string) string {
+	if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+		return value
+	}
+	return fallback
+}
+
+func migrate(ctx context.Context, db *pgxpool.Pool) error {
+	const schema = `
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE IF NOT EXISTS admin_users (
+ id UUID PRIMARY KEY DEFAULT gen_random_uuid(), username TEXT NOT NULL UNIQUE,
+ password_hash TEXT NOT NULL, active BOOLEAN NOT NULL DEFAULT TRUE,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS admin_sessions (
+ id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+ token_hash BYTEA NOT NULL UNIQUE, csrf_hash BYTEA NOT NULL, expires_at TIMESTAMPTZ NOT NULL,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS admin_sessions_expires_at_idx ON admin_sessions(expires_at);
+CREATE TABLE IF NOT EXISTS tour_packages (
+ id UUID PRIMARY KEY DEFAULT gen_random_uuid(), slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+ status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','published','archived')),
+ data JSONB NOT NULL, published_at TIMESTAMPTZ,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS tour_packages_status_updated_idx ON tour_packages(status, updated_at DESC);
+CREATE TABLE IF NOT EXISTS audit_events (
+ id BIGSERIAL PRIMARY KEY, actor_id UUID REFERENCES admin_users(id) ON DELETE SET NULL,
+ action TEXT NOT NULL, resource_type TEXT NOT NULL, resource_id TEXT,
+ details JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS audit_events_created_at_idx ON audit_events(created_at DESC);
+`
+	_, err := db.Exec(ctx, schema)
+	return err
+}
+
+func ensureInitialAdmin(ctx context.Context, db *pgxpool.Pool, username, password string) error {
+	var count int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM admin_users").Scan(&count); err != nil {
+		return err
+	}
+	if count > 0 {
+		return nil
+	}
+	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		return err
+	}
+	_, err = db.Exec(ctx, "INSERT INTO admin_users(username,password_hash) VALUES($1,$2)", username, string(hash))
+	return err
+}
+
+func (a *app) health(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+}
+
+func (a *app) ready(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+	defer cancel()
+	if err := a.db.Ping(ctx); err != nil {
+		writeError(w, http.StatusServiceUnavailable, "database unavailable")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ready"})
+}
+
+func (a *app) cors(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origin := strings.TrimRight(r.Header.Get("Origin"), "/")
+		if origin != "" && a.adminOrigin != "" && origin == a.adminOrigin {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Access-Control-Allow-Credentials", "true")
+			w.Header().Set("Vary", "Origin")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-CSRF-Token")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+		}
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func (a *app) securityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		w.Header().Set("Cache-Control", "no-store")
+		next.ServeHTTP(w, r)
+	})
+}
+
+func (a *app) login(w http.ResponseWriter, r *http.Request) {
+	var input struct {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	if !decodeJSON(w, r, &input, 8<<10) {
+		return
+	}
+	var userID, hash string
+	var active bool
+	err := a.db.QueryRow(r.Context(),
+		"SELECT id::text,password_hash,active FROM admin_users WHERE username=$1", strings.TrimSpace(input.Username),
+	).Scan(&userID, &hash, &active)
+	if err != nil || !active || bcrypt.CompareHashAndPassword([]byte(hash), []byte(input.Password)) != nil {
+		writeError(w, http.StatusUnauthorized, "username atau password tidak valid")
+		return
+	}
+	token, err := randomToken(32)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membuat sesi")
+		return
+	}
+	csrf, err := randomToken(32)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membuat sesi")
+		return
+	}
+	expires := time.Now().Add(a.sessionTTL)
+	_, err = a.db.Exec(r.Context(),
+		"INSERT INTO admin_sessions(user_id,token_hash,csrf_hash,expires_at) VALUES($1,$2,$3,$4)",
+		userID, hashToken(token), hashToken(csrf), expires,
+	)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyimpan sesi")
+		return
+	}
+	a.setCookie(w, "bt_admin_session", token, int(a.sessionTTL.Seconds()), true)
+	a.setCookie(w, "bt_admin_csrf", csrf, int(a.sessionTTL.Seconds()), false)
+	writeJSON(w, http.StatusOK, map[string]any{"user": map[string]string{"id": userID, "username": input.Username}, "expiresAt": expires})
+}
+
+type sessionContextKey string
+
+const sessionUserKey sessionContextKey = "adminUserID"
+
+func (a *app) requireAdmin(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		cookie, err := r.Cookie("bt_admin_session")
+		if err != nil || cookie.Value == "" {
+			writeError(w, http.StatusUnauthorized, "login diperlukan")
+			return
+		}
+		var userID string
+		var csrfHash []byte
+		err = a.db.QueryRow(r.Context(), `
+SELECT s.user_id::text,s.csrf_hash
+FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id
+WHERE s.token_hash=$1 AND s.expires_at>NOW() AND u.active=TRUE`, hashToken(cookie.Value)).Scan(&userID, &csrfHash)
+		if err != nil {
+			writeError(w, http.StatusUnauthorized, "sesi tidak valid atau kedaluwarsa")
+			return
+		}
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			csrfCookie, cookieErr := r.Cookie("bt_admin_csrf")
+			header := r.Header.Get("X-CSRF-Token")
+			if cookieErr != nil || header == "" || subtle.ConstantTimeCompare([]byte(csrfCookie.Value), []byte(header)) != 1 || subtle.ConstantTimeCompare(hashToken(csrfCookie.Value), csrfHash) != 1 {
+				writeError(w, http.StatusForbidden, "token CSRF tidak valid")
+				return
+			}
+		}
+		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), sessionUserKey, userID)))
+	})
+}
+
+func (a *app) logout(w http.ResponseWriter, r *http.Request) {
+	if cookie, err := r.Cookie("bt_admin_session"); err == nil {
+		_, _ = a.db.Exec(r.Context(), "DELETE FROM admin_sessions WHERE token_hash=$1", hashToken(cookie.Value))
+	}
+	a.setCookie(w, "bt_admin_session", "", -1, true)
+	a.setCookie(w, "bt_admin_csrf", "", -1, false)
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (a *app) me(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{"id": r.Context().Value(sessionUserKey).(string)})
+}
+
+func (a *app) adminPackages(w http.ResponseWriter, r *http.Request) {
+	rows, err := a.db.Query(r.Context(), "SELECT data FROM tour_packages ORDER BY updated_at DESC")
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	defer rows.Close()
+	result := make([]json.RawMessage, 0)
+	for rows.Next() {
+		var data []byte
+		if err := rows.Scan(&data); err != nil {
+			writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+			return
+		}
+		result = append(result, json.RawMessage(data))
+	}
+	if rows.Err() != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	writeJSON(w, http.StatusOK, result)
+}
+
+func (a *app) adminPackage(w http.ResponseWriter, r *http.Request) {
+	var data []byte
+	err := a.db.QueryRow(r.Context(), "SELECT data FROM tour_packages WHERE id=$1", r.PathValue("id")).Scan(&data)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
+}
+
+func (a *app) createPackage(w http.ResponseWriter, r *http.Request) {
+	data, slug, name, status, ok := readPackageInput(w, r)
+	if !ok {
+		return
+	}
+	var id string
+	err := a.db.QueryRow(r.Context(), `
+INSERT INTO tour_packages(slug,name,status,data,published_at)
+VALUES($1,$2,$3,$4,CASE WHEN $3='published' THEN NOW() ELSE NULL END)
+RETURNING id::text`, slug, name, status, data).Scan(&id)
+	if err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "unique") {
+			writeError(w, http.StatusConflict, "slug sudah digunakan")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "gagal menyimpan paket")
+		return
+	}
+	var actor any = r.Context().Value(sessionUserKey)
+	_, _ = a.db.Exec(r.Context(), "INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'create','tour_package',$2)", actor, id)
+	writeJSON(w, http.StatusCreated, map[string]string{"id": id})
+}
+
+func (a *app) updatePackage(w http.ResponseWriter, r *http.Request) {
+	data, slug, name, status, ok := readPackageInput(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("id")
+	tag, err := a.db.Exec(r.Context(), `
+UPDATE tour_packages SET slug=$2,name=$3,status=$4,data=$5,
+published_at=CASE WHEN $4='published' THEN COALESCE(published_at,NOW()) ELSE NULL END,
+updated_at=NOW() WHERE id=$1`, id, slug, name, status, data)
+	if err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "unique") {
+			writeError(w, http.StatusConflict, "slug sudah digunakan")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "gagal memperbarui paket")
+		return
+	}
+	if tag.RowsAffected() == 0 {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	_, _ = a.db.Exec(r.Context(), "INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'update','tour_package',$2)", r.Context().Value(sessionUserKey), id)
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (a *app) deletePackage(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	tag, err := a.db.Exec(r.Context(), "UPDATE tour_packages SET status='archived',updated_at=NOW() WHERE id=$1", id)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mengarsipkan paket")
+		return
+	}
+	if tag.RowsAffected() == 0 {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	_, _ = a.db.Exec(r.Context(), "INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'archive','tour_package',$2)", r.Context().Value(sessionUserKey), id)
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (a *app) publicPackages(w http.ResponseWriter, r *http.Request) {
+	rows, err := a.db.Query(r.Context(), "SELECT data FROM tour_packages WHERE status='published' ORDER BY published_at DESC")
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	defer rows.Close()
+	result := make([]json.RawMessage, 0)
+	for rows.Next() {
+		var data []byte
+		if err := rows.Scan(&data); err != nil {
+			writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+			return
+		}
+		result = append(result, json.RawMessage(data))
+	}
+	writeJSON(w, http.StatusOK, result)
+}
+
+func (a *app) publicPackage(w http.ResponseWriter, r *http.Request) {
+	var data []byte
+	err := a.db.QueryRow(r.Context(), "SELECT data FROM tour_packages WHERE slug=$1 AND status='published'", r.PathValue("slug")).Scan(&data)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membaca paket")
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_, _ = w.Write(data)
+}
+
+func readPackageInput(w http.ResponseWriter, r *http.Request) ([]byte, string, string, string, bool) {
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+	if err != nil {
+		writeError(w, http.StatusRequestEntityTooLarge, "ukuran data paket melebihi batas")
+		return nil, "", "", "", false
+	}
+	var data map[string]any
+	if err := json.Unmarshal(body, &data); err != nil {
+		writeError(w, http.StatusBadRequest, "format JSON tidak valid")
+		return nil, "", "", "", false
+	}
+	name, _ := data["name"].(string)
+	slug, _ := data["slug"].(string)
+	status, _ := data["status"].(string)
+	name, slug = strings.TrimSpace(name), strings.TrimSpace(slug)
+	if name == "" || len(name) > 120 || !slugPattern.MatchString(slug) || len(slug) > 160 {
+		writeError(w, http.StatusBadRequest, "nama atau slug paket tidak valid")
+		return nil, "", "", "", false
+	}
+	if status == "" {
+		status = "draft"
+		data["status"] = status
+	}
+	switch status {
+	case "draft", "review", "published", "archived":
+	default:
+		writeError(w, http.StatusBadRequest, "status paket tidak valid")
+		return nil, "", "", "", false
+	}
+	data["name"], data["slug"] = name, slug
+	encoded, err := json.Marshal(data)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "data paket tidak dapat diproses")
+		return nil, "", "", "", false
+	}
+	return encoded, slug, name, status, true
+}
+
+func (a *app) setCookie(w http.ResponseWriter, name, value string, maxAge int, httpOnly bool) {
+	sameSite := http.SameSiteLaxMode
+	if a.cookieSecure {
+		sameSite = http.SameSiteNoneMode
+	}
+	http.SetCookie(w, &http.Cookie{
+		Name: name, Value: value, Path: "/", MaxAge: maxAge, HttpOnly: httpOnly,
+		Secure: a.cookieSecure, SameSite: sameSite,
+	})
+}
+
+func randomToken(size int) (string, error) {
+	value := make([]byte, size)
+	if _, err := rand.Read(value); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(value), nil
+}
+
+func hashToken(value string) []byte {
+	sum := sha256.Sum256([]byte(value))
+	return sum[:]
+}
+
+func decodeJSON(w http.ResponseWriter, r *http.Request, target any, limit int64) bool {
+	r.Body = http.MaxBytesReader(w, r.Body, limit)
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(target); err != nil {
+		writeError(w, http.StatusBadRequest, "format permintaan tidak valid")
+		return false
+	}
+	return true
+}
+
+func writeJSON(w http.ResponseWriter, status int, value any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(value)
+}
+
+func writeError(w http.ResponseWriter, status int, message string) {
+	writeJSON(w, status, apiError{Error: message})
+}
