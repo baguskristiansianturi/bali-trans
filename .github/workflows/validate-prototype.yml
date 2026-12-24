@@ -104,11 +104,7 @@ jobs:
         shell: bash
         run: node scripts/global-shell-smoke.mjs
 
-      - name: Run Admin Workspace edit and persistence tests
-        shell: bash
-        run: node scripts/admin-workspace-smoke.mjs
-
-      - name: Run authenticated booking and fleet workspace tests
+      - name: Run authenticated Admin CMS workspace and persistence tests
         shell: bash
         run: node scripts/admin-api-workspace-smoke.mjs
 
