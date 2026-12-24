@@ -23,7 +23,7 @@ Snapshot: 26 Desember 2026 — backend foundation schema, CRM customer API, cano
 ### B1 — Data inti perusahaan dan operasional
 - [x] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; CI PostgreSQL PASS dan live Neon terverifikasi: 52 tabel).
 - [x] Implementasikan customer create/list/search/read/update API pertama dengan validasi, pagination terbatas, transactional audit, dan PostgreSQL lifecycle integration test (PR #58, CI PASS, Railway route verifier 401).
-- [ ] Lanjutkan contacts, consent, lead pipeline, follow-up, conversation timeline, deduplication/merge dan repository/service boundary CRM.
+- [~] CRM lead pipeline: API admin create/list/filter/read/update stage telah ditambahkan; menunggu PostgreSQL CI dan verifikasi deployment. Contacts, consent, follow-up tasks, conversation timeline, deduplication/merge, dan repository/service boundary tetap terbuka.
 - [x] Audit dan bridge transactional model legacy `tour_packages.data` ke canonical `catalog_products`/`pricing_rates` + itinerary/FAQ/SEO; PR #60 merged, CI `51646552569` PASS dan `51646612757` PASS. Exact draft prices/status preserved; original legacy JSON untouched.
 - [ ] Implementasikan dual-write/synchronization yang aman untuk legacy package update/publish/archive selama masa transisi, atau hentikan legacy write setelah canonical API siap. Hindari data ganda/tidak sinkron.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle; jangan buat editor/record duplikat.
