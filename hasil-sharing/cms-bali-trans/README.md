@@ -119,3 +119,10 @@ Pekerjaan kode, test CI, skema, API, dashboard, dokumentasi, backup/restore scri
 - Konektor Render yang tersedia hanya menyediakan `list_workspaces`; tidak ada tool untuk membuat workspace baru atau menghapus workspace lama. Karena itu, workspace lama belum dihapus dan workspace baru belum dibuat. Tidak ada resource yang diubah/dihapus.
 - Pembuatan workspace baru harus dilakukan melalui mekanisme resmi Render yang dapat diakses/diotorisasi; setelah workspace Bali Trans tersedia dan terlihat pada konektor, lanjutkan pembuatan `bali-trans-api` dari repository `baguskristiansianturi/bali-trans`, branch `main`, Dockerfile `backend/Dockerfile`, paket Free, Singapore.
 - Jangan menghapus workspace `Bali bagus` sampai dipastikan tidak ada aset Bagusin yang perlu dipertahankan. Penghapusan workspace tidak didukung oleh konektor yang tersedia.
+
+
+## Koreksi keputusan workspace Render — 25 Desember 2026
+
+Keputusan terbaru Mas Bagus menggantikan keputusan pemisahan workspace sebelumnya: gunakan workspace Render yang sudah tersedia, **Bali bagus** (ID `tea-datu1atg1s2s73aogpog`), untuk deployment Bali Trans. Tidak perlu membuat workspace baru. Nama workspace boleh tetap Bali bagus apabila tidak dapat diganti; identitas proyek ditentukan oleh repository dan resource di dalamnya. Jangan menghapus workspace atau aset lama. Service Bali Trans tetap harus bernama `bali-trans-api` dan bersumber dari repository `baguskristiansianturi/bali-trans`.
+
+Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/Free/Singapore dan health check `/healthz`, ditolak Render dengan HTTP 402: `Payment information is required to complete this request`. Service belum tercipta. Ini adalah blokir provisioning Render, bukan alasan untuk membuat workspace lain. Tidak ada biaya atau resource baru.
