@@ -282,3 +282,11 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Draft products are forced `noindex,nofollow`; only draft products can be edited; active rates cannot be overwritten/deleted by draft-rate endpoints.
 - Live Neon contains no test products from the API CI; Bedugul remains the only canonical product with two draft rates, one day/five stops and six FAQs.
 - Still pending: canonical publish/rate activation workflow, legacy `tour_packages` dual-write/cutover, public canonical reads, media storage, and frontend integration. This is a first API slice, not the full catalogue module.
+
+
+## Fondasi struktur workspace dashboard backend — 26 Desember 2026
+
+- PR #62 menambahkan registry backend untuk 15 workspace perusahaan dan endpoint admin terautentikasi `GET /api/v1/admin/dashboard/structure`.
+- Status setiap modul dibedakan menjadi `partial`, `schema_only`, atau `planned`; database schema tidak dianggap sebagai fitur operasional.
+- Backend CI PR #62 run `51650577220` PASS: PostgreSQL integration tests, Go race, vet, API build, OpenAPI YAML, JavaScript syntax, dan Docker image.
+- Belum merge/deploy pada saat catatan ini ditulis. Tidak ada perubahan frontend.
