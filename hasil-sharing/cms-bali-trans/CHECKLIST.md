@@ -15,7 +15,7 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Billing saat pemeriksaan: penggunaan/proyeksi $0, kredit $5, tanpa upgrade atau resource berbayar.
 - [!] Lingkungan Railway/Neon Free hanya transisi/uji non-kritis; VPS, backup off-server, restore drill, dan cutover belum tersedia.
 - [~] CMS tahap awal menyimpan draft paket beserta harga, itinerary, FAQ, dan SEO. Media Library upload, UI publikasi, editor blog, booking/fleet dashboard, dan integrasi frontend publik masih perlu dikerjakan.
-- [!] Source structure workflow masih gagal pada pencarian Bali Activity di viewport 320px untuk query `Belajar surfing`; Admin Workspace edit/persistence test lulus. Jangan menganggap kegagalan ini sebagai kegagalan backend.
+- [!] Source structure workflow run `51631646193` gagal pada pencarian Bali Activity di viewport 320px untuk query `Belajar surfing`; Admin Workspace edit/persistence test lulus. Ini regresi terpisah dari backend. Jangan menganggap kegagalan ini sebagai kegagalan backend.
 
 ## P0 — Audit dan handoff proyek
 
