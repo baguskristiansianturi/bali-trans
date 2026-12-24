@@ -205,3 +205,52 @@ Migration runner Go telah diubah untuk membaca migration SQL berurutan, memakai 
 **Belum diimplementasikan:** CRUD API dan dashboard modul-modul tersebut, sinkronisasi `tour_packages` dengan katalog produk, availability query service, hold expiry worker, kalkulator harga, publikasi homepage offers, integrasi frontend, dan pengujian end-to-end. Jangan menyatakan fitur-fitur ini sudah berfungsi sebelum implementasi dan test lulus.
 
 Tidak ada armada aktual, harga komersial, promo aktif, atau booking nyata yang dibuat oleh migration ini.
+
+
+## 11. Operasional kalender armada: website dan kanal manual
+
+### Prinsip satu kalender
+
+Semua pemesanan—website, WhatsApp, Instagram, telepon, walk-in, dan input admin—harus masuk ke tabel booking dan alokasi unit yang sama. Kanal hanya metadata sumber pemesanan; kanal tidak membuat kalender terpisah.
+
+### Inventaris jumlah unit
+
+- Admin membuat model kendaraan (mis. Toyota Avanza), lalu menambahkan unit fisik satu per satu dengan kode internal unik (mis. AVZ-01, AVZ-02, AVZ-03).
+- Jumlah armada tersedia dihitung dari unit fisik berstatus aktif, bukan angka stok manual yang dapat berbeda dari daftar unit.
+- Form tambah unit dapat menyediakan tindakan tambah beberapa unit sekaligus, tetapi backend tetap membuat identitas unik per unit. Jangan membuat unit sebelum jumlah aktual dikonfirmasi.
+- Model kendaraan menyimpan galeri foto publik dan teks alt; unit fisik dapat memiliki foto identifikasi internal opsional. Foto nomor polisi/dokumen tidak boleh tampil publik.
+
+### Booking eksternal/manual
+
+- Admin membuat booking dengan sumber kanal website, whatsapp, instagram, phone, walk_in, atau admin.
+- Booking manual memuat nama/kontak pelanggan seperlunya, model/layanan, tanggal-jam mulai dan selesai, status, catatan internal, serta unit yang dialokasikan.
+- Saat admin memilih unit spesifik, backend memeriksa bentrok dan menyimpan booking + alokasi + audit event dalam satu transaksi.
+- Jika admin hanya memilih model dan jumlah unit, backend mengalokasikan sejumlah unit kompatibel yang bebas. Jika jumlah unit yang tersedia kurang, seluruh transaksi ditolak; jangan membuat reservasi parsial tanpa persetujuan admin.
+- Admin dapat membuat blok kalender tanpa data pelanggan untuk perawatan, pemakaian internal, atau penutupan operasional.
+- Booking manual yang berstatus menahan/confirmed langsung mengunci kalender persis seperti booking website. Inquiry saja tidak mengunci unit.
+
+### Perubahan dan pembatalan
+
+- Reschedule dilakukan sebagai satu transaksi: validasi interval baru, pindahkan alokasi, simpan perubahan booking dan audit; bila gagal, jadwal lama tetap utuh.
+- Pembatalan melepaskan alokasi dengan status released; riwayat booking dan audit tidak dihapus.
+- Konflik pada unit yang sama ditolak oleh exclusion constraint PostgreSQL, termasuk bila dua admin menyimpan jadwal bersamaan.
+- Interval menggunakan [mulai, selesai) dan timezone Asia/Makassar; akhir jadwal tepat pada waktu mulai jadwal berikutnya tidak dianggap tabrakan.
+
+### Tampilan kalender admin
+
+- Tampilan awal berupa kalender bulanan dengan filter model, unit, status, dan kanal; tiap baris/unit menampilkan blok jadwal secara visual.
+- Admin dapat berpindah ke tampilan daftar untuk memeriksa detail dan melakukan edit/reschedule/cancel.
+- Kalender menampilkan label kanal (Website, WhatsApp, Instagram, Manual), status booking, dan alasan blok operasional; data pribadi hanya terlihat di detail berizin.
+- Ringkasan per model menampilkan total unit aktif, sedang terpakai pada rentang pilihan, diblokir, dan tersedia. Angka tersedia dihitung dari unit, bukan diketik manual.
+- Kalender publik hanya menyajikan ketersediaan agregat; tidak membocorkan kode unit, kanal, nama, nomor telepon, atau catatan internal.
+
+### Urutan implementasi
+
+1. CRUD master model + foto/alt dan CRUD unit fisik.
+2. CRUD blok kalender manual dan daftar booking manual lintas kanal.
+3. Assignment, reschedule, cancellation, audit, serta anti-double-booking.
+4. Availability API yang dipakai booking website dan halaman sewa mobil.
+5. Kalender admin mobile-first dan integrasi foto/model ke halaman sewa mobil.
+6. Uji konflik bersamaan, booking multi-hari, unit maintenance, kanal eksternal, pembatalan, dan pergantian zona waktu.
+
+Fitur di atas adalah spesifikasi yang disetujui untuk implementasi; bukan klaim bahwa UI/API-nya sudah tersedia.
