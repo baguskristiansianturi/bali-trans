@@ -185,6 +185,9 @@ Pekerjaan lanjutan:
 - Dashboard produksi disajikan dari origin Go yang sama dengan API untuk menghindari ketergantungan pada third-party cookies.
 - backend/seeds/bedugul.json menyediakan Bedugul sebagai draft awal. Seed dijalankan idempotent dan tidak menimpa record yang sudah ada. Harga pada seed tetap berstatus draft dan bukan harga final yang boleh dipublikasikan otomatis.
 - Backend CI menambahkan PostgreSQL service dan integration test migrasi + seed; test memverifikasi Bedugul hanya tersimpan satu kali dan statusnya draft.
-- Backend CI run 51562745574 lulus JavaScript syntax, PostgreSQL integration tests, Go tests, vet, build, dan Docker build. Perubahan terakhir pada mode config sedang diverifikasi pada run 51562824652.
+- Backend CI run 51562745574 lulus JavaScript syntax, PostgreSQL integration tests, Go tests, vet, build, dan Docker build. Verifikasi final setelah mode config backend selesai pada run 51562824652: seluruh langkah lulus, termasuk JavaScript syntax, PostgreSQL integration tests, Go tests, vet, build, dan Docker image build.
 
 Dashboard dan API kini memiliki jalur integrasi kode, tetapi belum ada server aktif. Jangan menggunakan URL GitHub Pages admin sebagai CMS produksi.
+
+
+**Verifikasi final backend:** GitHub Actions run 51562824652 — success. Commit kode backend yang diuji mencakup konfigurasi API-mode dinamis pada Go origin. GitHub Pages deployment run 51562996656 juga success untuk commit dokumentasi/preview terakhir; ini hanya deployment situs statis, bukan aktivasi backend.
