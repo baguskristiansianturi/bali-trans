@@ -23,7 +23,7 @@ Akun admin awal dibuat hanya ketika tabel admin masih kosong. Kredensial dibaca 
 - `DELETE /api/v1/admin/packages/{id}` — mengarsipkan paket, bukan hard delete.
 - `GET /api/v1/packages` dan `GET /api/v1/packages/{slug}` — hanya konten published.
 
-Mutasi admin membutuhkan cookie sesi dan header `X-CSRF-Token` yang nilainya sama dengan cookie CSRF. Cookie sesi HttpOnly; cookie Secure diaktifkan melalui `COOKIE_SECURE=true`. Login dibatasi hingga 5 kegagalan per 15 menit untuk kombinasi IP dan username; bucket diblokir 15 menit dan API mengembalikan HTTP 429 dengan `Retry-After`. Sesi kedaluwarsa dibersihkan saat startup dan setiap jam. Untuk production, tempatkan dashboard dan API pada origin yang sama (atau konfigurasi origin HTTPS yang tepat), aktifkan TLS, dan gunakan `COOKIE_SECURE=true`.
+Mutasi admin membutuhkan cookie sesi dan header `X-CSRF-Token` yang nilainya sama dengan cookie CSRF. Cookie sesi HttpOnly; cookie Secure diaktifkan melalui `COOKIE_SECURE=true`. Login dibatasi hingga 5 kegagalan per 15 menit per IP dan per username (bucket terpisah); bucket diblokir 15 menit dan API mengembalikan HTTP 429 dengan `Retry-After`. Sesi kedaluwarsa dibersihkan saat startup dan setiap jam. Untuk production, tempatkan dashboard dan API pada origin yang sama (atau konfigurasi origin HTTPS yang tepat), aktifkan TLS, dan gunakan `COOKIE_SECURE=true`.
 
 ## Data Bedugul awal
 
