@@ -549,6 +549,6 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Railway deployment final a1651842-5084-42e0-af36-94a7c3b3731f SUCCESS; service bali-trans-api online.
 - [ ] End-to-end login admin dan submit ganti password belum diuji dengan kredensial riil; UI dan route tersedia.
 - [ ] End-to-end pendaftaran member belum membuat akun nyata; browser form terverifikasi, endpoint validasi terverifikasi.
-- [ ] Smoke test workspace admin mobile lengkap di GitHub Actions run 4584 masih berjalan pada saat pencatatan; jangan tandai PASS sebelum workflow selesai.
+- [ ] Smoke test workspace admin mobile lengkap di GitHub Actions run 4587 masih berjalan pada saat pencatatan; jangan tandai PASS sebelum workflow selesai.
 - [ ] Wishlist, cart, checkout, itinerary member, email verification, dan integrasi seluruh katalog statis frontend masih tahap berikutnya.
 
