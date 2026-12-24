@@ -140,6 +140,8 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
 	mux.Handle("GET /api/v1/admin/dashboard/structure", a.requireAdmin(http.HandlerFunc(a.adminDashboardStructure)))
 	mux.Handle("GET /api/v1/admin/dashboard/summary", a.requireAdmin(http.HandlerFunc(a.adminDashboardSummary)))
+	mux.Handle("GET /api/v1/admin/dashboard/preferences", a.requireAdmin(http.HandlerFunc(a.getDashboardPreferences)))
+	mux.Handle("PUT /api/v1/admin/dashboard/preferences", a.requireAdmin(http.HandlerFunc(a.updateDashboardPreferences)))
 	mux.Handle("GET /api/v1/admin/customers", a.requireAdmin(http.HandlerFunc(a.adminCustomers)))
 	mux.Handle("POST /api/v1/admin/customers", a.requireAdmin(http.HandlerFunc(a.createCustomer)))
 	mux.Handle("GET /api/v1/admin/customers/{id}", a.requireAdmin(http.HandlerFunc(a.adminCustomer)))
