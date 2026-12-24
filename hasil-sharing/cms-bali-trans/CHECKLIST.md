@@ -14,7 +14,7 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Backend CI run `51630293425` lulus, termasuk tes sinkronisasi/rotasi password bootstrap; Docker build Railway berhasil setelah Dockerfile menjalankan `go mod tidy`.
 - [x] Billing saat pemeriksaan: penggunaan/proyeksi $0, kredit $5, tanpa upgrade atau resource berbayar.
 - [!] Lingkungan Railway/Neon Free hanya transisi/uji non-kritis; VPS, backup off-server, restore drill, dan cutover belum tersedia.
-- [~] CMS tahap awal menyimpan draft paket beserta harga, itinerary, FAQ, dan SEO. Media Library upload, UI publikasi, editor blog, booking/fleet dashboard, dan integrasi frontend publik masih perlu dikerjakan.
+- [~] CMS tahap awal: API CRUD draft paket beserta harga, itinerary, FAQ, dan SEO tersimpan di Neon; live API exercise create/read/update/archive lulus secara fungsional dan data uji dibersihkan. Browser automation untuk edit/archive UI belum memperoleh PASS, jadi alur dashboard perlu verifikasi lanjutan. Media Library upload, UI publikasi, editor blog, booking/fleet dashboard, dan integrasi frontend publik masih perlu dikerjakan.
 - [!] Source structure workflow run `51631646193` gagal pada pencarian Bali Activity di viewport 320px untuk query `Belajar surfing`; Admin Workspace edit/persistence test lulus. Ini regresi terpisah dari backend. Jangan menganggap kegagalan ini sebagai kegagalan backend.
 
 ## P0 — Audit dan handoff proyek
@@ -63,7 +63,7 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Audit validasi data paket secara mendalam: nested price, itinerary, FAQ, SEO, image URL, panjang field, status, dan slug.
 - [ ] Pastikan perubahan status publish/unpublish eksplisit dan tercatat; jangan sampai edit konten tanpa sengaja mengubah status.
 - [x] Mutasi paket create/update/archive dan audit event berada dalam satu transaksi; kegagalan insert audit membatalkan perubahan paket. PostgreSQL integration test menguji rollback create/update/archive pada backend CI run `51598757116`.
-- [~] Test HTTP handler/integration: login 429 + Retry-After dan CRUD paket dengan audit atomik sudah diuji; session, CSRF, slug duplikat, publish, dan akses publik masih perlu cakupan tambahan.
+- [~] Test HTTP handler/integration: login rate-limit dan audit atomik lulus CI. Live API exercise membuktikan login + CSRF, create/read/update/re-read, status tetap draft meski payload update membawa `published`, draft tidak muncul di API publik, archive, dan public detail 404. Audit create/update/archive tercatat di Neon; record uji sudah dibersihkan. Publish/unpublish, slug duplikat, expiry/revocation session, dan browser UI end-to-end belum memiliki bukti PASS lengkap.
 - [ ] Tambahkan pagination/filter/sorting server-side untuk daftar paket.
 - [ ] Tambahkan version/concurrency control agar edit bersamaan tidak saling menimpa.
 - [ ] Dokumentasikan semua environment variable dan validasi konfigurasi saat startup.
