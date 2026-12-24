@@ -8,7 +8,6 @@ import (
  "encoding/json"
  "errors"
  "fmt"
- "math"
  "net/http"
  "strconv"
  "strings"
@@ -40,6 +39,7 @@ type bookingCreateInput struct {
  SourceChannel string `json:"source_channel"`
  ExternalReference string `json:"external_reference"`
  CustomerNotes string `json:"customer_notes"`
+ PromotionCode string `json:"promotion_code"`
  ServiceTimezone string `json:"service_timezone"`
  Item bookingItemInput `json:"item"`
 }
@@ -124,21 +124,20 @@ func (a *app) createBooking(w http.ResponseWriter,r *http.Request) {
   err=tx.QueryRow(r.Context(),`INSERT INTO customers(full_name,email,phone,phone_normalized,preferred_language) VALUES($1,NULLIF($2,''),NULLIF($3,''),NULLIF($4,''),'id') RETURNING id::text`,in.CustomerName,in.CustomerEmail,in.CustomerPhone,normalizedPhone(in.CustomerPhone)).Scan(&customerID)
   if err!=nil{writeError(w,500,"gagal membuat data pelanggan");return}
  }
- var productName,rateLabel,rateUnit,currency,unitPrice string
- var productID,rateID string
- err=tx.QueryRow(r.Context(),`SELECT p.id::text,p.name,r.id::text,r.label,r.rate_unit,r.currency::text,r.amount::text FROM catalog_products p JOIN pricing_rates r ON r.product_id=p.id WHERE p.id=$1 AND p.status='published' AND r.id=$2 AND r.status='active' AND (r.valid_from IS NULL OR r.valid_from <= ($3::timestamptz AT TIME ZONE $4)::date) AND (r.valid_until IS NULL OR r.valid_until >= ($3::timestamptz AT TIME ZONE $4)::date)`,in.Item.ProductID,in.Item.RateID,start,in.ServiceTimezone).Scan(&productID,&productName,&rateID,&rateLabel,&rateUnit,&currency,&unitPrice)
- if errors.Is(err,pgx.ErrNoRows){writeError(w,409,"produk atau tarif tidak aktif pada tanggal layanan");return};if err!=nil{writeError(w,400,"produk atau rate tidak valid");return}
- quantity:=1.0
- switch rateUnit {case "per_person":quantity=float64(in.Item.PassengerCount);case "per_day":loc,_:=time.LoadLocation(in.ServiceTimezone);localStart:=start.In(loc);localEnd:=end.In(loc);days:=int(math.Ceil(localEnd.Sub(localStart).Hours()/24));if days<1{days=1};quantity=float64(days);case "per_vehicle","per_trip","per_package":default:writeError(w,409,"satuan rate belum didukung");return}
+ price,priceErr:=calculatePricing(r.Context(),tx,in.Item.ProductID,in.Item.RateID,start,end,in.ServiceTimezone,in.Item.PassengerCount,in.PromotionCode,true)
+ if errors.Is(priceErr,errPromotionUnavailable){writeError(w,409,priceErr.Error());return};if priceErr!=nil{writeError(w,409,priceErr.Error());return}
+ productID,productName,rateID,rateLabel,rateUnit,currency,unitPrice:=price.ProductID,price.ProductName,price.RateID,price.RateLabel,price.RateUnit,price.Currency,price.UnitPrice
+ quantity:=price.Quantity
  var codeBytes [5]byte;if _,err:=rand.Read(codeBytes[:]);err!=nil{writeError(w,500,"gagal membuat kode booking");return}
  bookingCode:="BT-"+time.Now().In(mustLocation(in.ServiceTimezone)).Format("20060102")+"-"+strings.ToUpper(hex.EncodeToString(codeBytes[:]))
  var bookingID string
  err=tx.QueryRow(r.Context(),`INSERT INTO bookings(booking_code,status,customer_id,customer_name,customer_email,customer_phone,customer_notes,source_channel,external_reference,service_timezone,currency,idempotency_key,idempotency_fingerprint,subtotal_amount,total_amount,price_snapshot) VALUES($1,'inquiry',$2,$3,NULLIF($4,''),NULLIF($5,''),NULLIF($6,''),$7,NULLIF($8,''),$9,$10,$11,$12,0,0,'{}'::jsonb) RETURNING id::text`,bookingCode,customerID,in.CustomerName,in.CustomerEmail,in.CustomerPhone,in.CustomerNotes,in.SourceChannel,in.ExternalReference,in.ServiceTimezone,currency,key,fingerprint).Scan(&bookingID)
  if err!=nil{writeError(w,500,"gagal membuat booking");return}
  var itemID string
- err=tx.QueryRow(r.Context(),`INSERT INTO booking_items(booking_id,product_id,starts_at,ends_at,passenger_count,title_snapshot,quantity,unit_price,line_total,currency,price_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8::numeric,($7::numeric*$8::numeric),$9,$10::jsonb) RETURNING id::text`,bookingID,productID,start.UTC(),end.UTC(),in.Item.PassengerCount,productName,fmt.Sprintf("%.3f",quantity),unitPrice,currency,mustJSON(map[string]any{"product_id":productID,"product_name":productName,"rate_id":rateID,"rate_label":rateLabel,"rate_unit":rateUnit,"unit_price":unitPrice,"currency":currency,"quantity":fmt.Sprintf("%.3f",quantity)})).Scan(&itemID)
+ err=tx.QueryRow(r.Context(),`INSERT INTO booking_items(booking_id,product_id,starts_at,ends_at,passenger_count,title_snapshot,quantity,unit_price,line_total,currency,price_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8::numeric,($7::numeric*$8::numeric),$9,$10::jsonb) RETURNING id::text`,bookingID,productID,start.UTC(),end.UTC(),in.Item.PassengerCount,productName,quantity,unitPrice,currency,mustJSON(map[string]any{"product_id":productID,"product_name":productName,"rate_id":rateID,"rate_label":rateLabel,"rate_unit":rateUnit,"unit_price":unitPrice,"currency":currency,"quantity":quantity,"subtotal":price.Subtotal,"promotion_code":price.PromotionCode,"promotion_id":price.PromotionID,"discount":price.Discount,"total":price.Total})).Scan(&itemID)
  if err!=nil{writeError(w,500,"gagal menyimpan item booking");return}
- if _,err=tx.Exec(r.Context(),`UPDATE bookings SET subtotal_amount=(SELECT line_total FROM booking_items WHERE id=$1),total_amount=(SELECT line_total FROM booking_items WHERE id=$1),price_snapshot=$2::jsonb,updated_at=NOW() WHERE id=$3`,itemID,mustJSON(map[string]any{"currency":currency,"items":[]any{map[string]any{"item_id":itemID,"product_name":productName,"rate_label":rateLabel,"rate_unit":rateUnit,"unit_price":unitPrice,"quantity":fmt.Sprintf("%.3f",quantity)}}}),bookingID);err!=nil{writeError(w,500,"gagal menghitung total booking");return}
+ if _,err=tx.Exec(r.Context(),`UPDATE bookings SET subtotal_amount=$1::numeric,discount_amount=$2::numeric,total_amount=$3::numeric,price_snapshot=$4::jsonb,updated_at=NOW() WHERE id=$5`,price.Subtotal,price.Discount,price.Total,mustJSON(map[string]any{"currency":currency,"items":[]any{map[string]any{"item_id":itemID,"product_id":productID,"product_name":productName,"rate_id":rateID,"rate_label":rateLabel,"rate_unit":rateUnit,"unit_price":unitPrice,"quantity":quantity,"subtotal":price.Subtotal}},"promotion":map[string]any{"id":price.PromotionID,"code":price.PromotionCode,"name":price.PromotionName,"discount_type":price.DiscountType,"discount_value":price.DiscountValue,"discount_amount":price.Discount},"total":price.Total}),bookingID);err!=nil{writeError(w,500,"gagal menghitung total booking");return}
+ if price.PromotionID!=""{tag,promoErr:=tx.Exec(r.Context(),"UPDATE promotions SET usage_count=usage_count+1,updated_at=NOW() WHERE id=$1 AND (usage_limit IS NULL OR usage_count<usage_limit)",price.PromotionID);if promoErr!=nil||tag.RowsAffected()!=1{writeError(w,409,"kuota promosi habis saat booking disimpan");return}}
  if _,err=tx.Exec(r.Context(),"INSERT INTO booking_status_history(booking_id,previous_status,new_status,reason,actor_admin_id) VALUES($1,NULL,'inquiry','Booking dibuat dari kanal ' || $2,$3)",bookingID,in.SourceChannel,r.Context().Value(sessionUserKey));err!=nil{writeError(w,500,"gagal mencatat riwayat booking");return}
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","booking",bookingID);err!=nil{writeError(w,500,"gagal mencatat audit booking");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"transaksi booking gagal disimpan");return}
