@@ -237,3 +237,117 @@ func TestLoginRateLimitAndExpiredRecordCleanup(t *testing.T) {
 		t.Fatalf("expected expired records removed, session_count=%d stale_bucket_count=%d", sessionCount, staleBucketCount)
 	}
 }
+
+
+func TestPackageMutationsAndAuditAreAtomic(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect test database: %v", err)
+	}
+	defer db.Close()
+	if err := migrate(ctx, db); err != nil {
+		t.Fatalf("apply migrations: %v", err)
+	}
+
+	suffix := time.Now().UTC().Format("20060102150405.000000000")
+	username := "ci-audit-" + suffix
+	var actorID string
+	if err := db.QueryRow(ctx, `
+		INSERT INTO admin_users(username,password_hash,active)
+		VALUES($1,'integration-test-only',TRUE) RETURNING id::text
+	`, username).Scan(&actorID); err != nil {
+		t.Fatalf("create admin actor: %v", err)
+	}
+	app := &app{db: db}
+	slug := "ci-audit-package-" + suffix
+	body := `{"name":"CI Audit Package","slug":"` + slug + `","status":"draft"}`
+	withActor := func(req *http.Request, actor string) *http.Request {
+		return req.WithContext(context.WithValue(req.Context(), sessionUserKey, actor))
+	}
+	countPackage := func() int {
+		var count int
+		if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM tour_packages WHERE slug=$1", slug).Scan(&count); err != nil {
+			t.Fatalf("count package fixture: %v", err)
+		}
+		return count
+	}
+	countAudit := func(packageID string) int {
+		var count int
+		if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM audit_events WHERE resource_type='tour_package' AND resource_id=$1", packageID).Scan(&count); err != nil {
+			t.Fatalf("count audit fixture: %v", err)
+		}
+		return count
+	}
+
+	badCreate := withActor(httptest.NewRequest("POST", "/api/v1/admin/packages", strings.NewReader(body)), "not-a-uuid")
+	badCreateRec := httptest.NewRecorder()
+	app.createPackage(badCreateRec, badCreate)
+	if badCreateRec.Code != http.StatusInternalServerError || countPackage() != 0 {
+		t.Fatalf("failed create audit must roll back package insert, status=%d count=%d body=%s", badCreateRec.Code, countPackage(), badCreateRec.Body.String())
+	}
+
+	goodCreate := withActor(httptest.NewRequest("POST", "/api/v1/admin/packages", strings.NewReader(body)), actorID)
+	goodCreateRec := httptest.NewRecorder()
+	app.createPackage(goodCreateRec, goodCreate)
+	if goodCreateRec.Code != http.StatusCreated || countPackage() != 1 {
+		t.Fatalf("valid create should persist package and audit, status=%d count=%d body=%s", goodCreateRec.Code, countPackage(), goodCreateRec.Body.String())
+	}
+	var packageID string
+	if err := db.QueryRow(ctx, "SELECT id::text FROM tour_packages WHERE slug=$1", slug).Scan(&packageID); err != nil {
+		t.Fatalf("read created package ID: %v", err)
+	}
+	if got := countAudit(packageID); got != 1 {
+		t.Fatalf("expected one create audit event, got %d", got)
+	}
+
+	updatedBody := `{"name":"CI Audit Package Updated","slug":"` + slug + `","status":"draft"}`
+	badUpdate := withActor(httptest.NewRequest("PUT", "/api/v1/admin/packages/"+packageID, strings.NewReader(updatedBody)), "not-a-uuid")
+	badUpdate.SetPathValue("id", packageID)
+	badUpdateRec := httptest.NewRecorder()
+	app.updatePackage(badUpdateRec, badUpdate)
+	var nameAfterFailedUpdate string
+	if err := db.QueryRow(ctx, "SELECT name FROM tour_packages WHERE id=$1", packageID).Scan(&nameAfterFailedUpdate); err != nil {
+		t.Fatalf("read package after failed update: %v", err)
+	}
+	if badUpdateRec.Code != http.StatusInternalServerError || nameAfterFailedUpdate != "CI Audit Package" || countAudit(packageID) != 1 {
+		t.Fatalf("failed update audit must roll back mutation, status=%d name=%q audit=%d", badUpdateRec.Code, nameAfterFailedUpdate, countAudit(packageID))
+	}
+
+	goodUpdate := withActor(httptest.NewRequest("PUT", "/api/v1/admin/packages/"+packageID, strings.NewReader(updatedBody)), actorID)
+	goodUpdate.SetPathValue("id", packageID)
+	goodUpdateRec := httptest.NewRecorder()
+	app.updatePackage(goodUpdateRec, goodUpdate)
+	if goodUpdateRec.Code != http.StatusNoContent || countAudit(packageID) != 2 {
+		t.Fatalf("valid update should commit with audit, status=%d audit=%d", goodUpdateRec.Code, countAudit(packageID))
+	}
+
+	badDelete := withActor(httptest.NewRequest("DELETE", "/api/v1/admin/packages/"+packageID, nil), "not-a-uuid")
+	badDelete.SetPathValue("id", packageID)
+	badDeleteRec := httptest.NewRecorder()
+	app.deletePackage(badDeleteRec, badDelete)
+	var statusAfterFailedDelete string
+	if err := db.QueryRow(ctx, "SELECT status FROM tour_packages WHERE id=$1", packageID).Scan(&statusAfterFailedDelete); err != nil {
+		t.Fatalf("read package after failed archive: %v", err)
+	}
+	if badDeleteRec.Code != http.StatusInternalServerError || statusAfterFailedDelete != "draft" || countAudit(packageID) != 2 {
+		t.Fatalf("failed archive audit must roll back status, status_code=%d status=%q audit=%d", badDeleteRec.Code, statusAfterFailedDelete, countAudit(packageID))
+	}
+
+	goodDelete := withActor(httptest.NewRequest("DELETE", "/api/v1/admin/packages/"+packageID, nil), actorID)
+	goodDelete.SetPathValue("id", packageID)
+	goodDeleteRec := httptest.NewRecorder()
+	app.deletePackage(goodDeleteRec, goodDelete)
+	var finalStatus string
+	if err := db.QueryRow(ctx, "SELECT status FROM tour_packages WHERE id=$1", packageID).Scan(&finalStatus); err != nil {
+		t.Fatalf("read archived package: %v", err)
+	}
+	if goodDeleteRec.Code != http.StatusNoContent || finalStatus != "archived" || countAudit(packageID) != 3 {
+		t.Fatalf("valid archive should commit with audit, status_code=%d status=%q audit=%d", goodDeleteRec.Code, finalStatus, countAudit(packageID))
+	}
+}
