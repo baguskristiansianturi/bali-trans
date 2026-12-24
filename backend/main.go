@@ -304,9 +304,9 @@ func ensureBedugulSeed(ctx context.Context, db *pgxpool.Pool) error {
 }
 
 func ensureInitialAdmin(ctx context.Context, db *pgxpool.Pool, username, password string) error {
-	// The configured bootstrap account is the source of truth until the CMS
-	// provides an in-app password-management workflow. Sync its hash on every
-	// startup so rotating ADMIN_PASSWORD in the secret manager actually works.
+	// ADMIN_PASSWORD is a bootstrap credential only. Never overwrite an
+	// existing database password during deploy/restart: admins rotate their
+	// credentials from the authenticated account settings screen.
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {
 		return err
@@ -314,8 +314,7 @@ func ensureInitialAdmin(ctx context.Context, db *pgxpool.Pool, username, passwor
 	_, err = db.Exec(ctx, `
 INSERT INTO admin_users(username,password_hash)
 VALUES($1,$2)
-ON CONFLICT(username) DO UPDATE
-SET password_hash=EXCLUDED.password_hash, updated_at=NOW()`, username, string(hash))
+ON CONFLICT(username) DO NOTHING`, username, string(hash))
 	return err
 }
 
