@@ -210,6 +210,99 @@ paths:
         '401': { description: Authentication required }
         '403': { description: Invalid CSRF token }
         '404': { description: Customer not found }
+  /api/v1/admin/bookings:
+    get:
+      tags: [Admin Bookings]
+      summary: List reservations with status and customer filters
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [inquiry, pending_confirmation, pending_payment, confirmed, cancelled, completed] } }
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated reservation ledger }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Bookings]
+      summary: Create an inquiry using an active published product rate
+      description: Server calculates the price; repeated Idempotency-Key requests replay the same booking and payload mismatches return 409. Inquiry does not allocate fleet.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [source_channel, item]
+              properties:
+                customer_id: { type: string, format: uuid }
+                customer_name: { type: string, maxLength: 200 }
+                customer_email: { type: string, maxLength: 254 }
+                customer_phone: { type: string, maxLength: 40 }
+                source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, admin, other] }
+                external_reference: { type: string, maxLength: 160 }
+                customer_notes: { type: string, maxLength: 4000 }
+                service_timezone: { type: string, default: Asia/Makassar }
+                item:
+                  type: object
+                  additionalProperties: false
+                  required: [product_id, rate_id, starts_at, ends_at, passenger_count]
+                  properties:
+                    product_id: { type: string, format: uuid }
+                    rate_id: { type: string, format: uuid }
+                    starts_at: { type: string, format: date-time }
+                    ends_at: { type: string, format: date-time }
+                    passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+      responses:
+        '201': { description: Inquiry created and audit/status history committed }
+        '200': { description: Idempotent replay of the original booking }
+        '400': { description: Invalid booking data }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '409': { description: Rate unavailable or idempotency payload mismatch }
+  /api/v1/admin/bookings/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Admin Bookings]
+      summary: Read reservation details and immutable price snapshot
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Booking and item snapshots }
+        '404': { description: Booking not found }
+  /api/v1/admin/bookings/{id}/status:
+    post:
+      tags: [Admin Bookings]
+      summary: Apply an allowed reservation lifecycle transition
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [pending_confirmation, pending_payment, confirmed, cancelled, completed] }
+                reason: { type: string, maxLength: 1000 }
+      responses:
+        '200': { description: Status changed with transactional history and audit }
+        '400': { description: Invalid status }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '404': { description: Booking not found }
+        '409': { description: Illegal lifecycle transition }
   /api/v1/admin/leads:
     get:
       tags: [Admin Customers]
