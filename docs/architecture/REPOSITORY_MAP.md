@@ -6,6 +6,8 @@ Baseline: architecture refactor on `main`, 2026-10-28
 This is a navigation index, not a claim that every file has been fully dependency-traced. Verify references before changing or moving code.
 
 ## 1. Delivery and route entry points
+| Bali Activity catalogue | `bali-activity/index.html` | Responsive activity homepage/catalogue; page-scoped CSS/JS; shared Global Shell |
+
 
 | Area | Entry point | Responsibility |
 |---|---|---|
