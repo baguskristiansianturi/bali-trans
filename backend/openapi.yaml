@@ -18,6 +18,7 @@ tags:
   - name: Admin Packages
   - name: Public Catalogue
   - name: Admin Customers
+  - name: Admin Bookings
   - name: Admin Catalogue
 paths:
   /healthz:
