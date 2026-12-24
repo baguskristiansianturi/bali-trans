@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS catalog_categories (
   UNIQUE(parent_id,slug)
 );
 CREATE INDEX IF NOT EXISTS catalog_categories_parent_idx ON catalog_categories(parent_id,status,sort_order);
+CREATE UNIQUE INDEX IF NOT EXISTS catalog_categories_root_slug_unique ON catalog_categories(slug) WHERE parent_id IS NULL;
 CREATE TABLE IF NOT EXISTS catalog_product_categories (
   product_id UUID NOT NULL REFERENCES catalog_products(id) ON DELETE CASCADE,
   category_id UUID NOT NULL REFERENCES catalog_categories(id) ON DELETE RESTRICT,
