@@ -527,7 +527,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Master armada tetap memisahkan model kendaraan (merek/model/varian/tahun/kapasitas) dari unit fisik (kode unit/nomor polisi/status/kepemilikan).
 - [x] Member account schema dan sesi terpisah dari admin; registrasi, login, logout, profil, country code, dan bahasa; password bcrypt, rate limiting login, CSRF dan cookie sesi.
 - [x] Halaman Member Area baru tersedia di `/member/`; jalur lama `member-area.html` diarahkan ke halaman akun server-backed. Navigasi publik mengarah ke Member Area.
-- [x] Go integration tests, migrasi 008–011, route uniqueness, go vet, API build dan container build lulus. Railway deployment final 1dafa147-862b-42b3-b92a-c98df3fc108d SUCCESS.
+- [x] Go integration tests, migrasi 008–012, route uniqueness, go vet, API build dan container build lulus. Railway deployment final a1651842-5084-42e0-af36-94a7c3b3731f SUCCESS.
 - [x] PUBLIC_ORIGIN=https://baguskristiansianturi.github.io dan COOKIE_SECURE=true diterapkan; Member Area disajikan dari Railway origin yang sama dengan API agar sesi cookie first-party.
 - [x] Member Area /member/ dan form pendaftaran diverifikasi di Railway; endpoint member dan admin terlindungi. Transaksi pendaftaran dengan email nyata belum dibuat agar tidak menambah data QA palsu; lanjutkan uji dengan akun yang dipilih pemilik.
 - [ ] Wishlist, cart, checkout dan itinerary member belum diaktifkan; tetap roadmap sampai endpoint dan persistence diuji.
@@ -535,18 +535,20 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 
 
 ## Addendum verifikasi produksi — 25 Desember 2026
+
+- [x] Migration 012 menambahkan tahun kendaraan per unit fisik; endpoint fleet list/create, form unit, tabel inventaris, dan smoke test mengikutsertakan model_year. Railway verifier d91180c6-a375-4466-8ea6-91aef587f08c VERIFIED pada deployment a1651842-5084-42e0-af36-94a7c3b3731f.
 - [x] Dashboard KPI dari PostgreSQL memisahkan pemasukan dan piutang IDR/USD agar tidak menjumlahkan mata uang berbeda.
 - [x] Preferensi dashboard per akun admin disimpan di migration 011_admin_dashboard_preferences.sql: KPI terlihat, panel operasional, akses cepat, daftar modul, serta density nyaman/ringkas.
 - [x] Pengelola kategori produk tersedia: buat kategori utama atau anak; kategori Activity → Watersport tersedia. Kategori produk dipilih pada level daun.
-- [x] Master armada dan unit fisik tetap terpisah; produk sewa kendaraan dapat dihubungkan ke master model. Nomor polisi hanya diisi pada unit fisik, bukan foto katalog.
+- [x] Master armada dan unit fisik tetap terpisah; produk sewa kendaraan dapat dihubungkan ke master model. Nomor polisi dan tahun kendaraan dicatat pada unit fisik; tahun generasi model tetap opsional di master model.
 - [x] Member portal di-host pada Railway /member/ dengan sesi first-party, form daftar/login, profil negara/bahasa; link GitHub Pages mengarah melalui route internal /member/.
 - [x] Mobile hamburger dan drawer: markup, handler runtime, CSS responsive; Railway asset verifier 49eb85e6-5b6c-4e6c-ab07-52a4e96f4fb5 VERIFIED.
 - [x] Railway admin login page verifier 16752e13-2df6-4ca2-bde4-199612a243d5 VERIFIED.
 - [x] Railway Member Area registration form verifier b75c788c-7a91-49c2-a928-00bf97a8f881 VERIFIED.
 - [x] Railway API smoke verifier 8b3e7dad-87e5-4075-a53b-53a0206f41d5 VERIFIED: readiness, public catalogue, protected admin/member routes, registration validation, dan CORS.
-- [x] Railway deployment final 1dafa147-862b-42b3-b92a-c98df3fc108d SUCCESS; service bali-trans-api online.
+- [x] Railway deployment final a1651842-5084-42e0-af36-94a7c3b3731f SUCCESS; service bali-trans-api online.
 - [ ] End-to-end login admin dan submit ganti password belum diuji dengan kredensial riil; UI dan route tersedia.
 - [ ] End-to-end pendaftaran member belum membuat akun nyata; browser form terverifikasi, endpoint validasi terverifikasi.
-- [ ] Smoke test workspace admin mobile lengkap di GitHub Actions masih berjalan pada saat pencatatan; jangan tandai PASS sebelum workflow selesai.
+- [ ] Smoke test workspace admin mobile lengkap di GitHub Actions run 4584 masih berjalan pada saat pencatatan; jangan tandai PASS sebelum workflow selesai.
 - [ ] Wishlist, cart, checkout, itinerary member, email verification, dan integrasi seluruh katalog statis frontend masih tahap berikutnya.
 
