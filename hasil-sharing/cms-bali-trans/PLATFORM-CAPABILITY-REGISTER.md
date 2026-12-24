@@ -67,3 +67,13 @@ Railway + Neon prove that the current Go API can run and connect to PostgreSQL i
 - [!] These tests prove deployment and schema/API route behavior, not production SLA, CRM full CRUD through a live authenticated browser, worker/storage/backup, finance or payment processing.
 
 - [!] Railway/Neon evidence is transition-stage validation only; no production SLA, media object storage, background worker reliability, backup restore drill, finance/payment processing or capacity qualification has been proven.
+
+
+## Latest measured evidence — canonical catalogue API (25 December 2026)
+
+- [x] Railway Go API deployment `a400416b-ba74-4489-a42e-0ef94fdda74d` SUCCESS on commit `436e9829dd7b3d7de0827f82af83102c34a1d09e`.
+- [x] Verifier `2cd2083f-c48b-43fe-9005-b800b40bf295` VERIFIED: unauthenticated GET `/api/v1/admin/catalog/products` → 401 (expected session protection).
+- [x] Verifier `09652967-4e21-4fbc-982b-c6037fd10ef8` VERIFIED: GET `/readyz` → 200.
+- [x] CI `51648035220` and `51648237295` PASS including canonical product/rate lifecycle PostgreSQL integration tests, Go race, vet, build and Docker.
+- [x] Live Neon remains clean: 1 canonical Bedugul product, 2 draft rates, 1 itinerary day/5 items, 6 FAQs; no test product, customer, vendor, booking, invoice or payment records.
+- [!] These checks prove backend route protection, startup readiness, CI CRUD lifecycle and DB state—not authenticated browser workflows, public canonical publishing, media storage, production SLA or backup restore.
