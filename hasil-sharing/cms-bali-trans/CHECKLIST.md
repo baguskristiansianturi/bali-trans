@@ -22,7 +22,8 @@ Snapshot: 25 Desember 2026 — backend foundation schema + CRM customer API depl
 - [x] Tambahkan schema foundation CRM/customer/consent/lead/follow-up, supplier, booking extensions, operational assignments, fleet maintenance, product media/content, invoice, payment, finance, messaging dan settings (migration 004; CI PostgreSQL PASS dan live Neon terverifikasi: 52 tabel).
 - [x] Implementasikan customer create/list/search/read/update API pertama dengan validasi, pagination terbatas, transactional audit, dan PostgreSQL lifecycle integration test (PR #58, CI PASS, Railway route verifier 401).
 - [ ] Lanjutkan contacts, consent, lead pipeline, follow-up, conversation timeline, deduplication/merge dan repository/service boundary CRM.
-- [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle.
+- [ ] Audit dan satukan model legacy `tour_packages.data` dengan canonical `catalog_products`/`pricing_rates`; saat audit live: 1 Bedugul draft di `tour_packages`, 0 `catalog_products`, 0 `pricing_rates`. Bridge harus transactional, mempertahankan status draft dan price snapshot.
+- [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle; jangan buat editor/record duplikat.
 - [ ] Implementasikan pricing engine (rate units, validity, promotion eligibility, discount stacking, rounding, currency) dan traceable price breakdown.
 - [ ] Implementasikan booking lifecycle, channel attribution, booking items, status history, price snapshots, customer relationship dan idempotent create.
 - [ ] Implementasikan availability service; inquiry tidak memblok unit; held/confirmed allocation anti-overlap; tour sellability tidak bergantung pada rental fleet.
