@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,loggedIn=false,requests=[];
+  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -28,7 +28,11 @@ try{
    if(path==='/api/v1/admin/availability'&&method==='GET')return json(200,{status:allocated?'unavailable':'available',inventory_required:true,options:[{model_id:'model-ci-1',model_name:'Toyota CI Avanza',minimum_units:1,status:allocated?'unavailable':'available',available_units:allocated?[]:[{id:'unit-ci-1',unit_code:'CI-UNIT-001',license_plate:'',passenger_capacity:6,ownership_type:'owned'}],partner_units:[]}]});
    if(path==='/api/v1/admin/bookings/booking-ci-1/allocate'&&method==='POST'){allocated=true;allocationStatus='held';return json(201,{booking_id:'booking-ci-1',status:'held',allocations:[{id:'allocation-ci-1',status:'held'}]})}
    if(path==='/api/v1/admin/bookings/booking-ci-1/allocations/allocation-ci-1/release'&&method==='POST'){allocated=true;allocationStatus='released';return json(200,{allocation_id:'allocation-ci-1',status:'released'})}
-   if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'}],total:1,limit:100,offset:0});
+   if(path==='/api/v1/admin/catalog/categories'&&method==='GET')return json(200,{items:[{id:'category-activity',parent_id:'',name:'Activity',slug:'activity',status:'active'},{id:'category-watersport',parent_id:'category-activity',name:'Watersport',slug:'watersport',status:'active'}],total:2});
+   if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'},...(catalogCreated?[{id:'catalog-new-ci',product_type:'activity',name:'CI Banana Boat',slug:'ci-banana-boat',status:'published'}]:[])],total:catalogCreated?2:1,limit:100,offset:0});
+   if(path==='/api/v1/admin/catalog/products'&&method==='POST'){catalogCreated=true;return json(201,{product:{id:'catalog-new-ci',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}})}
+   if(path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&method==='POST')return json(201,{id:'rate-new-ci',amount:'100000.00',cost_amount:'80000.00',compare_at_amount:'120000.00',status:'draft'});
+   if(path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'&&method==='POST')return json(200,{id:'catalog-new-ci',status:'published'});
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
    if(path==='/api/v1/admin/pricing/quote')return json(200,{pricing:{unit_price:'125000.00',quantity:'3.000',subtotal:'375000.00',discount:'37500.00',total:'337500.00',currency:'IDR',promotion_code:'CI10'},tax_note:'Tax not configured'});
    if(path==='/api/v1/admin/promotions'&&method==='GET')return json(200,{items:promotions,total:promotions.length,limit:100});
@@ -106,6 +110,18 @@ try{
   await page.locator('#promotionProduct').selectOption('product-ci-1');
   await page.locator('#promotionForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#promotionList')?.textContent.includes('CI10'));
+  await page.locator('.side-link[data-view="catalog"]').click();
+  await page.waitForFunction(()=>document.querySelector('#catalogCategory')?.options.length>1);
+  await page.locator('#catalogProductForm [name=category_id]').selectOption('category-watersport');
+  await page.locator('#catalogProductForm [name=name]').fill('CI Banana Boat');
+  await page.locator('#catalogProductForm [name=slug]').fill('ci-banana-boat');
+  await page.locator('#catalogProductForm [name=summary]').fill('CI watersport product');
+  await page.locator('#catalogProductForm [name=description]').fill('CI description');
+  await page.locator('#catalogProductForm [name=cost_amount]').fill('80000');
+  await page.locator('#catalogProductForm [name=amount]').fill('100000');
+  await page.locator('#catalogProductForm [name=compare_at_amount]').fill('120000');
+  await page.locator('#catalogProductForm button[data-publish="true"]').click();
+  await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
   await page.locator('.side-link[data-view="finance"]').click();
   await page.waitForFunction(()=>document.querySelector('#invoiceBooking')?.options.length>1);
   await page.locator('#invoiceBooking').selectOption('booking-ci-1');
@@ -124,7 +140,7 @@ try{
   if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
   if(!result.bookingVisible||!result.fleetVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
-  console.log('PASS API-mode booking, fleet, pricing, promotion, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
+  console.log('PASS API-mode booking, fleet, pricing, promotion, catalog economics/category, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
   await page.close();
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
