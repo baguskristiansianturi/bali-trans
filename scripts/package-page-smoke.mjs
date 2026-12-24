@@ -49,9 +49,14 @@ try{
  }
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:4173/?page=package-4-hari-3-malam',{waitUntil:'domcontentloaded'});
-  await page.waitForSelector('.bt4p #bt4-with-hotel',{timeout:20000});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text());});
+  const response=await page.goto('http://127.0.0.1:4173/?page=package-4-hari-3-malam',{waitUntil:'domcontentloaded'});
+  try {
+   await page.waitForSelector('.bt4p #bt4-with-hotel',{timeout:20000});
+  } catch(error) {
+   const state=await page.evaluate(()=>({title:document.title,app:document.querySelector('#appContainer')?.innerText?.slice(0,1200)||'',body:document.body.innerText.slice(0,1200),navigate:typeof window.navigateTo,render:typeof window.renderFourDayPackageView}));
+   throw Error('4D3N route did not render; HTTP '+response?.status()+'; state='+JSON.stringify(state)+'; browser errors='+errors.join(' | ')+'; wait='+error.message);
+  }
   await page.waitForTimeout(250);
   const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   if(dims.scroll>dims.viewport+2)throw Error('Package page overflow at '+width+': '+JSON.stringify(dims));
