@@ -21,6 +21,8 @@ tags:
   - name: Admin Bookings
   - name: Admin Fleet
   - name: Admin Pricing
+  - name: Admin Documents
+  - name: Admin Payments
   - name: Admin Catalogue
 paths:
   /healthz:
@@ -432,6 +434,113 @@ paths:
       responses:
         '200': { description: Status updated with audit event }
         '404': { description: Fleet unit not found }
+  /api/v1/admin/invoices:
+    get:
+      tags: [Admin Documents]
+      summary: List quotations and invoices
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string } }
+        - { in: query, name: booking_id, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Invoice list with customer and balance summary }
+        '401': { description: Authentication required }
+  /api/v1/admin/invoices/{id}:
+    get:
+      tags: [Admin Documents]
+      summary: Read invoice, immutable lines and payment ledger
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Invoice detail, lines and payments }
+        '404': { description: Invoice not found }
+  /api/v1/admin/bookings/{id}/invoices:
+    post:
+      tags: [Admin Documents]
+      summary: Create a draft quotation or commercial invoice from a booking snapshot
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                document_type: { type: string, enum: [quotation, commercial_invoice], default: commercial_invoice }
+                due_date: { type: string, format: date }
+                notes: { type: string, maxLength: 1000 }
+      responses:
+        '201': { description: Draft document and immutable source line snapshots created }
+        '404': { description: Booking or customer not found }
+        '409': { description: Booking has no billable items }
+  /api/v1/admin/invoices/{id}/issue:
+    post:
+      tags: [Admin Documents]
+      summary: Issue a draft document with a sequential document number and immutable financial snapshot
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                issue_date: { type: string, format: date }
+                due_date: { type: string, format: date }
+      responses:
+        '200': { description: Issued document number and immutable totals }
+        '404': { description: Invoice not found }
+        '409': { description: Invoice is not draft or totals are invalid }
+  /api/v1/admin/invoices/{id}/payments:
+    post:
+      tags: [Admin Payments]
+      summary: Record a manually verified cash, bank transfer, or EDC payment
+      description: Manual payments are recorded as succeeded only after an administrator verifies receipt. Does not call a payment gateway.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [amount, payment_method]
+              properties:
+                amount: { type: string, minLength: 1, maxLength: 24 }
+                currency: { type: string, minLength: 3, maxLength: 3 }
+                payment_method: { type: string, enum: [cash, bank_transfer, edc, other] }
+                reference: { type: string, maxLength: 200 }
+                notes: { type: string, maxLength: 500 }
+                paid_at: { type: string, format: date-time }
+      responses:
+        '201': { description: Manual payment recorded and invoice balance updated }
+        '200': { description: Idempotent replay of an existing payment }
+        '409': { description: Overpayment, closed invoice, currency mismatch or idempotency conflict }
   /api/v1/admin/availability:
     get:
       tags: [Admin Fleet]
