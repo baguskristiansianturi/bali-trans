@@ -14,7 +14,7 @@ This file is the canonical index of reusable layouts and shared components. When
 6. **Record actual status.** “Implemented” is not the same as “visually approved” or “verified in the live deployment.”
 
 ## Canonical template inventory
-| Activity catalogue | `bali-activity/index.html` | `assets/css/pages/bali-activity.css`, `assets/js/pages/bali-activity.js`; shared `global-shell.js` header/footer | Implemented; awaiting visual approval and live mobile/desktop QA |
+| Activity catalogue | `bali-activity/index.html` | `assets/css/pages/bali-activity.css`, `assets/js/pages/bali-activity.js`; shared `global-shell.js` header/footer | Implemented; automated responsive browser tests pass at 360/390/1440px; awaiting physical Android visual approval |
 
 
 | Family | Canonical source | Shared assets | Current status |
