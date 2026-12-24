@@ -522,3 +522,13 @@ Status verifikasi:
 - Hasil aktual: Render menolak pembuatan service dengan HTTP 402, `Payment information is required to complete this request`. Penolakan terjadi sebelum service dibuat; tidak ada deploy, biaya, atau perubahan resource.
 - Status: workspace yang dipakai sudah sesuai keputusan terbaru. Hambatan saat ini adalah provisioning Render pada akun/workspace, bukan kebutuhan membuat workspace lain. Jangan mengklaim service sudah dibuat/live dan jangan meminta pengguna menambahkan kartu atau menyetujui paket berbayar.
 - Kebutuhan berikutnya setelah blokir teratasi: set secret `DATABASE_URL`, `ADMIN_USERNAME`, dan `ADMIN_PASSWORD` (minimal 14 karakter), lalu verifikasi deploy, `/healthz`, `/readyz`, login, dan CRUD.
+
+
+## 25 Desember 2026 — evaluasi alternatif Render
+
+- Render tetap terblokir saat pembuatan bali-trans-api dengan HTTP 402. Tidak ada resource dibuat.
+- Menelusuri alternatif yang dapat dikelola dari ChatGPT. Railway menyediakan integrasi resmi ChatGPT yang dapat membuat/launch aplikasi dan mengelola deployment; koneksi belum aktif pada akun ini dan diajukan untuk dihubungkan.
+- Dokumentasi resmi Railway Free: $0/bulan, tidak memerlukan kartu kredit, $5 usage credit per bulan, maksimal satu project dengan hingga tiga service; container sleep setelah 5–10 menit idle dan berhenti saat kredit habis. Free cocok untuk transisi/uji operasional terbatas, bukan jaminan uptime produksi.
+- Rencana: setelah Railway terhubung, deploy backend Go dari repository baguskristiansianturi/bali-trans, gunakan database Neon bali_trans yang sudah ada, dan jangan membuat resource berbayar. Uji cold start, health/readiness, login, CRUD, serta persistensi sebelum menyatakan berhasil.
+- Google Cloud Run tidak dipilih sebagai langkah pertama karena Google mensyaratkan Cloud Billing account untuk menggunakan Free Tier; berpotensi meminta pengaturan billing.
+- Status saat catatan dibuat: belum ada koneksi Railway yang dikonfirmasi, belum ada service/deployment Railway, dan tidak ada perubahan database.
