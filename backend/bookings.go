@@ -152,7 +152,7 @@ func (a *app) adminBooking(w http.ResponseWriter,r *http.Request) {
 func (a *app) changeBookingStatus(w http.ResponseWriter,r *http.Request) {
  var in struct{Status string `json:"status"`;Reason string `json:"reason"`}
  if !decodeJSON(w,r,&in,8<<10){return};in.Status=strings.TrimSpace(in.Status);in.Reason=strings.TrimSpace(in.Reason)
- if !validBookingStatus(in.Status)||len(in.Reason)>1000{writeError(w,400,"status atau alasan tidak valid");return}
+ if !validBookingStatus(in.Status)||len(in.Reason)>1000||(in.Status=="cancelled"&&in.Reason==""){writeError(w,400,"status tidak valid; alasan wajib diisi untuk pembatalan");return}
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi");return};defer tx.Rollback(r.Context())
  var previous string
  err=tx.QueryRow(r.Context(),"SELECT status FROM bookings WHERE id=$1 FOR UPDATE",r.PathValue("id")).Scan(&previous)
@@ -169,7 +169,7 @@ func mustLocation(name string)*time.Location{loc,err:=time.LoadLocation(name);if
 func mustJSON(v any)string{b,_:=json.Marshal(v);return string(b)}
 func readBooking(ctx context.Context,a *app,id string)(map[string]any,error){
  var x bookingRecord
- err:=a.db.QueryRow(ctx,`SELECT id::text,booking_code,status,COALESCE(customer_id::text,''),COALESCE(customer_name,''),COALESCE(customer_email,''),COALESCE(customer_phone,''),source_channel,currency::text,subtotal_amount::text,discount_amount::text,tax_amount::text,total_amount::text,created_at::text,updated_at::text FROM bookings WHERE id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
+ err:=a.db.QueryRow(ctx,`SELECT b.id::text,b.booking_code,b.status,COALESCE(b.customer_id::text,''),COALESCE(NULLIF(b.customer_name,''),c.full_name,''),COALESCE(NULLIF(b.customer_email,''),c.email,''),COALESCE(NULLIF(b.customer_phone,''),c.phone,''),b.source_channel,b.currency::text,b.subtotal_amount::text,b.discount_amount::text,b.tax_amount::text,b.total_amount::text,b.created_at::text,b.updated_at::text FROM bookings b LEFT JOIN customers c ON c.id=b.customer_id WHERE b.id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
  if err!=nil{return nil,err}
  rows,err:=a.db.Query(ctx,`SELECT bi.id::text,p.id::text,p.name,COALESCE(bi.price_snapshot->>'rate_id',''),COALESCE(bi.price_snapshot->>'rate_label',''),COALESCE(bi.price_snapshot->>'rate_unit',''),bi.starts_at::text,bi.ends_at::text,bi.passenger_count,bi.quantity::text,bi.unit_price::text,bi.line_total::text,bi.currency::text FROM booking_items bi JOIN catalog_products p ON p.id=bi.product_id WHERE bi.booking_id=$1 ORDER BY bi.created_at,bi.id`,id)
  if err!=nil{return nil,err};defer rows.Close();items:=[]bookingItemRecord{}
@@ -179,6 +179,6 @@ func readBooking(ctx context.Context,a *app,id string)(map[string]any,error){
 }
 func readBookingTx(ctx context.Context,tx pgx.Tx,id string)(map[string]any,error){
  var x bookingRecord
- err:=tx.QueryRow(ctx,`SELECT id::text,booking_code,status,COALESCE(customer_id::text,''),COALESCE(customer_name,''),COALESCE(customer_email,''),COALESCE(customer_phone,''),source_channel,currency::text,subtotal_amount::text,discount_amount::text,tax_amount::text,total_amount::text,created_at::text,updated_at::text FROM bookings WHERE id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
+ err:=tx.QueryRow(ctx,`SELECT b.id::text,b.booking_code,b.status,COALESCE(b.customer_id::text,''),COALESCE(NULLIF(b.customer_name,''),c.full_name,''),COALESCE(NULLIF(b.customer_email,''),c.email,''),COALESCE(NULLIF(b.customer_phone,''),c.phone,''),b.source_channel,b.currency::text,b.subtotal_amount::text,b.discount_amount::text,b.tax_amount::text,b.total_amount::text,b.created_at::text,b.updated_at::text FROM bookings b LEFT JOIN customers c ON c.id=b.customer_id WHERE b.id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
  if err!=nil{return nil,err};return map[string]any{"booking":x,"items":[]any{}},nil
 }
