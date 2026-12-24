@@ -447,3 +447,15 @@ Status verifikasi:
 - Cache-bust stylesheet pada `bali-activity/index.html` agar perangkat tidak memakai CSS lama.
 - Commit CSS `cadc02dd2ee9137a3dab9db4d869d673ec323f47`; commit cache-bust `c9c29759a19ad990d7106fb75efc193ceeacd942`.
 - Validasi akhir wajib: source structure + browser smoke 320/360/390/768/1440px, cek horizontal overflow hero/search/shortcut, lalu tunggu GitHub Pages deployment sukses dan verifikasi URL publik.
+
+
+## 24 Desember 2026 — keputusan fase backend gratis sebelum hosting produksi
+
+- Mas Bagus menyetujui pendekatan sementara agar backend Go dapat dijalankan dan CMS bisa mulai dioperasikan sebelum pembelian hosting: Render Free untuk menjalankan backend Go, serta layanan PostgreSQL eksternal gratis untuk database.
+- Penyedia PostgreSQL transisi belum dikunci. Syarat wajib: dapat dikelola langsung melalui konektor yang tersedia dalam sesi kerja (bukan meminta Mas Bagus mengoperasikan console/terminal), kompatibel dengan PostgreSQL standar dan backend Go, kuota/masa retensi/pause policy transparan, serta tersedia cara backup, ekspor, dan restore.
+- Hosting produksi tetap ditargetkan pada Hostinger VPS setelah dana tersedia. Mas Bagus berharap dapat membeli hosting sekitar satu bulan ke depan; ini perkiraan, bukan tenggat pasti. Tidak ada resource berbayar yang boleh dibuat sebelum persetujuan biaya eksplisit.
+- Rencana cutover: gunakan schema dan migration PostgreSQL yang sama; backup/dump database transisi, restore ke PostgreSQL di VPS, deploy binary/container Go, verifikasi health/readiness, login, CRUD, media/storage, backup/restore, lalu cutover setelah disetujui. Hindari ketergantungan vendor agar perpindahan tidak memerlukan penulisan ulang aplikasi atau desain frontend.
+- Batas data: selama memakai layanan gratis, gunakan data uji dan konten non-kritis saja sampai retensi, backup, dan pemulihan terbukti. Jangan menyimpan transaksi/pelanggan produksi sebagai satu-satunya salinan di layanan gratis.
+- Prinsip CMS tetap: data artikel, aktivitas/pengalaman, paket tour, transportasi, dan produk lain dikelola melalui backend; setiap tipe konten memakai master template yang terpisah dari data. Menambah konten tidak boleh memerlukan pembuatan halaman atau CSS baru; perubahan template terpusat berlaku konsisten untuk semua konten sejenis.
+- Dokumen yang diperbarui: `README.md`, `CHECKLIST.md`, dan `PROGRESS-LOG.md`.
+- Status saat pencatatan: keputusan dan backlog sudah didokumentasikan; belum ada layanan Render atau database transisi yang dibuat/deploy. Jangan menyebut backend live sebelum provision, test, dan verifikasi nyata selesai.
