@@ -88,3 +88,20 @@ Standar saat CMS/media library dibuat:
 ## Status
 
 Metadata teknis dan BreadcrumbList telah ditambahkan ke `bedugul-tour.html`. Audit alt dan struktur heading awal telah dilakukan dari source. Audit visual foto, filename lokal, validasi live structured data, dan pengujian visual belum selesai. Jangan tandai SEO Bedugul final sebelum seluruh item lanjutan selesai.
+
+
+## 7. Koreksi ruang lingkup: dukungan gambar dinamis dari CMS
+
+Penegasan Mas Bagus pada 24 Desember 2026: fokus audit gambar bukan memeriksa atau mengkurasi foto produk yang saat ini memakai URL eksternal. Fokusnya adalah memastikan kerangka sistem mendukung gambar yang kelak diunggah melalui dashboard admin, diproses backend Go, dan digunakan oleh template frontend.
+
+Karena itu, pemeriksaan visual foto Unsplash dan pencocokan alt terhadap foto bukan prasyarat untuk membangun dukungan upload. Alt text tetap menjadi metadata yang diisi/dikelola admin dan divalidasi backend. Kualitas/kurasi foto yang tampil sekarang merupakan pekerjaan konten terpisah.
+
+Kontrak teknis lengkap berada di `MEDIA-LIBRARY-CONTRACT.md`, meliputi:
+- model media dengan ID stabil dan relasi dari konten tour/artikel;
+- upload aman, validasi MIME/signature/dimensi, penghapusan EXIF GPS;
+- MediaStorage adapter untuk penyimpanan development dan produksi;
+- varian responsif, WebP/AVIF/fallback, dimensi intrinsik;
+- media picker dashboard dan manifest/renderer frontend;
+- privasi draft, audit trail, archive/reference checks, backup dan migrasi.
+
+Tidak ada integrasi API, perubahan markup gambar, CSS, foto, atau desain visual pada tahap ini. Kontrak telah didokumentasikan; implementasi dan pengujian tetap belum selesai dan tercatat di checklist CMS.
