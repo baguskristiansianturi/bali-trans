@@ -1,6 +1,6 @@
 # Bali Trans Go API
 
-Backend utama CMS Bali Trans. Data paket disimpan di PostgreSQL; tidak menggunakan localStorage sebagai sumber data operasional.
+Backend utama CMS Bali Trans. Data operasional dirancang tersimpan di PostgreSQL; tidak menggunakan localStorage sebagai sumber data operasional. Schema commerce/fleet tersedia sebagai fondasi database, tetapi endpoint CRUD dan availability untuk modul tersebut belum diimplementasikan.
 
 ## Menjalankan stack pengembangan
 
@@ -27,7 +27,26 @@ Mutasi admin membutuhkan cookie sesi dan header `X-CSRF-Token` yang nilainya sam
 
 ## Data Bedugul awal
 
-Data fixture Bedugul saat ini berada pada browser lokal. Setelah dashboard terhubung, gunakan fungsi import/migrasi terkontrol untuk memindahkan backup JSON yang diekspor ke database. Jangan otomatis menganggap harga fixture sebagai harga komersial final. Migrasi data harus dilakukan sekali dan diverifikasi agar tidak menggandakan paket.
+Backend memiliki seed Bedugul berstatus draft yang idempotent. Ini terpisah dari Admin Workspace legacy GitHub Pages yang menyimpan data preview pada localStorage. Jangan otomatis menganggap harga seed sebagai harga komersial final. Sinkronisasi record `tour_packages` ke `catalog_products` masih menjadi pekerjaan berikutnya sebelum paket bisa digunakan oleh homepage offers dan pricing engine.
+
+
+## Domain katalog, armada, ketersediaan, harga, dan penawaran
+
+Migration `002_commerce_fleet_availability.sql` menyediakan fondasi tabel untuk:
+- master model kendaraan dan unit armada fisik;
+- katalog produk lintas layanan (rental, transfer, Private Tour, One Day Tour, Multi-Day Tour);
+- kompatibilitas produk dengan model kendaraan;
+- blok perawatan/pemakaian dan alokasi kendaraan per booking;
+- booking dan item layanan;
+- rate harga dengan satuan per kendaraan/orang/hari/trip/paket;
+- promo harga beserta target produk/rate;
+- penempatan penawaran homepage yang dapat aktif tanpa diskon.
+
+Migration runner memakai `schema_migrations`, urutan file SQL, transaksi, dan advisory lock. PostgreSQL integration CI run `51565602890` berhasil menguji migration, idempotence, relasi katalog/harga/promo/homepage, dan pencegahan double allocation pada satu unit.
+
+**Belum tersedia sebagai API:** CRUD master armada, katalog produk bersama, kalender availability, booking/allocation, kalkulasi harga/promo, serta homepage offers. Schema database yang sudah ada bukan berarti fitur dashboard atau frontend sudah berfungsi.
+
+Rancangan domain lengkap berada di `hasil-sharing/cms-bali-trans/COMMERCE-INVENTORY-ARCHITECTURE.md`; daftar model kendaraan dan status validasinya berada di `MASTER/01-DATA/FLEET-MASTER.md`.
 
 ## Backup
 
