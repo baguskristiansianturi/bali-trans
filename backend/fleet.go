@@ -21,6 +21,7 @@ type fleetUnitInput struct {
  VehicleModelID string `json:"vehicle_model_id"`
  UnitCode string `json:"unit_code"`
  LicensePlate string `json:"license_plate"`
+ ModelYear *int `json:"model_year"`
  OwnershipType string `json:"ownership_type"`
  OperationalStatus string `json:"operational_status"`
  InternalNotes string `json:"internal_notes"`
@@ -50,20 +51,20 @@ func (a *app) createFleetModel(w http.ResponseWriter,r *http.Request){
 }
 func (a *app) adminFleetUnits(w http.ResponseWriter,r *http.Request){
  status:=strings.TrimSpace(r.URL.Query().Get("status"));if status!=""&&!validFleetUnitStatus(status){writeError(w,400,"status unit kendaraan tidak valid");return}
- rows,err:=a.db.Query(r.Context(),`SELECT u.id::text,u.vehicle_model_id::text,u.unit_code,COALESCE(u.license_plate,''),u.ownership_type,u.operational_status,COALESCE(u.internal_notes,''),m.make,m.model,COALESCE(m.variant,'') FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id WHERE ($1='' OR u.operational_status=$1) ORDER BY u.unit_code,u.id`,status)
+ rows,err:=a.db.Query(r.Context(),`SELECT u.id::text,u.vehicle_model_id::text,u.unit_code,COALESCE(u.license_plate,''),u.model_year,u.ownership_type,u.operational_status,COALESCE(u.internal_notes,''),m.make,m.model,COALESCE(m.variant,'') FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id WHERE ($1='' OR u.operational_status=$1) ORDER BY u.unit_code,u.id`,status)
  if err!=nil{writeError(w,500,"gagal membaca unit armada");return};defer rows.Close();items:=[]map[string]any{}
- for rows.Next(){var id,modelID,code,plate,owner,st,notes,make,model,variant string;if err:=rows.Scan(&id,&modelID,&code,&plate,&owner,&st,&notes,&make,&model,&variant);err!=nil{writeError(w,500,"gagal membaca unit armada");return};items=append(items,map[string]any{"id":id,"vehicle_model_id":modelID,"unit_code":code,"license_plate":plate,"ownership_type":owner,"operational_status":st,"internal_notes":notes,"make":make,"model":model,"variant":variant})}
+ for rows.Next(){var id,modelID,code,plate,owner,st,notes,make,model,variant string;var year *int;if err:=rows.Scan(&id,&modelID,&code,&plate,&year,&owner,&st,&notes,&make,&model,&variant);err!=nil{writeError(w,500,"gagal membaca unit armada");return};items=append(items,map[string]any{"id":id,"vehicle_model_id":modelID,"unit_code":code,"license_plate":plate,"model_year":year,"ownership_type":owner,"operational_status":st,"internal_notes":notes,"make":make,"model":model,"variant":variant})}
  if rows.Err()!=nil{writeError(w,500,"gagal membaca unit armada");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
 }
 func (a *app) createFleetUnit(w http.ResponseWriter,r *http.Request){
  var in fleetUnitInput;if !decodeJSON(w,r,&in,16<<10){return};in.VehicleModelID=strings.TrimSpace(in.VehicleModelID);in.UnitCode=strings.TrimSpace(in.UnitCode);in.LicensePlate=strings.ToUpper(strings.TrimSpace(in.LicensePlate));in.OwnershipType=strings.TrimSpace(in.OwnershipType);in.OperationalStatus=strings.TrimSpace(in.OperationalStatus);in.InternalNotes=strings.TrimSpace(in.InternalNotes);if in.OperationalStatus==""{in.OperationalStatus="active"}
- if len(in.VehicleModelID)!=36||in.UnitCode==""||len(in.UnitCode)>80||len(in.LicensePlate)>20||len(in.InternalNotes)>2000||!(in.OwnershipType=="owned"||in.OwnershipType=="partner"||in.OwnershipType=="on_demand")||!validFleetUnitStatus(in.OperationalStatus){writeError(w,400,"data unit kendaraan tidak valid");return}
+ if len(in.VehicleModelID)!=36||in.UnitCode==""||len(in.UnitCode)>80||len(in.LicensePlate)>20||(in.ModelYear!=nil&&(*in.ModelYear<1950||*in.ModelYear>2100))||len(in.InternalNotes)>2000||!(in.OwnershipType=="owned"||in.OwnershipType=="partner"||in.OwnershipType=="on_demand")||!validFleetUnitStatus(in.OperationalStatus){writeError(w,400,"data unit kendaraan tidak valid");return}
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi");return};defer tx.Rollback(r.Context())
- var id string;err=tx.QueryRow(r.Context(),`INSERT INTO fleet_units(vehicle_model_id,unit_code,license_plate,ownership_type,operational_status,internal_notes) SELECT id,$2,NULLIF($3,''),$4,$5,NULLIF($6,'') FROM fleet_vehicle_models WHERE id=$1 AND status='active' RETURNING id::text`,in.VehicleModelID,in.UnitCode,in.LicensePlate,in.OwnershipType,in.OperationalStatus,in.InternalNotes).Scan(&id)
+ var id string;err=tx.QueryRow(r.Context(),`INSERT INTO fleet_units(vehicle_model_id,unit_code,license_plate,model_year,ownership_type,operational_status,internal_notes) SELECT id,$2,NULLIF($3,''),$4,$5,$6,NULLIF($7,'') FROM fleet_vehicle_models WHERE id=$1 AND status='active' RETURNING id::text`,in.VehicleModelID,in.UnitCode,in.LicensePlate,in.ModelYear,in.OwnershipType,in.OperationalStatus,in.InternalNotes).Scan(&id)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,409,"master model kendaraan belum aktif atau tidak ditemukan");return};if err!=nil{writeError(w,409,"unit gagal disimpan; kode unit atau nomor polisi mungkin sudah digunakan");return}
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","fleet_unit",id);err!=nil{writeError(w,500,"gagal mencatat audit unit armada");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan unit armada");return}
- writeJSON(w,201,map[string]any{"id":id,"vehicle_model_id":in.VehicleModelID,"unit_code":in.UnitCode,"license_plate":in.LicensePlate,"ownership_type":in.OwnershipType,"operational_status":in.OperationalStatus})
+ writeJSON(w,201,map[string]any{"id":id,"vehicle_model_id":in.VehicleModelID,"unit_code":in.UnitCode,"license_plate":in.LicensePlate,"model_year":in.ModelYear,"ownership_type":in.OwnershipType,"operational_status":in.OperationalStatus})
 }
 func (a *app) updateFleetUnitStatus(w http.ResponseWriter,r *http.Request){
  var in struct{Status string `json:"status"`};if !decodeJSON(w,r,&in,4<<10){return};in.Status=strings.TrimSpace(in.Status);if !validFleetUnitStatus(in.Status){writeError(w,400,"status unit tidak valid");return}
