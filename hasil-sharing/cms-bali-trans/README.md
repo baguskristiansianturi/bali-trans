@@ -227,3 +227,15 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Source structure/browser run `51636809979` gagal pada tes responsif Bali Activity viewport 320px; shared shell/footer dan Admin Workspace edit/persistence lulus sebelum step tersebut. Ini tidak membuktikan alur publikasi UI.
 - Deployment Railway `269095c3-3962-4cb6-91e0-ebca30282ffb` SUCCESS, satu replica online. Verifier browser `87693a2f-7d4f-407f-bda9-8e2809234583` PASS untuk layar login CMS (`/admin/`, form login dan field username/password terlihat); verifier HTTP `0a884799-1308-4f33-8a23-0e98c412d1f2` PASS untuk `GET /api/v1/packages` → 200. Verifier HTTP `270056a9-63d3-454c-a83b-7cf69c581ce0` juga PASS: `/admin/api-admin.js` → 200 dan aset server memuat aksi Publikasikan/Tarik Publikasi. Ini membuktikan aset terbaru disajikan server, bukan alur klik dengan sesi admin.
 - Belum selesai: browser end-to-end publish/unpublish pada Railway, publikasi produk One Day Tour dari admin sampai halaman publik, kalkulasi promo backend, checkout/order, Media Library, dan backup/restore. Perubahan ini adalah satu langkah pada vertical slice, bukan penyelesaian seluruh CMS.
+
+
+## Blueprint Dashboard Operasional & Keuangan — 25 Desember 2026
+
+- Dokumen induk analisis: `ADMIN-OPERATING-SYSTEM-ARCHITECTURE.md`.
+- Dashboard diposisikan sebagai pusat kendali perusahaan: CRM/follow-up, booking lintas channel, katalog/CMS, harga/promo, armada, invoice, payment gateway, finance double-entry, expenses/vendor, reconciliation, notification/email/WhatsApp, reporting, security dan audit.
+- Prinsip pengaman: least privilege, role-based scope, maker-checker, immutable financial history, approval thresholds, backend-authoritative pricing/payment, and break-glass owner access.
+- Midtrans diposisikan sebagai payment provider, bukan buku besar. Sistem internal tetap menjadi sumber kebenaran order, invoice, payment ledger, accounting journal, cash flow, dan reconciliation.
+- Midtrans Snap direkomendasikan untuk hosted website checkout; Payment Link/Invoicing API dievaluasi untuk penjualan melalui WhatsApp/Instagram/telepon. Fitur dan eligibility harus diverifikasi pada akun merchant produksi. Webhook signature/status inquiry/idempotency wajib sebelum live payment.
+- Email transaksional dan WhatsApp Business Platform/BSP resmi dibangun melalui event queue, template, consent, delivery logs, retries dan opt-out; fase awal manual-send template, bukan blast otomatis.
+- Dokumen ini blueprint, bukan bukti modul telah dibangun. Implementasi dilakukan bertahap: governance/security → One Day Tour vertical slice → invoice/payment → finance → CRM/messaging → fleet/other products → production readiness.
+- Railway/Neon Free tetap uji/non-kritis; jangan simpan data transaksi/pelanggan penting sampai backup off-server, restore drill, dan production hosting tersedia.
