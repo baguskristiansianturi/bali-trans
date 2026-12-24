@@ -20,6 +20,7 @@ tags:
   - name: Admin Customers
   - name: Admin Bookings
   - name: Admin Fleet
+  - name: Admin Pricing
   - name: Admin Catalogue
 paths:
   /healthz:
@@ -212,6 +213,1523 @@ paths:
         '401': { description: Authentication required }
         '403': { description: Invalid CSRF token }
         '404': { description: Customer not found }
+  /api/v1/admin/pricing/quote:
+    post:
+      tags: [Admin Pricing]
+      summary: Calculate a server-authoritative price breakdown
+      description: Uses published product and active dated rate. Supports one eligible promotion code at a time; quote does not consume promotion quota.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [product_id, rate_id, starts_at, ends_at, passenger_count]
+              properties:
+                product_id: { type: string, format: uuid }
+                rate_id: { type: string, format: uuid }
+                starts_at: { type: string, format: date-time }
+                ends_at: { type: string, format: date-time }
+                passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+                service_timezone: { type: string, default: Asia/Makassar }
+                promotion_code: { type: string, maxLength: 40 }
+      responses:
+        '200': { description: Unit price, quantity, subtotal, discount, total and promotion snapshot }
+        '400': { description: Invalid date, rate or quantity }
+        '401': { description: Authentication required }
+        '409': { description: Product/rate or promotion is not eligible }
+  /api/v1/admin/promotions:
+    get:
+      tags: [Admin Pricing]
+      summary: List promotion campaigns
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [draft, scheduled, active, paused, ended, archived] } }
+      responses:
+        '200': { description: Promotion campaign list with usage counts }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Pricing]
+      summary: Create a promotion campaign with explicit product/rate targets
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, code, discount_type, discount_value, currency, starts_at, ends_at, targets]
+              properties:
+                name: { type: string, minLength: 3, maxLength: 160 }
+                code: { type: string, pattern: '^[A-Z0-9_-]{3,40}    get:
+      tags: [Admin Fleet]
+      summary: List vehicle model master records
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [draft, active, archived] } }
+      responses:
+        '200': { description: Vehicle model master list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Create a vehicle model without inventing a physical unit
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [make, model]
+              properties:
+                make: { type: string, maxLength: 100 }
+                model: { type: string, maxLength: 120 }
+                variant: { type: string, maxLength: 120 }
+                model_year: { type: integer, minimum: 1950, maximum: 2100 }
+                passenger_capacity: { type: integer, minimum: 1, maximum: 100 }
+                seat_count: { type: integer, minimum: 1, maximum: 120 }
+                status: { type: string, enum: [draft, active, archived], default: draft }
+      responses:
+        '201': { description: Vehicle model created and audited }
+        '400': { description: Invalid model data }
+        '401': { description: Authentication required }
+  /api/v1/admin/fleet/units:
+    get:
+      tags: [Admin Fleet]
+      summary: List physical fleet units and private registration plate values
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [active, maintenance, inactive, retired] } }
+      responses:
+        '200': { description: Physical fleet unit list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Register an actual physical vehicle unit
+      description: License plate is optional and remains blank until staff enters a verified real registration.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicle_model_id, unit_code, ownership_type]
+              properties:
+                vehicle_model_id: { type: string, format: uuid }
+                unit_code: { type: string, maxLength: 80 }
+                license_plate: { type: string, maxLength: 20 }
+                ownership_type: { type: string, enum: [owned, partner, on_demand] }
+                operational_status: { type: string, enum: [active, maintenance, inactive, retired], default: active }
+                internal_notes: { type: string, maxLength: 2000 }
+      responses:
+        '201': { description: Physical unit created and audited }
+        '400': { description: Invalid unit data }
+        '409': { description: Model inactive or unit identity conflict }
+  /api/v1/admin/fleet/units/{id}/status:
+    post:
+      tags: [Admin Fleet]
+      summary: Update physical vehicle operational status
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [active, maintenance, inactive, retired] }
+      responses:
+        '200': { description: Status updated with audit event }
+        '404': { description: Fleet unit not found }
+  /api/v1/admin/bookings:
+    get:
+      tags: [Admin Bookings]
+      summary: List reservations with status and customer filters
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [inquiry, pending_confirmation, pending_payment, confirmed, cancelled, completed] } }
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated reservation ledger }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Bookings]
+      summary: Create an inquiry using an active published product rate
+      description: Server calculates the price; repeated Idempotency-Key requests replay the same booking and payload mismatches return 409. Inquiry does not allocate fleet.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [source_channel, item]
+              properties:
+                customer_id: { type: string, format: uuid }
+                customer_name: { type: string, maxLength: 200 }
+                customer_email: { type: string, maxLength: 254 }
+                customer_phone: { type: string, maxLength: 40 }
+                source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, admin, other] }
+                external_reference: { type: string, maxLength: 160 }
+                customer_notes: { type: string, maxLength: 4000 }
+                service_timezone: { type: string, default: Asia/Makassar }
+                item:
+                  type: object
+                  additionalProperties: false
+                  required: [product_id, rate_id, starts_at, ends_at, passenger_count]
+                  properties:
+                    product_id: { type: string, format: uuid }
+                    rate_id: { type: string, format: uuid }
+                    starts_at: { type: string, format: date-time }
+                    ends_at: { type: string, format: date-time }
+                    passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+      responses:
+        '201': { description: Inquiry created and audit/status history committed }
+        '200': { description: Idempotent replay of the original booking }
+        '400': { description: Invalid booking data }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '409': { description: Rate unavailable or idempotency payload mismatch }
+  /api/v1/admin/bookings/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Admin Bookings]
+      summary: Read reservation details and immutable price snapshot
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Booking and item snapshots }
+        '404': { description: Booking not found }
+  /api/v1/admin/bookings/{id}/status:
+    post:
+      tags: [Admin Bookings]
+      summary: Apply an allowed reservation lifecycle transition
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [pending_confirmation, pending_payment, confirmed, cancelled, completed] }
+                reason: { type: string, maxLength: 1000 }
+      responses:
+        '200': { description: Status changed with transactional history and audit }
+        '400': { description: Invalid status }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '404': { description: Booking not found }
+        '409': { description: Illegal lifecycle transition }
+  /api/v1/admin/leads:
+    get:
+      tags: [Admin Customers]
+      summary: List and filter CRM leads
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: stage, schema: { type: string, enum: [new, contacted, qualified, quotation_sent, negotiating, won, lost] } }
+        - { in: query, name: source_channel, schema: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, other] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated CRM lead list }
+        '400': { description: Invalid filters }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Customers]
+      summary: Create a CRM lead with audit event
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '201': { description: Lead created }
+        '400': { description: Invalid lead data }
+  /api/v1/admin/leads/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Customers]
+      summary: Read a CRM lead
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: CRM lead detail }
+        '404': { description: Lead not found }
+    put:
+      tags: [Admin Customers]
+      summary: Update CRM lead and stage
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '200': { description: Updated CRM lead }
+        '400': { description: Invalid lead data }
+        '404': { description: Lead not found }
+
+  /api/v1/admin/packages:
+    get:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Admin package collection }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Package created as draft }
+        '400': { description: Invalid package data }
+        '401': { description: Authentication required }
+  /api/v1/packages:
+    get:
+      tags: [Public Catalogue]
+      summary: List published packages only
+      responses:
+        '200': { description: Published package collection }
+  /api/v1/packages/{slug}:
+    get:
+      tags: [Public Catalogue]
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Published package detail }
+        '404': { description: Published package not found }
+
+  /api/v1/admin/catalog/products:
+    get:
+      tags: [Admin Catalogue]
+      summary: List and filter canonical catalogue products
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: type, schema: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] } }
+        - { in: query, name: status, schema: { type: string, enum: [draft, review, published, archived] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated catalogue products }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Catalogue]
+      summary: Create a draft catalogue product with itinerary, FAQs and SEO
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '201': { description: Draft product created with normalized editorial records }
+        '400': { description: Invalid product or editorial data }
+        '409': { description: Slug already exists }
+  /api/v1/admin/catalog/products/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Catalogue]
+      summary: Read canonical product, rates, itinerary, FAQs and SEO
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Complete canonical product detail }
+        '404': { description: Product not found }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update draft product and replace editorial children atomically
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '200': { description: Updated product detail }
+        '400': { description: Invalid product data }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can be edited }
+  /api/v1/admin/catalog/products/{id}/rates:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Admin Catalogue]
+      summary: Add a draft exact-decimal price rate
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '201': { description: Draft rate created }
+        '400': { description: Invalid amount, currency, unit or validity date }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can receive new rates }
+  /api/v1/admin/catalog/products/{id}/rates/{rate_id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      - { in: path, name: rate_id, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update a draft rate; active rates cannot be overwritten
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '200': { description: Updated draft rate }
+        '409': { description: Rate is missing or no longer draft }
+    delete:
+      tags: [Admin Catalogue]
+      summary: Archive a draft rate without deleting financial history
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '204': { description: Draft rate archived }
+        '409': { description: Only draft rates can be archived }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: bt_admin_session
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+  schemas:
+    LeadInput:
+      type: object
+      additionalProperties: false
+      required: [source_channel, subject]
+      properties:
+        customer_id: { type: string, format: uuid }
+        source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, other] }
+        external_reference: { type: string, maxLength: 160 }
+        stage: { type: string, enum: [new, contacted, qualified, quotation_sent, negotiating, won, lost], default: new }
+        subject: { type: string, minLength: 1, maxLength: 240 }
+        requested_service: { type: string, maxLength: 160 }
+        requested_start_at: { type: string, format: date-time }
+        requested_end_at: { type: string, format: date-time }
+        passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+        estimated_value: { type: string, pattern: '^[0-9]+([.][0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        lost_reason: { type: string, maxLength: 1000 }
+        owner_admin_id: { type: string, format: uuid }
+    CustomerInput:
+      type: object
+      additionalProperties: false
+      required: [full_name]
+      anyOf:
+        - required: [email]
+        - required: [phone]
+      properties:
+        full_name: { type: string, minLength: 1, maxLength: 200 }
+        email: { type: string, format: email, maxLength: 254 }
+        phone: { type: string, maxLength: 40 }
+        country_code: { type: string, pattern: '^[A-Z]{2}$' }
+        preferred_language: { type: string, maxLength: 12, default: id }
+        notes: { type: string, maxLength: 5000 }
+    Customer:
+      allOf:
+        - $ref: '#/components/schemas/CustomerInput'
+        - type: object
+          required: [id, status, created_at, updated_at]
+          properties:
+            id: { type: string, format: uuid }
+            status: { type: string, enum: [active, inactive, merged] }
+            created_at: { type: string, format: date-time }
+            updated_at: { type: string, format: date-time }
+
+    CatalogProductInput:
+      type: object
+      additionalProperties: false
+      required: [product_type, slug, name]
+      properties:
+        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] }
+        slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        summary: { type: string, maxLength: 500 }
+        content: { type: object, additionalProperties: true }
+        fleet_vehicle_model_id: { type: string, format: uuid }
+        itinerary_days:
+          type: array
+          maxItems: 60
+          items:
+            type: object
+            required: [day_number, title]
+            properties:
+              day_number: { type: integer, minimum: 1, maximum: 60 }
+              title: { type: string }
+              description: { type: string }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [title]
+                  properties:
+                    title: { type: string }
+                    description: { type: string }
+                    start_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    end_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    location_name: { type: string }
+        faqs:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            required: [question, answer]
+            properties:
+              question: { type: string, maxLength: 500 }
+              answer: { type: string, maxLength: 5000 }
+        seo:
+          type: object
+          properties:
+            meta_title: { type: string, maxLength: 200 }
+            meta_description: { type: string, maxLength: 500 }
+            canonical_url: { type: string, maxLength: 1000 }
+            robots_directive: { type: string, enum: ["noindex,nofollow"] }
+            structured_data: { type: object }
+    CatalogRateInput:
+      type: object
+      additionalProperties: false
+      required: [label, amount, rate_unit]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+        amount: { type: string, pattern: '^[0-9]+(\\.[0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        rate_unit: { type: string, enum: [per_vehicle, per_person, per_day, per_trip, per_package] }
+        valid_from: { type: string, format: date }
+        valid_until: { type: string, format: date }
+ }
+                discount_type: { type: string, enum: [percentage, fixed_amount, override_price] }
+                discount_value: { type: string, pattern: '^[0-9]+(\.[0-9]{1,2})?    get:
+      tags: [Admin Fleet]
+      summary: List vehicle model master records
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [draft, active, archived] } }
+      responses:
+        '200': { description: Vehicle model master list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Create a vehicle model without inventing a physical unit
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [make, model]
+              properties:
+                make: { type: string, maxLength: 100 }
+                model: { type: string, maxLength: 120 }
+                variant: { type: string, maxLength: 120 }
+                model_year: { type: integer, minimum: 1950, maximum: 2100 }
+                passenger_capacity: { type: integer, minimum: 1, maximum: 100 }
+                seat_count: { type: integer, minimum: 1, maximum: 120 }
+                status: { type: string, enum: [draft, active, archived], default: draft }
+      responses:
+        '201': { description: Vehicle model created and audited }
+        '400': { description: Invalid model data }
+        '401': { description: Authentication required }
+  /api/v1/admin/fleet/units:
+    get:
+      tags: [Admin Fleet]
+      summary: List physical fleet units and private registration plate values
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [active, maintenance, inactive, retired] } }
+      responses:
+        '200': { description: Physical fleet unit list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Register an actual physical vehicle unit
+      description: License plate is optional and remains blank until staff enters a verified real registration.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicle_model_id, unit_code, ownership_type]
+              properties:
+                vehicle_model_id: { type: string, format: uuid }
+                unit_code: { type: string, maxLength: 80 }
+                license_plate: { type: string, maxLength: 20 }
+                ownership_type: { type: string, enum: [owned, partner, on_demand] }
+                operational_status: { type: string, enum: [active, maintenance, inactive, retired], default: active }
+                internal_notes: { type: string, maxLength: 2000 }
+      responses:
+        '201': { description: Physical unit created and audited }
+        '400': { description: Invalid unit data }
+        '409': { description: Model inactive or unit identity conflict }
+  /api/v1/admin/fleet/units/{id}/status:
+    post:
+      tags: [Admin Fleet]
+      summary: Update physical vehicle operational status
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [active, maintenance, inactive, retired] }
+      responses:
+        '200': { description: Status updated with audit event }
+        '404': { description: Fleet unit not found }
+  /api/v1/admin/bookings:
+    get:
+      tags: [Admin Bookings]
+      summary: List reservations with status and customer filters
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [inquiry, pending_confirmation, pending_payment, confirmed, cancelled, completed] } }
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated reservation ledger }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Bookings]
+      summary: Create an inquiry using an active published product rate
+      description: Server calculates the price; repeated Idempotency-Key requests replay the same booking and payload mismatches return 409. Inquiry does not allocate fleet.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [source_channel, item]
+              properties:
+                customer_id: { type: string, format: uuid }
+                customer_name: { type: string, maxLength: 200 }
+                customer_email: { type: string, maxLength: 254 }
+                customer_phone: { type: string, maxLength: 40 }
+                source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, admin, other] }
+                external_reference: { type: string, maxLength: 160 }
+                customer_notes: { type: string, maxLength: 4000 }
+                service_timezone: { type: string, default: Asia/Makassar }
+                item:
+                  type: object
+                  additionalProperties: false
+                  required: [product_id, rate_id, starts_at, ends_at, passenger_count]
+                  properties:
+                    product_id: { type: string, format: uuid }
+                    rate_id: { type: string, format: uuid }
+                    starts_at: { type: string, format: date-time }
+                    ends_at: { type: string, format: date-time }
+                    passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+      responses:
+        '201': { description: Inquiry created and audit/status history committed }
+        '200': { description: Idempotent replay of the original booking }
+        '400': { description: Invalid booking data }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '409': { description: Rate unavailable or idempotency payload mismatch }
+  /api/v1/admin/bookings/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Admin Bookings]
+      summary: Read reservation details and immutable price snapshot
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Booking and item snapshots }
+        '404': { description: Booking not found }
+  /api/v1/admin/bookings/{id}/status:
+    post:
+      tags: [Admin Bookings]
+      summary: Apply an allowed reservation lifecycle transition
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [pending_confirmation, pending_payment, confirmed, cancelled, completed] }
+                reason: { type: string, maxLength: 1000 }
+      responses:
+        '200': { description: Status changed with transactional history and audit }
+        '400': { description: Invalid status }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '404': { description: Booking not found }
+        '409': { description: Illegal lifecycle transition }
+  /api/v1/admin/leads:
+    get:
+      tags: [Admin Customers]
+      summary: List and filter CRM leads
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: stage, schema: { type: string, enum: [new, contacted, qualified, quotation_sent, negotiating, won, lost] } }
+        - { in: query, name: source_channel, schema: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, other] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated CRM lead list }
+        '400': { description: Invalid filters }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Customers]
+      summary: Create a CRM lead with audit event
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '201': { description: Lead created }
+        '400': { description: Invalid lead data }
+  /api/v1/admin/leads/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Customers]
+      summary: Read a CRM lead
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: CRM lead detail }
+        '404': { description: Lead not found }
+    put:
+      tags: [Admin Customers]
+      summary: Update CRM lead and stage
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '200': { description: Updated CRM lead }
+        '400': { description: Invalid lead data }
+        '404': { description: Lead not found }
+
+  /api/v1/admin/packages:
+    get:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Admin package collection }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Package created as draft }
+        '400': { description: Invalid package data }
+        '401': { description: Authentication required }
+  /api/v1/packages:
+    get:
+      tags: [Public Catalogue]
+      summary: List published packages only
+      responses:
+        '200': { description: Published package collection }
+  /api/v1/packages/{slug}:
+    get:
+      tags: [Public Catalogue]
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Published package detail }
+        '404': { description: Published package not found }
+
+  /api/v1/admin/catalog/products:
+    get:
+      tags: [Admin Catalogue]
+      summary: List and filter canonical catalogue products
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: type, schema: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] } }
+        - { in: query, name: status, schema: { type: string, enum: [draft, review, published, archived] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated catalogue products }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Catalogue]
+      summary: Create a draft catalogue product with itinerary, FAQs and SEO
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '201': { description: Draft product created with normalized editorial records }
+        '400': { description: Invalid product or editorial data }
+        '409': { description: Slug already exists }
+  /api/v1/admin/catalog/products/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Catalogue]
+      summary: Read canonical product, rates, itinerary, FAQs and SEO
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Complete canonical product detail }
+        '404': { description: Product not found }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update draft product and replace editorial children atomically
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '200': { description: Updated product detail }
+        '400': { description: Invalid product data }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can be edited }
+  /api/v1/admin/catalog/products/{id}/rates:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Admin Catalogue]
+      summary: Add a draft exact-decimal price rate
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '201': { description: Draft rate created }
+        '400': { description: Invalid amount, currency, unit or validity date }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can receive new rates }
+  /api/v1/admin/catalog/products/{id}/rates/{rate_id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      - { in: path, name: rate_id, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update a draft rate; active rates cannot be overwritten
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '200': { description: Updated draft rate }
+        '409': { description: Rate is missing or no longer draft }
+    delete:
+      tags: [Admin Catalogue]
+      summary: Archive a draft rate without deleting financial history
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '204': { description: Draft rate archived }
+        '409': { description: Only draft rates can be archived }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: bt_admin_session
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+  schemas:
+    LeadInput:
+      type: object
+      additionalProperties: false
+      required: [source_channel, subject]
+      properties:
+        customer_id: { type: string, format: uuid }
+        source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, other] }
+        external_reference: { type: string, maxLength: 160 }
+        stage: { type: string, enum: [new, contacted, qualified, quotation_sent, negotiating, won, lost], default: new }
+        subject: { type: string, minLength: 1, maxLength: 240 }
+        requested_service: { type: string, maxLength: 160 }
+        requested_start_at: { type: string, format: date-time }
+        requested_end_at: { type: string, format: date-time }
+        passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+        estimated_value: { type: string, pattern: '^[0-9]+([.][0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        lost_reason: { type: string, maxLength: 1000 }
+        owner_admin_id: { type: string, format: uuid }
+    CustomerInput:
+      type: object
+      additionalProperties: false
+      required: [full_name]
+      anyOf:
+        - required: [email]
+        - required: [phone]
+      properties:
+        full_name: { type: string, minLength: 1, maxLength: 200 }
+        email: { type: string, format: email, maxLength: 254 }
+        phone: { type: string, maxLength: 40 }
+        country_code: { type: string, pattern: '^[A-Z]{2}$' }
+        preferred_language: { type: string, maxLength: 12, default: id }
+        notes: { type: string, maxLength: 5000 }
+    Customer:
+      allOf:
+        - $ref: '#/components/schemas/CustomerInput'
+        - type: object
+          required: [id, status, created_at, updated_at]
+          properties:
+            id: { type: string, format: uuid }
+            status: { type: string, enum: [active, inactive, merged] }
+            created_at: { type: string, format: date-time }
+            updated_at: { type: string, format: date-time }
+
+    CatalogProductInput:
+      type: object
+      additionalProperties: false
+      required: [product_type, slug, name]
+      properties:
+        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] }
+        slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        summary: { type: string, maxLength: 500 }
+        content: { type: object, additionalProperties: true }
+        fleet_vehicle_model_id: { type: string, format: uuid }
+        itinerary_days:
+          type: array
+          maxItems: 60
+          items:
+            type: object
+            required: [day_number, title]
+            properties:
+              day_number: { type: integer, minimum: 1, maximum: 60 }
+              title: { type: string }
+              description: { type: string }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [title]
+                  properties:
+                    title: { type: string }
+                    description: { type: string }
+                    start_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    end_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    location_name: { type: string }
+        faqs:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            required: [question, answer]
+            properties:
+              question: { type: string, maxLength: 500 }
+              answer: { type: string, maxLength: 5000 }
+        seo:
+          type: object
+          properties:
+            meta_title: { type: string, maxLength: 200 }
+            meta_description: { type: string, maxLength: 500 }
+            canonical_url: { type: string, maxLength: 1000 }
+            robots_directive: { type: string, enum: ["noindex,nofollow"] }
+            structured_data: { type: object }
+    CatalogRateInput:
+      type: object
+      additionalProperties: false
+      required: [label, amount, rate_unit]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+        amount: { type: string, pattern: '^[0-9]+(\\.[0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        rate_unit: { type: string, enum: [per_vehicle, per_person, per_day, per_trip, per_package] }
+        valid_from: { type: string, format: date }
+        valid_until: { type: string, format: date }
+ }
+                currency: { type: string, pattern: '^[A-Z]{3}    get:
+      tags: [Admin Fleet]
+      summary: List vehicle model master records
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [draft, active, archived] } }
+      responses:
+        '200': { description: Vehicle model master list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Create a vehicle model without inventing a physical unit
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [make, model]
+              properties:
+                make: { type: string, maxLength: 100 }
+                model: { type: string, maxLength: 120 }
+                variant: { type: string, maxLength: 120 }
+                model_year: { type: integer, minimum: 1950, maximum: 2100 }
+                passenger_capacity: { type: integer, minimum: 1, maximum: 100 }
+                seat_count: { type: integer, minimum: 1, maximum: 120 }
+                status: { type: string, enum: [draft, active, archived], default: draft }
+      responses:
+        '201': { description: Vehicle model created and audited }
+        '400': { description: Invalid model data }
+        '401': { description: Authentication required }
+  /api/v1/admin/fleet/units:
+    get:
+      tags: [Admin Fleet]
+      summary: List physical fleet units and private registration plate values
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [active, maintenance, inactive, retired] } }
+      responses:
+        '200': { description: Physical fleet unit list }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Fleet]
+      summary: Register an actual physical vehicle unit
+      description: License plate is optional and remains blank until staff enters a verified real registration.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicle_model_id, unit_code, ownership_type]
+              properties:
+                vehicle_model_id: { type: string, format: uuid }
+                unit_code: { type: string, maxLength: 80 }
+                license_plate: { type: string, maxLength: 20 }
+                ownership_type: { type: string, enum: [owned, partner, on_demand] }
+                operational_status: { type: string, enum: [active, maintenance, inactive, retired], default: active }
+                internal_notes: { type: string, maxLength: 2000 }
+      responses:
+        '201': { description: Physical unit created and audited }
+        '400': { description: Invalid unit data }
+        '409': { description: Model inactive or unit identity conflict }
+  /api/v1/admin/fleet/units/{id}/status:
+    post:
+      tags: [Admin Fleet]
+      summary: Update physical vehicle operational status
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [active, maintenance, inactive, retired] }
+      responses:
+        '200': { description: Status updated with audit event }
+        '404': { description: Fleet unit not found }
+  /api/v1/admin/bookings:
+    get:
+      tags: [Admin Bookings]
+      summary: List reservations with status and customer filters
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [inquiry, pending_confirmation, pending_payment, confirmed, cancelled, completed] } }
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated reservation ledger }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Bookings]
+      summary: Create an inquiry using an active published product rate
+      description: Server calculates the price; repeated Idempotency-Key requests replay the same booking and payload mismatches return 409. Inquiry does not allocate fleet.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [source_channel, item]
+              properties:
+                customer_id: { type: string, format: uuid }
+                customer_name: { type: string, maxLength: 200 }
+                customer_email: { type: string, maxLength: 254 }
+                customer_phone: { type: string, maxLength: 40 }
+                source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, admin, other] }
+                external_reference: { type: string, maxLength: 160 }
+                customer_notes: { type: string, maxLength: 4000 }
+                service_timezone: { type: string, default: Asia/Makassar }
+                item:
+                  type: object
+                  additionalProperties: false
+                  required: [product_id, rate_id, starts_at, ends_at, passenger_count]
+                  properties:
+                    product_id: { type: string, format: uuid }
+                    rate_id: { type: string, format: uuid }
+                    starts_at: { type: string, format: date-time }
+                    ends_at: { type: string, format: date-time }
+                    passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+      responses:
+        '201': { description: Inquiry created and audit/status history committed }
+        '200': { description: Idempotent replay of the original booking }
+        '400': { description: Invalid booking data }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '409': { description: Rate unavailable or idempotency payload mismatch }
+  /api/v1/admin/bookings/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Admin Bookings]
+      summary: Read reservation details and immutable price snapshot
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Booking and item snapshots }
+        '404': { description: Booking not found }
+  /api/v1/admin/bookings/{id}/status:
+    post:
+      tags: [Admin Bookings]
+      summary: Apply an allowed reservation lifecycle transition
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [pending_confirmation, pending_payment, confirmed, cancelled, completed] }
+                reason: { type: string, maxLength: 1000 }
+      responses:
+        '200': { description: Status changed with transactional history and audit }
+        '400': { description: Invalid status }
+        '401': { description: Authentication required }
+        '403': { description: Invalid CSRF token }
+        '404': { description: Booking not found }
+        '409': { description: Illegal lifecycle transition }
+  /api/v1/admin/leads:
+    get:
+      tags: [Admin Customers]
+      summary: List and filter CRM leads
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: stage, schema: { type: string, enum: [new, contacted, qualified, quotation_sent, negotiating, won, lost] } }
+        - { in: query, name: source_channel, schema: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, other] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated CRM lead list }
+        '400': { description: Invalid filters }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Customers]
+      summary: Create a CRM lead with audit event
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '201': { description: Lead created }
+        '400': { description: Invalid lead data }
+  /api/v1/admin/leads/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Customers]
+      summary: Read a CRM lead
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: CRM lead detail }
+        '404': { description: Lead not found }
+    put:
+      tags: [Admin Customers]
+      summary: Update CRM lead and stage
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '200': { description: Updated CRM lead }
+        '400': { description: Invalid lead data }
+        '404': { description: Lead not found }
+
+  /api/v1/admin/packages:
+    get:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Admin package collection }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Packages]
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Package created as draft }
+        '400': { description: Invalid package data }
+        '401': { description: Authentication required }
+  /api/v1/packages:
+    get:
+      tags: [Public Catalogue]
+      summary: List published packages only
+      responses:
+        '200': { description: Published package collection }
+  /api/v1/packages/{slug}:
+    get:
+      tags: [Public Catalogue]
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Published package detail }
+        '404': { description: Published package not found }
+
+  /api/v1/admin/catalog/products:
+    get:
+      tags: [Admin Catalogue]
+      summary: List and filter canonical catalogue products
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: query, name: q, schema: { type: string, maxLength: 120 } }
+        - { in: query, name: type, schema: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] } }
+        - { in: query, name: status, schema: { type: string, enum: [draft, review, published, archived] } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+      responses:
+        '200': { description: Paginated catalogue products }
+        '401': { description: Authentication required }
+    post:
+      tags: [Admin Catalogue]
+      summary: Create a draft catalogue product with itinerary, FAQs and SEO
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '201': { description: Draft product created with normalized editorial records }
+        '400': { description: Invalid product or editorial data }
+        '409': { description: Slug already exists }
+  /api/v1/admin/catalog/products/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Admin Catalogue]
+      summary: Read canonical product, rates, itinerary, FAQs and SEO
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Complete canonical product detail }
+        '404': { description: Product not found }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update draft product and replace editorial children atomically
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogProductInput' }
+      responses:
+        '200': { description: Updated product detail }
+        '400': { description: Invalid product data }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can be edited }
+  /api/v1/admin/catalog/products/{id}/rates:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Admin Catalogue]
+      summary: Add a draft exact-decimal price rate
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '201': { description: Draft rate created }
+        '400': { description: Invalid amount, currency, unit or validity date }
+        '404': { description: Product not found }
+        '409': { description: Only draft products can receive new rates }
+  /api/v1/admin/catalog/products/{id}/rates/{rate_id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      - { in: path, name: rate_id, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Admin Catalogue]
+      summary: Update a draft rate; active rates cannot be overwritten
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CatalogRateInput' }
+      responses:
+        '200': { description: Updated draft rate }
+        '409': { description: Rate is missing or no longer draft }
+    delete:
+      tags: [Admin Catalogue]
+      summary: Archive a draft rate without deleting financial history
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '204': { description: Draft rate archived }
+        '409': { description: Only draft rates can be archived }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: bt_admin_session
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+  schemas:
+    LeadInput:
+      type: object
+      additionalProperties: false
+      required: [source_channel, subject]
+      properties:
+        customer_id: { type: string, format: uuid }
+        source_channel: { type: string, enum: [website, whatsapp, instagram, phone, walk_in, agent, referral, other] }
+        external_reference: { type: string, maxLength: 160 }
+        stage: { type: string, enum: [new, contacted, qualified, quotation_sent, negotiating, won, lost], default: new }
+        subject: { type: string, minLength: 1, maxLength: 240 }
+        requested_service: { type: string, maxLength: 160 }
+        requested_start_at: { type: string, format: date-time }
+        requested_end_at: { type: string, format: date-time }
+        passenger_count: { type: integer, minimum: 1, maximum: 1000 }
+        estimated_value: { type: string, pattern: '^[0-9]+([.][0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        lost_reason: { type: string, maxLength: 1000 }
+        owner_admin_id: { type: string, format: uuid }
+    CustomerInput:
+      type: object
+      additionalProperties: false
+      required: [full_name]
+      anyOf:
+        - required: [email]
+        - required: [phone]
+      properties:
+        full_name: { type: string, minLength: 1, maxLength: 200 }
+        email: { type: string, format: email, maxLength: 254 }
+        phone: { type: string, maxLength: 40 }
+        country_code: { type: string, pattern: '^[A-Z]{2}$' }
+        preferred_language: { type: string, maxLength: 12, default: id }
+        notes: { type: string, maxLength: 5000 }
+    Customer:
+      allOf:
+        - $ref: '#/components/schemas/CustomerInput'
+        - type: object
+          required: [id, status, created_at, updated_at]
+          properties:
+            id: { type: string, format: uuid }
+            status: { type: string, enum: [active, inactive, merged] }
+            created_at: { type: string, format: date-time }
+            updated_at: { type: string, format: date-time }
+
+    CatalogProductInput:
+      type: object
+      additionalProperties: false
+      required: [product_type, slug, name]
+      properties:
+        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] }
+        slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        summary: { type: string, maxLength: 500 }
+        content: { type: object, additionalProperties: true }
+        fleet_vehicle_model_id: { type: string, format: uuid }
+        itinerary_days:
+          type: array
+          maxItems: 60
+          items:
+            type: object
+            required: [day_number, title]
+            properties:
+              day_number: { type: integer, minimum: 1, maximum: 60 }
+              title: { type: string }
+              description: { type: string }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [title]
+                  properties:
+                    title: { type: string }
+                    description: { type: string }
+                    start_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    end_time: { type: string, pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' }
+                    location_name: { type: string }
+        faqs:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            required: [question, answer]
+            properties:
+              question: { type: string, maxLength: 500 }
+              answer: { type: string, maxLength: 5000 }
+        seo:
+          type: object
+          properties:
+            meta_title: { type: string, maxLength: 200 }
+            meta_description: { type: string, maxLength: 500 }
+            canonical_url: { type: string, maxLength: 1000 }
+            robots_directive: { type: string, enum: ["noindex,nofollow"] }
+            structured_data: { type: object }
+    CatalogRateInput:
+      type: object
+      additionalProperties: false
+      required: [label, amount, rate_unit]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 120 }
+        amount: { type: string, pattern: '^[0-9]+(\\.[0-9]{1,2})?$' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: IDR }
+        rate_unit: { type: string, enum: [per_vehicle, per_person, per_day, per_trip, per_package] }
+        valid_from: { type: string, format: date }
+        valid_until: { type: string, format: date }
+ }
+                starts_at: { type: string, format: date-time }
+                ends_at: { type: string, format: date-time }
+                status: { type: string, enum: [draft, scheduled, active, paused, ended, archived], default: draft }
+                stackable: { type: boolean, default: false }
+                usage_limit: { type: integer, minimum: 1 }
+                terms: { type: object }
+                targets:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [product_id]
+                    properties:
+                      product_id: { type: string, format: uuid }
+                      rate_id: { type: string, format: uuid }
+      responses:
+        '201': { description: Promotion and targets created with audit event }
+        '400': { description: Invalid campaign or target }
+        '401': { description: Authentication required }
+        '409': { description: Promotion code already exists }
+  /api/v1/admin/promotions/{id}/status:
+    post:
+      tags: [Admin Pricing]
+      summary: Apply an allowed promotion lifecycle transition
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [draft, scheduled, active, paused, ended, archived] }
+      responses:
+        '200': { description: Promotion status updated and audited }
+        '404': { description: Promotion not found }
+        '409': { description: Illegal promotion status transition }
   /api/v1/admin/fleet/models:
     get:
       tags: [Admin Fleet]
