@@ -1,18 +1,18 @@
 # Pengembangan Bali Trans
 
-> **Status terbaru — 26 Desember 2026.** Backend Go sudah live pada Railway Free dan terhubung ke PostgreSQL Neon Free. Ini lingkungan transisi untuk uji/non-kritis, bukan hosting produksi final. Target produksi tetap Hostinger VPS setelah dana tersedia.
+> **Status terbaru — 25 Desember 2026.** Backend Go live di Railway Free dan terhubung ke PostgreSQL Neon Free. Ini lingkungan transisi untuk uji/non-kritis, bukan hosting produksi final. Target produksi tetap Hostinger VPS setelah dana tersedia.
 
 - API: [https://bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app)
-- Admin CMS: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/)
-- Deployment aktif: `f58dc28f-958d-4cd2-8512-2f0273744a91` — SUCCESS, Singapore.
-- Commit aplikasi yang terdeploy: `653cc9778c83d07fbeacdbc8c24b058637a58651`. Registry backend dashboard 15 workspace sudah live; `GET /api/v1/admin/dashboard/structure` tanpa sesi mengembalikan 401 (diharapkan), `/readyz` 200. Verifier: `baec8f10-8b21-46fb-8ce5-9213ff967119` dan `d936e2e5-0635-4cb0-8b42-c3afe050f5ad`.
-- Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 4 migrations, 52 public application tables, 1 active admin, 1 Bedugul draft; new business foundation records (customers/vendors/invoices/payments) remain empty.
-- Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, `/admin/config.js` mengaktifkan API mode, endpoint admin tanpa sesi 401, endpoint publik hanya menampilkan paket published.
-- Penyebab build sebelumnya: repository tidak memiliki `backend/go.sum`; Dockerfile mengunduh hanya dari `go.mod`. Dockerfile sekarang menjalankan `go mod tidy` sebelum kompilasi sehingga checksum modul tersedia.
-- Backend CI run `51630293425` lulus, termasuk tes rotasi password bootstrap. Password admin dari Railway disinkronkan ke hash database saat startup; nilai rahasia tidak dicatat di dokumen.
-- Billing Railway saat pemeriksaan: plan trial, penggunaan/proyeksi $0, kredit $5, tidak ada upgrade atau resource berbayar.
-- Pengujian CRUD live 25 Desember: authenticated API login, create (201), read/detail (200), update (204), re-read/persistensi, isolasi draft dari API publik, archive (204), dan hidden detail (404) berhasil. Audit mencatat create/update/archive; seluruh record uji sudah dibersihkan dan hanya draft Bedugul tersisa. Pengujian otomatis browser untuk alur edit/archive dashboard belum memperoleh PASS, jadi jangan mengklaim UI end-to-end selesai. Upload Media Library, UI publikasi, editor blog, backup off-server, uji restore, dan cutover VPS belum selesai. Jangan simpan data pelanggan/transaksi penting pada lingkungan Free.
-
+- Admin CMS server: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/). Jalur `/admin/` pada GitHub Pages diarahkan ke CMS server; jangan gunakan workspace localStorage sebagai penyimpanan operasional.
+- Deployment aktif: `07798301-6719-44de-aab5-ec087a2b9268` — SUCCESS, Singapore; commit backend `5d724bee36f2a85fc68cad9d91227eb75f57535e`.
+- Frontend GitHub Pages: deploy run `51653869966` (run #4203) SUCCESS pada commit `99950d061d79754c99d8fdba792fb1998d903983`; halaman Bedugul dan kartu One Day Tour membaca data CMS hanya saat produk published.
+- Verifier deployment aktif: `/readyz` HTTP 200 (`cc054bb6-dfc5-4d6d-b3d7-fa9259e9702f`), halaman login CMS tampil (`c6094018-df37-4426-b6f9-48fcb17f74d7`), public packages API HTTP 200 (`81ddfe8f-20b4-433d-bbf4-186b3f1be0cd`), dan CORS publik + isolasi draft lulus (`12ab1b5a-81f2-4371-bf20-017138baa3d8`).
+- **Status publikasi Bedugul:** record `bedugul-tour-bali` masih draft; public packages API saat diverifikasi mengembalikan `[]`. Data draft tidak bocor ke katalog publik. Halaman publik mempertahankan fallback master HTML sampai paket dipublikasikan melalui akun admin.
+- Sinkronisasi publish/unpublish/archive dari legacy package API ke canonical catalog (produk, rate, SEO robots) telah diuji dengan PostgreSQL integration test; backend CI run `51653790178` (run #85) SUCCESS.
+- Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 4 migrations, 52 public application tables, 1 active admin, 1 Bedugul draft. Data bisnis lain masih kosong.
+- Backend CI run `51652989646` (run #79) dan `51653790178` (run #85) lulus, termasuk PostgreSQL integration, race/coverage, vet, API build, dan Docker production image.
+- Source validation site masih memiliki kegagalan terpisah pada Things to Do search query `Belajar surfing` di viewport 390px; shared shell/footer, Admin Workspace persistence, dan route checks lulus. Jangan mengaitkan kegagalan tersebut dengan CMS Bedugul.
+- Billing Railway saat pemeriksaan tetap pada lingkungan Free/trial; jangan menyimpan data pelanggan/transaksi penting sebelum hosting produksi, backup off-server, dan uji restore selesai.
 
 > **Dokumen induk proyek.** Baca dokumen ini dan `CHECKLIST.md` sebelum melanjutkan pekerjaan pada chat baru. Judul pekerjaan lintas percakapan: **Pengembangan Bali Trans**.
 
