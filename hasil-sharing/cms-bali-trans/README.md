@@ -4,9 +4,9 @@
 
 - API: [https://bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app)
 - Admin CMS: [https://bali-trans-api-production.up.railway.app/admin/](https://bali-trans-api-production.up.railway.app/admin/)
-- Deployment aktif: `2ddf9deb-8e7b-4bf6-a086-7c3cfeccbb7a` — SUCCESS, Singapore.
-- Commit aplikasi yang terdeploy: `a48a368fddfe66ab84488a5621bf4172053046a5` (perubahan setelahnya hanya dokumentasi). Dokumen proyek (`README.md`, `CHECKLIST.md`, `PROGRESS-LOG.md`) sudah diperbarui dengan status dan bukti terbaru.
-- Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 3 migrations, 19 application tables, 1 active admin, 1 Bedugul draft.
+- Deployment aktif: `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` — SUCCESS, Singapore.
+- Commit aplikasi yang terdeploy: `81c73b1ad0ebbc994c2000da60f6a950e93feb5b`. Dokumen proyek (`README.md`, `CHECKLIST.md`, `PROGRESS-LOG.md`) sudah diperbarui dengan status dan bukti terbaru.
+- Neon: project `shiny-shape-01435072`, branch `br-green-tooth-bi818n8m`, database `bali_trans`; 4 migrations, 52 public application tables, 1 active admin, 1 Bedugul draft; new business foundation records (customers/vendors/invoices/payments) remain empty.
 - Verifikasi live: `/healthz` 200, `/readyz` 200, halaman login admin tampil, `/admin/config.js` mengaktifkan API mode, endpoint admin tanpa sesi 401, endpoint publik hanya menampilkan paket published.
 - Penyebab build sebelumnya: repository tidak memiliki `backend/go.sum`; Dockerfile mengunduh hanya dari `go.mod`. Dockerfile sekarang menjalankan `go mod tidy` sebelum kompilasi sehingga checksum modul tersedia.
 - Backend CI run `51630293425` lulus, termasuk tes rotasi password bootstrap. Password admin dari Railway disinkronkan ke hash database saat startup; nilai rahasia tidak dicatat di dokumen.
@@ -243,3 +243,12 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Email transaksional dan WhatsApp Business Platform/BSP resmi dibangun melalui event queue, template, consent, delivery logs, retries dan opt-out; fase awal manual-send template, bukan blast otomatis.
 - Dokumen ini blueprint, bukan bukti modul telah dibangun. Implementasi dilakukan bertahap: governance/security → One Day Tour vertical slice → invoice/payment → finance → CRM/messaging → fleet/other products → production readiness.
 - Railway/Neon Free tetap uji/non-kritis; jangan simpan data transaksi/pelanggan penting sampai backup off-server, restore drill, dan production hosting tersedia.
+
+## Status backend-first business foundation — 25 Desember 2026
+
+- Master system blueprint, platform capability register, P0–B4 checklist, and migration 004 were merged through PR #57 (merge commit `81c73b1ad0ebbc994c2000da60f6a950e93feb5b`).
+- Backend CI run `51639988738` SUCCESS: PostgreSQL integration tests (including clean/legacy migration, repeatability and required-table checks), Go race tests, vet, build and Docker image build.
+- Railway deployment `cb9e369f-a808-4d53-8afb-42ddc4a6e77c` SUCCESS on the merged commit. Railway verifiers: healthz `5dc2072f-a83c-4936-9ae5-da9e8a49184a` VERIFIED (200), readyz `2a2215bb-b550-4513-ba72-17545598421f` VERIFIED (200), public packages `f9261cba-95cd-4fc0-be43-294484ee7bee` VERIFIED (200; empty list because there is no published package).
+- Neon live schema verified read-only: migration ledger 4; 52 public tables; customers=0, vendors=0, invoices=0, payments=0. Migration created structure only and no business fixtures.
+- Important scope: migration 004 is a schema foundation, not completed CRUD/services. Domain APIs, OpenAPI, pricing engine, booking lifecycle, accounting posting/reconciliation, media storage, workers, CRM automation and reports remain to be implemented and tested backend-first. Frontend has not been redesigned.
+- Railway/Neon remain Free transition infrastructure, not production-qualified. Backup off-server, restore drill, media object storage, worker/scheduler and Hostinger VPS qualification remain open. No paid resources were provisioned.
