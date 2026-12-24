@@ -11,7 +11,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
 - [!] VPS, database permanen, domain/HTTPS, backup off-server, dan uji penggunaan nyata belum tersedia.
 - [~] Audit dan penyelesaian dashboard API, workflow paket, kualitas backend, serta fondasi komersial/armada.
-- [~] Schema domain katalog, armada, availability, booking, pricing, promotions, dan homepage offers sudah ditambahkan; menunggu hasil CI migration.
+- [x] Schema domain katalog, armada, availability, booking, pricing, promotions, dan homepage offers ditambahkan dan lulus CI PostgreSQL integration.
 - [ ] Integrasi frontend publik, Media Library, Blog CMS, dan produk lain belum selesai.
 
 ## P0 — Audit dan handoff proyek
@@ -44,7 +44,8 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 ### Audit/penyempurnaan wajib sebelum disebut production-ready
 
-- [ ] Tambahkan migration ledger/versioning dan uji upgrade dari schema versi sebelumnya.
+- [x] Tambahkan migration ledger/versioning, urutan SQL, transaksi, dan advisory lock; fresh install + reapply idempotence lulus CI.
+- [ ] Uji upgrade database lama yang sudah memiliki schema 001 tetapi belum memiliki migration ledger.
 - [ ] Audit transaction boundary, error handling, context timeout, koneksi DB, dan graceful shutdown.
 - [ ] Tambahkan rate limiting/brute-force protection untuk login.
 - [ ] Audit session expiry, cleanup sesi lama, cookie flags, CSRF, CORS, dan deployment di balik reverse proxy HTTPS.
@@ -63,8 +64,8 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [x] Tetapkan taksonomi: Sewa Mobil, transfer bandara/pelabuhan/antarkota, Private Tour, One Day Tour, dan Multi-Day Tour (Paket Wisata Multi-Hari).
 - [x] Pisahkan master model kendaraan dari unit fisik yang benar-benar dimiliki/tersedia.
 - [x] Tetapkan satu relasi kompatibilitas produk ke model armada untuk semua jenis layanan.
-- [~] Tambahkan migration untuk katalog produk, model/unit armada, booking, alokasi unit, blok operasional, rate harga, promosi, dan penawaran homepage; tunggu CI.
-- [~] Migration runner berurutan dengan schema ledger, transaksi, dan advisory lock; tunggu CI.
+- [x] Tambahkan migration untuk katalog produk, model/unit armada, booking, alokasi unit, blok operasional, rate harga, promosi, dan penawaran homepage; PostgreSQL integration CI lulus.
+- [x] Migration runner berurutan dengan schema ledger, transaksi, dan advisory lock; integration CI lulus.
 - [ ] Sinkronkan `tour_packages` dengan `catalog_products` secara transaksional pada create/update/archive dan seed Bedugul.
 - [ ] Implementasikan CRUD API model kendaraan, unit fisik, produk, kompatibilitas, dan blok kalender.
 - [ ] Implementasikan availability service berdasarkan tanggal+jam, kapasitas, kompatibilitas, blok unit, alokasi, dan konfirmasi mitra.
@@ -161,7 +162,7 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - Backend CI run `51562824652`: success; PostgreSQL integration, Go race tests, vet, build, dan Docker image build lulus.
 - Backend CI run `51564264400`: success; test strict JSON tambahan, Go race tests, vet, build, dan Docker image build lulus.
-- Backend CI run `51565602890`: status terakhir masih berjalan untuk migration 002 + integration test inventory; jangan tandai lulus sebelum hasil final.
+- Backend CI run `51565602890`: success; PostgreSQL migration 001+002, idempotence, catalog/pricing/promotion/homepage offer, alokasi armada, dan penolakan double booking lulus; Go race tests, vet, build, dan Docker build juga lulus.
 - GitHub Pages deployment run `51562996656`: success untuk website statis/dokumen saja, **bukan** deployment Go API.
 - Backend CI run `51564264400`: success.
 - Source validation run `51564264390`: failure pada mobile smoke test, tepatnya tab hari terakhir paket 8 hari tidak aktif; shared shell/footer dan admin Bedugul edit test lulus.
