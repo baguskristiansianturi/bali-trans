@@ -17,7 +17,7 @@ type dashboardPreferences struct {
 	Density string `json:"density"`
 }
 func defaultDashboardPreferences() dashboardPreferences {
-	return dashboardPreferences{VisibleKPIs:[]string{"revenue","bookings","action","customers","receivables","leads"},ShowOperations:true,ShowQuickLinks:true,ShowModules:true,Density:"comfortable"}
+	return dashboardPreferences{VisibleKPIs:[]string{"revenue","bookings","action","customers","member_accounts","receivables","leads"},ShowOperations:true,ShowQuickLinks:true,ShowModules:true,Density:"comfortable"}
 }
 func (a *app) getDashboardPreferences(w http.ResponseWriter,r *http.Request) {
 	adminID:=r.Context().Value(sessionUserKey).(string)
@@ -33,7 +33,7 @@ func (a *app) updateDashboardPreferences(w http.ResponseWriter,r *http.Request) 
 	adminID:=r.Context().Value(sessionUserKey).(string)
 	var in dashboardPreferences
 	if !decodeJSON(w,r,&in,8<<10){return}
-	allowed:=map[string]bool{"revenue":true,"bookings":true,"action":true,"customers":true,"receivables":true,"leads":true}
+	allowed:=map[string]bool{"revenue":true,"bookings":true,"action":true,"customers":true,"member_accounts":true,"receivables":true,"leads":true}
 	seen:=map[string]bool{}
 	for _,key:=range in.VisibleKPIs{key=strings.TrimSpace(key);if !allowed[key]||seen[key]{writeError(w,400,"pilihan KPI dashboard tidak valid");return};seen[key]=true}
 	if len(seen)==0{writeError(w,400,"minimal satu KPI harus ditampilkan");return}
