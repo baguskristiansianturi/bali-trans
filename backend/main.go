@@ -550,6 +550,13 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, target any, limit int64)
 		writeError(w, http.StatusBadRequest, "format permintaan tidak valid")
 		return false
 	}
+	// Accept exactly one JSON document. A second value or malformed trailing
+	// bytes must not be silently ignored by authentication and other handlers.
+	var trailing any
+	if err := decoder.Decode(&trailing); !errors.Is(err, io.EOF) {
+		writeError(w, http.StatusBadRequest, "permintaan harus berisi satu dokumen JSON")
+		return false
+	}
 	return true
 }
 
