@@ -222,3 +222,11 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 4. Jika item tidak relevan lagi, pindahkan ke catatan keputusan/arsip dengan alasan; jangan diam-diam menghapus riwayat.
 5. Checklist ini hanya berisi pekerjaan aktif. Detail kronologi jangan ditempel berulang di sini.
 \n## Update 24 Desember 2026 — infrastruktur transisi dan regresi\n\n- [x] Project Neon Free dibuat: `shiny-shape-01435072`, PostgreSQL 17, `aws-ap-southeast-1`, database `bali_trans`, branch `production`; belum ada data operasional.\n- [!] Render Blueprint sudah dibuat, tetapi planning berhenti pada `need_payment_info`; tidak ada resource Render yang dibuat.\n- [x] Go backend CI run `51614800592` success pada commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f`.\n- [!] Website validation run `51614800591` gagal pada test pencarian Things To Do di viewport 320px untuk query “Belajar surfing”; perbaiki perilaku pencarian atau ekspektasi test berdasarkan spesifikasi yang benar, lalu jalankan ulang keseluruhan workflow.\n- [ ] Jalankan migrasi database dan uji endpoint setelah Render service dapat dibuat dan secret bootstrap admin tersedia.\n- [ ] Uji backup/restore, retensi, dan migrasi ke VPS sebelum menyimpan data bisnis penting.\n
+
+## Koreksi Render — 25 Desember 2026
+
+- [x] Gunakan workspace yang sudah ada: `Bali bagus` (ID `tea-datu1atg1s2s73aogpog`); tidak perlu workspace baru.
+- [x] Nama workspace tidak perlu diubah agar resource dapat dipakai untuk Bali Trans. Jangan hapus workspace/aset lama.
+- [!] Pembuatan `bali-trans-api` dari repository Bali Trans pada workspace tersebut kembali ditolak HTTP 402 oleh Render sebelum service dibuat.
+- [ ] Selesaikan blokir provisioning Render tanpa menambah resource berbayar atau meminta pengguna memasukkan kartu.
+- [ ] Setelah service dapat dibuat, isi secret database dan kredensial admin, lalu deploy dan verifikasi health/readiness serta alur CMS.
