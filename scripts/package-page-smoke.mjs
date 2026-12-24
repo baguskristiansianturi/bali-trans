@@ -96,4 +96,40 @@ try{
   console.log('PASS '+days+'D'+nights+'N mobile 390px; shared master layout, '+days+' days, '+expectedCards+' destination cards, 3 tabs/day, notes and pricing');
   await page.close();
  }
+
+ for(const width of [360,390,430]){
+  const page=await browser.newPage({viewport:{width,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const response=await page.goto('http://127.0.0.1:4173/bedugul-tour.html',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.cmsPackage==='published',{timeout:15000}).catch(async()=>{
+   const state=await page.evaluate(()=>({title:document.querySelector('#bedugul-title')?.textContent||'',apiState:document.documentElement.dataset.cmsPackage||'',prices:document.querySelector('.bedugul-plan-grid')?.innerText||'',body:document.body.innerText.slice(0,900)}));
+   throw Error('Published Bedugul CMS data did not render; HTTP '+response?.status()+'; state='+JSON.stringify(state)+'; errors='+errors.join(' | '));
+  });
+  if((await page.locator('#bedugul-title').innerText()).trim()!=='Bedugul Tour Bali')throw Error('Bedugul CMS hero title mismatch');
+  const priceText=await page.locator('.bedugul-plan-grid').innerText();
+  if(!priceText.includes('Paket Reguler')||!priceText.includes('Paket All Inclusive')||!priceText.includes('700.000')||!priceText.includes('490.000'))throw Error('Bedugul CMS price options did not render: '+priceText);
+  if(await page.locator('.dolphin-timeline .dolphin-timeline-item').count()!==5)throw Error('Bedugul must render all five CMS itinerary stops');
+  if(await page.locator('.dolphin-faq-grid details').count()!==6)throw Error('Bedugul must render all six CMS FAQs');
+  const dims=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
+  if(dims.scroll>dims.viewport+2)throw Error('Bedugul mobile overflow at '+width+': '+JSON.stringify(dims));
+  if(errors.length)throw Error('Bedugul browser JS errors: '+errors.join('; '));
+  console.log('PASS Bedugul Tour CMS live data mobile '+width+'px; published title, two prices, five itinerary stops, six FAQs, no overflow');
+  await page.close();
+ }
+ const cataloguePage=await browser.newPage({viewport:{width:390,height:900}});
+ const catalogueErrors=[];cataloguePage.on('pageerror',e=>catalogueErrors.push(e.message));
+ const catalogueResponse=await cataloguePage.goto('http://127.0.0.1:4173/full-day-tour-bali.html',{waitUntil:'domcontentloaded'});
+ await cataloguePage.waitForFunction(()=>document.querySelector('.tc-card[data-package-slug="bedugul-tour-bali"]')?.dataset.cmsStatus==='published',{timeout:15000}).catch(async()=>{
+  const state=await cataloguePage.evaluate(()=>({title:document.title,card:document.querySelector('.tc-card a[href="./bedugul-tour.html"]')?.closest('.tc-card')?.innerText||'',body:document.body.innerText.slice(0,800)}));
+  throw Error('One Day Tour Bedugul card did not receive published CMS data; HTTP '+catalogueResponse?.status()+'; state='+JSON.stringify(state)+'; errors='+catalogueErrors.join(' | '));
+ });
+ const liveCard=cataloguePage.locator('.tc-card[data-package-slug="bedugul-tour-bali"]');
+ if((await liveCard.locator('h3').innerText()).trim()!=='Bedugul Tour Bali')throw Error('One Day Tour card title did not update from CMS');
+ if(!(await liveCard.locator('.tc-card-body p').innerText()).includes('Private one day tour'))throw Error('One Day Tour card summary did not update from CMS');
+ const catalogueDims=await cataloguePage.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
+ if(catalogueDims.scroll>catalogueDims.viewport+2)throw Error('One Day Tour catalogue mobile overflow: '+JSON.stringify(catalogueDims));
+ if(catalogueErrors.length)throw Error('One Day Tour browser JS errors: '+catalogueErrors.join('; '));
+ console.log('PASS One Day Tour catalogue mobile 390px; Bedugul CMS title and summary, no overflow');
+ await cataloguePage.close();
+
 }finally{await browser.close();server.close();}
