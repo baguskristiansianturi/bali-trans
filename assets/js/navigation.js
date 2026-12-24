@@ -98,9 +98,17 @@
                     window.location.href = 'full-day-tour-bali.html';
                     return;
                 case 'package-3-hari-2-malam':
+                    if (window.location.pathname === '/' || /\\/bali-trans\\/$/.test(window.location.pathname) || /\\/index\\.html$/.test(window.location.pathname)) {
+                        window.location.href = 'paket-wisata-bali-3-hari-2-malam.html';
+                        return;
+                    }
                     container.innerHTML = renderThreeDayPackageView();
                     break;
                 case 'package-4-hari-3-malam':
+                    if (window.location.pathname === '/' || /\\/bali-trans\\/$/.test(window.location.pathname) || /\\/index\\.html$/.test(window.location.pathname)) {
+                        window.location.href = 'paket-wisata-bali-4-hari-3-malam.html';
+                        return;
+                    }
                     container.innerHTML = renderFourDayPackageView();
                     break;
                 case 'package-5-hari-4-malam':
