@@ -1,0 +1,110 @@
+{
+  "id": "bedugul-bali-tour",
+  "name": "Bedugul Tour Bali",
+  "slug": "bedugul-tour-bali",
+  "template": "one-day-tour",
+  "category": "Normal",
+  "duration": "1 hari",
+  "summary": "Danau, pura, dan pesona pegunungan. Private one day tour mengunjungi Pura Ulun Danu Beratan, Gate Handara, dan Wanagiri Hidden Hills.",
+  "description": "Luangkan satu hari untuk menikmati udara sejuk Bedugul, panorama Danau Beratan, serta destinasi alam dan budaya di dataran tinggi Bali.\n\nBedugul menawarkan suasana yang berbeda dari kawasan pantai Bali. Dalam perjalanan ini, kunjungan difokuskan pada tiga tempat: Pura Ulun Danu Beratan, Gate Handara, dan Wanagiri Hidden Hills.\n\nDengan layanan private tour, perjalanan disusun untuk kebutuhan rombongan Anda. Urutan kunjungan dan durasi setiap pemberhentian dapat disesuaikan dengan kondisi jalan, cuaca, serta waktu operasional destinasi.",
+  "imageUrl": "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1200&q=85",
+  "imageAlt": "Panorama danau dan kawasan pegunungan Bedugul Bali",
+  "prices": [
+    {
+      "label": "Paket Reguler",
+      "amount": "700000",
+      "unit": "per mobil",
+      "included": [
+        "Transportasi pribadi"
+      ],
+      "excluded": [
+        "Tiket masuk destinasi",
+        "Makan selama perjalanan",
+        "Pengeluaran pribadi"
+      ]
+    },
+    {
+      "label": "Paket All Inclusive",
+      "amount": "490000",
+      "unit": "per orang",
+      "included": [
+        "Transportasi pribadi",
+        "Tiket masuk destinasi wisata",
+        "Makan selama perjalanan"
+      ],
+      "excluded": [
+        "Pengeluaran pribadi di luar fasilitas paket"
+      ]
+    }
+  ],
+  "itinerary": [
+    {
+      "time": "08.00",
+      "duration": "",
+      "title": "Penjemputan di hotel",
+      "note": "Supir menjemput Anda di lokasi yang telah disepakati, kemudian perjalanan dimulai menuju kawasan Bedugul."
+    },
+    {
+      "time": "10.00",
+      "duration": "",
+      "title": "Pura Ulun Danu Beratan",
+      "note": "Destinasi pertama untuk menikmati kompleks pura yang ikonik di tepi Danau Beratan dan suasana sejuk pegunungan."
+    },
+    {
+      "time": "11.30",
+      "duration": "",
+      "title": "Gate Handara",
+      "note": "Melanjutkan perjalanan ke gerbang ikonik Handara. Luangkan waktu untuk menikmati lanskap dan mengambil foto."
+    },
+    {
+      "time": "13.00",
+      "duration": "",
+      "title": "Wanagiri Hidden Hills",
+      "note": "Destinasi ketiga untuk menikmati panorama danau dan perbukitan dari kawasan Wanagiri."
+    },
+    {
+      "time": "14.30",
+      "duration": "",
+      "title": "Kembali ke hotel",
+      "note": "Setelah menyelesaikan tiga kunjungan, perjalanan dilanjutkan kembali ke area penjemputan atau lokasi lain yang telah disepakati."
+    }
+  ],
+  "included": [],
+  "excluded": [],
+  "features": [
+    "Perjalanan privat",
+    "Suasana dataran tinggi",
+    "Rute fleksibel",
+    "Praktis dalam sehari"
+  ],
+  "faqs": [
+    {
+      "question": "Apa saja tempat yang bisa dikunjungi dalam Bedugul Tour?",
+      "answer": "Bedugul Tour ini mengunjungi tiga tempat: Pura Ulun Danu Beratan, Gate Handara, dan Wanagiri Hidden Hills."
+    },
+    {
+      "question": "Apakah Bedugul Tour merupakan perjalanan privat?",
+      "answer": "Ya, perjalanan direncanakan untuk rombongan Anda dengan kendaraan dan supir privat, bukan tur gabungan dengan tamu lain."
+    },
+    {
+      "question": "Apakah semua destinasi dapat dikunjungi dalam satu hari?",
+      "answer": "Rute utama terdiri dari tiga destinasi. Waktu kunjungan dapat menyesuaikan kondisi lalu lintas dan cuaca."
+    },
+    {
+      "question": "Apakah tiket masuk dan makan sudah termasuk?",
+      "answer": "Rincian biaya yang termasuk dan dibayar terpisah akan dikonfirmasi berdasarkan pilihan layanan sebelum pemesanan disepakati."
+    },
+    {
+      "question": "Apakah rute dapat disesuaikan?",
+      "answer": "Bisa. Sampaikan tempat yang ingin dikunjungi dan kebutuhan rombongan saat berkonsultasi dengan tim Bali Trans."
+    },
+    {
+      "question": "Bagaimana cara menanyakan ketersediaan?",
+      "answer": "Hubungi tim Bali Trans dengan menyampaikan tanggal perjalanan, jumlah peserta, dan lokasi penjemputan."
+    }
+  ],
+  "seoTitle": "Bedugul Tour Bali | Private One Day Tour Pegunungan dan Danau",
+  "seoDescription": "Jelajahi Bedugul dalam private one day tour Bali dengan tiga kunjungan: Pura Ulun Danu Beratan, Handara Gate, dan Wanagiri Hidden Hills bersama Bali Trans.",
+  "status": "draft",
+  "updatedAt": "2026-12-24T00:00:00Z"
+}
