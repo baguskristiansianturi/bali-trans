@@ -210,6 +210,9 @@ components:
       type: object
       additionalProperties: false
       required: [full_name]
+      anyOf:
+        - required: [email]
+        - required: [phone]
       properties:
         full_name: { type: string, minLength: 1, maxLength: 200 }
         email: { type: string, format: email, maxLength: 254 }
