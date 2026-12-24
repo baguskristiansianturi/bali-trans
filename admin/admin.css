@@ -60,3 +60,34 @@
 
 /* Enterprise dashboard directory */
 .module-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}.module-card{margin:0;min-width:0}.module-card h2{font-size:16px;margin:0}.module-card small{display:block;overflow-wrap:anywhere;color:var(--muted,#667085);font-size:11px;line-height:1.5}.module-card .section-head{align-items:flex-start;gap:8px}.module-card .status{white-space:nowrap}@media(max-width:700px){.module-directory{grid-template-columns:1fr}.module-card{padding:16px}}
+
+/* Command center — real API metrics and compact mobile navigation */
+.dashboard-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.dashboard-kpis .stat strong{font-size:clamp(18px,2vw,25px);overflow-wrap:anywhere}
+.dashboard-secondary{margin-top:14px}
+.dashboard-list>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:#5e7183}
+.dashboard-list>div:last-child{border-bottom:0}
+.dashboard-list b{color:var(--navy);font-variant-numeric:tabular-nums}
+.dashboard-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.module-card .mini-button{margin-top:12px}
+.menu-toggle{display:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;width:38px;height:36px;font-size:18px}
+.menu-scrim{display:none}
+@media(max-width:700px){
+ .dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .dashboard-kpis .stat{padding:12px}
+ .dashboard-kpis .stat strong{font-size:18px}
+ .dashboard-secondary{grid-template-columns:1fr}
+ .dashboard-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topbar{justify-content:flex-start;gap:10px}
+ .menu-toggle{display:inline-grid;place-items:center;flex:0 0 38px}
+ .brand{margin-right:auto}
+ .top-actions{gap:6px}
+ .top-actions .mode{display:none}
+ .sidebar{position:fixed;z-index:31;top:58px;left:0;bottom:0;width:min(290px,84vw);height:calc(100dvh - 58px);overflow-y:auto;transform:translateX(-105%);transition:transform .2s ease;box-shadow:12px 0 30px rgba(16,45,77,.12)}
+ body.sidebar-open .sidebar{transform:translateX(0)}
+ body.sidebar-open .menu-scrim{display:block;position:fixed;z-index:30;inset:58px 0 0;border:0;background:rgba(13,31,48,.25)}
+ .shell{display:block}
+ .content{padding:22px 14px 20px}
+ .view{max-width:none}
+ .heading h1{font-size:23px}
+}
