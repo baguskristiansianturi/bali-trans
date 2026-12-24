@@ -116,7 +116,11 @@ Jangan mengasumsikan bahwa seluruh frontend langsung dapat diubah menjadi API-dr
 
 Sebelum pembangunan CMS, struktur SEO halaman Bedugul sedang disempurnakan tanpa perubahan desain visual maupun copy yang terlihat. Catatan temuan, perubahan metadata, standar gambar, serta pekerjaan yang belum selesai ada di `BEDUGUL-SEO-AUDIT.md`. Status tahapannya ada di bagian **Tahap Pra-CMS — Penyempurnaan struktur SEO master Bedugul** pada `CHECKLIST.md`. Struktur SEO ini akan menjadi acuan awal untuk keluarga template Bali One Day Tour setelah audit foto dan validasi teknis selesai.
 
-## 9. Cara melanjutkan proyek pada chat baru
+## 9. Kontrak Media Library dan gambar dinamis
+
+Kontrak data, alur upload, keamanan, varian responsif, API, renderer, dan migrasi penyimpanan gambar ditetapkan di `MEDIA-LIBRARY-CONTRACT.md`. Dokumen ini menjadi acuan implementasi Media Library dashboard dan backend Go. Gambar pada halaman publik belum dihubungkan ke API; tidak ada perubahan visual pada tahap spesifikasi. Checklist implementasinya berada di Tahap 1, Tahap 3, Tahap 4, Tahap 5, dan Tahap 6.
+
+## 10. Cara melanjutkan proyek pada chat baru
 
 Jika Mas Bagus meminta melanjutkan CMS Bali Trans:
 1. Buka dokumen ini dan `CHECKLIST.md`.
