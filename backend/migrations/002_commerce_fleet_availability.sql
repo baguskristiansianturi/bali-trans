@@ -205,11 +205,14 @@ CREATE INDEX IF NOT EXISTS promotions_status_period_idx
     ON promotions(status, starts_at, ends_at);
 
 CREATE TABLE IF NOT EXISTS promotion_targets (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     promotion_id UUID NOT NULL REFERENCES promotions(id) ON DELETE CASCADE,
     product_id UUID NOT NULL REFERENCES catalog_products(id) ON DELETE RESTRICT,
     pricing_rate_id UUID REFERENCES pricing_rates(id) ON DELETE RESTRICT,
-    PRIMARY KEY (promotion_id, product_id, pricing_rate_id)
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS promotion_targets_scope_uidx
+    ON promotion_targets(promotion_id, product_id, COALESCE(pricing_rate_id, '00000000-0000-0000-0000-000000000000'::uuid));
 
 -- Homepage merchandising is intentionally independent of price discounts.
 -- A placement may feature a product with no promotion attached.
