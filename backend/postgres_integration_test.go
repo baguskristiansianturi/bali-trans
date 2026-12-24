@@ -404,12 +404,12 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if _, err := legacyDB.Exec(ctx, string(legacySchema)); err != nil {
 		t.Fatalf("create legacy schema without ledger: %v", err)
 	}
-	var ledgerBefore *string
-	if err := legacyDB.QueryRow(ctx, "SELECT to_regclass('schema_migrations')::text").Scan(&ledgerBefore); err != nil {
+	var ledgerExists bool
+	if err := legacyDB.QueryRow(ctx, "SELECT to_regclass('schema_migrations') IS NOT NULL").Scan(&ledgerExists); err != nil {
 		t.Fatalf("check missing legacy migration ledger: %v", err)
 	}
-	if ledgerBefore != nil {
-		t.Fatalf("legacy fixture should not have a migration ledger, got %q", *ledgerBefore)
+	if ledgerExists {
+		t.Fatal("legacy fixture should not have a migration ledger before upgrade")
 	}
 
 	if err := migrate(ctx, legacyDB); err != nil {
