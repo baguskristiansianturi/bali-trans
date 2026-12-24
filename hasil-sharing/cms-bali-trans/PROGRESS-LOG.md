@@ -927,3 +927,14 @@ Status verifikasi:
 - Automated admin workspace smoke test masih gagal sebelum menyelesaikan bootstrap request `/api/v1/admin/me`; penyebab runtime belum teridentifikasi. Jangan klaim semua alur admin sudah lolos hanya dari pemeriksaan halaman login.
 - Belum end-to-end: login dengan kredensial riil, ganti password, transaksi pendaftaran member nyata, dan edit/publish paket Bedugul. Member registration form sudah tampil tetapi belum disubmit dengan email pelanggan sungguhan.
 - Scope yang masih perlu dibangun: wishlist/cart/checkout/itinerary member, email verification, dispatch dan penugasan, supplier/mitra, finance ledger, refund/settlement, upload media, automation, granular RBAC, dan laporan BI.
+
+
+## 25 Desember 2026 — CRM workspace server-backed
+
+- Menambahkan `admin/crm-workspace.js` dan memuatnya pada `admin/index.html` khusus saat `BALI_TRANS_API_MODE=true`; mode legacy GitHub Pages/localStorage tidak disentuh.
+- UI CRM menggunakan endpoint existing `/api/v1/admin/customers` dan `/api/v1/admin/leads`: cari/list, create/update pelanggan, create/update prospek, serta perubahan tahap pipeline. Data booking/CRM tidak dibuat dummy.
+- Perbaikan edit prospek menjaga tanggal perjalanan, jumlah penumpang, referensi eksternal, pemilik prospek, dan relasi customer agar tidak terhapus ketika field tersebut tidak diedit.
+- Commit: `0b3f6f5ca1b36b07e0b0642bc1e744368548c95e`, `7aa6178b6cb8f54ba9f23b798ace8ddaeaf7235b`, `a8c127cc93abef1b1acfe6f1d90ce6c89856d9a2`, `2034adcaab8195f6c677944fda616f20a6481788`, `fa925b47102c426f79dcd6a72205634bc5bf3581`, `94263e02313e485f6c18c5ed5fffa3f5b847d504`.
+- Railway deployment `e9fee5ec-76fa-4a18-a511-ebc5ddf68896` SUCCESS; service online, one replica running, zero active warning/critical notifications. GitHub source validation JavaScript syntax and route/content checks PASS; full browser workflow still running at time of note.
+- Owner one-time password reset flag set to `false` after user changed password; database confirms `owner` remains role `owner`, active `true`.
+- Remaining CRM work: browser regression specifically for CRM create/edit/stage flows; contacts/consent, follow-up tasks, conversation timeline, deduplication/merge, customer 360, and repository/service boundaries.
