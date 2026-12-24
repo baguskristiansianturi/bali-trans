@@ -113,7 +113,7 @@
         '</div>' +
         '<div class="bt-footer-navigation-right">' +
           '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-            '<a href="' + page('things-to-do-bali.html') + '">Tiket Atraksi</a>' +
+            '<a href="' + page('tiket-atraksi-bali.html') + '">Tiket Atraksi</a>' +
             '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
             '<a href="' + routes.tours + '">Bali Tour Package</a>' +
             '<a href="' + page('transport-service.html') + '">Private Transport</a>' +
