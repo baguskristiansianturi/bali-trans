@@ -89,6 +89,13 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [ ] Hubungkan seluruh halaman publik ke satu availability/pricing/product API; hapus kalender perkiraan dan duplikasi data.
 - [ ] Uji konflik dua booking pada satu unit, batas interval, booking multi-hari, unit maintenance, mitra belum konfirmasi, dan pergantian zona waktu Bali.
 - [ ] Input daftar model dari Master Armada hanya setelah validasi; jangan membuat unit fisik dummy atau menandai semua model aktif.
+- [ ] Tambahkan foto galeri publik + alt text pada master model; foto unit internal opsional dan tidak boleh membocorkan dokumen/nomor polisi.
+- [ ] Tambahkan sumber kanal booking (website, WhatsApp, Instagram, telepon, walk-in, admin) pada satu tabel booking yang sama.
+- [ ] Tambahkan pembuatan booking manual oleh admin dengan alokasi unit spesifik atau jumlah unit; transaksi harus atomik dan menolak konflik/kapasitas kurang.
+- [ ] Tambahkan blok kalender manual untuk perawatan, pemakaian internal, dan penutupan operasional.
+- [ ] Tambahkan reschedule/cancel yang menjaga alokasi lama bila transaksi perubahan gagal serta menyimpan audit.
+- [ ] Buat kalender bulanan per unit + filter model/status/kanal dan ringkasan total, terpakai, diblokir, tersedia.
+- [ ] Hubungkan foto/model armada dan availability API ke halaman sewa mobil; data ketersediaan harus berasal dari unit nyata.
 
 
 ## P2 — Dashboard admin API (prioritas kerja berikutnya)
