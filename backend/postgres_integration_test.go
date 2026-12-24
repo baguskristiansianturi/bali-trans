@@ -167,7 +167,7 @@ func TestLoginRateLimitAndExpiredRecordCleanup(t *testing.T) {
 	}
 
 	app := &app{db: db}
-	suffix := time.Now().UTC().Format("20060102150405.000000000")
+	suffix := time.Now().UTC().Format("20060102150405000000000")
 	username := "ci-rate-limit-" + suffix
 	req := httptest.NewRequest("POST", "/api/v1/admin/login", nil)
 	req.RemoteAddr = "198.51.100.24:54321"
@@ -255,7 +255,7 @@ func TestPackageMutationsAndAuditAreAtomic(t *testing.T) {
 		t.Fatalf("apply migrations: %v", err)
 	}
 
-	suffix := time.Now().UTC().Format("20060102150405.000000000")
+	suffix := time.Now().UTC().Format("20060102150405000000000")
 	username := "ci-audit-" + suffix
 	var actorID string
 	if err := db.QueryRow(ctx, `
