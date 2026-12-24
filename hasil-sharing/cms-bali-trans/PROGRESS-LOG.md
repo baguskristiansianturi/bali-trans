@@ -848,3 +848,14 @@ Status verifikasi:
 - Railway verifier `a7fd5537-2890-4474-b70e-b31f3af4b4bb` VERIFIED: `/admin/`, `workspaces.js`, `admin.css`, `api-admin.js` HTTP 200; menu Reservasi & Armada hadir; endpoint booking/fleet terdaftar dan tetap memerlukan autentikasi; readiness lulus.
 - Backend CI run #111 (`51658525762`) PASS: integration test booking status history, idempotency, rate calculation, fleet registration with blank plate, Go race/coverage, vet, OpenAPI, binary + Docker build.
 - Yang masih belum selesai: pricing/promotion engine, inventory availability + hold/allocation, quotations, invoice/payment, accounting/finance, supplier/partner, driver/dispatch, HR, communications, reports/BI, audit/security administration, serta workspace UI untuk domain-domain tersebut. Booking/fleet baru slice awal; jangan menyebut keseluruhan ERP selesai.
+
+
+## 25 Desember 2026 — perbaikan akses Admin CMS Railway
+
+- Audit live menunjukkan service bali-trans-api berada pada Railway project Bali Trans, environment production, satu service aktif, latest deployment sebelumnya SUCCESS; Neon tetap menjadi database aplikasi.
+- Penyebab admin belum benar-benar server-backed adalah admin/config.js: pada host non-GitHub Pages nilainya tetap BALI_TRANS_API_MODE = false. Karena admin.js berhenti memakai localStorage hanya saat API mode true, admin Railway sebelumnya berisiko tetap memakai penyimpanan browser.
+- Memperbaiki admin/config.js agar GitHub Pages mengarahkan pengguna ke Railway dan origin Railway mengaktifkan API mode. Commit: 971ef7b5c51a7f2eb9db6075770385d80357c0eb.
+- Railway deploy: 64c05cef-df75-4228-90af-22fab128fa45, status SUCCESS.
+- Browser verifier c45e31f4-5279-4f15-85f6-46d04c26176a VERIFIED: URL https://bali-trans-api-production.up.railway.app/admin/; halaman menampilkan Masuk ke CMS dan form login server (#apiLoginForm, #apiUsername, #apiPassword).
+- Batas verifikasi: login memakai kredensial admin dan alur create/edit/publish harga paket belum diuji dalam sesi ini. Dashboard bukan localStorage lagi pada origin Railway, tetapi tidak boleh disebut sebagai ERP lengkap.
+- Prioritas uji berikutnya: login admin, buka daftar draft Bedugul, ubah copy dan harga, simpan, refresh, pastikan nilai tetap sama dari database; lalu buat draft One Day Tour baru dan uji persistensi serta validasi slug/harga.
