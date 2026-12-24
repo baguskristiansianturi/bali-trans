@@ -15,7 +15,7 @@ This file is the canonical index of reusable layouts and shared components. When
 
 ## Canonical template inventory
 | Activity catalogue | `bali-activity/index.html` | `assets/css/pages/bali-activity.css`, `assets/js/pages/bali-activity.js`; shared `global-shell.js` header/footer | Implemented; automated responsive browser tests pass at 360/390/1440px; awaiting physical Android visual approval |
-| Watersport activity detail master | `assets/css/watersport-detail.css` | Shared responsive layout based on `watersport-banana-boat.html`; per-page CSS retains hero image token only | Applied to 14 individual activity/package detail pages; automated responsive QA pending |
+| Watersport activity detail master | `assets/css/watersport-detail.css` | Shared responsive layout based on `watersport-banana-boat.html`; per-page CSS retains hero image token only | Applied to 14 individual activity/package detail pages; responsive Playwright smoke passed at 360/390/1440px |
 
 
 | Family | Canonical source | Shared assets | Current status |
