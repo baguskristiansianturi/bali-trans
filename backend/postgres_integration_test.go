@@ -38,8 +38,8 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 10 {
-		t.Fatalf("expected ten recorded migrations, got %d", migrationCount)
+	if migrationCount != 11 {
+		t.Fatalf("expected eleven recorded migrations, got %d", migrationCount)
 	}
 	var memberTables, economicsColumns, watersportCategory int
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('customer_accounts','customer_sessions')").Scan(&memberTables); err != nil {
@@ -47,6 +47,13 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	}
 	if memberTables != 2 {
 		t.Fatalf("expected customer account and session tables, got %d", memberTables)
+	}
+	var dashboardPreferenceTable int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name='admin_dashboard_preferences'").Scan(&dashboardPreferenceTable); err != nil {
+		t.Fatalf("check dashboard preference table: %v", err)
+	}
+	if dashboardPreferenceTable != 1 {
+		t.Fatalf("expected dashboard preference table, got %d", dashboardPreferenceTable)
 	}
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='pricing_rates' AND column_name IN ('cost_amount','operational_cost_amount','compare_at_amount')").Scan(&economicsColumns); err != nil {
 		t.Fatalf("check product economics columns: %v", err)
@@ -615,7 +622,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
 	if migrationCount != 10 {
-		t.Fatalf("expected all ten migrations recorded after legacy upgrade, got %d", migrationCount)
+		t.Fatalf("expected all eleven migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
 		t.Fatalf("reapply legacy upgrade idempotently: %v", err)
@@ -624,7 +631,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 		t.Fatalf("read migration ledger after reapply: %v", err)
 	}
 	if migrationCount != 10 {
-		t.Fatalf("reapply must not duplicate ten migration rows, got %d", migrationCount)
+		t.Fatalf("reapply must not duplicate eleven migration rows, got %d", migrationCount)
 	}
 }
 
