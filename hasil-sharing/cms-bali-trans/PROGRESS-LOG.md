@@ -593,7 +593,7 @@ Status verifikasi:
 
 ### UI admin dan cakupan
 - `admin/index.html` tetap mempertahankan label workspace lokal pada GitHub Pages; `admin/api-admin.js` mengganti label menjadi status server hanya saat API mode produksi aktif. Desain tidak dirombak.
-- Admin Workspace edit/persistence browser test pada source workflow `51630859737` lulus.
+- Admin Workspace edit/persistence browser test pada source workflow `51631646193` (juga `51631307989`) lulus.
 - Source structure workflow `51630859737` gagal pada uji pencarian Bali Activity viewport 320px untuk query `Belajar surfing`; kegagalan tersebut terpisah dari backend CMS. Langkah mobile smoke dan outbound-link guard dilewati setelah test itu gagal.
 - CMS tahap awal menyediakan login/session/CSRF, draft package, harga, itinerary, FAQ, SEO, audit event, dan API publik published-only. UI publikasi, Media Library upload, editor artikel/blog, CRUD booking/fleet, backup off-server, dan integrasi frontend publik belum selesai.
 
