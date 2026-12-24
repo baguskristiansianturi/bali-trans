@@ -312,3 +312,18 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 - [!] Browser workflow run `51636809979` gagal pada Bali Activity responsive 320px. Shared shell/footer dan Admin Workspace edit/persistence lulus; publish/unpublish browser test belum dilakukan.
 - [ ] Verifikasi publish/unpublish melalui dashboard Railway dan pastikan paket published tampil di halaman publik setelah frontend API integration tersedia.
 - [ ] Lanjutkan vertical slice: harga/promo backend, frontend One Day Tour terhubung API, booking/order, Media Library, dan operasional admin.
+
+
+## Blueprint dashboard perusahaan — backlog baru
+
+- [ ] Tinjau dan setujui `ADMIN-OPERATING-SYSTEM-ARCHITECTURE.md` sebagai blueprint operasional, keuangan, CRM, invoice, Midtrans, dan messaging.
+- [ ] Finalisasi role/permission matrix, data scopes, maker-checker, approval limits, MFA, break-glass owner, audit, dan negative-permission tests.
+- [ ] Finalisasi status booking/order, invoice/receipt/credit note, payment attempts, refund, manual payment verification, dan cancellation policy.
+- [ ] Rancang chart of accounts, double-entry journal, customer deposit liability, receivable/payable, gateway clearing/fees, expense approvals, bank/cash reconciliation, P&L dan cash flow definitions.
+- [ ] Rancang invoice numbering/versioning, tax handling, document templates, customer delivery history; review tax invoice obligations with accountant/tax advisor.
+- [ ] Implement payment provider adapter; sandbox Midtrans Snap + webhook signature/status inquiry/idempotency; evaluate Payment Link/Invoicing API for social/manual bookings.
+- [ ] Implement notification queue, email transactional, WhatsApp Business Platform/BSP official integration, template/consent/opt-out, retries and delivery webhooks.
+- [ ] Implement CRM lead pipeline, customer 360, follow-up task ownership, overdue reminders, and communication timeline.
+- [ ] Build finance module with immutable journals, period close, approvals, expense/vendor payable and reconciliation before any live money.
+- [ ] Keep finance, payment credentials, refunds, role changes, payout account changes, bulk exports and period close restricted; never grant unrestricted admin by default.
+- [ ] Run threat model and end-to-end abuse/negative permission tests before declaring readiness.
