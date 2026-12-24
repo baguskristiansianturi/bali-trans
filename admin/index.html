@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="./admin.css">
 </head>
 <body>
+<script src="./api-admin.js" defer></script>
 <header class="topbar"><a class="brand" href="./" aria-label="Bali Trans Admin"><span class="mark">BT</span><span><b>BALI TRANS</b><small>ADMIN WORKSPACE</small></span></a><div class="top-actions"><span class="mode">MODE PENGEMBANGAN</span><button id="exportTop" class="button button-quiet">Ekspor data</button></div></header>
 <main class="shell">
 <aside class="sidebar"><div class="side-label">WORKSPACE</div><button class="side-link active" data-view="overview"><span>▦</span> Ringkasan</button><button class="side-link" data-view="packages"><span>▤</span> Paket wisata</button><button class="side-link" data-view="editor"><span>＋</span> Tambah paket</button><div class="side-divider"></div><div class="side-label">DATA & BACKUP</div><button class="side-link" id="importButton"><span>↥</span> Impor backup</button><button class="side-link" id="exportSide"><span>↧</span> Ekspor backup</button><input id="importFile" type="file" accept="application/json,.json" hidden><div class="side-note"><b>Mode sementara</b><p>Data disimpan di browser perangkat ini. Belum tersinkron ke server.</p></div></aside>
