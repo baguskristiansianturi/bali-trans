@@ -11,11 +11,11 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let models=[],units=[],bookings=[],createdBooking=null,loggedIn=false;
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  let models=[],units=[],bookings=[],createdBooking=null,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
-   const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();
+   const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
    const json=(status,data,headers={})=>route.fulfill({status,contentType:'application/json',headers,body:JSON.stringify(data)});
    if(path==='/api/v1/admin/me')return json(loggedIn?200:401,loggedIn?{id:'ci-admin'}:{error:'login required'});
    if(path==='/api/v1/admin/login'){loggedIn=true;return json(200,{id:'ci-admin'},{'set-cookie':'bt_admin_csrf=ci-token; Path=/; SameSite=Lax'})}
@@ -50,7 +50,7 @@ try{
   await page.locator('[name=ends_at]').fill('2027-01-05T16:00');
   await page.locator('[name=passenger_count]').fill('3');
   await page.locator('#bookingCreateForm button[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'));
+  await page.waitForFunction(()=>document.querySelector('#bookingList')?.textContent.includes('BT-CI-001')).catch(async error=>{const state=await page.evaluate(()=>({locked:document.body.classList.contains('api-locked'),toast:document.querySelector('#toast')?.textContent,form:document.querySelector('#bookingCreateForm')?.innerText,list:document.querySelector('#bookingList')?.innerText,errors:window.__ciErrors||[]}));throw new Error('Booking UI did not update: '+JSON.stringify(state)+'; requests='+JSON.stringify(requests)+'; '+error.message)});
   await page.locator('.side-link[data-view="fleet"]').click();
   await page.locator('[name=make]').fill('Toyota');
   await page.locator('[name=model]').fill('CI Avanza');
