@@ -620,3 +620,15 @@ Status verifikasi:
 - Memperluas COMMERCE-INVENTORY-ARCHITECTURE.md bagian 11 dan memperbarui README + CHECKLIST agar spesifikasi serta urutan implementasi menjadi sumber acuan. Perubahan ini dokumentasi desain; belum ada perubahan API/UI/deployment armada.
 - Workflow validasi source structure run `51634034525` berakhir failure; GitHub Pages deploy run `51634034497` sukses hanya untuk perubahan docs. Railway app deployment tetap versi sebelumnya. Penyebab detail kegagalan workflow belum diverifikasi pada langkah ini.
 - Berikutnya implementasi bertahap: CRUD master model + foto metadata, CRUD unit fisik, blok kalender dan booking manual, alokasi/reschedule/cancel, availability service, kemudian dashboard kalender dan integrasi halaman sewa mobil. Jalankan CI dan deploy hanya setelah tes relevan lulus.
+
+
+## 25 Desember 2026 — Penyempurnaan keputusan armada, tour, harga, dan dashboard
+
+- Pengguna menegaskan bahwa foto armada adalah visual katalog; identitas penting unit adalah nomor polisi. Field plat (wilayah DK dan nomor) disediakan tetapi dibiarkan kosong sampai admin memasukkan data aktual. Kode internal unit terpisah dari plat.
+- Memisahkan availability produk tour dari availability armada rental. Paket tour diprioritaskan dan tetap dapat dipesan; pemenuhan kendaraan tour ditangani sebagai proses operasional tersendiri dan tidak boleh membuat paket otomatis sold out ketika kalender rental penuh.
+- Menetapkan harga dasar/final, harga pembanding/coret, diskon, periode promosi, target produk/opsi dan aturan kombinasi sebagai kontrol backend. Frontend hanya menampilkan hasil kalkulasi API.
+- Menetapkan modul dashboard: Pemesanan & Operasional; Konten & Katalog (blog, paket tour, aktivitas); Armada; Harga & Promosi; Pelanggan & Member; Commerce (wishlist, cart, checkout); Pengaturan.
+- Menetapkan area member dengan pendaftaran, verifikasi/login, profil, riwayat; wishlist/cart/checkout menyusul setelah fondasi order, privasi, kebijakan guest checkout, dan payment gateway dipastikan.
+- Menetapkan strategi vertical-slice: bangun satu produk One Day Tour end-to-end dari database/API admin hingga halaman pelanggan dan pemesanan; uji backend+frontend bersama, harga normal/promo, persistensi, responsive dan keamanan sebelum memperluas produk.
+- Railway Free tetap untuk uji batas sleep/cold start, kredit, stabilitas, dan deploy tanpa upgrade atau pembayaran otomatis. Bukan tempat transaksi kritis sebelum backup/restore serta hosting produksi tervalidasi.
+- Memperbarui COMMERCE-INVENTORY-ARCHITECTURE.md bagian 12–16, CHECKLIST.md, dan README.md. Perubahan dokumentasi ini belum mengimplementasikan modul atau mengubah deployment.
