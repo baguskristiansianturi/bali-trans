@@ -1,6 +1,6 @@
 # Bali Trans Go API
 
-Backend utama CMS Bali Trans. Data operasional dirancang tersimpan di PostgreSQL; tidak menggunakan localStorage sebagai sumber data operasional. Schema commerce/fleet tersedia sebagai fondasi database, tetapi endpoint CRUD dan availability untuk modul tersebut belum diimplementasikan.
+Backend utama CMS Bali Trans. Server mendengarkan pada environment `PORT` yang disediakan platform (default lokal `8080`); `HTTP_ADDR` dapat dipakai sebagai override eksplisit. Data operasional dirancang tersimpan di PostgreSQL; tidak menggunakan localStorage sebagai sumber data operasional. Schema commerce/fleet tersedia sebagai fondasi database, tetapi endpoint CRUD dan availability untuk modul tersebut belum diimplementasikan.
 
 ## Menjalankan stack pengembangan
 
