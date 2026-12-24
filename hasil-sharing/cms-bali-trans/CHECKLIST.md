@@ -239,6 +239,7 @@ Pada 24 Desember 2026, Mas Bagus menegaskan bahwa kebutuhan utama bukan memeriks
 - `2d6334a97fcffd244e0accb8ae975c349cbaace0` — admin CSS.
 - `f77f019595625ca39e25e30588c89d20141db2c5` — admin JavaScript tanpa Supabase.
 - `7cc0bc6c9e309ccaa0541f9b32669cf24ecd43fb` — service worker cache.
+- `20275fba37bfc7744c8a63e3a7cc903d7ffcea70` — perbaikan navigasi editor dan penyimpanan saat impor/hapus draft.
 
 **Batasan:** ini UI/workflow prototipe. Data disimpan lokal pada browser yang sama dan tidak tersinkron, tidak ada login aman, backend/API Go, database bersama, upload media permanen, atau publish ke frontend publik. Tidak menandai dashboard CMS maupun media upload sebagai selesai.
 
