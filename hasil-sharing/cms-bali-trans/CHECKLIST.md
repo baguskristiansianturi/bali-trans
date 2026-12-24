@@ -245,3 +245,22 @@ Pada 24 Desember 2026, Mas Bagus menegaskan bahwa kebutuhan utama bukan memeriks
 
 ### Catatan arsitektur sementara
 GitHub Pages dipakai hanya untuk menayangkan file frontend. Jangan menganggap localStorage sebagai database CMS atau penyimpanan backup tunggal. Ekspor JSON secara berkala adalah mekanisme pemindahan draft sementara, bukan backup otomatis. Implementasi berikutnya harus menyediakan backend Go dan storage persisten yang aman, kemudian menghubungkan dashboard melalui API tanpa mengubah master desain Bedugul.
+
+## Koreksi workspace — paket contoh Bedugul (24 Desember 2026)
+
+Mas Bagus menetapkan bahwa workspace tidak boleh terbuka dengan daftar paket kosong. **Bedugul Tour Bali harus menjadi satu-satunya paket contoh awal** agar alur edit dapat diuji sebelum membuat paket lain.
+
+- [x] Tambahkan seed Bedugul Tour Bali otomatis saat workspace dibuka jika fixture belum ada di browser.
+- [x] Isi fixture dari halaman master `bedugul-tour.html`: identitas paket, ringkasan/deskripsi, foto + alt, harga, itinerary waktu perkiraan, fasilitas, FAQ, dan SEO.
+- [x] Sediakan dua opsi harga sesuai master: Paket Reguler Rp700.000 per mobil dan Paket All Inclusive Rp490.000 per orang.
+- [x] Tambahkan field termasuk/tidak termasuk pada masing-masing opsi harga agar perbedaan kedua paket tidak tercampur.
+- [x] Perbaiki pemuatan kembali field list/FAQ saat membuka editor agar data contoh dapat diedit dan disimpan tanpa berubah menjadi teks `[object Object]`.
+- [ ] Uji alur pertama kali pada browser bersih: Bedugul muncul satu kali sebagai satu-satunya paket.
+- [ ] Uji edit seluruh field, simpan, refresh, lalu pastikan perubahan tetap ada.
+- [ ] Uji bahwa pembukaan ulang tidak menimpa perubahan Bedugul dan tidak menghapus draft lain.
+- [ ] Uji ekspor/impor backup setelah perubahan.
+- [ ] Verifikasi tampilan live dari HP Android.
+
+**Implementasi kode:** `admin/admin.js`, commit `5ed935577efb3efe1d5428c241cc88812bdae711` (seed fixture), dilanjutkan commit `693bf4f261800833db3700dbd145c8ed74805685` (field inklusi/eksklusi per harga dan pemuatan ulang field editor). Panduan diperbarui pada commit `f9b1f01df32a77017dd318544e060061a3068807`.
+
+**Catatan data:** harga dan isi paket disalin sebagai data latihan dari halaman Bedugul yang saat ini ada di repository; verifikasi komersial tetap diperlukan sebelum dipakai untuk penawaran publik. Seed tidak menimpa fixture yang sudah tersimpan. Penyimpanan tetap lokal di browser dan belum menjadi CMS server.
