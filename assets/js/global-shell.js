@@ -31,7 +31,7 @@
     faq: home + '?page=help-topic&item=faq',
     terms: home + '?page=terms',
     privacy: home + '?page=privacy',
-    account: 'https://bali-trans-api-production.up.railway.app/member/',
+    account: page('member/'),
     partners: home + '?page=partners'
   };
   const isHomePage = !!document.querySelector('#appContainer');
