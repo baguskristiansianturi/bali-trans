@@ -23,6 +23,11 @@ func TestDashboardStructureContract(t *testing.T) {
 	if len(got.Modules) != 15 {
 		t.Fatalf("got %d modules, want 15", len(got.Modules))
 	}
+	for _, key := range []string{"documents_invoices","payments_settlement"} {
+		var module *dashboardModule
+		for i := range got.Modules { if got.Modules[i].Key == key { module = &got.Modules[i]; break } }
+		if module == nil || module.Status != "partial" { t.Errorf("finance module %q must report partial implementation, got %#v", key, module) }
+	}
 	var pricing *dashboardModule
 	for i := range got.Modules { if got.Modules[i].Key == "pricing_promotions" { pricing = &got.Modules[i]; break } }
 	if pricing == nil || pricing.Status != "partial" { t.Fatalf("pricing module must report partial implementation, got %#v", pricing) }
