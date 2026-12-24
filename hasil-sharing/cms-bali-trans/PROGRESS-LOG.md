@@ -938,3 +938,11 @@ Status verifikasi:
 - Railway deployment `e9fee5ec-76fa-4a18-a511-ebc5ddf68896` SUCCESS; service online, one replica running, zero active warning/critical notifications. GitHub source validation JavaScript syntax and route/content checks PASS; full browser workflow still running at time of note.
 - Owner one-time password reset flag set to `false` after user changed password; database confirms `owner` remains role `owner`, active `true`.
 - Remaining CRM work: browser regression specifically for CRM create/edit/stage flows; contacts/consent, follow-up tasks, conversation timeline, deduplication/merge, customer 360, and repository/service boundaries.
+
+
+### Catatan validasi CRM/Admin — 25 Desember 2026
+
+- Source validation run `51682804223`: JavaScript syntax PASS; route/content references PASS; 57 halaman shared-shell PASS.
+- Authenticated Admin CMS smoke belum lulus: setelah alur booking/fleet/pricing/catalogue, test timeout saat mencari `.side-link[data-view="finance"]`. Ini perlu ditelusuri sebagai masalah pemuatan/registrasi navigasi Finance; jangan menandai seluruh dashboard atau CRM browser flow sebagai lulus.
+- Verifier Railway deployment `e9fee5ec-76fa-4a18-a511-ebc5ddf68896`: halaman login `/admin/` VERIFIED, asset `/admin/crm-workspace.js` HTTP 200 VERIFIED, `/healthz` HTTP 200 VERIFIED, dan endpoint CRM `/api/v1/admin/customers` tanpa sesi mengembalikan 401 VERIFIED.
+- Batas bukti: verifier asset membuktikan file CRM tersedia dan backend melindungi data; belum membuktikan create/edit CRM melalui browser setelah login.
