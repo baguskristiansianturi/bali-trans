@@ -244,6 +244,7 @@ $('changePasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();
 // Mobile navigation uses a compact drawer instead of a horizontal carousel.
 const menuButton=document.querySelector('.menu-toggle')||document.createElement('button');menuButton.type='button';menuButton.className='menu-toggle';menuButton.setAttribute('aria-label','Buka menu navigasi');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';
 if(!menuButton.isConnected)document.querySelector('.topbar')?.insertBefore(menuButton,document.querySelector('.top-actions'));
+const syncMenuButtonVisibility=()=>{menuButton.style.display=window.matchMedia('(max-width:700px)').matches?'inline-grid':''};syncMenuButtonVisibility();window.addEventListener('resize',syncMenuButtonVisibility);
 const menuScrim=document.createElement('button');menuScrim.type='button';menuScrim.className='menu-scrim';menuScrim.setAttribute('aria-label','Tutup menu');document.body.append(menuScrim);
 const closeMobileMenu=()=>{document.body.classList.remove('sidebar-open');menuButton.setAttribute('aria-expanded','false')};
 menuButton.addEventListener('click',()=>{const open=document.body.classList.toggle('sidebar-open');menuButton.setAttribute('aria-expanded',String(open))});
