@@ -89,6 +89,9 @@ func run() error {
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		return fmt.Errorf("initialize Bedugul package: %w", err)
 	}
+	if err := syncLegacyTourPackagesToCatalog(ctx, db); err != nil {
+		return fmt.Errorf("synchronize legacy packages into canonical catalogue: %w", err)
+	}
 
 	ttlHours := 12
 	if raw := os.Getenv("SESSION_TTL_HOURS"); raw != "" {

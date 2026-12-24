@@ -47,6 +47,60 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		t.Fatalf("repeat Bedugul seed should be safe: %v", err)
 	}
+	if err := syncLegacyTourPackagesToCatalog(ctx, db); err != nil {
+		t.Fatalf("bridge seeded Bedugul package into canonical catalogue: %v", err)
+	}
+	if err := syncLegacyTourPackagesToCatalog(ctx, db); err != nil {
+		t.Fatalf("repeat catalogue bridge should be idempotent: %v", err)
+	}
+
+	var linkedProductID, productStatus, robots string
+	if err := db.QueryRow(ctx, `
+		SELECT tp.catalog_product_id::text, cp.status, seo.robots_directive
+		FROM tour_packages tp
+		JOIN catalog_products cp ON cp.id=tp.catalog_product_id
+		JOIN catalog_product_seo seo ON seo.product_id=cp.id
+		WHERE tp.slug='bedugul-tour-bali'
+	`).Scan(&linkedProductID, &productStatus, &robots); err != nil {
+		t.Fatalf("read canonical Bedugul product link: %v", err)
+	}
+	if linkedProductID == "" || productStatus != "draft" || robots != "noindex,nofollow" {
+		t.Fatalf("Bedugul canonical product must remain linked draft and noindex: id=%q status=%q robots=%q", linkedProductID, productStatus, robots)
+	}
+	var rateCount, itineraryDayCount, itineraryItemCount, faqCount int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM pricing_rates WHERE product_id=$1", linkedProductID).Scan(&rateCount); err != nil {
+		t.Fatalf("count canonical rates: %v", err)
+	}
+	if err := db.QueryRow(ctx, `
+		SELECT COUNT(*) FROM catalog_product_itinerary_days WHERE product_id=$1
+	`, linkedProductID).Scan(&itineraryDayCount); err != nil {
+		t.Fatalf("count itinerary days: %v", err)
+	}
+	if err := db.QueryRow(ctx, `
+		SELECT COUNT(*) FROM catalog_product_itinerary_items i
+		JOIN catalog_product_itinerary_days d ON d.id=i.itinerary_day_id
+		WHERE d.product_id=$1
+	`, linkedProductID).Scan(&itineraryItemCount); err != nil {
+		t.Fatalf("count itinerary items: %v", err)
+	}
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM catalog_product_faqs WHERE product_id=$1", linkedProductID).Scan(&faqCount); err != nil {
+		t.Fatalf("count canonical FAQs: %v", err)
+	}
+	if rateCount != 2 || itineraryDayCount != 1 || itineraryItemCount != 5 || faqCount != 6 {
+		t.Fatalf("unexpected normalized Bedugul child records: rates=%d days=%d items=%d faqs=%d", rateCount, itineraryDayCount, itineraryItemCount, faqCount)
+	}
+	var exactRateCount int
+	if err := db.QueryRow(ctx, `
+		SELECT COUNT(*) FROM pricing_rates
+		WHERE product_id=$1 AND status='draft'
+		  AND ((label='Paket Reguler' AND amount=700000 AND rate_unit='per_vehicle')
+		    OR (label='Paket All Inclusive' AND amount=490000 AND rate_unit='per_person'))
+	`, linkedProductID).Scan(&exactRateCount); err != nil {
+		t.Fatalf("verify exact migrated draft rates: %v", err)
+	}
+	if exactRateCount != 2 {
+		t.Fatalf("legacy Bedugul draft prices must be preserved exactly, got %d matching rows", exactRateCount)
+	}
 
 	var count int
 	var status string
