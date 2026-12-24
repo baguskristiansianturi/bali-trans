@@ -14,7 +14,9 @@ COPY --from=build /out/bali-trans-api /app/bali-trans-api
 COPY --from=build /src/migrations /app/migrations
 # Rebuild the server image whenever CMS assets change so Railway serves the current admin UI.
 COPY admin/ /app/admin/
+COPY member/ /app/member/
 ENV ADMIN_STATIC_DIR=/app/admin
+ENV MEMBER_STATIC_DIR=/app/member
 USER app
 EXPOSE 8080
 ENTRYPOINT ["/app/bali-trans-api"]
