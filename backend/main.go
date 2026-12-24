@@ -54,10 +54,9 @@ func main() {
 
 func run() error {
 	databaseURL := strings.TrimSpace(os.Getenv("DATABASE_URL"))
-	adminUser := strings.TrimSpace(os.Getenv("ADMIN_USERNAME"))
 	adminPass := os.Getenv("ADMIN_PASSWORD")
-	if databaseURL == "" || adminUser == "" || len(adminPass) < 14 {
-		return errors.New("DATABASE_URL, ADMIN_USERNAME, and ADMIN_PASSWORD (minimum 14 characters) are required")
+	if databaseURL == "" || len(adminPass) < 14 {
+		return errors.New("DATABASE_URL and ADMIN_PASSWORD (minimum 14 characters) are required for the initial Owner account")
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -83,8 +82,8 @@ func run() error {
 	if err := migrate(ctx, db); err != nil {
 		return fmt.Errorf("database migration: %w", err)
 	}
-	if err := ensureInitialAdmin(ctx, db, adminUser, adminPass); err != nil {
-		return fmt.Errorf("initialize admin: %w", err)
+	if err := ensureInitialOwner(ctx, db, adminPass); err != nil {
+		return fmt.Errorf("initialize Owner account: %w", err)
 	}
 	if err := ensureBedugulSeed(ctx, db); err != nil {
 		return fmt.Errorf("initialize Bedugul package: %w", err)
@@ -390,14 +389,14 @@ func (a *app) login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var userID, hash string
+	var userID, hash, role string
 	var active bool
 	err = a.db.QueryRow(r.Context(),
-		"SELECT id::text,password_hash,active FROM admin_users WHERE username=$1", username,
-	).Scan(&userID, &hash, &active)
+		"SELECT id::text,password_hash,active,role FROM admin_users WHERE username=$1", username,
+	).Scan(&userID, &hash, &active, &role)
 	invalidCredentials := errors.Is(err, pgx.ErrNoRows)
 	if err == nil {
-		invalidCredentials = !active || bcrypt.CompareHashAndPassword([]byte(hash), []byte(input.Password)) != nil
+		invalidCredentials = !active || role != "owner" || bcrypt.CompareHashAndPassword([]byte(hash), []byte(input.Password)) != nil
 	}
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusServiceUnavailable, "layanan login sementara tidak tersedia")
@@ -597,7 +596,7 @@ func (a *app) requireAdmin(next http.Handler) http.Handler {
 		err = a.db.QueryRow(r.Context(), `
 SELECT s.user_id::text,s.csrf_hash
 FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id
-WHERE s.token_hash=$1 AND s.expires_at>NOW() AND u.active=TRUE`, hashToken(cookie.Value)).Scan(&userID, &csrfHash)
+WHERE s.token_hash=$1 AND s.expires_at>NOW() AND u.active=TRUE AND u.role='owner'`, hashToken(cookie.Value)).Scan(&userID, &csrfHash)
 		if err != nil {
 			writeError(w, http.StatusUnauthorized, "sesi tidak valid atau kedaluwarsa")
 			return
