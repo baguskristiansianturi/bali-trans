@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"net/http"
 	"regexp"
@@ -247,4 +246,3 @@ RETURNING id::text,full_name,COALESCE(email,''),COALESCE(phone,''),COALESCE(coun
 	writeJSON(w, http.StatusOK, item)
 }
 
-var _ = json.Valid
