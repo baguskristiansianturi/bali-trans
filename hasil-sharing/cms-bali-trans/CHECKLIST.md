@@ -369,7 +369,7 @@ Mas Bagus menegaskan bahwa proyek tidak boleh berhenti pada demo atau penyimpana
 - [x] Gunakan PostgreSQL migration file sebagai schema yang di-embed ke binary.
 - [x] Tambahkan integration test terhadap PostgreSQL service di GitHub Actions untuk migration dan seed Bedugul.
 - [x] Backend CI run 51562745574 lulus JavaScript syntax, PostgreSQL integration tests, Go tests, vet, Go build, dan Docker image build.
-- [~] Verifikasi ulang perubahan mode config terbaru pada backend CI run 51562824652.
+- [x] Verifikasi final mode config terbaru pada backend CI run 51562824652: JavaScript syntax, PostgreSQL integration tests, Go tests, vet, Go build, dan Docker build semuanya lulus.
 
 ### Yang masih menghalangi penggunaan permanen
 
@@ -382,3 +382,11 @@ Mas Bagus menegaskan bahwa proyek tidak boleh berhenti pada demo atau penyimpana
 - [ ] Hubungkan halaman publik ke data published dengan strategi SEO/static rendering yang mempertahankan URL dan master template Bedugul.
 
 **Catatan:** CI integration test menggunakan PostgreSQL sementara di GitHub Actions; ini membuktikan migrasi/seed dan operasi test berjalan pada PostgreSQL, bukan berarti database produksi sudah dibuat atau menyimpan data nyata.
+
+
+### Bukti akhir verifikasi — 24 Desember 2026
+
+- [x] Backend CI run 51562824652 berstatus success setelah perubahan terakhir pada Go API dan konfigurasi mode dashboard.
+- [x] Job backend mencakup JavaScript syntax, PostgreSQL service initialization, migration + Bedugul seed integration test, Go race tests, vet, build, dan production Docker image build.
+- [x] GitHub Pages deployment run 51562996656 berstatus success untuk update repository terbaru. Ini hanya mengirim website statis; tidak menjalankan Go API atau database.
+- [ ] Workflow validasi website umum run 51562996746 masih berjalan saat pencatatan ini dibuat; jangan mengklaim semua quality gates website lulus.
