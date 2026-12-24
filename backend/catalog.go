@@ -79,7 +79,7 @@ func (a *app) createCatalogCategory(w http.ResponseWriter,r *http.Request){
  if !decodeJSON(w,r,&in,8<<10){return};in.Name=strings.TrimSpace(in.Name);in.Slug=strings.ToLower(strings.TrimSpace(in.Slug));in.ParentID=strings.TrimSpace(in.ParentID);in.Description=strings.TrimSpace(in.Description)
  if in.Name==""||len(in.Name)>100||!slugPattern.MatchString(in.Slug)||len(in.Description)>500{writeError(w,400,"nama, slug, atau deskripsi kategori tidak valid");return}
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai pembuatan kategori");return};defer tx.Rollback(r.Context())
- if in.ParentID!=""{var active bool;if err=tx.QueryRow(r.Context(),"SELECT status='active' FROM catalog_categories WHERE id=$1",in.ParentID).Scan(&active);err!=nil||!active{writeError(w,400,"kategori induk tidak ditemukan atau tidak aktif");return}}
+ if in.ParentID!=""{var active bool;if err=tx.QueryRow(r.Context(),"SELECT status='active' AND parent_id IS NULL FROM catalog_categories WHERE id=$1",in.ParentID).Scan(&active);err!=nil||!active{writeError(w,400,"kategori induk tidak ditemukan atau tidak aktif");return}}
  var id string;err=tx.QueryRow(r.Context(),"INSERT INTO catalog_categories(parent_id,name,slug,description) VALUES(NULLIF($1,'')::uuid,$2,$3,$4) RETURNING id::text",in.ParentID,in.Name,in.Slug,in.Description).Scan(&id)
  if err!=nil{writeError(w,409,"kategori gagal disimpan; nama slug mungkin sudah digunakan pada induk yang sama");return}
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","catalog_category",id);err!=nil{writeError(w,500,"gagal mencatat audit kategori");return}
