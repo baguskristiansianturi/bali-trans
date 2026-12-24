@@ -623,7 +623,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger after reapply: %v", err)
 	}
-	if migrationCount != 6 {
+	if migrationCount != 10 {
 		t.Fatalf("reapply must not duplicate ten migration rows, got %d", migrationCount)
 	}
 }
