@@ -23,6 +23,12 @@ func TestDashboardStructureContract(t *testing.T) {
 	if len(got.Modules) != 15 {
 		t.Fatalf("got %d modules, want 15", len(got.Modules))
 	}
+	var pricing *dashboardModule
+	for i := range got.Modules { if got.Modules[i].Key == "pricing_promotions" { pricing = &got.Modules[i]; break } }
+	if pricing == nil || pricing.Status != "partial" { t.Fatalf("pricing module must report partial implementation, got %#v", pricing) }
+	for _, endpoint := range []string{"POST /api/v1/admin/pricing/quote","GET /api/v1/admin/promotions","POST /api/v1/admin/promotions","POST /api/v1/admin/promotions/{id}/status"} {
+		found := false; for _, actual := range pricing.Endpoints { if actual == endpoint { found = true } }; if !found { t.Errorf("pricing endpoint %q missing from registry", endpoint) }
+	}
 	var reservations *dashboardModule
 	for i := range got.Modules { if got.Modules[i].Key == "reservations_commerce" { reservations = &got.Modules[i]; break } }
 	if reservations == nil || reservations.Status != "partial" {
