@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let models=[],units=[],bookings=[],createdBooking=null,loggedIn=false,requests=[];
+  let models=[],units=[],bookings=[],promotions=[],createdBooking=null,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -25,6 +25,10 @@ try{
    if(path==='/api/v1/admin/bookings'&&method==='POST'){const body=req.postDataJSON();createdBooking={id:'booking-ci-1',booking_code:'BT-CI-001',status:'inquiry',customer_name:body.customer_name,total_amount:'375000.00',currency:'IDR',source_channel:body.source_channel,created_at:new Date().toISOString()};bookings=[createdBooking];return json(201,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]})}
    if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'}],total:1,limit:100,offset:0});
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
+   if(path==='/api/v1/admin/pricing/quote')return json(200,{pricing:{unit_price:'125000.00',quantity:'3.000',subtotal:'375000.00',discount:'37500.00',total:'337500.00',currency:'IDR',promotion_code:'CI10'},tax_note:'Tax not configured'});
+   if(path==='/api/v1/admin/promotions'&&method==='GET')return json(200,{items:promotions,total:promotions.length,limit:100});
+   if(path==='/api/v1/admin/promotions'&&method==='POST'){const b=req.postDataJSON();const item={id:'promotion-ci-1',name:b.name,code:b.code,discount_type:b.discount_type,discount_value:b.discount_value,currency:b.currency,starts_at:b.starts_at,ends_at:b.ends_at,status:b.status,usage_count:0,usage_limit:b.usage_limit};promotions=[item];return json(201,item)}
+   if(path==='/api/v1/admin/promotions/promotion-ci-1/status'&&method==='POST'){promotions[0].status=req.postDataJSON().status;return json(200,{id:'promotion-ci-1',status:promotions[0].status})}
    if(path==='/api/v1/admin/fleet/models'&&method==='GET')return json(200,{items:models,total:models.length});
    if(path==='/api/v1/admin/fleet/models'&&method==='POST'){const b=req.postDataJSON();const item={id:'model-ci-1',make:b.make,model:b.model,variant:b.variant||'',passenger_capacity:b.passenger_capacity,status:b.status};models=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units'&&method==='GET')return json(200,{items:units,total:units.length});
@@ -49,6 +53,8 @@ try{
   await page.locator('[name=starts_at]').fill('2027-01-05T08:00');
   await page.locator('[name=ends_at]').fill('2027-01-05T16:00');
   await page.locator('[name=passenger_count]').fill('3');
+  await page.locator('#bookingQuote').click();
+  await page.waitForFunction(()=>document.querySelector('#bookingQuoteResult')?.textContent.includes('337.500'));
   await page.locator('#bookingCreateForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#bookingList')?.textContent.includes('BT-CI-001')).catch(async error=>{const state=await page.evaluate(()=>({locked:document.body.classList.contains('api-locked'),toast:document.querySelector('#toast')?.textContent,form:document.querySelector('#bookingCreateForm')?.innerText,list:document.querySelector('#bookingList')?.innerText,errors:window.__ciErrors||[]}));throw new Error('Booking UI did not update: '+JSON.stringify(state)+'; requests='+JSON.stringify(requests)+'; '+error.message)});
   await page.locator('.side-link[data-view="fleet"]').click();
@@ -62,11 +68,24 @@ try{
   await page.locator('[name=license_plate]').fill('');
   await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'));
+  await page.locator('.side-link[data-view="pricing"]').click();
+  await page.waitForFunction(()=>document.querySelector('#promotionProduct')?.options.length>1);
+  await page.locator('[name=name]').fill('CI Campaign');
+  await page.locator('[name=code]').fill('CI10');
+  await page.locator('[name=discount_type]').selectOption('percentage');
+  await page.locator('[name=discount_value]').fill('10');
+  await page.locator('[name=currency]').selectOption('IDR');
+  await page.locator('[name=starts_at]').fill('2027-01-01T00:00');
+  await page.locator('[name=ends_at]').fill('2027-01-31T23:59');
+  await page.locator('[name=status]').last().selectOption('active');
+  await page.locator('#promotionProduct').selectOption('product-ci-1');
+  await page.locator('#promotionForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#promotionList')?.textContent.includes('CI10'));
   const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001')}));
   if(result.width>result.viewport+2)throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify(result));
   if(!result.bookingVisible||!result.fleetVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
-  console.log('PASS API-mode booking and fleet workspaces at '+width+'px; login, inquiry save, model/unit registration, no horizontal overflow');
+  console.log('PASS API-mode booking, fleet and pricing workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
   await page.close();
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
