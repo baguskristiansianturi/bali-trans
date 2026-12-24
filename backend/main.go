@@ -585,13 +585,28 @@ func (a *app) adminPackage(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write(withPackageID(data, id))
 }
 
+func insertPackageAuditEvent(ctx context.Context, tx pgx.Tx, actor any, action, packageID string) error {
+	_, err := tx.Exec(ctx,
+		"INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,$2,'tour_package',$3)",
+		actor, action, packageID,
+	)
+	return err
+}
+
 func (a *app) createPackage(w http.ResponseWriter, r *http.Request) {
 	data, slug, name, status, ok := readPackageInput(w, r)
 	if !ok {
 		return
 	}
+	tx, err := a.db.Begin(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memulai penyimpanan paket")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
 	var id string
-	err := a.db.QueryRow(r.Context(), `
+	err = tx.QueryRow(r.Context(), `
 INSERT INTO tour_packages(slug,name,status,data,published_at)
 VALUES($1,$2,$3,$4,CASE WHEN $3='published' THEN NOW() ELSE NULL END)
 RETURNING id::text`, slug, name, status, data).Scan(&id)
@@ -603,8 +618,14 @@ RETURNING id::text`, slug, name, status, data).Scan(&id)
 		writeError(w, http.StatusInternalServerError, "gagal menyimpan paket")
 		return
 	}
-	var actor any = r.Context().Value(sessionUserKey)
-	_, _ = a.db.Exec(r.Context(), "INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'create','tour_package',$2)", actor, id)
+	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "create", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mencatat audit pembuatan paket")
+		return
+	}
+	if err := tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan penyimpanan paket")
+		return
+	}
 	writeJSON(w, http.StatusCreated, map[string]string{"id": id})
 }
 
@@ -614,7 +635,14 @@ func (a *app) updatePackage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := r.PathValue("id")
-	tag, err := a.db.Exec(r.Context(), `
+	tx, err := a.db.Begin(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memulai pembaruan paket")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
+	tag, err := tx.Exec(r.Context(), `
 UPDATE tour_packages SET slug=$2,name=$3,status=$4,data=$5,
 published_at=CASE WHEN $4='published' THEN COALESCE(published_at,NOW()) ELSE NULL END,
 updated_at=NOW() WHERE id=$1`, id, slug, name, status, data)
@@ -630,13 +658,27 @@ updated_at=NOW() WHERE id=$1`, id, slug, name, status, data)
 		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
 		return
 	}
-	_, _ = a.db.Exec(r.Context(), "INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'update','tour_package',$2)", r.Context().Value(sessionUserKey), id)
+	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "update", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mencatat audit perubahan paket")
+		return
+	}
+	if err := tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan pembaruan paket")
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
 func (a *app) deletePackage(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
-	tag, err := a.db.Exec(r.Context(), "UPDATE tour_packages SET status='archived',data=jsonb_set(data,'{status}','\"archived\"'::jsonb),updated_at=NOW() WHERE id=$1", id)
+	tx, err := a.db.Begin(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memulai pengarsipan paket")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
+	tag, err := tx.Exec(r.Context(), "UPDATE tour_packages SET status='archived',data=jsonb_set(data,'{status}','\"archived\"'::jsonb),updated_at=NOW() WHERE id=$1", id)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "gagal mengarsipkan paket")
 		return
@@ -645,7 +687,14 @@ func (a *app) deletePackage(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "paket tidak ditemukan")
 		return
 	}
-	_, _ = a.db.Exec(r.Context(), "INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'archive','tour_package',$2)", r.Context().Value(sessionUserKey), id)
+	if err := insertPackageAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "archive", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mencatat audit pengarsipan paket")
+		return
+	}
+	if err := tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan pengarsipan paket")
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
