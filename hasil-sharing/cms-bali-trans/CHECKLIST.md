@@ -235,7 +235,19 @@ Snapshot: 25 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 ## Alternatif hosting
 
 - [x] Evaluasi awal Railway Free: tanpa kartu, $5 kredit penggunaan per bulan, container tidur saat idle, service berhenti bila kredit habis.
-- [ ] Hubungkan Railway ke ChatGPT agar deployment dapat dikerjakan langsung melalui konektor.
-- [ ] Verifikasi kuota dan batas akun, lalu deploy Go API pada Free plan saja; tetap gunakan Neon bali_trans.
+- [x] Hubungkan Railway ke ChatGPT; akun dan workspace berhasil dibaca, project `Bali Trans` berhasil dibuat.
+- [!] Railway belum mendapat akses baca ke repository GitHub `baguskristiansianturi/bali-trans`; pembuatan service `bali-trans-api` ditolak sebelum service/deployment dibuat. Berikan akses repository ke GitHub App Railway, lalu ulangi pembuatan service pada Free plan saja; tetap gunakan Neon bali_trans.
 - [ ] Uji cold start, /healthz, /readyz, login, CRUD, dan persistensi.
 - [!] Render belum berhasil membuat service karena HTTP 402; tidak ada deployment.
+
+
+## Update 25 Desember 2026 — Railway
+
+- [x] Railway terhubung dan aktif melalui ChatGPT.
+- [x] Workspace personal terdeteksi: `Bagus Kristian Sianturi's Projects`.
+- [x] Project `Bali Trans` dan environment `production` berhasil dibuat (project ID `1d7ff409-60f4-4be7-8730-88aa6e89137a`).
+- [!] Railway belum dapat membaca repo GitHub `baguskristiansianturi/bali-trans`; create service ditolak sebelum service/deployment tercipta.
+- [ ] Berikan akses repo tersebut ke GitHub App Railway melalui pengaturan instalasi GitHub App.
+- [ ] Buat service `bali-trans-api` dari branch `main`, Dockerfile `backend/Dockerfile`, Docker context root.
+- [ ] Konfigurasikan DATABASE_URL Neon dan kredensial admin melalui secret manager Railway; jangan masukkan secret ke Git.
+- [ ] Deploy dan uji /healthz, /readyz, login, CSRF, CRUD, serta persistensi database.
