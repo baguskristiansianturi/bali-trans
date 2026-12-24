@@ -432,7 +432,7 @@ INSERT INTO auth_login_attempts(bucket_key, attempts, window_started_at, blocked
 VALUES($1, 1, NOW(), NULL, NOW())
 ON CONFLICT (bucket_key) DO UPDATE SET
     attempts = CASE
-        WHEN auth_login_attempts.window_started_at <= NOW() - ($2::bigint * INTERVAL '1 second') THEN 1
+        WHEN auth_login_attempts.window_started_at <= NOW() - ($2::double precision * INTERVAL '1 second') THEN 1
         ELSE auth_login_attempts.attempts + 1
     END,
     window_started_at = CASE
@@ -443,7 +443,7 @@ ON CONFLICT (bucket_key) DO UPDATE SET
         WHEN (CASE
             WHEN auth_login_attempts.window_started_at <= NOW() - ($2::bigint * INTERVAL '1 second') THEN 1
             ELSE auth_login_attempts.attempts + 1
-        END) >= $3 THEN NOW() + ($4::bigint * INTERVAL '1 second')
+        END) >= $3 THEN NOW() + ($4::double precision * INTERVAL '1 second')
         ELSE NULL
     END,
     updated_at = NOW()`, key, int64(loginAttemptWindow.Seconds()), loginAttemptLimit, int64(loginBlockDuration.Seconds()))
