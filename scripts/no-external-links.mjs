@@ -46,37 +46,37 @@ for (const file of listFiles(ROOT)) {
   scanned++;
 
   // Inspect literal anchor destinations in HTML and JavaScript-generated markup.
-  const anchorPattern = /<a\\b[^>]*>/gi;
+  const anchorPattern = /<a\b[^>]*>/gi;
   for (const match of source.matchAll(anchorPattern)) {
     const tag = match[0];
-    const href = tag.match(/\\bhref\\s*=\\s*(['"])(.*?)\\1/i);
-    const targetBlank = /\\btarget\\s*=\\s*(['"])_blank\\1/i.test(tag);
+    const href = tag.match(/\bhref\s*=\s*(['"])(.*?)\1/i);
+    const targetBlank = /\btarget\s*=\s*(['"])_blank\1/i.test(tag);
     if (href) {
       const value = href[2].trim();
-      if (/^https?:\\/\\//i.test(value) && !isAllowed(value)) {
-        const line = source.slice(0, match.index).split('\\n').length;
+      if (/^https?:\/\//i.test(value) && !isAllowed(value)) {
+        const line = source.slice(0, match.index).split('\n').length;
         violations.push(relative + ':' + line + ' external anchor ' + value);
-      } else if (targetBlank && /\\$\\{|\\+\\s*[a-zA-Z_$][\\w$]*|\\b(?:item|photo|source|data)\\./.test(value) && !/wa\\.me|api\\.whatsapp\\.com/i.test(value)) {
-        const line = source.slice(0, match.index).split('\\n').length;
+      } else if (targetBlank && (/\$\{/.test(value) || /\+\s*[a-zA-Z_$][\w$]*/.test(value) || /\b(?:item|photo|source|data)\./.test(value)) && !/wa\.me|api\.whatsapp\.com/i.test(value)) {
+        const line = source.slice(0, match.index).split('\n').length;
         violations.push(relative + ':' + line + ' target=_blank uses an unverified dynamic destination');
       }
     } else if (targetBlank) {
-      const line = source.slice(0, match.index).split('\\n').length;
+      const line = source.slice(0, match.index).split('\n').length;
       violations.push(relative + ':' + line + ' target=_blank anchor has no literal href to verify');
     }
   }
 
   // Catch direct navigation and href assignments written in JavaScript.
   const directPatterns = [
-    /(?:window\\.open|location\\.assign|location\\.replace)\\s*\\(\\s*(['"`])(https?:\\/\\/[^'"`]+)\\1/gi,
-    /(?:window\\.location\\.href|location\\.href|[a-zA-Z_$][\\w$]*\\.href)\\s*=\\s*(['"`])(https?:\\/\\/[^'"`]+)\\1/gi,
-    /\\bhref\\s*:\\s*(['"`])(https?:\\/\\/[^'"`]+)\\1/gi,
-    /\\bsourceUrl\\s*:\\s*(['"`])(https?:\\/\\/[^'"`]+)\\1/gi
+    /(?:window\.open|location\.assign|location\.replace)\s*\(\s*(['"\x60])(https?:\/\/[^'"\x60]+)\1/gi,
+    /(?:window\.location\.href|location\.href|[a-zA-Z_$][\w$]*\.href)\s*=\s*(['"\x60])(https?:\/\/[^'"\x60]+)\1/gi,
+    /\bhref\s*:\s*(['"\x60])(https?:\/\/[^'"\x60]+)\1/gi,
+    /\bsourceUrl\s*:\s*(['"\x60])(https?:\/\/[^'"\x60]+)\1/gi
   ];
   for (const pattern of directPatterns) {
     for (const match of source.matchAll(pattern)) {
       if (!isAllowed(match[2])) {
-        const line = source.slice(0, match.index).split('\\n').length;
+        const line = source.slice(0, match.index).split('\n').length;
         violations.push(relative + ':' + line + ' external navigation/data URL ' + match[2]);
       }
     }
