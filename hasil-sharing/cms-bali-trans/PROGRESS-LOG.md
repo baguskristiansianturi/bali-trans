@@ -459,3 +459,14 @@ Status verifikasi:
 - Prinsip CMS tetap: data artikel, aktivitas/pengalaman, paket tour, transportasi, dan produk lain dikelola melalui backend; setiap tipe konten memakai master template yang terpisah dari data. Menambah konten tidak boleh memerlukan pembuatan halaman atau CSS baru; perubahan template terpusat berlaku konsisten untuk semua konten sejenis.
 - Dokumen yang diperbarui: `README.md`, `CHECKLIST.md`, dan `PROGRESS-LOG.md`.
 - Status saat pencatatan: keputusan dan backlog sudah didokumentasikan; belum ada layanan Render atau database transisi yang dibuat/deploy. Jangan menyebut backend live sebelum provision, test, dan verifikasi nyata selesai.
+
+
+## 24 Desember 2026 — audit awal dan persiapan deployment backend
+
+- Audit repository pada branch `main`: fondasi Go API, PostgreSQL migrations 001–003, autentikasi/session/CSRF, CRUD paket, seed Bedugul draft, Dockerfile, Compose, dashboard API adapter, dan backend CI sudah tersedia. Belum perlu membuat backend baru dari nol.
+- Audit workspace Render `Bali bagus` (ID internal tercatat pada tool context, bukan untuk publik): belum ada web service dan belum ada Postgres instance. Tidak ada resource yang dibuat dalam tahap audit ini.
+- Menemukan kesiapan deployment yang perlu diperbaiki: Go server sebelumnya hanya bind default `:8080` dan tidak membaca environment `PORT` dari platform. Menambahkan `httpListenAddress()` dengan prioritas `HTTP_ADDR`, fallback `PORT`, dan default lokal `:8080`, beserta unit test. Commit: `7773de5200244bb4a0043f98ea00cafd32d14bdf` dan `cf8e9fd38755565300f5a663c4af749fc20fde57`.
+- Menambahkan `render.yaml`: web service Docker Go API paket Free di Singapore, memakai `backend/Dockerfile`, health check `/healthz`, auto deploy, dan rahasia `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` sebagai nilai yang harus diisi di lingkungan Render (tidak disimpan di Git). Commit: `f2efaad4a740684fade8ce53ae885f93f35d6f18`.
+- Plugin Neon telah ditemukan dan koneksi disarankan agar PostgreSQL eksternal bisa dikelola langsung dari ChatGPT. Status saat catatan dibuat: belum tersambung. Jangan mengklaim Neon DB atau Render API sudah dibuat/live.
+- Langkah lanjutan setelah koneksi Neon: baca ketentuan plan gratis/retensi/backup aktual, buat proyek dan database PostgreSQL, simpan connection string sebagai secret Render, buat bootstrap username/password admin yang kuat, buat layanan Render dari Blueprint, lalu pantau deploy dan uji `/healthz`, `/readyz`, login, dan CRUD. Jangan gunakan resource berbayar tanpa persetujuan eksplisit.
+- Commit terbaru: `f2efaad4a740684fade8ce53ae885f93f35d6f18`. Workflow backend CI untuk commit terbaru harus diperiksa sebelum menyatakan perubahan lulus.
