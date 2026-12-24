@@ -8,15 +8,15 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 
 - [x] Keputusan produksi: Go + PostgreSQL + Hostinger VPS setelah dana tersedia.
 - [x] Keputusan fase transisi: jalankan backend Go di Render Free dan gunakan PostgreSQL eksternal gratis yang dapat dikelola melalui konektor; penyedia database final menunggu verifikasi kemampuan operasional, kuota, retensi, backup, dan migrasi.
-- [x] Audit workspace Render: workspace Bali bagus terkonfirmasi dan belum memiliki service maupun database.
+- [x] Audit workspace Render: workspace Bali bagus terkonfirmasi; belum ada service maupun database.
 - [x] Siapkan `render.yaml` untuk Go API Free di Singapore, Dockerfile backend, health check `/healthz`, dan secret env vars (tanpa kredensial di repository).
 - [x] Perbaiki Go server agar memakai `PORT` dari platform (dengan `HTTP_ADDR` sebagai override dan default lokal 8080); unit test ditambahkan.
-- [~] Backend CI sempat gagal karena test baru tersisip sebelum deklarasi `package`; posisi test sudah diperbaiki pada commit `91cd683e8ff60705ac5debe63445cc930f68b499`. Menunggu workflow ulang yang lulus.
-- [!] Hubungkan Neon agar database eksternal gratis dapat dibuat dan dikelola; setelah terhubung verifikasi paket, kuota, retensi/pause, backup/restore, dan koneksi.
-- [ ] Provision PostgreSQL Neon dan Render backend Free setelah prasyarat database serta secret siap; gunakan data uji/non-kritis dan pastikan tidak ada resource berbayar.
+- [x] Backend CI pada commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f` lulus (run `51614800592`), termasuk unit test pemilihan `PORT`.
+- [x] Hubungkan Neon; project `bali-trans-postgres` PostgreSQL 17 Free berhasil dibuat di Singapore (database `bali_trans`, branch `production`). Batas history retention akun 6 jam; compute suspend timeout tidak dapat diubah pada akun ini.
+- [!] Database Neon sudah diprovisikan, tetapi migrasi schema belum dijalankan dan belum ada data. Render Blueprint `exs-dcmjljeq1p3s73dh19bg` gagal planning dengan `need_payment_info`; belum ada Render service/deploy. Perlu penyelesaian payment info di Render dan secret bootstrap admin minimal 14 karakter; jangan aktifkan paket berbayar.
 - [x] Fondasi Go API, schema PostgreSQL, seed Bedugul draft, Dockerfile/Compose, dan CI backend tersedia.
 - [x] Adapter dashboard untuk mode API telah ditambahkan dan dipisahkan dari mode GitHub Pages.
-- [!] VPS produksi, database permanen produksi, domain/HTTPS, backup off-server, dan cutover belum tersedia. Fase gratis sementara belum diprovisikan.
+- [!] VPS produksi, database permanen produksi, domain/HTTPS, backup off-server, dan cutover belum tersedia. Fase gratis sementara baru memiliki project database Neon; API belum live.
 - [~] Audit dan penyelesaian dashboard API, workflow paket, kualitas backend, serta fondasi komersial/armada.
 - [x] Schema domain katalog, armada, availability, booking, pricing, promotions, dan homepage offers ditambahkan dan lulus CI PostgreSQL integration.
 - [ ] Integrasi frontend publik, Media Library, Blog CMS, dan produk lain belum selesai.
@@ -220,3 +220,4 @@ Snapshot: 24 Desember 2026. Checklist ini adalah daftar kerja aktif dan kanonis.
 3. Catat bukti test, workflow run, commit, dan batasan tepat di `PROGRESS-LOG.md`.
 4. Jika item tidak relevan lagi, pindahkan ke catatan keputusan/arsip dengan alasan; jangan diam-diam menghapus riwayat.
 5. Checklist ini hanya berisi pekerjaan aktif. Detail kronologi jangan ditempel berulang di sini.
+\n## Update 24 Desember 2026 — infrastruktur transisi dan regresi\n\n- [x] Project Neon Free dibuat: `shiny-shape-01435072`, PostgreSQL 17, `aws-ap-southeast-1`, database `bali_trans`, branch `production`; belum ada data operasional.\n- [!] Render Blueprint sudah dibuat, tetapi planning berhenti pada `need_payment_info`; tidak ada resource Render yang dibuat.\n- [x] Go backend CI run `51614800592` success pada commit `edb150aa2179cc4582a6cbd6100d51e6ef87407f`.\n- [!] Website validation run `51614800591` gagal pada test pencarian Things To Do di viewport 320px untuk query “Belajar surfing”; perbaiki perilaku pencarian atau ekspektasi test berdasarkan spesifikasi yang benar, lalu jalankan ulang keseluruhan workflow.\n- [ ] Jalankan migrasi database dan uji endpoint setelah Render service dapat dibuat dan secret bootstrap admin tersedia.\n- [ ] Uji backup/restore, retensi, dan migrasi ke VPS sebelum menyimpan data bisnis penting.\n
