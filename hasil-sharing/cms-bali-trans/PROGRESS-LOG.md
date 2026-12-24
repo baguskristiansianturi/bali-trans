@@ -376,3 +376,8 @@ Schema komersial/armada dan migration runner telah lulus CI PostgreSQL. Belum ad
 - Aturan transisi publish/unpublish yang eksplisit, validasi nested data paket, pagination/filter/sorting, optimistic concurrency, context timeout per-handler, dan uji graceful shutdown.
 - Sinkronisasi transaksional tour_packages ke catalog_products, CRUD armada/produk, availability, alokasi unit, booking/idempotency, pricing/promo, media, dan CMS blog.
 - Koneksi VPS Hostinger, database produksi, secrets, TLS/domain, backup/restore, dan uji alur booking nyata belum dapat disahkan tanpa akses konfigurasi hosting.
+## 24 Desember 2026 — kompatibilitas upgrade schema PostgreSQL lama
+
+- Integration test baru membuat schema PostgreSQL terisolasi dari migration 001 tanpa schema_migrations, lalu menjalankan migration runner. Runner membuat ledger, mengadopsi schema lama melalui migration 001 idempotent, dan menerapkan migration 002 serta 003.
+- Test memastikan ledger berisi tiga versi, lalu menjalankan migrate kembali dan memastikan tidak ada duplikasi version row.
+- Backend CI run 51599312525 lulus seluruh rangkaian: PostgreSQL integration tests termasuk legacy upgrade, Go race+coverage, go vet, API build, dan production Docker image build.
