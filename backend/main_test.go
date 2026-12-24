@@ -1,3 +1,27 @@
+func TestHTTPListenAddress(t *testing.T) {
+	t.Run("platform PORT", func(t *testing.T) {
+		t.Setenv("HTTP_ADDR", "")
+		t.Setenv("PORT", "10000")
+		if got := httpListenAddress(); got != ":10000" {
+			t.Fatalf("expected Render PORT binding, got %q", got)
+		}
+	})
+	t.Run("explicit address takes precedence", func(t *testing.T) {
+		t.Setenv("HTTP_ADDR", "0.0.0.0:9090")
+		t.Setenv("PORT", "10000")
+		if got := httpListenAddress(); got != "0.0.0.0:9090" {
+			t.Fatalf("expected explicit HTTP_ADDR, got %q", got)
+		}
+	})
+	t.Run("local default", func(t *testing.T) {
+		t.Setenv("HTTP_ADDR", "")
+		t.Setenv("PORT", "")
+		if got := httpListenAddress(); got != ":8080" {
+			t.Fatalf("expected local default port, got %q", got)
+		}
+	})
+}
+
 package main
 
 import (
