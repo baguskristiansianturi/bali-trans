@@ -9,7 +9,7 @@
       image:'https://commons.wikimedia.org/wiki/Special:FilePath/Cliff_at_Uluwatu_temple,_Bali.jpg?width=1100',
       alt:'Pura Luhur Uluwatu di tebing Bali',
       description:'Nikmati Uluwatu, pertunjukan seni Bali, Kintamani, Tirta Empul, Tegallalang, dan senja Tanah Lot dalam perjalanan tiga hari.',
-      href:'./index.html?page=package-3-hari-2-malam'
+      href:'./paket-wisata-bali-3-hari-2-malam.html'
     },
     {
       id:'4-hari-3-malam',title:'Paket Wisata Bali 4 Hari 3 Malam',
@@ -17,7 +17,7 @@
       image:'https://commons.wikimedia.org/wiki/Special:FilePath/Kelingking_Beach,_Nusa_Penida.jpg?width=1100',
       alt:'Pemandangan Kelingking Beach Nusa Penida',
       description:'Jelajahi Bali Selatan, Ubud, Kintamani, dan Nusa Penida dalam rangkaian perjalanan empat hari.',
-      href:'./index.html?page=package-4-hari-3-malam'
+      href:'./paket-wisata-bali-4-hari-3-malam.html'
     },
     {
       id:'5-hari-4-malam',title:'Paket Wisata Bali 5 Hari 4 Malam',
