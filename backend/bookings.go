@@ -2,6 +2,7 @@ package main
 
 import (
  "context"
+ "crypto/sha256"
  "crypto/rand"
  "encoding/hex"
  "encoding/json"
@@ -108,10 +109,13 @@ func (a *app) createBooking(w http.ResponseWriter,r *http.Request) {
  end,err:=time.Parse(time.RFC3339,strings.TrimSpace(in.Item.EndsAt));if err!=nil||!end.After(start){writeError(w,400,"ends_at harus setelah starts_at dan memakai RFC3339");return}
  if in.CustomerID==""&&(in.CustomerName==""||(in.CustomerEmail==""&&in.CustomerPhone=="")){writeError(w,400,"customer_name dan email atau telepon wajib diisi untuk pelanggan baru");return}
  if len(in.CustomerName)>200||len(in.CustomerEmail)>254||len(in.CustomerPhone)>40{writeError(w,400,"data pelanggan melebihi batas");return}
+ fingerprintBytes,_:=json.Marshal(in)
+ fingerprint:=fmt.Sprintf("%x",sha256.Sum256(fingerprintBytes))
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi booking");return};defer tx.Rollback(r.Context())
- var existingID string
- err=tx.QueryRow(r.Context(),"SELECT id::text FROM bookings WHERE idempotency_key=$1",key).Scan(&existingID)
- if err==nil {item,readErr:=readBookingTx(r.Context(),tx,existingID);if readErr!=nil{writeError(w,500,"gagal membaca booking terdahulu");return};writeJSON(w,200,item);return}
+ if _,err=tx.Exec(r.Context(),"SELECT pg_advisory_xact_lock(hashtextextended($1,0))",key);err!=nil{writeError(w,500,"gagal mengunci kunci idempotensi");return}
+ var existingID,existingFingerprint string
+ err=tx.QueryRow(r.Context(),"SELECT id::text,COALESCE(idempotency_fingerprint,'') FROM bookings WHERE idempotency_key=$1",key).Scan(&existingID,&existingFingerprint)
+ if err==nil {if existingFingerprint!=fingerprint{writeError(w,409,"Idempotency-Key sudah digunakan untuk data booking yang berbeda");return};if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyelesaikan pengulangan booking");return};item,readErr:=readBooking(r.Context(),a,existingID);if readErr!=nil{writeError(w,500,"gagal membaca booking terdahulu");return};writeJSON(w,200,item);return}
  if !errors.Is(err,pgx.ErrNoRows){writeError(w,500,"gagal memeriksa idempotency booking");return}
  customerID:=in.CustomerID
  if customerID!="" {var active bool;err=tx.QueryRow(r.Context(),"SELECT status='active' FROM customers WHERE id=$1",customerID).Scan(&active);if errors.Is(err,pgx.ErrNoRows)||err==nil&&!active{writeError(w,400,"pelanggan tidak ditemukan atau tidak aktif");return};if err!=nil{writeError(w,400,"customer_id tidak valid");return}
@@ -128,7 +132,7 @@ func (a *app) createBooking(w http.ResponseWriter,r *http.Request) {
  var codeBytes [5]byte;if _,err:=rand.Read(codeBytes[:]);err!=nil{writeError(w,500,"gagal membuat kode booking");return}
  bookingCode:="BT-"+time.Now().In(mustLocation(in.ServiceTimezone)).Format("20060102")+"-"+strings.ToUpper(hex.EncodeToString(codeBytes[:]))
  var bookingID string
- err=tx.QueryRow(r.Context(),`INSERT INTO bookings(booking_code,status,customer_id,customer_name,customer_email,customer_phone,customer_notes,source_channel,external_reference,service_timezone,currency,idempotency_key,subtotal_amount,total_amount,price_snapshot) VALUES($1,'inquiry',$2,$3,NULLIF($4,''),NULLIF($5,''),NULLIF($6,''),$7,NULLIF($8,''),$9,$10,$11,0,0,'{}'::jsonb) RETURNING id::text`,bookingCode,customerID,in.CustomerName,in.CustomerEmail,in.CustomerPhone,in.CustomerNotes,in.SourceChannel,in.ExternalReference,in.ServiceTimezone,currency,key).Scan(&bookingID)
+ err=tx.QueryRow(r.Context(),`INSERT INTO bookings(booking_code,status,customer_id,customer_name,customer_email,customer_phone,customer_notes,source_channel,external_reference,service_timezone,currency,idempotency_key,idempotency_fingerprint,subtotal_amount,total_amount,price_snapshot) VALUES($1,'inquiry',$2,$3,NULLIF($4,''),NULLIF($5,''),NULLIF($6,''),$7,NULLIF($8,''),$9,$10,$11,$12,0,0,'{}'::jsonb) RETURNING id::text`,bookingCode,customerID,in.CustomerName,in.CustomerEmail,in.CustomerPhone,in.CustomerNotes,in.SourceChannel,in.ExternalReference,in.ServiceTimezone,currency,key,fingerprint).Scan(&bookingID)
  if err!=nil{writeError(w,500,"gagal membuat booking");return}
  var itemID string
  err=tx.QueryRow(r.Context(),`INSERT INTO booking_items(booking_id,product_id,starts_at,ends_at,passenger_count,title_snapshot,quantity,unit_price,line_total,currency,price_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8::numeric,($7::numeric*$8::numeric),$9,$10::jsonb) RETURNING id::text`,bookingID,productID,start.UTC(),end.UTC(),in.Item.PassengerCount,productName,fmt.Sprintf("%.3f",quantity),unitPrice,currency,mustJSON(map[string]any{"product_id":productID,"product_name":productName,"rate_id":rateID,"rate_label":rateLabel,"rate_unit":rateUnit,"unit_price":unitPrice,"currency":currency,"quantity":fmt.Sprintf("%.3f",quantity)})).Scan(&itemID)
