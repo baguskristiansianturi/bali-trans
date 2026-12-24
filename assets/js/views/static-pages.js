@@ -308,13 +308,13 @@
                 <section class="bg-slate-950 text-white"><div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
                     <p class="text-xs font-extrabold uppercase tracking-[.18em] text-teal-300">Bali Trans</p>
                     <h1 class="mt-3 text-3xl font-black sm:text-4xl">Photo credits</h1>
-                    <p class="mt-4 max-w-3xl text-sm leading-6 text-slate-300">Some destination photographs are sourced from Wikimedia Commons. Credits and license links are listed below. Images are resized for display; the original files and license terms are available from each source page.</p>
+                    <p class="mt-4 max-w-3xl text-sm leading-6 text-slate-300">Some destination photographs are sourced from Wikimedia Commons. Photographer names and license types are listed below as plain-text credits.</p>
                 </div></section>
                 <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
                     <div class="space-y-3">${credits.map((item,index)=>`
                         <article class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
                             <div class="flex items-start gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-xs font-extrabold text-teal-800">${String(index+1).padStart(2,'0')}</span>
-                            <div class="min-w-0"><h2 class="font-extrabold text-slate-900">${item.name}</h2><p class="mt-1 text-sm text-slate-600">Author: ${item.author} · License: <a class="font-semibold text-teal-700 underline" href="${item.licenseUrl}" target="_blank" rel="noopener noreferrer">${item.license}</a></p><a class="mt-2 inline-flex text-xs font-bold text-slate-500 underline" href="${item.file}" target="_blank" rel="noopener noreferrer">View original source</a></div></div>
+                            <div class="min-w-0"><h2 class="font-extrabold text-slate-900">${item.name}</h2><p class="mt-1 text-sm text-slate-600">Author: ${item.author} · License: <span class="font-semibold text-teal-700">${item.license}</span></p><p class="mt-2 text-xs text-slate-500">Source: ${item.name}</p></div></div>
                         </article>`).join('')}</div>
                     <button type="button" onclick="navigateTo('home')" class="mt-7 rounded-xl bg-teal-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-teal-700">Back to Bali Trans</button>
                 </section>
