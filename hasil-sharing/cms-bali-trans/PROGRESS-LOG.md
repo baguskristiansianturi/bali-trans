@@ -665,3 +665,13 @@ Status verifikasi:
 - Ini masih rancangan, bukan implementasi modul. Belum ada payment gateway live, invoice otomatis, WhatsApp/email otomatis, general ledger, cash flow dashboard atau approval engine yang boleh dianggap tersedia.
 - Implementation order: governance/security → One Day Tour vertical slice → invoice/payment sandbox → finance core → CRM/messaging → fleet and other products → production readiness.
 - Referensi provider yang diperiksa: Midtrans docs (notifications, access keys, invoicing, payment link); Meta WhatsApp Business Platform/template docs; Postmark delivery webhook docs. URL rujukan tercantum di blueprint.
+
+
+## 25 Desember 2026 — keputusan backend-first dan denah sistem perusahaan
+
+- Pengguna menetapkan bahwa dashboard harus dirancang sebagai sistem manajemen perusahaan pariwisata terpadu, bukan kumpulan halaman CMS/booking. Modul inti mencakup command center, CRM/sales, reservasi/commerce, produk/katalog, pricing/promosi, operasional/dispatch, fleet/aset, supplier/partner, dokumen/invoice, payment/settlement, finance/accounting, content/marketing, communication/automation, reporting/BI, serta system foundation.
+- Keputusan arsitektur: satu Go API + PostgreSQL sebagai sumber data tunggal, modular monolith sebagai bentuk awal, Admin Dashboard dan website publik sebagai client terpisah; customer/partner portal dapat menyusul tanpa database terpisah.
+- Urutan disepakati: backend schema/domain/API/OpenAPI/tests dahulu; frontend baru diintegrasikan setelah kontrak domain stabil. Frontend existing dipertahankan sementara dan tidak direfaktor prematur.
+- Kewenangan staf, RBAC rinci, approval matrix dan maker-checker ditunda ke tahap governance akhir sesuai arahan pengguna; jangan menghambat fondasi data bisnis, tetapi desain harus tetap extensible.
+- Ditambahkan MASTER-BACKEND-FOUNDATION.md, checklist P0-B4, capability register platform, serta migration 004 schema additive untuk customer/CRM, consent, vendor, booking extension/history, operational assignment, fleet maintenance, media/content, invoice, payment, finance, messaging dan business settings. Migration 004 belum dinyatakan lulus sebelum PostgreSQL CI; tidak ada data pelanggan, transaksi, unit, harga atau vendor fiktif yang dimasukkan.
+- Implementasi API/service/worker/OpenAPI dan pengujian tiap domain masih pekerjaan aktif. Tidak ada frontend redesign atau deployment produksi yang dilakukan pada tahap dokumentasi/schema awal ini.
