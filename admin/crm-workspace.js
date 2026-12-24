@@ -1,3 +1,4 @@
+// CRM workspace: server-backed customer and lead management; exercised by admin-api-workspace-smoke.mjs.
 (()=>{'use strict';if(!window.BALI_TRANS_API_MODE)return;
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,c='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency:c,maximumFractionDigits:0}).format(Number(v||0));
