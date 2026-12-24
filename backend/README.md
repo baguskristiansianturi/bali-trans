@@ -23,7 +23,7 @@ Akun admin awal dibuat hanya ketika tabel admin masih kosong. Kredensial dibaca 
 - `DELETE /api/v1/admin/packages/{id}` — mengarsipkan paket, bukan hard delete.
 - `GET /api/v1/packages` dan `GET /api/v1/packages/{slug}` — hanya konten published.
 
-Mutasi admin membutuhkan cookie sesi dan header `X-CSRF-Token` yang nilainya sama dengan cookie CSRF. Cookie sesi HttpOnly; cookie Secure diaktifkan melalui `COOKIE_SECURE=true`. Untuk production, tempatkan dashboard dan API pada origin yang sama (atau konfigurasi origin HTTPS yang tepat), aktifkan TLS, dan gunakan `COOKIE_SECURE=true`.
+Mutasi admin membutuhkan cookie sesi dan header `X-CSRF-Token` yang nilainya sama dengan cookie CSRF. Cookie sesi HttpOnly; cookie Secure diaktifkan melalui `COOKIE_SECURE=true`. Login dibatasi hingga 5 kegagalan per 15 menit untuk kombinasi IP dan username; bucket diblokir 15 menit dan API mengembalikan HTTP 429 dengan `Retry-After`. Sesi kedaluwarsa dibersihkan saat startup dan setiap jam. Untuk production, tempatkan dashboard dan API pada origin yang sama (atau konfigurasi origin HTTPS yang tepat), aktifkan TLS, dan gunakan `COOKIE_SECURE=true`.
 
 ## Data Bedugul awal
 
@@ -42,7 +42,7 @@ Migration `002_commerce_fleet_availability.sql` menyediakan fondasi tabel untuk:
 - promo harga beserta target produk/rate;
 - penempatan penawaran homepage yang dapat aktif tanpa diskon.
 
-Migration runner memakai `schema_migrations`, urutan file SQL, transaksi, dan advisory lock. PostgreSQL integration CI run `51565602890` berhasil menguji migration, idempotence, relasi katalog/harga/promo/homepage, dan pencegahan double allocation pada satu unit.
+Migration runner memakai `schema_migrations`, urutan file SQL, transaksi, dan advisory lock. Migration 003 menambahkan bucket rate limit login yang menyimpan hash IP/username, bukan nilai mentah. PostgreSQL integration CI run `51565602890` berhasil menguji migration, idempotence, relasi katalog/harga/promo/homepage, dan pencegahan double allocation pada satu unit.
 
 **Belum tersedia sebagai API:** CRUD master armada, katalog produk bersama, kalender availability, booking/allocation, kalkulasi harga/promo, serta homepage offers. Schema database yang sudah ada bukan berarti fitur dashboard atau frontend sudah berfungsi.
 
