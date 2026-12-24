@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -202,6 +203,73 @@ func TestBusinessFoundationMigrationCreatesCoreDomainsWithoutBusinessFixtures(t 
 	}
 	if customerCount != 0 || vendorCount != 0 || invoiceCount != 0 || paymentCount != 0 {
 		t.Fatalf("migration must not create fake business records: customers=%d vendors=%d invoices=%d payments=%d", customerCount, vendorCount, invoiceCount, paymentCount)
+	}
+}
+
+
+func TestCRMCustomerAPICreatesListsUpdatesAndAudits(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("TEST_DATABASE_URL is not configured")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatalf("connect test database: %v", err)
+	}
+	defer db.Close()
+	if err := migrate(ctx, db); err != nil {
+		t.Fatalf("apply migrations: %v", err)
+	}
+
+	suffix := time.Now().UTC().Format("20060102150405000000000")
+	var actorID string
+	if err := db.QueryRow(ctx, "INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-test-only') RETURNING id::text", "ci-crm-"+suffix).Scan(&actorID); err != nil {
+		t.Fatalf("create admin actor: %v", err)
+	}
+	app := &app{db: db}
+	withActor := func(req *http.Request) *http.Request {
+		return req.WithContext(context.WithValue(req.Context(), sessionUserKey, actorID))
+	}
+	email := "crm-" + suffix + "@example.test"
+	body := `{"full_name":"CRM Integration Customer","email":"` + email + `","phone":"+628123456789","country_code":"ID","preferred_language":"id","notes":"synthetic integration fixture"}`
+	createReq := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/customers", strings.NewReader(body)))
+	createRec := httptest.NewRecorder()
+	app.createCustomer(createRec, createReq)
+	if createRec.Code != http.StatusCreated {
+		t.Fatalf("create customer status=%d body=%s", createRec.Code, createRec.Body.String())
+	}
+	var created customerRecord
+	if err := json.Unmarshal(createRec.Body.Bytes(), &created); err != nil {
+		t.Fatalf("decode created customer: %v", err)
+	}
+	if created.ID == "" || created.Email != email || created.FullName != "CRM Integration Customer" {
+		t.Fatalf("unexpected created customer: %#v", created)
+	}
+
+	listReq := withActor(httptest.NewRequest(http.MethodGet, "/api/v1/admin/customers?q=CRM+Integration", nil))
+	listRec := httptest.NewRecorder()
+	app.adminCustomers(listRec, listReq)
+	if listRec.Code != http.StatusOK || !strings.Contains(listRec.Body.String(), email) || !strings.Contains(listRec.Body.String(), `"total":1`) {
+		t.Fatalf("customer list did not return created customer: status=%d body=%s", listRec.Code, listRec.Body.String())
+	}
+
+	updatedBody := `{"full_name":"CRM Integration Customer Updated","email":"` + email + `","phone":"+628123456789","country_code":"ID","preferred_language":"en","notes":"updated synthetic fixture"}`
+	updateReq := withActor(httptest.NewRequest(http.MethodPut, "/api/v1/admin/customers/"+created.ID, strings.NewReader(updatedBody)))
+	updateReq.SetPathValue("id", created.ID)
+	updateRec := httptest.NewRecorder()
+	app.updateCustomer(updateRec, updateReq)
+	if updateRec.Code != http.StatusOK || !strings.Contains(updateRec.Body.String(), "CRM Integration Customer Updated") {
+		t.Fatalf("update customer failed: status=%d body=%s", updateRec.Code, updateRec.Body.String())
+	}
+
+	var auditCount int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM audit_events WHERE resource_type='customer' AND resource_id=$1", created.ID).Scan(&auditCount); err != nil {
+		t.Fatalf("count customer audit events: %v", err)
+	}
+	if auditCount != 2 {
+		t.Fatalf("expected create and update audit events, got %d", auditCount)
 	}
 }
 
