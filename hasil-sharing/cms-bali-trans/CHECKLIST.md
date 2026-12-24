@@ -357,3 +357,28 @@ Mas Bagus menegaskan bahwa proyek tidak boleh berhenti pada demo atau penyimpana
 - Hosting produksi tetap Hostinger sesuai keputusan Mas Bagus. Jangan memindahkan proyek ke Supabase atau membuat resource berbayar lain tanpa persetujuan.
 - Dashboard GitHub Pages yang lama masih localStorage. Ia adalah artefak transisi, bukan CMS operasional dan bukan tempat menyimpan data penting.
 - Belum boleh menandai CMS selesai sampai dashboard terintegrasi, database aktif, backup/restore, dan alur nyata diverifikasi.
+
+
+## Integrasi dashboard Go API dan seed Bedugul — 24 Desember 2026
+
+- [x] Tambahkan adapter admin/api-admin.js untuk login, session check, logout, fetch daftar paket, create/update, archive, filter, dan export melalui REST API.
+- [x] Pertahankan dashboard GitHub Pages dalam mode preview lama; admin/config.js statis menetapkan API mode false.
+- [x] Go server menyajikan admin/config.js dinamis dengan API mode true, sehingga deployment backend memakai API tanpa mengandalkan deteksi hostname.
+- [x] Tambahkan login screen mobile-friendly dan logout ke dashboard mode backend.
+- [x] Tambahkan Bedugul starter seed dengan status draft dan insert idempotent berdasarkan slug; seed tidak menimpa data yang sudah ada.
+- [x] Gunakan PostgreSQL migration file sebagai schema yang di-embed ke binary.
+- [x] Tambahkan integration test terhadap PostgreSQL service di GitHub Actions untuk migration dan seed Bedugul.
+- [x] Backend CI run 51562745574 lulus JavaScript syntax, PostgreSQL integration tests, Go tests, vet, Go build, dan Docker image build.
+- [~] Verifikasi ulang perubahan mode config terbaru pada backend CI run 51562824652.
+
+### Yang masih menghalangi penggunaan permanen
+
+- [ ] Provision server Hostinger dan PostgreSQL pada server tersebut; belum ada resource aktif.
+- [ ] Set ADMIN_USERNAME, ADMIN_PASSWORD, DATABASE_URL, ADMIN_ORIGIN, COOKIE_SECURE=true melalui environment server (jangan commit rahasia).
+- [ ] Konfigurasi HTTPS, domain, reverse proxy, dan batas akses jaringan.
+- [ ] Tambahkan backup PostgreSQL terjadwal di lokasi terpisah dan lakukan uji restore.
+- [ ] Jalankan container di server dan verifikasi /healthz serta /readyz.
+- [ ] Uji login dan CRUD dari HP terhadap database server aktif.
+- [ ] Hubungkan halaman publik ke data published dengan strategi SEO/static rendering yang mempertahankan URL dan master template Bedugul.
+
+**Catatan:** CI integration test menggunakan PostgreSQL sementara di GitHub Actions; ini membuktikan migrasi/seed dan operasi test berjalan pada PostgreSQL, bukan berarti database produksi sudah dibuat atau menyimpan data nyata.
