@@ -811,5 +811,5 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Wajibkan ketentuan rental dengan sopir sebelum produk dapat dipublikasikan.
 - [x] Booking memvalidasi batas waktu pemesanan, jam operasional, durasi maksimum, dan durasi yang termasuk; ketentuan layanan disimpan sebagai snapshot pada item booking.
 - [x] Overtime yang belum terhitung pada pricing engine ditolak sementara agar pelanggan tidak undercharged.
-- [~] CI run `51775089662` pada commit `1f242792314bb5f95c7013ccc57ce615fe8fbadc`: OpenAPI YAML, PostgreSQL integration (termasuk schedule validation + terms snapshot), Go race tests, vet dan Go build PASS; Docker image build masih berjalan.
+- [x] CI run `51775089662` pada commit `1f242792314bb5f95c7013ccc57ce615fe8fbadc` PASS: OpenAPI YAML, PostgreSQL integration (termasuk schedule validation + terms snapshot), Go race tests, vet, Go build dan Docker image build.
 - [ ] Lanjutkan typed configuration untuk aturan self-drive, tiket (entitlement/slot/allotment/issuance/redemption), dan komponen tur.
