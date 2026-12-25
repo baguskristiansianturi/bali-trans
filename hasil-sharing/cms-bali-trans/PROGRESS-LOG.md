@@ -1238,5 +1238,6 @@ Status verifikasi:
 - PDF invoice diperbarui menjadi layout A4 bermerek navy, hierarki tipografi, pembungkusan teks dan page break otomatis menggunakan renderer Go internal (tanpa provider eksternal).
 - Menambahkan integration assertions: PDF draft harus ditolak, PDF issued harus berstatus 200 dan memiliki identitas invoice.
 - Commit implementasi berurutan: `07539ed1` (Member API UI), `6261fa17` (Admin PDF handler), `5951fb63` (route Owner), `5ffc2a78` (tombol Finance), `9cac10d7` + `8a3804aa` (PDF layout), `b0abda00` (integration test).
-- CI/deploy dipicu oleh push; hasil akhir masih menunggu pemeriksaan. Belum ada klaim deploy/live atau browser acceptance sampai workflow dan endpoint diverifikasi.
+- Penyempurnaan lanjutan: `8d526b8a` (compile fix renderer), `bebe15a4` + `21e11428` (currency/status/date formatting dan private no-store PDF), `f520c1ef` (private no-store API Member), `36e74d9b` (aksi invoice responsif di HP), `149f8e23` + `7f0f2c85` (label status Indonesia di Owner), `69983d5b` (OpenAPI endpoint PDF Owner).
+- Push awal menemukan variabel loop PDF yang tidak digunakan; sudah diperbaiki pada `8d526b8a`. Push validasi final berjalan pada commit `69983d5b`; hasil backend tests, source/browser validation, Pages deployment, dan Railway deployment masih menunggu. Belum ada klaim deploy/live atau browser acceptance sampai workflow dan endpoint diverifikasi.
 - Tidak ada integrasi WhatsApp, email, SMTP, OTP eksternal, QR/e-voucher, atau payment gateway pada tahap ini.
