@@ -144,7 +144,7 @@ WITH days AS (
 )
 SELECT d.day::text,
        (SELECT COUNT(*) FROM bookings b WHERE (b.created_at AT TIME ZONE 'Asia/Makassar')::date=d.day)::int,
-       COALESCE((SELECT SUM(p.amount) FROM payments p WHERE p.status='succeeded' AND p.paid_at IS NOT NULL
+       COALESCE((SELECT SUM(p.amount) FROM payments p WHERE p.status='succeeded' AND p.currency='IDR' AND p.paid_at IS NOT NULL
                  AND (p.paid_at AT TIME ZONE 'Asia/Makassar')::date=d.day),0)::numeric(14,2)::text
 FROM days d ORDER BY d.day
 `)
