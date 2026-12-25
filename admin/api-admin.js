@@ -183,11 +183,45 @@ $('catalogAddCategory').addEventListener('click',()=>$('catalogCategoryFormWrap'
 $('catalogCancelCategory').addEventListener('click',()=>$('catalogCategoryFormWrap').classList.add('hidden'));
 $('catalogCategoryName').addEventListener('input',()=>{$('catalogCategorySlug').value=$('catalogCategoryName').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')});
 $('catalogCategoryForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),name=String(f.get('name')||'').trim(),slug=String(f.get('slug')||'').trim();const button=e.submitter;button.disabled=true;try{await api('/admin/catalog/categories',{method:'POST',body:JSON.stringify({name,slug,parent_id:String(f.get('parent_id')||''),description:String(f.get('description')||'')})});e.currentTarget.reset();$('catalogCategoryFormWrap').classList.add('hidden');await loadCatalogCategories();$('catalogCategory').value='';notify('Kategori baru berhasil disimpan.')}catch(err){notify(err.message)}finally{button.disabled=false}});
+let editingCatalogProductId='',editingCatalogRateId='';
 const loadCatalogProducts=async()=>{
  const d=await api('/admin/catalog/products?limit=50');const rows=d.items||[];
  const details=await Promise.all(rows.map(async x=>{try{return await api('/admin/catalog/products/'+encodeURIComponent(x.id))}catch{return null}}));
- $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Kelompok bisnis</th><th>Harga usulan</th><th>Status</th></tr></thead><tbody>'+rows.map((x,i)=>{const detail=details[i],rate=(detail?.rates||[]).find(r=>r.status==='draft')||(detail?.rates||[])[0],currency=rate?.currency||'IDR';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+escapeHTML(x.commercial_group||x.product_type)+'</td><td>'+(rate?formatCatalogMoney(rate.amount,currency)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='draft'?'Menunggu persetujuan':'Rate aktif')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Belum ada produk katalog. Tambahkan produk pertama dari formulir di atas.</div>';
+ $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Kelompok bisnis</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map((x,i)=>{const detail=details[i],rate=(detail?.rates||[]).find(r=>r.status==='draft')||(detail?.rates||[])[0],currency=rate?.currency||'IDR',action=x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Edit draft</button>':'<small>Konten terkunci setelah publikasi</small>';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+escapeHTML(x.commercial_group||x.product_type)+'</td><td>'+(rate?formatCatalogMoney(rate.amount,currency)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='draft'?'Menunggu persetujuan':'Rate aktif')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+action+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Belum ada produk katalog. Tambahkan produk pertama dari formulir di atas.</div>';
 };
+const editCatalogProduct=async id=>{
+ try{
+  const detail=await api('/admin/catalog/products/'+encodeURIComponent(id)),p=detail.product||detail;
+  if(p.status!=='draft'){notify('Produk yang sudah dipublikasikan tidak dapat diedit melalui Content Editor.');return}
+  await loadCatalogCategories();await loadCatalogFleetModels();
+  const group=p.commercial_group||({one_day_tour:'day_tour',multi_day_tour:'multi_day_tour',activity:'experience_ticket',car_rental:'rental_with_driver'}[p.product_type]||'day_tour');
+  let body={};try{body=typeof p.content==='string'?JSON.parse(p.content||'{}'):(p.content||{})}catch{}
+  const rate=(detail.rates||[]).find(x=>x.status==='draft')||null;
+  const form=$('catalogProductForm');editingCatalogProductId=id;editingCatalogRateId=rate?.id||'';
+  $('catalogType').value=group;$('catalogType').dispatchEvent(new Event('change'));
+  $('catalogCategory').value=detail.categories?.[0]?.id||'';
+  $('catalogFleetModel').value=p.fleet_vehicle_model_id||'';
+  $('catalogName').value=p.name||'';$('catalogSlug').value=p.slug||'';
+  form.querySelector('[name=rate_label]').value=rate?.label||'Harga usulan';
+  form.querySelector('[name=summary]').value=p.summary||'';
+  form.querySelector('[name=description]').value=body.description||'';
+  form.querySelector('[name=image_url]').value=body.image_url||'';
+  form.querySelector('[name=image_alt]').value=body.image_alt||'';
+  const days=detail.itinerary_days||[];
+  form.querySelector('[name=itinerary]').value=days.map(day=>group==='multi_day_tour'?'Hari '+day.day_number+' | '+(day.title||'')+' | '+(day.description||'')+' | '+(day.items||[]).map(x=>x.location_name||x.title).filter(Boolean).join('; '):(day.items||[]).map(x=>x.location_name||x.title).filter(Boolean).join('\n')).join('\n');
+  form.querySelector('[name=faqs]').value=(detail.faqs||[]).map(x=>x.question+' | '+x.answer).join('\n');
+  const seo=detail.seo||{};form.querySelector('[name=seo_title]').value=seo.meta_title||'';form.querySelector('[name=seo_description]').value=seo.meta_description||'';
+  form.querySelector('[name=amount]').value=rate?.amount||'';
+  form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount||'';
+  form.querySelector('[name=rate_unit]').value=rate?.rate_unit||'per_person';
+  form.querySelector('[name=currency]').value=rate?.currency||'IDR';
+  $('catalogSaveStatus').textContent='Mengedit draft. Harga aktif tidak akan ditimpa.';
+  form.querySelector('button[type=submit]').textContent='Simpan perubahan draft';
+  $('catalogView')?.scrollIntoView({behavior:'smooth',block:'start'});
+  catalogView.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){notify(err.message||'Draft produk gagal dimuat.')}
+};
+document.addEventListener('click',event=>{const button=event.target.closest('[data-edit-catalog-product]');if(button){button.disabled=true;editCatalogProduct(button.dataset.editCatalogProduct).finally(()=>button.disabled=false)}});
 const loadCatalog=async()=>{try{await Promise.all([loadCatalogCategories(),loadCatalogFleetModels(),loadCatalogProducts()])}catch(e){$('catalogProductList').innerHTML='<div class="empty">'+escapeHTML(e.message)+'</div>'}};
 document.addEventListener('click',event=>{if(event.target.closest('.side-link[data-view="catalog"]'))loadCatalog()});
 $('catalogType').dispatchEvent(new Event('change'));
@@ -215,14 +249,18 @@ $('catalogProductForm').addEventListener('submit',async e=>{
  if(!Number.isFinite(price)||price<=0){notify('Harga sementara harus berupa nominal positif.');return}
  let itineraryDays,faqs;try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'));}catch(err){notify(err.message);return}
  if(faqs.some(x=>!x.question||!x.answer)){notify('Setiap FAQ harus berisi pertanyaan dan jawaban yang dipisahkan tanda |.');return}
- button.disabled=true;$('catalogSaveStatus').textContent='Menyimpan draft produk dan harga usulan…';
+ button.disabled=true;$('catalogSaveStatus').textContent=editingCatalogProductId?'Memperbarui draft produk dan harga usulan…':'Menyimpan draft produk dan harga usulan…';
  try{
-  const product=await api('/admin/catalog/products',{method:'POST',body:JSON.stringify({product_type:type,category_ids:category?[category]:[],fleet_vehicle_model_id:fleetModel,slug,name,summary:String(f.get('summary')||''),content:{description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||'')},itinerary_days:itineraryDays,faqs,seo:{meta_title:String(f.get('seo_title')||name),meta_description:String(f.get('seo_description')||f.get('summary')||''),robots_directive:'noindex,nofollow',structured_data:{}}})});
-  await api('/admin/catalog/products/'+encodeURIComponent(product.product.id)+'/classification',{method:'PUT',body:JSON.stringify({commercial_group:group,reason:'Klasifikasi awal produk dari workspace CMS editor.'})});
-  await api('/admin/catalog/products/'+encodeURIComponent(product.product.id)+'/rates',{method:'POST',body:JSON.stringify({label:String(f.get('rate_label')||'Harga usulan'),amount:String(f.get('amount')),compare_at_amount:compare,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_person')})});
+  const productPayload={product_type:type,category_ids:category?[category]:[],fleet_vehicle_model_id:fleetModel,slug,name,summary:String(f.get('summary')||''),content:{description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||'')},itinerary_days:itineraryDays,faqs,seo:{meta_title:String(f.get('seo_title')||name),meta_description:String(f.get('seo_description')||f.get('summary')||''),robots_directive:'noindex,nofollow',structured_data:{}}};
+  const productResponse=editingCatalogProductId?await api('/admin/catalog/products/'+encodeURIComponent(editingCatalogProductId),{method:'PUT',body:JSON.stringify(productPayload)}):await api('/admin/catalog/products',{method:'POST',body:JSON.stringify(productPayload)});
+  const product=productResponse.product||productResponse,productId=product.id||editingCatalogProductId;
+  await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/classification',{method:'PUT',body:JSON.stringify({commercial_group:group,reason:'Klasifikasi awal produk dari workspace CMS editor.'})});
+  const ratePayload={label:String(f.get('rate_label')||'Harga usulan'),amount:String(f.get('amount')),compare_at_amount:compare,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_person')};
+  if(editingCatalogProductId&&editingCatalogRateId)await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates/'+encodeURIComponent(editingCatalogRateId),{method:'PUT',body:JSON.stringify(ratePayload)});
+  else await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates',{method:'POST',body:JSON.stringify(ratePayload)});
   $('catalogSaveStatus').textContent='Produk tersimpan sebagai draft. Harga menunggu keputusan Admin.';
-  notify('Draft produk dan harga usulan tersimpan.');
-  form.reset();$('catalogSlug').value='';$('catalogType').value='rental_with_driver';$('catalogCategory').disabled=true;$('catalogFleetModelWrap').classList.remove('hidden');await loadCatalog();
+  notify(editingCatalogProductId?'Perubahan draft produk tersimpan.':'Draft produk dan harga usulan tersimpan.');
+  form.reset();editingCatalogProductId='';editingCatalogRateId='';form.querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';$('catalogSlug').value='';$('catalogType').value='rental_with_driver';$('catalogCategory').disabled=true;$('catalogFleetModelWrap').classList.remove('hidden');await loadCatalog();
  }catch(err){$('catalogSaveStatus').textContent=err.message||'Gagal menyimpan produk.';notify(err.message||'Gagal menyimpan produk.')}finally{button.disabled=false}
 });
 // Real account settings: password is changed against the authenticated database account.
