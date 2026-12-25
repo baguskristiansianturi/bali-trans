@@ -3,12 +3,10 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"os"
-	"strings"
 	"testing"
 	"time"
 
@@ -43,6 +41,4 @@ func TestPassengerFirstFleetAvailabilitySearch(t *testing.T) {
 	search("available")
 	if err=db.QueryRow(ctx,"INSERT INTO fleet_unit_blocks(fleet_unit_id,starts_at,ends_at,reason) VALUES($1,$2,$3,'operational_block') RETURNING id::text",unitID,start,start.Add(8*time.Hour)).Scan(&blockID);err!=nil{t.Fatal(err)}
 	search("unavailable")
-	_ = fmt.Sprintf("%s",suffix)
-	_ = strings.TrimSpace(suffix)
 }
