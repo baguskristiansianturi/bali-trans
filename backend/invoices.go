@@ -136,12 +136,12 @@ func buildInvoicePDF(lines []string)[]byte{
   "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
   "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-  fmt.Sprintf("<< /Length %d >>\\nstream\\n%s\\nendstream",len(stream),stream),
+  fmt.Sprintf("<< /Length %d >>\nstream\n%s\nendstream",len(stream),stream),
  }
- var out bytes.Buffer;out.WriteString("%PDF-1.4\\n");offsets:=[]int{0}
- for i,obj:=range objects{offsets=append(offsets,out.Len());fmt.Fprintf(&out,"%d 0 obj\\n%s\\nendobj\\n",i+1,obj)}
- xref:=out.Len();fmt.Fprintf(&out,"xref\\n0 %d\\n0000000000 65535 f \\n",len(offsets))
- for _,off:=range offsets[1:]{fmt.Fprintf(&out,"%010d 00000 n \\n",off)}
- fmt.Fprintf(&out,"trailer << /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF",len(offsets),xref)
+ var out bytes.Buffer;out.WriteString("%PDF-1.4\n");offsets:=[]int{0}
+ for i,obj:=range objects{offsets=append(offsets,out.Len());fmt.Fprintf(&out,"%d 0 obj\n%s\nendobj\n",i+1,obj)}
+ xref:=out.Len();fmt.Fprintf(&out,"xref\n0 %d\n0000000000 65535 f \n",len(offsets))
+ for _,off:=range offsets[1:]{fmt.Fprintf(&out,"%010d 00000 n \n",off)}
+ fmt.Fprintf(&out,"trailer << /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF",len(offsets),xref)
  return out.Bytes()
 }
