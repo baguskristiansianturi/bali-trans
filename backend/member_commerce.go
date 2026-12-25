@@ -119,5 +119,6 @@ func (a *app) memberCheckoutQuote(w http.ResponseWriter,r *http.Request) {
  end,err:=time.Parse(time.RFC3339,strings.TrimSpace(in.EndsAt));if err!=nil||!end.After(start){writeError(w,400,"waktu selesai harus setelah waktu mulai");return}
  price,err:=calculatePricing(r.Context(),a.db,in.ProductID,in.RateID,start,end,in.ServiceTimezone,in.PassengerCount,"",false)
  if err!=nil{writeError(w,http.StatusConflict,err.Error());return}
+ var productType string;if err=a.db.QueryRow(r.Context(),"SELECT product_type FROM catalog_products WHERE id=$1",in.ProductID).Scan(&productType);err!=nil{writeError(w,409,"produk tidak ditemukan");return};if productType=="car_rental"{available,checkErr:=hasAvailableRentalFleet(r.Context(),a.db,in.ProductID,start,end,in.PassengerCount);if checkErr!=nil{writeError(w,500,"gagal memeriksa kalender armada");return};if !available{writeError(w,409,"Armada tidak tersedia pada jadwal tersebut. Silakan pilih tanggal atau kendaraan lain.");return}}
  writeJSON(w,http.StatusOK,map[string]any{"pricing":price,"payment_method":"pay_on_arrival","payment_label":"Bayar nanti di lokasi layanan","payment_gateway_enabled":false,"booking_status":"inquiry","calculated_at":time.Now().UTC().Format(time.RFC3339Nano)})
 }
