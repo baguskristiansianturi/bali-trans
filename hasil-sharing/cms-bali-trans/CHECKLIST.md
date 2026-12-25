@@ -52,20 +52,20 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 
 
 ### B5 — Customer portal, booking journey & BDM Holiday Planner
-- [ ] Audit and complete member registration/login/logout/profile, email/phone verification, password recovery, session security and consent. Preserve the existing Owner login and admin session flow.
-- [ ] Build responsive member home/dashboard and navigation: Wishlist, Cart, Bookings, Booking Status, Reviews (create/edit), Invoices and Holiday Planner.
-- [ ] Implement server-backed Wishlist for published products, activities and destinations; allow save/remove and add-to-itinerary without creating a booking.
-- [ ] Implement multi-item Cart distinct from Wishlist and Itinerary; revalidate price, dates, passenger details, promotion and availability at checkout; idempotent submit.
-- [ ] Implement member booking create/list/detail/status timeline/change or cancellation requests, with strict customer ownership checks and links to issued invoices.
-- [ ] Implement customer invoice list/detail/download with immutable issued snapshot and private access.
-- [ ] Implement review create/edit with eligibility, moderation, publication and audit rules; members can only edit their own eligible reviews.
-- [ ] Implement BDM Holiday Planner alongside booking: multiple saved trip plans; arrival/departure date-time-place; traveller count; daily schedule; flexible/free-and-easy blocks; add from Wishlist or public search; reorder/move/remove; duration and transit buffers; map references; budget lines and daily/overall estimate.
-- [ ] Implement itinerary intelligence: warn on time overlaps, unrealistic route sequence, insufficient transfer buffer, schedule outside arrival/departure window and overloaded days. Never silently rewrite a member's plan.
-- [ ] Show budget breakdown as estimate vs server-confirmed quote vs booked amount; retain source and last-updated time; allow contingency and user-entered budget lines.
-- [ ] Keep itinerary and wishlist as planning data only: no inventory hold, no booking and no payment until explicit checkout.
-- [ ] Complete booking flow from product selection through server quote, checkout, pay-on-the-day selection, idempotent submission, booking reference and member status page; test a complete real API journey with synthetic isolated test accounts.
-- [ ] Show disabled future payment options (bank transfer, card, e-wallet, gateway) as locked "Segera tersedia"; disable interaction in UI and reject them server-side. Cash/pay-on-the-day is the only active choice and must remain unpaid until collection is recorded.
-- [ ] Add customer-facing OpenAPI contracts, PostgreSQL integration tests, authorization/IDOR tests, mobile browser tests at 360/390/430px and end-to-end booking journey tests before deployment.
+- [~] Member registration/login/logout, session security, profile read/update are implemented separately from Owner auth; email/phone verification, password recovery and consent capture remain open.
+- [~] Responsive Member Area and navigation for Wishlist, Cart, Bookings/status, Reviews, Invoices, Holiday Planner and Profile are present; complete authenticated browser E2E and physical-device review remain open.
+- [~] Server-backed Wishlist save/list/remove and add-to-itinerary references are implemented; current save form uses published product catalogue. Direct save buttons from public search/activity/destination cards and server-side validation for every item type remain open.
+- [~] Server-backed Cart supports add/list/quantity update/remove and is distinct from Wishlist/Planner. Checkout still creates one booking item; atomic multi-item cart checkout with per-line date/rate/passenger revalidation remains open.
+- [~] Member booking create/list/detail/status history and customer ownership checks are implemented; customer change/cancellation request workflow and direct invoice linkage from each booking view remain open.
+- [~] Member invoice list/detail uses issued snapshots and checks customer ownership. PDF download endpoint and Member Area action have been added; live deployment and cross-account PDF verifier remain pending.
+- [x] Review create/edit eligibility, revision snapshots, moderation/publish/reject and audit are implemented and covered by PostgreSQL integration tests; public review rendering on product pages remains a separate catalogue integration task.
+- [~] Multiple trip plans, arrival/departure anchors, party size, daily agenda, free-time blocks, Wishlist references, edit/reschedule/reorder/remove, duration, location and estimated-cost fields are implemented. Direct public-search insertion, map/route references and structured daily budget lines remain open.
+- [~] Member UI warns on time overlaps, agendas outside trip dates, days above 10 scheduled hours, and short buffers between different locations (explicitly marked as needing route-time verification). Route-aware impossible-sequence detection and sourced ETA/transit calculations remain open.
+- [~] Planner shows user budget, sum of agenda estimates and remaining planned budget, clearly labelled as estimate. Server-confirmed quote, booked amount, contingency and user-entered non-product budget lines remain open.
+- [x] Wishlist and itinerary are planning-only records; they do not create booking, hold fleet inventory or trigger payment. Explicit booking API remains the only path to reservation.
+- [~] Single-item member booking revalidates active server rate/promotion, accepts pay-on-arrival only, uses Idempotency-Key and returns booking reference/status. Complete multi-item checkout and full authenticated browser E2E remain open; PostgreSQL integration covers the single-item journey.
+- [x] Public payment catalogue marks pay-on-arrival as the only enabled option; future methods are locked and booking API rejects unsupported methods. Booking payment remains unpaid until a payment is manually recorded.
+- [~] Member auth/commerce/review/planner/PDF/profile contracts and PostgreSQL integration/ownership tests are being maintained; Go CI has passed through planner edit/reorder changes. Latest profile/PDF integration run, production deployment, PDF IDOR verifier and complete browser E2E still need final verification.
 
 ### B3 — Media, komunikasi, pelaporan
 - [ ] Implementasikan object storage adapter (bukan container disk), public/private media policy, upload validation, checksum, image metadata dan signed access untuk dokumen privat.
