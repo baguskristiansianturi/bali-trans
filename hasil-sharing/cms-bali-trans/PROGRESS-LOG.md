@@ -1106,3 +1106,15 @@ Status verifikasi:
 - Detail booking pada Admin Workspace kini menyediakan tombol Follow up via WhatsApp dengan nomor pelanggan dan template pesan berisi kode booking. Tidak ada pengiriman pesan otomatis; admin membuka WhatsApp dan mengirim secara manual.
 - Files changed: backend/member_commerce.go, backend/main.go, member/index.html, member/member.js, admin/workspaces.js.
 - Verifikasi source/CI/deploy masih perlu dijalankan. Tidak mengaktifkan payment gateway dan tidak mengubah akun Owner.
+
+
+## 26 Desember 2026 — Armada, reservasi otomatis, dan kalender per kendaraan
+- Menambahkan migration 018 untuk mengizinkan unit armada tanpa kode inventaris buatan. Identitas operasional cukup tipe kendaraan dan plat nomor bila sudah tersedia; UUID tetap internal.
+- Menambahkan admin API kalender armada: GET /api/v1/admin/fleet/calendar?from=&to=&unit_id= menggabungkan alokasi booking aktif dan blokir jadwal.
+- Menambahkan POST blokir dan POST pembatalan blokir per kendaraan. Blokir tidak boleh menimpa alokasi booking aktif; exclusion constraint database mencegah blokir saling bertabrakan.
+- Menambahkan pemetaan produk car_rental ke model armada melalui POST /api/v1/admin/fleet/product-models. Harga tidak diduplikasi; tetap dikelola sebagai pricing rate produk pada workspace Pricing.
+- Checkout quote member kini memeriksa stok armada aktif milik sendiri yang cocok dengan model produk, kapasitas, periode, dan blokir.
+- Booking car_rental mengunci unit dengan SELECT FOR UPDATE SKIP LOCKED di dalam transaksi yang sama dengan pembuatan booking, lalu membuat allocation held tanpa expiry. Dengan demikian inquiry online/admin juga langsung menahan unit agar dua pelanggan tidak memperoleh unit yang sama. Status confirmed mengubah hold menjadi confirmed; cancelled/completed melepas unit.
+- Integration test availability diperbarui untuk menguji reservasi otomatis, ketersediaan menjadi unavailable setelah checkout, transisi confirmed, dan pelepasan unit saat pembatalan. Test juga memakai unit tanpa kode inventaris.
+- Files changed: backend/fleet_calendar.go, backend/migrations/018_fleet_calendar_simplification.sql, backend/main.go, backend/fleet.go, backend/availability.go, backend/bookings.go, backend/member_commerce.go, backend/availability_integration_test.go, admin/workspaces.js.
+- Verifikasi: CI Go dan source/browser validation masih berjalan pada saat catatan ini dibuat. Belum deploy Railway; jangan menganggap fitur live sampai migration dan health/API diverifikasi.
