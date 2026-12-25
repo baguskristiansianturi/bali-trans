@@ -35,6 +35,7 @@ type app struct {
 	cookieSecure      bool
 	sessionTTL        time.Duration
 	trustProxyHeaders bool
+	adminMux          http.Handler
 }
 
 type apiError struct {
@@ -161,6 +162,7 @@ func run() error {
 	mux.HandleFunc("GET /api/v1/payment-methods", a.publicPaymentMethods)
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
+	mux.Handle("POST /api/v1/admin/assistant/chat", a.requireAdmin(http.HandlerFunc(a.assistantChat)))
 	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
 	mux.Handle("GET /api/v1/admin/dashboard/structure", a.requireAdmin(http.HandlerFunc(a.adminDashboardStructure)))
 	mux.Handle("GET /api/v1/admin/dashboard/summary", a.requireAdmin(http.HandlerFunc(a.adminDashboardSummary)))
@@ -230,6 +232,8 @@ func run() error {
 	mux.HandleFunc("GET /api/v1/catalog/products/{slug}", a.publicCatalogProduct)
 	mux.HandleFunc("GET /api/v1/packages", a.publicPackages)
 	mux.HandleFunc("GET /api/v1/packages/{slug}", a.publicPackage)
+
+	a.adminMux = mux
 
 	server := &http.Server{
 		Addr:              httpListenAddress(),
