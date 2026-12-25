@@ -1152,3 +1152,14 @@ Status verifikasi:
 - Commit JS: 3c28f8ca7b202e3cf673f37b5d7cfe2eb1019618. Commit CSS: 05b34fd85653dbf371f559c248e236b41eecbab3.
 - Source validation dan backend validation untuk commit CSS sedang berjalan pada saat catatan dibuat; Pages deploy queued. Belum mengklaim tampilan live terpasang atau visual QA lulus.
 - Perbedaan yang masih diketahui: gambar latar Bali belum diambil dari crop foto referensi, grafik menampilkan booking 7 hari dan pendapatan bulanan (bukan seri harian pendapatan). Kedua hal ini perlu diselesaikan sebelum menyatakan kemiripan pixel-level.
+
+
+## 25 Desember 2026 — Penyempurnaan responsif dashboard Owner/CS
+
+- Mengacu pada screenshot mockup yang diunggah kembali oleh pengguna: desktop sidebar navy, header pencarian, hero ringkasan, empat KPI warna semantik, panel Perlu Tindakan, Booking Hari Ini, Ketersediaan Armada, Ringkasan Penjualan; mobile header navy, hero, KPI dua kolom, panel satu kolom, bottom navigation.
+- Memperbaiki z-index sidebar/scrim mobile agar item menu dapat disentuh setelah membuka hamburger.
+- Grafik tujuh hari kini menampilkan dua seri yang dihitung dari booking yang dimuat: jumlah booking dan jumlah nilai transaksi (total_amount). Label legenda sesuai dua seri.
+- Penyesuaian breakpoint untuk 360 px, 390 px, 430 px dan desktop; grid utama tetap dua kolom pada desktop dan satu kolom pada mobile.
+- Commit perbaikan chart: `cb823f9736b39bcb748a4e64f9c58faf4b3e4b33`; commit responsive/mobile layering: `35e7b5f0875360248472be8ca5a48ac2629ab648`.
+- Validasi browser sebelumnya menemukan menu scrim menutupi sidebar ketika menu mobile terbuka. Ini diperbaiki di CSS; pengujian browser setelah perbaikan masih berjalan.
+- Deployment Railway terbaru belum dibuat pada saat catatan ini ditulis; jangan minta pengguna melakukan uji HP sebelum deploy selesai dan endpoint /admin diperiksa.
