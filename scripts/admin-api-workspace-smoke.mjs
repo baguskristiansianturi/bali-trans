@@ -92,7 +92,9 @@ try{
   }
   // The production CMS catalogue is the single server-backed product authoring workspace.
   await openView('catalog');
-  await page.waitForFunction(()=>{const count=document.querySelector('[data-group-count="experience_ticket"]');return count&&count.textContent.trim()!=='Memuat…'});
+  await page.waitForFunction(()=>{const count=document.querySelector('[data-group-count="experience_ticket"]'),error=document.querySelector('#catalogLoadError');return (count&&count.textContent.trim()!=='Memuat…')||(error&&!error.hidden)},{timeout:12000}).catch(async error=>{const state=await page.evaluate(()=>({catalogView:!!document.querySelector('#view-catalog'),catalogHidden:document.querySelector('#view-catalog')?.classList.contains('hidden'),count:document.querySelector('[data-group-count="experience_ticket"]')?.textContent,loadError:document.querySelector('#catalogLoadError')?.textContent,loadErrorHidden:document.querySelector('#catalogLoadError')?.hidden,sidebarOpen:document.body.classList.contains('sidebar-open')}));throw new Error('CMS catalogue did not render: '+JSON.stringify({state,requests})+'; '+error.message)});
+  const catalogLoadState=await page.locator('#catalogLoadError').evaluate(el=>({hidden:el.hidden,text:el.textContent}));
+  if(!catalogLoadState.hidden)throw new Error('CMS catalogue returned a visible load error: '+catalogLoadState.text);
   await page.locator('[data-catalog-group="experience_ticket"]').click();
   await page.locator('#catalogListPanel').waitFor({state:'visible'});
   await page.locator('#catalogNewProduct').click();
