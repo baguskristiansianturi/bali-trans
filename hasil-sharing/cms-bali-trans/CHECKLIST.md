@@ -783,8 +783,8 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Pisahkan kategori bisnis dari varian/atribut: model kendaraan bukan kategori; jumlah hari adalah konfigurasi paket; destinasi, blog, dan konten bukan produk/layanan.
 - [x] Definisikan perbedaan domain tiket (entitlement/admission/issuance/allotment) dan aktivitas (pengalaman terjadwal/durasi/kapasitas/operator/safety), termasuk aturan saat tiket menjadi komponen aktivitas/paket agar tidak dihitung ganda.
 - [x] Catat aturan bisnis lintas kategori: pricing unit, availability policy, supplier fulfillment, booking-line snapshot, cancellation/change, dan lifecycle.
-- [ ] Audit skema/API katalog, pricing, availability, booking, supplier dan operations yang sudah ada terhadap enam kategori; dokumentasikan gap sebelum migration atau perubahan endpoint.
-- [ ] Pilih kategori pertama untuk vertical slice setelah audit gap dan validasi aturan bisnis oleh Owner; jangan mengaktifkan produk/stock/vendor/harga yang belum diverifikasi.
+- [ ] Audit skema/API katalog, pricing, availability, booking, supplier dan operations yang sudah ada terhadap lima kelompok komersial; dokumentasikan gap sebelum migration atau perubahan endpoint.
+- [ ] Pilih kelompok pertama untuk vertical slice setelah audit gap dan validasi aturan bisnis oleh Owner; jangan mengaktifkan produk/stock/vendor/harga yang belum diverifikasi.
 - [ ] Lengkapi keputusan komersial yang masih terbuka pada dokumen model sebelum kategori terkait dinyatakan sellable.
 
 
@@ -796,7 +796,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [~] Sediakan klasifikasi per-record; audit dan keputusan mapping data legacy masih harus dilakukan sebelum menetapkan kelompok pada record existing.
 - [ ] Audit semua produk existing dan data Bedugul untuk memastikan mapping tidak mengubah makna atau harga.
 - [ ] Tambahkan additive schema/API contract per kategori setelah mapping dan aturan bisnis disetujui; pertahankan legacy API selama masa transisi.
-- [ ] Bangun dan uji vertical slice kategori pertama sampai booking, operational fulfillment, pricing snapshot dan invoice terhubung.
+- [~] Vertical slice pertama: rental dengan sopir — konfigurasi ketentuan durasi, jam operasional, overtime, area, pickup, inklusi/eksklusi dan biaya yang termasuk; publish wajib menolak jika ketentuan belum lengkap. Menunggu CI final sebelum deployment.
 
 
 ## Koreksi klasifikasi model bisnis BDM (26 Desember 2026)
@@ -807,4 +807,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Audit dan petakan legacy `activity` records: tiket pengalaman vs konten vs referensi operasional; jangan auto-migrate.
 - [x] Tambahkan `commercial_group` kanonis nullable untuk kompatibilitas, endpoint klasifikasi eksplisit dengan riwayat/audit, dan publish guard; migration 020 tidak mengubah record lama.
 - [x] Sinkronkan kontrak OpenAPI dan uji integrasi klasifikasi serta larangan publish produk yang belum diklasifikasikan.
+- [x] Tambahkan migration 021 dan API `PUT /api/v1/admin/catalog/products/{id}/chauffeur-terms` untuk ketentuan operasional rental dengan sopir; detail katalog ikut menampilkan ketentuan.
+- [x] Wajibkan ketentuan rental dengan sopir sebelum produk dapat dipublikasikan.
+- [~] Jalankan dan verifikasi CI untuk migration 021, validasi API, publish guard, OpenAPI, Go race tests dan Docker build.
 - [ ] Lanjutkan typed configuration untuk aturan self-drive, tiket (entitlement/slot/allotment/issuance/redemption), dan komponen tur.
