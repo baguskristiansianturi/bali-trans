@@ -93,3 +93,39 @@ body{background:#f2f6fb;color:#142d48}
 .bt-mobile-nav button{border:0;background:transparent;color:#6c7d8e;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;font-size:8px;border-radius:8px}.bt-mobile-nav button span{font-size:17px;line-height:1}.bt-mobile-nav button.active{color:#0b4d8b;font-weight:800;background:#edf4fb}
 .bt-sidebar-promo{display:none}
 }
+
+/* Final mobile/desktop fit corrections for the approved operations layout. */
+.sidebar{z-index:41}
+.menu-scrim{z-index:40}
+.bt-bars{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.bt-bar-pair{height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.bt-bar-pair i{display:block;width:min(13px,34%);min-height:3px;border-radius:4px 4px 0 0}
+.bt-bar-pair .bt-booking-bar{background:#2377d5}
+.bt-bar-pair .bt-revenue-bar{background:#18a66b}
+.bt-sales-legend span:first-child i{background:#2377d5}
+.bt-sales-legend span+span i{background:#18a66b}
+@media(min-width:701px){
+ .bt-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,.88fr)}
+ .bt-hero{min-height:116px}
+ .bt-card{min-height:210px}
+}
+@media(max-width:700px){
+ .sidebar{z-index:41}
+ .menu-scrim{z-index:40}
+ .bt-hero{min-height:128px}
+ .bt-bars{gap:5px}
+ .bt-bar-pair{gap:2px}
+ .bt-bar-pair i{width:min(10px,38%)}
+ .bt-sales-legend{font-size:8px}
+ .bt-main-grid{grid-template-columns:minmax(0,1fr)}
+ .bt-card{min-width:0}
+}
+@media(max-width:360px){
+ .content{padding-left:9px;padding-right:9px}
+ .bt-hero{margin-left:-9px;margin-right:-9px;padding-left:12px;padding-right:12px}
+ .bt-kpi{padding:9px}
+ .bt-kpi-head{font-size:8px}
+ .bt-action-row{gap:6px}
+ .bt-tag{padding:4px 5px}
+ .bt-fleet-row{grid-template-columns:36px minmax(0,1fr) 82px;gap:6px}
+}
