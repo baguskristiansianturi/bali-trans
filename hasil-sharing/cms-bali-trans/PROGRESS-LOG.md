@@ -1250,3 +1250,13 @@ Status verifikasi:
 - Railway production deployment b9ed04ca-bbc6-4800-b5ce-7aacf2238d05 SUCCESS pada commit ee87e143a3407e2e079d4c81c8a7328afd0f19d8.
 - Railway verifiers PASS: Member Area login UI di /member/ (heading + email/password form); GET /api/v1/member/invoices tanpa sesi → 401; member invoice PDF tanpa sesi → 401; Owner invoice PDF tanpa sesi Owner → 401.
 - Tidak dilakukan login ke akun Owner/member nyata dan tidak ada transaksi bisnis baru dibuat. Acceptance browser dengan akun nyata (Owner terbitkan invoice → Member melihat invoice sama → DP/pelunasan → status berubah → unduh PDF dari HP) masih menunggu uji langsung pemilik akun.
+
+
+## 26 Desember 2026 — Invoice & Member Area verification closeout
+
+- Source validation workflow `51770048309` completed SUCCESS on commit `3d494040ebc840e1e85ce54688440ac3074ec014`; job `160044964864` passed all steps, including Member Area invoice/payment-status browser test (step 9), shared shell/footer, authenticated Admin workspace, Bali Activity responsive and mobile browser smoke tests.
+- Member invoice browser smoke uses mocked API fixtures in CI, viewport 390×844, and verifies invoice list, detail balance, automatic status update from partially paid to paid, PDF download event, and absence of JavaScript page errors. This is UI regression coverage, not a live customer transaction.
+- PostgreSQL integration test on isolated CI database verifies Member A can list/read/download own invoice and Member B receives 404 for another member's invoice detail and PDF; verifies final paid state and zero balance, plus private no-store PDF headers.
+- GitHub Pages deployment workflow `51770048212` SUCCESS and SEO Monitor `51770048251` SUCCESS on test-only commit `3d494040`; Railway runtime remains deployment `b9ed04ca-bbc6-4800-b5ce-7aacf2238d05` on `ee87e143` because later commits only changed test/docs.
+- Production unauthenticated member invoice list/PDF and Owner PDF endpoints return 401; `/member/` sign-in UI loads. This confirms session protection, not authenticated cross-account production behavior.
+- No production bookings, payments, customers, or invoices were fabricated. Remaining acceptance requires a genuine booking and real Owner + Member sessions to test DP → partially paid → paid and PDF download on the user's phone. Current refresh is 10-second polling, not push/WebSocket. Email/WhatsApp delivery, phone OTP login, payment gateway, QR and e-voucher remain explicitly out of scope.
