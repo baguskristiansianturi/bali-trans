@@ -1,0 +1,8 @@
+-- 015: customer-facing booking payment choice. Only pay-on-arrival is enabled.
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_method TEXT, ADD COLUMN IF NOT EXISTS payment_status TEXT NOT NULL DEFAULT 'unpaid';
+ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_payment_method_check;
+ALTER TABLE bookings ADD CONSTRAINT bookings_payment_method_check CHECK (payment_method IS NULL OR payment_method IN ('pay_on_arrival'));
+ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_payment_status_check;
+ALTER TABLE bookings ADD CONSTRAINT bookings_payment_status_check CHECK (payment_status IN ('unpaid','pending','paid','failed','refunded'));
+CREATE TABLE IF NOT EXISTS payment_method_options (code TEXT PRIMARY KEY,name TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',availability_status TEXT NOT NULL CHECK (availability_status IN ('enabled','locked')),sort_order INTEGER NOT NULL DEFAULT 100,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+INSERT INTO payment_method_options(code,name,description,availability_status,sort_order) VALUES ('pay_on_arrival','Bayar di tempat','Pembayaran dilakukan langsung sesuai instruksi konfirmasi booking.','enabled',10),('bank_transfer','Transfer bank','Segera tersedia. Belum dapat dipilih.','locked',20),('credit_debit_card','Kartu debit/kredit','Segera tersedia. Belum dapat dipilih.','locked',30),('e_wallet','E-wallet','Segera tersedia. Belum dapat dipilih.','locked',40),('payment_gateway','Pembayaran online','Segera tersedia. Belum dapat dipilih.','locked',50) ON CONFLICT(code) DO UPDATE SET name=EXCLUDED.name,description=EXCLUDED.description,sort_order=EXCLUDED.sort_order,availability_status=CASE WHEN payment_method_options.code='pay_on_arrival' THEN 'enabled' ELSE 'locked' END,updated_at=NOW();
