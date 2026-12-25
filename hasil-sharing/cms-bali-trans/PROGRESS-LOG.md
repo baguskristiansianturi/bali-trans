@@ -744,7 +744,7 @@ Status verifikasi:
 - Known boundary: legacy package API is not dual-writing canonical product edits; canonical publish/rate activation and public reads not implemented. Do not expose this API to frontend until deliberate cutover is ready.
 
 
-## 26 Desember 2026 — backend dashboard workspace registry
+## 25 Desember 2026 — backend dashboard workspace registry
 
 - Memeriksa kondisi `main` (commit awal `89b713750770311633e347ef1927c87574a2386a`), README, CHECKLIST, MASTER-BACKEND-FOUNDATION, ADMIN-OPERATING-SYSTEM-ARCHITECTURE, OpenAPI, Go route registration, serta migration 004.
 - Audit memastikan peta domain perusahaan sudah didefinisikan dalam blueprint dan schema 004, tetapi schema bukan layanan operasional. API yang benar-benar tersedia pada baseline hanya authentication/session, customer CRUD, legacy package CMS, canonical draft product/rate CRUD.
@@ -823,14 +823,14 @@ Status verifikasi:
 - Menambahkan browser regression test untuk Bedugul detail (360/390/430px: dua harga, lima itinerary, enam FAQ, tanpa overflow) dan One Day Tour card (390px: title/summary dari CMS). Test ditambahkan di `scripts/package-page-smoke.mjs`; run #4327 masih berjalan saat update ini.
 - Memperbaiki allowlist outbound-link agar mengakui domain API Railway sebagai layanan first-party milik proyek; commit `f99546c4473f6ab7c8e79ab9700e87829b11ca2a`.
 
-### Reservation & Commerce — backend vertical slice dimulai, 26 Desember 2026
+### Reservation & Commerce — backend vertical slice dimulai, 25 Desember 2026
 
 - Mengacu ke `MASTER-BACKEND-FOUNDATION.md` dan `COMMERCE-INVENTORY-ARCHITECTURE.md`, implementasi berikutnya dipilih sebagai reservation ledger (bukan CRM/UI baru): admin list/filter, inquiry create dari produk published + rate aktif, server-side amount calculation, customer relation, item price snapshot, status history, audit event, controlled status transition, dan idempotency key dengan payload fingerprint serta advisory lock.
 - Migration `005_booking_intake_idempotency.sql`; handler `backend/bookings.go`; routes di `backend/main.go`; OpenAPI paths; registry `reservations_commerce` kini `partial` dengan endpoints terukur. Integration test `backend/bookings_integration_test.go` mencakup harga per-orang, replay, payload mismatch 409, transisi status, dan invariant inquiry tidak mengalokasikan armada.
 - Commit implementasi utama: `a32b3a4fa76f41d0c3932650f211e9a6c0340059`, `9b3e6c8f0905b9a0f6b009f8d108b0a6cc1d7e7f`, `6a7e91859d8621c7138da94a2c2929aba70b7789`, `30b94be29cfb11d3815e5e5004e9822495be3f1e`, `1ad8469ce0d1ec344730e04e15a523c7fc5c0177`, `a042877a8679502dfef5d30a63b78a5d2f22e59c`, `6784559662d5520518dc856673ff5d53c6663358`, `8d57162eebe42bd93e436c3f30b0928c49f340d6`, `ceef1be7df87ab1deec9921150d91910751df994`, `8b75b48d9d2bf841d48fae5fcbab2b743f80520a`.
 - Backend CI run #96 (`51657300768`) masih berjalan ketika catatan dibuat. Belum boleh dianggap deployed/live. Belum termasuk availability holds, multi-item booking, pricing promotions, quotations/invoices, payments, dan frontend workspace.
 
-### Reservation ledger + Fleet master/unit — deployed dan diverifikasi, 26 Desember 2026
+### Reservation ledger + Fleet master/unit — deployed dan diverifikasi, 25 Desember 2026
 
 - Backend CI run `51657643032` (#108) PASS: PostgreSQL integration tests, race/coverage, vet, OpenAPI YAML, Go API build, Docker production image. Booking dan Fleet endpoints berhasil compile/test.
 - Railway deployment `11ab0caa-8670-46b8-910e-48987fdededa` SUCCESS pada commit `f3891db0319a0f0c684077f9a5062419ad59fb11`.
@@ -838,7 +838,7 @@ Status verifikasi:
 - Neon migrations `005_booking_intake_idempotency.sql` dan `006_fleet_license_plate.sql` terpasang. Pemeriksaan database: kedua kolom idempotency tersedia, kolom `fleet_units.license_plate` tersedia. Belum ada booking atau unit fisik bisnis yang dibuat.
 - Reservation API belum lengkap penuh: multi-item/cart, availability hold/allocation, promo calculation, quotation, invoice, payment, public channel intake, serta UI admin khusus masih menjadi backlog. Fleet belum mencakup full maintenance/workshop, unit update/retirement history, dispatch assignments, atau calendar availability.
 
-### Admin CMS — Booking & Fleet workspace live, 26 Desember 2026
+### Admin CMS — Booking & Fleet workspace live, 25 Desember 2026
 
 - Menambahkan `admin/workspaces.js` terpisah, responsive style, navigasi workspace Reservasi & booking serta Armada & kendaraan. Semua data dibaca/disimpan melalui `/api/v1/admin/...` dan cookie-session/CSRF; tidak memakai localStorage sebagai ledger operasional.
 - Booking UI: filter/search ledger, buat inquiry dari produk published + rate aktif, server-authoritative price, detail item, riwayat status, dan hanya menawarkan lifecycle transition yang sah; pembatalan meminta alasan.
@@ -888,7 +888,7 @@ Status verifikasi:
 - Verifier `9439cc59-1256-4a11-bff2-9e0060d65083` VERIFIED: script memeriksa asset JS admin live, form pelanggan/prospek, endpoint customers/leads, pengaturan password, dan Pusat Kendali.
 - CRM UI belum mencakup update customer/lead, follow-up, consent, merge/deduplication, dan timeline; status tetap in-progress.
 
-### Booking, pricing, fleet availability dan admin workspace — 26 Desember 2026
+### Booking, pricing, fleet availability dan admin workspace — 25 Desember 2026
 
 - Admin CMS produksi tidak lagi memuat runtime admin.js berbasis localStorage; workspace API-authenticated Booking/Fleet dan Pricing/Promosi dimuat dari admin/workspaces.js dan admin/pricing-workspace.js.
 - Booking UI menampilkan detail dan riwayat status, membuat inquiry dari rate aktif, preview harga server, status lifecycle, dan detail alokasi armada. UI menyediakan pemeriksaan ketersediaan, pilihan unit, alokasi, dan pelepasan hold.
@@ -1081,7 +1081,7 @@ Status verifikasi:
 - Multi-item cart checkout belum diimplementasikan; booking API masih satu item per booking. Invoice PDF belum live sampai deploy terverifikasi. Jangan menganggap B5 tuntas hanya karena checklist telah direkonsiliasi.
 
 
-## 26 Desember 2026 — Member Holiday Planner: kelola rencana perjalanan
+## 25 Desember 2026 — Member Holiday Planner: kelola rencana perjalanan
 - Menambahkan PUT /api/v1/member/itineraries/{id} dan DELETE /api/v1/member/itineraries/{id}. Kedua operasi membatasi data berdasarkan account ID sesi aktif; update menyimpan arrival/departure, lokasi, party size, mata uang, budget, timezone, dan catatan.
 - Member Area sekarang menampilkan aksi Edit rencana dan Hapus rencana. Edit mengisi kembali form dengan nilai yang tersimpan; submit memakai PUT, sedangkan hapus memakai DELETE setelah konfirmasi. Agenda harian tetap dikelola melalui endpoint item yang sudah ada.
 - PostgreSQL integration test ditambah untuk update rencana dan memastikan akun lain tidak dapat mengubah rencana tersebut.
@@ -1089,7 +1089,7 @@ Status verifikasi:
 - CI Go run 51745585807 dan source validation 51745585714 masih berjalan saat catatan ini dibuat; deploy Pages 51745619344 queued. Belum ada klaim deployment production untuk perubahan ini.
 
 
-## 26 Desember 2026 — Redesign dashboard Member Area
+## 25 Desember 2026 — Redesign dashboard Member Area
 - Mengganti deretan section panjang menjadi satu workspace dengan menu per fitur: Ringkasan, Wishlist, Keranjang, Pemesanan, Ulasan, Invoice, Itinerary, dan Profil. Panel lain disembunyikan saat satu fitur aktif; tombol menu juga tersedia pada kartu ringkasan.
 - Memperbaiki layout desktop menjadi dashboard lebar, ringkasan akun di bagian atas, navigasi terpisah, dan area kerja fokus. Pada HP, navigasi menjadi strip horizontal yang dapat digeser dan kartu ringkasan tersusun dua kolom.
 - Form login/daftar tetap memiliki intro dan kartu terpusat; intro disembunyikan setelah sesi member terautentikasi.
@@ -1098,7 +1098,7 @@ Status verifikasi:
 - Verifikasi: source inspection; automated workflow, deployment, and live browser verification pending. Belum mengklaim tampilan live sudah berubah.
 
 
-## 26 Desember 2026 — Alur checkout member dan follow-up WhatsApp
+## 25 Desember 2026 — Alur checkout member dan follow-up WhatsApp
 - Menambahkan endpoint member-only POST /api/v1/member/checkout/quote. Server memvalidasi produk/rate published/aktif, periode, timezone, jumlah peserta, lalu menghitung harga melalui pricing engine yang sama dengan pembuatan booking.
 - Form pemesanan Member Area kini meminta quote sebelum submit, menampilkan rincian total, dan menolak submit bila pilihan produk/rate/jadwal berubah setelah quote.
 - Pembayaran yang dapat dipilih hanya Bayar nanti (pay_on_arrival). Transfer, kartu, e-wallet dan payment gateway tetap terkunci; checkout membuat inquiry, bukan transaksi pembayaran atau konfirmasi otomatis.
@@ -1108,7 +1108,7 @@ Status verifikasi:
 - Verifikasi source/CI/deploy masih perlu dijalankan. Tidak mengaktifkan payment gateway dan tidak mengubah akun Owner.
 
 
-## 26 Desember 2026 — Armada, reservasi otomatis, dan kalender per kendaraan
+## 25 Desember 2026 — Armada, reservasi otomatis, dan kalender per kendaraan
 - Menambahkan migration 018 untuk mengizinkan unit armada tanpa kode inventaris buatan. Identitas operasional cukup tipe kendaraan dan plat nomor bila sudah tersedia; UUID tetap internal.
 - Menambahkan admin API kalender armada: GET /api/v1/admin/fleet/calendar?from=&to=&unit_id= menggabungkan alokasi booking aktif dan blokir jadwal.
 - Menambahkan POST blokir dan POST pembatalan blokir per kendaraan. Blokir tidak boleh menimpa alokasi booking aktif; exclusion constraint database mencegah blokir saling bertabrakan.
@@ -1120,7 +1120,7 @@ Status verifikasi:
 - Verifikasi: CI Go dan source/browser validation masih berjalan pada saat catatan ini dibuat. Belum deploy Railway; jangan menganggap fitur live sampai migration dan health/API diverifikasi.
 
 
-## 26 Desember 2026 — Deployment backend armada
+## 25 Desember 2026 — Deployment backend armada
 - Backend CI run 51749662067 PASS pada commit 58242780ce3b4dc6c853a9ab617ee1bf8004acc7, termasuk PostgreSQL integration tests dan build production container.
 - Railway deployment 5ae840cb-d46c-4a02-b37f-49058a562269 SUCCESS pada commit 58242780ce3b4dc6c853a9ab617ee1bf8004acc7. Migration 018 dijalankan saat startup backend.
 - Railway verifier fleet-api-ready PASS: GET /readyz → 200, body status ready.
@@ -1129,7 +1129,7 @@ Status verifikasi:
 - Belum mengklaim browser live end-to-end checkout/kalender admin telah lulus. Perlu sesi admin/member terkontrol untuk verifikasi transaksi dan bentrok aktual.
 
 
-## 26 Desember 2026 — Business Overview dashboard untuk Booking & Fleet
+## 25 Desember 2026 — Business Overview dashboard untuk Booking & Fleet
 
 - Menambahkan `admin/dashboard-workspace.js` sebagai workspace Ringkasan Bisnis yang mengambil data dari API admin yang sudah ada: `/admin/bookings`, `/admin/fleet/units`, dan `/admin/customers`.
 - KPI bersumber dari data server: total booking pada ledger, antrean status inquiry/pending, jumlah unit aktif dibanding total unit, serta akun member yang terdaftar. Tidak ada angka contoh atau data pelanggan buatan.
@@ -1165,7 +1165,7 @@ Status verifikasi:
 - Deployment Railway terbaru belum dibuat pada saat catatan ini ditulis; jangan minta pengguna melakukan uji HP sebelum deploy selesai dan endpoint /admin diperiksa.
 
 
-## 26 Desember 2026 — Finalisasi dashboard Owner/CS dan navigasi mobile
+## 25 Desember 2026 — Finalisasi dashboard Owner/CS dan navigasi mobile
 
 - Menyempurnakan `admin/dashboard-workspace.js` dan `admin/dashboard-workspace.css` mengikuti komposisi mockup desktop/mobile yang disepakati.
 - Mengganti glyph/karakter dekoratif pada navigasi utama, header, KPI, dan bottom navigation dengan inline SVG stroke icons yang konsisten.
@@ -1252,7 +1252,7 @@ Status verifikasi:
 - Tidak dilakukan login ke akun Owner/member nyata dan tidak ada transaksi bisnis baru dibuat. Acceptance browser dengan akun nyata (Owner terbitkan invoice → Member melihat invoice sama → DP/pelunasan → status berubah → unduh PDF dari HP) masih menunggu uji langsung pemilik akun.
 
 
-## 26 Desember 2026 — Invoice & Member Area verification closeout
+## 25 Desember 2026 — Invoice & Member Area verification closeout
 
 - Source validation workflow `51770048309` completed SUCCESS on commit `3d494040ebc840e1e85ce54688440ac3074ec014`; job `160044964864` passed all steps, including Member Area invoice/payment-status browser test (step 9), shared shell/footer, authenticated Admin workspace, Bali Activity responsive and mobile browser smoke tests.
 - Member invoice browser smoke uses mocked API fixtures in CI, viewport 390×844, and verifies invoice list, detail balance, automatic status update from partially paid to paid, PDF download event, and absence of JavaScript page errors. This is UI regression coverage, not a live customer transaction.
@@ -1288,7 +1288,7 @@ Gap yang ditemukan:
 Tidak dilakukan perubahan kode atau database pada audit ini. Tidak ada legacy product type yang diubah, tidak ada migration baru, dan tidak ada produk/harga/vendor/stock/transaksi fiktif. Keputusan berikutnya: susun mapping legacy → enam kategori, audit record yang sudah ada, lalu implementasikan additive schema dan contract tests tanpa memutus kompatibilitas.
 
 
-## 26 Desember 2026 — koreksi model bisnis: aktivitas/pengalaman dijual sebagai tiket
+## 25 Desember 2026 — koreksi model bisnis: aktivitas/pengalaman dijual sebagai tiket
 
 Klasifikasi sebelumnya yang memisahkan "Aktivitas" dari "Tiket" sebagai dua kategori produk adalah keliru. Model bisnis yang benar: BDM menjual layanan sewa mobil dengan sopir, sewa mobil tanpa sopir, paket tur harian, paket tur beberapa hari, serta **tiket aktivitas dan pengalaman wisata**. Aktivitas/pengalaman menjelaskan isi dan nilai yang diperoleh pelanggan melalui tiket, bukan kategori penjualan terpisah. Konten (landing page pengalaman, cerita, foto/video, FAQ, artikel, kategori editorial dan materi promosi) adalah lapisan merchandising untuk menjual tiket/produk, bukan SKU atau layanan tersendiri.
 
@@ -1296,7 +1296,7 @@ Dokumen `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` direvisi menyeluruh untuk meng
 
 Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi yang diubah pada koreksi dokumentasi ini.
 
-## 26 Desember 2026 — backend canonical commercial classification
+## 25 Desember 2026 — backend canonical commercial classification
 
 - Migration `020_canonical_commercial_groups.sql` adds nullable `catalog_products.commercial_group` constrained to the five BDM groups and an append-only per-product classification history table. Existing rows are deliberately left NULL; no legacy record is auto-mapped or rewritten.
 - Added authenticated `PUT /api/v1/admin/catalog/products/{id}/classification`. It accepts only `rental_with_driver`, `rental_self_drive`, `day_tour`, `multi_day_tour`, or `experience_ticket`, requires a reason, and writes classification history plus the domain audit event in one transaction.
@@ -1306,7 +1306,7 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Compatibility boundary: legacy `product_type` remains unchanged. This is a classification foundation only; it does not yet implement self-drive contracts/deposits/inspection, ticket entitlement/slot/quota/issuance/redemption, tour fulfillment components, or migration of existing product records.
 - Backend CI run `51773524119` on commit `3daaf9bde98d835c8c125f24bcbb110da2294669`: PostgreSQL integration tests (including the new classification test), race-enabled Go tests, `go vet`, Go build, and Docker production image build all PASS. Railway production was inspected and remains on its prior successful deployment; this change has not yet been deployed or applied to the production database.
 
-## 26 Desember 2026 — vertical slice ketentuan sewa mobil dengan sopir
+## 25 Desember 2026 — vertical slice ketentuan sewa mobil dengan sopir
 
 - Migration `021_chauffeur_rental_terms.sql` adds a per-product operational terms record without inventing actual prices or policies. It supports included/maximum duration, optional operating hours, overtime amount/unit, booking cutoff, service areas, pickup policy, inclusions/exclusions, and nullable fuel/parking/toll inclusion.
 - Added authenticated `PUT /api/v1/admin/catalog/products/{id}/chauffeur-terms`. It only accepts products whose legacy type is `car_rental` and whose canonical group is explicitly `rental_with_driver`; writes are transactional and audited.
@@ -1315,7 +1315,7 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - OpenAPI path and a PostgreSQL integration test cover wrong-group rejection, invalid operating hours, persistence, publish guard and successful publication after valid terms.
 - No actual fleet unit, price, service area, pickup rule or production product was seeded. CI run `51774758982` on commit `93d470fbac64ff222d13e4f35b37b210f61b726a` completed **SUCCESS**: OpenAPI YAML, PostgreSQL integration tests (including the new chauffeur terms lifecycle), Go race tests, `go vet`, Go build, and Docker production image build all passed. No production database migration/deployment is claimed; Railway still needs a controlled release and post-deploy verification.
 
-## 26 Desember 2026 — chauffeur rental booking controls
+## 25 Desember 2026 — chauffeur rental booking controls
 
 - Booking creation now calls `validateChauffeurRentalBooking` inside the same PostgreSQL transaction before customer creation, price calculation and fleet allocation.
 - The validator enforces configured booking cutoff, local service operating hours, maximum duration and included duration using the booking's IANA service timezone.
@@ -1324,7 +1324,7 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Integration tests cover valid schedule/snapshot, out-of-hours rejection, overtime rejection, and publication prerequisites. CI run `51775089662` on commit `1f242792314bb5f95c7013ccc57ce615fe8fbadc`: OpenAPI, PostgreSQL integration tests, Go race tests, `go vet`, and Go build passed; Docker image build also completed **SUCCESS** in CI.
 
 
-## 26 Desember 2026 — BDM operating model dan channel-independent sales
+## 25 Desember 2026 — BDM operating model dan channel-independent sales
 
 - Menetapkan bahwa BDM harus dapat berjualan dan memenuhi layanan sebelum website publik/frontend tersedia. Walk-in, telepon, WhatsApp, Facebook/Instagram, referral/agent dan website adalah kanal intake/atribusi yang menggunakan CRM, quote, booking ledger, dokumen, pembayaran dan operations yang sama.
 - Memisahkan workspace berdasarkan pekerjaan: Content Editor (membuat produk/konten dan harga usulan), Admin/Commercial (harga resmi, diskon, harga coret/referensi, masa berlaku dan status komersial), Creative/Frontend (presentasi/preview), CS/Sales (customer, quote, booking, invoice, pembayaran dan follow-up), Operations (jadwal/assignment/fulfilment), Owner (kontrol dan pengecualian).
@@ -1347,7 +1347,7 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Ini adalah temuan audit kode, bukan perubahan runtime. Belum ada schema/API/runtime/deployment yang diubah untuk pemisahan harga atau penambahan channel pada tahap ini.
 
 
-## 26 Desember 2026 — CMS produk diintegrasikan ke dashboard admin
+## 25 Desember 2026 — CMS produk diintegrasikan ke dashboard admin
 
 - Mengubah navigasi dashboard produksi agar workspace katalog server-backed menjadi satu pintu CMS & Produk. Navigasi editor paket lokal/browser lama disembunyikan pada API mode agar tidak menciptakan katalog kedua atau menyimpan data produk di local browser.
 - Memperluas form Content Editor untuk membuat draft dalam lima kelompok komersial BDM: sewa mobil dengan sopir, rental kendaraan tanpa sopir, paket tur harian, paket tur beberapa hari, dan tiket aktivitas/pengalaman. Pemetaan ke legacy `product_type` dilakukan eksplisit dan klasifikasi komersial dicatat melalui endpoint classification.
