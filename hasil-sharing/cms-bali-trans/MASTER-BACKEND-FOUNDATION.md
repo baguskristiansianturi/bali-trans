@@ -315,3 +315,22 @@ Customer-facing operations use the same canonical customer, product, pricing, bo
 - Payment method options are provider-neutral. pay_on_arrival is enabled; transfer, card, e-wallet and online gateway are locked and must be rejected server-side until a provider adapter and reconciliation workflow are accepted.
 
 Current API paths are documented in backend/openapi.yaml. The code additions do not by themselves prove the full customer journey: PostgreSQL integration tests for ownership/IDOR, booking checkout, invoice privacy, review eligibility/moderation, and the matching member/admin UI remain release gates.
+
+
+## 15. BDM business model and sellable product taxonomy
+
+The detailed commercial classification is maintained in `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md`. That document is the source of truth for what BDM sells; this master remains the source of truth for system architecture and domain boundaries.
+
+The six top-level sellable categories are:
+1. Chauffeur-driven car rental.
+2. Self-drive car rental.
+3. Day tour packages.
+4. Multi-day tour packages.
+5. Tickets.
+6. Activities.
+
+Do not elevate vehicle models, trip durations, destinations, blog content, or editorial categories into top-level sellable categories. Vehicle models are variants/assets; duration is a package configuration; destinations and editorial content are references/supporting content.
+
+The catalogue uses a shared product identity with typed configuration. Pricing, availability, fulfillment and booking snapshots must remain category-aware: time-range vehicle allocation; ticket stock/allotment, validity and issuance; activity session capacity, operator and safety requirements; day-tour schedule/resources; multi-day linked services across dates. A ticket included inside a tour/activity must be represented as a linked component so revenue, supplier cost, inventory and fulfillment are not double-counted.
+
+Do not assume actual ticket/activity SKUs, suppliers, rates, allotments, capacity, API integrations or redemption workflows. Owner validation is required before publishing or marking an offer sellable. Implement one category vertical slice at a time after auditing existing catalogue/pricing/availability/booking APIs against the business model. This business-model document records intended scope; it does not claim those backend capabilities are implemented.
