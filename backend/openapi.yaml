@@ -463,7 +463,9 @@ paths:
               additionalProperties: false
               required: [prefix]
               properties:
-                prefix: { type: string, pattern: '^[A-Z]{2,6}    get:
+                prefix: { type: string, pattern: "^[A-Z][A-Z]+$" }
+  /api/v1/admin/invoices:
+    get:
       tags: [Admin Documents]
       summary: List quotations and invoices
       security: [{ sessionCookie: [] }]
