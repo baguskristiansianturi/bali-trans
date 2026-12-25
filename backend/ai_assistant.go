@@ -3,6 +3,12 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto"
+	"crypto/rand"
+	"crypto/rsa"
+	"crypto/sha256"
+	"crypto/x509"
+	"encoding/pem"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -217,8 +223,8 @@ func (a *app) assistantAdminAPI(r *http.Request, args map[string]any) (any,strin
 }
 
 func assistantGitHubRequest(ctx context.Context, method, endpoint string, body []byte) (*http.Response,error) {
-	token := strings.TrimSpace(os.Getenv("GITHUB_TOKEN"))
-	if token == "" { return nil, fmt.Errorf("GITHUB_TOKEN belum dikonfigurasi pada server.") }
+	token, err := assistantGitHubAccessToken(ctx)
+	if err != nil { return nil, err }
 	req, err := http.NewRequestWithContext(ctx,method,"https://api.github.com"+endpoint,bytes.NewReader(body))
 	if err != nil { return nil,err }
 	req.Header.Set("Authorization","Bearer "+token)
@@ -226,6 +232,38 @@ func assistantGitHubRequest(ctx context.Context, method, endpoint string, body [
 	req.Header.Set("X-GitHub-Api-Version","2022-11-28")
 	if len(body)>0 { req.Header.Set("Content-Type","application/json") }
 	return (&http.Client{Timeout:25*time.Second}).Do(req)
+}
+
+
+func assistantGitHubAccessToken(ctx context.Context) (string,error) {
+	if token:=strings.TrimSpace(os.Getenv("GITHUB_TOKEN"));token!="" { return token,nil }
+	appID:=strings.TrimSpace(os.Getenv("GITHUB_APP_ID"))
+	installationID:=strings.TrimSpace(os.Getenv("GITHUB_INSTALLATION_ID"))
+	privateKeyPEM:=strings.TrimSpace(os.Getenv("GITHUB_APP_PRIVATE_KEY"))
+	if appID==""||installationID==""||privateKeyPEM=="" { return "",fmt.Errorf("Koneksi GitHub App belum dikonfigurasi (GITHUB_APP_ID, GITHUB_INSTALLATION_ID, GITHUB_APP_PRIVATE_KEY).") }
+	block,_:=pem.Decode([]byte(privateKeyPEM));if block==nil{return "",fmt.Errorf("GITHUB_APP_PRIVATE_KEY bukan PEM yang valid.")}
+	var privateKey *rsa.PrivateKey
+	if parsed,err:=x509.ParsePKCS1PrivateKey(block.Bytes);err==nil{privateKey=parsed}else{
+		parsedKey,parseErr:=x509.ParsePKCS8PrivateKey(block.Bytes);if parseErr!=nil{return "",fmt.Errorf("Private key GitHub App tidak dapat dibaca.")}
+		var ok bool;privateKey,ok=parsedKey.(*rsa.PrivateKey);if !ok{return "",fmt.Errorf("GitHub App harus menggunakan RSA private key.")}
+	}
+	now:=time.Now()
+	header,_:=json.Marshal(map[string]string{"alg":"RS256","typ":"JWT"})
+	claims,_:=json.Marshal(map[string]any{"iat":now.Add(-60*time.Second).Unix(),"exp":now.Add(9*time.Minute).Unix(),"iss":appID})
+	unsigned:=base64.RawURLEncoding.EncodeToString(header)+"."+base64.RawURLEncoding.EncodeToString(claims)
+	digest:=sha256.Sum256([]byte(unsigned))
+	signature,err:=rsa.SignPKCS1v15(rand.Reader,privateKey,crypto.SHA256,digest[:]);if err!=nil{return "",fmt.Errorf("Gagal menandatangani GitHub App JWT.")}
+	jwt:=unsigned+"."+base64.RawURLEncoding.EncodeToString(signature)
+	request,err:=http.NewRequestWithContext(ctx,http.MethodPost,"https://api.github.com/app/installations/"+installationID+"/access_tokens",strings.NewReader("{}"))
+	if err!=nil{return "",err}
+	request.Header.Set("Authorization","Bearer "+jwt);request.Header.Set("Accept","application/vnd.github+json");request.Header.Set("Content-Type","application/json");request.Header.Set("X-GitHub-Api-Version","2022-11-28")
+	response,err:=(&http.Client{Timeout:20*time.Second}).Do(request);if err!=nil{return "",fmt.Errorf("Gagal menghubungi GitHub App: %w",err)}
+	defer response.Body.Close()
+	data,_:=io.ReadAll(io.LimitReader(response.Body,50000))
+	if response.StatusCode<200||response.StatusCode>=300{return "",fmt.Errorf("GitHub App token HTTP %d: %s",response.StatusCode,truncateAssistant(string(data),350))}
+	var result struct{Token string \`json:"token"\`}
+	if json.Unmarshal(data,&result)!=nil||result.Token==""{return "",fmt.Errorf("GitHub tidak mengembalikan installation token.")}
+	return result.Token,nil
 }
 
 func assistantBranch() string {
