@@ -79,8 +79,8 @@ async function refresh(){
    const status=m.model_status==='active'?'Aktif':m.model_status==='draft'?'Draft':'Arsip';
    const capacity=m.passenger_capacity?m.passenger_capacity+' penumpang':'Kapasitas belum diatur';
    const units=Number(m.total_units||0),active=Number(m.active_units||0),ready=Number(m.available_owned_now||0);
-   const partner=Number(m.partner_need_confirmation_now||0);
-   return '<div class="bt-fleet-row"><span class="bt-car-thumb">'+icon('car',21)+'</span><span class="bt-fleet-name"><b>'+esc(m.make+' '+m.model)+'</b><small>'+esc(m.category)+' · '+status+' · '+capacity+'</small></span><span class="bt-fleet-count"><b>'+ready+' / '+units+'</b><small>'+ (units?'Siap / unit fisik':'Belum ada unit')+'</small><i><u style="width:'+(units?100*ready/units:0)+'%"></u></i>'+(partner?'<small>'+partner+' mitra perlu konfirmasi</small>':'')+'</span></div>';
+   const partner=Number(m.partner_need_confirmation_now||0)+Number(m.on_demand_need_confirmation_now||0);
+   return '<div class="bt-fleet-row"><span class="bt-car-thumb">'+icon('car',21)+'</span><span class="bt-fleet-name"><b>'+esc(m.make+' '+m.model)+'</b><small>'+esc(m.category)+' · '+status+' · '+capacity+'</small></span><span class="bt-fleet-count"><b>'+ready+' / '+units+'</b><small>'+ (units?'Siap / unit fisik':'Belum ada unit')+'</small><i><u style="width:'+(units?100*ready/units:0)+'%"></u></i>'+(partner?'<small>'+partner+' mitra/on-demand perlu konfirmasi</small>':'')+'</span></div>';
   }).join(''):empty('Belum ada model kendaraan pada master armada.');
   $('btRevenue').textContent=money(summary.revenue_month);
   $('btRevenuePeriod').textContent='Pembayaran berhasil · bulan ini';
