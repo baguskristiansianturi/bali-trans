@@ -27,7 +27,7 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
   return customerID,accountID
  }
  customerA,accountA:=createMember("Member A")
- customerB,accountB:=createMember("Member B")
+ _,accountB:=createMember("Member B")
  var productID,slug string
  slug="member-ci-product-"+suffix
  if err:=db.QueryRow(ctx,`INSERT INTO catalog_products(product_type,slug,name,status) VALUES('one_day_tour',$1,'Member CI Product','published') RETURNING id::text`,slug).Scan(&productID);err!=nil{t.Fatalf("create published product: %v",err)}
