@@ -53,6 +53,8 @@ type bookingRecord struct {
  CustomerEmail string `json:"customer_email,omitempty"`
  CustomerPhone string `json:"customer_phone,omitempty"`
  SourceChannel string `json:"source_channel"`
+ PaymentMethod string `json:"payment_method,omitempty"`
+ PaymentStatus string `json:"payment_status"`
  Currency string `json:"currency"`
  Subtotal string `json:"subtotal_amount"`
  Discount string `json:"discount_amount"`
@@ -92,7 +94,7 @@ func (a *app) adminBookings(w http.ResponseWriter,r *http.Request) {
  rows,err:=a.db.Query(r.Context(),`SELECT id::text,booking_code,status,COALESCE(customer_id::text,''),COALESCE(customer_name,''),COALESCE(customer_email,''),COALESCE(customer_phone,''),source_channel,currency::text,subtotal_amount::text,discount_amount::text,tax_amount::text,total_amount::text,created_at::text,updated_at::text FROM bookings WHERE ($1='' OR status=$1) AND ($2='' OR booking_code ILIKE '%'||$2||'%' OR COALESCE(customer_name,'') ILIKE '%'||$2||'%' OR COALESCE(customer_phone,'') ILIKE '%'||$2||'%') ORDER BY created_at DESC,id LIMIT $3 OFFSET $4`,status,q,limit,offset)
  if err!=nil{writeError(w,500,"gagal membaca booking");return};defer rows.Close()
  items:=make([]bookingRecord,0,limit)
- for rows.Next(){var x bookingRecord;if err:=rows.Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt);err!=nil{writeError(w,500,"gagal membaca booking");return};items=append(items,x)}
+ for rows.Next(){var x bookingRecord;if err:=rows.Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.PaymentMethod,&x.PaymentStatus,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt);err!=nil{writeError(w,500,"gagal membaca booking");return};items=append(items,x)}
  if rows.Err()!=nil{writeError(w,500,"gagal membaca booking");return}
  writeJSON(w,200,map[string]any{"items":items,"total":total,"limit":limit,"offset":offset})
 }
@@ -173,7 +175,7 @@ func mustLocation(name string)*time.Location{loc,err:=time.LoadLocation(name);if
 func mustJSON(v any)string{b,_:=json.Marshal(v);return string(b)}
 func readBooking(ctx context.Context,a *app,id string)(map[string]any,error){
  var x bookingRecord
- err:=a.db.QueryRow(ctx,`SELECT b.id::text,b.booking_code,b.status,COALESCE(b.customer_id::text,''),COALESCE(NULLIF(b.customer_name,''),c.full_name,''),COALESCE(NULLIF(b.customer_email,''),c.email,''),COALESCE(NULLIF(b.customer_phone,''),c.phone,''),b.source_channel,b.currency::text,b.subtotal_amount::text,b.discount_amount::text,b.tax_amount::text,b.total_amount::text,b.created_at::text,b.updated_at::text FROM bookings b LEFT JOIN customers c ON c.id=b.customer_id WHERE b.id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
+ err:=a.db.QueryRow(ctx,`SELECT b.id::text,b.booking_code,b.status,COALESCE(b.customer_id::text,''),COALESCE(NULLIF(b.customer_name,''),c.full_name,''),COALESCE(NULLIF(b.customer_email,''),c.email,''),COALESCE(NULLIF(b.customer_phone,''),c.phone,''),b.source_channel,COALESCE(b.payment_method,''),b.payment_status,b.currency::text,b.subtotal_amount::text,b.discount_amount::text,b.tax_amount::text,b.total_amount::text,b.created_at::text,b.updated_at::text FROM bookings b LEFT JOIN customers c ON c.id=b.customer_id WHERE b.id=$1`,id).Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt)
  if err!=nil{return nil,err}
  rows,err:=a.db.Query(ctx,`SELECT bi.id::text,p.id::text,p.name,p.product_type,COALESCE(bi.price_snapshot->>'rate_id',''),COALESCE(bi.price_snapshot->>'rate_label',''),COALESCE(bi.price_snapshot->>'rate_unit',''),bi.starts_at::text,bi.ends_at::text,bi.passenger_count,bi.quantity::text,bi.unit_price::text,bi.line_total::text,bi.currency::text FROM booking_items bi JOIN catalog_products p ON p.id=bi.product_id WHERE bi.booking_id=$1 ORDER BY bi.created_at,bi.id`,id)
  if err!=nil{return nil,err};defer rows.Close();items:=[]bookingItemRecord{}
