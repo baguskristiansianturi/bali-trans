@@ -1058,3 +1058,13 @@ Status verifikasi:
 - Invoice member kini dapat dibuka sebagai detail yang menampilkan snapshot bill-to, baris invoice, total, saldo dan pembayaran. Riwayat booking member menampilkan status pembayaran terpisah dari status booking.
 - Integration test ditambah untuk isolasi Wishlist lintas akun dan persistensi referensi produk pada agenda. Backend CI run 51736646960 PASS pada commit fb31c68e077bca47d926fa7f381f064ccd047f08; source validation run 51736646949 masih berjalan pada saat catatan ini dibuat.
 - Batas yang masih terbuka: simpan Wishlist langsung dari search/kartu publik, checkout cart multi-item, invoice PDF/download, verification/reset/consent, ETA/budget planner otomatis, review publik, invoice IDOR test dan browser E2E dengan sesi member.
+
+
+## 25 Desember 2026 — Deployment UI Member Area terbaru
+
+- Backend CI 51736646960 PASS pada commit fb31c68e077bca47d926fa7f381f064ccd047f08; source/mobile validation 51736646949 PASS. GitHub Pages deployment 51736646977 PASS.
+- Railway deployment e506fb49-1695-425d-9953-9e7ed9ddc01e SUCCESS pada commit 029911130955b8a60b2314d9cbcdcb2bf95519d6.
+- Live verifier PASS: /member/ HTTP 200, /member/member.js HTTP 200 (termasuk showInvoice), Member Area login/register tab berfungsi, Wishlist save form dan invoice detail panel ada pada HTML, dan /api/v1/member/cart tanpa sesi mengembalikan 401.
+- Wishlist UI menyimpan produk dari katalog published; item yang disiapkan ke itinerary membawa item_ref. Invoice UI menampilkan detail dari endpoint member invoice.
+- Tidak dilakukan pembuatan akun dummy produksi untuk browser E2E. Bagian account panel tersembunyi sampai pelanggan login; karena itu verifikasi browser hanya mencakup form login/pendaftaran dan asset, sedangkan alur API diuji dengan integration test PostgreSQL.
+- Sisa scope belum selesai tetap tercatat: simpan Wishlist dari pencarian/kartu publik, multi-item checkout, invoice PDF/download, verification/reset/consent, ETA dan budget planner otomatis, public review display, invoice IDOR integration test, serta browser E2E dengan sesi pelanggan.
