@@ -38,6 +38,12 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
   req:=httptest.NewRequest(method,path,strings.NewReader(body))
   return req.WithContext(context.WithValue(req.Context(),memberUserKey,accountID))
  }
+
+ profileReq:=memberRequest(http.MethodPut,"/api/v1/member/me",accountA,`{"full_name":"Member A Updated","phone":"+628123456789","country_code":"ID","preferred_language":"en"}`)
+ profileRec:=httptest.NewRecorder();app.memberMe(profileRec,profileReq)
+ if profileRec.Code!=http.StatusOK{t.Fatalf("member profile update status=%d body=%s",profileRec.Code,profileRec.Body.String())}
+ var savedName,savedLanguage string
+ if err:=db.QueryRow(ctx,"SELECT full_name,preferred_language FROM customers WHERE id=$1",customerA).Scan(&savedName,&savedLanguage);err!=nil||savedName!="Member A Updated"||savedLanguage!="en"{t.Fatalf("member profile update did not persist: %q %q err=%v",savedName,savedLanguage,err)}
  cartReq:=memberRequest(http.MethodPost,"/api/v1/member/cart",accountA,`{"item_type":"product","item_ref":"`+slug+`","quantity":2}`)
  cartRec:=httptest.NewRecorder();app.memberCart(cartRec,cartReq)
  if cartRec.Code!=http.StatusCreated{t.Fatalf("member cart add status=%d body=%s",cartRec.Code,cartRec.Body.String())}
