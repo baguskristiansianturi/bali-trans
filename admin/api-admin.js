@@ -50,8 +50,8 @@ const loginButton=gate.querySelector('button[type="submit"]');
 const loginStatus=document.createElement('p');loginStatus.id='apiLoginStatus';loginStatus.className='api-login-status';loginStatus.setAttribute('role','status');loginStatus.textContent='Memeriksa sesi masuk…';gate.querySelector('.api-login-card').insertBefore(loginStatus,loginButton);
 if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';loginButton.setAttribute('aria-describedby','apiLoginStatus');}
 document.body.classList.add('api-locked');
-const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false};
-const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true};
+const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false;document.documentElement.classList.remove('admin-booting')};
+const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true;document.documentElement.classList.remove('admin-booting')};
 const view=name=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('hidden',el.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===name));if(name==='overview')renderRecent();if(name==='packages')renderPackages()};
 const loginForm=gate.querySelector('#apiLoginForm');
 const usernameField=gate.querySelector('#apiUsername'),passwordField=gate.querySelector('#apiPassword'),loginError=gate.querySelector('#apiLoginError');
