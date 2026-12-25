@@ -32,46 +32,71 @@ function show(name){document.querySelectorAll('.view').forEach(x=>x.classList.to
 function empty(t){return '<div class="bt-empty">'+esc(t)+'</div>'}
 function isoLocal(d){return new Date(d).toISOString()}
 function localStart(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+let refreshing=false;
 async function refresh(){
+ if(refreshing||document.hidden)return;
+ refreshing=true;
  const button=$('btDateButton');button?.classList.add('loading');
  try{
-  const [summary,bookings,units,customers]=await Promise.all([api('/admin/dashboard/summary'),api('/admin/bookings?limit=100'),api('/admin/fleet/units'),api('/admin/customers?limit=100')]);
-  const bs=bookings.items||[],us=units.items||[],cs=customers.items||[],today=localStart(),tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
+  const summary=await api('/admin/dashboard/summary');
+  const [bookingResult,unitResult,customerResult]=await Promise.allSettled([
+   api('/admin/bookings?limit=100'),api('/admin/fleet/units'),api('/admin/customers?limit=100')
+  ]);
+  const bs=bookingResult.status==='fulfilled'?(bookingResult.value.items||[]):[];
+  const us=unitResult.status==='fulfilled'?(unitResult.value.items||[]):[];
+  const cs=customerResult.status==='fulfilled'?(customerResult.value.items||[]):[];
+  const today=localStart(),tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
   const pending=bs.filter(x=>['inquiry','pending_confirmation','pending_payment'].includes(x.status));
-  const active=us.filter(x=>x.operational_status==='active');
-  const calendar=await api('/admin/fleet/calendar?from='+encodeURIComponent(isoLocal(today))+'&to='+encodeURIComponent(isoLocal(tomorrow)));
-  const events=calendar.events||[],current=new Date();
-  const available=active.filter(u=>!events.some(e=>e.unit_id===u.id&&new Date(e.starts_at)<tomorrow&&new Date(e.ends_at)>current));
-  const details=await Promise.all(bs.slice(0,10).map(async b=>{try{return {base:b,detail:await api('/admin/bookings/'+encodeURIComponent(b.id))}}catch{return {base:b,detail:null}}}));
-  const todays=details.flatMap(({base,detail})=>(detail?.items||[]).filter(i=>new Date(i.starts_at)>=today&&new Date(i.starts_at)<tomorrow).map(i=>({base,item:i}))).sort((a,b)=>new Date(a.item.starts_at)-new Date(b.item.starts_at));
   const memberAccounts=cs.filter(c=>{const st=String(c.member_account_status||'').toLowerCase();return st&&!['not_registered','none',''].includes(st)}).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  $('btMemberList').innerHTML=memberAccounts.length?memberAccounts.slice(0,5).map(c=>'<button type="button" class="bt-member-row" data-jump="crm"><span class="bt-member-avatar">'+esc((c.full_name||c.name||c.customer_name||'M').trim().slice(0,1).toUpperCase())+'</span><span><b>'+esc(c.full_name||c.name||c.customer_name||'Member Bali Trans')+'</b><small>'+esc(c.email||c.phone||'Akun member terdaftar')+'</small></span><em>'+esc(String(c.member_account_status).replaceAll('_',' '))+'</em></button>').join(''):empty('Belum ada akun member terdaftar.');
-  const actionItems=pending.slice(0,3).map((b,i)=>({kind:'booking',tone:i===0?'red':'yellow',title:b.booking_code,desc:(b.customer_name||'Pelanggan')+' · '+b.status.replaceAll('_',' '),id:b.id,tag:i===0?'Prioritas':'Menunggu'}));
-  us.filter(u=>u.operational_status==='maintenance').slice(0,2).forEach(u=>actionItems.push({kind:'fleet',tone:'red',title:u.license_plate||u.make+' '+u.model,desc:'Jadwal kendaraan dalam perawatan',tag:'Segera'}));
-  $('btTodayBookings').textContent=todays.length;
-  $('btTodayBookingFoot').textContent='Jadwal layanan hari ini';
-  $('btPending').textContent=summary.bookings_need_action??pending.length;
-  $('btPendingFoot').textContent='Menunggu konfirmasi / pembayaran';
-  $('btAvailable').textContent=available.length+' / '+active.length;
-  $('btAvailableFoot').textContent='Unit aktif yang tidak sedang terjadwal';
-  $('btActionCount').textContent=actionItems.length+(summary.follow_ups_due||0);
+  $('btTodayBookings').textContent=String(summary.bookings_today??0);
+  $('btTodayBookingFoot').textContent='Booking dengan jadwal mulai hari ini';
+  $('btPending').textContent=String(summary.bookings_need_action??pending.length);
+  $('btPendingFoot').textContent='Inquiry, konfirmasi, atau pembayaran';
+  const availableOwned=Number(summary.available_owned_fleet_units_now||0);
+  const activeOwned=Number(summary.active_owned_fleet_units||0);
+  $('btAvailable').textContent=availableOwned+' / '+activeOwned;
+  const partnerReady=Number(summary.partner_available_fleet_units_now||0);
+  const onDemandReady=Number(summary.on_demand_available_fleet_units_now||0);
+  $('btAvailableFoot').textContent='Unit milik sendiri siap sekarang · mitra perlu konfirmasi: '+(partnerReady+onDemandReady);
+  const maintenance=Number(summary.maintenance_fleet_units||0);
+  const actionItems=pending.slice(0,3).map((b,i)=>({tone:i===0?'red':'yellow',title:b.booking_code,desc:(b.customer_name||'Pelanggan')+' · '+b.status.replaceAll('_',' '),id:b.id,tag:i===0?'Prioritas':'Menunggu'}));
+  us.filter(u=>u.operational_status==='maintenance').slice(0,2).forEach(u=>actionItems.push({tone:'red',title:u.license_plate||u.make+' '+u.model,desc:'Kendaraan sedang dalam perawatan',tag:'Segera'}));
+  if(!us.length&&maintenance>0)actionItems.push({tone:'red',title:maintenance+' unit dalam perawatan',desc:'Periksa status inventaris armada',tag:'Armada'});
+  $('btActionCount').textContent=String(actionItems.length+(summary.follow_ups_due||0));
   $('btActionFoot').textContent=(summary.follow_ups_due||0)+' follow-up jatuh tempo';
   $('btBellCount').textContent=String(actionItems.length+(summary.follow_ups_due||0));
-  $('btSystemTime').textContent=fmt(new Date(),{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WITA';
+  $('btSystemTime').textContent=fmt(summary.generated_at||new Date(),{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WITA';
   $('btBookingDate').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   $('btActionList').innerHTML=actionItems.length?actionItems.slice(0,4).map(x=>'<button class="bt-action-row" '+(x.id?'data-booking-open="'+esc(x.id)+'"':'data-jump="fleet"')+'><i class="bt-dot '+x.tone+'"></i><span><b>'+esc(x.title)+'</b><small>'+esc(x.desc)+'</small></span><em class="bt-tag '+x.tone+'">'+esc(x.tag)+'</em><strong>›</strong></button>').join(''):empty('Tidak ada tindakan prioritas saat ini.');
-  $('btTodayList').innerHTML=todays.length?todays.slice(0,5).map(x=>'<button class="bt-today-row" data-booking-open="'+esc(x.base.id)+'"><i class="bt-time-dot"></i><time>'+fmt(x.item.starts_at,{hour:'2-digit',minute:'2-digit'})+'</time><span><b>'+esc(x.base.customer_name||'Pelanggan')+'</b><small>'+esc(x.item.product_name)+' · '+esc(x.item.passenger_count||'—')+' orang</small></span><em class="bt-tag '+(x.base.status==='confirmed'?'green':'yellow')+'">'+esc(x.base.status==='confirmed'?'Confirmed':'Pending')+'</em></button>').join(''):empty('Belum ada jadwal layanan untuk hari ini.');
-  const groups=new Map();active.forEach(u=>{const k=u.make+' '+u.model;const g=groups.get(k)||{name:k,total:0,available:0,plate:u.license_plate};g.total++;if(available.some(a=>a.id===u.id))g.available++;groups.set(k,g)});
-  $('btFleetRows').innerHTML=groups.size?[...groups.values()].slice(0,4).map(g=>'<div class="bt-fleet-row"><span class="bt-car-thumb">'+icon('car',21)+'</span><span class="bt-fleet-name"><b>'+esc(g.name)+'</b><small>'+esc(g.plate||'Nomor polisi belum diisi')+'</small></span><span class="bt-fleet-count"><b>'+g.available+' / '+g.total+'</b><small>Tersedia</small><i><u style="width:'+(g.total?100*g.available/g.total:0)+'%"></u></i></span></div>').join(''):empty('Belum ada unit armada aktif.');
+  if(bookingResult.status==='fulfilled'){
+   const details=await Promise.all(bs.slice(0,25).map(async b=>{try{return {base:b,detail:await api('/admin/bookings/'+encodeURIComponent(b.id))}}catch{return {base:b,detail:null}}}));
+   const todays=details.flatMap(({base,detail})=>(detail?.items||[]).filter(i=>new Date(i.starts_at)>=today&&new Date(i.starts_at)<tomorrow&&base.status!=='cancelled').map(i=>({base,item:i}))).sort((a,b)=>new Date(a.item.starts_at)-new Date(b.item.starts_at));
+   $('btTodayList').innerHTML=todays.length?todays.slice(0,5).map(x=>'<button class="bt-today-row" data-booking-open="'+esc(x.base.id)+'"><i class="bt-time-dot"></i><time>'+fmt(x.item.starts_at,{hour:'2-digit',minute:'2-digit'})+'</time><span><b>'+esc(x.base.customer_name||'Pelanggan')+'</b><small>'+esc(x.item.product_name)+' · '+esc(x.item.passenger_count||'—')+' orang</small></span><em class="bt-tag '+(x.base.status==='confirmed'?'green':'yellow')+'">'+esc(x.base.status==='confirmed'?'Confirmed':'Pending')+'</em></button>').join(''):(Number(summary.bookings_today||0)>0?empty('Ada '+summary.bookings_today+' booking hari ini, tetapi rincian jadwal belum termuat dari daftar booking terbaru.'):empty('Belum ada jadwal layanan untuk hari ini.'));
+  }else $('btTodayList').innerHTML=empty('Daftar booking gagal dimuat. KPI tetap menggunakan ringkasan server.');
+  $('btMemberList').innerHTML=customerResult.status!=='fulfilled'?empty('Data pelanggan gagal dimuat.'):memberAccounts.length?memberAccounts.slice(0,5).map(c=>'<button type="button" class="bt-member-row" data-jump="crm"><span class="bt-member-avatar">'+esc((c.full_name||c.name||c.customer_name||'M').trim().slice(0,1).toUpperCase())+'</span><span><b>'+esc(c.full_name||c.name||c.customer_name||'Member Bali Trans')+'</b><small>'+esc(c.email||c.phone||'Akun member terdaftar')+'</small></span><em>'+esc(String(c.member_account_status).replaceAll('_',' '))+'</em></button>').join(''):empty('Belum ada akun member terdaftar.');
+  const fleetRows=Array.isArray(summary.fleet_by_model)?summary.fleet_by_model:[];
+  $('btFleetRows').innerHTML=fleetRows.length?fleetRows.map(m=>{
+   const status=m.model_status==='active'?'Aktif':m.model_status==='draft'?'Draft':'Arsip';
+   const capacity=m.passenger_capacity?m.passenger_capacity+' penumpang':'Kapasitas belum diatur';
+   const units=Number(m.total_units||0),active=Number(m.active_units||0),ready=Number(m.available_owned_now||0);
+   const partner=Number(m.partner_need_confirmation_now||0);
+   return '<div class="bt-fleet-row"><span class="bt-car-thumb">'+icon('car',21)+'</span><span class="bt-fleet-name"><b>'+esc(m.make+' '+m.model)+'</b><small>'+esc(m.category)+' · '+status+' · '+capacity+'</small></span><span class="bt-fleet-count"><b>'+ready+' / '+units+'</b><small>'+ (units?'Siap / unit fisik':'Belum ada unit')+'</small><i><u style="width:'+(units?100*ready/units:0)+'%"></u></i>'+(partner?'<small>'+partner+' mitra perlu konfirmasi</small>':'')+'</span></div>';
+  }).join(''):empty('Belum ada model kendaraan pada master armada.');
   $('btRevenue').textContent=money(summary.revenue_month);
-  $('btRevenuePeriod').textContent='Pendapatan berhasil · bulan ini';
-  const counts=Array(7).fill(0),labels=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);labels.push(d);counts[6-i]=bs.filter(b=>dayKey(b.created_at)===dayKey(d)).length}
-  const revenues=Array(7).fill(0);bs.forEach(b=>{const index=labels.findIndex(d=>dayKey(d)===dayKey(b.created_at));if(index>=0)revenues[index]+=Number(b.total_amount||0)});const maxCount=Math.max(1,...counts),maxRevenue=Math.max(1,...revenues);
-  $('btSalesChart').innerHTML='<div class="bt-bars">'+counts.map((v,i)=>'<div class="bt-bar-col"><span>'+v+'</span><div class="bt-bar-pair"><i class="bt-booking-bar" style="height:'+Math.max(4,78*v/maxCount)+'%"></i><i class="bt-revenue-bar" style="height:'+Math.max(4,78*revenues[i]/maxRevenue)+'%"></i></div><small>'+fmt(labels[i],{day:'2-digit',month:'2-digit'})+'</small></div>').join('')+'</div><p class="bt-chart-note">Booking dan nilai transaksi tercatat · 7 hari terakhir</p>';
-  $('btSalesChart').dataset.customerCount=String(summary.customers??cs.length);
-  $('btUpdated')?.replaceChildren(document.createTextNode('Diperbarui '+fmt(new Date(),{hour:'2-digit',minute:'2-digit',second:'2-digit'})));
- }catch(e){$('btActionList').innerHTML=empty(e.message);$('btTodayList').innerHTML=empty('Data jadwal belum tersedia.');$('btFleetRows').innerHTML=empty('Data armada belum tersedia.');$('btSalesChart').innerHTML=empty('Ringkasan penjualan belum tersedia.')}
- finally{button?.classList.remove('loading')}
+  $('btRevenuePeriod').textContent='Pembayaran berhasil · bulan ini';
+  const series=Array.isArray(summary.sales_series)?summary.sales_series:[];
+  const counts=series.map(x=>Number(x.bookings||0)),revenues=series.map(x=>Number(x.paid_revenue||0));
+  const maxCount=Math.max(1,...counts),maxRevenue=Math.max(1,...revenues);
+  $('btSalesChart').innerHTML=series.length?'<div class="bt-bars">'+series.map((x,i)=>'<div class="bt-bar-col"><span>'+counts[i]+'</span><div class="bt-bar-pair"><i class="bt-booking-bar" style="height:'+Math.max(4,78*counts[i]/maxCount)+'%"></i><i class="bt-revenue-bar" style="height:'+Math.max(4,78*revenues[i]/maxRevenue)+'%"></i></div><small>'+fmt(x.date,{day:'2-digit',month:'2-digit',timeZone:tz})+'</small></div>').join('')+'</div><p class="bt-chart-note">Booking dibuat dan pembayaran berhasil · 7 hari terakhir</p>':empty('Belum ada data transaksi tujuh hari terakhir.');
+  $('btSalesChart').dataset.customerCount=String(summary.customers??0);
+ }catch(e){
+  $('btTodayBookings').textContent='—';$('btPending').textContent='—';$('btAvailable').textContent='—';$('btActionCount').textContent='—';
+  $('btActionList').innerHTML=empty('Ringkasan server gagal dimuat: '+e.message);
+  $('btTodayList').innerHTML=empty('Data jadwal belum tersedia.');
+  $('btFleetRows').innerHTML=empty('Data ketersediaan armada gagal dimuat.');
+  $('btMemberList').innerHTML=empty('Data member belum tersedia.');
+  $('btSalesChart').innerHTML=empty('Ringkasan penjualan belum tersedia.');
+ }finally{refreshing=false;button?.classList.remove('loading')}
 }
 document.addEventListener('click',e=>{
  const jump=e.target.closest('[data-jump]');if(jump){show(jump.dataset.jump);return}
@@ -85,5 +110,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sidebar-open'))setMenu(false)});
 $('btGlobalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.currentTarget.value.trim();show('bookings');const input=$('bookingSearch');if(input){input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}))}}});
 window.addEventListener('bali:admin-ready',()=>{show('command');refresh()});
+window.addEventListener('bali:dashboard-refresh',()=>refresh());
+window.addEventListener('focus',()=>refresh());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+window.setInterval(()=>{if(!document.hidden)refresh()},15000);
 if(!document.body.classList.contains('api-locked')){show('command');refresh()}
 })();
