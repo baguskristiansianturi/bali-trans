@@ -222,3 +222,15 @@ Fine-grained staff permissions and approval workflows are intentionally not part
 - [x] Exact-decimal draft pricing create/update/archive APIs; active rates cannot be overwritten or deleted by these endpoints.
 - [ ] Product publish/review lifecycle, rate activation/supersession, public canonical read APIs, media asset storage and legacy package dual-write/cutover remain pending.
 - [ ] The API slice is backend-only; no frontend/dashboard integration is performed yet.
+
+
+## 12. Schema extension — editorial blog, fleet operations, and document numbering
+
+The additive migration 014 introduces a separate editorial domain rather than forcing long-form blog articles into tour product JSON:
+
+- blog_posts stores structured article content, slug, language, translation group, editorial state, author/reviewer/approver, cover asset, SEO metadata, robots directive, publication schedule, and reading-time estimate.
+- blog_post_revisions preserves content snapshots; blog_categories supports parent/child taxonomy; tags and post relations are normalized; blog_post_media reuses the media library; blog_redirects preserves old slugs.
+- Public blog reads must expose only published content. Catalog/search lists include only index,follow; noindex content is not listed or indexed. Draft preview remains behind authenticated admin routes. Public detail may render published noindex content with an explicit noindex response header.
+- Fleet extension adds vendor linkage, color/acquisition/odometer fields, unit status history, typed registration/insurance/inspection/permit/ownership/contract documents with expiry, odometer logs, and vehicle expenses linkable to a booking. Sensitive fleet documents must be stored with private/restricted media visibility and signed access; never expose them through public catalogue APIs.
+- Existing document numbering foundation remains canonical: policies and period sequences are independent of the invoice UI. The Owner API can configure prefixes for quotation, commercial invoice, receipt, and credit note. Current format is PREFIX-YYYYMM-0001; sequence allocation is transactional and collision-safe. Issue date defaults to the Bali business date (Asia/Makassar). Changing a prefix affects future issues only; existing issued numbers are immutable.
+- Migration 014 and schema integration tests were added to the repository. The schema/API changes must not be described as live until CI, Railway deployment, and live Neon migration ledger are verified. Next backend vertical slice: blog CRUD/editorial lifecycle/public read API, then fleet documents/odometer/expense APIs, followed by media storage adapter.
