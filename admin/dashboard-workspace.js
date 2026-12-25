@@ -8,7 +8,7 @@ const views=[['command','home','Ringkasan'],['bookings','calendar','Reservasi & 
 nav.innerHTML='<div class="bt-brand"><span class="bt-brand-mark">BT<span>↗</span></span><b>Bali Trans</b><small>TRAVEL · RENT · EXPLORE</small></div><div class="bt-side-caption">MENU UTAMA</div>'+views.map((v,i)=>'<button type="button" class="side-link '+(i===0?'active':'')+'" data-view="'+v[0]+'"><span class="bt-nav-icon">'+icon(v[1],17)+'</span>'+v[2]+'</button>').join('')+'<div class="bt-sidebar-promo"><div class="bt-promo-temple"></div><b>Bali Trans</b><small>Travel · Rent · Explore</small></div>';
 // Bind the primary sidebar directly as well as through the delegated controller.
 // This keeps every visible Owner menu item actionable on mobile touch browsers.
-nav.querySelectorAll('.side-link[data-view]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();show(button.dataset.view)}));
+// Navigation is delegated once below; avoid duplicate handlers on the legacy sidebar.
 const scrim=document.createElement('button');scrim.type='button';scrim.className='bt-menu-scrim';scrim.setAttribute('aria-label','Tutup menu navigasi');scrim.tabIndex=-1;document.body.append(scrim);
 top.innerHTML='<button type="button" class="bt-mobile-brand" data-jump="command" aria-label="Kembali ke ringkasan"><b>BT</b><i>Bali Trans</i></button><label class="bt-global-search"><span>'+icon('search',18)+'</span><input id="btGlobalSearch" type="search" placeholder="Cari booking, pelanggan, atau layanan…"></label><div class="bt-top-right"><button class="bt-date-button" id="btDateButton">'+icon('calendar',16)+' <span>Hari ini</span></button><button class="bt-refresh-button" id="btRefresh" type="button" aria-label="Perbarui dashboard" title="Perbarui dashboard">'+icon('refresh',17)+'</button><button class="bt-bell" id="btBell" aria-label="Notifikasi">'+icon('bell',19)+'<i id="btBellCount">0</i></button><button class="bt-user" id="btUser"><span>'+icon('user',16)+'</span><b>Owner</b></button></div><button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">'+icon('menu',21)+'</button>';
 const view=document.createElement('section');view.id='view-command';view.className='view bt-command-view';
@@ -106,13 +106,13 @@ async function refresh(){
 }
 // One in-page navigation controller for the authenticated CMS workspace.
 document.addEventListener('click',e=>{
- const logo=e.target.closest('.bt-brand');
- if(logo){show('command');refresh();return}
+ const logo=e.target.closest('.bt-brand,.brand,.bt-mobile-brand');
+ if(logo){e.preventDefault();e.stopPropagation();show('command');refresh();return}
  const jump=e.target.closest('[data-jump]');if(jump){e.preventDefault();show(jump.dataset.jump);return}
  if(e.target.closest('[data-menu-toggle]')||e.target.closest('.menu-toggle')){setMenu(!document.body.classList.contains('sidebar-open'));return}
  if(e.target.closest('.bt-menu-scrim')){setMenu(false);return}
  const sideLink=e.target.closest('.sidebar .side-link[data-view]');
- if(sideLink){show(sideLink.dataset.view);return}
+ if(sideLink){e.preventDefault();e.stopPropagation();show(sideLink.dataset.view);return}
  const row=e.target.closest('[data-booking-open]');if(row){show('bookings');document.querySelector('[data-booking-detail="'+CSS.escape(row.dataset.bookingOpen)+'"]')?.click();return}
  if(e.target.closest('#btBell')){show('bookings');return}
  if(e.target.closest('#btDateButton')||e.target.closest('#btRefresh'))refresh();
