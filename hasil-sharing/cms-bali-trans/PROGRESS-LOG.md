@@ -1118,3 +1118,12 @@ Status verifikasi:
 - Integration test availability diperbarui untuk menguji reservasi otomatis, ketersediaan menjadi unavailable setelah checkout, transisi confirmed, dan pelepasan unit saat pembatalan. Test juga memakai unit tanpa kode inventaris.
 - Files changed: backend/fleet_calendar.go, backend/migrations/018_fleet_calendar_simplification.sql, backend/main.go, backend/fleet.go, backend/availability.go, backend/bookings.go, backend/member_commerce.go, backend/availability_integration_test.go, admin/workspaces.js.
 - Verifikasi: CI Go dan source/browser validation masih berjalan pada saat catatan ini dibuat. Belum deploy Railway; jangan menganggap fitur live sampai migration dan health/API diverifikasi.
+
+
+## 26 Desember 2026 — Deployment backend armada
+- Backend CI run 51749662067 PASS pada commit 58242780ce3b4dc6c853a9ab617ee1bf8004acc7, termasuk PostgreSQL integration tests dan build production container.
+- Railway deployment 5ae840cb-d46c-4a02-b37f-49058a562269 SUCCESS pada commit 58242780ce3b4dc6c853a9ab617ee1bf8004acc7. Migration 018 dijalankan saat startup backend.
+- Railway verifier fleet-api-ready PASS: GET /readyz → 200, body status ready.
+- Railway verifier fleet-calendar-route PASS: GET /api/v1/admin/fleet/calendar → 401 tanpa sesi, memastikan route kalender terpasang dan dilindungi autentikasi admin.
+- GitHub Pages deployment 51749956601 SUCCESS pada source UI armada; source browser regression sebelumnya menemukan selector test lama yang masih mengharapkan kode inventaris, lalu diperbarui ke plat nomor DK pada commit db405197481a556990c0c44b70adebd8cd9a7b2a. Source validation terbaru masih berjalan.
+- Belum mengklaim browser live end-to-end checkout/kalender admin telah lulus. Perlu sesi admin/member terkontrol untuk verifikasi transaksi dan bentrok aktual.
