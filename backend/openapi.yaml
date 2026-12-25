@@ -939,6 +939,30 @@ paths:
       security: [{ memberSessionCookie: [], csrfHeader: [] }]
       responses:
         '204': { description: Session ended }
+  /api/v1/member/me:
+    get:
+      tags: [Member Authentication]
+      security: [{ memberSessionCookie: [] }]
+      responses:
+        '200': { description: Authenticated customer profile }
+    put:
+      tags: [Member Authentication]
+      security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, preferred_language]
+              properties:
+                full_name: { type: string, maxLength: 200 }
+                phone: { type: string, maxLength: 40 }
+                country_code: { type: string, minLength: 2, maxLength: 2 }
+                preferred_language: { type: string, enum: [id, en] }
+      responses:
+        '200': { description: Updated customer profile }
+        '400': { description: Invalid profile data }
   /api/v1/member/wishlist:
     get:
       tags: [Member Commerce]
