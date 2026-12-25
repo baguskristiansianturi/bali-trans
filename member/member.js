@@ -15,14 +15,27 @@ async function loadItineraries(){
   const picker=$('agendaPlan');
   if(picker){picker.replaceChildren(new Option('Pilih rencana perjalanan',''));d.items.forEach(plan=>picker.add(new Option(plan.name,plan.id)))}
   if(!d.items.length){box.append(el('p','muted','Belum ada rencana perjalanan. Buat rencana pertama Anda di atas.'));return}
+  const money=(v,c='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency:c,maximumFractionDigits:0}).format(Number(v||0));
   for(const plan of d.items){
    const card=el('article','saved-item');card.append(el('b','',plan.name));
-   card.append(el('small','',((plan.arrival_at||'Tanggal tiba belum diatur')+' → '+(plan.departure_at||'Tanggal pulang belum diatur'))));
-   card.append(el('small','',(plan.arrival_place||'')+' · '+(plan.departure_place||'')+' · '+plan.party_size+' orang'));
-   card.append(el('small','', 'Anggaran: '+new Intl.NumberFormat('id-ID',{style:'currency',currency:plan.currency||'IDR',maximumFractionDigits:0}).format(Number(plan.budget_amount||0))));
-   const list=el('div','plan-items');const items=await request('/member/itineraries/'+encodeURIComponent(plan.id)+'/items');
-   if(!items.items.length)list.append(el('small','muted','Belum ada agenda harian.'));
-   items.items.forEach(x=>{const summary=(x.day_date||'Tanggal fleksibel')+' · '+(x.starts_at||'Waktu bebas')+' · '+x.title+' · '+new Intl.NumberFormat('id-ID').format(Number(x.estimated_cost||0));list.append(el('p','',summary))});
+   const arrival=plan.arrival_at?String(plan.arrival_at).slice(0,10):'',departure=plan.departure_at?String(plan.departure_at).slice(0,10):'';
+   card.append(el('small','',(arrival||'Tanggal tiba belum diatur')+' → '+(departure||'Tanggal pulang belum diatur')));
+   card.append(el('small','',(plan.arrival_place||'Lokasi tiba belum diatur')+' · '+(plan.departure_place||'Lokasi pulang belum diatur')+' · '+plan.party_size+' orang'));
+   card.append(el('small','', 'Anggaran rencana: '+money(plan.budget_amount,plan.currency)));
+   const list=el('div','plan-items'),warnings=[],items=(await request('/member/itineraries/'+encodeURIComponent(plan.id)+'/items')).items||[];
+   let estimated=0,dailyMinutes={};
+   items.forEach(x=>{estimated+=Number(x.estimated_cost||0);if(x.day_date){dailyMinutes[x.day_date]=(dailyMinutes[x.day_date]||0)+Number(x.duration_minutes||0);if(arrival&&x.day_date<arrival||departure&&x.day_date>departure)warnings.push('Agenda '+x.title+' berada di luar rentang tanggal perjalanan.')}});
+   const sorted=[...items].filter(x=>x.day_date&&x.starts_at).sort((a,b)=>(a.day_date+a.starts_at).localeCompare(b.day_date+b.starts_at));
+   for(let i=0;i<sorted.length;i++){const a=sorted[i],mins=Number(a.duration_minutes||0),[h,m]=a.starts_at.split(':').map(Number),finish=a.ends_at?Number(a.ends_at.slice(0,2))*60+Number(a.ends_at.slice(3,5)):h*60+m+mins;
+    if(a.ends_at&&finish<=h*60+m)warnings.push('Jam selesai agenda '+a.title+' tidak setelah jam mulai.');
+    const next=sorted[i+1];if(next&&next.day_date===a.day_date){const [nh,nm]=next.starts_at.split(':').map(Number),nextStart=nh*60+nm;if(finish>nextStart)warnings.push('Jadwal '+a.title+' bertumpuk dengan '+next.title+'.');else if(a.location&&next.location&&a.location!==next.location&&nextStart-finish<60)warnings.push('Periksa buffer perjalanan antara '+a.location+' dan '+next.location+'. Estimasi waktu tempuh belum tersedia.')}
+   }
+   Object.entries(dailyMinutes).forEach(([day,minutes])=>{if(minutes>600)warnings.push('Agenda '+day+' melebihi 10 jam aktivitas terjadwal.')});
+   card.append(el('small','', 'Total estimasi agenda: '+money(estimated,plan.currency)+' · Angka rencana, bukan penawaran final.'));
+   if(Number(plan.budget_amount)>0)card.append(el('small','', 'Sisa terhadap anggaran rencana: '+money(Number(plan.budget_amount)-estimated,plan.currency)));
+   if(warnings.length){const warn=el('div','locked-note');warn.append(el('b','', 'Perlu diperiksa'));warnings.forEach(x=>warn.append(el('p','',x)));card.append(warn)}
+   if(!items.length)list.append(el('small','muted','Belum ada agenda harian.'));
+   items.forEach(x=>{const row=el('div','saved-item'),summary=(x.day_date||'Tanggal fleksibel')+' · '+(x.starts_at||'Waktu bebas')+(x.ends_at?'–'+x.ends_at:'')+' · '+x.title+' · '+money(x.estimated_cost,x.currency);row.append(el('p','',summary));if(x.location)row.append(el('small','',x.location));const del=el('button','secondary','Hapus agenda');del.type='button';del.addEventListener('click',async()=>{try{await request('/member/itineraries/'+encodeURIComponent(plan.id)+'/items/'+encodeURIComponent(x.id),'DELETE');loadItineraries()}catch(err){alert(err.message)}});row.append(del);list.append(row)});
    card.append(list);box.append(card)
   }
  }catch(e){box.replaceChildren(el('p','muted',e.message))}
@@ -63,6 +76,6 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=ne
 $('registerForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('registerMessage');msg.textContent='';let country=String(f.get('country_code'));if(country==='OTHER')country='';try{await request('/member/register','POST',{full_name:f.get('full_name'),email:f.get('email'),phone:f.get('phone'),country_code:country,preferred_language:f.get('preferred_language'),password:f.get('password')});e.currentTarget.reset();await load()}catch(err){msg.textContent=err.message}});
 $('logoutButton').addEventListener('click',async()=>{try{await request('/member/logout','POST',{})}catch{}document.cookie='bt_member_session=; Max-Age=0; path=/';document.cookie='bt_member_csrf=; Max-Age=0; path=/';await load()});
 $('itineraryForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('plannerMessage');msg.textContent='';const date=v=>v?new Date(v).toISOString():'';try{await request('/member/itineraries','POST',{name:f.get('name'),arrival_at:date(f.get('arrival_at')),departure_at:date(f.get('departure_at')),arrival_place:f.get('arrival_place'),departure_place:f.get('departure_place'),party_size:Number(f.get('party_size')),budget_amount:Number(f.get('budget_amount')),currency:'IDR',timezone:'Asia/Makassar',notes:f.get('notes')});e.currentTarget.reset();msg.textContent='Rencana perjalanan tersimpan.';loadItineraries()}catch(err){msg.textContent=err.message}});
-$('agendaForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('agendaMessage');msg.textContent='';const id=f.get('itinerary_id');try{await request('/member/itineraries/'+encodeURIComponent(id)+'/items','POST',{day_date:f.get('day_date'),starts_at:f.get('starts_at'),item_type:f.get('item_type')||'activity',item_ref:f.get('item_ref')||'',title:f.get('title'),location:f.get('location'),estimated_cost:Number(f.get('estimated_cost')||0),currency:'IDR',duration_minutes:Number(f.get('duration_minutes')||0)});msg.textContent='Agenda tersimpan.';e.currentTarget.reset();loadItineraries()}catch(err){msg.textContent=err.message}});
+$('agendaForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('agendaMessage');msg.textContent='';const id=f.get('itinerary_id');try{await request('/member/itineraries/'+encodeURIComponent(id)+'/items','POST',{day_date:f.get('day_date'),starts_at:f.get('starts_at'),ends_at:f.get('ends_at'),item_type:f.get('item_type')||'activity',item_ref:f.get('item_ref')||'',title:f.get('title'),location:f.get('location'),estimated_cost:Number(f.get('estimated_cost')||0),currency:'IDR',duration_minutes:Number(f.get('duration_minutes')||0),notes:f.get('notes')});msg.textContent='Agenda tersimpan.';e.currentTarget.reset();loadItineraries()}catch(err){msg.textContent=err.message}});
 if(new URLSearchParams(location.search).get('mode')==='register')document.querySelector('[data-tab="register"]')?.click();load();
 })();
