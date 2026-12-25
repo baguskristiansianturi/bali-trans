@@ -240,8 +240,17 @@ const loadCatalogCategories=async()=>{
  $('catalogCategoryParent').innerHTML='<option value="">Kategori utama</option>'+rows.filter(x=>!x.parent_id).map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML(x.name)+'</option>').join('');
 };
 const loadCatalogFleetModels=async()=>{
- const d=await api('/admin/fleet/models?status=active');const rows=d.items||[];
- $('catalogFleetModel').innerHTML='<option value="">Pilih model armada aktif</option>'+rows.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML([x.make,x.model,x.variant,x.model_year].filter(Boolean).join(' '))+'</option>').join('');
+ const select=$('catalogFleetModel');
+ try{
+  const d=await api('/admin/fleet/models?status=active'),rows=d.items||[];
+  select.innerHTML='<option value="">Pilih model armada aktif</option>'+rows.map(x=>'<option value="'+escapeHTML(x.id)+'">'+escapeHTML([x.make,x.model,x.variant,x.model_year].filter(Boolean).join(' '))+'</option>').join('');
+  select.dataset.sourceAvailable='true';
+ }catch(error){
+  // Fleet master data is optional for opening the CMS catalogue. A temporary
+  // fleet endpoint failure must not blank the whole product-management page.
+  select.innerHTML='<option value="">Data armada belum tersedia</option>';
+  select.dataset.sourceAvailable='false';
+ }
 };
 $('catalogAddCategory').addEventListener('click',()=>$('catalogCategoryFormWrap').classList.remove('hidden'));
 $('catalogCancelCategory').addEventListener('click',()=>$('catalogCategoryFormWrap').classList.add('hidden'));
