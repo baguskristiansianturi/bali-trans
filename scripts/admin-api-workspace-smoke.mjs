@@ -17,7 +17,14 @@ try{
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
    const json=(status,data,headers={})=>route.fulfill({status,contentType:'application/json',headers,body:JSON.stringify(data)});
-   if(path==='/api/v1/admin/me')return json(loggedIn?200:401,loggedIn?{id:'ci-admin'}:{error:'login required'});
+   if(path==='/api/v1/admin/dashboard/summary'&&method==='GET'){
+   const activeOwned=units.filter(u=>u.operational_status==='active'&&u.ownership_type==='owned').length;
+   const partnerReady=units.filter(u=>u.operational_status==='active'&&u.ownership_type==='partner').length;
+   const onDemandReady=units.filter(u=>u.operational_status==='active'&&u.ownership_type==='on_demand').length;
+   const fleetByModel=models.map(m=>{const own=units.filter(u=>u.vehicle_model_id===m.id),active=own.filter(u=>u.operational_status==='active');return {model_id:m.id,category:m.category_name||'Tanpa kategori',make:m.make,model:m.model,model_status:m.status,passenger_capacity:m.passenger_capacity||null,total_units:own.length,active_units:active.length,maintenance_units:own.filter(u=>u.operational_status==='maintenance').length,inactive_units:own.filter(u=>u.operational_status==='inactive').length,available_owned_now:active.filter(u=>u.ownership_type==='owned'&&!allocated).length,partner_need_confirmation_now:active.filter(u=>u.ownership_type==='partner').length}});
+   return json(200,{business_date:'2026-12-25',generated_at:new Date().toISOString(),customers:customers.length,member_accounts:0,new_customers_month:0,leads_open:leads.length,bookings_month:bookings.length,bookings_today:0,bookings_need_action:bookings.filter(b=>['inquiry','pending_confirmation','pending_payment'].includes(b.status)).length,bookings_upcoming:0,revenue_month:'0.00',revenue_month_usd:'0.00',outstanding_invoices:'0.00',outstanding_invoices_usd:'0.00',fleet_models:models.length,active_fleet_models:models.filter(m=>m.status==='active').length,total_fleet_units:units.length,active_fleet_units:units.filter(u=>u.operational_status==='active').length,owned_fleet_units:units.filter(u=>u.ownership_type==='owned').length,active_owned_fleet_units:activeOwned,available_owned_fleet_units_now:Math.max(0,activeOwned-(allocated?1:0)),partner_available_fleet_units_now:partnerReady,on_demand_available_fleet_units_now:onDemandReady,maintenance_fleet_units:units.filter(u=>u.operational_status==='maintenance').length,fleet_by_model:fleetByModel,sales_series:Array.from({length:7},(_,i)=>({date:new Date(Date.now()-(6-i)*86400000).toISOString().slice(0,10),bookings:0,paid_revenue:'0.00'})),published_products:1,follow_ups_due:0,currency:'IDR'});
+  }
+  if(path==='/api/v1/admin/me')return json(loggedIn?200:401,loggedIn?{id:'ci-admin'}:{error:'login required'});
    if(path==='/api/v1/admin/login'){loggedIn=true;return json(200,{id:'ci-admin'},{'set-cookie':'bt_admin_csrf=ci-token; Path=/; SameSite=Lax'})}
    if(path==='/api/v1/admin/logout')return route.fulfill({status:204,body:''});
    if(path==='/api/v1/admin/packages')return json(200,[]);
@@ -71,6 +78,7 @@ try{
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
+  await page.waitForFunction(()=>document.querySelectorAll('#view-command').length===1&&document.querySelector('#btAvailable')?.textContent==='0 / 0');
   await openView('crm');
   await page.locator('#crmNewCustomer').click();
   if(await page.locator('#crmCustomerForm [name=full_name]').count()!==1)throw new Error('CRM customer form must contain exactly one full_name field');
@@ -128,6 +136,9 @@ try{
   await page.locator('#fleetUnitForm [name=model_year]').fill('2022');
   await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('DK 1234 CI')&&document.querySelector('#fleetUnitsList')?.textContent.includes('2022'));
+  await openView('command');
+  await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
+  await openView('fleet');
   await page.locator('#fleetAvailabilitySearchForm [name=passenger_count]').fill('6');
   await page.locator('#fleetAvailabilitySearchForm [name=starts_at]').fill('2027-01-05T08:00');
   await page.locator('#fleetAvailabilitySearchForm [name=duration_hours]').fill('8');
