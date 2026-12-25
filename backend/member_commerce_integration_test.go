@@ -32,6 +32,8 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
  slug="member-ci-product-"+suffix
  if err:=db.QueryRow(ctx,`INSERT INTO catalog_products(product_type,slug,name,status) VALUES('one_day_tour',$1,'Member CI Product','published') RETURNING id::text`,slug).Scan(&productID);err!=nil{t.Fatalf("create published product: %v",err)}
  app:=&app{db:db}
+ var bookingID,itemID string
+ t.Cleanup(func(){cleanupCtx,cleanupCancel:=context.WithTimeout(context.Background(),10*time.Second);defer cleanupCancel();_,_=db.Exec(cleanupCtx,"DELETE FROM customer_review_revisions WHERE review_id IN (SELECT id FROM customer_reviews WHERE customer_id=$1 OR customer_id=$2)",customerA,customerB);_,_=db.Exec(cleanupCtx,"DELETE FROM customer_reviews WHERE customer_id=$1 OR customer_id=$2",customerA,customerB);if bookingID!=""{_,_=db.Exec(cleanupCtx,"DELETE FROM booking_items WHERE booking_id=$1",bookingID);_,_=db.Exec(cleanupCtx,"DELETE FROM bookings WHERE id=$1",bookingID)};_,_=db.Exec(cleanupCtx,"DELETE FROM customer_cart_items WHERE cart_id IN (SELECT id FROM customer_carts WHERE account_id=$1 OR account_id=$2)",accountA,accountB);_,_=db.Exec(cleanupCtx,"DELETE FROM customer_carts WHERE account_id=$1 OR account_id=$2",accountA,accountB);_,_=db.Exec(cleanupCtx,"DELETE FROM customer_accounts WHERE id=$1 OR id=$2",accountA,accountB);_,_=db.Exec(cleanupCtx,"DELETE FROM catalog_products WHERE id=$1",productID);_,_=db.Exec(cleanupCtx,"DELETE FROM customers WHERE id=$1 OR id=$2",customerA,customerB)})
  memberRequest:=func(method,path,accountID,body string)*http.Request{
   req:=httptest.NewRequest(method,path,strings.NewReader(body))
   return req.WithContext(context.WithValue(req.Context(),memberUserKey,accountID))
@@ -48,7 +50,6 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
  var remaining int
  if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM customer_cart_items WHERE id=$1",cartItemID).Scan(&remaining);err!=nil||remaining!=1{t.Fatalf("foreign cart item should remain, count=%d err=%v",remaining,err)}
 
- var bookingID,itemID string
  start:=time.Now().UTC().Add(-72*time.Hour);end:=start.Add(6*time.Hour)
  if err:=db.QueryRow(ctx,`INSERT INTO bookings(booking_code,status,customer_id,customer_name,source_channel,service_timezone) VALUES($1,'completed',$2,'Member A','website','Asia/Makassar') RETURNING id::text`,"CI-MEMBER-"+suffix,customerA).Scan(&bookingID);err!=nil{t.Fatalf("create completed booking: %v",err)}
  if err:=db.QueryRow(ctx,`INSERT INTO booking_items(booking_id,product_id,starts_at,ends_at,passenger_count) VALUES($1,$2,$3,$4,2) RETURNING id::text`,bookingID,productID,start,end).Scan(&itemID);err!=nil{t.Fatalf("create completed booking item: %v",err)}
