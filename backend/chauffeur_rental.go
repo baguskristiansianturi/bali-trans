@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"context"
 	"net/http"
 	"database/sql"
@@ -144,8 +145,7 @@ func validateChauffeurRentalBooking(ctx context.Context, tx pgx.Tx, productID st
 	var pickupPolicy string
 	var fuel, parking, toll sql.NullBool
 	err := tx.QueryRow(ctx, `SELECT included_duration_minutes,maximum_duration_minutes,
-		COALESCE(operating_start::text,''),COALESCE(operating_end::text,''),
-		COALESCE(overtime_amount::text,''),COALESCE(overtime_unit,''),booking_cutoff_minutes,
+		operating_start::text,operating_end::text,overtime_amount::text,overtime_unit,booking_cutoff_minutes,
 		service_areas,pickup_policy,inclusions,exclusions,fuel_included,parking_included,toll_included
 		FROM catalog_chauffeur_rental_terms WHERE product_id=$1`, productID).Scan(
 		&included,&maximum,&operatingStart,&operatingEnd,&overtimeAmount,&overtimeUnit,&cutoff,
