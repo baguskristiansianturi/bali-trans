@@ -1,6 +1,6 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical catalogue API, reservation + fleet APIs, serta workspace admin Booking + Fleet telah deployed dan diuji; domain perusahaan lain tetap bertahap. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 25 Desember 2026 — backend foundation, CRM customer API, canonical catalogue API, reservation + fleet APIs, serta workspace admin Booking + Fleet telah deployed dan diuji; domain perusahaan lain tetap bertahap. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
@@ -469,7 +469,7 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [ ] Still not implemented: canonical publish/activation, public catalogue API, media uploads, legacy write synchronization/cutover, fine-grained roles, frontend integration.
 
 
-## 26 Desember 2026 — fondasi struktur dashboard backend
+## 25 Desember 2026 — fondasi struktur dashboard backend
 
 - [x] Audit ulang README, checklist, Master Backend Foundation, blueprint Admin Operating System, OpenAPI, migration 004, route Go, dan status implementasi pada branch `main` sebelum perubahan.
 - [x] Tambahkan backend-owned registry untuk 15 workspace standar perusahaan: Ringkasan; Penjualan & CRM; Reservasi & Commerce; Produk & Katalog; Harga & Promosi; Operasional & Dispatch; Armada & Aset; Supplier & Mitra; Dokumen & Invoice; Pembayaran & Settlement; Keuangan & Akuntansi; Konten & Marketing; Komunikasi & Otomasi; Laporan & BI; Sistem & Pengaturan.
@@ -515,7 +515,7 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [ ] Uji end-to-end perubahan password memakai akun admin secara aman; jangan menyatakan berhasil sebelum test autentikasi nyata PASS.
 - [ ] Implementasi layar operasional penuh per domain (CRM, promosi/pricing, dispatch, supplier, invoice, payment, finance, content, automation, reporting) sebelum modul tersebut diberi status siap.
 
-## Snapshot implementasi terverifikasi — 26 Desember 2026
+## Snapshot implementasi terverifikasi — 25 Desember 2026
 
 ### Sudah selesai dan live
 - [x] Admin CMS server menjadi runtime aktif; legacy localStorage admin script tidak lagi dimuat pada halaman produksi.
@@ -696,7 +696,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] E2E login dengan akun member sah dan pengujian submit form/cart/booking/invoice di browser masih belum dijalankan; API logic diuji melalui PostgreSQL integration tests.
 
 
-## B6 — Armada dan kalender ketersediaan (26 Desember 2026)
+## B6 — Armada dan kalender ketersediaan (25 Desember 2026)
 - [x] Backend menyediakan kalender per unit yang menggabungkan alokasi booking aktif dan blokir operasional/perawatan.
 - [x] Admin dapat membuat dan membatalkan blokir jadwal; database menolak blokir yang bentrok dengan booking/alokasi atau blokir lain.
 - [x] Unit kendaraan tidak lagi mewajibkan kode inventaris buatan; plat nomor boleh menjadi identitas operasional yang terlihat, UUID hanya kunci internal.
@@ -708,7 +708,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Tambahkan daftar khusus booking lama yang belum memiliki alokasi kendaraan dan rekonsiliasi manualnya sebelum operasional penuh.
 
 
-## Dashboard operasional — Ringkasan, Booking, Armada (26 Desember 2026)
+## Dashboard operasional — Ringkasan, Booking, Armada (25 Desember 2026)
 - [x] Tambahkan Business Overview server-backed dengan KPI booking, antrean konfirmasi, kesiapan armada, dan akun member dari endpoint admin yang sudah tersedia.
 - [x] Tambahkan Action Center untuk booking yang memerlukan tindak lanjut dan kendaraan yang sedang perawatan.
 - [x] Tampilkan booking terbaru dan akun member terdaftar terbaru pada ringkasan; data dibaca dari API, bukan angka contoh.
@@ -799,7 +799,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [~] Vertical slice pertama: rental dengan sopir — konfigurasi ketentuan durasi, jam operasional, overtime, area, pickup, inklusi/eksklusi dan biaya yang termasuk; publish wajib menolak jika ketentuan belum lengkap. Menunggu CI final sebelum deployment.
 
 
-## Koreksi klasifikasi model bisnis BDM (26 Desember 2026)
+## Koreksi klasifikasi model bisnis BDM (25 Desember 2026)
 
 - [x] Koreksi prinsip: aktivitas dan pengalaman wisata dijual sebagai **tiket**, bukan kategori produk terpisah.
 - [x] Kunci lima kelompok komersial: sewa mobil dengan sopir, sewa mobil tanpa sopir, paket tur harian, paket tur beberapa hari, tiket aktivitas/pengalaman.
@@ -815,7 +815,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Lanjutkan typed configuration untuk aturan self-drive, tiket (entitlement/slot/allotment/issuance/redemption), dan komponen tur.
 
 
-## Model operasi BDM — workspace terpisah dan penjualan tanpa website (26 Desember 2026)
+## Model operasi BDM — workspace terpisah dan penjualan tanpa website (25 Desember 2026)
 
 Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`.
 
