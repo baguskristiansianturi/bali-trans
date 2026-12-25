@@ -8,6 +8,7 @@ const showAccount=d=>{document.querySelector('.member-intro')?.classList.add('hi
 function activateMemberView(view,updateHash=true){
  const allowed=['overview','wishlist','cart','bookings','reviews','invoices','planner','profile'];
  if(!allowed.includes(view))view='overview';
+ if(view==='invoices')loadInvoices();
  document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.toggle('hidden',panel.id!==view));
  document.querySelectorAll('.member-nav-item').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
  if(updateHash&&location.hash!=='#'+view)history.replaceState(null,'','#'+view);
@@ -57,28 +58,47 @@ async function loadItineraries(){
 async function loadBookingCatalogue(){try{const d=await request('/catalog/products?limit=100');publicProducts.clear();(d.items||[]).forEach(p=>publicProducts.set(p.id,p));const cart=$('cartProduct'),booking=$('bookingProduct'),wishlist=$('wishlistProduct');if(wishlist){wishlist.replaceChildren(new Option('Pilih produk',''));(d.items||[]).forEach(p=>wishlist.add(new Option(p.name,p.slug)))}if(cart){cart.replaceChildren(new Option('Pilih produk',''));(d.items||[]).forEach(p=>cart.add(new Option(p.name,p.slug)))}if(booking){booking.replaceChildren(new Option('Pilih produk',''));(d.items||[]).forEach(p=>booking.add(new Option(p.name,p.id)))}const fillRates=()=>{const product=publicProducts.get(booking?.value),rate=$('bookingRate');if(!rate)return;rate.replaceChildren(new Option('Pilih harga',''));(product?.rates||[]).forEach(x=>rate.add(new Option(x.label+' · '+new Intl.NumberFormat('id-ID',{style:'currency',currency:x.currency||'IDR',maximumFractionDigits:0}).format(Number(x.amount))+' / '+x.rate_unit,x.id)));if(!(product?.rates||[]).length)rate.add(new Option('Belum ada harga aktif',''))};booking?.addEventListener('change',fillRates);fillRates()}catch(e){const cart=$('cartProduct'),booking=$('bookingProduct');if(cart)cart.replaceChildren(new Option('Katalog belum tersedia',''));if(booking)booking.replaceChildren(new Option('Katalog belum tersedia',''))}}
 async function loadCart(){const box=$('cartItems');if(!box)return;try{const d=await request('/member/cart');box.replaceChildren();if(!d.items.length){box.append(el('p','muted','Keranjang Anda masih kosong.'));return}d.items.forEach(x=>{const row=el('article','saved-item');row.append(el('b','',x.title||x.item_ref),el('small','',x.quantity+' item'));const use=el('button','secondary','Lanjut booking');use.type='button';use.addEventListener('click',()=>{const product=$('bookingProduct');if(product){product.value=x.item_ref;product.dispatchEvent(new Event('change'));$('bookings').scrollIntoView({behavior:'smooth',block:'start'})}});const del=el('button','secondary','Hapus');del.type='button';del.addEventListener('click',async()=>{try{await request('/member/cart/'+encodeURIComponent(x.id),'DELETE');loadCart()}catch(e){alert(e.message)}});row.append(use,del);box.append(row)})}catch(e){box.replaceChildren(el('p','muted',e.message))}}
 async function loadBookings(){const box=$('bookingItems');if(!box)return;try{const d=await request('/member/bookings');box.replaceChildren();if(!d.items.length){box.append(el('p','muted','Belum ada pemesanan.'));return}d.items.forEach(x=>{const b=x.booking,row=el('article','saved-item');row.append(el('b','',b.booking_code+' · '+b.status),el('small','',b.created_at),el('small','',new Intl.NumberFormat('id-ID',{style:'currency',currency:b.currency||'IDR',maximumFractionDigits:0}).format(Number(b.total_amount||0))),el('small','', 'Pembayaran: '+(b.payment_method||'Belum dipilih')+' · '+(b.payment_status||'unpaid')));(x.items||[]).forEach(it=>row.append(el('small','',it.product_name+' · '+it.starts_at)));box.append(row)})}catch(e){box.replaceChildren(el('p','muted',e.message))}}
+let activeInvoiceId='';
+const invoiceStatusLabel={draft:'Draft',issued:'Menunggu pembayaran',partially_paid:'Dibayar sebagian',paid:'Lunas',overdue:'Terlambat',cancelled:'Dibatalkan',void:'Dibatalkan'};
+const invoiceMoney=(value,currency='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency,maximumFractionDigits:0}).format(Number(value||0));
 async function loadInvoices(){
  const box=$('invoiceItems');if(!box)return;
  try{
   const d=await request('/member/invoices');box.replaceChildren();
   if(!d.items.length){box.append(el('p','muted','Belum ada invoice yang diterbitkan.'));return}
-  d.items.forEach(x=>{const row=el('article','saved-item');row.append(el('b','',x.invoice_number+' · '+x.status),el('small','',new Intl.NumberFormat('id-ID',{style:'currency',currency:x.currency||'IDR',maximumFractionDigits:0}).format(Number(x.total_amount||0))),el('small','', 'Dibayar: '+x.amount_paid));const open=el('button','secondary','Lihat invoice');open.type='button';open.addEventListener('click',()=>showInvoice(x.id));row.append(open);const download=el('button','secondary','Unduh PDF');download.type='button';download.addEventListener('click',async()=>{try{const response=await fetch('/api/v1/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'same-origin'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';link.click();URL.revokeObjectURL(url)}catch(err){alert(err.message)}});row.append(download);box.append(row)})
+  d.items.forEach(x=>{
+   const row=el('article','saved-item'),status=invoiceStatusLabel[x.status]||x.status;
+   row.append(el('b','',x.invoice_number+' · '+status));
+   row.append(el('small','', 'Total: '+invoiceMoney(x.total_amount,x.currency)));
+   row.append(el('small','', 'Dibayar: '+invoiceMoney(x.amount_paid,x.currency)+' · Sisa: '+invoiceMoney(Math.max(0,Number(x.total_amount||0)-Number(x.amount_paid||0)),x.currency)));
+   if(x.due_date)row.append(el('small','', 'Jatuh tempo: '+x.due_date));
+   const actions=el('div','row-actions'),open=el('button','secondary','Lihat rincian'),download=el('button','secondary','Unduh invoice PDF');
+   open.type='button';open.addEventListener('click',()=>showInvoice(x.id));
+   download.type='button';download.addEventListener('click',async()=>{
+    download.disabled=true;
+    try{const response=await fetch(API+'/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'include'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+    catch(err){alert(err.message)}finally{download.disabled=false}
+   });
+   actions.append(open,download);row.append(actions);box.append(row)
+  })
  }catch(e){box.replaceChildren(el('p','muted',e.message))}
 }
 async function showInvoice(id){
- const box=$('invoiceDetail');if(!box)return;
+ const box=$('invoiceDetail');if(!box)return;activeInvoiceId=id;
  box.replaceChildren(el('p','muted','Memuat invoice…'));
  try{
   const x=await request('/member/invoices/'+encodeURIComponent(id));box.replaceChildren();
-  const card=el('article','saved-item');card.append(el('b','',x.invoice_number+' · '+x.status));
+  const card=el('article','saved-item'),status=invoiceStatusLabel[x.status]||x.status;
+  card.append(el('b','',x.invoice_number+' · '+status));
   card.append(el('small','', 'Tanggal terbit: '+(x.issue_date||'—')+' · Jatuh tempo: '+(x.due_date||'—')));
   const bill=x.bill_to||{};card.append(el('small','', 'Ditagihkan kepada: '+(bill.name||bill.full_name||'Pelanggan')));
-  (x.lines||[]).forEach(line=>{card.append(el('p','',(line.description||'Layanan')+' · '+line.quantity+' × '+new Intl.NumberFormat('id-ID').format(Number(line.unit_price||0))+' = '+new Intl.NumberFormat('id-ID').format(Number(line.line_total||0))))});
-  card.append(el('b','', 'Total: '+new Intl.NumberFormat('id-ID',{style:'currency',currency:x.currency||'IDR',maximumFractionDigits:0}).format(Number(x.total_amount||0))));
-  card.append(el('small','', 'Sudah dibayar: '+x.amount_paid+' · Sisa: '+x.balance_due));
-  (x.payments||[]).forEach(p=>card.append(el('small','', 'Pembayaran: '+(p.payment_method||p.provider)+' · '+p.status+' · '+p.amount)));
-  box.append(card)
- }catch(e){box.replaceChildren(el('p','muted',e.message))}
+  (x.lines||[]).forEach(line=>{card.append(el('p','',(line.description||'Layanan')+' · '+line.quantity+' × '+invoiceMoney(line.unit_price,x.currency)+' = '+invoiceMoney(line.line_total,x.currency)))});
+  card.append(el('b','', 'Total: '+invoiceMoney(x.total_amount,x.currency)));
+  card.append(el('small','', 'Sudah dibayar: '+invoiceMoney(x.amount_paid,x.currency)+' · Sisa: '+invoiceMoney(x.balance_due,x.currency)));
+  (x.payments||[]).forEach(p=>card.append(el('small','', 'Pembayaran: '+(p.payment_method||p.provider)+' · '+p.status+' · '+invoiceMoney(p.amount,p.currency||x.currency)+' · '+(p.paid_at||''))));
+  const download=el('button','secondary','Unduh invoice PDF');download.type='button';download.addEventListener('click',async()=>{try{const response=await fetch(API+'/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'include'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(err){alert(err.message)}});
+  card.append(download);box.append(card)
+ }catch(e){activeInvoiceId='';box.replaceChildren(el('p','muted',e.message))}
 }
 async function loadReviews(){const box=$('reviewItems');if(!box)return;try{const d=await request('/member/reviews');box.replaceChildren();if(!d.items.length){box.append(el('p','muted','Belum ada review. Review dapat dibuat setelah pemesanan selesai.'));return}d.items.forEach(x=>{const row=el('article','saved-item');row.append(el('b','',x.title||'Review Anda'),el('small','',x.rating+'/5 · '+x.status),el('p','',x.body));if(x.admin_response)row.append(el('small','', 'Balasan Bali Trans: '+x.admin_response));const edit=el('button','secondary','Edit review');edit.type='button';edit.addEventListener('click',()=>{const form=$('reviewForm');form.dataset.reviewId=x.id;form.elements.booking_id.value=x.booking_id;form.elements.booking_item_id.value=x.booking_item_id;form.elements.rating.value=String(x.rating);form.elements.title.value=x.title||'';form.elements.body.value=x.body||'';$('reviewMessage').textContent='Mode edit: perubahan akan masuk moderasi ulang.';form.scrollIntoView({behavior:'smooth',block:'center'})});row.append(edit);box.append(row)})}catch(e){box.replaceChildren(el('p','muted',e.message))}}
 $('wishlistAddForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('wishlistMessage'),select=$('wishlistProduct'),product=publicProducts.get($('bookingProduct')?.value)||[...publicProducts.values()].find(p=>p.slug===f.get('item_ref'));msg.textContent='';try{await request('/member/wishlist','POST',{item_type:'product',item_ref:f.get('item_ref'),title:product?.name||select.selectedOptions[0]?.textContent||f.get('item_ref')});msg.textContent='Produk tersimpan di Wishlist.';loadWishlist()}catch(err){msg.textContent=err.message}});
@@ -113,5 +133,8 @@ $('registerForm').addEventListener('submit',async e=>{e.preventDefault();const f
 $('logoutButton').addEventListener('click',async()=>{try{await request('/member/logout','POST',{})}catch{}document.cookie='bt_member_session=; Max-Age=0; path=/';document.cookie='bt_member_csrf=; Max-Age=0; path=/';await load()});
 $('itineraryForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('plannerMessage');msg.textContent='';const date=v=>v?new Date(v).toISOString():'';try{const planId=e.currentTarget.dataset.planId,method=planId?'PUT':'POST',path='/member/itineraries'+(planId?'/'+encodeURIComponent(planId):'');await request(path,method,{name:f.get('name'),arrival_at:date(f.get('arrival_at')),departure_at:date(f.get('departure_at')),arrival_place:f.get('arrival_place'),departure_place:f.get('departure_place'),party_size:Number(f.get('party_size')),budget_amount:Number(f.get('budget_amount')),currency:'IDR',timezone:'Asia/Makassar',notes:f.get('notes')});delete e.currentTarget.dataset.planId;e.currentTarget.reset();msg.textContent=planId?'Rencana perjalanan diperbarui.':'Rencana perjalanan tersimpan.';loadItineraries()}catch(err){msg.textContent=err.message}});
 $('agendaForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=$('agendaMessage');msg.textContent='';const id=f.get('itinerary_id');try{const itemId=e.currentTarget.dataset.itemId,method=itemId?'PUT':'POST',path='/member/itineraries/'+encodeURIComponent(id)+'/items'+(itemId?'/'+encodeURIComponent(itemId):'');await request(path,method,{day_date:f.get('day_date'),starts_at:f.get('starts_at'),ends_at:f.get('ends_at'),item_type:f.get('item_type')||'activity',item_ref:f.get('item_ref')||'',title:f.get('title'),location:f.get('location'),estimated_cost:Number(f.get('estimated_cost')||0),currency:'IDR',duration_minutes:Number(f.get('duration_minutes')||0),notes:f.get('notes'),sort_order:Number(f.get('sort_order')||0)});delete e.currentTarget.dataset.itemId;msg.textContent=itemId?'Agenda diperbarui.':'Agenda tersimpan.';e.currentTarget.reset();loadItineraries()}catch(err){msg.textContent=err.message}});
+let invoicePollBusy=false;
+setInterval(async()=>{if(document.visibilityState!=='visible'||invoicePollBusy||!document.querySelector('#accountPanel:not(.hidden)'))return;invoicePollBusy=true;try{await loadInvoices();if(activeInvoiceId)await showInvoice(activeInvoiceId)}finally{invoicePollBusy=false}},10000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.querySelector('#accountPanel:not(.hidden)')){loadInvoices();if(activeInvoiceId)showInvoice(activeInvoiceId)}});
 if(new URLSearchParams(location.search).get('mode')==='register')document.querySelector('[data-tab="register"]')?.click();load();
 })();
