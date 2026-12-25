@@ -1127,3 +1127,16 @@ Status verifikasi:
 - Railway verifier fleet-calendar-route PASS: GET /api/v1/admin/fleet/calendar → 401 tanpa sesi, memastikan route kalender terpasang dan dilindungi autentikasi admin.
 - GitHub Pages deployment 51749956601 SUCCESS pada source UI armada; source browser regression sebelumnya menemukan selector test lama yang masih mengharapkan kode inventaris, lalu diperbarui ke plat nomor DK pada commit db405197481a556990c0c44b70adebd8cd9a7b2a. Source validation terbaru masih berjalan.
 - Belum mengklaim browser live end-to-end checkout/kalender admin telah lulus. Perlu sesi admin/member terkontrol untuk verifikasi transaksi dan bentrok aktual.
+
+
+## 26 Desember 2026 — Business Overview dashboard untuk Booking & Fleet
+
+- Menambahkan `admin/dashboard-workspace.js` sebagai workspace Ringkasan Bisnis yang mengambil data dari API admin yang sudah ada: `/admin/bookings`, `/admin/fleet/units`, dan `/admin/customers`.
+- KPI bersumber dari data server: total booking pada ledger, antrean status inquiry/pending, jumlah unit aktif dibanding total unit, serta akun member yang terdaftar. Tidak ada angka contoh atau data pelanggan buatan.
+- Action Center menampilkan booking yang menunggu tindak lanjut dan unit yang sedang dalam perawatan. Panel lain menampilkan booking terbaru dan akun member terbaru berdasarkan `created_at` pada daftar pelanggan yang dimuat.
+- Menambahkan `admin/dashboard-workspace.css` untuk komposisi desktop dan mobile yang berbeda: empat KPI dalam grid desktop, dua kolom KPI pada mobile, panel satu kolom, dan navigasi cepat mobile yang tetap tampil saat berpindah workspace.
+- Memoles tampilan workspace Booking dan Armada tanpa mengubah kontrak API, status booking, atau aturan alokasi armada.
+- Perubahan UI dimuat melalui `admin/index.html`; file CSS/JS khusus dipisahkan agar workspace lama tetap dapat dipertahankan.
+- Commit UI: `e9aeae4347425d9648d52d13421a5510e708c67c` (dashboard JS), `64abcd42817414fe66cdcdf6ffcfaea444ee1d09` (dashboard CSS), `0619b0c11bef99ebcdc070cd8eb4fced6a75660e` (HTML loader), `653a176321d46d0fb701b2fcc5eed31da4528e84` (Booking/Fleet responsive styling), `fde275d92c91757e6ffc8b98309105b3700c8c42` (mobile nav persistent across workspaces).
+- Belum mengklaim browser/E2E lulus. Perlu authenticated browser QA untuk registration → member listing → rental booking → fleet allocation → per-unit calendar. Belum ada push notification; dashboard dapat diperbarui manual.
+- Gambar ilustrasi pada jawaban sebelumnya tidak tersedia sebagai aset referensi untuk pixel comparison. Screenshot referensi perlu diunggah ulang jika pencocokan visual satu-per-satu diperlukan.
