@@ -4,9 +4,9 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
-## P0 — Backend-first foundation (urutan kerja aktif sebelum frontend)
+## P0 — Fondasi sistem bisnis, workspace internal, dan integrasi frontend bertahap
 
-**Aturan proyek:** selesaikan dan uji kontrak backend per domain terlebih dahulu. Jangan memulai redesign/admin frontend atau integrasi halaman publik sampai API, skema, lifecycle, dan persistensi domain yang sedang dikerjakan lulus. Frontend lama dipertahankan sebagai baseline dan baru diadaptasi setelah kontrak stabil.
+**Aturan proyek:** backend contract, skema, lifecycle dan persistensi harus stabil per vertical slice. UI workspace internal dibangun bersama kontrak yang siap agar tim dapat benar-benar bekerja dan berjualan tanpa website publik. Jangan menunggu seluruh backend selesai untuk membuat workspace operasional. Frontend publik adalah kanal tambahan yang diintegrasikan setelah katalog, harga, quote, booking dan API publik aman. Semua client memakai sumber data/domain service yang sama.
 
 ### B0 — Platform, arsitektur, dan kontrak
 - [x] Tetapkan satu Tourism Business Management System terpadu: satu Go API + PostgreSQL, modular monolith, admin sebagai client internal, website publik sebagai client terpisah.
@@ -813,3 +813,27 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Overtime yang belum terhitung pada pricing engine ditolak sementara agar pelanggan tidak undercharged.
 - [x] CI run `51775089662` pada commit `1f242792314bb5f95c7013ccc57ce615fe8fbadc` PASS: OpenAPI YAML, PostgreSQL integration (termasuk schedule validation + terms snapshot), Go race tests, vet, Go build dan Docker image build.
 - [ ] Lanjutkan typed configuration untuk aturan self-drive, tiket (entitlement/slot/allotment/issuance/redemption), dan komponen tur.
+
+
+## Model operasi BDM — workspace terpisah dan penjualan tanpa website (26 Desember 2026)
+
+Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`.
+
+- [x] Tetapkan keputusan arsitektur: BDM harus bisa menerima dan memproses penjualan sebelum frontend publik tersedia.
+- [x] Tetapkan satu identitas produk dan satu sumber data; Content Editor, Admin/Komersial, Creative, CS, Operations dan Owner memperoleh workspace sesuai tugas, bukan katalog terpisah.
+- [x] Tetapkan bahwa Content Editor boleh memasukkan harga sementara untuk preview; harga tersebut bukan rate resmi dan tidak boleh dipakai CS/public booking/invoice sebelum disetujui Admin/Komersial.
+- [x] Tetapkan Admin/Komersial sebagai pemilik harga resmi, diskon, harga coret/referensi, periode promosi, dan status komersial.
+- [x] Tetapkan Creative/Frontend hanya mengatur presentasi, komposisi halaman dan preview; tidak mengubah harga otoritatif, availability atau aturan booking.
+- [x] Tetapkan CS/Sales sebagai workspace ringkas untuk customer, penawaran, quote, booking, pembayaran, invoice, dan tindak lanjut; tidak memaparkan field teknis CMS.
+- [x] Tetapkan penjualan walk-in, telepon, WhatsApp, Facebook/Instagram, referral/agent dan website masuk ke CRM/quote/booking ledger yang sama. Integrasi otomatis channel eksternal tetap terpisah dari pencatatan manual.
+- [ ] Audit dan rancang lifecycle terpisah: product authoring, proposed price, approved rate/promotion, editorial publication, channel visibility, operational availability, booking dan payment.
+- [ ] Implementasikan draft/proposed price yang terpisah dari official pricing_rates; preview boleh memakai harga sementara, quote/CS/public API hanya memakai harga yang disetujui dan berlaku.
+- [ ] Implementasikan workspace internal Content Editor dan review/approval komersial dengan batas mutasi backend.
+- [ ] Implementasikan quote lifecycle: draft, issue/send record, validity/expiry, revision, acceptance/rejection, conversion to booking dan immutable quote snapshot.
+- [ ] Implementasikan assisted-sale CS flow tanpa public frontend: lead/customer intake, source channel, approved product, server quote, availability/supplier check, booking, invoice, manual payment verification dan operations handoff.
+- [ ] Pastikan booking staff-assisted memakai policy/authentication internal tetapi memakai domain service dan ledger yang sama dengan member/public channel.
+- [ ] Tambahkan acceptance test end-to-end tanpa website publik: enquiry Facebook → quote → accepted booking → invoice → verified payment → service schedule/fulfilment → owner reporting.
+- [ ] Setelah internal assisted-sale lulus, integrasikan public frontend sebagai channel tambahan yang hanya membaca konten/produk/harga publik yang disetujui dan mengirim enquiry/booking ke backend yang sama.
+- [ ] Tambahkan pelaporan gross/discount/net sales, collection, receivables, supplier cost dan margin berdasarkan source channel.
+
+**Catatan status:** keputusan dan desain workflow di atas sudah didokumentasikan; belum berarti seluruh workspace, quote lifecycle, permission matrix, channel integrations atau assisted-sale E2E sudah diimplementasikan.
