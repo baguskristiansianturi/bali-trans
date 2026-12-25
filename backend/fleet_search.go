@@ -6,7 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jackc/pgx/v5"
 )
 
 type fleetSearchUnit struct {
@@ -52,13 +51,13 @@ func (a *app) adminFleetAvailabilitySearch(w http.ResponseWriter, r *http.Reques
 		SELECT c.id::text,c.name,m.id::text,trim(m.make || ' ' || m.model),
 		       m.passenger_capacity,
 		       u.id::text,COALESCE(u.unit_code,''),u.ownership_type,
-		       COALESCE(u.passenger_capacity,m.passenger_capacity,0)
+		       m.passenger_capacity
 		FROM fleet_vehicle_categories c
 		JOIN fleet_vehicle_models m ON m.category_id=c.id
 		  AND m.status='active' AND m.passenger_capacity >= $1
 		LEFT JOIN fleet_units u ON u.vehicle_model_id=m.id
 		  AND u.operational_status='active'
-		  AND COALESCE(u.passenger_capacity,m.passenger_capacity,0) >= $1
+		  AND m.passenger_capacity >= $1
 		  AND NOT EXISTS (
 		    SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id
 		      AND b.status='active' AND b.period && tstzrange($2,$3,'[)')
@@ -170,4 +169,3 @@ func (a *app) assignFleetModelCategory(w http.ResponseWriter,r *http.Request) {
 	writeJSON(w,200,map[string]string{"model_id":r.PathValue("id"),"category_id":in.CategoryID})
 }
 
-var _ = pgx.ErrNoRows
