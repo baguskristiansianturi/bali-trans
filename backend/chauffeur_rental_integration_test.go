@@ -29,6 +29,7 @@ func TestChauffeurRentalTermsRequireCorrectCommercialGroupAndPersist(t *testing.
 	if err := db.QueryRow(ctx, "INSERT INTO catalog_products(product_type,slug,name,status,fleet_vehicle_model_id) VALUES('car_rental',$1,'CI Chauffeur Rental','draft',$2) RETURNING id::text", "ci-chauffeur-"+suffix, modelID).Scan(&productID); err != nil { t.Fatalf("create product: %v", err) }
 	if err := db.QueryRow(ctx, "INSERT INTO pricing_rates(product_id,label,amount,rate_unit,status) VALUES($1,'CI rate',100000,'per_vehicle','draft') RETURNING id::text", productID).Scan(&rateID); err != nil { t.Fatalf("create rate: %v", err) }
 	defer func() {
+		_, _ = db.Exec(ctx, "DELETE FROM catalog_chauffeur_rental_terms WHERE product_id=$1", productID)
 		_, _ = db.Exec(ctx, "DELETE FROM pricing_rates WHERE id=$1", rateID)
 		_, _ = db.Exec(ctx, "DELETE FROM catalog_products WHERE id=$1", productID)
 		_, _ = db.Exec(ctx, "DELETE FROM fleet_vehicle_models WHERE id=$1", modelID)
