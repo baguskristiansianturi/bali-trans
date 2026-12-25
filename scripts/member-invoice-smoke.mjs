@@ -29,7 +29,7 @@ try{
  await page.locator('.member-nav-item[data-view="invoices"]').click();
  await page.locator('#invoiceItems').getByText('INV-CI-202612-0001 · Dibayar sebagian').waitFor();
  await page.locator('#invoiceItems').getByRole('button',{name:'Lihat rincian'}).click();
- await page.locator('#invoiceDetail').getByText('Sisa: Rp 300.000',{exact:false}).waitFor().catch(async()=>{if(!(await page.locator('#invoiceDetail').innerText()).includes('300.000'))throw new Error('Partial payment balance is not shown')});
+ await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.innerText.includes('300.000'),null,{timeout:5000});
  invoiceStatus='paid';amountPaid='500000.00';balanceDue='0.00';
  await page.waitForFunction(()=>document.querySelector('#invoiceItems')?.innerText.includes('Lunas'),null,{timeout:7000});
  await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.innerText.includes('Lunas')&&document.querySelector('#invoiceDetail')?.innerText.includes('0'),null,{timeout:7000});
