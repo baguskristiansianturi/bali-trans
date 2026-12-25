@@ -1,11 +1,13 @@
 package main
 
 import (
+ "bytes"
  "context"
  "encoding/json"
  "errors"
  "fmt"
  "net/http"
+ "strconv"
  "strings"
  "time"
 
@@ -106,4 +108,40 @@ func (a *app) recordManualPayment(w http.ResponseWriter,r *http.Request){
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"record_manual_payment","payment",paymentID);err!=nil{writeError(w,500,"gagal mencatat audit pembayaran");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan pembayaran");return}
  writeJSON(w,201,map[string]any{"payment_id":paymentID,"invoice_id":r.PathValue("id"),"amount":amount,"amount_paid":newPaid,"invoice_status":newStatus,"idempotent_replay":false})
+}
+
+
+// memberInvoicePDF renders an issued invoice from its immutable database snapshot.
+func (a *app) memberInvoicePDF(w http.ResponseWriter,r *http.Request){
+ customerID,err:=a.memberCustomerID(r);if err!=nil{writeError(w,401,"akun member tidak ditemukan");return}
+ id:=r.PathValue("id");var owns bool
+ if err:=a.db.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM invoices WHERE id=$1 AND customer_id=$2 AND status<>'draft')",id,customerID).Scan(&owns);err!=nil{writeError(w,500,"gagal memeriksa invoice");return}
+ if !owns{writeError(w,404,"invoice tidak ditemukan");return}
+ data,err:=invoiceDetail(r.Context(),a.db,id);if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca invoice");return}
+ lines:=[]string{"BALI TRANS","INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+fmt.Sprint(data["status"]),"Tanggal terbit: "+fmt.Sprint(data["issue_date"]),"Jatuh tempo: "+fmt.Sprint(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
+ if items,ok:=data["lines"].([]map[string]any);ok{for _,line:=range items{lines=append(lines,pdfText(line["description"])+" | "+pdfText(line["quantity"])+" x "+pdfText(line["unit_price"])+" = "+pdfText(line["line_total"]))}}
+ lines=append(lines,"","Subtotal: "+pdfText(data["subtotal_amount"]),"Diskon: "+pdfText(data["discount_amount"]),"Pajak: "+pdfText(data["tax_amount"]),"TOTAL: "+pdfText(data["total_amount"]),"Dibayar: "+pdfText(data["amount_paid"]),"Sisa tagihan: "+pdfText(data["balance_due"]),"","Dokumen ini dibuat dari catatan invoice Bali Trans.")
+ pdf:=buildInvoicePDF(lines)
+ w.Header().Set("Content-Type","application/pdf");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",fmt.Sprint(data["invoice_number"])+".pdf"));w.Header().Set("Content-Length",strconv.Itoa(len(pdf)));w.WriteHeader(http.StatusOK);_,_=w.Write(pdf)
+}
+func pdfText(v any)string{if v==nil{return "-"};return strings.TrimSpace(fmt.Sprint(v))}
+func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
+func buildInvoicePDF(lines []string)[]byte{
+ var content strings.Builder;content.WriteString("BT /F1 11 Tf 50 790 Td 15 TL ")
+ for i,line:=range lines{if i>0{content.WriteString("T* ")};content.WriteString("("+pdfEscape(line)+") Tj ")}
+ content.WriteString("ET")
+ stream:=content.String()
+ objects:=[]string{
+  "<< /Type /Catalog /Pages 2 0 R >>",
+  "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+  "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+  fmt.Sprintf("<< /Length %d >>\\nstream\\n%s\\nendstream",len(stream),stream),
+ }
+ var out bytes.Buffer;out.WriteString("%PDF-1.4\\n");offsets:=[]int{0}
+ for i,obj:=range objects{offsets=append(offsets,out.Len());fmt.Fprintf(&out,"%d 0 obj\\n%s\\nendobj\\n",i+1,obj)}
+ xref:=out.Len();fmt.Fprintf(&out,"xref\\n0 %d\\n0000000000 65535 f \\n",len(offsets))
+ for _,off:=range offsets[1:]{fmt.Fprintf(&out,"%010d 00000 n \\n",off)}
+ fmt.Fprintf(&out,"trailer << /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF",len(offsets),xref)
+ return out.Bytes()
 }
