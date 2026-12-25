@@ -10,7 +10,7 @@ const scrim=document.createElement('button');scrim.type='button';scrim.className
 top.innerHTML='<a class="bt-mobile-brand" href="./"><b>BT</b><i>Bali Trans</i></a><label class="bt-global-search"><span>'+icon('search',18)+'</span><input id="btGlobalSearch" type="search" placeholder="Cari booking, pelanggan, atau layanan…"></label><div class="bt-top-right"><button class="bt-date-button" id="btDateButton">'+icon('calendar',16)+' <span>Hari ini</span></button><button class="bt-refresh-button" id="btRefresh" type="button" aria-label="Perbarui dashboard" title="Perbarui dashboard">'+icon('refresh',17)+'</button><button class="bt-bell" id="btBell" aria-label="Notifikasi">'+icon('bell',19)+'<i id="btBellCount">0</i></button><button class="bt-user" id="btUser"><span>'+icon('user',16)+'</span><b>Owner</b></button></div><button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">'+icon('menu',21)+'</button>';
 const view=document.createElement('section');view.id='view-command';view.className='view bt-command-view';
 view.innerHTML=`
-<div class="bt-hero"><div class="bt-hero-copy"><p class="eyebrow">BALI TRANS · OPERATIONAL DASHBOARD</p><h1>Selamat pagi,<br class="bt-mobile-only"> Bali Trans!</h1><p>Pantau aktivitas bisnis Bali Trans · sinkron otomatis setiap 15 detik</p></div><div class="bt-system"><i></i><b>Sinkron Server</b><small id="btSystemTime">Memuat waktu…</small></div></div>
+<div class="bt-hero"><div class="bt-hero-copy"><p class="eyebrow">BALI TRANS · OPERATIONAL DASHBOARD</p><h1>Selamat pagi,<br class="bt-mobile-only"> Bali Trans!</h1><p>Pantau aktivitas bisnis Bali Trans · sinkron otomatis setiap 15 detik</p></div><div class="bt-system"><i></i><b id="btSystemStatus">Sinkron Server</b><small id="btSystemTime">Memuat waktu…</small></div></div>
 <div class="bt-kpi-grid">
 <button class="bt-kpi bt-blue" data-jump="bookings"><span class="bt-kpi-head"><i>${icon('calendar',18)}</i>Booking Hari Ini</span><strong id="btTodayBookings">—</strong><span class="bt-kpi-foot" id="btTodayBookingFoot">Memuat data booking</span><svg class="bt-spark" viewBox="0 0 110 36" aria-hidden="true"><path d="M2 29 C18 28 18 17 31 20 S47 30 60 18 S79 15 88 8 S99 8 108 2"/></svg></button>
 <button class="bt-kpi bt-yellow" data-jump="bookings"><span class="bt-kpi-head"><i>${icon('clock',18)}</i>Menunggu Konfirmasi</span><strong id="btPending">—</strong><span class="bt-kpi-foot" id="btPendingFoot">Perlu tindak lanjut</span><svg class="bt-spark" viewBox="0 0 110 36" aria-hidden="true"><path d="M2 29 C18 28 18 17 31 20 S47 30 60 18 S79 15 88 8 S99 8 108 2"/></svg></button>
@@ -67,6 +67,7 @@ async function refresh(){
   $('btActionFoot').textContent=Number(summary.bookings_need_action||0)+' booking · '+maintenance+' unit perawatan · '+Number(summary.follow_ups_due||0)+' follow-up';
   $('btBellCount').textContent=String(actionTotal);
   $('btSystemTime').textContent=fmt(summary.generated_at||new Date(),{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WITA';
+  $('btSystemStatus').textContent='Sinkron Server';$('btSystemStatus').parentElement.dataset.state='online';
   $('btBookingDate').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   $('btActionList').innerHTML=actionItems.length?actionItems.slice(0,4).map(x=>'<button class="bt-action-row" '+(x.id?'data-booking-open="'+esc(x.id)+'"':'data-jump="fleet"')+'><i class="bt-dot '+x.tone+'"></i><span><b>'+esc(x.title)+'</b><small>'+esc(x.desc)+'</small></span><em class="bt-tag '+x.tone+'">'+esc(x.tag)+'</em><strong>›</strong></button>').join(''):empty('Tidak ada tindakan prioritas saat ini.');
   if(bookingResult.status==='fulfilled'){
@@ -91,6 +92,7 @@ async function refresh(){
   $('btSalesChart').innerHTML=series.length?'<div class="bt-bars">'+series.map((x,i)=>'<div class="bt-bar-col"><span>'+counts[i]+'</span><div class="bt-bar-pair"><i class="bt-booking-bar" style="height:'+(counts[i]?Math.max(4,78*counts[i]/maxCount):0)+'%"></i><i class="bt-revenue-bar" style="height:'+(revenues[i]?Math.max(4,78*revenues[i]/maxRevenue):0)+'%"></i></div><small>'+fmt(x.date,{day:'2-digit',month:'2-digit',timeZone:tz})+'</small></div>').join('')+'</div><p class="bt-chart-note">Booking dibuat dan pembayaran berhasil · 7 hari terakhir</p>':empty('Belum ada data transaksi tujuh hari terakhir.');
   $('btSalesChart').dataset.customerCount=String(summary.customers??0);
  }catch(e){
+  $('btSystemStatus').textContent='Data belum sinkron';$('btSystemStatus').parentElement.dataset.state='error';
   $('btTodayBookings').textContent='—';$('btPending').textContent='—';$('btAvailable').textContent='—';$('btActionCount').textContent='—';
   $('btActionList').innerHTML=empty('Ringkasan server gagal dimuat: '+e.message);
   $('btTodayList').innerHTML=empty('Data jadwal belum tersedia.');
