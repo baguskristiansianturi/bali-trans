@@ -68,16 +68,16 @@ SELECT
   (SELECT COUNT(*) FROM fleet_vehicle_models),
   (SELECT COUNT(*) FROM fleet_vehicle_models WHERE status='active'),
   (SELECT COUNT(*) FROM fleet_units),
-  (SELECT COUNT(*) FROM fleet_units WHERE operational_status='active'),
+  (SELECT COUNT(*) FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id AND m.status='active' WHERE u.operational_status='active'),
   (SELECT COUNT(*) FROM fleet_units WHERE ownership_type='owned'),
-  (SELECT COUNT(*) FROM fleet_units WHERE ownership_type='owned' AND operational_status='active'),
-  (SELECT COUNT(*) FROM fleet_units u WHERE u.ownership_type='owned' AND u.operational_status='active'
+  (SELECT COUNT(*) FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id AND m.status='active' WHERE u.ownership_type='owned' AND u.operational_status='active'),
+  (SELECT COUNT(*) FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id AND m.status='active' WHERE u.ownership_type='owned' AND u.operational_status='active'
     AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
     AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW())),
-  (SELECT COUNT(*) FROM fleet_units u WHERE u.ownership_type='partner' AND u.operational_status='active'
+  (SELECT COUNT(*) FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id AND m.status='active' WHERE u.ownership_type='partner' AND u.operational_status='active'
     AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
     AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW())),
-  (SELECT COUNT(*) FROM fleet_units u WHERE u.ownership_type='on_demand' AND u.operational_status='active'
+  (SELECT COUNT(*) FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id AND m.status='active' WHERE u.ownership_type='on_demand' AND u.operational_status='active'
     AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
     AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW())),
   (SELECT COUNT(*) FROM fleet_units WHERE operational_status='maintenance'),
@@ -106,13 +106,13 @@ SELECT m.id::text, COALESCE(c.name,'Tanpa kategori'), m.make, m.model, m.status,
        COUNT(u.id) FILTER (WHERE u.operational_status='active')::int,
        COUNT(u.id) FILTER (WHERE u.operational_status='maintenance')::int,
        COUNT(u.id) FILTER (WHERE u.operational_status='inactive')::int,
-       COUNT(u.id) FILTER (WHERE u.operational_status='active' AND u.ownership_type='owned'
+       COUNT(u.id) FILTER (WHERE m.status='active' AND u.operational_status='active' AND u.ownership_type='owned'
          AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
          AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW()))::int,
-       COUNT(u.id) FILTER (WHERE u.operational_status='active' AND u.ownership_type='partner'
+       COUNT(u.id) FILTER (WHERE m.status='active' AND u.operational_status='active' AND u.ownership_type='partner'
          AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
          AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW()))::int,
-       COUNT(u.id) FILTER (WHERE u.operational_status='active' AND u.ownership_type='on_demand'
+       COUNT(u.id) FILTER (WHERE m.status='active' AND u.operational_status='active' AND u.ownership_type='on_demand'
          AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
          AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW()))::int
 FROM fleet_vehicle_models m
