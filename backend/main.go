@@ -176,6 +176,7 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/fleet/models/{id}/category", a.requireAdmin(http.HandlerFunc(a.assignFleetModelCategory)))
 	mux.Handle("GET /api/v1/admin/fleet/availability-search", a.requireAdmin(http.HandlerFunc(a.adminFleetAvailabilitySearch)))
 	mux.Handle("POST /api/v1/admin/fleet/models", a.requireAdmin(http.HandlerFunc(a.createFleetModel)))
+	mux.Handle("PUT /api/v1/admin/fleet/models/{id}", a.requireAdmin(http.HandlerFunc(a.updateFleetModel)))
 	mux.Handle("GET /api/v1/admin/fleet/units", a.requireAdmin(http.HandlerFunc(a.adminFleetUnits)))
 	mux.Handle("POST /api/v1/admin/fleet/units", a.requireAdmin(http.HandlerFunc(a.createFleetUnit)))
 	mux.Handle("POST /api/v1/admin/fleet/units/{id}/status", a.requireAdmin(http.HandlerFunc(a.updateFleetUnitStatus)))
