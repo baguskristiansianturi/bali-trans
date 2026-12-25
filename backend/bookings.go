@@ -41,6 +41,7 @@ type bookingCreateInput struct {
  CustomerNotes string `json:"customer_notes"`
  PromotionCode string `json:"promotion_code"`
  ServiceTimezone string `json:"service_timezone"`
+ PaymentMethod string `json:"payment_method"`
  Item bookingItemInput `json:"item"`
 }
 type bookingRecord struct {
@@ -104,6 +105,7 @@ func (a *app) createBooking(w http.ResponseWriter,r *http.Request) {
  in.CustomerID=strings.TrimSpace(in.CustomerID);in.CustomerName=strings.TrimSpace(in.CustomerName);in.CustomerEmail=strings.ToLower(strings.TrimSpace(in.CustomerEmail));in.CustomerPhone=strings.TrimSpace(in.CustomerPhone)
  in.SourceChannel=strings.TrimSpace(in.SourceChannel);in.ExternalReference=strings.TrimSpace(in.ExternalReference);in.CustomerNotes=strings.TrimSpace(in.CustomerNotes)
  in.ServiceTimezone=strings.TrimSpace(in.ServiceTimezone);if in.ServiceTimezone==""{in.ServiceTimezone="Asia/Makassar"}
+ in.PaymentMethod=strings.TrimSpace(in.PaymentMethod);if in.PaymentMethod!=""&&in.PaymentMethod!="pay_on_arrival"{writeError(w,400,"metode pembayaran belum tersedia");return}
  if !bookingChannels[in.SourceChannel]||len(in.ExternalReference)>160||len(in.CustomerNotes)>4000 {writeError(w,400,"kanal atau informasi booking tidak valid");return}
  if _,err:=time.LoadLocation(in.ServiceTimezone);err!=nil{writeError(w,400,"service_timezone tidak dikenal");return}
  if in.Item.PassengerCount<1||in.Item.PassengerCount>1000{writeError(w,400,"jumlah penumpang harus antara 1 dan 1000");return}
@@ -132,7 +134,7 @@ func (a *app) createBooking(w http.ResponseWriter,r *http.Request) {
  var codeBytes [5]byte;if _,err:=rand.Read(codeBytes[:]);err!=nil{writeError(w,500,"gagal membuat kode booking");return}
  bookingCode:="BT-"+time.Now().In(mustLocation(in.ServiceTimezone)).Format("20060102")+"-"+strings.ToUpper(hex.EncodeToString(codeBytes[:]))
  var bookingID string
- err=tx.QueryRow(r.Context(),`INSERT INTO bookings(booking_code,status,customer_id,customer_name,customer_email,customer_phone,customer_notes,source_channel,external_reference,service_timezone,currency,idempotency_key,idempotency_fingerprint,subtotal_amount,total_amount,price_snapshot) VALUES($1,'inquiry',$2,$3,NULLIF($4,''),NULLIF($5,''),NULLIF($6,''),$7,NULLIF($8,''),$9,$10,$11,$12,0,0,'{}'::jsonb) RETURNING id::text`,bookingCode,customerID,in.CustomerName,in.CustomerEmail,in.CustomerPhone,in.CustomerNotes,in.SourceChannel,in.ExternalReference,in.ServiceTimezone,currency,key,fingerprint).Scan(&bookingID)
+ err=tx.QueryRow(r.Context(),`INSERT INTO bookings(booking_code,status,customer_id,customer_name,customer_email,customer_phone,customer_notes,source_channel,external_reference,service_timezone,currency,idempotency_key,idempotency_fingerprint,payment_method,payment_status,subtotal_amount,total_amount,price_snapshot) VALUES($1,'inquiry',$2,$3,NULLIF($4,''),NULLIF($5,''),NULLIF($6,''),$7,NULLIF($8,''),$9,$10,$11,$12,NULLIF($13,''),'unpaid',0,0,'{}'::jsonb) RETURNING id::text`,bookingCode,customerID,in.CustomerName,in.CustomerEmail,in.CustomerPhone,in.CustomerNotes,in.SourceChannel,in.ExternalReference,in.ServiceTimezone,currency,key,fingerprint,in.PaymentMethod).Scan(&bookingID)
  if err!=nil{writeError(w,500,"gagal membuat booking");return}
  var itemID string
  err=tx.QueryRow(r.Context(),`INSERT INTO booking_items(booking_id,product_id,starts_at,ends_at,passenger_count,title_snapshot,quantity,unit_price,line_total,currency,price_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8::numeric,($7::numeric*$8::numeric),$9,$10::jsonb) RETURNING id::text`,bookingID,productID,start.UTC(),end.UTC(),in.Item.PassengerCount,productName,quantity,unitPrice,currency,mustJSON(map[string]any{"product_id":productID,"product_name":productName,"rate_id":rateID,"rate_label":rateLabel,"rate_unit":rateUnit,"unit_price":unitPrice,"currency":currency,"quantity":quantity,"subtotal":price.Subtotal,"promotion_code":price.PromotionCode,"promotion_id":price.PromotionID,"discount":price.Discount,"total":price.Total})).Scan(&itemID)
