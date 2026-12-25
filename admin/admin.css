@@ -104,3 +104,11 @@
 .dashboard-actions{display:flex;gap:8px;flex-wrap:wrap}.dashboard-preferences{margin:12px 0}.dashboard-preferences fieldset{border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0}.dashboard-preferences legend{font-size:11px;font-weight:700;color:var(--navy);padding:0 5px}.preference-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.preference-checks label{display:flex;align-items:center;gap:8px;font-size:12px;color:#53687b}.preference-checks input{accent-color:#102d4d}.dashboard-compact .dashboard-kpis .stat{padding:10px}.dashboard-compact .dashboard-kpis{gap:8px}@media(max-width:700px){.dashboard-actions{width:100%}.dashboard-actions .button{flex:1}.preference-checks{grid-template-columns:1fr}}
 
 
+
+/* CMS directory -> product list -> focused editor */
+.catalog-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.catalog-group-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:145px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);text-align:left;cursor:pointer}
+.catalog-group-card:hover{border-color:#9bb0c2}.catalog-group-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f1f5f8;color:#355c7b;font-size:20px}
+.catalog-group-card b{font-size:13px}.catalog-group-card small{font-size:10px;color:var(--muted);line-height:1.5}.catalog-group-card [data-group-count]{margin-top:auto;font-size:10px;color:#56728a;font-weight:700}
+.catalog-list-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.catalog-list-tools b{font:700 15px Manrope;color:var(--navy)}.catalog-list-tools input{max-width:260px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px}
+@media(max-width:600px){.catalog-group-grid{grid-template-columns:1fr;gap:9px}.catalog-group-card{min-height:unset;padding:14px;display:grid;grid-template-columns:36px 1fr;column-gap:11px;align-items:center}.catalog-group-icon{grid-row:span 3}.catalog-group-card small{margin-top:-5px}.catalog-group-card [data-group-count]{margin-top:0}.catalog-list-tools{align-items:stretch;flex-direction:column}.catalog-list-tools input{max-width:none;width:100%}}
