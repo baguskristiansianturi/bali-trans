@@ -991,3 +991,13 @@ Status verifikasi:
 - Railway verifiers: `/readyz` 200 (361 ms), `/healthz` 200 (437 ms), dan GET `/api/v1/admin/document-number-policies` tanpa sesi 401 (435 ms). Ini membuktikan service siap, migration diterapkan, dan route numbering terlindungi autentikasi.
 - Backend CI run `51728174546` pada commit `85345328a06517cafb0867f90afbf9ca5fc1f322` PASS: OpenAPI YAML baseline syntax, PostgreSQL integration tests (termasuk migration 014 dan document policy), Go vet, API build, Docker build. OpenAPI path documentation untuk endpoint numbering belum dimasukkan pada deployment ini; source route live dan perlu didokumentasikan pada pembaruan kontrak terpisah.
 - Lanjutan prioritas: API CRUD blog + kategori + editorial transitions + public read; fleet documents/odometer/expense APIs; object storage adapter; lalu supplier/dispatch dan financial ledger/payment gateway. Schema 014 adalah fondasi data, bukan klaim modul blog/armada sudah punya UI atau API lengkap.
+
+## 25 Desember 2026 — Scope member area BDM & Holiday Planner
+
+- Captured the complete member portal scope: account registration/authentication, Wishlist, Cart, Bookings, Booking Status, create/edit Reviews, Invoices and a dedicated Holiday Planner.
+- Defined the planner as a parallel member capability, not a booking funnel: items can be added from Wishlist or public search, arranged by day/date/time/duration, and edited independently without holding inventory or creating a booking.
+- Added trip anchors for arrival/departure date-time-place, flexible/free-and-easy blocks, transit buffers, party size, estimated travel time, daily/overall budget and warnings for schedule conflicts or implausible routing.
+- Distinguished estimated itinerary budgets from server-confirmed quotes and actual booked totals.
+- Payment policy: pay on the day is the only enabled checkout method. Bank transfer, card, e-wallet and gateway are displayed as disabled "Segera tersedia"; API must reject crafted attempts to use them. Selecting pay on the day does not mark an invoice paid.
+- This is a scope and architecture decision only. Do not claim the member portal, itinerary APIs, checkout UI or full end-to-end booking flow are complete until implemented and tested.
+
