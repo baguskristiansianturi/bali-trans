@@ -300,7 +300,7 @@ $('catalogProductForm').addEventListener('submit',async e=>{
   else await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates',{method:'POST',body:JSON.stringify(ratePayload)});
   $('catalogSaveStatus').textContent='Produk tersimpan sebagai draft. Harga menunggu keputusan Admin.';
   notify(editingCatalogProductId?'Perubahan draft produk tersimpan.':'Draft produk dan harga usulan tersimpan.');
-  form.reset();editingCatalogProductId='';editingCatalogRateId='';form.querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';$('catalogSlug').value='';$('catalogType').value='rental_with_driver';$('catalogCategory').disabled=true;$('catalogFleetModelWrap').classList.remove('hidden');await loadCatalog();
+  form.reset();editingCatalogProductId='';editingCatalogRateId='';form.querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';$('catalogSlug').value='';$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));await loadCatalog();showCatalogPanel('list');
  }catch(err){$('catalogSaveStatus').textContent=err.message||'Gagal menyimpan produk.';notify(err.message||'Gagal menyimpan produk.')}finally{button.disabled=false}
 });
 // Real account settings: password is changed against the authenticated database account.
