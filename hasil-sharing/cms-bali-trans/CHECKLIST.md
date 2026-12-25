@@ -797,3 +797,12 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Audit semua produk existing dan data Bedugul untuk memastikan mapping tidak mengubah makna atau harga.
 - [ ] Tambahkan additive schema/API contract per kategori setelah mapping dan aturan bisnis disetujui; pertahankan legacy API selama masa transisi.
 - [ ] Bangun dan uji vertical slice kategori pertama sampai booking, operational fulfillment, pricing snapshot dan invoice terhubung.
+
+
+## Koreksi klasifikasi model bisnis BDM (26 Desember 2026)
+
+- [x] Koreksi prinsip: aktivitas dan pengalaman wisata dijual sebagai **tiket**, bukan kategori produk terpisah.
+- [x] Kunci lima kelompok komersial: sewa mobil dengan sopir, sewa mobil tanpa sopir, paket tur harian, paket tur beberapa hari, tiket aktivitas/pengalaman.
+- [x] Tegaskan konten adalah lapisan merchandising/penjualan yang mempresentasikan produk dan mengarahkan ke booking; destinasi dan artikel bukan produk.
+- [ ] Audit dan petakan legacy `activity` records: tiket pengalaman vs konten vs referensi operasional; jangan auto-migrate.
+- [ ] Sesuaikan product taxonomy, typed configuration, API/OpenAPI dan tests mengikuti model lima kelompok tanpa merusak data lama.
