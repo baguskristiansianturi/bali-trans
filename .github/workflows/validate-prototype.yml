@@ -108,6 +108,10 @@ jobs:
         shell: bash
         run: node scripts/admin-api-workspace-smoke.mjs
 
+      - name: Run Member Area invoice and payment-status browser tests
+        shell: bash
+        run: node scripts/member-invoice-smoke.mjs
+
       - name: Run Bali Activity responsive browser tests
         shell: bash
         run: node scripts/bali-activity-smoke.mjs
