@@ -28,7 +28,7 @@ const api=async(path,options={})=>{
   const csrf=document.cookie.split('; ').find(x=>x.startsWith('bt_admin_csrf='))?.split('=').slice(1).join('=');
   if(csrf)headers.set('X-CSRF-Token',decodeURIComponent(csrf));
  }
- const response=await fetch('/api/v1'+path,{...options,method,headers,credentials:'same-origin',signal:options.signal||AbortSignal.timeout(12000)});
+ const requestOptions={...options,method,headers,credentials:'same-origin'};if(!requestOptions.signal&&typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')requestOptions.signal=AbortSignal.timeout(12000);const response=await fetch('/api/v1'+path,requestOptions);
  if(response.status===204)return null;
  const type=response.headers.get('content-type')||'';
  const body=type.includes('application/json')?await response.json():null;
