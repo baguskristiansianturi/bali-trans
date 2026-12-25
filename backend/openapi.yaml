@@ -1054,6 +1054,20 @@ paths:
       responses:
         '200': { description: Private invoice detail }
         '404': { description: Invoice not found or not owned by member }
+  /api/v1/member/invoices/{id}/pdf:
+    get:
+      tags: [Member Commerce]
+      summary: Download an issued invoice PDF
+      security: [{ memberSessionCookie: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Private PDF generated from the issued invoice snapshot
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '404': { description: Invoice not found or not owned by member }
   /api/v1/member/reviews:
     get:
       tags: [Member Reviews]
