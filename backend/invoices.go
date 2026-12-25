@@ -149,7 +149,7 @@ func buildInvoicePDF(lines []string)[]byte{
   c.WriteString("BT /F2 18 Tf 42 755 Td (INVOICE) Tj ET\n")
   c.WriteString("q 0.90 0.94 0.97 rg 0 728 595 1 re f Q\n")
   yy:=704
-  for i,item:=range items{
+  for _,item:=range items{
    if item==""{yy-=8;continue}
    bold:=strings.HasPrefix(item,"TOTAL:")||strings.HasPrefix(item,"Sisa tagihan:")||strings.HasPrefix(item,"Ditagihkan kepada:")||strings.HasPrefix(item,"Riwayat pembayaran:")||strings.HasPrefix(item,"INVOICE:")
    if strings.HasPrefix(item,"TOTAL:")||strings.HasPrefix(item,"Sisa tagihan:"){c.WriteString(fmt.Sprintf("q 0.94 0.96 0.98 rg 36 %d 523 20 re f Q\n",yy-5))}
