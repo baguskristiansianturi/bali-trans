@@ -51,7 +51,7 @@ The agent tool runtime:
 - commits code changes only to `rebuild/*` or `ai/*` branches;
 - dispatches backend CI through GitHub Actions.
 
-Configure `GITHUB_TOKEN` as a server-side secret with repository Contents: read/write and Actions: write permissions.
+Preferred: configure a GitHub App installation using server-side `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, and `GITHUB_APP_PRIVATE_KEY`. The runtime mints short-lived installation tokens automatically; grant the app Contents: read/write and Actions: write on this repository only. A fine-grained `GITHUB_TOKEN` with the same permissions is supported as a fallback, but it must be rotated before expiry.
 Set `AI_DEVELOPER_BRANCH=rebuild/admin-cms-foundation` (default). Never set it to `main`.
 Conversation response IDs are stored per Owner in Postgres. Tool calls are written to `admin_ai_audit`.
 The runtime does not expose secrets, Owner passwords, or session cookies to the model.
