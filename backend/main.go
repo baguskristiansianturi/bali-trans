@@ -150,6 +150,8 @@ func run() error {
 	mux.Handle("GET /api/v1/admin/promotions", a.requireAdmin(http.HandlerFunc(a.adminPromotions)))
 	mux.Handle("POST /api/v1/admin/promotions", a.requireAdmin(http.HandlerFunc(a.createPromotion)))
 	mux.Handle("POST /api/v1/admin/promotions/{id}/status", a.requireAdmin(http.HandlerFunc(a.changePromotionStatus)))
+	mux.Handle("GET /api/v1/admin/document-number-policies", a.requireAdmin(http.HandlerFunc(a.adminDocumentNumberPolicies)))
+	mux.Handle("PUT /api/v1/admin/document-number-policies/{document_type}", a.requireAdmin(http.HandlerFunc(a.updateDocumentNumberPolicy)))
 	mux.Handle("GET /api/v1/admin/invoices", a.requireAdmin(http.HandlerFunc(a.adminInvoices)))
 	mux.Handle("GET /api/v1/admin/invoices/{id}", a.requireAdmin(http.HandlerFunc(a.getInvoice)))
 	mux.Handle("POST /api/v1/admin/bookings/{id}/invoices", a.requireAdmin(http.HandlerFunc(a.createBookingInvoice)))
