@@ -153,10 +153,12 @@ func (a *app) callOpenAI(ctx context.Context, key string, payload map[string]any
 
 func bdmAssistantTools() []any {
 	return []any{
-		map[string]any{"type":"function","name":"call_admin_api","description":"Baca atau jalankan operasi melalui API admin BDM Trans dengan sesi Owner aktif. Gunakan hanya endpoint admin yang diperlukan. Untuk aksi tidak dapat dibatalkan, minta konfirmasi eksplisit dahulu.","parameters":map[string]any{"type":"object","properties":map[string]any{"method":map[string]any{"type":"string","enum":[]string{"GET","POST","PUT","PATCH","DELETE"}},"path":map[string]any{"type":"string","description":"Path API lengkap, misalnya /api/v1/admin/bookings"},"body":map[string]any{"type":"object","description":"Payload JSON untuk POST/PUT/PATCH"}},"required":[]string{"method","path"},"additionalProperties":false},"strict":true},
+		map[string]any{"type":"function","name":"call_admin_api","description":"Baca atau jalankan operasi melalui API admin BDM Trans dengan sesi Owner aktif. Gunakan hanya endpoint admin yang diperlukan. Untuk aksi tidak dapat dibatalkan, minta konfirmasi eksplisit dahulu.","parameters":map[string]any{"type":"object","properties":map[string]any{"method":map[string]any{"type":"string","enum":[]string{"GET","POST","PUT","PATCH","DELETE"}},"path":map[string]any{"type":"string","description":"Path API lengkap, misalnya /api/v1/admin/bookings"},"body":map[string]any{"type":"object","description":"Payload JSON untuk POST/PUT/PATCH"}},"required":[]string{"method","path"},"additionalProperties":false},},
 		map[string]any{"type":"function","name":"read_project_file","description":"Membaca source code atau dokumentasi repository BDM Trans pada branch pengembangan.","parameters":map[string]any{"type":"object","properties":map[string]any{"path":map[string]any{"type":"string"}},"required":[]string{"path"},"additionalProperties":false},"strict":true},
 		map[string]any{"type":"function","name":"write_project_file","description":"Membuat atau memperbarui file repository BDM Trans pada branch pengembangan (tidak pernah main). Memerlukan GITHUB_TOKEN dengan izin Contents: write.","parameters":map[string]any{"type":"object","properties":map[string]any{"path":map[string]any{"type":"string"},"content":map[string]any{"type":"string"},"message":map[string]any{"type":"string"}},"required":[]string{"path","content","message"},"additionalProperties":false},"strict":true},
 		map[string]any{"type":"function","name":"run_backend_ci","description":"Memicu workflow validasi backend-ci.yml pada branch pengembangan. Memerlukan GITHUB_TOKEN dengan izin Actions: write.","parameters":map[string]any{"type":"object","properties":map[string]any{},"required":[]string{},"additionalProperties":false},"strict":true},
+		map[string]any{"type":"function","name":"get_ci_status","description":"Memeriksa lima workflow run terbaru untuk branch pengembangan.","parameters":map[string]any{"type":"object","properties":map[string]any{},"required":[]string{},"additionalProperties":false},"strict":true},
+		map[string]any{"type":"function","name":"deploy_production","description":"Memicu deployment produksi melalui workflow resmi. Hanya panggil jika Owner secara eksplisit memerintahkan deploy produksi dalam percakapan saat ini. Memerlukan GitHub Actions write dan secret Railway yang sudah disiapkan.","parameters":map[string]any{"type":"object","properties":map[string]any{},"required":[]string{},"additionalProperties":false},"strict":true},
 	}
 }
 
@@ -174,6 +176,10 @@ func (a *app) runAssistantTool(r *http.Request, userID, name string, args map[st
 		result, outcome = a.assistantWriteFile(r.Context(), args)
 	case "run_backend_ci":
 		result, outcome = a.assistantRunCI(r.Context())
+	case "get_ci_status":
+		result, outcome = a.assistantCIStatus(r.Context())
+	case "deploy_production":
+		result, outcome = a.assistantDeployProduction(r.Context())
 	default:
 		outcome = "denied"
 		result = map[string]any{"error":"Tool tidak dikenal."}
@@ -185,7 +191,7 @@ func (a *app) assistantAdminAPI(r *http.Request, args map[string]any) (any,strin
 	method, _ := args["method"].(string)
 	path, _ := args["path"].(string)
 	method = strings.ToUpper(strings.TrimSpace(method))
-	if a.adminMux == nil || !strings.HasPrefix(path,"/api/v1/admin/") || strings.Contains(path,"..") || strings.Contains(path,"/logout") || strings.Contains(path,"/password") {
+	if a.adminMux == nil || !strings.HasPrefix(path,"/api/v1/admin/") || strings.Contains(path,"..") || strings.Contains(path,"/logout") || strings.Contains(path,"/password") || strings.Contains(path,"/assistant/") {
 		return map[string]any{"error":"Endpoint tidak diizinkan."},"denied"
 	}
 	if method != "GET" && method != "POST" && method != "PUT" && method != "PATCH" && method != "DELETE" {
@@ -282,3 +288,23 @@ func (a *app) assistantRunCI(ctx context.Context)(any,string){
 }
 
 func truncateAssistant(s string, max int) string { s=strings.TrimSpace(s);if len(s)>max{return s[:max]};return s }
+
+func (a *app) assistantCIStatus(ctx context.Context)(any,string){
+	branch:=assistantBranch();if branch==""{return map[string]any{"error":"Branch tidak diizinkan."},"denied"}
+	res,err:=assistantGitHubRequest(ctx,http.MethodGet,"/repos/baguskristiansianturi/bali-trans/actions/workflows/backend-ci.yml/runs?branch="+branch+"&per_page=5",nil)
+	if err!=nil{return map[string]any{"error":err.Error()},"failed"};defer res.Body.Close()
+	raw,_:=io.ReadAll(io.LimitReader(res.Body,100000))
+	if res.StatusCode<200||res.StatusCode>=300{return map[string]any{"error":fmt.Sprintf("GitHub Actions HTTP %d.",res.StatusCode)},"failed"}
+	var payload struct{WorkflowRuns []struct{ID int64 `json:"id"`;Name string `json:"name"`;Status string `json:"status"`;Conclusion string `json:"conclusion"`;HTMLURL string `json:"html_url"`;CreatedAt string `json:"created_at"`} `json:"workflow_runs"`}
+	if json.Unmarshal(raw,&payload)!=nil{return map[string]any{"error":"Respons status CI tidak dikenali."},"failed"}
+	return map[string]any{"branch":branch,"runs":payload.WorkflowRuns},"success"
+}
+
+func (a *app) assistantDeployProduction(ctx context.Context)(any,string){
+	body,_:=json.Marshal(map[string]any{"ref":assistantBranch(),"inputs":map[string]string{"confirm_production":"DEPLOY"}})
+	res,err:=assistantGitHubRequest(ctx,http.MethodPost,"/repos/baguskristiansianturi/bali-trans/actions/workflows/deploy-railway.yml/dispatches",body)
+	if err!=nil{return map[string]any{"error":err.Error()},"failed"};defer res.Body.Close()
+	raw,_:=io.ReadAll(io.LimitReader(res.Body,20000))
+	if res.StatusCode!=204{return map[string]any{"error":fmt.Sprintf("GitHub deploy workflow HTTP %d: %s",res.StatusCode,truncateAssistant(string(raw),500))},"failed"}
+	return map[string]any{"status":"dispatched","workflow":"deploy-railway.yml","branch":assistantBranch(),"note":"Workflow dimulai; verifikasi status dan URL produksi masih harus dilakukan."},"success"
+}
