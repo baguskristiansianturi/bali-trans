@@ -1049,3 +1049,12 @@ Status verifikasi:
 - Static asset admin/reviews-workspace.js live mengembalikan 200.
 - Integration test backend mencakup cart ownership, booking ownership, pay_on_arrival vs bank_transfer, review eligibility, edit revision dan admin moderation. Belum mencakup invoice ownership dan seluruh browser journey dengan akun yang sah.
 - Status: backend member commerce/review, schema, OpenAPI, dan moderasi review sudah live; UI member dan admin sudah tersambung pada source. Sisa pekerjaan yang tetap terbuka tercatat di B5: multi-item checkout, invoice PDF/detail, verifikasi akun/reset password/consent, perhitungan ETA/budget planner, public review display, invoice IDOR test, dan browser E2E.
+
+
+## 25 Desember 2026 — Penyempurnaan alur Wishlist, itinerary, invoice
+
+- Member Area menambahkan form simpan produk ke Wishlist dari katalog published; item Wishlist yang dipilih untuk itinerary membawa item_type dan item_ref ke agenda tersimpan.
+- Form agenda itinerary mengirim item_ref, tanggal, jam, lokasi, durasi dan estimasi biaya ke API. Cart tetap terpisah dan menyediakan tombol lanjut booking.
+- Invoice member kini dapat dibuka sebagai detail yang menampilkan snapshot bill-to, baris invoice, total, saldo dan pembayaran. Riwayat booking member menampilkan status pembayaran terpisah dari status booking.
+- Integration test ditambah untuk isolasi Wishlist lintas akun dan persistensi referensi produk pada agenda. Backend CI run 51736646960 PASS pada commit fb31c68e077bca47d926fa7f381f064ccd047f08; source validation run 51736646949 masih berjalan pada saat catatan ini dibuat.
+- Batas yang masih terbuka: simpan Wishlist langsung dari search/kartu publik, checkout cart multi-item, invoice PDF/download, verification/reset/consent, ETA/budget planner otomatis, review publik, invoice IDOR test dan browser E2E dengan sesi member.
