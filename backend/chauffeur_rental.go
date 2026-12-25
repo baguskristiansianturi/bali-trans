@@ -97,7 +97,7 @@ func (a *app) putChauffeurRentalTerms(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "ketentuan ini hanya berlaku untuk produk car_rental yang diklasifikasikan rental_with_driver")
 		return
 	}
-	if status == "archived" { writeError(w, http.StatusConflict, "produk arsip tidak dapat diubah"); return }
+	if status != "draft" { writeError(w, http.StatusConflict, "ketentuan hanya dapat diubah saat produk masih draft; perubahan produk published memerlukan revisi/versioning"); return }
 
 	_, err = tx.Exec(r.Context(), `INSERT INTO catalog_chauffeur_rental_terms
 		(product_id,included_duration_minutes,maximum_duration_minutes,operating_start,operating_end,
