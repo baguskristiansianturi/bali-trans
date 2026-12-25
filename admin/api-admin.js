@@ -53,6 +53,36 @@ document.body.classList.add('api-locked');
 const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false};
 const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true};
 const view=name=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('hidden',el.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===name));if(name==='overview')renderRecent();if(name==='packages')renderPackages()};
+const loginForm=gate.querySelector('#apiLoginForm');
+const usernameField=gate.querySelector('#apiUsername'),passwordField=gate.querySelector('#apiPassword'),loginError=gate.querySelector('#apiLoginError');
+let loginSubmitting=false;
+const setLoginError=(message,invalid=false)=>{loginError.textContent=message;loginError.hidden=!message;[usernameField,passwordField].forEach(field=>{field.setAttribute('aria-invalid',invalid?'true':'false');field.classList.toggle('is-invalid',invalid)})};
+[usernameField,passwordField].forEach(field=>field.addEventListener('input',()=>setLoginError('')));
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(loginSubmitting)return;
+ setLoginError('');
+ const username=usernameField.value.trim(),password=passwordField.value;
+ if(!username||!password){setLoginError('Username dan password wajib diisi.');(!username?usernameField:passwordField).focus();return}
+ const button=loginForm.querySelector('button[type="submit"]');
+ loginSubmitting=true;button.disabled=true;button.textContent='Memeriksa…';loginForm.setAttribute('aria-busy','true');
+ try{
+  await api('/admin/login',{method:'POST',body:JSON.stringify({username,password})});
+  passwordField.value='';
+  await api('/admin/me');
+  showApp();
+  loginStatus.textContent='Sesi Owner aktif. Memuat dashboard…';loginStatus.hidden=false;
+  try{await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'));loginStatus.hidden=true}
+  catch(loadError){view('command');loginStatus.hidden=true;notify('Login berhasil. Dashboard terbuka, tetapi sebagian data gagal dimuat: '+(loadError.message||'coba perbarui.'))}
+ }catch(e){
+  showGate();
+  if(e.status===401)setLoginError('Sesi belum terbentuk setelah login. Silakan coba sekali lagi.',true);
+  else if(e.status===429)setLoginError('Terlalu banyak percobaan. Tunggu 15 menit sebelum mencoba kembali.');
+  else if(e.status===503)setLoginError('Layanan login sedang tidak tersedia. Coba beberapa saat lagi.');
+  else if(e.name==='TimeoutError'||e.name==='AbortError')setLoginError('Server tidak merespons. Periksa koneksi lalu coba lagi.');
+  else setLoginError(e.message||'Login gagal. Silakan coba lagi.');
+ }finally{loginSubmitting=false;button.disabled=false;button.textContent='Masuk';loginForm.removeAttribute('aria-busy')}
+});
 const lines=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
 const repeatRow=(kind,data={})=>{
  const box=document.createElement('div');box.className='repeat-row';
