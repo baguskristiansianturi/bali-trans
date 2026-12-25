@@ -718,3 +718,15 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Jalankan skenario produksi terkontrol: registrasi member baru → akun tampil di daftar pelanggan/member → booking sewa → alokasi unit → event terlihat pada kalender unit.
 - [ ] Notifikasi real-time/push untuk pendaftaran member dan booking baru belum dibuat; ringkasan saat ini membaca data saat halaman dimuat atau tombol Perbarui ditekan.
 - [ ] Exact screenshot mockup sebelumnya tidak tersimpan sebagai aset yang dapat diperiksa ulang; pixel-level visual comparison menunggu screenshot referensi diunggah kembali.
+
+
+## Dashboard operasional — penyesuaian mengikuti gambar referensi yang diunggah (25 Desember 2026)
+- [x] Gambar referensi desktop dan mobile telah diterima dan dijadikan acuan visual utama.
+- [x] Susunan Ringkasan diselaraskan: sidebar navy, topbar pencarian/tanggal/notifikasi, hero sapaan, empat KPI berwarna, Perlu Tindakan, Booking Hari Ini, Ketersediaan Armada, dan Ringkasan Penjualan.
+- [x] Komposisi mobile dibuat khusus: header navy, hero, KPI 2×2, panel satu kolom, dan bottom navigation Beranda/Booking/Armada/Menu.
+- [x] KPI dan panel menggunakan endpoint dashboard summary, booking, fleet calendar/units, dan pelanggan; tidak memakai angka contoh.
+- [x] Booking dan Kalender Armada tetap memakai workspace dan API operasional yang sudah ada.
+- [ ] Validasi tampilan pada browser desktop dan perangkat mobile fisik; periksa ukuran, overflow, navigasi, serta perilaku setelah login Owner.
+- [ ] Verifikasi foto/latar Bali pada hero dan sidebar terhadap crop asli; saat ini bentuk latar dibuat dengan CSS, belum menggunakan foto asli referensi.
+- [ ] Lengkapi agregasi booking harian dan pendapatan harian dari backend untuk grafik dua seri seperti mockup. Grafik saat ini menunjukkan jumlah booking tujuh hari dan total pendapatan bulan berjalan.
+- [ ] Uji alur daftar member → member tampil pada Pelanggan → booking sewa → alokasi kendaraan → event kalender.
