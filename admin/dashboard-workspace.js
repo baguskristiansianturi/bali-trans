@@ -62,7 +62,7 @@ async function refresh(){
   $('btActionList').innerHTML=actionItems.length?actionItems.slice(0,4).map(x=>'<button class="bt-action-row" '+(x.id?'data-booking-open="'+esc(x.id)+'"':'data-jump="fleet"')+'><i class="bt-dot '+x.tone+'"></i><span><b>'+esc(x.title)+'</b><small>'+esc(x.desc)+'</small></span><em class="bt-tag '+x.tone+'">'+esc(x.tag)+'</em><strong>›</strong></button>').join(''):empty('Tidak ada tindakan prioritas saat ini.');
   $('btTodayList').innerHTML=todays.length?todays.slice(0,5).map(x=>'<button class="bt-today-row" data-booking-open="'+esc(x.base.id)+'"><i class="bt-time-dot"></i><time>'+fmt(x.item.starts_at,{hour:'2-digit',minute:'2-digit'})+'</time><span><b>'+esc(x.base.customer_name||'Pelanggan')+'</b><small>'+esc(x.item.product_name)+' · '+esc(x.item.passenger_count||'—')+' orang</small></span><em class="bt-tag '+(x.base.status==='confirmed'?'green':'yellow')+'">'+esc(x.base.status==='confirmed'?'Confirmed':'Pending')+'</em></button>').join(''):empty('Belum ada jadwal layanan untuk hari ini.');
   const groups=new Map();active.forEach(u=>{const k=u.make+' '+u.model;const g=groups.get(k)||{name:k,total:0,available:0,plate:u.license_plate};g.total++;if(available.some(a=>a.id===u.id))g.available++;groups.set(k,g)});
-  $('btFleetRows').innerHTML=groups.size?[...groups.values()].slice(0,4).map(g=>'<div class="bt-fleet-row"><span class="bt-car-thumb">▰</span><span class="bt-fleet-name"><b>'+esc(g.name)+'</b><small>'+esc(g.plate||'Nomor polisi belum diisi')+'</small></span><span class="bt-fleet-count"><b>'+g.available+' / '+g.total+'</b><small>Tersedia</small><i><u style="width:'+(g.total?100*g.available/g.total:0)+'%"></u></i></span></div>').join(''):empty('Belum ada unit armada aktif.');
+  $('btFleetRows').innerHTML=groups.size?[...groups.values()].slice(0,4).map(g=>'<div class="bt-fleet-row"><span class="bt-car-thumb">${icon('car',21)}</span><span class="bt-fleet-name"><b>'+esc(g.name)+'</b><small>'+esc(g.plate||'Nomor polisi belum diisi')+'</small></span><span class="bt-fleet-count"><b>'+g.available+' / '+g.total+'</b><small>Tersedia</small><i><u style="width:'+(g.total?100*g.available/g.total:0)+'%"></u></i></span></div>').join(''):empty('Belum ada unit armada aktif.');
   $('btRevenue').textContent=money(summary.revenue_month);
   $('btRevenuePeriod').textContent='Pendapatan berhasil · bulan ini';
   const counts=Array(7).fill(0),labels=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);labels.push(d);counts[6-i]=bs.filter(b=>dayKey(b.created_at)===dayKey(d)).length}
@@ -80,7 +80,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.sidebar .side-link[data-view]')){setMenu(false);return}
  const row=e.target.closest('[data-booking-open]');if(row){show('bookings');document.querySelector('[data-booking-detail="'+CSS.escape(row.dataset.bookingOpen)+'"]')?.click();return}
  if(e.target.closest('#btBell')){show('bookings');return}
- if(e.target.closest('#btDateButton'))refresh();
+ if(e.target.closest('#btDateButton')||e.target.closest('#btRefresh'))refresh();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sidebar-open'))setMenu(false)});
 $('btGlobalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.currentTarget.value.trim();show('bookings');const input=$('bookingSearch');if(input){input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}))}}});
