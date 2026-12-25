@@ -48,6 +48,7 @@ try{
    if(path==='/api/v1/admin/catalog/products'&&method==='POST'){catalogCreated=true;return json(201,{product:{id:'catalog-new-ci',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}})}
    if((path==='/api/v1/admin/catalog/products/product-ci-1'||path==='/api/v1/admin/catalog/products/catalog-new-ci')&&method==='GET'){const isNew=path.endsWith('catalog-new-ci');return json(200,{product:{id:isNew?'catalog-new-ci':'product-ci-1',name:isNew?'CI Banana Boat':'CI Bedugul Tour',slug:isNew?'ci-banana-boat':'ci-bedugul-tour',status:isNew?'published':'published',product_type:isNew?'activity':'one_day_tour'},rates:[{id:isNew?'rate-new-ci':'rate-ci-1',label:'Harga reguler',status:'active',amount:isNew?'100000.00':'125000.00',cost_amount:isNew?'80000.00':'90000.00',operational_cost_amount:isNew?'5000.00':'0.00',compare_at_amount:isNew?'120000.00':'150000.00',currency:'IDR',rate_unit:'per_person'}],categories:isNew?[{id:'category-watersport',name:'Watersport',slug:'watersport'}]:[]})}
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&method==='POST')return json(201,{id:'rate-new-ci',amount:'100000.00',cost_amount:'80000.00',compare_at_amount:'120000.00',status:'draft'});
+   if(path==='/api/v1/admin/catalog/products/catalog-new-ci/classification'&&method==='PUT')return json(200,{product_id:'catalog-new-ci',commercial_group:req.postDataJSON().commercial_group,changed:true});
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'&&method==='POST')return json(200,{id:'catalog-new-ci',status:'published'});
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
    if(path==='/api/v1/admin/pricing/quote')return json(200,{pricing:{unit_price:'125000.00',quantity:'3.000',subtotal:'375000.00',discount:'37500.00',total:'337500.00',currency:'IDR',promotion_code:'CI10'},tax_note:'Tax not configured'});
@@ -79,6 +80,33 @@ try{
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
   await page.waitForFunction(()=>document.querySelectorAll('#view-command').length===1&&document.querySelector('#btAvailable')?.textContent==='0 / 0');
+  // The production CMS catalogue is the single server-backed product authoring workspace.
+  await openView('catalog');
+  await page.locator('#catalogType').selectOption('experience_ticket');
+  await page.locator('#catalogCategory').selectOption('category-watersport');
+  await page.locator('#catalogName').fill('CI Banana Boat');
+  await page.locator('#catalogSlug').fill('ci-banana-boat');
+  await page.locator('#catalogProductForm [name=rate_label]').fill('Harga usulan per orang');
+  await page.locator('#catalogProductForm [name=summary]').fill('Draft ticket product for CMS smoke test');
+  await page.locator('#catalogProductForm [name=description]').fill('CMS description');
+  await page.locator('#catalogProductForm [name=image_url]').fill('https://example.test/banana-boat.jpg');
+  await page.locator('#catalogProductForm [name=image_alt]').fill('Banana boat activity');
+  await page.locator('#catalogProductForm [name=itinerary]').fill('Titik keberangkatan');
+  await page.locator('#catalogProductForm [name=faqs]').fill('Apa termasuk tiket? | Ya, untuk pengujian draft.');
+  await page.locator('#catalogProductForm [name=seo_title]').fill('CI Banana Boat');
+  await page.locator('#catalogProductForm [name=seo_description]').fill('CMS product smoke test');
+  await page.locator('#catalogProductForm [name=amount]').fill('100000');
+  await page.locator('#catalogProductForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
+  const catalogCreate=requests.find(x=>x.path==='/api/v1/admin/catalog/products'&&x.method==='POST');
+  const catalogClassify=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/classification'&&x.method==='PUT');
+  const catalogRate=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&x.method==='POST');
+  if(!catalogCreate||!catalogClassify||!catalogRate)throw new Error('CMS must persist product, canonical commercial group, and proposed rate through server APIs');
+  const createBody=JSON.parse(catalogCreate.body),classifyBody=JSON.parse(catalogClassify.body),rateBody=JSON.parse(catalogRate.body);
+  if(createBody.product_type!=='activity'||createBody.itinerary_days?.length!==1||createBody.faqs?.length!==1||createBody.content?.image_url!=='https://example.test/banana-boat.jpg')throw new Error('CMS editorial fields were not mapped to the canonical product API');
+  if(classifyBody.commercial_group!=='experience_ticket'||!classifyBody.reason)throw new Error('CMS did not explicitly classify the commercial group');
+  if(rateBody.amount!=='100000'||rateBody.cost_amount!==undefined)throw new Error('CMS proposed price must remain a draft rate without editor access to internal cost');
+  if(requests.some(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'))throw new Error('Content Editor must not publish a product or activate a proposed price');
   await openView('crm');
   await page.locator('#crmNewCustomer').click();
   if(await page.locator('#crmCustomerForm [name=full_name]').count()!==1)throw new Error('CRM customer form must contain exactly one full_name field');
