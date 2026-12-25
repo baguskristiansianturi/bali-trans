@@ -946,3 +946,16 @@ Status verifikasi:
 - Authenticated Admin CMS smoke belum lulus: setelah alur booking/fleet/pricing/catalogue, test timeout saat mencari `.side-link[data-view="finance"]`. Ini perlu ditelusuri sebagai masalah pemuatan/registrasi navigasi Finance; jangan menandai seluruh dashboard atau CRM browser flow sebagai lulus.
 - Verifier Railway deployment `e9fee5ec-76fa-4a18-a511-ebc5ddf68896`: halaman login `/admin/` VERIFIED, asset `/admin/crm-workspace.js` HTTP 200 VERIFIED, `/healthz` HTTP 200 VERIFIED, dan endpoint CRM `/api/v1/admin/customers` tanpa sesi mengembalikan 401 VERIFIED.
 - Batas bukti: verifier asset membuktikan file CRM tersedia dan backend melindungi data; belum membuktikan create/edit CRM melalui browser setelah login.
+
+
+## 25 Desember 2026 — CRM, Finance, dan validasi dashboard tuntas
+
+- Memperbaiki bug navigasi: `admin/finance-workspace.js` memiliki satu tanda kurung berlebih dan karenanya gagal dieksekusi; kini Finance sidebar dan workspace dimuat normal. Menambahkan registrasi sidebar untuk CRM di `admin/crm-workspace.js`.
+- Membersihkan duplikasi CRM lama di `admin/api-admin.js`; form lead mempertahankan metadata perjalanan dan mengirim `passenger_count` sebagai integer/null sesuai kontrak API. Test fixture memakai UUID valid.
+- Authenticated Admin CMS browser smoke PASS: alur navigasi Finance dan CRM, create/edit customer, create/edit lead, perubahan stage, serta workspace operasional dan invoice/payment. Test menggunakan API mock terkontrol untuk browser workflow; bukan transaksi produksi.
+- Deployment Railway `3862a4e9-ce36-4760-b1ad-a2913cd5842a` SUCCESS pada commit `aa382ab03ed494c0cb4f464a9b6950f54a5da5a6`; service `bali-trans-api` online, satu replica running, tanpa warning/critical issue.
+- Verifier produksi: CRM script HTTP 200 (`44e239cf-8adf-48b6-8fe7-a21e9697c963`), API pelanggan tanpa sesi 401 (`ff5724af-1efc-4caa-b2c4-505ed87b1c7c`), halaman login admin tersedia (`71a7d6d3-0822-41c8-a96b-cdfb79f86dd5`), Finance script HTTP 200 (`a109b32c-7557-448a-8283-0c5e0bf9dacf`).
+- Memperbaiki audit global: halaman alias `member-area.html` sudah memiliki meta refresh ke `./member/`, sehingga inline `window.location.replace` yang redundant dihapus. Workflow validasi kini memeriksa sintaks JavaScript di `assets/js` dan seluruh `admin/` agar kesalahan script workspace tertangkap sebelum deploy.
+- Source validation run `51726821910` COMPLETED SUCCESS: JavaScript syntax (termasuk admin scripts), route/content, shared shell/footer 57 halaman, authenticated Admin CMS workspace, Bali Activity responsive, mobile browser smoke, external-link policy, serta HTML/CSS/assets audit semuanya PASS.
+- Owner access: pengguna mengonfirmasi login `owner` berhasil dan password sudah diganti sendiri. `OWNER_PASSWORD_RESET_ONCE` telah dinonaktifkan; jangan reset atau mengubah password tanpa permintaan eksplisit.
+- Batas yang tetap terbuka: CRM lifecycle penuh (consent, follow-up tasks, conversation timeline, dedupe/merge, customer 360), granular RBAC dan pengelolaan Staff oleh Owner, payment gateway, immutable finance ledger, reconciliation, supplier/dispatch, media upload, wishlist/cart/checkout, dan itinerary member. Basic Finance workspace hanya mendukung dokumen dan pencatatan pembayaran manual terverifikasi; jangan menganggapnya sebagai accounting ledger atau payment gateway.
