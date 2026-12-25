@@ -290,3 +290,13 @@ Payment method policy for initial release:
 - /api/v1/payment-methods (public catalogue exposes enabled/disabled state and user-safe label only)
 All member-owned reads and writes must be scoped to the authenticated customer ID on the server. UUID guessing must never grant access to another member's data.
 
+
+
+### 14.1 Implemented slice — member wishlist & Holiday Planner (25 Dec 2026)
+The first persistent slice is now in the codebase:
+- Migration 016 adds customer wishlist, cart, itinerary, and itinerary item tables.
+- Authenticated member APIs provide wishlist read/add/delete, itinerary list/create, and itinerary item read/add/delete.
+- Ownership is scoped to the authenticated customer account ID; item APIs first verify itinerary ownership.
+- Member UI exposes account navigation, wishlist, and Holiday Planner creation/listing with arrival/departure anchors, place, party size, budget, timezone, and daily agenda display.
+- CSRF token is exposed to the authenticated browser client through a response header.
+Still not implemented: cart operations/checkout, customer booking endpoints and booking status, customer invoices, eligible review CRUD, edit/reorder planner items, conflict/route feasibility warnings, itinerary budget aggregation, and adding items directly from public catalog pages. Migration/API/UI require CI and live database verification before production completion.
