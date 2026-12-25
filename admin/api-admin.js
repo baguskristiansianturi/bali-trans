@@ -189,7 +189,7 @@ const loadCatalogProducts=async()=>{
  $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Kelompok bisnis</th><th>Harga usulan</th><th>Status</th></tr></thead><tbody>'+rows.map((x,i)=>{const detail=details[i],rate=(detail?.rates||[]).find(r=>r.status==='draft')||(detail?.rates||[])[0],currency=rate?.currency||'IDR';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+escapeHTML(x.commercial_group||x.product_type)+'</td><td>'+(rate?formatCatalogMoney(rate.amount,currency)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='draft'?'Menunggu persetujuan':'Rate aktif')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Belum ada produk katalog. Tambahkan produk pertama dari formulir di atas.</div>';
 };
 const loadCatalog=async()=>{try{await Promise.all([loadCatalogCategories(),loadCatalogFleetModels(),loadCatalogProducts()])}catch(e){$('catalogProductList').innerHTML='<div class="empty">'+escapeHTML(e.message)+'</div>'}};
-catalogNav.addEventListener('click',loadCatalog);
+document.addEventListener('click',event=>{if(event.target.closest('.side-link[data-view="catalog"]'))loadCatalog()});
 $('catalogType').dispatchEvent(new Event('change'));
 $('catalogReload').addEventListener('click',()=>loadCatalog().then(()=>notify('Katalog diperbarui.')));
 $('catalogType').addEventListener('change',e=>{const group=e.target.value;$('catalogCategory').disabled=group!=='experience_ticket';$('catalogFleetModelWrap').classList.toggle('hidden',!['rental_with_driver','rental_self_drive'].includes(group))});
