@@ -22,13 +22,13 @@ try{
    if(path==='/api/v1/admin/logout')return route.fulfill({status:204,body:''});
    if(path==='/api/v1/admin/packages')return json(200,[]);
    if(path==='/api/v1/admin/customers'&&method==='GET')return json(200,{items:customers,total:customers.length,limit:100,offset:0});
-   if(path==='/api/v1/admin/customers'&&method==='POST'){const b=req.postDataJSON(),item={id:'customer-ci-1',...b,status:'active',member_account_status:'not_registered',member_last_login_at:'',created_at:new Date().toISOString(),updated_at:new Date().toISOString()};customers=[item];return json(201,item)}
-   if(path==='/api/v1/admin/customers/customer-ci-1'&&method==='GET')return json(200,customers[0]);
-   if(path==='/api/v1/admin/customers/customer-ci-1'&&method==='PUT'){customers[0]={...customers[0],...req.postDataJSON(),updated_at:new Date().toISOString()};return json(200,customers[0])}
+   if(path==='/api/v1/admin/customers'&&method==='POST'){const b=req.postDataJSON(),item={id:'11111111-1111-4111-8111-111111111111',...b,status:'active',member_account_status:'not_registered',member_last_login_at:'',created_at:new Date().toISOString(),updated_at:new Date().toISOString()};customers=[item];return json(201,item)}
+   if(path==='/api/v1/admin/customers/11111111-1111-4111-8111-111111111111'&&method==='GET')return json(200,customers[0]);
+   if(path==='/api/v1/admin/customers/11111111-1111-4111-8111-111111111111'&&method==='PUT'){customers[0]={...customers[0],...req.postDataJSON(),updated_at:new Date().toISOString()};return json(200,customers[0])}
    if(path==='/api/v1/admin/leads'&&method==='GET')return json(200,{items:leads,total:leads.length,limit:100,offset:0});
-   if(path==='/api/v1/admin/leads'&&method==='POST'){const b=req.postDataJSON(),item={id:'lead-ci-1',...b,created_at:new Date().toISOString(),updated_at:new Date().toISOString()};leads=[item];return json(201,item)}
-   if(path==='/api/v1/admin/leads/lead-ci-1'&&method==='GET')return json(200,leads[0]);
-   if(path==='/api/v1/admin/leads/lead-ci-1'&&method==='PUT'){leads[0]={...leads[0],...req.postDataJSON(),updated_at:new Date().toISOString()};return json(200,leads[0])}
+   if(path==='/api/v1/admin/leads'&&method==='POST'){const b=req.postDataJSON(),item={id:'22222222-2222-4222-8222-222222222222',...b,created_at:new Date().toISOString(),updated_at:new Date().toISOString()};leads=[item];return json(201,item)}
+   if(path==='/api/v1/admin/leads/22222222-2222-4222-8222-222222222222'&&method==='GET')return json(200,leads[0]);
+   if(path==='/api/v1/admin/leads/22222222-2222-4222-8222-222222222222'&&method==='PUT'){leads[0]={...leads[0],...req.postDataJSON(),updated_at:new Date().toISOString()};return json(200,leads[0])}
    if(path==='/api/v1/admin/bookings'&&method==='GET')return json(200,{items:bookings,total:bookings.length,limit:100,offset:0});
    if(path==='/api/v1/admin/bookings'&&method==='POST'){const body=req.postDataJSON();createdBooking={id:'booking-ci-1',booking_code:'BT-CI-001',status:'inquiry',customer_name:body.customer_name,total_amount:'375000.00',currency:'IDR',source_channel:body.source_channel,created_at:new Date().toISOString()};bookings=[createdBooking];return json(201,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]})}
    if(path==='/api/v1/admin/bookings/booking-ci-1'&&method==='GET')return json(200,{booking:createdBooking,items:[{id:'item-ci-1',product_id:'product-ci-1',product_name:'CI Bedugul Tour',product_type:'car_rental',rate_label:'Per vehicle',line_total:'375000.00',currency:'IDR',starts_at:'2027-01-05T08:00:00Z',ends_at:'2027-01-05T16:00:00Z',passenger_count:3}],status_history:[{id:1,new_status:createdBooking.status,created_at:new Date().toISOString()}],allocations:allocated?[{id:'allocation-ci-1',booking_item_id:'item-ci-1',fleet_unit_id:'unit-ci-1',unit_code:'CI-UNIT-001',license_plate:'',status:allocationStatus,hold_expires_at:allocationStatus==='held'?new Date(Date.now()+1800000).toISOString():''}]:[]});
@@ -75,7 +75,7 @@ try{
   await page.locator('#crmCustomerForm [name=phone]').fill('+628123450001');
   await page.locator('#crmCustomerForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer'));
-  await page.locator('[data-crm-edit-customer="customer-ci-1"]').click();
+  await page.locator('[data-crm-edit-customer="11111111-1111-4111-8111-111111111111"]').click();
   await page.locator('#crmCustomerForm [name=full_name]').fill('CI CRM Customer Updated');
   await page.locator('#crmCustomerForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer Updated'));
@@ -83,14 +83,14 @@ try{
   if(await page.locator('#crmLeadForm [name=subject]').count()!==1)throw new Error('CRM lead form must contain exactly one subject field');
   await page.locator('#crmLeadForm [name=subject]').fill('CI family tour enquiry');
   await page.locator('#crmLeadForm [name=source_channel]').selectOption('whatsapp');
-  await page.locator('#crmLeadForm [name=customer_id]').selectOption('customer-ci-1');
+  await page.locator('#crmLeadForm [name=customer_id]').selectOption('11111111-1111-4111-8111-111111111111');
   await page.locator('#crmLeadForm [name=requested_service]').fill('Private tour Bali');
   await page.locator('#crmLeadForm [name=estimated_value]').fill('2500000');
   await page.locator('#crmLeadForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry'));
-  await page.locator('[data-crm-lead-stage="lead-ci-1"]').selectOption('contacted');
-  await page.waitForFunction(()=>document.querySelector('[data-crm-lead-stage="lead-ci-1"]')?.value==='contacted');
-  await page.locator('[data-crm-edit-lead="lead-ci-1"]').click();
+  await page.locator('[data-crm-lead-stage="22222222-2222-4222-8222-222222222222"]').selectOption('contacted');
+  await page.waitForFunction(()=>document.querySelector('[data-crm-lead-stage="22222222-2222-4222-8222-222222222222"]')?.value==='contacted');
+  await page.locator('[data-crm-edit-lead="22222222-2222-4222-8222-222222222222"]').click();
   await page.locator('#crmLeadForm [name=subject]').fill('CI family tour enquiry updated');
   await page.locator('#crmLeadForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry updated'));
