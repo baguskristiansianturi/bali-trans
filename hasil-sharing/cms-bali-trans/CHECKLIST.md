@@ -773,3 +773,5 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Grafik pendapatan menggunakan pembayaran berhasil berdenominasi IDR, bukan total booking yang belum tentu dibayar.
 - [x] Tambahkan PostgreSQL integration test yang membuktikan unit aktif tampil tersedia lalu langsung menjadi tidak tersedia saat diblokir.
 - [~] Verifikasi akhir tampilan dengan sesi Owner pada perangkat HP setelah deployment backend terbaru; akun Owner tidak diubah.
+- [x] Deploy Railway produksi pada commit `7dde4371`; `/readyz` HTTP 200, dashboard JS/CSS HTTP 200, legacy view ID terverifikasi, dan endpoint summary terdaftar serta mengembalikan 401 tanpa sesi.
+- [x] Backend CI run `51761687563` PASS dan source/browser/mobile CI run `51761687560` PASS; GitHub Pages deploy run `51761687530` SUCCESS.
