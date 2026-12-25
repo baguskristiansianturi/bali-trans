@@ -103,7 +103,7 @@ func (a *app) unpublishCMSArticle(w http.ResponseWriter,r *http.Request){
 }
 
 func (a *app) publicCMSArticles(w http.ResponseWriter,r *http.Request){
-	rows,err:=a.db.Query(r.Context(),`SELECT p.slug,p.title,p.excerpt,p.body::text,COALESCE(c.name,'Destinasi'),p.published_at,COALESCE(p.meta_title,''),COALESCE(p.meta_description,'') FROM blog_posts p LEFT JOIN blog_post_categories pc ON pc.blog_post_id=p.id AND pc.is_primary LEFT JOIN blog_categories c ON c.id=pc.category_id WHERE p.status='published' AND p.published_at<=NOW() ORDER BY p.published_at DESC LIMIT 100`)
+	rows,err:=a.db.Query(r.Context(),`SELECT p.slug,p.title,p.excerpt,p.body::text,COALESCE(c.name,'Destinasi'),p.published_at::text,COALESCE(p.meta_title,''),COALESCE(p.meta_description,'') FROM blog_posts p LEFT JOIN blog_post_categories pc ON pc.blog_post_id=p.id AND pc.is_primary LEFT JOIN blog_categories c ON c.id=pc.category_id WHERE p.status='published' AND p.published_at<=NOW() ORDER BY p.published_at DESC LIMIT 100`)
 	if err!=nil{writeError(w,500,"gagal membaca artikel publik");return};defer rows.Close()
 	items:=make([]map[string]any,0)
 	for rows.Next(){var slug,title,excerpt,body,category,seoTitle,seoDescription string;var published string
