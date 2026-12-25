@@ -82,7 +82,9 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('#view-command').length===1&&document.querySelector('#btAvailable')?.textContent==='0 / 0');
   // The production CMS catalogue is the single server-backed product authoring workspace.
   await openView('catalog');
+  await page.waitForFunction(()=>{const count=document.querySelector('[data-group-count="experience_ticket"]');return count&&count.textContent.trim()!=='Memuat…'});
   await page.locator('[data-catalog-group="experience_ticket"]').click();
+  await page.locator('#catalogListPanel').waitFor({state:'visible'});
   await page.locator('#catalogNewProduct').click();
   await page.locator('#catalogProductForm').waitFor({state:'visible'});
   await page.locator('#catalogType').selectOption('experience_ticket');
