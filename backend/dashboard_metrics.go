@@ -3,12 +3,21 @@ package main
 import (
 	"net/http"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 // adminDashboardSummary is the authoritative Command Center snapshot.
 // Fleet availability is calculated from physical units, live allocations and
 // active blocks in the same database that powers Booking Desk.
 func (a *app) adminDashboardSummary(w http.ResponseWriter, r *http.Request) {
+	tx, err := a.db.BeginTx(r.Context(), pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal membuka snapshot dashboard")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
 	var out struct {
 		BusinessDate string `json:"business_date"`
 		GeneratedAt string `json:"generated_at"`
@@ -41,7 +50,7 @@ func (a *app) adminDashboardSummary(w http.ResponseWriter, r *http.Request) {
 		Currency string `json:"currency"`
 	}
 
-	err := a.db.QueryRow(r.Context(), `
+	err = tx.QueryRow(r.Context(), `
 SELECT
   (NOW() AT TIME ZONE 'Asia/Makassar')::date::text,
   (SELECT COUNT(*) FROM customers WHERE status='active'),
@@ -91,7 +100,7 @@ SELECT
 	}
 
 	out.FleetByModel = []map[string]any{}
-	rows, err := a.db.Query(r.Context(), `
+	rows, err := tx.Query(r.Context(), `
 SELECT m.id::text, COALESCE(c.name,'Tanpa kategori'), m.make, m.model, m.status,
        m.passenger_capacity, COUNT(u.id)::int,
        COUNT(u.id) FILTER (WHERE u.operational_status='active')::int,
@@ -133,13 +142,14 @@ ORDER BY COALESCE(c.name,''),m.make,m.model
 			"partner_need_confirmation_now": partnerNeedConfirmation, "on_demand_need_confirmation_now": onDemandNeedConfirmation,
 		})
 	}
+	rows.Close()
 	if rows.Err() != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membaca ringkasan inventaris armada")
 		return
 	}
 
 	out.SalesSeries = []map[string]any{}
-	salesRows, err := a.db.Query(r.Context(), `
+	salesRows, err := tx.Query(r.Context(), `
 WITH days AS (
   SELECT generate_series((NOW() AT TIME ZONE 'Asia/Makassar')::date - 6,
                          (NOW() AT TIME ZONE 'Asia/Makassar')::date,
@@ -165,6 +175,7 @@ FROM days d ORDER BY d.day
 		}
 		out.SalesSeries = append(out.SalesSeries, map[string]any{"date": day, "bookings": bookingCount, "paid_revenue": paidRevenue})
 	}
+	salesRows.Close()
 	if salesRows.Err() != nil {
 		writeError(w, http.StatusInternalServerError, "gagal membaca grafik penjualan dashboard")
 		return
@@ -173,5 +184,9 @@ FROM days d ORDER BY d.day
 	loc := mustLocation("Asia/Makassar")
 	out.BusinessDate = time.Now().In(loc).Format("2006-01-02")
 	out.GeneratedAt = time.Now().UTC().Format(time.RFC3339)
+	if err := tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan snapshot dashboard")
+		return
+	}
 	writeJSON(w, http.StatusOK, out)
 }
