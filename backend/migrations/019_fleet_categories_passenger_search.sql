@@ -42,3 +42,22 @@ WHERE NOT EXISTS (
  SELECT 1 FROM fleet_vehicle_models m
  WHERE lower(m.make)=lower(seed.make) AND lower(m.model)=lower(seed.model)
 );
+
+-- Attach category to pre-existing matching master records without changing their
+-- verified capacity, status, physical units, or operational metadata.
+UPDATE fleet_vehicle_models m
+SET category_id=c.id, updated_at=NOW()
+FROM fleet_vehicle_categories c
+WHERE lower(m.make)=lower(CASE c.slug
+  WHEN 'reguler' THEN 'Toyota' WHEN 'premium' THEN 'Mitsubishi' ELSE '' END)
+  AND (
+    (c.slug='reguler' AND lower(m.model) IN ('avanza','rush'))
+    OR (c.slug='premium' AND lower(m.model)='xpander')
+  )
+  AND m.category_id IS NULL;
+
+UPDATE fleet_vehicle_models m
+SET category_id=c.id, updated_at=NOW()
+FROM fleet_vehicle_categories c
+WHERE c.slug='premium' AND lower(m.make)='toyota'
+  AND lower(m.model)='innova reborn' AND m.category_id IS NULL;
