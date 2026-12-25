@@ -672,3 +672,14 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Live member cart/bookings/invoices/reviews tanpa sesi = 401; admin review queue tanpa sesi = 401.
 - [x] Member login form dan perpindahan tab ke form pendaftaran diverifikasi lewat browser; asset admin/reviews-workspace.js = 200.
 - [ ] Browser end-to-end sesudah login belum dijalankan. Bagian member yang memerlukan sesi memang tersembunyi pada layar publik; tidak membuat akun pelanggan palsu hanya untuk melewati pemeriksaan ini.
+
+
+## B5 — Penyempurnaan Member Area (25 Desember 2026)
+- [x] Form Wishlist dapat menyimpan produk published dari katalog server.
+- [x] Item Wishlist saat disiapkan ke itinerary membawa item_type dan item_ref, bukan hanya judul tampilan.
+- [x] Form agenda itinerary menyimpan referensi produk asal, tanggal/waktu, lokasi, durasi, dan estimasi biaya.
+- [x] Invoice member memiliki tampilan detail dengan bill-to snapshot, baris invoice, total, saldo, dan catatan pembayaran.
+- [x] Riwayat booking member menampilkan status booking dan status pembayaran secara terpisah.
+- [x] Integration test tambahan menguji Wishlist lintas akun dan penyimpanan item_ref pada agenda itinerary.
+- [ ] Hubungkan tombol simpan Wishlist langsung dari hasil pencarian dan kartu produk publik; saat ini form tersedia di Member Area.
+- [ ] Checkout multi-item dari cart dan pilihan jadwal/rate untuk setiap item.
