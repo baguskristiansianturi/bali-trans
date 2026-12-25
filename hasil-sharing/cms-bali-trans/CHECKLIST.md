@@ -809,5 +809,5 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Sinkronkan kontrak OpenAPI dan uji integrasi klasifikasi serta larangan publish produk yang belum diklasifikasikan.
 - [x] Tambahkan migration 021 dan API `PUT /api/v1/admin/catalog/products/{id}/chauffeur-terms` untuk ketentuan operasional rental dengan sopir; detail katalog ikut menampilkan ketentuan.
 - [x] Wajibkan ketentuan rental dengan sopir sebelum produk dapat dipublikasikan.
-- [~] Jalankan dan verifikasi CI untuk migration 021, validasi API, publish guard, OpenAPI, Go race tests dan Docker build.
+- [x] CI run `51774758982` pada commit `93d470fbac64ff222d13e4f35b37b210f61b726a` PASS: OpenAPI YAML, PostgreSQL integration (termasuk terms + publish lifecycle), Go race tests, vet, build dan Docker image.
 - [ ] Lanjutkan typed configuration untuk aturan self-drive, tiket (entitlement/slot/allotment/issuance/redemption), dan komponen tur.
