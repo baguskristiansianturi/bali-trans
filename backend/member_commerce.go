@@ -88,6 +88,7 @@ func (a *app) memberBookingDetail(w http.ResponseWriter,r *http.Request) {
 }
 
 func (a *app) memberInvoices(w http.ResponseWriter,r *http.Request) {
+ w.Header().Set("Cache-Control","private, no-store")
  customerID,err:=a.memberCustomerID(r);if err!=nil{writeError(w,401,"akun member tidak ditemukan");return}
  if r.Method==http.MethodGet&&r.PathValue("id")=="" {
   rows,err:=a.db.Query(r.Context(),`SELECT id::text,invoice_number,document_type,status,currency::text,total_amount::text,amount_paid::text,COALESCE(issue_date::text,''),COALESCE(due_date::text,''),created_at::text FROM invoices WHERE customer_id=$1 AND status<>'draft' ORDER BY created_at DESC,id DESC LIMIT 50`,customerID)
