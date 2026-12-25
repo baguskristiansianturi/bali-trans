@@ -20,16 +20,12 @@ const api=async(path,options={})=>{
 };
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=message=>{const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)};
-const gate=document.createElement('section');
-gate.id='apiAuthGate';gate.className='api-auth-gate';
-gate.innerHTML='<form id="apiLoginForm" class="api-login-card"><div class="api-login-mark">BT</div><p class="eyebrow">BALI TRANS · ADMIN</p><h1>Masuk ke CMS</h1><p class="muted">Gunakan akun admin untuk mengelola data yang tersimpan di server.</p><label>Username<input id="apiUsername" name="username" autocomplete="username" required></label><label>Password<input id="apiPassword" name="password" type="password" autocomplete="current-password" required></label><p id="apiLoginError" class="api-login-error" role="alert"></p><button class="button button-primary" type="submit">Masuk</button></form>';
-document.body.prepend(gate);
+const gate=$('apiAuthGate');
 const loginButton=gate.querySelector('button[type="submit"]');
-const loginStatus=document.createElement('p');loginStatus.id='apiLoginStatus';loginStatus.className='api-login-status';loginStatus.setAttribute('role','status');loginStatus.textContent='Memeriksa sesi masuk…';gate.querySelector('.api-login-card').insertBefore(loginStatus,loginButton);
-if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';loginButton.setAttribute('aria-describedby','apiLoginStatus');}
+const loginStatus=$('apiLoginStatus');
 document.body.classList.add('api-locked');
-const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false;document.documentElement.classList.remove('admin-booting')};
-const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true;document.documentElement.classList.remove('admin-booting')};
+const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false;};
+const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true;};
 const loginForm=gate.querySelector('#apiLoginForm');
 const usernameField=gate.querySelector('#apiUsername'),passwordField=gate.querySelector('#apiPassword'),loginError=gate.querySelector('#apiLoginError');
 let loginSubmitting=false;
