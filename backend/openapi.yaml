@@ -459,6 +459,17 @@ paths:
       responses:
         '200': { description: Invoice detail, lines and payments }
         '404': { description: Invoice not found }
+  /api/v1/admin/invoices/{id}/pdf:
+    get:
+      tags: [Admin Documents]
+      summary: Download an issued invoice PDF
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Private PDF document, content: { application/pdf: { schema: { type: string, format: binary } } } }
+        '404': { description: Invoice not found }
+        '409': { description: Draft invoices cannot be downloaded as official documents }
   /api/v1/admin/bookings/{id}/invoices:
     post:
       tags: [Admin Documents]
