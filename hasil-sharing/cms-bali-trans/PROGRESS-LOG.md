@@ -1087,3 +1087,12 @@ Status verifikasi:
 - PostgreSQL integration test ditambah untuk update rencana dan memastikan akun lain tidak dapat mengubah rencana tersebut.
 - Commits implementasi: 7e97fa68cfd908ae5896c91472ec623600615c84 (handler), 08a47685e48429e381f2995a8c486b9897cd9c0a (route), 452c3e91b1747dfee41a2a4e6d44902cab343e10 (Member UI), e44170f5dd850dd2e7dd87070e6da93010ab1162 (integration test), ccc3bb98e96940026171a0da35c100a8f92dc794 (checklist).
 - CI Go run 51745585807 dan source validation 51745585714 masih berjalan saat catatan ini dibuat; deploy Pages 51745619344 queued. Belum ada klaim deployment production untuk perubahan ini.
+
+
+## 26 Desember 2026 — Redesign dashboard Member Area
+- Mengganti deretan section panjang menjadi satu workspace dengan menu per fitur: Ringkasan, Wishlist, Keranjang, Pemesanan, Ulasan, Invoice, Itinerary, dan Profil. Panel lain disembunyikan saat satu fitur aktif; tombol menu juga tersedia pada kartu ringkasan.
+- Memperbaiki layout desktop menjadi dashboard lebar, ringkasan akun di bagian atas, navigasi terpisah, dan area kerja fokus. Pada HP, navigasi menjadi strip horizontal yang dapat digeser dan kartu ringkasan tersusun dua kolom.
+- Form login/daftar tetap memiliki intro dan kartu terpusat; intro disembunyikan setelah sesi member terautentikasi.
+- Files changed: `member/index.html`, `member/member.js`, `member/member.css`.
+- Commits: `b35bff550c57cac280323d3ad117c219f08c16ae`, `597d72f81b8dbf02b5ce701420bc4a770fa8a466`, `6ab0c7bc70adcf38ecced8830e749170a2d1131d`, `89a5b77a92d2fd813e31f5ebe7f8d4f4314cb8bc`, `bb1e71de9ac2c99978993dc437b70cb1bd1708f0`.
+- Verifikasi: source inspection; automated workflow, deployment, and live browser verification pending. Belum mengklaim tampilan live sudah berubah.
