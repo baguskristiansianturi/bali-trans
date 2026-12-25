@@ -88,7 +88,7 @@ For every module, complete these artifacts before frontend implementation:
 9. readiness, metrics, logs and backup/restore implications;
 10. acceptance criteria for later mobile and desktop frontend integration.
 
-Frontend work starts only after the backend contract and persistence tests for that vertical slice are stable. The frontend then consumes the API; it must not duplicate authoritative pricing, inventory or workflow rules.
+A client UI for a vertical slice may be built in parallel once its API contract and core persistence rules are stable; acceptance requires the backend tests and the real task-oriented workspace to pass together. Do not wait for every backend domain before building the internal staff workflow. The public website is a separate later channel and must consume the same API; no client may duplicate authoritative pricing, inventory or workflow rules.
 
 ## 6. API conventions
 
@@ -321,17 +321,16 @@ Current API paths are documented in backend/openapi.yaml. The code additions do 
 
 The detailed commercial classification is maintained in `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md`. That document is the source of truth for what BDM sells; this master remains the source of truth for system architecture and domain boundaries.
 
-The six top-level sellable categories are:
+The five top-level sellable groups are:
 1. Chauffeur-driven car rental.
-2. Self-drive car rental.
+2. Self-drive vehicle rental (cars and motorcycles, with distinct typed policies where required).
 3. Day tour packages.
 4. Multi-day tour packages.
-5. Tickets.
-6. Activities.
+5. Tickets for activities and experiences.
 
-Do not elevate vehicle models, trip durations, destinations, blog content, or editorial categories into top-level sellable categories. Vehicle models are variants/assets; duration is a package configuration; destinations and editorial content are references/supporting content.
+Activities/experiences are what a ticket entitles a customer to access or participate in; they are not a sixth top-level sellable category. Do not elevate vehicle models, trip durations, destinations, blog content, or editorial categories into top-level sellable categories. Vehicle models are variants/assets; duration is a package configuration; destinations and editorial content are references/supporting content.
 
-The catalogue uses a shared product identity with typed configuration. Pricing, availability, fulfillment and booking snapshots must remain category-aware: time-range vehicle allocation; ticket stock/allotment, validity and issuance; activity session capacity, operator and safety requirements; day-tour schedule/resources; multi-day linked services across dates. A ticket included inside a tour/activity must be represented as a linked component so revenue, supplier cost, inventory and fulfillment are not double-counted.
+The catalogue uses a shared product identity with typed configuration. Pricing, availability, fulfillment and booking snapshots remain category-aware: time-range vehicle allocation; ticket stock/allotment, validity and issuance; ticket session capacity, operator and safety requirements; day-tour schedule/resources; multi-day linked services across dates. A ticket included inside a tour must be represented as a linked component so revenue, supplier cost, inventory and fulfillment are not double-counted.
 
 Do not assume actual ticket/activity SKUs, suppliers, rates, allotments, capacity, API integrations or redemption workflows. Owner validation is required before publishing or marking an offer sellable. Implement one category vertical slice at a time after auditing existing catalogue/pricing/availability/booking APIs against the business model. This business-model document records intended scope; it does not claim those backend capabilities are implemented.
 
@@ -348,3 +347,52 @@ Do not perform a destructive enum rename or silently remap existing Bedugul/lega
 The authoritative commercial model is five groups: chauffeur-driven car rental, self-drive car rental, day tour packages, multi-day tour packages, and **tickets for activities/experiences**. Activities and experiences describe what the ticket entitles the customer to access or participate in; they are not a separate top-level sellable category. Editorial and merchandising content (experience landing pages, stories, photos/videos, FAQs, articles, categories and campaigns) explains and sells the product but is not itself a SKU, service or inventory item. Destinations are references/content, not products.
 
 See `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` for detailed business rules. Legacy `activity` product records must be individually classified as ticketed experiences, merchandising content or operational references before any migration. Never auto-convert or delete existing records.
+
+
+## 12. BDM operating model — separate workspaces, shared business records
+
+The detailed team operating model and acceptance scenarios are maintained in `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`. Its core architectural decision is that BDM must be able to sell and fulfil services before the public website exists.
+
+- Content Editor authors product facts, terms, itinerary, media and editorial content; it may enter a provisional price for preview, but that value is not an approved rate.
+- Admin/Commercial owns official catalogue rates, promotions, discounts, validity and commercial approval. Price authority is separate from product authorship.
+- Creative/Frontend controls presentation and public placement, not authoritative prices, availability or booking rules.
+- CS/Sales captures enquiries, prepares approved quotes, converts accepted offers into bookings, and follows customer/payment status. It sees concise business information, not CMS technical fields.
+- Operations manages schedules, supplier confirmations, manifests, assignments and fulfilment.
+- Owner/Command Center monitors commercial and operational performance and exceptions.
+
+All workspaces use one canonical product identity and shared domain services. They are task-oriented views, not separate catalogues or databases. Backend authorization must enforce mutation boundaries; hiding controls in a UI is not security.
+
+## 13. Channel-independent commerce — public frontend is optional
+
+The internal system must support walk-in, phone, WhatsApp, Facebook/Instagram referral, agent/partner referral and staff-assisted sales through one CRM → quote → booking → documents → payment → operations lifecycle. A channel is an attribution/intake source, not a separate order system.
+
+The staff-assisted sales journey must work without the public website:
+1. capture enquiry and source channel;
+2. resolve/create customer;
+3. select an approved catalogue offer;
+4. calculate an authoritative server-side quote;
+5. validate availability, service conditions and supplier confirmation;
+6. issue and follow up a quote;
+7. convert customer acceptance into a booking with immutable product/price/terms snapshots;
+8. issue invoice and record/verify payment;
+9. schedule and fulfil the service;
+10. reconcile and report sales by channel.
+
+A quote, booking, payment, supplier confirmation and service completion are separate business states. Inquiry must not silently consume inventory. Staff-assisted booking authentication/policy must be distinct from member/public entry while reusing the same domain services and ledger.
+
+The current booking API already stores a source channel, and selected pricing, booking, invoice and manual payment primitives exist. This is not proof of a complete assisted-sale workflow: quote lifecycle, multi-line conversion, channel-specific intake, staff permissions, full manual-payment evidence/verification, dispatch and end-to-end acceptance remain backlog until tested.
+
+## 14. Product, price, content and presentation lifecycle separation
+
+Do not overload one product status or publish flag. Maintain separate concepts for:
+- product authoring/review state;
+- provisional editor price;
+- admin-approved, effective-dated commercial rates and promotions;
+- editorial content publication;
+- channel visibility (internal, selected channels, public website);
+- operational availability by date, slot, capacity or supplier;
+- booking and payment lifecycle.
+
+A product may be available for internal assisted sale before public website promotion. A public editorial page may exist while price approval is pending, but it must collect an enquiry rather than display an invented official price or accept a confirmed priced sale. Creative preview may show a clearly labelled provisional price; public APIs and CS quotes must use approved rates only.
+
+The first complete acceptance gate is an internal assisted sale with no public frontend. Only after this passes should the public website be treated as an additional channel client. See the operating-model document for the Facebook enquiry scenario and detailed test criteria.
