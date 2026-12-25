@@ -1227,3 +1227,16 @@ Status verifikasi:
 - Railway verifiers PASS pada deployment tersebut: `/readyz` 200; `/admin/dashboard-workspace.js` 200; `/admin/api-admin.js` 200; `/admin/dashboard-workspace.css` 200; `/api/v1/admin/dashboard/summary` 401 tanpa sesi admin (route terdaftar dan terlindungi).
 - Final implementation: satu snapshot read-only Repeatable Read; model berstatus archived tidak dihitung sebagai armada tersedia; partner dan on-demand dipisah sebagai perlu konfirmasi; update segera dari semua workspace admin, polling 15 detik, refresh saat tab aktif kembali; status sinkron terlihat di mobile; fallback tanpa `AbortSignal.timeout` untuk browser Android lama.
 - Belum dilakukan login Owner pada perangkat pengguna. Tidak ada kredensial Owner yang diubah dan tidak ada unit/booking contoh yang ditulis ke database produksi. Sisa acceptance visual dilakukan melalui akun Owner yang sudah ada.
+
+## 25 Desember 2026 — invoice Owner ↔ Member Area
+
+- Melanjutkan fondasi invoice yang sudah ada; tidak membuat booking/pembayaran fiktif dan tidak mengubah akun Owner atau data bisnis produksi.
+- Menambahkan endpoint PDF invoice Admin di belakang middleware Owner: `GET /api/v1/admin/invoices/{id}/pdf`. Draft ditolak; dokumen hanya dapat diunduh setelah diterbitkan.
+- Menambahkan tombol unduh PDF pada Finance workspace Owner.
+- Mengubah Member Area `member/member.js` agar invoice list/detail hanya mengambil data API server (bukan localStorage), menampilkan total/dibayar/sisa/status, dan mengunduh PDF dari endpoint privat.
+- Menambahkan sinkronisasi polling 10 detik saat Member Area aktif/visible; detail invoice yang sedang dibuka ikut diperbarui dari backend.
+- PDF invoice diperbarui menjadi layout A4 bermerek navy, hierarki tipografi, pembungkusan teks dan page break otomatis menggunakan renderer Go internal (tanpa provider eksternal).
+- Menambahkan integration assertions: PDF draft harus ditolak, PDF issued harus berstatus 200 dan memiliki identitas invoice.
+- Commit implementasi berurutan: `07539ed1` (Member API UI), `6261fa17` (Admin PDF handler), `5951fb63` (route Owner), `5ffc2a78` (tombol Finance), `9cac10d7` + `8a3804aa` (PDF layout), `b0abda00` (integration test).
+- CI/deploy dipicu oleh push; hasil akhir masih menunggu pemeriksaan. Belum ada klaim deploy/live atau browser acceptance sampai workflow dan endpoint diverifikasi.
+- Tidak ada integrasi WhatsApp, email, SMTP, OTP eksternal, QR/e-voucher, atau payment gateway pada tahap ini.
