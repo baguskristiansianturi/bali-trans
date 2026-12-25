@@ -447,7 +447,14 @@ paths:
               required: [name, slug]
               properties:
                 name: { type: string, maxLength: 80 }
-                slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*    get:
+                slug:
+                  type: string
+                  pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      responses:
+        '201': { description: Fleet category created and audited }
+        '409': { description: Duplicate category name or slug }
+  /api/v1/admin/fleet/units:
+    get:
       tags: [Admin Fleet]
       summary: List physical fleet units and private registration plate values
       security: [{ sessionCookie: [] }]
