@@ -147,6 +147,7 @@ func run() error {
 	mux.Handle("GET /api/v1/member/bookings/{id}", a.requireMember(http.HandlerFunc(a.memberBookingDetail)))
 	mux.Handle("GET /api/v1/member/invoices", a.requireMember(http.HandlerFunc(a.memberInvoices)))
 	mux.Handle("GET /api/v1/member/invoices/{id}", a.requireMember(http.HandlerFunc(a.memberInvoices)))
+	mux.Handle("GET /api/v1/member/invoices/{id}/pdf", a.requireMember(http.HandlerFunc(a.memberInvoicePDF)))
 	mux.Handle("GET /api/v1/member/reviews", a.requireMember(http.HandlerFunc(a.memberReviews)))
 	mux.Handle("POST /api/v1/member/reviews", a.requireMember(http.HandlerFunc(a.memberReviews)))
 	mux.Handle("PUT /api/v1/member/reviews/{id}", a.requireMember(http.HandlerFunc(a.memberReviewUpdate)))
