@@ -53,7 +53,7 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 
 ### B5 — Customer portal, booking journey & BDM Holiday Planner
 - [~] Member registration/login/logout, session security, profile read/update are implemented separately from Owner auth; email/phone verification, password recovery and consent capture remain open.
-- [~] Responsive Member Area and navigation for Wishlist, Cart, Bookings/status, Reviews, Invoices, Holiday Planner and Profile are present; complete authenticated browser E2E and physical-device review remain open.
+- [x] Member Area dirombak menjadi dashboard terpisah: Ringkasan, Wishlist, Keranjang, Pemesanan, Ulasan, Invoice, Itinerary, dan Profil; hanya satu panel aktif ditampilkan, dengan navigasi horizontal mobile dan layout desktop. Source committed; deploy + browser QA live masih menunggu.
 - [~] Server-backed Wishlist save/list/remove and add-to-itinerary references are implemented; current save form uses published product catalogue. Direct save buttons from public search/activity/destination cards and server-side validation for every item type remain open.
 - [~] Server-backed Cart supports add/list/quantity update/remove and is distinct from Wishlist/Planner. Checkout still creates one booking item; atomic multi-item cart checkout with per-line date/rate/passenger revalidation remains open.
 - [~] Member booking create/list/detail/status history and customer ownership checks are implemented; customer change/cancellation request workflow and direct invoice linkage from each booking view remain open.
