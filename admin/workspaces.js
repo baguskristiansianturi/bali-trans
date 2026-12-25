@@ -36,7 +36,9 @@ const statusLabel=s=>({inquiry:'Inquiry',pending_confirmation:'Menunggu konfirma
 const date=v=>{try{return new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'}).format(new Date(v))}catch{return v}};
 let productCache=[],activeRates=[];
 async function showBookingDetail(id){
- const x=await api('/admin/bookings/'+encodeURIComponent(id)),b=x.booking,canAllocate=['pending_payment','confirmed'].includes(b.status);\n const waDigits=String(b.customer_phone||'').replace(/\\D/g,'').replace(/^0/,'62');\n const waUrl=waDigits.length>=8?'https://wa.me/'+waDigits+'?text='+encodeURIComponent('Halo '+(b.customer_name||'Kak')+', kami dari Bali Trans. Kami menindaklanjuti permintaan pemesanan '+b.booking_code+'. Mohon konfirmasi detail jadwal dan kebutuhan layanan Anda.') : '';
+ const x=await api('/admin/bookings/'+encodeURIComponent(id)),b=x.booking,canAllocate=['pending_payment','confirmed'].includes(b.status);
+ const waDigits=String(b.customer_phone||'').replace(/\\D/g,'').replace(/^0/,'62');
+ const waUrl=waDigits.length>=8?'https://wa.me/'+waDigits+'?text='+encodeURIComponent('Halo '+(b.customer_name||'Kak')+', kami dari Bali Trans. Kami menindaklanjuti permintaan pemesanan '+b.booking_code+'. Mohon konfirmasi detail jadwal dan kebutuhan layanan Anda.') : '';
  const rows=(x.items||[]).map(i=>{
   const allocations=(x.allocations||[]).filter(a=>a.booking_item_id===i.id);
   const allocationText=allocations.map(a=>'<small>'+esc(a.unit_code)+' · '+esc(a.license_plate||'plat belum diisi')+' · '+esc(a.status)+(a.hold_expires_at?' · hold sampai '+date(a.hold_expires_at):'')+(a.status==='held'?' <button class="mini-button" data-release-allocation="'+esc(a.id)+'" data-booking-id="'+esc(b.id)+'">Lepas hold</button>':'')+'</small>').join('');
