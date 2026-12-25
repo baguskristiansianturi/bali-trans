@@ -1,6 +1,7 @@
 package main
 
 import (
+ "context"
  "errors"
  "net/http"
  "sort"
@@ -9,6 +10,7 @@ import (
  "time"
 
  "github.com/jackc/pgx/v5"
+ "github.com/jackc/pgx/v5/pgxpool"
 )
 
 func valueOrEmpty(v *string)string{if v==nil{return ""};return *v}
@@ -74,4 +76,26 @@ func (a *app) releaseBookingAllocation(w http.ResponseWriter,r *http.Request){
  if err!=nil{writeError(w,400,"ID alokasi tidak valid");return};if tag.RowsAffected()==0{writeError(w,409,"alokasi tidak ditemukan atau sudah dikonfirmasi");return}
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"release","booking_vehicle_allocation",r.PathValue("allocation_id"));err!=nil{writeError(w,500,"gagal mencatat audit pelepasan alokasi");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal melepaskan alokasi");return};writeJSON(w,200,map[string]string{"allocation_id":r.PathValue("allocation_id"),"status":"released"})
+}
+
+func hasAvailableRentalFleet(ctx context.Context,db *pgxpool.Pool,productID string,start,end time.Time,passengers int)(bool,error){
+ var available bool
+ err:=db.QueryRow(ctx,`SELECT EXISTS(SELECT 1 FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN LATERAL (SELECT COUNT(*) unit_count,COALESCE(SUM(COALESCE(u.passenger_capacity,0)),0) capacity FROM fleet_units u WHERE u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)'))) units ON TRUE WHERE c.product_id=$1 AND units.unit_count>=c.minimum_units AND units.capacity>=$4)`,productID,start,end,passengers).Scan(&available)
+ return available,err
+}
+func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string,start,end time.Time,passengers int)error{
+ type candidate struct{model string;minimum int;unit string;capacity int;plate string}
+ rows,err:=tx.Query(ctx,`SELECT m.id::text,c.minimum_units,u.id::text,COALESCE(m.passenger_capacity,0),COALESCE(u.license_plate,'') FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' WHERE c.product_id=$1 AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)')) ORDER BY c.is_default DESC,m.make,m.model,u.license_plate,u.id FOR UPDATE OF u SKIP LOCKED`,productID,start,end)
+ if err!=nil{return err};candidates:=[]candidate{}
+ for rows.Next(){var x candidate;if err:=rows.Scan(&x.model,&x.minimum,&x.unit,&x.capacity,&x.plate);err!=nil{rows.Close();return err};candidates=append(candidates,x)}
+ rows.Close();if rows.Err()!=nil{return rows.Err()}
+ byModel:=map[string][]candidate{};order:=[]string{}
+ for _,x:=range candidates{if _,ok:=byModel[x.model];!ok{order=append(order,x.model)};byModel[x.model]=append(byModel[x.model],x)}
+ for _,model:=range order{list:=byModel[model];if len(list)==0{continue};need:=list[0].minimum;chosen:=[]candidate{};capacity:=0
+  for _,x:=range list{chosen=append(chosen,x);capacity+=x.capacity;if len(chosen)>=need&&capacity>=passengers{break}}
+  if len(chosen)<need||capacity<passengers{continue}
+  for _,x:=range chosen{if _,err:=tx.Exec(ctx,`INSERT INTO booking_vehicle_allocations(booking_item_id,fleet_unit_id,starts_at,ends_at,status,hold_expires_at) VALUES($1,$2,$3,$4,'held',NULL)`,itemID,x.unit,start,end);err!=nil{return err}}
+  return nil
+ }
+ return errors.New("armada sewa tidak tersedia pada jadwal tersebut; pilih tanggal atau kendaraan lain")
 }
