@@ -5,7 +5,7 @@
 | ID Dokumen | DATA-FLEET-001 |
 | Status | MASTER MODEL AWAL TERCATAT; UNIT FISIK, KEPEMILIKAN, SPESIFIKASI, DAN KETERSEDIAAN PERLU VALIDASI |
 | Pertama dicatat | 2026-11-01 |
-| Terakhir diperbarui | 2026-12-24 |
+| Terakhir diperbarui | 2026-12-25 |
 | Harga | BELUM DIBERIKAN — MENUNGGU KALKULATOR YANG DISETUJUI |
 
 ## 1. Daftar Armada Awal dari Hasil Diskusi
@@ -41,6 +41,32 @@ Arahan awal yang diberikan:
 - Toyota Hiace Commuter — konfigurasi 14 kursi.
 
 
+
+
+## 1A. Struktur Kategori Operasional yang Disepakati — 25 Desember 2026
+
+Struktur kategori di sistem armada menggunakan nama berikut dan dapat ditambah oleh Owner/Admin:
+1. **Reguler**
+2. **Premium**
+3. **Luxury**
+4. **Minivan**
+5. **Bus**
+6. **Super Bus**
+
+Empat model master awal yang disiapkan pada database:
+- Toyota Avanza — Reguler.
+- Toyota Rush — Reguler.
+- Mitsubishi Xpander — Premium.
+- Toyota Innova Reborn — Premium.
+
+Model awal tersebut hanya master model berstatus draft. Kapasitas penumpang dan jumlah unit fisik belum dimasukkan karena harus dikonfirmasi terlebih dahulu. Tidak ada unit kendaraan yang dibuat dari proses seed.
+
+Contoh kandidat pengembangan kategori:
+- Luxury: Toyota Alphard dan Lexus (model/varian harus dipastikan).
+- Minivan: Avanza Premium, Avanza Commuter, Isuzu Elf (nama/konfigurasi perlu diverifikasi).
+- Bus dan Super Bus: kategori disiapkan; model dan konfigurasi menunggu data aktual.
+
+Kategori adalah pengelompokan untuk membantu admin menawarkan pilihan setelah pencarian kebutuhan pelanggan. Kategori bukan filter wajib dan bukan bukti ketersediaan. Alur pencarian dimulai dari jumlah penumpang, waktu mulai, dan durasi; hasil hanya menyatakan tersedia bila ada unit fisik aktif dengan kapasitas cukup dan jadwal tidak berbenturan. Unit mitra/on-demand harus ditandai perlu konfirmasi.
 
 ## 2. Model Kendaraan vs Unit Armada Fisik
 
