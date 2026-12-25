@@ -740,3 +740,16 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Atur ulang grid pada layar 360 px dan layar mobile kecil untuk mencegah konten melebar.
 - [ ] Jalankan ulang browser smoke test admin setelah perbaikan sidebar; uji desktop, 360 px, 390 px, dan 430 px.
 - [ ] Deploy commit terbaru ke Railway dan verifikasi halaman /admin serta /readyz dari jaringan publik sebelum meminta pengujian HP.
+
+
+## Pencarian Armada Berbasis Kebutuhan Penumpang — 25 Desember 2026
+- [x] Tambahkan master kategori armada yang dapat dikembangkan: Reguler, Premium, Luxury, Minivan, Bus, dan Super Bus.
+- [x] Siapkan master awal empat model: Toyota Avanza dan Rush (Reguler), Mitsubishi Xpander dan Toyota Innova Reborn (Premium). Record model dibuat draft dengan kapasitas kosong sampai data konfigurasi diverifikasi.
+- [x] Tambahkan API kategori armada, pengaitan kategori ke model, dan daftar model yang menampilkan kategori.
+- [x] Tambahkan endpoint Booking Desk passenger-first: pencarian memakai jumlah penumpang, waktu mulai, dan durasi; tidak meminta product_id atau model kendaraan.
+- [x] Hasil pencarian mengelompokkan model berdasarkan kategori serta menghitung hanya unit fisik aktif yang kapasitasnya mencukupi dan tidak berbenturan dengan booking held/confirmed atau blokir aktif. Unit partner/on-demand ditandai perlu konfirmasi, bukan langsung dianggap siap.
+- [x] Tambahkan form pencarian dan pengelolaan kategori ke workspace Armada; model baru dapat dipetakan ke kategori.
+- [x] Tambahkan PostgreSQL integration test untuk ketersediaan unit nyata dan blokir jadwal.
+- [~] Validasi Go formatting/build, PostgreSQL integration, source browser checks, dan deployment Railway setelah seluruh commit selesai.
+- [!] Kapasitas model dan jumlah unit fisik aktual belum diberikan/diverifikasi. Model seed tetap draft dan tanpa unit; sistem tidak boleh menampilkan kendaraan tersebut sebagai tersedia sampai admin mengisi kapasitas yang benar, mengaktifkan model, dan mendaftarkan unit fisik aktual.
+- [ ] Uji authenticated Booking Desk di desktop dan HP, termasuk skenario banyak pilihan kategori, hanya satu pilihan, penuh, dan konfirmasi unit mitra.
