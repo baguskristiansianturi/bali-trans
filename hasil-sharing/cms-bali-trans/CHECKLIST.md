@@ -730,3 +730,12 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Verifikasi foto/latar Bali pada hero dan sidebar terhadap crop asli; saat ini bentuk latar dibuat dengan CSS, belum menggunakan foto asli referensi.
 - [ ] Lengkapi agregasi booking harian dan pendapatan harian dari backend untuk grafik dua seri seperti mockup. Grafik saat ini menunjukkan jumlah booking tujuh hari dan total pendapatan bulan berjalan.
 - [ ] Uji alur daftar member → member tampil pada Pelanggan → booking sewa → alokasi kendaraan → event kalender.
+
+
+## Penyempurnaan UI Ringkasan Operasional — 25 Desember 2026
+- [x] Pertahankan layout dashboard yang mengacu pada mockup referensi desktop dan mobile.
+- [x] Perbaiki lapisan navigasi mobile agar sidebar dapat disentuh saat menu terbuka (sidebar di atas scrim).
+- [x] Grafik penjualan menampilkan dua seri: jumlah booking dan nilai transaksi dari booking yang tercatat pada tujuh hari terakhir.
+- [x] Atur ulang grid pada layar 360 px dan layar mobile kecil untuk mencegah konten melebar.
+- [ ] Jalankan ulang browser smoke test admin setelah perbaikan sidebar; uji desktop, 360 px, 390 px, dan 430 px.
+- [ ] Deploy commit terbaru ke Railway dan verifikasi halaman /admin serta /readyz dari jaringan publik sebelum meminta pengujian HP.
