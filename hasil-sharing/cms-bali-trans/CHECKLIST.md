@@ -763,3 +763,13 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Login Owner dan uji tampilan pencarian kategori setelah autentikasi pada perangkat mobile; belum mengklaim acceptance visual ini selesai.
 
 - [~] Acceptance akhir: login menggunakan akun Owner pada perangkat HP dan periksa data armada aktual; kredensial Owner tidak digunakan atau diubah oleh pengujian otomatis.
+
+## Audit Command Center & sinkronisasi data — 25 Desember 2026
+- [x] Satukan sumber angka dashboard pada `/admin/dashboard/summary`: tanggal bisnis, booking hari ini, booking perlu tindakan, pendapatan pembayaran berhasil, serta snapshot inventaris armada dari database produksi.
+- [x] Armada tersedia dihitung dari unit fisik milik sendiri berstatus aktif yang tidak sedang terkena alokasi held/confirmed atau blokir aktif pada waktu sekarang. Unit partner dan on-demand ditampilkan terpisah sebagai perlu konfirmasi.
+- [x] Dashboard menampilkan seluruh model armada termasuk status draft/aktif, kapasitas, jumlah unit fisik, jumlah aktif, dan siap saat ini. Model tanpa unit menampilkan 0, bukan kartu kosong atau stok rekaan.
+- [x] Dashboard diperbarui langsung setelah perubahan melalui seluruh workspace admin, saat tab kembali aktif, dan polling otomatis setiap 15 detik.
+- [x] Hilangkan benturan dua elemen `view-command` yang membuat dashboard lama ikut tampil dengan KPI kosong; hanya satu Command Center yang menjadi homepage.
+- [x] Grafik pendapatan menggunakan pembayaran berhasil berdenominasi IDR, bukan total booking yang belum tentu dibayar.
+- [x] Tambahkan PostgreSQL integration test yang membuktikan unit aktif tampil tersedia lalu langsung menjadi tidak tersedia saat diblokir.
+- [~] Verifikasi akhir tampilan dengan sesi Owner pada perangkat HP setelah deployment backend terbaru; akun Owner tidak diubah.
