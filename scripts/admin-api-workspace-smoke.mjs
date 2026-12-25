@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
-  let models=[],units=[],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,loggedIn=false,requests=[];
+  let models=[],units=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -52,8 +52,11 @@ try{
    if(path==='/api/v1/admin/invoices/invoice-ci-1/payments'&&method==='POST'){invoicePaid=true;return json(201,{payment_id:'payment-ci-1',invoice_status:'paid'})}
    if(path==='/api/v1/admin/promotions'&&method==='POST'){const b=req.postDataJSON();const item={id:'promotion-ci-1',name:b.name,code:b.code,discount_type:b.discount_type,discount_value:b.discount_value,currency:b.currency,starts_at:b.starts_at,ends_at:b.ends_at,status:b.status,usage_count:0,usage_limit:b.usage_limit};promotions=[item];return json(201,item)}
    if(path==='/api/v1/admin/promotions/promotion-ci-1/status'&&method==='POST'){promotions[0].status=req.postDataJSON().status;return json(200,{id:'promotion-ci-1',status:promotions[0].status})}
+   if(path==='/api/v1/admin/fleet/categories'&&method==='GET')return json(200,{items:fleetCategories,total:fleetCategories.length});
+   if(path==='/api/v1/admin/fleet/categories'&&method==='POST'){const b=req.postDataJSON(),item={id:'fleet-category-new-ci',...b,status:'active'};fleetCategories.push(item);return json(201,item)}
    if(path==='/api/v1/admin/fleet/models'&&method==='GET')return json(200,{items:models,total:models.length});
    if(path==='/api/v1/admin/fleet/models'&&method==='POST'){const b=req.postDataJSON();const item={id:'model-ci-1',make:b.make,model:b.model,variant:b.variant||'',passenger_capacity:b.passenger_capacity,status:b.status};models=[item];return json(201,item)}
+   if(path==='/api/v1/admin/fleet/models/model-ci-1/category'&&method==='POST'){const category=fleetCategories.find(x=>x.id===req.postDataJSON().category_id);if(!category)return json(409,{error:'category not found'});models[0].category_id=category.id;models[0].category_name=category.name;return json(200,{model_id:'model-ci-1',category_id:category.id})}
    if(path==='/api/v1/admin/fleet/units'&&method==='GET')return json(200,{items:units,total:units.length});
    if(path==='/api/v1/admin/fleet/units'&&method==='POST'){const b=req.postDataJSON();const item={id:'unit-ci-1',vehicle_model_id:b.vehicle_model_id,unit_code:b.unit_code,license_plate:b.license_plate||'',model_year:b.model_year,ownership_type:b.ownership_type,operational_status:b.operational_status,make:'Toyota',model:'Avanza'};units=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/status')return json(200,{id:'unit-ci-1',operational_status:req.postDataJSON().status});
@@ -112,6 +115,7 @@ try{
   await openView('fleet');
   await page.locator('#fleetModelForm [name=make]').fill('Toyota');
   await page.locator('#fleetModelForm [name=model]').fill('CI Avanza');
+  await page.locator('#fleetCategorySelect').selectOption('fleet-category-ci');
   await page.locator('#fleetModelForm [name=status]').selectOption('active');
   await page.locator('#fleetModelForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetModelSelect')?.options.length>1);
