@@ -1337,3 +1337,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Audit baseline: booking API sudah menyimpan source channel; backend sudah memiliki beberapa primitive CRM, catalogue, pricing/promotion, booking snapshot, fleet/availability, invoice dan manual payment. Namun quote lifecycle lengkap, multi-line conversion, staff-assisted auth/policy, pemisahan harga usulan/resmi, manual payment verification lengkap, dispatch lintas kategori dan acceptance E2E belum terbukti selesai.
 - Tidak ada kode runtime, schema, migration atau deployment yang diubah pada langkah dokumentasi ini. Dokumen keputusan sudah diperbarui; implementasi API/workspace dan pengujian tetap backlog. Tidak ada produk, harga, pelanggan, booking atau pembayaran produksi yang dibuat.
 - Commits: operating model `5b3d2e10c9d13a12681982d4edcee910a986bab6`; master blueprint `9a5b5196cb755ec6047f7ef6219891fbc51bc127`; checklist `4777308b341f7d2a28d6b8200ff79f49b9b4b290`.
+
+
+### Audit lanjutan — pricing approval dan source channel
+
+- Inspeksi `backend/catalog.go` menemukan gap penting: `createCatalogRate` menyimpan harga draft langsung ke `pricing_rates`; `publishCatalogProduct` kemudian mengaktifkan seluruh rate draft secara otomatis. Ini belum sesuai pembagian kerja BDM karena harga sementara Content Editor bisa ikut menjadi harga resmi tanpa keputusan Admin/Commercial yang eksplisit.
+- Perubahan berikutnya harus memisahkan proposed/editor price dari approved commercial rate, menambahkan aksi approval komersial yang diaudit, dan menghapus auto-approval harga dari aksi publish produk. Preview kreatif boleh membaca proposed price dengan label sementara; quote CS, booking, invoice dan public price API hanya boleh menggunakan approved rate yang aktif dan berlaku.
+- Inspeksi `backend/bookings.go` menemukan source channel saat ini menerima website, whatsapp, instagram, phone, walk_in, agent, referral, admin dan other. Facebook belum menjadi nilai kanal tersendiri; perlu ditambahkan atau dipetakan secara eksplisit agar atribusi tidak hilang. Booking create saat ini hanya satu item per request.
+- Ini adalah temuan audit kode, bukan perubahan runtime. Belum ada schema/API/runtime/deployment yang diubah untuk pemisahan harga atau penambahan channel pada tahap ini.
