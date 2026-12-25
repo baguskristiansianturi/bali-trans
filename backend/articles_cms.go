@@ -52,12 +52,12 @@ func replaceCMSArticleCategory(ctx context.Context,tx pgx.Tx,postID,name string)
 func (a *app) adminCMSArticles(w http.ResponseWriter,r *http.Request){
 	status:=r.URL.Query().Get("status")
 	if status!=""&&status!="draft"&&status!="published"&&status!="archived"&&status!="review"&&status!="approved"&&status!="scheduled"{writeError(w,400,"filter status tidak valid");return}
-	rows,err:=a.db.Query(r.Context(),`SELECT id::text,slug,title,excerpt,status,updated_at FROM blog_posts WHERE ($1='' OR status=$1) ORDER BY updated_at DESC LIMIT 200`,status)
+	rows,err:=a.db.Query(r.Context(),`SELECT p.id::text,p.slug,p.title,p.excerpt,COALESCE(c.name,'Destinasi'),p.status,p.updated_at::text FROM blog_posts p LEFT JOIN blog_post_categories pc ON pc.blog_post_id=p.id AND pc.is_primary LEFT JOIN blog_categories c ON c.id=pc.category_id WHERE ($1='' OR p.status=$1) ORDER BY p.updated_at DESC LIMIT 200`,status)
 	if err!=nil{writeError(w,500,"gagal membaca artikel");return};defer rows.Close()
 	items:=make([]map[string]any,0)
-	for rows.Next(){var id,slug,title,excerpt,state string;var updated string
-		if err:=rows.Scan(&id,&slug,&title,&excerpt,&state,&updated);err!=nil{writeError(w,500,"gagal membaca daftar artikel");return}
-		items=append(items,map[string]any{"id":id,"slug":slug,"title":title,"excerpt":excerpt,"status":state,"updated_at":updated})
+	for rows.Next(){var id,slug,title,excerpt,category,state,updated string
+		if err:=rows.Scan(&id,&slug,&title,&excerpt,&category,&state,&updated);err!=nil{writeError(w,500,"gagal membaca daftar artikel");return}
+		items=append(items,map[string]any{"id":id,"slug":slug,"title":title,"excerpt":excerpt,"category":category,"status":state,"updated_at":updated})
 	}
 	if err:=rows.Err();err!=nil{writeError(w,500,"gagal membaca daftar artikel");return};writeJSON(w,200,map[string]any{"items":items})
 }
