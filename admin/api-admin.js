@@ -324,7 +324,35 @@ menuScrim.addEventListener('click',closeMobileMenu);
 document.querySelector('.sidebar')?.addEventListener('click',e=>{if(e.target.closest('[data-view]'))closeMobileMenu()});
 const exportData=()=>{const blob=new Blob([JSON.stringify({format:'bali-trans-cms-backup',version:1,exportedAt:new Date().toISOString(),packages:items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bali-trans-cms-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup database diunduh.')};
 const save=async event=>{event.preventDefault();if(busy)return;const p=collect(),error=valid(p);if(error){notify(error);return}busy=true;try{if(p.id){await api('/admin/packages/'+encodeURIComponent(p.id),{method:'PUT',body:JSON.stringify(p)})}else{const created=await api('/admin/packages',{method:'POST',body:JSON.stringify(p)});p.id=created.id}$('saveStatus').textContent='Tersimpan di database server';await load();notify('Paket berhasil disimpan ke database.');view('packages')}catch(e){notify(e.message||'Gagal menyimpan paket.')}finally{busy=false}};
-$('apiLoginForm').addEventListener('submit',async event=>{event.preventDefault();const error=$('apiLoginError');error.textContent='';error.setAttribute('aria-live','polite');const button=event.submitter;button.disabled=true;try{await api('/admin/login',{method:'POST',body:JSON.stringify({username:$('apiUsername').value.trim(),password:$('apiPassword').value})});$('apiPassword').value='';showApp();await load();view('command');await Promise.all([renderDirectory(),loadDashboard(),loadDashboardPreferences()]);window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){error.textContent=e.name==='TimeoutError'?'Server CMS tidak merespons dalam 12 detik. Periksa koneksi server lalu coba lagi.':(e.message||'Login gagal.')}finally{button.disabled=false}});
+const loginForm=$('apiLoginForm');
+const usernameField=$('apiUsername'),passwordField=$('apiPassword'),loginError=$('apiLoginError');
+const setLoginError=(message,invalid=false)=>{loginError.textContent=message;loginError.hidden=!message;[usernameField,passwordField].forEach(field=>{field.setAttribute('aria-invalid',invalid?'true':'false');field.classList.toggle('is-invalid',invalid)})};
+[usernameField,passwordField].forEach(field=>field.addEventListener('input',()=>setLoginError('')));
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const button=event.submitter||loginForm.querySelector('button[type="submit"]');
+ if(button.disabled)return;
+ setLoginError('');
+ const username=usernameField.value.trim(),password=passwordField.value;
+ if(!username||!password){setLoginError('Username dan password wajib diisi.');(!username?usernameField:passwordField).focus();return}
+ button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='Memeriksa…';loginForm.setAttribute('aria-busy','true');
+ try{
+  await api('/admin/login',{method:'POST',body:JSON.stringify({username,password})});
+  passwordField.value='';setLoginError('');
+  showApp();await load();view('command');
+  await Promise.all([renderDirectory(),loadDashboard(),loadDashboardPreferences()]);
+  window.dispatchEvent(new Event('bali:admin-ready'));
+ }catch(e){
+  if(e.status===401)setLoginError('Username atau password salah. Periksa kembali lalu coba lagi.',true);
+  else if(e.status===429)setLoginError('Terlalu banyak percobaan. Tunggu 15 menit sebelum mencoba kembali.');
+  else if(e.status===503)setLoginError('Layanan login sedang tidak tersedia. Coba beberapa saat lagi.');
+  else if(e.name==='TimeoutError'||e.name==='AbortError')setLoginError('Server tidak merespons. Periksa koneksi lalu coba lagi.');
+  else setLoginError(e.message||'Login gagal. Silakan coba lagi.');
+  passwordField.focus();passwordField.select();
+ }finally{
+  button.disabled=false;button.textContent=button.dataset.originalText||'Masuk';loginForm.removeAttribute('aria-busy');
+ }
+});
 const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}items=[];showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
 document.addEventListener('click',async event=>{
  const v=event.target.closest('[data-view]');if(v){if(v.dataset.view==='editor')clearForm();view(v.dataset.view);return}
