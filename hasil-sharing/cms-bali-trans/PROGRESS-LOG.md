@@ -1096,3 +1096,13 @@ Status verifikasi:
 - Files changed: `member/index.html`, `member/member.js`, `member/member.css`.
 - Commits: `b35bff550c57cac280323d3ad117c219f08c16ae`, `597d72f81b8dbf02b5ce701420bc4a770fa8a466`, `6ab0c7bc70adcf38ecced8830e749170a2d1131d`, `89a5b77a92d2fd813e31f5ebe7f8d4f4314cb8bc`, `bb1e71de9ac2c99978993dc437b70cb1bd1708f0`.
 - Verifikasi: source inspection; automated workflow, deployment, and live browser verification pending. Belum mengklaim tampilan live sudah berubah.
+
+
+## 26 Desember 2026 — Alur checkout member dan follow-up WhatsApp
+- Menambahkan endpoint member-only POST /api/v1/member/checkout/quote. Server memvalidasi produk/rate published/aktif, periode, timezone, jumlah peserta, lalu menghitung harga melalui pricing engine yang sama dengan pembuatan booking.
+- Form pemesanan Member Area kini meminta quote sebelum submit, menampilkan rincian total, dan menolak submit bila pilihan produk/rate/jadwal berubah setelah quote.
+- Pembayaran yang dapat dipilih hanya Bayar nanti (pay_on_arrival). Transfer, kartu, e-wallet dan payment gateway tetap terkunci; checkout membuat inquiry, bukan transaksi pembayaran atau konfirmasi otomatis.
+- Pesan sukses menjelaskan bahwa admin akan follow-up melalui WhatsApp untuk memastikan jadwal dan detail layanan.
+- Detail booking pada Admin Workspace kini menyediakan tombol Follow up via WhatsApp dengan nomor pelanggan dan template pesan berisi kode booking. Tidak ada pengiriman pesan otomatis; admin membuka WhatsApp dan mengirim secara manual.
+- Files changed: backend/member_commerce.go, backend/main.go, member/index.html, member/member.js, admin/workspaces.js.
+- Verifikasi source/CI/deploy masih perlu dijalankan. Tidak mengaktifkan payment gateway dan tidak mengubah akun Owner.
