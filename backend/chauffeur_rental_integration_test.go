@@ -73,6 +73,20 @@ func TestChauffeurRentalTermsRequireCorrectCommercialGroupAndPersist(t *testing.
 	if err := db.QueryRow(ctx, "SELECT included_duration_minutes,overtime_amount::text FROM catalog_chauffeur_rental_terms WHERE product_id=$1", productID).Scan(&duration, &overtime); err != nil { t.Fatalf("read saved terms: %v", err) }
 	if duration != 720 || overtime != "150000.00" { t.Fatalf("unexpected persisted terms: duration=%d overtime=%s", duration, overtime) }
 
+	loc, err := time.LoadLocation("Asia/Makassar")
+	if err != nil { t.Fatalf("load service timezone: %v", err) }
+	futureDay := time.Now().In(loc).AddDate(0, 0, 2)
+	validStart := time.Date(futureDay.Year(), futureDay.Month(), futureDay.Day(), 8, 0, 0, 0, loc)
+	tx, err := db.Begin(ctx)
+	if err != nil { t.Fatalf("begin terms validation transaction: %v", err) }
+	snapshot, validationErr := validateChauffeurRentalBooking(ctx, tx, productID, validStart, validStart.Add(12*time.Hour), "Asia/Makassar", time.Now().UTC())
+	if validationErr != nil || snapshot == nil { _ = tx.Rollback(ctx); t.Fatalf("valid chauffeur schedule should pass and produce snapshot: snapshot=%v err=%v", snapshot, validationErr) }
+	_, validationErr = validateChauffeurRentalBooking(ctx, tx, productID, validStart, validStart.Add(13*time.Hour), "Asia/Makassar", time.Now().UTC())
+	if validationErr == nil || !strings.Contains(validationErr.Error(), "overtime") { _ = tx.Rollback(ctx); t.Fatalf("overtime duration must not be booked before pricing calculation exists: %v", validationErr) }
+	_, validationErr = validateChauffeurRentalBooking(ctx, tx, productID, validStart.Add(15*time.Hour), validStart.Add(15*time.Hour+30*time.Minute), "Asia/Makassar", time.Now().UTC())
+	if validationErr == nil || !strings.Contains(validationErr.Error(), "jam operasional") { _ = tx.Rollback(ctx); t.Fatalf("out-of-hours schedule should be rejected: %v", validationErr) }
+	if err := tx.Rollback(ctx); err != nil { t.Fatalf("rollback terms validation transaction: %v", err) }
+
 	publishWithTerms := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/catalog/products/"+productID+"/publish", nil))
 	publishWithTerms.SetPathValue("id", productID)
 	publishWithTermsRec := httptest.NewRecorder()
