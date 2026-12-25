@@ -142,6 +142,7 @@ func run() error {
 	mux.Handle("POST /api/v1/member/itineraries/{id}/items", a.requireMember(http.HandlerFunc(a.memberItineraryItems)))
 	mux.Handle("DELETE /api/v1/member/itineraries/{id}/items/{item_id}", a.requireMember(http.HandlerFunc(a.memberItineraryItems)))
 	mux.Handle("PUT /api/v1/member/itineraries/{id}/items/{item_id}", a.requireMember(http.HandlerFunc(a.memberItineraryItems)))
+	mux.Handle("POST /api/v1/member/checkout/quote", a.requireMember(http.HandlerFunc(a.memberCheckoutQuote)))
 	mux.Handle("GET /api/v1/member/cart", a.requireMember(http.HandlerFunc(a.memberCart)))
 	mux.Handle("POST /api/v1/member/cart", a.requireMember(http.HandlerFunc(a.memberCart)))
 	mux.Handle("PATCH /api/v1/member/cart/{id}", a.requireMember(http.HandlerFunc(a.memberCart)))
