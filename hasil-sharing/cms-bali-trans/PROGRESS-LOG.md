@@ -1140,3 +1140,15 @@ Status verifikasi:
 - Commit UI: `e9aeae4347425d9648d52d13421a5510e708c67c` (dashboard JS), `64abcd42817414fe66cdcdf6ffcfaea444ee1d09` (dashboard CSS), `0619b0c11bef99ebcdc070cd8eb4fced6a75660e` (HTML loader), `653a176321d46d0fb701b2fcc5eed31da4528e84` (Booking/Fleet responsive styling), `fde275d92c91757e6ffc8b98309105b3700c8c42` (mobile nav persistent across workspaces).
 - Belum mengklaim browser/E2E lulus. Perlu authenticated browser QA untuk registration → member listing → rental booking → fleet allocation → per-unit calendar. Belum ada push notification; dashboard dapat diperbarui manual.
 - Gambar ilustrasi pada jawaban sebelumnya tidak tersedia sebagai aset referensi untuk pixel comparison. Screenshot referensi perlu diunggah ulang jika pencocokan visual satu-per-satu diperlukan.
+
+
+## 25 Desember 2026 — Dashboard diselaraskan ke gambar referensi pengguna
+
+- Pengguna mengunggah gambar referensi desktop dan mobile. Screenshot ini menjadi acuan visual resmi untuk Ringkasan Operasional Bali Trans.
+- Mengganti komposisi dashboard awal dengan layout yang mengikuti referensi: sidebar navy dan brand, header search/date/notification/user, hero greeting, KPI empat warna, panel tindakan, jadwal booking hari ini, ketersediaan armada per model, dan ringkasan penjualan.
+- Mobile memiliki header navy tersendiri, hero greeting, KPI dua kolom, panel vertikal, dan bottom navigation tetap. Layout tidak sekadar mengecilkan desktop.
+- Dashboard menggunakan GET /api/v1/admin/dashboard/summary, /admin/bookings, /admin/bookings/{id}, /admin/fleet/units, /admin/fleet/calendar, dan /admin/customers. Angka KPI dan daftar tidak disintesis.
+- File diubah: admin/dashboard-workspace.js dan admin/dashboard-workspace.css.
+- Commit JS: 3c28f8ca7b202e3cf673f37b5d7cfe2eb1019618. Commit CSS: 05b34fd85653dbf371f559c248e236b41eecbab3.
+- Source validation dan backend validation untuk commit CSS sedang berjalan pada saat catatan dibuat; Pages deploy queued. Belum mengklaim tampilan live terpasang atau visual QA lulus.
+- Perbedaan yang masih diketahui: gambar latar Bali belum diambil dari crop foto referensi, grafik menampilkan booking 7 hari dan pendapatan bulanan (bukan seri harian pendapatan). Kedua hal ini perlu diselesaikan sebelum menyatakan kemiripan pixel-level.
