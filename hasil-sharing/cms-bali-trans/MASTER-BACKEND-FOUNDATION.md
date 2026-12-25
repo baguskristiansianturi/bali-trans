@@ -341,3 +341,10 @@ Do not assume actual ticket/activity SKUs, suppliers, rates, allotments, capacit
 See `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` for the approved six-category commercial model and source-code audit. Existing catalogue and booking primitives are reusable, but current legacy product types do not yet match the BDM model. In particular, current `car_rental` has one fleet-allocation path and cannot be assumed to cover both chauffeur and self-drive policy; ticket has no entitlement/issuance domain; activity lacks session capacity and safety/attendance lifecycle; and tour itinerary content is not operational dispatch.
 
 Do not perform a destructive enum rename or silently remap existing Bedugul/legacy products. First build and review a legacy-to-BDM mapping, then add compatible typed configuration and tests. The runtime catalog type validator and OpenAPI enum are currently inconsistent for `activity`; keep this as an explicit contract defect to fix with the next catalogue API contract update. New categories remain non-sellable until pricing, availability/fulfillment, supplier lifecycle, OpenAPI and end-to-end tests are complete.
+
+
+## BDM commercial taxonomy correction — 26 December 2026
+
+The authoritative commercial model is five groups: chauffeur-driven car rental, self-drive car rental, day tour packages, multi-day tour packages, and **tickets for activities/experiences**. Activities and experiences describe what the ticket entitles the customer to access or participate in; they are not a separate top-level sellable category. Editorial and merchandising content (experience landing pages, stories, photos/videos, FAQs, articles, categories and campaigns) explains and sells the product but is not itself a SKU, service or inventory item. Destinations are references/content, not products.
+
+See `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` for detailed business rules. Legacy `activity` product records must be individually classified as ticketed experiences, merchandising content or operational references before any migration. Never auto-convert or delete existing records.
