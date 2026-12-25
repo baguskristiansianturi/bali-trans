@@ -76,7 +76,7 @@ body{background:#f2f6fb;color:#142d48}
 .bt-command-view{padding:0 0 16px}
 .bt-hero{margin:0 -11px 10px;min-height:120px;padding:18px 15px;align-items:flex-end;background:linear-gradient(90deg,rgba(7,38,73,.8),rgba(7,38,73,.18)),linear-gradient(130deg,#183d5d,#aac8da 58%,#edf2f5);color:white}
 .bt-hero .eyebrow{color:#d7e7f4;font-size:8px}.bt-hero h1{font-size:22px;color:white;line-height:1.15}.bt-hero p:not(.eyebrow){font-size:10px;color:white}
-.bt-system{display:none}.bt-hero:after{right:0;width:60%;opacity:.45}
+.bt-system{display:flex;position:absolute;top:9px;right:12px;padding:5px 7px;gap:2px;border-radius:8px;font-size:9px}.bt-system small{font-size:8px}.bt-hero:after{right:0;width:60%;opacity:.45}
 .bt-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .bt-kpi{height:116px;padding:10px 11px;border-radius:12px}
 .bt-kpi-head{font-size:9px;gap:6px;align-items:flex-start}.bt-kpi-head i{font-size:16px;width:20px;height:20px;flex:0 0 20px}
