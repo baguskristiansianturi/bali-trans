@@ -52,6 +52,7 @@ try{
    if(path==='/api/v1/admin/invoices/invoice-ci-1/payments'&&method==='POST'){invoicePaid=true;return json(201,{payment_id:'payment-ci-1',invoice_status:'paid'})}
    if(path==='/api/v1/admin/promotions'&&method==='POST'){const b=req.postDataJSON();const item={id:'promotion-ci-1',name:b.name,code:b.code,discount_type:b.discount_type,discount_value:b.discount_value,currency:b.currency,starts_at:b.starts_at,ends_at:b.ends_at,status:b.status,usage_count:0,usage_limit:b.usage_limit};promotions=[item];return json(201,item)}
    if(path==='/api/v1/admin/promotions/promotion-ci-1/status'&&method==='POST'){promotions[0].status=req.postDataJSON().status;return json(200,{id:'promotion-ci-1',status:promotions[0].status})}
+   if(path==='/api/v1/admin/fleet/availability-search'&&method==='GET')return json(200,{status:'available',passenger_count:6,starts_at:'2027-01-05T08:00:00Z',ends_at:'2027-01-05T16:00:00Z',duration_hours:8,categories:[{category_id:'fleet-category-ci',category_name:'Reguler',options:[{model_id:'model-ci-1',model_name:'Toyota Avanza',passenger_capacity:6,availability_status:'available',available_units:[{id:'unit-ci-1',unit_code:'CI-UNIT-1',ownership_type:'owned',passenger_capacity:6}],partner_units:[]}]}],summary:{available_owned_units:1,partner_units_need_confirmation:0}});
    if(path==='/api/v1/admin/fleet/categories'&&method==='GET')return json(200,{items:fleetCategories,total:fleetCategories.length});
    if(path==='/api/v1/admin/fleet/categories'&&method==='POST'){const b=req.postDataJSON(),item={id:'fleet-category-new-ci',...b,status:'active'};fleetCategories.push(item);return json(201,item)}
    if(path==='/api/v1/admin/fleet/models'&&method==='GET')return json(200,{items:models,total:models.length});
@@ -115,6 +116,8 @@ try{
   await openView('fleet');
   await page.locator('#fleetModelForm [name=make]').fill('Toyota');
   await page.locator('#fleetModelForm [name=model]').fill('CI Avanza');
+  await page.locator('#fleetModelForm [name=passenger_capacity]').fill('6');
+  await page.locator('#fleetModelForm [name=seat_count]').fill('7');
   await page.locator('#fleetCategorySelect').selectOption('fleet-category-ci');
   await page.locator('#fleetModelForm [name=status]').selectOption('active');
   await page.locator('#fleetModelForm button[type=submit]').click();
@@ -124,6 +127,11 @@ try{
   await page.locator('#fleetUnitForm [name=model_year]').fill('2022');
   await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('DK 1234 CI')&&document.querySelector('#fleetUnitsList')?.textContent.includes('2022'));
+  await page.locator('#fleetAvailabilitySearchForm [name=passenger_count]').fill('6');
+  await page.locator('#fleetAvailabilitySearchForm [name=starts_at]').fill('2027-01-05T08:00');
+  await page.locator('#fleetAvailabilitySearchForm [name=duration_hours]').fill('8');
+  await page.locator('#fleetAvailabilitySearchForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Toyota Avanza')&&document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Reguler'));
   await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
