@@ -7,6 +7,7 @@ import (
  "net/http"
  "strconv"
  "strings"
+ "time"
 
  "github.com/jackc/pgx/v5"
 )
@@ -98,4 +99,25 @@ func (a *app) memberInvoices(w http.ResponseWriter,r *http.Request) {
  if err:=a.db.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM invoices WHERE id=$1 AND customer_id=$2 AND status<>'draft')",id,customerID).Scan(&owns);err!=nil{writeError(w,500,"gagal memeriksa invoice");return}
  if !owns{writeError(w,404,"invoice tidak ditemukan");return}
  data,err:=invoiceDetail(r.Context(),a.db,id);if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca invoice");return};writeJSON(w,200,data)
+}
+
+func (a *app) memberCheckoutQuote(w http.ResponseWriter,r *http.Request) {
+ var in struct {
+  ProductID string `json:"product_id"`
+  RateID string `json:"rate_id"`
+  StartsAt string `json:"starts_at"`
+  EndsAt string `json:"ends_at"`
+  PassengerCount int `json:"passenger_count"`
+  ServiceTimezone string `json:"service_timezone"`
+ }
+ if !decodeJSON(w,r,&in,12<<10){return}
+ in.ProductID=strings.TrimSpace(in.ProductID);in.RateID=strings.TrimSpace(in.RateID)
+ in.ServiceTimezone=strings.TrimSpace(in.ServiceTimezone);if in.ServiceTimezone==""{in.ServiceTimezone="Asia/Makassar"}
+ if in.ProductID==""||in.RateID==""||in.PassengerCount<1||in.PassengerCount>1000{writeError(w,400,"produk, pilihan harga, dan jumlah peserta wajib valid");return}
+ if _,err:=time.LoadLocation(in.ServiceTimezone);err!=nil{writeError(w,400,"zona waktu layanan tidak valid");return}
+ start,err:=time.Parse(time.RFC3339,strings.TrimSpace(in.StartsAt));if err!=nil{writeError(w,400,"waktu mulai harus RFC3339");return}
+ end,err:=time.Parse(time.RFC3339,strings.TrimSpace(in.EndsAt));if err!=nil||!end.After(start){writeError(w,400,"waktu selesai harus setelah waktu mulai");return}
+ price,err:=calculatePricing(r.Context(),a.db,in.ProductID,in.RateID,start,end,in.ServiceTimezone,in.PassengerCount,"",false)
+ if err!=nil{writeError(w,http.StatusConflict,err.Error());return}
+ writeJSON(w,http.StatusOK,map[string]any{"pricing":price,"payment_method":"pay_on_arrival","payment_label":"Bayar nanti di lokasi layanan","payment_gateway_enabled":false,"booking_status":"inquiry","calculated_at":time.Now().UTC().Format(time.RFC3339Nano)})
 }
