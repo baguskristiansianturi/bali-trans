@@ -34,11 +34,18 @@ func TestBookingInvoiceIssueAndManualPaymentLifecycle(t *testing.T){
  invoiceReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/invoices",strings.NewReader(`{"document_type":"commercial_invoice","due_date":"2027-01-10","notes":"CI invoice test"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));invoiceReq.SetPathValue("id",bookingID);invoiceRec:=httptest.NewRecorder();a.createBookingInvoice(invoiceRec,invoiceReq)
  if invoiceRec.Code!=http.StatusCreated{t.Fatalf("create invoice=%d %s",invoiceRec.Code,invoiceRec.Body.String())}
  var draft struct{ID string `json:"id"`;Status string `json:"status"`;Total string `json:"total_amount"`;Lines []any `json:"lines"`};if err:=json.Unmarshal(invoiceRec.Body.Bytes(),&draft);err!=nil{t.Fatal(err)};invoiceID=draft.ID
+ draftPDFReq:=httptest.NewRequest(http.MethodGet,"/api/v1/admin/invoices/"+invoiceID+"/pdf",nil);draftPDFReq.SetPathValue("id",invoiceID);draftPDFRec:=httptest.NewRecorder();a.adminInvoicePDF(draftPDFRec,draftPDFReq)
+ if draftPDFRec.Code!=http.StatusConflict{t.Fatalf("draft PDF must be blocked, got %d",draftPDFRec.Code)}
+
  if draft.Status!="draft"||draft.Total!="500000.00"||len(draft.Lines)!=1{t.Fatalf("draft invoice snapshot wrong: %+v",draft)}
  issueReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/invoices/"+invoiceID+"/issue",strings.NewReader(`{"issue_date":"2026-12-26","due_date":"2027-01-10"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));issueReq.SetPathValue("id",invoiceID);issueRec:=httptest.NewRecorder();a.issueInvoice(issueRec,issueReq)
  if issueRec.Code!=http.StatusOK{t.Fatalf("issue invoice=%d %s",issueRec.Code,issueRec.Body.String())}
  var issued struct{InvoiceNumber string `json:"invoice_number"`;Status string `json:"status"`;Balance string `json:"balance_due"`};if err:=json.Unmarshal(issueRec.Body.Bytes(),&issued);err!=nil{t.Fatal(err)}
  if issued.Status!="issued"||!strings.HasPrefix(issued.InvoiceNumber,"INV-202612-")||issued.Balance!="500000.00"{t.Fatalf("issued invoice state wrong: %+v",issued)}
+ pdfReq:=httptest.NewRequest(http.MethodGet,"/api/v1/admin/invoices/"+invoiceID+"/pdf",nil);pdfReq.SetPathValue("id",invoiceID);pdfRec:=httptest.NewRecorder();a.adminInvoicePDF(pdfRec,pdfReq)
+ if pdfRec.Code!=http.StatusOK||pdfRec.Header().Get("Content-Type")!="application/pdf"||!strings.HasPrefix(pdfRec.Body.String(),"%PDF-1.4"){t.Fatalf("issued admin PDF invalid: status=%d content-type=%s",pdfRec.Code,pdfRec.Header().Get("Content-Type"))}
+ if !strings.Contains(pdfRec.Body.String(),"BALI TRANS")||!strings.Contains(pdfRec.Body.String(),issued.InvoiceNumber){t.Fatal("admin PDF is missing invoice identity")}
+
  if _,err:=db.Exec(ctx,"UPDATE invoice_lines SET description='tampered' WHERE invoice_id=$1",invoiceID);err==nil{t.Fatal("issued invoice lines must be immutable")}
  if _,err:=db.Exec(ctx,"UPDATE invoices SET notes='tampered' WHERE id=$1",invoiceID);err==nil{t.Fatal("issued invoice financial/document fields must be immutable")}
  record:=func(key,amount string,wantStatus int)map[string]any{body:=fmt.Sprintf(`{"amount":%q,"payment_method":"bank_transfer","reference":"CI-%s"}`,amount,key);req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/invoices/"+invoiceID+"/payments",strings.NewReader(body)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));req.SetPathValue("id",invoiceID);req.Header.Set("Idempotency-Key",key);rec:=httptest.NewRecorder();a.recordManualPayment(rec,req);if rec.Code!=wantStatus{t.Fatalf("payment %s status=%d body=%s",key,rec.Code,rec.Body.String())};var out map[string]any;if err:=json.Unmarshal(rec.Body.Bytes(),&out);err!=nil{t.Fatal(err)};return out}
