@@ -261,7 +261,7 @@ func assistantGitHubAccessToken(ctx context.Context) (string,error) {
 	defer response.Body.Close()
 	data,_:=io.ReadAll(io.LimitReader(response.Body,50000))
 	if response.StatusCode<200||response.StatusCode>=300{return "",fmt.Errorf("GitHub App token HTTP %d: %s",response.StatusCode,truncateAssistant(string(data),350))}
-	var result struct{Token string \`json:"token"\`}
+	var result struct{Token string `json:"token"`}
 	if json.Unmarshal(data,&result)!=nil||result.Token==""{return "",fmt.Errorf("GitHub tidak mengembalikan installation token.")}
 	return result.Token,nil
 }
