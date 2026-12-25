@@ -66,6 +66,16 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
  agendaReq.SetPathValue("id",planID);agendaRec:=httptest.NewRecorder();app.memberItineraryItems(agendaRec,agendaReq)
  if agendaRec.Code!=http.StatusCreated{t.Fatalf("member itinerary item create status=%d body=%s",agendaRec.Code,agendaRec.Body.String())}
  var agendaRef string;if err:=db.QueryRow(ctx,"SELECT item_ref FROM customer_itinerary_items WHERE itinerary_id=$1",planID).Scan(&agendaRef);err!=nil||agendaRef!=slug{t.Fatalf("wishlist product reference must be preserved in itinerary, ref=%q err=%v",agendaRef,err)}
+ var agendaID string;if err:=db.QueryRow(ctx,"SELECT id::text FROM customer_itinerary_items WHERE itinerary_id=$1",planID).Scan(&agendaID);err!=nil{t.Fatalf("read itinerary item: %v",err)}
+ updateAgenda:=memberRequest(http.MethodPut,"/api/v1/member/itineraries/"+planID+"/items/"+agendaID,accountA,`{"day_date":"2026-12-28","starts_at":"10:00","ends_at":"11:30","item_type":"product","item_ref":"`+slug+`","title":"Moved Member CI Product","location":"Ubud","estimated_cost":150000,"currency":"IDR","duration_minutes":90,"sort_order":2}`)
+ updateAgenda.SetPathValue("id",planID);updateAgenda.SetPathValue("item_id",agendaID);updateAgendaRec:=httptest.NewRecorder();app.memberItineraryItems(updateAgendaRec,updateAgenda)
+ if updateAgendaRec.Code!=http.StatusOK{t.Fatalf("member itinerary update status=%d body=%s",updateAgendaRec.Code,updateAgendaRec.Body.String())}
+ var movedTitle,movedDay string;var movedOrder int
+ if err:=db.QueryRow(ctx,"SELECT title,day_date::text,sort_order FROM customer_itinerary_items WHERE id=$1",agendaID).Scan(&movedTitle,&movedDay,&movedOrder);err!=nil||movedTitle!="Moved Member CI Product"||movedDay!="2026-12-28"||movedOrder!=2{t.Fatalf("itinerary edit/reorder did not persist: %q %q %d err=%v",movedTitle,movedDay,movedOrder,err)}
+ foreignAgenda:=memberRequest(http.MethodPut,"/api/v1/member/itineraries/"+planID+"/items/"+agendaID,accountB,`{"item_type":"product","title":"Foreign update"}`)
+ foreignAgenda.SetPathValue("id",planID);foreignAgenda.SetPathValue("item_id",agendaID);foreignAgendaRec:=httptest.NewRecorder();app.memberItineraryItems(foreignAgendaRec,foreignAgenda)
+ if foreignAgendaRec.Code!=http.StatusNotFound{t.Fatalf("another member must not edit itinerary item, status=%d",foreignAgendaRec.Code)}
+
 
  start:=time.Now().UTC().Add(-72*time.Hour);end:=start.Add(6*time.Hour)
  if err:=db.QueryRow(ctx,`INSERT INTO bookings(booking_code,status,customer_id,customer_name,source_channel,service_timezone) VALUES($1,'completed',$2,'Member A','website','Asia/Makassar') RETURNING id::text`,"CI-MEMBER-"+suffix,customerA).Scan(&bookingID);err!=nil{t.Fatalf("create completed booking: %v",err)}
