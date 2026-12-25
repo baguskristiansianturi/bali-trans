@@ -2,7 +2,9 @@ package main
 
 import (
 	"encoding/json"
+	"context"
 	"net/http"
+	"database/sql"
 	"regexp"
 	"strings"
 	"time"
@@ -123,4 +125,67 @@ func (a *app) putChauffeurRentalTerms(w http.ResponseWriter, r *http.Request) {
 	}
 	if err = tx.Commit(r.Context()); err != nil { writeError(w, http.StatusInternalServerError, "gagal menyelesaikan penyimpanan ketentuan rental"); return }
 	writeJSON(w, http.StatusOK, map[string]any{"product_id":r.PathValue("id"),"commercial_group":group,"included_duration_minutes":in.IncludedDurationMinutes,"maximum_duration_minutes":in.MaximumDurationMinutes,"operating_start":in.OperatingStart,"operating_end":in.OperatingEnd,"overtime_amount":in.OvertimeAmount,"overtime_unit":in.OvertimeUnit,"booking_cutoff_minutes":in.BookingCutoffMinutes,"service_areas":in.ServiceAreas,"pickup_policy":in.PickupPolicy,"inclusions":in.Inclusions,"exclusions":in.Exclusions,"fuel_included":in.FuelIncluded,"parking_included":in.ParkingIncluded,"toll_included":in.TollIncluded,"driver_included":true})
+}
+
+
+// validateChauffeurRentalBooking enforces configured service terms before a booking
+// is priced or inventory is reserved. Overtime is rejected until its quote calculation
+// is wired into the shared pricing engine, preventing under-collection.
+func validateChauffeurRentalBooking(ctx context.Context, tx pgx.Tx, productID string, start, end time.Time, timezone string, now time.Time) (map[string]any, error) {
+	var group string
+	if err := tx.QueryRow(ctx, "SELECT COALESCE(commercial_group,'') FROM catalog_products WHERE id=$1", productID).Scan(&group); err != nil { return nil, err }
+	if group != "rental_with_driver" { return nil, nil }
+
+	var included int
+	var maximum sql.NullInt64
+	var operatingStart, operatingEnd, overtimeAmount, overtimeUnit sql.NullString
+	var cutoff int
+	var serviceAreas, inclusions, exclusions json.RawMessage
+	var pickupPolicy string
+	var fuel, parking, toll sql.NullBool
+	err := tx.QueryRow(ctx, `SELECT included_duration_minutes,maximum_duration_minutes,
+		COALESCE(operating_start::text,''),COALESCE(operating_end::text,''),
+		COALESCE(overtime_amount::text,''),COALESCE(overtime_unit,''),booking_cutoff_minutes,
+		service_areas,pickup_policy,inclusions,exclusions,fuel_included,parking_included,toll_included
+		FROM catalog_chauffeur_rental_terms WHERE product_id=$1`, productID).Scan(
+		&included,&maximum,&operatingStart,&operatingEnd,&overtimeAmount,&overtimeUnit,&cutoff,
+		&serviceAreas,&pickupPolicy,&inclusions,&exclusions,&fuel,&parking,&toll)
+	if err != nil { return nil, errors.New("ketentuan operasional rental dengan sopir belum lengkap") }
+	if !end.After(start) { return nil, errors.New("waktu layanan rental tidak valid") }
+	loc, err := time.LoadLocation(timezone)
+	if err != nil { return nil, errors.New("zona waktu layanan tidak valid") }
+	localStart, localEnd := start.In(loc), end.In(loc)
+	duration := int(end.Sub(start).Minutes())
+	if start.Before(now.Add(time.Duration(cutoff)*time.Minute)) {
+		return nil, errors.New("pemesanan melewati batas waktu minimum sebelum penjemputan")
+	}
+	if maximum.Valid && int64(duration) > maximum.Int64 {
+		return nil, errors.New("durasi layanan melebihi batas maksimum produk")
+	}
+	if operatingStart.Valid && operatingEnd.Valid {
+		if localStart.Format("2006-01-02") != localEnd.Format("2006-01-02") ||
+			localStart.Format("15:04:05") < operatingStart.String ||
+			localEnd.Format("15:04:05") > operatingEnd.String {
+			return nil, errors.New("jadwal layanan berada di luar jam operasional produk")
+		}
+	}
+	if duration > included {
+		if overtimeAmount.Valid && overtimeAmount.String != "" && overtimeUnit.Valid && overtimeUnit.String != "" {
+			return nil, errors.New("durasi melebihi waktu termasuk; perhitungan biaya overtime belum tersedia pada pricing engine")
+		}
+		return nil, errors.New("durasi melebihi waktu layanan yang termasuk dalam harga")
+	}
+	return map[string]any{
+		"commercial_group":"rental_with_driver",
+		"included_duration_minutes":included,
+		"maximum_duration_minutes":func() any { if maximum.Valid { return maximum.Int64 }; return nil }(),
+		"operating_start":operatingStart.String,"operating_end":operatingEnd.String,
+		"booking_cutoff_minutes":cutoff,"service_timezone":timezone,
+		"service_areas":serviceAreas,"pickup_policy":pickupPolicy,
+		"inclusions":inclusions,"exclusions":exclusions,
+		"fuel_included":func() any { if fuel.Valid { return fuel.Bool }; return nil }(),
+		"parking_included":func() any { if parking.Valid { return parking.Bool }; return nil }(),
+		"toll_included":func() any { if toll.Valid { return toll.Bool }; return nil }(),
+		"driver_included":true,
+	}, nil
 }
