@@ -72,6 +72,7 @@ func (a *app) requireMember(next http.Handler) http.Handler {
 		err=a.db.QueryRow(r.Context(),"SELECT s.account_id::text,s.csrf_hash FROM customer_sessions s JOIN customer_accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.expires_at>NOW() AND a.status='active'",hashToken(cookie.Value)).Scan(&accountID,&csrfHash)
 		if err!=nil{writeError(w,401,"sesi member tidak valid atau kedaluwarsa");return}
 		if r.Method!=http.MethodGet&&r.Method!=http.MethodHead{csrfCookie,cookieErr:=r.Cookie("bt_member_csrf");header:=r.Header.Get("X-CSRF-Token");if cookieErr!=nil||header==""||subtleConstantTimeEqual(csrfCookie.Value,header)==false||subtleConstantTimeBytes(hashToken(csrfCookie.Value),csrfHash)==false{writeError(w,403,"token CSRF member tidak valid");return}}
+		if csrfCookie, cookieErr := r.Cookie("bt_member_csrf"); cookieErr == nil { w.Header().Set("X-CSRF-Token", csrfCookie.Value) }
 		next.ServeHTTP(w,r.WithContext(context.WithValue(r.Context(),memberUserKey,accountID)))
 	})
 }
