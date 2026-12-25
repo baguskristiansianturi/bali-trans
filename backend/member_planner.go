@@ -53,6 +53,26 @@ func (a *app) memberItineraries(w http.ResponseWriter,r *http.Request) {
  }
 }
 
+
+func (a *app) memberItinerary(w http.ResponseWriter,r *http.Request) {
+ accountID:=memberAccountID(r)
+ id:=r.PathValue("id")
+ switch r.Method {
+ case http.MethodPut:
+  var in struct{Name string `json:"name"`;Arrival string `json:"arrival_at"`;ArrivalPlace string `json:"arrival_place"`;Departure string `json:"departure_at"`;DeparturePlace string `json:"departure_place"`;Party int `json:"party_size"`;Currency string `json:"currency"`;Budget float64 `json:"budget_amount"`;Notes string `json:"notes"`;Timezone string `json:"timezone"`}
+  if !decodeJSON(w,r,&in,12<<10){return}
+  in.Name=strings.TrimSpace(in.Name);in.ArrivalPlace=strings.TrimSpace(in.ArrivalPlace);in.DeparturePlace=strings.TrimSpace(in.DeparturePlace);in.Currency=strings.ToUpper(strings.TrimSpace(in.Currency));in.Timezone=strings.TrimSpace(in.Timezone)
+  if in.Name==""||len(in.Name)>160||len(in.ArrivalPlace)>240||len(in.DeparturePlace)>240||in.Party<1||in.Party>100||in.Budget<0||len(in.Notes)>4000{writeError(w,400,"data rencana perjalanan tidak valid");return}
+  if in.Currency==""{in.Currency="IDR"};if len(in.Currency)!=3{writeError(w,400,"kode mata uang tidak valid");return};if in.Timezone==""{in.Timezone="Asia/Makassar"};if _,err:=time.LoadLocation(in.Timezone);err!=nil{writeError(w,400,"zona waktu tidak valid");return}
+  tag,err:=a.db.Exec(r.Context(),`UPDATE customer_itineraries SET name=$1,arrival_at=NULLIF($2,'')::timestamptz,arrival_place=$3,departure_at=NULLIF($4,'')::timestamptz,departure_place=$5,party_size=$6,currency=$7,budget_amount=$8,notes=$9,timezone=$10,updated_at=NOW() WHERE id=$11 AND account_id=$12`,in.Name,in.Arrival,in.ArrivalPlace,in.Departure,in.DeparturePlace,in.Party,in.Currency,in.Budget,in.Notes,in.Timezone,id,accountID)
+  if err!=nil{writeError(w,400,"gagal memperbarui rencana; periksa tanggal kedatangan dan kepulangan");return};if tag.RowsAffected()==0{writeError(w,404,"rencana perjalanan tidak ditemukan");return};writeJSON(w,200,map[string]string{"id":id,"status":"updated"})
+ case http.MethodDelete:
+  tag,err:=a.db.Exec(r.Context(),"DELETE FROM customer_itineraries WHERE id=$1 AND account_id=$2",id,accountID)
+  if err!=nil{writeError(w,409,"rencana tidak dapat dihapus; periksa agenda terkait");return};if tag.RowsAffected()==0{writeError(w,404,"rencana perjalanan tidak ditemukan");return};w.WriteHeader(http.StatusNoContent)
+ default:writeError(w,405,"metode tidak didukung")
+ }
+}
+
 func (a *app) memberItineraryItems(w http.ResponseWriter,r *http.Request) {
  accountID:=memberAccountID(r);itineraryID:=r.PathValue("id")
  var owns bool
