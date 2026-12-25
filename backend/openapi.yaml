@@ -856,6 +856,31 @@ paths:
         '400': { description: Invalid product data }
         '404': { description: Product not found }
         '409': { description: Only draft products can be edited }
+  /api/v1/admin/catalog/products/{id}/classification:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [Admin Catalogue]
+      summary: Assign one of the five canonical BDM commercial groups to a product
+      description: Legacy product_type is preserved. Classification is explicit, audited, and required before publication.
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [commercial_group, reason]
+              properties:
+                commercial_group:
+                  type: string
+                  enum: [rental_with_driver, rental_self_drive, day_tour, multi_day_tour, experience_ticket]
+                reason: { type: string, minLength: 10, maxLength: 500 }
+      responses:
+        '200': { description: Classification saved and history/audit recorded }
+        '400': { description: Unsupported commercial group or invalid reason }
+        '404': { description: Product not found }
   /api/v1/admin/catalog/products/{id}/rates:
     parameters:
       - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
@@ -1293,7 +1318,7 @@ components:
       additionalProperties: false
       required: [product_type, slug, name]
       properties:
-        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour] }
+        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour, activity] }
         slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
         name: { type: string, minLength: 1, maxLength: 200 }
         summary: { type: string, maxLength: 500 }
