@@ -1270,3 +1270,19 @@ Status verifikasi:
 - Memperdalam model tiket sebagai entitlement/admission dengan issuer, validity, dated slot, allotment, issuance dan redemption sesuai kemampuan supplier. Aktivitas dimodelkan sebagai pengalaman dengan operator, sesi, durasi, kapasitas, peserta, safety, cuaca dan fulfillment. Tiket yang termasuk dalam paket/aktivitas harus menjadi komponen terhubung, bukan penjualan ganda.
 - Mendokumentasikan perbedaan availability per kategori, pricing unit, supplier confirmation, operational fulfillment, booking snapshot dan keputusan yang belum boleh diasumsikan.
 - Belum ada perubahan kode, database, API, produk live, harga, supplier, stok, atau transaksi. Ini adalah baseline business analysis dan dokumentasi; tahap berikutnya adalah audit gap terhadap skema/API yang sudah ada sebelum memilih vertical slice pertama.
+
+
+## 25 Desember 2026 — audit gap katalog BDM terhadap backend
+
+Audit source code dan migration mengonfirmasi fondasi bersama sudah ada: `catalog_products`, `pricing_rates`, fleet models/units, vehicle allocations, booking lines dengan price snapshot, vendor/operational assignments, serta itinerary/media.
+
+Gap yang ditemukan:
+- Legacy product type belum mengikuti enam kategori BDM; belum ada pemisahan chauffeur/self-drive dan belum ada ticket product type. Legacy `private_tour`/ `one_day_tour` berpotensi overlap.
+- Booking allocator hanya mengalokasikan armada untuk legacy `car_rental`; self-drive handover, driver eligibility, deposit, inspection dan liability belum ada.
+- Tiket belum memiliki entitlement, validity/slot, allotment, issuance/voucher, redemption dan expiry model.
+- Aktivitas belum memiliki session/capacity, participant constraints, cut-off, attendance/no-show, safety/weather, reschedule dan refund rules.
+- Itinerary editorial belum cukup untuk operational service components, supplier confirmations dan multi-day resource schedule.
+- Rate units masih generik; booking create saat ini satu item; supplier/fulfillment lifecycle perlu dipisahkan dari booking/payment.
+- OpenAPI CatalogProductInput enum tertinggal dari runtime karena tidak mencantumkan `activity`.
+
+Tidak dilakukan perubahan kode atau database pada audit ini. Tidak ada legacy product type yang diubah, tidak ada migration baru, dan tidak ada produk/harga/vendor/stock/transaksi fiktif. Keputusan berikutnya: susun mapping legacy → enam kategori, audit record yang sudah ada, lalu implementasikan additive schema dan contract tests tanpa memutus kompatibilitas.
