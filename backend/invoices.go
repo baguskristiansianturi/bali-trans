@@ -131,7 +131,7 @@ func buildInvoicePDF(lines []string)[]byte{
  // wrapped content and automatic page breaks. No external PDF service is required.
  pages:=[][]string{{}}
  y:=704
- for _,raw:=range lines{
+ for _,raw:=range lines[1:]{
   line:=strings.TrimSpace(raw)
   if line==""{pages[len(pages)-1]=append(pages[len(pages)-1],"");y-=9;continue}
   max:=86
