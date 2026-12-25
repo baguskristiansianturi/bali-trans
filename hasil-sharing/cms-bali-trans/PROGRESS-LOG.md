@@ -1024,3 +1024,15 @@ Status verifikasi:
 - CI awal 51734125169 gagal karena field PaymentMethod belum masuk ke bookingCreateInput; diperbaiki pada commit 4d79d83bbf5f05733c1b73fcfe72be8cfa251bf4. Backend CI run 51734148570 dan 51734166088 kemudian PASS.
 - Test ledger diperbarui dari 16 ke 17 migration dan review schema ditambahkan ke daftar required tables. CI untuk migration 017 dan OpenAPI terbaru masih berjalan pada saat catatan ini dibuat.
 - Status: schema 015–016 deployed dan terverifikasi; API commerce/review baru sudah ditulis tetapi belum live sampai deployment berikutnya dan belum memiliki integration test lengkap. UI cart/checkout/status/review/invoice dan UI moderasi masih backlog. Jangan menyatakan seluruh member journey selesai.
+
+
+## 25 Desember 2026 — UI member, moderasi Owner, dan uji alur
+
+- Member/index.html dan member/member.js sekarang terhubung ke API untuk cart, booking/status, invoice, review create/edit, dan pemilihan produk/rate aktif dari katalog publik. Cart menyediakan tindakan lanjut ke form booking; Wishlist menyiapkan data untuk agenda itinerary.
+- admin/reviews-workspace.js ditambahkan ke admin/index.html sebagai antrean moderasi review Owner. admin/workspaces.js menampilkan metode pembayaran dan status pembayaran pada daftar/detail booking.
+- backend/bookings.go mengembalikan payment_method dan payment_status pada data booking admin/member agar status pembayaran tidak tercampur dengan status pemesanan.
+- CI diperluas dengan node --check untuk admin/reviews-workspace.js, admin/workspaces.js, dan member/member.js; OpenAPI YAML juga diperiksa.
+- Integration test backend ditambah untuk menguji kepemilikan cart lintas akun, review yang hanya boleh dibuat pada booking completed milik sendiri, edit review dan revision snapshots, moderasi Owner, pembuatan booking memakai harga aktif, status payment unpaid/pay_on_arrival, daftar/detail booking yang tidak bocor lintas akun, dan penolakan bank_transfer.
+- Run CI 51735426945 dan 51735185389 gagal sebelum final karena cleanup fixture/JS syntax; penyebab ditemukan dan diperbaiki. Run 51735631304 melewati tes dan sedang menyelesaikan build container. Run terbaru 51735711991 sudah melewati tahap pengujian database dan sedang membangun container (belum dinyatakan sukses sampai status akhir).
+- Migration 017_customer_reviews.sql dan API review belum diterapkan ke database live sampai deployment terbaru selesai. Jangan mengklaim API review live sebelum migration ledger dan endpoint terverifikasi.
+- Backlog yang tetap terbuka: multi-item checkout, invoice detail/PDF, verifikasi akun/reset password/consent, kalkulasi ETA dan budget planner berbasis data, publikasi review ke halaman produk, serta integration test invoice privacy dan end-to-end browser.
