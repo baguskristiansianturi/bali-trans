@@ -30,10 +30,10 @@ func validFleetModelStatus(s string)bool{return s=="draft"||s=="active"||s=="arc
 func validFleetUnitStatus(s string)bool{return s=="active"||s=="maintenance"||s=="inactive"||s=="retired"}
 func (a *app) adminFleetModels(w http.ResponseWriter,r *http.Request){
  status:=strings.TrimSpace(r.URL.Query().Get("status"));if status!=""&&!validFleetModelStatus(status){writeError(w,400,"status model kendaraan tidak valid");return}
- rows,err:=a.db.Query(r.Context(),`SELECT id::text,make,model,COALESCE(variant,''),model_year,passenger_capacity,seat_count,status,created_at::text,updated_at::text FROM fleet_vehicle_models WHERE ($1='' OR status=$1) ORDER BY make,model,variant,id`,status)
+ rows,err:=a.db.Query(r.Context(),`SELECT m.id::text,m.make,m.model,COALESCE(m.variant,''),m.category_id::text,COALESCE(c.name,''),m.model_year,m.passenger_capacity,m.seat_count,m.status,m.created_at::text,m.updated_at::text FROM fleet_vehicle_models m LEFT JOIN fleet_vehicle_categories c ON c.id=m.category_id WHERE ($1='' OR m.status=$1) ORDER BY m.make,m.model,m.variant,m.id`,status)
  if err!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};defer rows.Close()
  items:=[]map[string]any{}
- for rows.Next(){var id,make,model,variant,st,created,updated string;var year,capacity,seats *int;if err:=rows.Scan(&id,&make,&model,&variant,&year,&capacity,&seats,&st,&created,&updated);err!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};items=append(items,map[string]any{"id":id,"make":make,"model":model,"variant":variant,"model_year":year,"passenger_capacity":capacity,"seat_count":seats,"status":st,"created_at":created,"updated_at":updated})}
+ for rows.Next(){var id,make,model,variant,categoryID,categoryName,st,created,updated string;var year,capacity,seats *int;if err:=rows.Scan(&id,&make,&model,&variant,&categoryID,&categoryName,&year,&capacity,&seats,&st,&created,&updated);err!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};items=append(items,map[string]any{"id":id,"make":make,"model":model,"variant":variant,"category_id":categoryID,"category_name":categoryName,"model_year":year,"passenger_capacity":capacity,"seat_count":seats,"status":st,"created_at":created,"updated_at":updated})}
  if rows.Err()!=nil{writeError(w,500,"gagal membaca master model kendaraan");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
 }
 func (a *app) createFleetModel(w http.ResponseWriter,r *http.Request){
