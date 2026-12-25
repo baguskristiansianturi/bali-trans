@@ -793,7 +793,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Audit awal `catalog.go`, `bookings.go`, `availability.go`, migrations 002/004/008 dan OpenAPI.
 - [x] Catat reusable foundations: canonical catalogue/rates, fleet model/unit, booking snapshots, vehicle allocation, vendor/assignment, itinerary/media.
 - [x] Catat gap taksonomi legacy, self-drive controls, ticket fulfillment, activity sessions/capacity, tour service components, pricing dimensions, multi-line booking, supplier lifecycle dan OpenAPI mismatch.
-- [ ] Buat mapping eksplisit legacy product types → enam kategori BDM tanpa mengubah record lama secara destruktif.
+- [~] Sediakan klasifikasi per-record; audit dan keputusan mapping data legacy masih harus dilakukan sebelum menetapkan kelompok pada record existing.
 - [ ] Audit semua produk existing dan data Bedugul untuk memastikan mapping tidak mengubah makna atau harga.
 - [ ] Tambahkan additive schema/API contract per kategori setelah mapping dan aturan bisnis disetujui; pertahankan legacy API selama masa transisi.
 - [ ] Bangun dan uji vertical slice kategori pertama sampai booking, operational fulfillment, pricing snapshot dan invoice terhubung.
@@ -805,4 +805,6 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Kunci lima kelompok komersial: sewa mobil dengan sopir, sewa mobil tanpa sopir, paket tur harian, paket tur beberapa hari, tiket aktivitas/pengalaman.
 - [x] Tegaskan konten adalah lapisan merchandising/penjualan yang mempresentasikan produk dan mengarahkan ke booking; destinasi dan artikel bukan produk.
 - [ ] Audit dan petakan legacy `activity` records: tiket pengalaman vs konten vs referensi operasional; jangan auto-migrate.
-- [ ] Sesuaikan product taxonomy, typed configuration, API/OpenAPI dan tests mengikuti model lima kelompok tanpa merusak data lama.
+- [x] Tambahkan `commercial_group` kanonis nullable untuk kompatibilitas, endpoint klasifikasi eksplisit dengan riwayat/audit, dan publish guard; migration 020 tidak mengubah record lama.
+- [x] Sinkronkan kontrak OpenAPI dan uji integrasi klasifikasi serta larangan publish produk yang belum diklasifikasikan.
+- [ ] Lanjutkan typed configuration untuk aturan self-drive, tiket (entitlement/slot/allotment/issuance/redemption), dan komponen tur.
