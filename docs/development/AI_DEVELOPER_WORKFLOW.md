@@ -38,3 +38,22 @@ The existing Railway service must keep its current build context at repository r
 
 ## Secrets and data safety
 Never print credentials, session cookies, customer records, or database contents in CI logs. Never reset production data or Owner accounts as a shortcut. Use staging for destructive migration tests; production migrations must be additive and reviewed.
+
+## Embedded BDM AI Developer
+
+The CMS includes an Owner-session authenticated AI Developer endpoint at `POST /api/v1/admin/assistant/chat`.
+It uses the OpenAI Responses API. Configure `OPENAI_API_KEY` server-side; `OPENAI_MODEL` is optional.
+The API key is never sent to the browser.
+
+The agent tool runtime:
+- calls existing admin API routes using the current Owner session;
+- reads repository files on the development branch;
+- commits code changes only to `rebuild/*` or `ai/*` branches;
+- dispatches backend CI through GitHub Actions.
+
+Configure `GITHUB_TOKEN` as a server-side secret with repository Contents: read/write and Actions: write permissions.
+Set `AI_DEVELOPER_BRANCH=rebuild/admin-cms-foundation` (default). Never set it to `main`.
+Conversation response IDs are stored per Owner in Postgres. Tool calls are written to `admin_ai_audit`.
+The runtime does not expose secrets, Owner passwords, or session cookies to the model.
+
+This establishes the embedded developer runtime; production deployment tooling and any external GS integrations must be connected as separate, audited tools before they are advertised as available.
