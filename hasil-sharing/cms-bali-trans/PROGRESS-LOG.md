@@ -1177,3 +1177,17 @@ Status verifikasi:
 - Railway verifier `6f7629c4-b86f-48ce-9723-b89dfd884972` VERIFIED: `/admin/` menampilkan halaman login Owner; verifier `73011a02-aef9-410a-97ab-df867eaa576a` VERIFIED: `dashboard-workspace.js` HTTP 200 dan memuat panel member; verifier `304dcbb7-fc03-4ca6-a24b-7d6062eb0078` VERIFIED: `/readyz` HTTP 200.
 - Batas verifikasi: verifier browser tidak masuk menggunakan kredensial Owner, sehingga bukti live yang tercatat mencakup halaman login dan asset dashboard, bukan sesi dashboard terautentikasi. Source browser smoke Admin CMS lulus; uji akhir visual pada HP pengguna tetap diperlukan sebagai acceptance test.
 - Tidak ada perubahan pada akun/kredensial Owner, booking lifecycle, alokasi armada, atau data database.
+
+
+## 25 Desember 2026 — Pencarian Armada Passenger-First dan Kategori Fleksibel
+
+- Mengikuti keputusan operasional terbaru: staf mencari kendaraan dari jumlah penumpang, waktu mulai, dan durasi terlebih dahulu. Pemilihan model/kategori dilakukan setelah sistem menampilkan unit yang tersedia.
+- Migration `019_fleet_categories_passenger_search.sql` menambahkan master kategori armada yang dapat dikembangkan dan seed enam kategori: Reguler, Premium, Luxury, Minivan, Bus, Super Bus.
+- Migration menyiapkan empat master model awal: Toyota Avanza/Rush ke Reguler; Mitsubishi Xpander/Toyota Innova Reborn ke Premium. Model dibuat `draft`, kapasitas tetap NULL sampai konfigurasi terverifikasi. Migration tidak membuat unit fisik.
+- `backend/fleet_search.go` menambahkan endpoint GET `/api/v1/admin/fleet/availability-search`, GET/POST `/api/v1/admin/fleet/categories`, dan POST `/api/v1/admin/fleet/models/{id}/category`. Route dilindungi autentikasi admin.
+- Pencarian mengevaluasi seluruh model aktif berkategori dengan kapasitas cukup, lalu hanya menghitung unit fisik aktif yang tidak terkena blokir atau alokasi held/confirmed pada rentang waktu yang diminta. Unit partner/on-demand dipisahkan sebagai opsi yang membutuhkan konfirmasi.
+- `backend/fleet.go` menampilkan kategori pada daftar master model. `admin/workspaces.js` menambahkan pencarian berdasarkan penumpang/jadwal/durasi, hasil berkelompok per kategori, pengelolaan kategori, dan pemetaan kategori saat membuat model.
+- `backend/fleet_search_integration_test.go` menguji hasil tersedia untuk unit fisik aktual dan perubahan menjadi unavailable ketika unit diblokir. Test menggunakan data CI yang dibersihkan, bukan data produksi.
+- Commit implementasi berurutan: `cb0b830c` migration awal; `aa9e3114` API; `7d7c790d` koreksi sumber kapasitas unit; `c98040f0` route; `0d93895d` assignment kategori untuk model lama; `5ef9bddc` UI Booking Desk/kategori; `6f9c832b` integration test; `81b699b7` cleanup test; `ce21b04f` response model kategori; `a2c416b9` audit transaksi kategori; `4b234dba` null-safe model listing; `ae8ab6c3` label kategori di UI; `e572b8ec` checklist.
+- Status pada saat catatan: source telah di-commit ke branch `main`; CI, deploy Railway, endpoint live, dan browser visual QA belum dinyatakan lulus sampai hasil workflow/verifier diperiksa.
+- Batas data yang disengaja: kapasitas model dan jumlah unit nyata belum disediakan. Empat model seed tetap draft dan tidak memiliki unit fisik. Karena itu pencarian tidak akan mengklaim unit tersedia berdasarkan model saja.
