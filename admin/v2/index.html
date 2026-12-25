@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102d4d">
+<title>BDM Trans — Admin CMS v2</title>
+<link rel="stylesheet" href="./app.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div id="auth" class="auth-screen">
+  <form id="loginForm" class="login-card">
+    <div class="brand-mark">BT</div>
+    <p class="eyebrow">BDM TRANS · OWNER WORKSPACE</p>
+    <h1>Masuk ke CMS</h1>
+    <p class="muted">Gunakan akun Owner yang sudah terdaftar.</p>
+    <label>Username<input id="username" name="username" autocomplete="username" required></label>
+    <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="primary" type="submit">Masuk</button>
+  </form>
+</div>
+<div id="workspace" class="workspace" hidden>
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark small">BT</span><span><b>BDM TRANS</b><small>ADMIN CMS</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav id="navigation" aria-label="Navigasi utama">
+      <button data-page="overview" class="nav-item active">Ringkasan</button>
+      <button data-page="bookings" class="nav-item">Reservasi & Booking</button>
+      <button data-page="fleet" class="nav-item">Armada</button>
+      <button data-page="customers" class="nav-item">Pelanggan</button>
+      <button data-page="products" class="nav-item">Layanan & Produk</button>
+      <button data-page="reviews" class="nav-item">Ulasan</button>
+      <button data-page="finance" class="nav-item">Invoice & Pembayaran</button>
+      <button data-page="settings" class="nav-item">Pengaturan</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="session-dot"></span><span>Sesi Owner aktif</span><button id="logout" type="button">Keluar</button></div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+  <main class="main">
+    <header class="topbar"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Buka navigasi">☰</button><div><p class="eyebrow">BDM TRANS · MANAGEMENT</p><h1 id="pageTitle">Ringkasan</h1></div><span class="owner-pill">OWNER</span></header>
+    <section id="pageContent" class="page-content" aria-live="polite"></section>
+  </main>
+</div>
+</body>
+</html>
