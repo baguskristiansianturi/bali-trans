@@ -196,8 +196,9 @@ The current repository already has useful primitives: Go API + PostgreSQL, custo
 
 However, these do **not yet prove** a complete channel-independent assisted-sale operation:
 - current booking creation is a one-item request, not a complete quote → accepted quote → multi-line order workflow;
-- the current booking API records source channel, but channel capture/attribution, external conversation reference and end-to-end channel workflows need contract and UI verification;
+- the current booking API records source channel, but channel capture/attribution, external conversation reference and end-to-end channel workflows need contract and UI verification. Current accepted booking channel values include website, WhatsApp, Instagram, phone, walk-in, agent, referral, admin and other; Facebook is not yet a distinct canonical value and must be added or explicitly mapped without losing attribution;
 - a staff booking path must be explicitly separated from member/public booking authentication and policy while reusing the same domain service;
+- current catalog rate creation writes a draft row directly into pricing_rates, and current product publication automatically activates all draft rates. This means proposed editor pricing and admin-approved commercial pricing are not yet separate; publication must no longer auto-approve prices. Introduce a distinct proposed-price record/state and an explicit commercial approval action before a rate can become active;
 - product authoring and official price approval need independent lifecycle and mutation permissions; an editor's provisional rate must not be treated as an active pricing rate without commercial approval;
 - quotations, invoice issue/delivery, manual payment evidence/verification and reconciliation are not yet one complete staff-assisted flow;
 - schedule/dispatch and supplier confirmation are incomplete across all five commercial groups;
