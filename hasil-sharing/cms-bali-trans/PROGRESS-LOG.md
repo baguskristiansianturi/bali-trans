@@ -1193,3 +1193,15 @@ Status verifikasi:
 - Batas data yang disengaja: kapasitas model dan jumlah unit nyata belum disediakan. Empat model seed tetap draft dan tidak memiliki unit fisik. Karena itu pencarian tidak akan mengklaim unit tersedia berdasarkan model saja.
 
 - Penyempurnaan setelah review: API PUT `/api/v1/admin/fleet/models/{id}` dan tombol Edit pada daftar model memungkinkan admin mengisi kapasitas, kategori, tahun/kursi, dan mengaktifkan model seed tanpa membuat record duplikat. Commit backend route/handler: `803889de`, `1ecb5817`, `0f03a130`; UI edit: `06677b3a`. Tes awal menemukan assertion migration ledger masih mengharapkan 18 migrasi; ekspektasi diperbarui menjadi 19 pada commit `8eba6442`. CI ulang harus menjadi bukti final sebelum deploy dinyatakan berhasil.
+
+### Validasi dan deployment lanjutan
+
+- Backend CI run `51758479686` pada commit `a6258114` PASS: Go tests (termasuk PostgreSQL integration), Go vet, API build, production Docker build, JavaScript syntax, dan OpenAPI YAML syntax.
+- Deployment Railway `a1c90cb5-de7d-469b-a994-3573d9ae18be` SUCCESS pada commit `46e7fc63f10928c08b5df8863a886e844e7dc893`.
+- Railway verifiers PASS:
+  - `/readyz` → HTTP 200 (`eb2649a6-dfde-47b5-abaf-0ea318e1269d`).
+  - Passenger-first fleet search route terdaftar dan dilindungi admin auth; tanpa sesi mengembalikan HTTP 401 (`3843a164-2d0e-417b-818f-4e2ffd76a233`).
+  - `/admin/` menampilkan Owner login form `#apiLoginForm` dan teks “Masuk ke CMS” (`ba85678d-8fc8-4cee-ac7a-1d10646a7f06`).
+- Browser workspace smoke pertama menemukan fixture pengujian lama belum memilih kategori wajib pada form model. Ini bukan kegagalan backend; smoke script diperbarui agar menyediakan kategori, memetakan model ke kategori, mengisi kapasitas, dan menguji hasil pencarian passenger-first. Perbaikan test fixture ada pada commit `5ba833e5`, `4e6e3f29`, dan `1494fbd5`. Validasi browser ulang masih berjalan.
+- Upaya menambahkan endpoint baru ke OpenAPI menghasilkan kegagalan YAML parser; perubahan OpenAPI tersebut dikembalikan ke baseline yang sebelumnya tervalidasi. Kontrak OpenAPI rinci untuk endpoint kategori/search menjadi pekerjaan dokumentasi terpisah dan tidak mengubah runtime API.
+- Verifikasi yang tersedia membuktikan service hidup, route baru terpasang dan terlindungi, serta login screen tersedia. Belum ada browser session Owner yang digunakan untuk membuktikan tampilan hasil pencarian setelah login; itu tetap acceptance check berikutnya.
