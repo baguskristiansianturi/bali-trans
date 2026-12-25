@@ -127,17 +127,53 @@ func (a *app) memberInvoicePDF(w http.ResponseWriter,r *http.Request){
 func pdfText(v any)string{if v==nil{return "-"};if p,ok:=v.(*string);ok{if p==nil{return "-"};return strings.TrimSpace(*p)};if raw,ok:=v.(json.RawMessage);ok{var bill map[string]any;if json.Unmarshal(raw,&bill)==nil{parts:=[]string{};for _,key:=range []string{"name","full_name","email","phone","address"}{if value:=strings.TrimSpace(fmt.Sprint(bill[key]));value!=""&&value!="<nil>"{parts=append(parts,value)}};if len(parts)>0{return strings.Join(parts," | ")}};return "-"};return strings.TrimSpace(fmt.Sprint(v))}
 func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
 func buildInvoicePDF(lines []string)[]byte{
- var content strings.Builder;content.WriteString("BT /F1 11 Tf 50 790 Td 15 TL ")
- for i,line:=range lines{if i>0{content.WriteString("T* ")};content.WriteString("("+pdfEscape(line)+") Tj ")}
- content.WriteString("ET")
- stream:=content.String()
- objects:=[]string{
-  "<< /Type /Catalog /Pages 2 0 R >>",
-  "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-  "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-  fmt.Sprintf("<< /Length %d >>\nstream\n%s\nendstream",len(stream),stream),
+ // Draw a clean A4 commercial invoice with a navy masthead, readable hierarchy,
+ // wrapped content and automatic page breaks. No external PDF service is required.
+ pages:=[][]string{{}}
+ y:=704
+ for _,raw:=range lines{
+  line:=strings.TrimSpace(raw)
+  if line==""{pages[len(pages)-1]=append(pages[len(pages)-1],"");y-=9;continue}
+  max:=86
+  for len(line)>max{cut:=max;for cut>max-16&&line[cut]!=' ' {cut--};if cut<=max-16{cut=max};pages[len(pages)-1]=append(pages[len(pages)-1],line[:cut]);line=strings.TrimSpace(line[cut:]);y-=15;if y<58{pages=append(pages,[]string{});y=760}}
+  pages[len(pages)-1]=append(pages[len(pages)-1],line);y-=17
+  if y<58{pages=append(pages,[]string{});y=760}
  }
+ if len(pages)>1&&len(pages[len(pages)-1])==0{pages=pages[:len(pages)-1]}
+ streams:=make([]string,len(pages))
+ for pi,items:=range pages{
+  var c strings.Builder
+  c.WriteString("q 0.055 0.16 0.29 rg 0 742 595 100 re f Q\n")
+  c.WriteString("BT /F2 19 Tf 42 803 Td (BALI TRANS) Tj ET\n")
+  c.WriteString("BT /F1 8 Tf 42 783 Td (TRAVEL AND TOUR SERVICES) Tj ET\n")
+  c.WriteString("BT /F2 18 Tf 42 755 Td (INVOICE) Tj ET\n")
+  c.WriteString("q 0.90 0.94 0.97 rg 0 728 595 1 re f Q\n")
+  yy:=704
+  for i,item:=range items{
+   if item==""{yy-=8;continue}
+   bold:=strings.HasPrefix(item,"TOTAL:")||strings.HasPrefix(item,"Sisa tagihan:")||strings.HasPrefix(item,"Ditagihkan kepada:")||strings.HasPrefix(item,"Riwayat pembayaran:")||strings.HasPrefix(item,"INVOICE:")
+   if strings.HasPrefix(item,"TOTAL:")||strings.HasPrefix(item,"Sisa tagihan:"){c.WriteString(fmt.Sprintf("q 0.94 0.96 0.98 rg 36 %d 523 20 re f Q\n",yy-5))}
+   font:="/F1";size:=10
+   if bold{font="/F2";size=10}
+   if strings.HasPrefix(item,"TOTAL:"){size=12}
+   c.WriteString(fmt.Sprintf("BT %s %d Tf 42 %d Td (%s) Tj ET\n",font,size,yy,pdfEscape(item)))
+   yy-=17
+  }
+  c.WriteString("q 0.88 0.91 0.94 RG 0.5 w 36 42 m 559 42 l S Q\n")
+  c.WriteString(fmt.Sprintf("BT /F1 8 Tf 42 27 Td (Bali Trans | Dokumen komersial | Halaman %d dari %d) Tj ET\n",pi+1,len(pages)))
+  streams[pi]=c.String()
+ }
+ // PDF object graph: catalog, page tree, two standard fonts, then page/content pairs.
+ objects:=[]string{"","", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"}
+ kids:=make([]string,0,len(pages))
+ for i,stream:=range streams{
+  pageID:=5+i*2;contentID:=pageID+1
+  kids=append(kids,fmt.Sprintf("%d 0 R",pageID))
+  objects=append(objects,fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>",contentID))
+  objects=append(objects,fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream",len(stream),stream))
+ }
+ objects[0]="<< /Type /Catalog /Pages 2 0 R >>"
+ objects[1]=fmt.Sprintf("<< /Type /Pages /Kids [%s] /Count %d >>",strings.Join(kids," "),len(pages))
  var out bytes.Buffer;out.WriteString("%PDF-1.4\n");offsets:=[]int{0}
  for i,obj:=range objects{offsets=append(offsets,out.Len());fmt.Fprintf(&out,"%d 0 obj\n%s\nendobj\n",i+1,obj)}
  xref:=out.Len();fmt.Fprintf(&out,"xref\n0 %d\n0000000000 65535 f \n",len(offsets))
