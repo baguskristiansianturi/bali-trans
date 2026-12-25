@@ -66,3 +66,33 @@
 .bt-bottom-nav button span{font-size:17px;line-height:1.1}.bt-bottom-nav button.active{background:#edf3f8;color:#193f60;font-weight:800}
 }
 @media(min-width:701px){.bt-bottom-nav{display:none!important}}
+
+/* Shared operational workspace presentation for Booking and Fleet. */
+#view-bookings,#view-fleet{max-width:1180px}
+#view-bookings .heading h1,#view-fleet .heading h1{font-size:26px}
+#view-bookings .section-card,#view-fleet .section-card{border-radius:14px;box-shadow:0 2px 8px rgba(25,55,80,.025)}
+#view-bookings .toolbar input,#view-bookings .toolbar select{min-height:42px;border-radius:9px}
+#view-bookings .workspace-table th,#view-fleet .workspace-table th{background:#f5f8fb;color:#6b7f91}
+#view-bookings .workspace-table td,#view-fleet .workspace-table td{padding:13px 11px}
+#view-bookings .workspace-table tbody tr:hover,#view-fleet .workspace-table tbody tr:hover{background:#f8fafc}
+#view-fleet .notice{border-radius:12px}
+#view-fleet .grid-two{gap:14px}
+#view-fleet .section-head h2,#view-bookings .section-head h2{font-size:15px}
+#view-fleet .workspace-form button,#view-bookings .workspace-form button{justify-self:start}
+#view-fleet .workspace-form input,#view-fleet .workspace-form select,#view-fleet .workspace-form textarea,#view-bookings .workspace-form input,#view-bookings .workspace-form select,#view-bookings .workspace-form textarea{border-radius:9px}
+@media(max-width:700px){
+#view-bookings,#view-fleet{padding-bottom:24px}
+#view-bookings .heading,#view-fleet .heading{display:flex;flex-direction:column;gap:10px}
+#view-bookings .heading h1,#view-fleet .heading h1{font-size:23px}
+#view-bookings .section-card,#view-fleet .section-card{padding:13px;margin-bottom:11px}
+#view-fleet .grid-two{grid-template-columns:1fr;gap:10px}
+#view-bookings .toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.8fr);gap:7px}
+#view-bookings .toolbar input,#view-bookings .toolbar select{min-width:0;width:100%;font-size:10px;padding:9px}
+#view-fleet .field-grid,#view-bookings .field-grid{grid-template-columns:1fr;gap:10px}
+#view-fleet .field-grid .wide,#view-bookings .field-grid .wide{grid-column:auto}
+#view-fleet .workspace-form .field-grid{grid-template-columns:1fr}
+#view-fleet .workspace-table,#view-bookings .workspace-table{min-width:680px}
+#view-fleet .table-wrap,#view-bookings .table-wrap{border:1px solid #edf0f3;border-radius:9px}
+#view-fleet .form-actions,#view-bookings .form-actions{align-items:stretch}
+#view-fleet .form-actions .button,#view-bookings .form-actions .button{flex:1}
+}
