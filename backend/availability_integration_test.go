@@ -37,16 +37,18 @@ func TestFleetAvailabilityAllocationAndCancellationRelease(t *testing.T){
  if err:=db.QueryRow(ctx,"SELECT customer_id::text FROM bookings WHERE id=$1",bookingID).Scan(&customerID);err!=nil{t.Fatal(err)}
  transition:=func(status,reason string){req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/status",strings.NewReader(fmt.Sprintf(`{"status":%q,"reason":%q}`,status,reason))).WithContext(context.WithValue(ctx,sessionUserKey,actorID));req.SetPathValue("id",bookingID);rr:=httptest.NewRecorder();a.changeBookingStatus(rr,req);if rr.Code!=http.StatusOK{t.Fatalf("transition to %s=%d %s",status,rr.Code,rr.Body.String())}}
  checkAvailability:=func(want string){q:=url.Values{"product_id":[]string{productID},"starts_at":[]string{start.Format(time.RFC3339)},"ends_at":[]string{end.Format(time.RFC3339)},"passenger_count":[]string{"3"}};req:=httptest.NewRequest(http.MethodGet,"/api/v1/admin/availability?"+q.Encode(),nil).WithContext(ctx);rr:=httptest.NewRecorder();a.adminAvailability(rr,req);if rr.Code!=http.StatusOK{t.Fatalf("availability=%d %s",rr.Code,rr.Body.String())};var out struct{Status string `json:"status"`};if err:=json.Unmarshal(rr.Body.Bytes(),&out);err!=nil{t.Fatal(err)};if out.Status!=want{t.Fatalf("availability want %s got %s body=%s",want,out.Status,rr.Body.String())}}
- allocate:=func(wantStatus string){req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/allocate",strings.NewReader(fmt.Sprintf(`{"booking_item_id":%q,"fleet_unit_ids":[%q],"hold_minutes":30}`,itemID,unitID))).WithContext(context.WithValue(ctx,sessionUserKey,actorID));req.SetPathValue("id",bookingID);rr:=httptest.NewRecorder();a.allocateBookingItem(rr,req);if rr.Code!=http.StatusCreated{t.Fatalf("allocate=%d %s",rr.Code,rr.Body.String())};var out struct{Status string `json:"status"`;Allocations []struct{ID string `json:"id"`} `json:"allocations"`};if err:=json.Unmarshal(rr.Body.Bytes(),&out);err!=nil{t.Fatal(err)};if out.Status!=wantStatus||len(out.Allocations)!=1{t.Fatalf("allocation response unexpected: %+v",out)};allocationID=out.Allocations[0].ID}
- checkAvailability("available")
+
+ if err:=db.QueryRow(ctx,"SELECT id::text FROM booking_vehicle_allocations WHERE booking_item_id=$1 AND status='held'",itemID).Scan(&allocationID);err!=nil{t.Fatalf("checkout should reserve a real vehicle: %v",err)}
+ checkAvailability("unavailable")
  transition("pending_confirmation","")
  transition("pending_payment","")
- allocate("held")
- checkAvailability("unavailable")
- releaseReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/allocations/"+allocationID+"/release",nil).WithContext(context.WithValue(ctx,sessionUserKey,actorID));releaseReq.SetPathValue("id",bookingID);releaseReq.SetPathValue("allocation_id",allocationID);releaseRec:=httptest.NewRecorder();a.releaseBookingAllocation(releaseRec,releaseReq);if releaseRec.Code!=http.StatusOK{t.Fatalf("release=%d %s",releaseRec.Code,releaseRec.Body.String())}
- checkAvailability("available")
+ var holdExpiry *time.Time
+ if err:=db.QueryRow(ctx,"SELECT hold_expires_at FROM booking_vehicle_allocations WHERE id=$1",allocationID).Scan(&holdExpiry);err!=nil{t.Fatal(err)}
+ if holdExpiry!=nil{t.Fatal("inquiry reservation must remain held until admin confirms or cancels")}
  transition("confirmed","")
- allocate("confirmed")
+ var confirmedStatus string
+ if err:=db.QueryRow(ctx,"SELECT status FROM booking_vehicle_allocations WHERE id=$1",allocationID).Scan(&confirmedStatus);err!=nil{t.Fatal(err)}
+ if confirmedStatus!="confirmed"{t.Fatalf("confirmed booking should confirm vehicle allocation, got %s",confirmedStatus)}
  transition("cancelled","Customer cancelled")
  var allocationStatus string;if err:=db.QueryRow(ctx,"SELECT status FROM booking_vehicle_allocations WHERE id=$1",allocationID).Scan(&allocationStatus);err!=nil{t.Fatal(err)};if allocationStatus!="released"{t.Fatalf("cancelled booking must release confirmed fleet allocation, got %s",allocationStatus)}
  checkAvailability("available")
