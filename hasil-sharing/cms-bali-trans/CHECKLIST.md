@@ -654,7 +654,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Monitor booking admin menampilkan metode dan status pembayaran secara terpisah.
 - [x] Integration test member mencakup isolasi Cart lintas akun, review hanya untuk booking selesai milik sendiri, revisi edit/moderasi, pembuatan booking, ownership detail/list, dan penolakan bank transfer.
 - [ ] Deployment terbaru yang membawa migration 017 dan API review ke Railway serta verifikasi migration ledger.
-- [ ] End-to-end browser test menggunakan akun member uji terkontrol untuk register/login → cart → booking → status → invoice → review.
+- [ ] End-to-end browser test menggunakan akun member uji terkontrol untuk register/login → checkout → booking → status → invoice → review; admin follow-up WhatsApp ditambahkan di detail booking.
 - [ ] Checkout keranjang multi-item dengan pilihan tanggal/rate per item; saat ini form booking mengirim satu item per booking.
 - [ ] Halaman/detail dan unduh PDF invoice member.
 - [ ] Verifikasi email/telepon, reset password, dan persetujuan privasi/marketing terstruktur.
