@@ -703,5 +703,5 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Pembuatan booking sewa mobil mengunci unit nyata di dalam transaksi database dan membuat alokasi held tanpa kedaluwarsa; status confirmed mengubah alokasi menjadi confirmed, sedangkan cancelled/completed melepaskan unit.
 - [x] Admin dapat menghubungkan produk sewa mobil ke tipe kendaraan. Harga tetap memakai pricing rate produk yang sudah ada, bukan tabel harga kendaraan duplikat.
 - [~] UI kalender dan pemetaan armada ditambahkan; CI dan live browser test masih berjalan.
-- [ ] Deploy migration 018 dan backend ke Railway; verifikasi live quote, booking, kalender, dan penolakan bentrok.
+- [~] Migration 018 dan backend commit 58242780 telah deploy ke Railway (5ae840cb-d46c-4a02-b37f-49058a562269); verifier /readyz PASS 200 dan route kalender PASS 401 tanpa sesi. Verifikasi alur booking/quote dengan sesi admin/member di produksi masih terbuka.
 - [ ] Tambahkan daftar khusus booking lama yang belum memiliki alokasi kendaraan dan rekonsiliasi manualnya sebelum operasional penuh.
