@@ -612,3 +612,16 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 
 - [x] Koreksi tes CI: ekspektasi migration ledger disesuaikan menjadi 13 dan smoke test menunggu menu keuangan yang dimuat dinamis.
 - [ ] CI ulang harus PASS; backend Railway masih menunggu izin deploy.
+
+
+## B5 — Implementasi awal member & Holiday Planner (25 Desember 2026)
+- [x] Migration 016 untuk wishlist, keranjang, itinerary, dan agenda harian persisten.
+- [x] API member wishlist (list/tambah/hapus) dengan session customer dan ownership scope.
+- [x] API itinerary (list/buat) dengan anchor kedatangan/kepulangan, lokasi, party size, anggaran, mata uang, timezone, dan catatan.
+- [x] API agenda itinerary (list/tambah/hapus) dengan tanggal, jam, item, lokasi, estimasi biaya, durasi, dan urutan.
+- [x] Route member dipasang di middleware autentikasi member dan CSRF token tersedia ke client.
+- [x] Member Area menampilkan navigasi, wishlist, formulir Holiday Planner, daftar itinerary, serta section keranjang/booking/review/invoice/profil.
+- [ ] API dan UI keranjang, booking milik member, status booking, review, invoice belum selesai.
+- [ ] Tambah item wishlist/katalog langsung ke itinerary dari halaman publik; saat ini API agenda menerima item yang dikirim client.
+- [ ] Edit/reorder agenda dan validasi konflik waktu/rute, kalkulasi budget harian, serta peringatan jadwal belum selesai.
+- [ ] Uji integrasi PostgreSQL, ownership/IDOR, CI Go, dan verifikasi deploy live belum selesai.
