@@ -994,6 +994,59 @@ paths:
       security: [{ memberSessionCookie: [], csrfHeader: [] }]
       responses:
         '204': { description: Cart item removed }
+  /api/v1/member/wishlist/{id}:
+    delete:
+      tags: [Member Commerce]
+      security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Wishlist item removed }
+  /api/v1/member/itineraries:
+    get:
+      tags: [Member Planner]
+      security: [{ memberSessionCookie: [] }]
+      responses:
+        '200': { description: Member trip plans }
+    post:
+      tags: [Member Planner]
+      security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Trip plan created }
+  /api/v1/member/itineraries/{id}/items:
+    get:
+      tags: [Member Planner]
+      security: [{ memberSessionCookie: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Daily itinerary items }
+    post:
+      tags: [Member Planner]
+      security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '201': { description: Agenda item added }
+  /api/v1/member/itineraries/{id}/items/{item_id}:
+    put:
+      tags: [Member Planner]
+      summary: Update, reschedule, or reorder a saved itinerary item
+      security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: path, name: item_id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Itinerary item updated }
+        '404': { description: Itinerary or item not found for this member }
+    delete:
+      tags: [Member Planner]
+      security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: path, name: item_id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Agenda item removed }
   /api/v1/member/bookings:
     get:
       tags: [Member Commerce]
