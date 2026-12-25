@@ -693,3 +693,15 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Browser live: tab Daftar akun membuka form pendaftaran dan tombol Buat akun tampil.
 - [x] Live member cart tanpa sesi tetap mengembalikan 401.
 - [ ] E2E login dengan akun member sah dan pengujian submit form/cart/booking/invoice di browser masih belum dijalankan; API logic diuji melalui PostgreSQL integration tests.
+
+
+## B6 — Armada dan kalender ketersediaan (26 Desember 2026)
+- [x] Backend menyediakan kalender per unit yang menggabungkan alokasi booking aktif dan blokir operasional/perawatan.
+- [x] Admin dapat membuat dan membatalkan blokir jadwal; database menolak blokir yang bentrok dengan booking/alokasi atau blokir lain.
+- [x] Unit kendaraan tidak lagi mewajibkan kode inventaris buatan; plat nomor boleh menjadi identitas operasional yang terlihat, UUID hanya kunci internal.
+- [x] Checkout sewa mobil memeriksa ketersediaan armada dari model yang dihubungkan ke produk.
+- [x] Pembuatan booking sewa mobil mengunci unit nyata di dalam transaksi database dan membuat alokasi held tanpa kedaluwarsa; status confirmed mengubah alokasi menjadi confirmed, sedangkan cancelled/completed melepaskan unit.
+- [x] Admin dapat menghubungkan produk sewa mobil ke tipe kendaraan. Harga tetap memakai pricing rate produk yang sudah ada, bukan tabel harga kendaraan duplikat.
+- [~] UI kalender dan pemetaan armada ditambahkan; CI dan live browser test masih berjalan.
+- [ ] Deploy migration 018 dan backend ke Railway; verifikasi live quote, booking, kalender, dan penolakan bentrok.
+- [ ] Tambahkan daftar khusus booking lama yang belum memiliki alokasi kendaraan dan rekonsiliasi manualnya sebelum operasional penuh.
