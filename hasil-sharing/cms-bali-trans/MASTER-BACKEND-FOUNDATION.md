@@ -234,3 +234,59 @@ The additive migration 014 introduces a separate editorial domain rather than fo
 - Fleet extension adds vendor linkage, color/acquisition/odometer fields, unit status history, typed registration/insurance/inspection/permit/ownership/contract documents with expiry, odometer logs, and vehicle expenses linkable to a booking. Sensitive fleet documents must be stored with private/restricted media visibility and signed access; never expose them through public catalogue APIs.
 - Existing document numbering foundation remains canonical: policies and period sequences are independent of the invoice UI. The Owner API can configure prefixes for quotation, commercial invoice, receipt, and credit note. Current format is PREFIX-YYYYMM-0001; sequence allocation is transactional and collision-safe. Issue date defaults to the Bali business date (Asia/Makassar). Changing a prefix affects future issues only; existing issued numbers are immutable.
 - Migration 014 is live on Neon via Railway deployment `cf71939a-3531-42ad-923e-e974b7e7b066` (commit `85345328a06517cafb0867f90afbf9ca5fc1f322`). Live ledger and 12 new tables were verified; blog/fleet business rows remain empty until Owner enters real data. PostgreSQL integration tests, Go vet, API build, and Docker build passed. Next backend vertical slice: blog CRUD/editorial lifecycle/public read API, then fleet documents/odometer/expense APIs, followed by media storage adapter.
+
+## 13. Customer Member Area & Holiday Planner (BDM experience)
+
+The customer portal is a first-class product surface over the same customer, catalogue, booking, invoice and payment records. It must not become a second booking database or a localStorage-only application.
+
+### Member account and personal workspace
+- Registration, login, logout, email/phone verification and password recovery; account profile, contact details, preferred language and privacy/marketing consent.
+- Responsive member dashboard with clear upcoming trip, booking actions, saved items and itinerary summary.
+- Wishlist: save/unsave published products, activities, attractions and places; preserve source and timestamps; allow adding a saved item directly to an itinerary.
+- Cart: multi-item selection, quantity/guest details, service dates, price revalidation and checkout. Cart is not a booking and must not reserve inventory.
+- Bookings: list, detail, booking reference, status timeline, service details, cancellation/change request rules, payment method/status and linked invoice.
+- Reviews: create review only for eligible completed/verified bookings or products under configured policy; edit own review within policy; moderation, publication status and audit history.
+- Invoices: customer-safe invoice list/detail/download; issued financial snapshots are immutable. Do not expose internal finance notes or other customers' documents.
+
+### Holiday planner / itinerary workspace
+The planner is a parallel core feature, not a checkout prerequisite. A member can create multiple trip plans, including a plan that is still exploratory and not yet booked.
+
+Each plan supports:
+- trip name, destination/area, arrival date/time/place, departure date/time/place, timezone (default Asia/Makassar), party size and traveller notes;
+- daily schedule with date, start/end time, flexible time blocks, free-and-easy blocks, travel/transit buffers and overnight/accommodation notes;
+- adding items from wishlist, public search, product/activity/destination pages, or manual custom notes;
+- ordering, moving between days, editing/removing, duplicate detection, map/location references where available, estimated visit duration and travel time;
+- estimated cost per item and per day, optional transport/meal/accommodation/other budget lines, currency and contingency allowance;
+- budget summary (planned, estimated, booked/confirmed, remaining), time summary and warnings for overlap, impossible travel order, insufficient transit buffer, items outside arrival/departure window, and overfull days;
+- clear distinction between estimated/unverified costs and confirmed catalogue quotes. Recalculate estimates when dates, party size, products or rates change; preserve user-entered budget assumptions and show their source.
+
+Planning rules:
+1. A wishlist item is only a saved reference; it does not enter the itinerary until the member adds it.
+2. Search results can be added to a plan without adding to cart or creating a booking.
+3. Itinerary entries are not bookings and do not reserve fleet, tickets, rooms or activity inventory.
+4. Cart/checkout revalidates current prices, eligibility and availability; never trust itinerary estimates as payable totals.
+5. Arrival/departure anchors and free-and-easy blocks are respected. The planner warns about conflicts and implausible travel times; it must not silently rearrange the member's plan.
+6. Do not invent travel times, availability or costs. Use sourced route/quote data when available and mark unknown values as estimates needing confirmation.
+7. Member owns private plans by default. Sharing/export and collaborative planning require explicit access controls and are a later extension.
+
+### Booking and payment journey
+Public/member booking flow: select product(s) → configure dates, time, guests and options → review server quote → sign in/register or continue under an explicitly supported guest policy → checkout → choose payment method → submit idempotently → receive booking reference and status page.
+
+Payment method policy for initial release:
+- Cash / pay on the day or at the agreed service location is the only enabled method, with exact collection instructions controlled by admin.
+- Bank transfer, credit/debit card, e-wallet and payment gateway choices may be displayed as disabled "Segera tersedia" options, with no selectable control, no payment attempt and no misleading checkout success.
+- Backend must reject disabled method IDs even if a client crafts a request.
+- Booking confirmation and payment status are separate. A booking can be received/pending confirmation while cash collection remains unpaid; never mark it paid merely because the customer selected pay on the day.
+- Keep a provider-neutral payment-method and payment-attempt model so a gateway can be enabled later without redesigning checkout.
+
+### Required customer API domains (target contract; not all implemented)
+- /api/v1/member/register, /login, /logout, /me (existing identity slice to be audited and completed).
+- /api/v1/member/wishlist and /wishlist/{id}
+- /api/v1/member/cart and /cart/items
+- /api/v1/member/bookings, /bookings/{id}, /bookings/{id}/change-requests
+- /api/v1/member/reviews and /reviews/{id}
+- /api/v1/member/invoices and /invoices/{id}
+- /api/v1/member/itineraries, /itineraries/{id}, /itineraries/{id}/days, /days/{id}/items
+- /api/v1/payment-methods (public catalogue exposes enabled/disabled state and user-safe label only)
+All member-owned reads and writes must be scoped to the authenticated customer ID on the server. UUID guessing must never grant access to another member's data.
+
