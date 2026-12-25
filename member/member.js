@@ -35,7 +35,7 @@ async function loadInvoices(){
  try{
   const d=await request('/member/invoices');box.replaceChildren();
   if(!d.items.length){box.append(el('p','muted','Belum ada invoice yang diterbitkan.'));return}
-  d.items.forEach(x=>{const row=el('article','saved-item');row.append(el('b','',x.invoice_number+' · '+x.status),el('small','',new Intl.NumberFormat('id-ID',{style:'currency',currency:x.currency||'IDR',maximumFractionDigits:0}).format(Number(x.total_amount||0))),el('small','', 'Dibayar: '+x.amount_paid));const open=el('button','secondary','Lihat invoice');open.type='button';open.addEventListener('click',()=>showInvoice(x.id));row.append(open);box.append(row)})
+  d.items.forEach(x=>{const row=el('article','saved-item');row.append(el('b','',x.invoice_number+' · '+x.status),el('small','',new Intl.NumberFormat('id-ID',{style:'currency',currency:x.currency||'IDR',maximumFractionDigits:0}).format(Number(x.total_amount||0))),el('small','', 'Dibayar: '+x.amount_paid));const open=el('button','secondary','Lihat invoice');open.type='button';open.addEventListener('click',()=>showInvoice(x.id));row.append(open);const download=el('button','secondary','Unduh PDF');download.type='button';download.addEventListener('click',async()=>{try{const response=await fetch('/api/v1/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'same-origin'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';link.click();URL.revokeObjectURL(url)}catch(err){alert(err.message)}});row.append(download);box.append(row)})
  }catch(e){box.replaceChildren(el('p','muted',e.message))}
 }
 async function showInvoice(id){
