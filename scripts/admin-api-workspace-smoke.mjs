@@ -69,6 +69,7 @@ try{
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
   await openView('crm');
   await page.locator('#crmNewCustomer').click();
+  if(await page.locator('#crmCustomerForm [name=full_name]').count()!==1)throw new Error('CRM customer form must contain exactly one full_name field');
   await page.locator('#crmCustomerForm [name=full_name]').fill('CI CRM Customer');
   await page.locator('#crmCustomerForm [name=email]').fill('crm-ci@example.test');
   await page.locator('#crmCustomerForm [name=phone]').fill('+628123450001');
@@ -79,6 +80,7 @@ try{
   await page.locator('#crmCustomerForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer Updated'));
   await page.locator('#crmNewLead').click();
+  if(await page.locator('#crmLeadForm [name=subject]').count()!==1)throw new Error('CRM lead form must contain exactly one subject field');
   await page.locator('#crmLeadForm [name=subject]').fill('CI family tour enquiry');
   await page.locator('#crmLeadForm [name=source_channel]').selectOption('whatsapp');
   await page.locator('#crmLeadForm [name=customer_id]').selectOption('customer-ci-1');
