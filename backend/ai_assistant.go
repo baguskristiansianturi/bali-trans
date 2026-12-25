@@ -42,7 +42,7 @@ type assistantOutputItem struct {
 	Text      string          `json:"text"`
 	Name      string          `json:"name"`
 	CallID    string          `json:"call_id"`
-	Arguments json.RawMessage `json:"arguments"`
+	Arguments string `json:"arguments"`
 	Content   []struct {
 		Type string `json:"type"`
 		Text string `json:"text"`
@@ -105,7 +105,7 @@ func (a *app) assistantChat(w http.ResponseWriter, r *http.Request) {
 			}
 			if item.Type == "function_call" {
 				var args map[string]any
-				if json.Unmarshal(item.Arguments, &args) != nil { args = map[string]any{} }
+				if json.Unmarshal([]byte(item.Arguments), &args) != nil { args = map[string]any{} }
 				toolResult := a.runAssistantTool(r, userID, item.Name, args)
 				encoded, _ := json.Marshal(toolResult)
 				outputs = append(outputs, map[string]any{"type":"function_call_output","call_id":item.CallID,"output":string(encoded)})
