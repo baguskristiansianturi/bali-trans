@@ -1217,3 +1217,13 @@ Status verifikasi:
 - Sinkronisasi dilakukan segera setelah mutasi sukses dari admin workspaces (booking, armada, CRM, harga/promo, review, invoice/pembayaran, katalog), ketika tab kembali aktif, serta polling 15 detik sebagai fallback.
 - Ditambahkan `backend/dashboard_metrics_integration_test.go`: pada database CI unit owned aktif menaikkan angka ketersediaan; ketika blok operasional aktif dibuat, unit yang sama langsung keluar dari angka tersedia. Backend CI run `51760693954` PASS pada commit `8db35536`; run validasi lanjutan untuk perubahan frontend dan smoke browser menyusul.
 - Browser smoke diperluas untuk memastikan hanya ada satu `#view-command`, nilai awal `0 / 0`, lalu berubah menjadi `1 / 1` setelah unit CI dibuat. Tidak ada data CI yang ditulis ke database produksi.
+
+### Bukti akhir — 25 Desember 2026
+
+- Backend CI `51761687563` PASS pada commit `7dde4371d89a2a7f54c5ca6e4d810e9fcbadd29e`: Go race tests (termasuk integration test snapshot armada), Go vet, API build, dan production Docker build.
+- Source/browser CI `51761687560` PASS pada commit yang sama: JavaScript syntax, route regression, authenticated Admin CMS workspace/persistence browser test, responsive activity browser test, mobile browser smoke, dan asset/CSS checks.
+- GitHub Pages deploy run `51761687530` SUCCESS pada commit `7dde4371`.
+- Railway production deployment `444e99e7-6672-4e68-960f-40d09cfb5979` SUCCESS pada commit `7dde4371d89a2a7f54c5ca6e4d810e9fcbadd29e`.
+- Railway verifiers PASS pada deployment tersebut: `/readyz` 200; `/admin/dashboard-workspace.js` 200; `/admin/api-admin.js` 200; `/admin/dashboard-workspace.css` 200; `/api/v1/admin/dashboard/summary` 401 tanpa sesi admin (route terdaftar dan terlindungi).
+- Final implementation: satu snapshot read-only Repeatable Read; model berstatus archived tidak dihitung sebagai armada tersedia; partner dan on-demand dipisah sebagai perlu konfirmasi; update segera dari semua workspace admin, polling 15 detik, refresh saat tab aktif kembali; status sinkron terlihat di mobile; fallback tanpa `AbortSignal.timeout` untuk browser Android lama.
+- Belum dilakukan login Owner pada perangkat pengguna. Tidak ada kredensial Owner yang diubah dan tidak ada unit/booking contoh yang ditulis ke database produksi. Sisa acceptance visual dilakukan melalui akun Owner yang sudah ada.
