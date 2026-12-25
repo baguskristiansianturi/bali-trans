@@ -39,8 +39,8 @@ func (a *app) classifyCatalogProduct(w http.ResponseWriter, r *http.Request) {
 	defer tx.Rollback(r.Context())
 
 	id := r.PathValue("id")
-	var previous string
-	err = tx.QueryRow(r.Context(), "SELECT COALESCE(commercial_group,'' ) FROM catalog_products WHERE id=$1 FOR UPDATE", id).Scan(&previous)
+	var previous, productType string
+	err = tx.QueryRow(r.Context(), "SELECT COALESCE(commercial_group,''),product_type FROM catalog_products WHERE id=$1 FOR UPDATE", id).Scan(&previous,&productType)
 	if err == pgx.ErrNoRows {
 		writeError(w, http.StatusNotFound, "produk katalog tidak ditemukan")
 		return
@@ -49,6 +49,7 @@ func (a *app) classifyCatalogProduct(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "ID produk katalog tidak valid")
 		return
 	}
+	if in.CommercialGroup=="rental_with_driver" && productType!="car_rental" { writeError(w,http.StatusConflict,"kelompok rental_with_driver hanya dapat dipakai pada produk car_rental"); return }
 	if previous == in.CommercialGroup {
 		if err := tx.Commit(r.Context()); err != nil {
 			writeError(w, http.StatusInternalServerError, "gagal menyelesaikan klasifikasi produk")
