@@ -62,9 +62,10 @@ async function refresh(){
   const actionItems=pending.slice(0,3).map((b,i)=>({tone:i===0?'red':'yellow',title:b.booking_code,desc:(b.customer_name||'Pelanggan')+' · '+b.status.replaceAll('_',' '),id:b.id,tag:i===0?'Prioritas':'Menunggu'}));
   us.filter(u=>u.operational_status==='maintenance').slice(0,2).forEach(u=>actionItems.push({tone:'red',title:u.license_plate||u.make+' '+u.model,desc:'Kendaraan sedang dalam perawatan',tag:'Segera'}));
   if(!us.length&&maintenance>0)actionItems.push({tone:'red',title:maintenance+' unit dalam perawatan',desc:'Periksa status inventaris armada',tag:'Armada'});
-  $('btActionCount').textContent=String(actionItems.length+(summary.follow_ups_due||0));
-  $('btActionFoot').textContent=(summary.follow_ups_due||0)+' follow-up jatuh tempo';
-  $('btBellCount').textContent=String(actionItems.length+(summary.follow_ups_due||0));
+  const actionTotal=Number(summary.bookings_need_action||0)+Number(summary.follow_ups_due||0)+maintenance;
+  $('btActionCount').textContent=String(actionTotal);
+  $('btActionFoot').textContent=Number(summary.bookings_need_action||0)+' booking · '+maintenance+' unit perawatan · '+Number(summary.follow_ups_due||0)+' follow-up';
+  $('btBellCount').textContent=String(actionTotal);
   $('btSystemTime').textContent=fmt(summary.generated_at||new Date(),{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WITA';
   $('btBookingDate').textContent=fmt(today,{weekday:'long',day:'numeric',month:'long'});
   $('btActionList').innerHTML=actionItems.length?actionItems.slice(0,4).map(x=>'<button class="bt-action-row" '+(x.id?'data-booking-open="'+esc(x.id)+'"':'data-jump="fleet"')+'><i class="bt-dot '+x.tone+'"></i><span><b>'+esc(x.title)+'</b><small>'+esc(x.desc)+'</small></span><em class="bt-tag '+x.tone+'">'+esc(x.tag)+'</em><strong>›</strong></button>').join(''):empty('Tidak ada tindakan prioritas saat ini.');
