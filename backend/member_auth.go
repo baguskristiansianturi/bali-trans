@@ -81,13 +81,21 @@ func subtleConstantTimeEqual(a,b string)bool{return subtle.ConstantTimeCompare([
 func subtleConstantTimeBytes(a,b []byte)bool{return subtle.ConstantTimeCompare(a,b)==1}
 
 func (a *app) memberMe(w http.ResponseWriter,r *http.Request) {
-	id:=r.Context().Value(memberUserKey).(string)
-	var out map[string]any
-	var accountID,customerID,name,email,phone,country,language,created string
-	err:=a.db.QueryRow(r.Context(),"SELECT a.id::text,c.id::text,c.full_name,a.email,COALESCE(c.phone,''),COALESCE(c.country_code,''),c.preferred_language,a.created_at::text FROM customer_accounts a JOIN customers c ON c.id=a.customer_id WHERE a.id=$1 AND a.status='active'",id).Scan(&accountID,&customerID,&name,&email,&phone,&country,&language,&created)
-	if errors.Is(err,pgx.ErrNoRows){writeError(w,401,"akun member tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca profil member");return}
-	out=map[string]any{"account_id":accountID,"customer_id":customerID,"full_name":name,"email":email,"phone":phone,"country_code":country,"preferred_language":language,"created_at":created}
-	writeJSON(w,200,out)
+ id:=memberAccountID(r)
+ if r.Method==http.MethodPut {
+  var in struct{FullName string `json:"full_name"`;Phone string `json:"phone"`;Country string `json:"country_code"`;Language string `json:"preferred_language"`}
+  if !decodeJSON(w,r,&in,8<<10){return}
+  in.FullName=strings.TrimSpace(in.FullName);in.Phone=strings.TrimSpace(in.Phone);in.Country=strings.ToUpper(strings.TrimSpace(in.Country));in.Language=strings.ToLower(strings.TrimSpace(in.Language))
+  if in.FullName==""||len(in.FullName)>200||len(in.Phone)>40||len(in.Country)>2||in.Country!=""&&len(in.Country)!=2||in.Language!="id"&&in.Language!="en"{writeError(w,400,"data profil tidak valid");return}
+  tag,err:=a.db.Exec(r.Context(),`UPDATE customers c SET full_name=$1,phone=NULLIF($2,''),phone_normalized=NULLIF($3,''),country_code=NULLIF($4,''),preferred_language=$5,updated_at=NOW() FROM customer_accounts a WHERE a.customer_id=c.id AND a.id=$6 AND a.status='active'`,in.FullName,in.Phone,normalizedPhone(in.Phone),in.Country,in.Language,id)
+  if err!=nil{writeError(w,500,"gagal memperbarui profil");return};if tag.RowsAffected()==0{writeError(w,401,"akun member tidak ditemukan");return}
+ }
+ var out map[string]any
+ var accountID,customerID,name,email,phone,country,language,created string
+ err:=a.db.QueryRow(r.Context(),"SELECT a.id::text,c.id::text,c.full_name,a.email,COALESCE(c.phone,''),COALESCE(c.country_code,''),c.preferred_language,a.created_at::text FROM customer_accounts a JOIN customers c ON c.id=a.customer_id WHERE a.id=$1 AND a.status='active'",id).Scan(&accountID,&customerID,&name,&email,&phone,&country,&language,&created)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,401,"akun member tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca profil member");return}
+ out=map[string]any{"account_id":accountID,"customer_id":customerID,"full_name":name,"email":email,"phone":phone,"country_code":country,"preferred_language":language,"created_at":created}
+ writeJSON(w,200,out)
 }
 
 func (a *app) memberLogout(w http.ResponseWriter,r *http.Request) {
