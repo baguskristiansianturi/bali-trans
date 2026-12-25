@@ -1,5 +1,6 @@
 // CRM workspace: server-backed customer and lead management; exercised by admin-api-workspace-smoke.mjs.
 (()=>{'use strict';if(!window.BALI_TRANS_API_MODE)return;
+const crmNav=document.createElement('button');crmNav.type='button';crmNav.className='side-link';crmNav.dataset.view='crm';crmNav.innerHTML='<span>♙</span> Pelanggan & prospek';document.querySelector('.sidebar')?.append(crmNav);
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,c='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency:c,maximumFractionDigits:0}).format(Number(v||0));
 const date=v=>{if(!v)return '—';try{return new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeZone:'Asia/Makassar'}).format(new Date(v))}catch{return '—'}};
