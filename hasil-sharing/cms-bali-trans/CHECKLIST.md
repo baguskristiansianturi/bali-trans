@@ -625,3 +625,21 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Tambah item wishlist/katalog langsung ke itinerary dari halaman publik; saat ini API agenda menerima item yang dikirim client.
 - [ ] Edit/reorder agenda dan validasi konflik waktu/rute, kalkulasi budget harian, serta peringatan jadwal belum selesai.
 - [ ] Uji integrasi PostgreSQL, ownership/IDOR, CI Go, dan verifikasi deploy live belum selesai.
+
+
+## B5 — Implementasi API member lanjutan (25 Desember 2026)
+- [x] Migration 015 mengaktifkan hanya metode bayar di tempat; transfer, kartu, e-wallet, dan gateway terkunci di database.
+- [x] Migration 016 menyediakan tabel Wishlist, Cart, itinerary, dan agenda harian yang persisten.
+- [x] Member cart API: list, add published product, update quantity, remove item; item dibatasi berdasarkan account pemilik.
+- [x] Member booking API: create dengan customer identity diturunkan dari sesi server, list dan detail booking dengan ownership check; memakai pricing engine dan idempotency key yang sama.
+- [x] Member invoice API: list dan detail hanya untuk invoice terbit milik customer yang sedang login.
+- [x] Migration 017 menyediakan review customer, moderasi, dan riwayat revisi.
+- [x] Member review API: list, create hanya untuk booking item milik sendiri yang sudah completed, edit dengan kembali ke status pending.
+- [x] Admin review API: daftar antrean dan keputusan publish/reject dengan audit snapshot revision.
+- [x] OpenAPI diperluas untuk auth member, Wishlist, Cart, booking, invoice, review dan moderasi admin.
+- [ ] Jalankan CI terbaru dan deployment setelah migration 017; verifikasi live semua route dan migration ledger.
+- [ ] Tambahkan integration test khusus member cart/booking/invoice/review dan IDOR lintas akun; schema tests saja belum cukup.
+- [ ] Hubungkan UI member untuk cart, checkout, booking/status, invoice dan review; section yang masih placeholder tidak boleh dianggap selesai.
+- [ ] Hubungkan tombol katalog publik ke Wishlist/Cart/Itinerary, serta form booking ke server quote dan checkout.
+- [ ] Tambahkan UI antrean moderasi review ke dashboard Owner.
+- [ ] Lengkapi verifikasi email/telepon dan password recovery; pendaftaran saat ini belum melakukan verifikasi email.
