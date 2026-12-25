@@ -258,7 +258,7 @@ func TestBusinessFoundationMigrationCreatesCoreDomainsWithoutBusinessFixtures(t 
 	}
 
 	required := []string{
-		"customers", "customer_consents", "leads", "follow_up_tasks",
+		"customers", "customer_consents", "customer_reviews", "customer_review_revisions", "leads", "follow_up_tasks",
 		"vendors", "vendor_contacts", "booking_status_history",
 		"operational_assignments", "fleet_maintenance_records",
 		"media_assets", "catalog_product_media", "catalog_product_itinerary_days",
