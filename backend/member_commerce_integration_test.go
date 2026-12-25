@@ -16,7 +16,7 @@ import (
 func TestMemberCartAndReviewOwnership(t *testing.T) {
  dsn:=os.Getenv("TEST_DATABASE_URL");if dsn==""{t.Skip("TEST_DATABASE_URL is not configured")}
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
- db,err:=pgxpool.New(ctx,dsn);if err!=nil{t.Fatalf("connect test database: %v",err)};defer db.Close()
+ db,err:=pgxpool.New(ctx,dsn);if err!=nil{t.Fatalf("connect test database: %v",err)};t.Cleanup(func(){db.Close()})
  if err:=migrate(ctx,db);err!=nil{t.Fatalf("apply migrations: %v",err)}
  suffix:=time.Now().UTC().Format("20060102150405000000000")
  createMember:=func(label string)(string,string){
