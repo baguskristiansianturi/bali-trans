@@ -81,6 +81,14 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
  foreignAgenda:=memberRequest(http.MethodPut,"/api/v1/member/itineraries/"+planID+"/items/"+agendaID,accountB,`{"item_type":"product","title":"Foreign update"}`)
  foreignAgenda.SetPathValue("id",planID);foreignAgenda.SetPathValue("item_id",agendaID);foreignAgendaRec:=httptest.NewRecorder();app.memberItineraryItems(foreignAgendaRec,foreignAgenda)
  if foreignAgendaRec.Code!=http.StatusNotFound{t.Fatalf("another member must not edit itinerary item, status=%d",foreignAgendaRec.Code)}
+ planUpdate:=memberRequest(http.MethodPut,"/api/v1/member/itineraries/"+planID,accountA,`{"name":"Member CI Updated Plan","arrival_at":"2026-12-27T09:00:00+08:00","arrival_place":"DPS","departure_at":"2026-12-30T18:00:00+08:00","departure_place":"DPS","party_size":3,"currency":"IDR","budget_amount":3000000,"timezone":"Asia/Makassar","notes":"Updated plan"}`)
+ planUpdate.SetPathValue("id",planID);planUpdateRec:=httptest.NewRecorder();app.memberItinerary(planUpdateRec,planUpdate)
+ if planUpdateRec.Code!=http.StatusOK{t.Fatalf("member itinerary plan update status=%d body=%s",planUpdateRec.Code,planUpdateRec.Body.String())}
+ foreignPlan:=memberRequest(http.MethodPut,"/api/v1/member/itineraries/"+planID,accountB,`{"name":"Foreign plan","party_size":2,"currency":"IDR","budget_amount":0,"timezone":"Asia/Makassar"}`)
+ foreignPlan.SetPathValue("id",planID);foreignPlanRec:=httptest.NewRecorder();app.memberItinerary(foreignPlanRec,foreignPlan)
+ if foreignPlanRec.Code!=http.StatusNotFound{t.Fatalf("another member must not update itinerary plan, status=%d",foreignPlanRec.Code)}
+ if err:=db.QueryRow(ctx,"SELECT name,party_size FROM customer_itineraries WHERE id=$1",planID).Scan(&movedTitle,&movedOrder);err!=nil||movedTitle!="Member CI Updated Plan"||movedOrder!=3{t.Fatalf("itinerary plan update not persisted: %q %d err=%v",movedTitle,movedOrder,err)}
+
 
 
  start:=time.Now().UTC().Add(-72*time.Hour);end:=start.Add(6*time.Hour)
