@@ -145,3 +145,22 @@ func buildInvoicePDF(lines []string)[]byte{
  fmt.Fprintf(&out,"trailer << /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF",len(offsets),xref)
  return out.Bytes()
 }
+
+func (a *app) adminInvoicePDF(w http.ResponseWriter,r *http.Request){
+ id:=r.PathValue("id")
+ data,err:=invoiceDetail(r.Context(),a.db,id)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return}
+ if err!=nil{writeError(w,500,"gagal membaca invoice");return}
+ if fmt.Sprint(data["status"])=="draft"{writeError(w,409,"draft invoice belum dapat diunduh sebagai dokumen resmi");return}
+ lines:=[]string{"BALI TRANS","COMMERCIAL INVOICE","INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+fmt.Sprint(data["status"]),"Tanggal terbit: "+fmt.Sprint(data["issue_date"]),"Jatuh tempo: "+fmt.Sprint(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
+ if items,ok:=data["lines"].([]map[string]any);ok{for _,line:=range items{lines=append(lines,pdfText(line["description"])+" | "+pdfText(line["quantity"])+" x "+pdfText(line["unit_price"])+" = "+pdfText(line["line_total"]))}}
+ lines=append(lines,"","Subtotal: "+pdfText(data["subtotal_amount"]),"Diskon: "+pdfText(data["discount_amount"]),"Pajak: "+pdfText(data["tax_amount"]),"TOTAL: "+pdfText(data["total_amount"]),"Dibayar: "+pdfText(data["amount_paid"]),"Sisa tagihan: "+pdfText(data["balance_due"]),"","Riwayat pembayaran:")
+ if payments,ok:=data["payments"].([]map[string]any);ok{for _,p:=range payments{lines=append(lines,pdfText(p["paid_at"])+" | "+pdfText(p["payment_method"])+" | "+pdfText(p["amount"])+" | "+pdfText(p["status"]))}}
+ lines=append(lines,"","Dokumen komersial ini bukan faktur pajak.","Diterbitkan oleh Bali Trans.")
+ pdf:=buildInvoicePDF(lines)
+ w.Header().Set("Content-Type","application/pdf")
+ w.Header().Set("Cache-Control","private, no-store")
+ w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",fmt.Sprint(data["invoice_number"])+".pdf"))
+ w.Header().Set("Content-Length",strconv.Itoa(len(pdf)))
+ w.WriteHeader(http.StatusOK);_,_=w.Write(pdf)
+}
