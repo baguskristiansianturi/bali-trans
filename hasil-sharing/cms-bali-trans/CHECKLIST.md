@@ -661,3 +661,14 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Estimasi durasi perjalanan dan ETA rute berbasis sumber, kalkulasi total budget harian, serta peringatan bentrok/zig-zag otomatis pada Holiday Planner.
 - [ ] Tampilkan review yang berstatus published pada halaman produk publik dengan agregasi rating.
 - [ ] Integration test akses invoice member dan uji IDOR untuk seluruh endpoint member.
+
+
+## B5 — Verifikasi produksi terbaru (25 Desember 2026)
+- [x] Railway deployment b1d79f4a-8b76-4395-953c-3991174e317a berhasil pada commit 53ff1554d97534f36904ab427321b568d4c79b1f.
+- [x] Neon migration ledger mencapai migration 017; tabel customer_reviews dan customer_review_revisions tersedia.
+- [x] Backend CI 51735711991 PASS; source validation 51735711904 PASS; GitHub Pages deployment 51735711890 PASS.
+- [x] Live /healthz = 200 dan /readyz = 200.
+- [x] Live payment methods = 200; pay_on_arrival enabled, bank_transfer/card/e_wallet/payment_gateway locked.
+- [x] Live member cart/bookings/invoices/reviews tanpa sesi = 401; admin review queue tanpa sesi = 401.
+- [x] Member login form dan perpindahan tab ke form pendaftaran diverifikasi lewat browser; asset admin/reviews-workspace.js = 200.
+- [ ] Browser end-to-end sesudah login belum dijalankan. Bagian member yang memerlukan sesi memang tersembunyi pada layar publik; tidak membuat akun pelanggan palsu hanya untuk melewati pemeriksaan ini.
