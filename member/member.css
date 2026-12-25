@@ -38,3 +38,11 @@
  .overview-links button{padding:13px}
 }
 @media(max-width:380px){.overview-links{grid-template-columns:1fr}.member-nav-item{padding:8px 9px}}
+
+/* Invoice actions: compact, mobile-safe controls for issued documents */
+.row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.row-actions button{margin:0;min-height:38px}
+#invoiceItems .saved-item,#invoiceDetail .saved-item{gap:8px}
+#invoiceItems .saved-item>b,#invoiceDetail .saved-item>b{font-size:14px;line-height:1.45}
+#invoiceItems .saved-item small,#invoiceDetail .saved-item small{overflow-wrap:anywhere}
+@media(max-width:420px){.row-actions{display:grid;grid-template-columns:1fr 1fr}.row-actions button{width:100%;font-size:11px}}
