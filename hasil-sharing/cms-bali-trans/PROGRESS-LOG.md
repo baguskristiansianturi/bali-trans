@@ -1260,3 +1260,13 @@ Status verifikasi:
 - GitHub Pages deployment workflow `51770048212` SUCCESS and SEO Monitor `51770048251` SUCCESS on test-only commit `3d494040`; Railway runtime remains deployment `b9ed04ca-bbc6-4800-b5ce-7aacf2238d05` on `ee87e143` because later commits only changed test/docs.
 - Production unauthenticated member invoice list/PDF and Owner PDF endpoints return 401; `/member/` sign-in UI loads. This confirms session protection, not authenticated cross-account production behavior.
 - No production bookings, payments, customers, or invoices were fabricated. Remaining acceptance requires a genuine booking and real Owner + Member sessions to test DP → partially paid → paid and PDF download on the user's phone. Current refresh is 10-second polling, not push/WebSocket. Email/WhatsApp delivery, phone OTP login, payment gateway, QR and e-voucher remain explicitly out of scope.
+
+
+## 25 Desember 2026 — BDM Business Model & Product Catalogue
+
+- Menambahkan `hasil-sharing/cms-bali-trans/BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` sebagai sumber acuan klasifikasi bisnis yang dijual BDM Trans.
+- Kategori tingkat atas dikunci menjadi enam: (1) sewa mobil dengan sopir, (2) sewa mobil tanpa sopir, (3) paket tur harian, (4) paket tur beberapa hari, (5) tiket, dan (6) aktivitas.
+- Memperjelas bahwa tipe kendaraan (Avanza/Hiace/Alphard dan seterusnya) adalah varian/atribut kendaraan, bukan kategori bisnis; jumlah hari adalah konfigurasi paket; destinasi dan konten editorial bukan produk/layanan.
+- Memperdalam model tiket sebagai entitlement/admission dengan issuer, validity, dated slot, allotment, issuance dan redemption sesuai kemampuan supplier. Aktivitas dimodelkan sebagai pengalaman dengan operator, sesi, durasi, kapasitas, peserta, safety, cuaca dan fulfillment. Tiket yang termasuk dalam paket/aktivitas harus menjadi komponen terhubung, bukan penjualan ganda.
+- Mendokumentasikan perbedaan availability per kategori, pricing unit, supplier confirmation, operational fulfillment, booking snapshot dan keputusan yang belum boleh diasumsikan.
+- Belum ada perubahan kode, database, API, produk live, harga, supplier, stok, atau transaksi. Ini adalah baseline business analysis dan dokumentasi; tahap berikutnya adalah audit gap terhadap skema/API yang sudah ada sebelum memilih vertical slice pertama.
