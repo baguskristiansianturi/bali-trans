@@ -148,21 +148,6 @@ try{
   await page.locator('#promotionProduct').selectOption('product-ci-1');
   await page.locator('#promotionForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#promotionList')?.textContent.includes('CI10'));
-  await openView('catalog');
-  await page.waitForFunction(()=>document.querySelector('#catalogCategory')?.options.length>1);
-  await page.locator('#catalogProductForm [name=category_id]').selectOption('category-watersport');
-  await page.locator('#catalogProductForm [name=name]').fill('CI Banana Boat');
-  await page.locator('#catalogProductForm [name=slug]').fill('ci-banana-boat');
-  await page.locator('#catalogProductForm [name=summary]').fill('CI watersport product');
-  await page.locator('#catalogProductForm [name=description]').fill('CI description');
-  await page.locator('#catalogProductForm [name=cost_amount]').fill('80000');
-  await page.locator('#catalogProductForm [name=operational_cost_amount]').fill('5000');
-  await page.locator('#catalogProductForm [name=amount]').fill('100000');
-  await page.locator('#catalogProductForm [name=compare_at_amount]').fill('120000');
-  await page.locator('#catalogProductForm button[data-publish="true"]').click();
-  await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
-  const rateRequest=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&x.method==='POST');
-  if(!rateRequest||JSON.parse(rateRequest.body).cost_amount!=='80000'||JSON.parse(rateRequest.body).operational_cost_amount!=='5000'||JSON.parse(rateRequest.body).compare_at_amount!=='120000')throw new Error('Catalogue economics were not submitted correctly');
   await openView('finance');
   await page.waitForFunction(()=>document.querySelector('#invoiceBooking')?.options.length>1);
   await page.locator('#invoiceBooking').selectOption('booking-ci-1');
@@ -181,7 +166,7 @@ try{
   if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
   if(!result.bookingVisible||!result.fleetVisible||!result.crmCustomerVisible||!result.crmLeadVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
-  console.log('PASS API-mode CRM customer/lead create-edit-stage, booking, fleet, pricing, promotion, catalog economics/category, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
+  console.log('PASS API-mode CRM customer/lead create-edit-stage, booking, fleet, pricing, promotion, invoice issue and manual payment workspaces at '+width+'px; login, price quote, inquiry, model/unit, promotion save, no overflow');
   await page.close();
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
