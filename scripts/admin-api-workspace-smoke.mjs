@@ -80,6 +80,16 @@ try{
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
   await page.waitForFunction(()=>document.querySelectorAll('#view-command').length===1&&document.querySelector('#btAvailable')?.textContent==='0 / 0');
+  // Exercise every primary workspace route on a phone-sized viewport. Switching
+  // sections must never reload the document, hide the sidebar permanently, or
+  // send an authenticated Owner back to the login gate.
+  const adminPath=await page.evaluate(()=>location.pathname);
+  for(const name of ['bookings','fleet','crm','pricing','reviews','finance','catalog']){
+   await openView(name);
+   await page.waitForFunction(viewName=>{const el=document.getElementById('view-'+viewName);return !!el&&!el.classList.contains('hidden')},name);
+   const navState=await page.evaluate(viewName=>({path:location.pathname,locked:document.body.classList.contains('api-locked'),sidebarLinks:document.querySelectorAll('.sidebar .side-link[data-view]').length,active:document.querySelector('.sidebar .side-link.active')?.dataset.view,menuOpen:document.body.classList.contains('sidebar-open')}),name);
+   if(navState.path!==adminPath||navState.locked||navState.sidebarLinks<7||navState.active!==name||navState.menuOpen)throw new Error('Workspace navigation became inconsistent at '+name+': '+JSON.stringify(navState));
+  }
   // The production CMS catalogue is the single server-backed product authoring workspace.
   await openView('catalog');
   await page.waitForFunction(()=>{const count=document.querySelector('[data-group-count="experience_ticket"]');return count&&count.textContent.trim()!=='Memuat…'});
