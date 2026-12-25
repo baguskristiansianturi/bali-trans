@@ -47,7 +47,7 @@ jobs:
           cache-dependency-path: backend/go.mod
 
       - name: Check admin JavaScript syntax
-        run: node --check ../admin/api-admin.js && node --check ../admin/admin.js && node --check ../admin/reviews-workspace.js && node --check ../member/member.js
+        run: node --check ../admin/api-admin.js && node --check ../admin/admin.js && node --check ../admin/reviews-workspace.js && node --check ../admin/workspaces.js && node --check ../member/member.js
 
       - name: Validate OpenAPI YAML syntax
         run: |
