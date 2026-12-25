@@ -1192,7 +1192,13 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, target any, limit int64)
 }
 
 func writeJSON(w http.ResponseWriter, status int, value any) {
+	// Authentication and admin API responses must never be replayed from a
+	// browser, proxy, or intermediary cache across login state transitions.
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+	w.Header().Set("Pragma", "no-cache")
+	w.Header().Set("Expires", "0")
+	w.Header().Add("Vary", "Cookie")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(value)
 }
