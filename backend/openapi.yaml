@@ -435,35 +435,6 @@ paths:
       responses:
         '200': { description: Status updated with audit event }
         '404': { description: Fleet unit not found }
-  /api/v1/admin/document-number-policies:
-    get:
-      tags: [Admin Documents]
-      summary: List owner-configurable document numbering policies
-      security: [{ sessionCookie: [] }]
-      responses:
-        '200': { description: Document type prefixes and supported period format }
-        '401': { description: Owner session required }
-  /api/v1/admin/document-number-policies/{document_type}:
-    put:
-      tags: [Admin Documents]
-      summary: Update the prefix used for future issued documents
-      description: Existing issued document numbers are never changed. The current supported period format is YYYYMM.
-      security: [{ sessionCookie: [], csrfHeader: [] }]
-      parameters:
-        - in: path
-          name: document_type
-          required: true
-          schema: { type: string, enum: [quotation, commercial_invoice, receipt, credit_note] }
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [prefix]
-              properties:
-                prefix: { type: string, pattern: "^[A-Z][A-Z]+$" }
   /api/v1/admin/invoices:
     get:
       tags: [Admin Documents]
