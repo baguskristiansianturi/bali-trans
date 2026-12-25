@@ -208,7 +208,8 @@ const catalogEditor=catalogSections[0],catalogList=catalogSections[1];
 catalogEditor.id='catalogEditorPanel';catalogEditor.classList.add('hidden');
 catalogList.id='catalogListPanel';catalogList.classList.add('hidden');
 const catalogHome=document.createElement('section');catalogHome.id='catalogHomePanel';
-catalogHome.innerHTML=`<div class="heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Produk & Layanan</h1><p class="muted">Pilih kelompok layanan untuk melihat dan mengelola isinya.</p></div></div><div class="catalog-group-grid">
+const catalogLoadError=document.createElement('div');catalogLoadError.className='notice';catalogLoadError.id='catalogLoadError';catalogLoadError.hidden=true;catalogLoadError.setAttribute('role','status');catalogHome.append(catalogLoadError);
+catalogHome.innerHTML+=`<div class="heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Produk & Layanan</h1><p class="muted">Pilih kelompok layanan untuk melihat dan mengelola isinya.</p></div></div><div class="catalog-group-grid">
 <button class="catalog-group-card" data-catalog-group="rental_with_driver"><span class="catalog-group-icon">▱</span><b>Sewa Mobil dengan Sopir</b><small>Armada dan paket sewa</small><span data-group-count="rental_with_driver">Memuat…</span></button>
 <button class="catalog-group-card" data-catalog-group="rental_self_drive"><span class="catalog-group-icon">◇</span><b>Rental Tanpa Sopir</b><small>Kendaraan dan ketentuan rental</small><span data-group-count="rental_self_drive">Memuat…</span></button>
 <button class="catalog-group-card" data-catalog-group="day_tour"><span class="catalog-group-icon">⌖</span><b>Paket Tur Harian</b><small>One day tour dan itinerary</small><span data-group-count="day_tour">Memuat…</span></button>
@@ -293,7 +294,7 @@ const editCatalogProduct=async id=>{
  }catch(err){notify(err.message||'Draft produk gagal dimuat.')}
 };
 document.addEventListener('click',event=>{const button=event.target.closest('[data-edit-catalog-product]');if(button){button.disabled=true;editCatalogProduct(button.dataset.editCatalogProduct).finally(()=>button.disabled=false)}});
-const loadCatalog=async()=>{try{await Promise.all([loadCatalogCategories(),loadCatalogFleetModels(),loadCatalogProducts()]);showCatalogPanel('home')}catch(e){$('catalogProductList').innerHTML='<div class="empty">'+escapeHTML(e.message)+'</div>'}};
+const loadCatalog=async()=>{const status=$('catalogLoadError');if(status){status.hidden=true;status.textContent=''}try{await Promise.all([loadCatalogCategories(),loadCatalogFleetModels(),loadCatalogProducts()]);showCatalogPanel('home')}catch(e){if(status){status.textContent='CMS belum dapat memuat data dari server: '+(e.message||'Terjadi gangguan koneksi.')+' Tekan Muat ulang untuk mencoba lagi.';status.hidden=false}const list=$('catalogProductList');if(list)list.innerHTML='<div class="empty">'+escapeHTML(e.message)+'</div>';showCatalogPanel('home')}};
 document.addEventListener('click',event=>{if(event.target.closest('.side-link[data-view="catalog"]'))loadCatalog()});
 $('catalogType').dispatchEvent(new Event('change'));
 $('catalogReload').addEventListener('click',()=>loadCatalog().then(()=>notify('Katalog diperbarui.')));
@@ -382,9 +383,18 @@ $('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah meka
   try{
    await api('/admin/me');
   }catch(e){
-   showGate();
-   if(e.name==='TimeoutError'||e.name==='AbortError')loginError.textContent='Server CMS belum merespons. Form login tetap tersedia; coba lagi setelah server aktif.';
-   else if(e.status&&e.status!==401)loginError.textContent=e.message||'Sesi Owner belum dapat diperiksa. Coba lagi.';
+   if(e.status===401){
+    showGate();
+    loginError.textContent='Sesi Owner tidak aktif. Silakan masuk kembali.';
+    loginError.hidden=false;
+    return;
+   }
+   // A timeout, network interruption, or server error is not proof that
+   // the Owner session expired. Do not eject the user to the login gate.
+   showApp();
+   loginStatus.textContent='Sesi belum dapat diperiksa karena koneksi server terganggu. Dashboard tetap dibuka; coba muat ulang.';
+   loginStatus.hidden=false;
+   notify('Pemeriksaan sesi gagal sementara. Tidak ada sesi yang dihapus.');
    return;
   }
 
