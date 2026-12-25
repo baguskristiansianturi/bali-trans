@@ -1295,3 +1295,13 @@ Klasifikasi sebelumnya yang memisahkan "Aktivitas" dari "Tiket" sebagai dua kate
 Dokumen `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` direvisi menyeluruh untuk mengunci lima kelompok komersial, memisahkan product data dari merchandising content, memperjelas ticket entitlement/slot/allotment/issuance/redemption serta experience attributes, dan mengubah audit gap backend agar legacy `activity` tidak dimigrasikan otomatis. Record lama harus diklasifikasikan satu per satu sebelum perubahan schema/API.
 
 Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi yang diubah pada koreksi dokumentasi ini.
+
+## 26 Desember 2026 — backend canonical commercial classification
+
+- Migration `020_canonical_commercial_groups.sql` adds nullable `catalog_products.commercial_group` constrained to the five BDM groups and an append-only per-product classification history table. Existing rows are deliberately left NULL; no legacy record is auto-mapped or rewritten.
+- Added authenticated `PUT /api/v1/admin/catalog/products/{id}/classification`. It accepts only `rental_with_driver`, `rental_self_drive`, `day_tour`, `multi_day_tour`, or `experience_ticket`, requires a reason, and writes classification history plus the domain audit event in one transaction.
+- Admin catalogue list/detail now expose `commercial_group`. Publishing is blocked until a product has an explicit commercial group; existing price, fleet, category and SEO publish checks remain in place.
+- OpenAPI now documents the endpoint and corrects the legacy `activity` enum mismatch against the runtime validator.
+- Added PostgreSQL integration coverage for unclassified publish rejection, rejection of `activity` as a commercial group, explicit day-tour classification, and history persistence.
+- Compatibility boundary: legacy `product_type` remains unchanged. This is a classification foundation only; it does not yet implement self-drive contracts/deposits/inspection, ticket entitlement/slot/quota/issuance/redemption, tour fulfillment components, or migration of existing product records.
+- Migration/code commits: see commit history on `main`; CI must pass before deployment. No production database migration or deployment is claimed in this entry.
