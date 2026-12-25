@@ -101,3 +101,20 @@ func (a *app) unpublishCMSArticle(w http.ResponseWriter,r *http.Request){
 	tag,err:=a.db.Exec(r.Context(),`UPDATE blog_posts SET status='draft',updated_at=NOW() WHERE id=$1 AND status='published'`,r.PathValue("id"))
 	if err!=nil{writeError(w,500,"gagal menarik artikel");return};if tag.RowsAffected()==0{writeError(w,404,"artikel terbit tidak ditemukan");return};writeJSON(w,200,map[string]any{"id":r.PathValue("id"),"status":"draft"})
 }
+
+func (a *app) publicCMSArticles(w http.ResponseWriter,r *http.Request){
+	rows,err:=a.db.Query(r.Context(),`SELECT p.slug,p.title,p.excerpt,p.body::text,COALESCE(c.name,'Destinasi'),p.published_at,COALESCE(p.meta_title,''),COALESCE(p.meta_description,'') FROM blog_posts p LEFT JOIN blog_post_categories pc ON pc.blog_post_id=p.id AND pc.is_primary LEFT JOIN blog_categories c ON c.id=pc.category_id WHERE p.status='published' AND p.published_at<=NOW() ORDER BY p.published_at DESC LIMIT 100`)
+	if err!=nil{writeError(w,500,"gagal membaca artikel publik");return};defer rows.Close()
+	items:=make([]map[string]any,0)
+	for rows.Next(){var slug,title,excerpt,body,category,seoTitle,seoDescription string;var published string
+		if err:=rows.Scan(&slug,&title,&excerpt,&body,&category,&published,&seoTitle,&seoDescription);err!=nil{writeError(w,500,"gagal membaca artikel publik");return}
+		items=append(items,map[string]any{"slug":slug,"title":title,"excerpt":excerpt,"body":json.RawMessage(body),"category":category,"published_at":published,"seo_title":seoTitle,"seo_description":seoDescription})
+	}
+	if err:=rows.Err();err!=nil{writeError(w,500,"gagal membaca artikel publik");return};writeJSON(w,200,map[string]any{"items":items})
+}
+func (a *app) publicCMSArticle(w http.ResponseWriter,r *http.Request){
+	var slug,title,excerpt,body,category,seoTitle,seoDescription,published string
+	err:=a.db.QueryRow(r.Context(),`SELECT p.slug,p.title,p.excerpt,p.body::text,COALESCE(c.name,'Destinasi'),p.published_at::text,COALESCE(p.meta_title,''),COALESCE(p.meta_description,'') FROM blog_posts p LEFT JOIN blog_post_categories pc ON pc.blog_post_id=p.id AND pc.is_primary LEFT JOIN blog_categories c ON c.id=pc.category_id WHERE p.slug=$1 AND p.status='published' AND p.published_at<=NOW()`,r.PathValue("slug")).Scan(&slug,&title,&excerpt,&body,&category,&published,&seoTitle,&seoDescription)
+	if err!=nil{writeError(w,404,"artikel tidak ditemukan");return}
+	writeJSON(w,200,map[string]any{"slug":slug,"title":title,"excerpt":excerpt,"body":json.RawMessage(body),"category":category,"published_at":published,"seo_title":seoTitle,"seo_description":seoDescription})
+}
