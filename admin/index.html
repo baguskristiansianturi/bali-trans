@@ -22,27 +22,6 @@
 <main class="shell">
 <aside class="sidebar" aria-label="Navigasi CMS"></aside>
 <section class="content">
-<div id="view-packages" class="view hidden">
-<div class="heading"><div><p class="eyebrow">KATALOG PRODUK</p><h1>Paket wisata</h1><p class="muted">Daftar paket yang tersimpan di browser ini.</p></div><button class="button button-primary" data-action="new">＋ Paket baru</button></div>
-<div class="toolbar"><input id="searchPackages" type="search" placeholder="Cari nama paket atau lokasi…"><select id="filterStatus"><option value="all">Semua status</option><option value="draft">Draft</option><option value="review">Review</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
-<div id="packageList" class="package-list"><div class="empty">Belum ada paket.</div></div>
-</div>
-<div id="view-editor" class="view hidden">
-<div class="heading"><div><p class="eyebrow">EDITOR PRODUK</p><h1 id="editorTitle">Tambah paket wisata</h1><p class="muted">Isi data paket. Tampilan publik tetap mengikuti master template yang dikunci melalui kode.</p></div><button class="button button-quiet" data-view="packages">← Kembali</button></div>
-<form id="packageForm">
-<input type="hidden" id="packageId">
-<section class="form-card"><div class="form-title"><span>01</span><div><h2>Informasi utama</h2><p>Identitas dan ringkasan paket.</p></div></div>
-<div class="field-grid"><label class="wide">Nama paket wisata *<input id="name" required maxlength="120" placeholder="Contoh: Bedugul Bali Tour"></label><label>Slug URL *<input id="slug" required pattern="[a-z0-9-]+" placeholder="bedugul-bali-tour"><small>Huruf kecil, angka, dan tanda hubung.</small></label><label>Keluarga template<select id="template"><option value="one-day-tour">Bali One Day Tour</option><option value="multi-day-tour">Paket Wisata Multi-Day</option><option value="private-tour">Private Tour</option><option value="other">Produk lainnya</option></select></label><label>Kategori<select id="category"><option>Normal</option><option>Long Tour</option><option>Kombinasi</option><option>Antar Pulau</option><option>Multi-Day</option><option>Private Tour</option></select></label><label>Durasi<input id="duration" placeholder="Contoh: 1 hari"></label><label class="wide">Ringkasan singkat<textarea id="summary" rows="2" maxlength="240" placeholder="Ringkasan untuk kartu katalog"></textarea></label><label class="wide">Deskripsi<textarea id="description" rows="4" placeholder="Deskripsi paket wisata"></textarea></label></div></section>
-<section class="form-card"><div class="form-title"><span>02</span><div><h2>Foto paket</h2><p>Untuk sementara gunakan URL gambar publik. Upload permanen menunggu Media Library backend Go.</p></div></div><div class="field-grid"><label class="wide">URL foto utama<input id="imageUrl" type="url" placeholder="https://…"></label><label class="wide">Teks alternatif (alt)<input id="imageAlt" maxlength="180" placeholder="Deskripsikan isi foto secara akurat"></label></div><div id="imagePreview" class="image-preview hidden"></div></section>
-<section class="form-card"><div class="form-title"><span>03</span><div><h2>Pilihan harga</h2><p>Harga ditampilkan langsung pada kartu, bukan menggunakan gambar.</p></div></div><div id="priceRows" class="repeat-list"></div><button type="button" class="button button-secondary" id="addPrice">＋ Tambah pilihan harga</button></section>
-<section class="form-card"><div class="form-title"><span>04</span><div><h2>Itinerary</h2><p>Gunakan waktu perkiraan per lokasi, bukan pembagian pagi, siang, dan sore.</p></div></div><div id="itineraryRows" class="repeat-list"></div><button type="button" class="button button-secondary" id="addStop">＋ Tambah lokasi itinerary</button></section>
-<section class="form-card"><div class="form-title"><span>05</span><div><h2>Termasuk & tidak termasuk</h2><p>Pisahkan fasilitas yang didapat dan biaya yang belum termasuk.</p></div></div><div class="field-grid"><label>Termasuk <textarea id="included" rows="4" placeholder="Satu item per baris"></textarea></label><label>Tidak termasuk <textarea id="excluded" rows="4" placeholder="Satu item per baris"></textarea></label></div></section>
-<section class="form-card"><div class="form-title"><span>06</span><div><h2>Fasilitas & FAQ</h2><p>Informasi tambahan untuk halaman detail paket.</p></div></div><div class="field-grid"><label class="wide">Fasilitas / keunggulan<textarea id="features" rows="3" placeholder="Satu item per baris"></textarea></label><label class="wide">FAQ<textarea id="faqs" rows="4" placeholder="Satu pertanyaan dan jawaban per baris, pisahkan dengan |"></textarea></label></div></section>
-<section class="form-card"><div class="form-title"><span>07</span><div><h2>SEO</h2><p>Metadata dasar untuk halaman paket.</p></div></div><div class="field-grid"><label class="wide">SEO title<input id="seoTitle" maxlength="70"></label><label class="wide">Meta description<textarea id="seoDescription" rows="2" maxlength="160"></textarea></label></div></section>
-<div class="form-actions"><span id="saveStatus" class="save-status">Draft belum disimpan</span><button type="button" class="button button-quiet" data-view="packages">Batal</button><button type="submit" class="button button-primary">Simpan draft</button></div>
-</form>
-</div>
-
 </section>
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
