@@ -62,8 +62,8 @@ async function refresh(){
   $('btRevenue').textContent=money(summary.revenue_month);
   $('btRevenuePeriod').textContent='Pendapatan berhasil · bulan ini';
   const counts=Array(7).fill(0),labels=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);labels.push(d);counts[6-i]=bs.filter(b=>dayKey(b.created_at)===dayKey(d)).length}
-  const max=Math.max(1,...counts);
-  $('btSalesChart').innerHTML='<div class="bt-bars">'+counts.map((v,i)=>'<div class="bt-bar-col"><span>'+v+'</span><i style="height:'+Math.max(4,78*v/max)+'%"></i><small>'+fmt(labels[i],{day:'2-digit',month:'2-digit'})+'</small></div>').join('')+'</div><p class="bt-chart-note">Jumlah booking dibuat · 7 hari terakhir</p>';
+  const revenues=Array(7).fill(0);bs.forEach(b=>{const index=labels.findIndex(d=>dayKey(d)===dayKey(b.created_at));if(index>=0)revenues[index]+=Number(b.total_amount||0)});const maxCount=Math.max(1,...counts),maxRevenue=Math.max(1,...revenues);
+  $('btSalesChart').innerHTML='<div class="bt-bars">'+counts.map((v,i)=>'<div class="bt-bar-col"><span>'+v+'</span><div class="bt-bar-pair"><i class="bt-booking-bar" style="height:'+Math.max(4,78*v/maxCount)+'%"></i><i class="bt-revenue-bar" style="height:'+Math.max(4,78*revenues[i]/maxRevenue)+'%"></i></div><small>'+fmt(labels[i],{day:'2-digit',month:'2-digit'})+'</small></div>').join('')+'</div><p class="bt-chart-note">Booking dan nilai transaksi tercatat · 7 hari terakhir</p>';
   $('btSalesChart').dataset.customerCount=String(summary.customers??cs.length);
   $('btUpdated')?.replaceChildren(document.createTextNode('Diperbarui '+fmt(new Date(),{hour:'2-digit',minute:'2-digit',second:'2-digit'})));
  }catch(e){$('btActionList').innerHTML=empty(e.message);$('btTodayList').innerHTML=empty('Data jadwal belum tersedia.');$('btFleetRows').innerHTML=empty('Data armada belum tersedia.');$('btSalesChart').innerHTML=empty('Ringkasan penjualan belum tersedia.')}
