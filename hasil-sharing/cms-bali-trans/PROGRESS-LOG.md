@@ -1011,3 +1011,16 @@ Status verifikasi:
 - Anggaran dan waktu agenda masih bersifat estimasi; itinerary tidak membuat booking dan tidak menahan inventori.
 - Bagian keranjang, booking member, status, review, invoice, edit/reorder itinerary, serta validasi bentrok/rute masih backlog. Jangan menyatakan member journey selesai sebelum CI, tes integrasi, dan live verification lulus.
 - Commits implementasi: migration `795062e`, API `03271fd`, routes `1bf830a`, UI `ada71fc`, client `58472ef`, CSRF `df0df21`, styling `90fc90b`.
+
+
+## 25 Desember 2026 — API member commerce dan review
+
+- Audit Neon menunjukkan schema live awal berhenti di migration 014, sedangkan source sudah memiliki migration 015 dan 016. Railway deployment 09d7f1e2-5652-494e-ab33-31b6d339b722 pada commit eb829d8ed4c01d63de31f6de1dc767f1942948a7 berhasil; Neon kemudian mencatat migration 015 dan 016, termasuk tabel Wishlist/Cart/Itinerary dan payment options.
+- Verifier Railway PASS untuk GET /api/v1/payment-methods (HTTP 200; pay_on_arrival enabled dan opsi lain locked), /member/ (form daftar/masuk tampil), serta perlindungan GET /api/v1/member/me tanpa sesi (HTTP 401).
+- Ditambahkan backend/member_commerce.go: cart list/add/update/delete, booking list/create/detail yang memakai customer dari sesi server, invoice list/detail yang membatasi customer dan menyembunyikan invoice draft.
+- backend/bookings.go menerima payment_method dan menolak pilihan selain pay_on_arrival; booking member memakai Idempotency-Key dan pricing engine yang sama.
+- Ditambahkan migration 017_customer_reviews.sql dan backend/member_reviews.go: review hanya dapat dibuat pada booking item milik customer yang status booking-nya completed; edit mengembalikan review ke pending; admin dapat memoderasi publish/reject; snapshot revisi disimpan.
+- Route member commerce/reviews dan admin moderation didaftarkan di backend/main.go; OpenAPI diperluas pada commit 52deff182a8aaf184a1a949bb4b04797a1c5f807.
+- CI awal 51734125169 gagal karena field PaymentMethod belum masuk ke bookingCreateInput; diperbaiki pada commit 4d79d83bbf5f05733c1b73fcfe72be8cfa251bf4. Backend CI run 51734148570 dan 51734166088 kemudian PASS.
+- Test ledger diperbarui dari 16 ke 17 migration dan review schema ditambahkan ke daftar required tables. CI untuk migration 017 dan OpenAPI terbaru masih berjalan pada saat catatan ini dibuat.
+- Status: schema 015–016 deployed dan terverifikasi; API commerce/review baru sudah ditulis tetapi belum live sampai deployment berikutnya dan belum memiliki integration test lengkap. UI cart/checkout/status/review/invoice dan UI moderasi masih backlog. Jangan menyatakan seluruh member journey selesai.
