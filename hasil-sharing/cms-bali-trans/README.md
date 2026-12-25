@@ -298,7 +298,7 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 
 - Commit `385039f7bd2ffa400f9a25373849bc2a64f98915` mengubah bootstrap admin menjadi insert-only: `ADMIN_PASSWORD` hanya dipakai saat akun pertama kali dibuat dan tidak lagi menimpa hash password yang sudah diganti dari dashboard setiap deploy/restart.
 - Endpoint `POST /api/v1/admin/password` dan menu **Pengaturan Akun → Ganti password** sudah ada pada kode; perubahan ini memperbaiki persistensi password melewati restart Railway.
-- Status saat pencatatan: menunggu backend CI dan deployment Railway untuk commit perbaikan. Reset kredensial admin yang saat ini terlupa belum dilakukan; jangan mengarang atau menampilkan password. Reset operasional perlu dilakukan melalui secret/bootstrap yang terotorisasi setelah jalur pemulihan ditetapkan.
+- Status terbaru: backend Owner-only sudah deployed dan service Railway online. Pengguna mengonfirmasi login Owner berhasil dan password telah diganti sendiri. `OWNER_PASSWORD_RESET_ONCE` dinonaktifkan; jangan melakukan reset ulang atau menampilkan password.
 
 
 ## Keputusan akses Owner — 25 Desember 2026
@@ -307,5 +307,14 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Database Neon `bali_trans` telah memiliki role `owner/admin/staff`. Akun `owner` dibuat aktif; akun lama `baliadmin` dan `bagus.admin` dinonaktifkan dan seluruh sesi lamanya dicabut. Tidak ada tabel, paket, booking, armada, atau data bisnis yang dihapus.
 - Login kini menerima role `owner` saja. Akun Admin/Staff lama tidak dapat masuk sampai fitur pembuatan akun dan izin modul oleh Owner dibangun secara terpisah.
 - Password awal Owner menggunakan password sementara yang sebelumnya diberikan untuk akun `bagus.admin`; ganti segera melalui Pengaturan Akun setelah berhasil masuk. Bootstrap tidak menimpa password Owner yang sudah diubah.
-- Source changes: migration `013_admin_owner_role.sql`, bootstrap `backend/admin_owner.go`, serta auth gate Owner-only di `backend/main.go`. Menunggu CI dan deployment Railway untuk mengaktifkan perubahan source pada server live.
-- Batas deployment: koneksi Railway saat ini berperan Viewer sehingga deployment langsung belum dapat dijalankan dari konektor. Jangan tandai login live teruji sampai commit ter-deploy dan browser sign-in Owner berhasil.
+- Source changes: migration `013_admin_owner_role.sql`, bootstrap `backend/admin_owner.go`, serta auth gate Owner-only di `backend/main.go`. Railway deployment aktif dan Owner login dikonfirmasi pengguna.
+- Status operasional: service `bali-trans-api` online; pengguna mengonfirmasi sign-in Owner berhasil. Password baru tidak diminta, tidak disimpan, dan tidak diubah oleh assistant.
+
+
+## Dashboard Admin dan CRM — 25 Desember 2026
+
+- CRM basic workspace kini tersedia di sidebar dan memakai API server untuk customer serta leads. Browser regression memverifikasi create/edit customer, create/edit lead, relasi customer, dan perubahan pipeline.
+- Finance workspace diperbaiki dari syntax error sehingga menu dokumen & pembayaran dapat dimuat; browser regression mencakup invoice draft/issue dan pencatatan pembayaran manual. Ini belum menggantikan payment gateway, reconciliation, atau accounting ledger.
+- Railway deployment `3862a4e9-ce36-4760-b1ad-a2913cd5842a` SUCCESS. GitHub Pages deployment `51726821820` SUCCESS.
+- Full source validation `51726821910` SUCCESS; JavaScript admin syntax, 57 shared-shell pages, authenticated Admin CMS smoke, Bali Activity responsive, mobile package smoke, external links, dan global HTML/CSS audit lulus.
+- Owner sign-in dikonfirmasi pengguna; password telah diganti. Jangan reset password lagi tanpa permintaan eksplisit.
