@@ -753,3 +753,5 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [~] Validasi Go formatting/build, PostgreSQL integration, source browser checks, dan deployment Railway setelah seluruh commit selesai.
 - [!] Kapasitas model dan jumlah unit fisik aktual belum diberikan/diverifikasi. Model seed tetap draft dan tanpa unit; sistem tidak boleh menampilkan kendaraan tersebut sebagai tersedia sampai admin mengisi kapasitas yang benar, mengaktifkan model, dan mendaftarkan unit fisik aktual.
 - [ ] Uji authenticated Booking Desk di desktop dan HP, termasuk skenario banyak pilihan kategori, hanya satu pilihan, penuh, dan konfirmasi unit mitra.
+
+- [x] Tambahkan edit model armada melalui API PUT dan UI Edit agar empat model seed dapat diisi kapasitas terverifikasi, dipetakan kategorinya, lalu diaktifkan tanpa membuat duplikat.
