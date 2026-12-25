@@ -27,12 +27,12 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 - [x] Admin CMS workspace Booking + Fleet terintegrasi ke API server (bukan localStorage): booking list/search/status/detail + status history; form inquiry mengambil produk published dan rate aktif; form master model dan unit fisik dengan plate optional. Browser smoke test login, create inquiry, create model/unit, dan mobile overflow lulus pada 360/390/430px (source validation #4374).
 
 - [x] Implementasikan customer create/list/search/read/update API pertama dengan validasi, pagination terbatas, transactional audit, dan PostgreSQL lifecycle integration test (PR #58, CI PASS, Railway route verifier 401).
-- [~] CRM workspace admin terhubung ke API server: API pelanggan dan prospek tetap menjadi sumber data; UI server-backed baru ditambahkan pada `admin/crm-workspace.js` (daftar/cari/tambah/edit pelanggan, daftar/cari/tambah/edit prospek, perubahan tahap pipeline). Commit UI `0b3f6f5ca1b36b07e0b0642bc1e744368548c95e`, perbaikan preservasi data `2034adcaab8195f6c677944fda616f20a6481788`, mode guard `94263e02313e485f6c18c5ed5fffa3f5b847d504`; Railway deployment `e9fee5ec-76fa-4a18-a511-ebc5ddf68896` SUCCESS dan JavaScript syntax check PASS. Source validation run `51682804223` meluluskan syntax, route/content, dan 57 halaman shared-shell; authenticated Admin CMS smoke masih FAIL pada selector nav `data-view=finance` (timeout), sehingga seluruh alur dashboard belum PASS dan CRM browser interaction khusus belum terverifikasi; contacts, consent, follow-up tasks, conversation timeline, deduplication/merge, customer 360, dan repository/service boundary tetap terbuka.
+- [x] CRM basic workspace admin server-backed: daftar/cari/tambah/edit pelanggan; daftar/cari/tambah/edit prospek; relasi customer, metadata perjalanan, estimasi nilai, dan perubahan tahap pipeline. Sidebar CRM didaftarkan di `admin/crm-workspace.js`; optional `passenger_count` dinormalisasi ke integer/null. Authenticated Admin CMS browser smoke (termasuk CRM create/edit/stage dan navigasi Finance) PASS pada source validation run `51726821910`. Railway deployment `3862a4e9-ce36-4760-b1ad-a2913cd5842a` SUCCESS pada commit `aa382ab03ed494c0cb4f464a9b6950f54a5da5a6`. CRM lanjutan—consent, follow-up tasks, communication timeline, dedupe/merge, customer 360, repository/service boundary—tetap backlog.
 - [x] Audit dan bridge transactional model legacy `tour_packages.data` ke canonical `catalog_products`/`pricing_rates` + itinerary/FAQ/SEO; PR #60 merged, CI `51646552569` PASS dan `51646612757` PASS. Exact draft prices/status preserved; original legacy JSON untouched.
 - [ ] Implementasikan dual-write/synchronization yang aman untuk legacy package update/publish/archive selama masa transisi, atau hentikan legacy write setelah canonical API siap. Hindari data ganda/tidak sinkron.
 - [ ] Implementasikan katalog bersama untuk semua produk, media metadata/storage contract, itinerary, FAQ, SEO dan publishing lifecycle; jangan buat editor/record duplikat.
 - [~] Pricing engine inti LIVE: server quote per_vehicle/per_trip/per_package/per_person/per_day; promotion targeting, percentage/fixed/override, date/currency eligibility, usage limit dan booking snapshot. Belum mendukung stacking beberapa kode dalam satu transaksi; pajak belum dikonfigurasi.
-- [~] Reservation API vertical slice LIVE: list/filter, create inquiry, customer linkage, server pricing, price snapshot, status history/audit, lifecycle, idempotency, pagination, availability hold/allocation dan release. Masih belum multi-item/cart, public booking lintas kanal, quotation/invoice dan payment.
+- [~] Reservation + fleet API vertical slice LIVE; workspace Booking/Fleet/Finance terhubung ke backend. Invoice draft/issue dan pencatatan pembayaran manual sudah tersedia di Finance workspace dan diuji melalui authenticated browser smoke; multi-item/cart, public booking lintas kanal, payment gateway, accounting ledger dan reconciliation masih backlog.
 - [~] Availability service inti LIVE: inquiry tidak memblok unit; compatibility/capacity, overlap dan maintenance blocks dihormati; owned unit dapat di-hold/confirmed, hold expired/release, cancellation cleanup. Partner inventory manual confirmation; calendar/dispatch dan seluruh service-specific sellability masih perlu dilengkapi.
 - [ ] Implementasikan operasional: jadwal, manifest, assignment kendaraan/driver/guide/vendor, task, service status dan maintenance.
 - [ ] Implementasikan supplier/vendor profile, contact, contract/document reference, payable source dan supplier cost per service.
@@ -547,9 +547,9 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Railway Member Area registration form verifier b75c788c-7a91-49c2-a928-00bf97a8f881 VERIFIED.
 - [x] Railway API smoke verifier 8b3e7dad-87e5-4075-a53b-53a0206f41d5 VERIFIED: readiness, public catalogue, protected admin/member routes, registration validation, dan CORS.
 - [x] Railway deployment final a1651842-5084-42e0-af36-94a7c3b3731f SUCCESS; service bali-trans-api online.
-- [ ] End-to-end login admin dan submit ganti password belum diuji dengan kredensial riil; UI dan route tersedia.
+- [x] Pengguna mengonfirmasi login Owner berhasil dan password telah diganti. Tidak meminta atau menyimpan password baru.
 - [ ] End-to-end pendaftaran member belum membuat akun nyata; browser form terverifikasi, endpoint validasi terverifikasi.
-- [ ] Smoke test workspace admin mobile lengkap di GitHub Actions run 4587 masih berjalan pada saat pencatatan; jangan tandai PASS sebelum workflow selesai.
+- [x] Mobile browser smoke, Bali Activity responsive smoke, shared shell/footer, route/content, outbound-link audit, dan HTML/CSS asset audit lulus pada run `51726821910`.
 - [ ] Wishlist, cart, checkout, itinerary member, email verification, dan integrasi seluruh katalog statis frontend masih tahap berikutnya.
 
 
@@ -583,12 +583,12 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Batasi autentikasi dan sesi admin hanya untuk role Owner pada source baru.
 - [x] Buat akun Owner aktif di Neon; nonaktifkan `baliadmin` dan `bagus.admin`, cabut seluruh sesi lama. Data bisnis dan dashboard tidak dihapus.
 - [ ] CI backend untuk migration dan Owner bootstrap harus PASS.
-- [ ] Deploy source Owner-only ke Railway dan uji login Owner dari browser.
+- [x] Source Owner-only sudah deployed ke Railway; pengguna mengonfirmasi login `owner` berhasil dan password sudah diganti sendiri. Password tidak disimpan dalam dokumen proyek.
 - [ ] Setelah Owner berhasil login, implementasikan pengelolaan Admin/Staff dan izin per modul dari akun Owner.
 
 - [x] Database diverifikasi: hanya akun `owner` aktif dengan role `owner`; akun lama nonaktif dan sesi lama telah dicabut.
 - [x] Login gate diperjelas: permintaan API memiliki batas waktu 12 detik dan menampilkan pesan saat server tidak merespons.
-- [ ] Build Go, tes integrasi, validasi workspace, deploy Railway, dan login Owner browser harus PASS sebelum akses dinyatakan pulih.
+- [x] Backend Owner-only aktif pada Railway; service `bali-trans-api` online, deployment `3862a4e9-ce36-4760-b1ad-a2913cd5842a` SUCCESS. Pengguna mengonfirmasi login Owner berhasil dan password telah diganti.
 
 - [x] Koreksi tes CI: ekspektasi migration ledger disesuaikan menjadi 13 dan smoke test menunggu menu keuangan yang dimuat dinamis.
 - [ ] CI ulang harus PASS; backend Railway masih menunggu izin deploy.
