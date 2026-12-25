@@ -683,3 +683,13 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [x] Integration test tambahan menguji Wishlist lintas akun dan penyimpanan item_ref pada agenda itinerary.
 - [ ] Hubungkan tombol simpan Wishlist langsung dari hasil pencarian dan kartu produk publik; saat ini form tersedia di Member Area.
 - [ ] Checkout multi-item dari cart dan pilihan jadwal/rate untuk setiap item.
+
+
+## B5 — Verifikasi UI Member Area terbaru (25 Desember 2026)
+- [x] Railway deployment e506fb49-1695-425d-9953-9e7ed9ddc01e berhasil pada commit 029911130955b8a60b2314d9cbcdcb2bf95519d6.
+- [x] Backend CI 51736646960 PASS dan source/mobile validation 51736646949 PASS.
+- [x] GitHub Pages deployment 51736646977 PASS untuk source Member Area terbaru.
+- [x] Live /member/ 200, /member/member.js 200; HTML Wishlist save form dan invoice detail panel tersedia.
+- [x] Browser live: tab Daftar akun membuka form pendaftaran dan tombol Buat akun tampil.
+- [x] Live member cart tanpa sesi tetap mengembalikan 401.
+- [ ] E2E login dengan akun member sah dan pengujian submit form/cart/booking/invoice di browser masih belum dijalankan; API logic diuji melalui PostgreSQL integration tests.
