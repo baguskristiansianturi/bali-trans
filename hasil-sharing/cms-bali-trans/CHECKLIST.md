@@ -775,3 +775,14 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [~] Verifikasi akhir tampilan dengan sesi Owner pada perangkat HP setelah deployment backend terbaru; akun Owner tidak diubah.
 - [x] Deploy Railway produksi pada commit `7dde4371`; `/readyz` HTTP 200, dashboard JS/CSS HTTP 200, legacy view ID terverifikasi, dan endpoint summary terdaftar serta mengembalikan 401 tanpa sesi.
 - [x] Backend CI run `51761687563` PASS dan source/browser/mobile CI run `51761687560` PASS; GitHub Pages deploy run `51761687530` SUCCESS.
+
+
+## BDM — Business Model & Product Catalogue (25 Desember 2026)
+
+- [x] Tetapkan dokumen sumber acuan `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` dengan enam kategori penjualan: sewa mobil dengan sopir, sewa mobil tanpa sopir, paket tur harian, paket tur beberapa hari, tiket, dan aktivitas.
+- [x] Pisahkan kategori bisnis dari varian/atribut: model kendaraan bukan kategori; jumlah hari adalah konfigurasi paket; destinasi, blog, dan konten bukan produk/layanan.
+- [x] Definisikan perbedaan domain tiket (entitlement/admission/issuance/allotment) dan aktivitas (pengalaman terjadwal/durasi/kapasitas/operator/safety), termasuk aturan saat tiket menjadi komponen aktivitas/paket agar tidak dihitung ganda.
+- [x] Catat aturan bisnis lintas kategori: pricing unit, availability policy, supplier fulfillment, booking-line snapshot, cancellation/change, dan lifecycle.
+- [ ] Audit skema/API katalog, pricing, availability, booking, supplier dan operations yang sudah ada terhadap enam kategori; dokumentasikan gap sebelum migration atau perubahan endpoint.
+- [ ] Pilih kategori pertama untuk vertical slice setelah audit gap dan validasi aturan bisnis oleh Owner; jangan mengaktifkan produk/stock/vendor/harga yang belum diverifikasi.
+- [ ] Lengkapi keputusan komersial yang masih terbuka pada dokumen model sebelum kategori terkait dinyatakan sellable.
