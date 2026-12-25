@@ -20,7 +20,6 @@ const api=async(path,options={})=>{
 };
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=message=>{const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)};
-const money=value=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(value||0));
 const gate=document.createElement('section');
 gate.id='apiAuthGate';gate.className='api-auth-gate';
 gate.innerHTML='<form id="apiLoginForm" class="api-login-card"><div class="api-login-mark">BT</div><p class="eyebrow">BALI TRANS · ADMIN</p><h1>Masuk ke CMS</h1><p class="muted">Gunakan akun admin untuk mengelola data yang tersimpan di server.</p><label>Username<input id="apiUsername" name="username" autocomplete="username" required></label><label>Password<input id="apiPassword" name="password" type="password" autocomplete="current-password" required></label><p id="apiLoginError" class="api-login-error" role="alert"></p><button class="button button-primary" type="submit">Masuk</button></form>';
@@ -280,9 +279,7 @@ const loadSettings=async()=>{try{const me=await api('/admin/me');$('systemConnec
 document.addEventListener('click',e=>{if(e.target.closest('[data-view="settings"]'))loadSettings()});
 $('changePasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),currentPassword=String(fd.get('currentPassword')||''),newPassword=String(fd.get('newPassword')||''),confirmPassword=String(fd.get('confirmPassword')||''),status=$('passwordStatus');if(newPassword!==confirmPassword){status.textContent='Konfirmasi password tidak sama.';return}if(newPassword.length<14){status.textContent='Password minimal 14 karakter.';return}const button=f.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Menyimpan password…';try{await api('/admin/password',{method:'POST',body:JSON.stringify({currentPassword,newPassword})});f.reset();status.textContent='Password berhasil diubah. Gunakan password baru pada login berikutnya.';notify('Password admin berhasil diperbarui.')}catch(err){status.textContent=err.message||'Password gagal diubah.'}finally{button.disabled=false}});
 
-const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
-// Production navigation is handled only by dashboard-workspace.js.
-
+window.addEventListener('bali:admin-logout-request',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}showGate();window.dispatchEvent(new Event('bali:admin-logout'))});
 (async()=>{
  try{
   // Authentication and dashboard data loading are separate states.
