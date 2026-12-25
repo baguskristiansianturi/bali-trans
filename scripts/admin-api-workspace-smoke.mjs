@@ -114,6 +114,7 @@ try{
   await page.locator('#bookingCreateForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#bookingList')?.textContent.includes('BT-CI-001')).catch(async error=>{const state=await page.evaluate(()=>({locked:document.body.classList.contains('api-locked'),toast:document.querySelector('#toast')?.textContent,form:document.querySelector('#bookingCreateForm')?.innerText,list:document.querySelector('#bookingList')?.innerText,errors:window.__ciErrors||[]}));throw new Error('Booking UI did not update: '+JSON.stringify(state)+'; requests='+JSON.stringify(requests)+'; '+error.message)});
   await openView('fleet');
+  await page.waitForFunction(()=>document.querySelector('#fleetCategorySelect')?.options.length>1);
   await page.locator('#fleetModelForm [name=make]').fill('Toyota');
   await page.locator('#fleetModelForm [name=model]').fill('CI Avanza');
   await page.locator('#fleetModelForm [name=passenger_capacity]').fill('6');
