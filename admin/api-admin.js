@@ -1,26 +1,6 @@
 (()=>{'use strict';
 if(!window.BALI_TRANS_API_MODE)return;
-// Production dashboard uses the canonical server-backed catalogue workspace.
-// Hide the legacy browser/local package editor to avoid a second product source.
-document.querySelectorAll('.sidebar [data-view="packages"],.sidebar [data-view="editor"],#view-packages,#view-editor,#exportTop,#exportSide,#importButton,#importFile').forEach(el=>{el.hidden=true;el.style.display='none'});
-// The same HTML is used by the legacy GitHub Pages workspace and the
-// production Railway CMS. Only show server-backed wording in API mode.
-document.querySelector('.mode')?.replaceChildren('SERVER TERHUBUNG');
-document.querySelector('.side-note b')?.replaceChildren('Database server');
-document.querySelector('.side-note p')?.replaceChildren('Perubahan paket tersimpan di database Bali Trans.');
-document.querySelector('#view-overview .heading .muted')?.replaceChildren('Kelola draft paket wisata yang tersimpan di server Bali Trans.');
-const productionNotice=document.querySelector('#view-overview .notice');
-productionNotice?.querySelector('b')?.replaceChildren('CMS terhubung ke server');
-productionNotice?.querySelector('p')?.replaceChildren('Data paket disimpan di database Bali Trans. Gunakan akun admin untuk mengelola draft.');
-const productionTotal=document.querySelector('.stats .stat:first-child');
-productionTotal?.querySelector('span')?.replaceChildren('Total paket');
-productionTotal?.querySelector('small')?.replaceChildren('Di database server');
-document.querySelector('#view-packages .heading .muted')?.replaceChildren('Daftar paket yang tersimpan di database server.');
-const editorDescription=document.querySelector('#view-editor .heading .muted');
-editorDescription?.replaceChildren('Data disimpan permanen di database. Setelah tersimpan, publikasikan paket agar tampil di katalog website.');
-const saveButton=document.querySelector('#packageForm button[type="submit"]');
-saveButton?.replaceChildren('Simpan ke database');
-document.querySelector('.footer')?.replaceChildren('Bali Trans CMS · Draft tersimpan di database server');
+// Server-backed CMS shell; no local-storage dashboard is loaded.
 const $=id=>document.getElementById(id);
 let items=[],busy=false;
 const api=async(path,options={})=>{
@@ -52,7 +32,7 @@ if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';login
 document.body.classList.add('api-locked');
 const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false;document.documentElement.classList.remove('admin-booting')};
 const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true;document.documentElement.classList.remove('admin-booting')};
-const view=name=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('hidden',el.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===name));if(name==='overview')renderRecent();if(name==='packages')renderPackages()};
+const view=name=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('hidden',el.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===name));if(name==='packages')renderPackages()};
 const loginForm=gate.querySelector('#apiLoginForm');
 const usernameField=gate.querySelector('#apiUsername'),passwordField=gate.querySelector('#apiPassword'),loginError=gate.querySelector('#apiLoginError');
 let loginSubmitting=false;
@@ -109,9 +89,7 @@ const valid=p=>!p.name||!p.slug?'Nama paket dan slug wajib diisi.':!/^[a-z0-9]+(
 const card=p=>'<article class="package-item"><div class="package-thumb" '+(p.imageUrl?'style="background-image:url(\''+escapeHTML(p.imageUrl).replace(/'/g,'%27')+'\');background-size:cover;background-position:center"':'')+'></div><div class="package-info"><b>'+escapeHTML(p.name)+'</b><p>'+escapeHTML(p.category)+' · '+escapeHTML(p.duration||'Durasi belum diisi')+'</p><span class="status">'+escapeHTML(p.status||'draft')+'</span></div><div class="package-actions"><button class="mini-button" data-edit="'+escapeHTML(p.id)+'">Edit</button>'+(p.status==='published'?'<button class="mini-button" data-unpublish="'+escapeHTML(p.id)+'">Tarik publikasi</button>':p.status!=='archived'?'<button class="mini-button" data-publish="'+escapeHTML(p.id)+'">Publikasikan</button>':'')+(p.status!=='archived'?'<button class="mini-button" data-delete="'+escapeHTML(p.id)+'">Arsipkan</button>':'')+'</div></article>';
 const renderList=(target,data)=>{$(target).innerHTML=data.length?data.map(card).join(''):'<div class="empty">Belum ada paket tersimpan di database.</div>'};
 const renderPackages=()=>{const q=($('searchPackages').value||'').toLowerCase();const status=$('filterStatus')?.value||'all';renderList('packageList',items.filter(p=>(p.name+' '+p.category+' '+p.slug).toLowerCase().includes(q)&&(status==='all'||p.status===status)))};
-const renderRecent=()=>renderList('recentList',items.slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,4));
-const renderStats=()=>{$('statTotal').textContent=items.length;$('statDraft').textContent=items.filter(p=>p.status!=='published').length;$('statPhotos').textContent=items.filter(p=>p.imageUrl).length};
-const load=async()=>{items=await api('/admin/packages');renderStats();renderRecent();renderPackages()};
+const load=async()=>{items=await api('/admin/packages');renderPackages()};
 const previewImage=()=>{const url=$('imageUrl').value.trim(),box=$('imagePreview');if(!url){box.classList.add('hidden');box.innerHTML='';return}box.classList.remove('hidden');box.innerHTML='<img alt="Pratinjau foto paket" src="'+escapeHTML(url)+'" onerror="this.hidden=true">'};
 
 
@@ -353,7 +331,6 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-view="settings"
 $('changePasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),currentPassword=String(fd.get('currentPassword')||''),newPassword=String(fd.get('newPassword')||''),confirmPassword=String(fd.get('confirmPassword')||''),status=$('passwordStatus');if(newPassword!==confirmPassword){status.textContent='Konfirmasi password tidak sama.';return}if(newPassword.length<14){status.textContent='Password minimal 14 karakter.';return}const button=f.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Menyimpan password…';try{await api('/admin/password',{method:'POST',body:JSON.stringify({currentPassword,newPassword})});f.reset();status.textContent='Password berhasil diubah. Gunakan password baru pada login berikutnya.';notify('Password admin berhasil diperbarui.')}catch(err){status.textContent=err.message||'Password gagal diubah.'}finally{button.disabled=false}});
 
 // Mobile navigation uses a compact drawer instead of a horizontal carousel.
-const exportData=()=>{const blob=new Blob([JSON.stringify({format:'bali-trans-cms-backup',version:1,exportedAt:new Date().toISOString(),packages:items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bali-trans-cms-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup database diunduh.')};
 const save=async event=>{event.preventDefault();if(busy)return;const p=collect(),error=valid(p);if(error){notify(error);return}busy=true;try{if(p.id){await api('/admin/packages/'+encodeURIComponent(p.id),{method:'PUT',body:JSON.stringify(p)})}else{const created=await api('/admin/packages',{method:'POST',body:JSON.stringify(p)});p.id=created.id}$('saveStatus').textContent='Tersimpan di database server';await load();notify('Paket berhasil disimpan ke database.');view('packages')}catch(e){notify(e.message||'Gagal menyimpan paket.')}finally{busy=false}};
 const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}items=[];showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
 // Production navigation is handled only by dashboard-workspace.js.
@@ -366,9 +343,6 @@ $('slug').addEventListener('input',()=>{$('slug').dataset.manual='1';$('slug').v
 $('imageUrl').addEventListener('change',previewImage);
 $('searchPackages').addEventListener('input',renderPackages);
 $('filterStatus')?.addEventListener('change',renderPackages);
-['exportTop','exportSide','quickBackup'].forEach(id=>$(id)?.addEventListener('click',exportData));
-$('importButton')?.setAttribute('disabled','disabled');
-$('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah mekanisme migrasi tervalidasi');
 (async()=>{
  try{
   // Authentication and dashboard data loading are separate states.
