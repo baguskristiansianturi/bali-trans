@@ -132,7 +132,7 @@ try{
   await page.locator('[data-allocation-unit]').waitFor();
   await page.locator('[data-allocation-unit]').check();
   await page.locator('[data-allocate-item]').click();
-  await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('CI-UNIT-001'));
+  await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('DK 1234 CI'));
   await page.locator('[data-release-allocation]').click();
   await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('released'));
   await openView('pricing');
@@ -177,7 +177,7 @@ try{
   await page.locator('#invoicePaymentForm [name=reference]').fill('CI-RECEIPT-1');
   await page.locator('#invoicePaymentForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#invoiceDetail')?.textContent.includes('paid'));
-  const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('CI-UNIT-001'),crmCustomerVisible:!!document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer Updated'),crmLeadVisible:!!document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry updated')}));
+  const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,bookingVisible:!!document.querySelector('#bookingList')?.textContent.includes('BT-CI-001'),fleetVisible:!!document.querySelector('#fleetUnitsList')?.textContent.includes('DK 1234 CI'),crmCustomerVisible:!!document.querySelector('#crmCustomerList')?.textContent.includes('CI CRM Customer Updated'),crmLeadVisible:!!document.querySelector('#crmLeadList')?.textContent.includes('CI family tour enquiry updated')}));
   if(result.width>result.viewport+2){const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className||''),w:el.clientWidth,sw:el.scrollWidth,txt:(el.innerText||'').slice(0,80)})).sort((a,b)=>b.sw-a.sw).slice(0,12));throw new Error('Operational dashboard overflows at '+width+'px: '+JSON.stringify({result,overflow}))}
   if(!result.bookingVisible||!result.fleetVisible||!result.crmCustomerVisible||!result.crmLeadVisible)throw new Error('Booking/fleet workspace did not render at '+width+'px: '+JSON.stringify(result));
   if(errors.length)throw new Error('Operational workspace JS errors at '+width+'px: '+errors.join(' | '));
