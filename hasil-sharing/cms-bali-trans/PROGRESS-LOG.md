@@ -1241,3 +1241,12 @@ Status verifikasi:
 - Penyempurnaan lanjutan: `8d526b8a` (compile fix renderer), `bebe15a4` + `21e11428` (currency/status/date formatting dan private no-store PDF), `f520c1ef` (private no-store API Member), `36e74d9b` (aksi invoice responsif di HP), `149f8e23` + `7f0f2c85` (label status Indonesia di Owner), `69983d5b` (OpenAPI endpoint PDF Owner).
 - Push awal menemukan variabel loop PDF yang tidak digunakan; sudah diperbaiki pada `8d526b8a`. Validasi final pada commit kode `69983d5b`: backend CI run `51768431690` SUCCESS (Go tests termasuk invoice lifecycle/PDF draft guard, vet, API build, Docker build); source/browser validation run `51768431692` SUCCESS; GitHub Pages run `51768431648` SUCCESS. Railway deployment `e4bdadc4-294e-412e-9451-471d5068be4e` SUCCESS pada commit `ab7bc5e155586ef9af992a9405407b793777e282`; Railway runtime log mencatat `/healthz` healthcheck succeeded. Endpoint invoice terlindungi dan deployment sudah aktif; browser acceptance khusus alur Owner→Member menggunakan akun bisnis nyata dan cross-account PDF IDOR masih perlu dilakukan. Tidak ada invoice atau pembayaran bisnis yang dibuat untuk pengujian.
 - Tidak ada integrasi WhatsApp, email, SMTP, OTP eksternal, QR/e-voucher, atau payment gateway pada tahap ini.
+
+## 25 Desember 2026 — Member invoice ownership verification
+
+- Commit ee87e143a3407e2e079d4c81c8a7328afd0f19d8 memperluas backend/invoices_integration_test.go: membuat dua akun member pada database CI terisolasi; akun pemilik dapat membuka daftar/detail/PDF invoice, akun lain menerima 404 untuk detail dan PDF; PDF pribadi memuat Cache-Control: private, no-store; state invoice lunas dan saldo 0 diverifikasi dari endpoint Member setelah pembayaran.
+- Backend CI run 51769477748 SUCCESS: Go integration tests, Go vet, API build, production container build.
+- Source/browser validation run 51769477699 SUCCESS; GitHub Pages deployment run 51769477701 SUCCESS pada commit tersebut.
+- Railway production deployment b9ed04ca-bbc6-4800-b5ce-7aacf2238d05 SUCCESS pada commit ee87e143a3407e2e079d4c81c8a7328afd0f19d8.
+- Railway verifiers PASS: Member Area login UI di /member/ (heading + email/password form); GET /api/v1/member/invoices tanpa sesi → 401; member invoice PDF tanpa sesi → 401; Owner invoice PDF tanpa sesi Owner → 401.
+- Tidak dilakukan login ke akun Owner/member nyata dan tidak ada transaksi bisnis baru dibuat. Acceptance browser dengan akun nyata (Owner terbitkan invoice → Member melihat invoice sama → DP/pelunasan → status berubah → unduh PDF dari HP) masih menunggu uji langsung pemilik akun.
