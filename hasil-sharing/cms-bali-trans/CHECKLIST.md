@@ -705,3 +705,16 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [~] UI kalender dan pemetaan armada ditambahkan; CI dan live browser test masih berjalan.
 - [~] Migration 018 dan backend commit 58242780 telah deploy ke Railway (5ae840cb-d46c-4a02-b37f-49058a562269); verifier /readyz PASS 200 dan route kalender PASS 401 tanpa sesi. Verifikasi alur booking/quote dengan sesi admin/member di produksi masih terbuka.
 - [ ] Tambahkan daftar khusus booking lama yang belum memiliki alokasi kendaraan dan rekonsiliasi manualnya sebelum operasional penuh.
+
+
+## Dashboard operasional — Ringkasan, Booking, Armada (26 Desember 2026)
+- [x] Tambahkan Business Overview server-backed dengan KPI booking, antrean konfirmasi, kesiapan armada, dan akun member dari endpoint admin yang sudah tersedia.
+- [x] Tambahkan Action Center untuk booking yang memerlukan tindak lanjut dan kendaraan yang sedang perawatan.
+- [x] Tampilkan booking terbaru dan akun member terdaftar terbaru pada ringkasan; data dibaca dari API, bukan angka contoh.
+- [x] Tambahkan navigasi cepat mobile yang tetap tersedia saat berpindah antara Ringkasan, Booking, dan Armada.
+- [x] Pisahkan layout desktop (grid dua kolom dan empat KPI) dari layout mobile (dua kolom KPI, panel satu kolom, bottom navigation).
+- [x] Tambahkan styling khusus workspace Booking dan Fleet agar form dan tabel lebih terbaca pada layar kecil.
+- [ ] Validasi browser authenticated pada desktop dan mobile; pastikan dashboard, booking detail, kalender per unit, dan navigasi tidak overflow.
+- [ ] Jalankan skenario produksi terkontrol: registrasi member baru → akun tampil di daftar pelanggan/member → booking sewa → alokasi unit → event terlihat pada kalender unit.
+- [ ] Notifikasi real-time/push untuk pendaftaran member dan booking baru belum dibuat; ringkasan saat ini membaca data saat halaman dimuat atau tombol Perbarui ditekan.
+- [ ] Exact screenshot mockup sebelumnya tidak tersimpan sebagai aset yang dapat diperiksa ulang; pixel-level visual comparison menunggu screenshot referensi diunggah kembali.
