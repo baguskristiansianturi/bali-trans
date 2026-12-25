@@ -64,6 +64,32 @@ func TestMemberCartAndReviewOwnership(t *testing.T) {
  if foreignRec.Code!=http.StatusConflict{t.Fatalf("another member must not review a booking they do not own, status=%d body=%s",foreignRec.Code,foreignRec.Body.String())}
  var reviewCount int
  if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM customer_reviews WHERE booking_item_id=$1",itemID).Scan(&reviewCount);err!=nil||reviewCount!=1{t.Fatalf("review uniqueness must be preserved, count=%d err=%v",reviewCount,err)}
+ var rateID string
+ if err:=db.QueryRow(ctx,`INSERT INTO pricing_rates(product_id,label,amount,rate_unit,status) VALUES($1,'Member CI rate',125000,'per_person','active') RETURNING id::text`,productID).Scan(&rateID);err!=nil{t.Fatalf("create active member rate: %v",err)}
+ bookingStart:=time.Now().UTC().Add(96*time.Hour).Truncate(time.Second);bookingEnd:=bookingStart.Add(4*time.Hour)
+ bookingBody:=`{"payment_method":"pay_on_arrival","service_timezone":"Asia/Makassar","item":{"product_id":"`+productID+`","rate_id":"`+rateID+`","starts_at":"`+bookingStart.Format(time.RFC3339)+`","ends_at":"`+bookingEnd.Format(time.RFC3339)+`","passenger_count":2}}`
+ bookingReq:=memberRequest(http.MethodPost,"/api/v1/member/bookings",accountA,bookingBody);bookingReq.Header.Set("Idempotency-Key","member-ci-booking-"+suffix)
+ bookingRec:=httptest.NewRecorder();app.memberBookings(bookingRec,bookingReq)
+ if bookingRec.Code!=http.StatusCreated{t.Fatalf("member booking create status=%d body=%s",bookingRec.Code,bookingRec.Body.String())}
+ var bookingPayload map[string]any
+ if err:=json.Unmarshal(bookingRec.Body.Bytes(),&bookingPayload);err!=nil{t.Fatalf("decode member booking: %v",err)}
+ bookingInfo,ok:=bookingPayload["booking"].(map[string]any);if !ok{t.Fatalf("booking response missing record: %#v",bookingPayload)}
+ createdBookingID,_:=bookingInfo["id"].(string);if createdBookingID==""{t.Fatalf("booking response missing id: %#v",bookingInfo)}
+ var method,paymentStatus string
+ if err:=db.QueryRow(ctx,"SELECT payment_method,payment_status FROM bookings WHERE id=$1",createdBookingID).Scan(&method,&paymentStatus);err!=nil||method!="pay_on_arrival"||paymentStatus!="unpaid"{t.Fatalf("member booking payment state incorrect: method=%q status=%q err=%v",method,paymentStatus,err)}
+ listReq:=memberRequest(http.MethodGet,"/api/v1/member/bookings",accountA,"")
+ listRec:=httptest.NewRecorder();app.memberBookings(listRec,listReq)
+ if listRec.Code!=http.StatusOK||!strings.Contains(listRec.Body.String(),createdBookingID){t.Fatalf("member booking list missing owned booking: status=%d body=%s",listRec.Code,listRec.Body.String())}
+ foreignListReq:=memberRequest(http.MethodGet,"/api/v1/member/bookings",accountB,"")
+ foreignListRec:=httptest.NewRecorder();app.memberBookings(foreignListRec,foreignListReq)
+ if foreignListRec.Code!=http.StatusOK||strings.Contains(foreignListRec.Body.String(),createdBookingID){t.Fatalf("another member must not see booking: status=%d body=%s",foreignListRec.Code,foreignListRec.Body.String())}
+ detailReq:=memberRequest(http.MethodGet,"/api/v1/member/bookings/"+createdBookingID,accountB,"");detailReq.SetPathValue("id",createdBookingID)
+ detailRec:=httptest.NewRecorder();app.memberBookingDetail(detailRec,detailReq)
+ if detailRec.Code!=http.StatusNotFound{t.Fatalf("another member must not read booking detail, status=%d body=%s",detailRec.Code,detailRec.Body.String())}
+ lockedBody:=strings.Replace(bookingBody,"pay_on_arrival","bank_transfer",1)
+ lockedReq:=memberRequest(http.MethodPost,"/api/v1/member/bookings",accountA,lockedBody);lockedReq.Header.Set("Idempotency-Key","member-ci-locked-"+suffix)
+ lockedRec:=httptest.NewRecorder();app.memberBookings(lockedRec,lockedReq)
+ if lockedRec.Code!=http.StatusBadRequest{t.Fatalf("locked payment method must be rejected, status=%d body=%s",lockedRec.Code,lockedRec.Body.String())}
  var payload map[string]any
  if err:=json.Unmarshal(reviewRec.Body.Bytes(),&payload);err!=nil||payload["status"]!="pending"{t.Fatalf("unexpected review response: %#v err=%v",payload,err)}
 }
