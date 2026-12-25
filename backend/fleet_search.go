@@ -180,25 +180,17 @@ func (a *app) updateFleetModel(w http.ResponseWriter,r *http.Request) {
 	var in fleetModelInput
 	if !decodeJSON(w,r,&in,16<<10){return}
 	in.Make=strings.TrimSpace(in.Make);in.Model=strings.TrimSpace(in.Model);in.Variant=strings.TrimSpace(in.Variant);in.Status=strings.TrimSpace(in.Status)
-	var categoryID string
-	if raw:=r.Header.Get("X-Fleet-Category-ID");raw!=""{categoryID=strings.TrimSpace(raw)}
 	if in.Make==""||len(in.Make)>100||in.Model==""||len(in.Model)>120||len(in.Variant)>120||!validFleetModelStatus(in.Status) {
 		writeError(w,400,"merek, model, varian, atau status tidak valid");return
 	}
 	if in.ModelYear!=nil&&(*in.ModelYear<1950||*in.ModelYear>2100){writeError(w,400,"tahun model tidak valid");return}
 	if in.PassengerCapacity!=nil&&(*in.PassengerCapacity<1||*in.PassengerCapacity>100){writeError(w,400,"kapasitas penumpang tidak valid");return}
 	if in.SeatCount!=nil&&(*in.SeatCount<1||*in.SeatCount>120){writeError(w,400,"jumlah kursi tidak valid");return}
-	// Category is supplied as part of the JSON body by the admin workspace.
-	var body struct { CategoryID string `json:"category_id"` }
-	_ = categoryID
-	_ = body
-	var payload map[string]any
-	_ = payload
 	tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi model");return};defer tx.Rollback(r.Context())
-	var id string
-	err=tx.QueryRow(r.Context(),`UPDATE fleet_vehicle_models SET make=$1,model=$2,variant=NULLIF($3,''),model_year=$4,passenger_capacity=$5,seat_count=$6,status=$7,updated_at=NOW() WHERE id=$8 RETURNING id::text`,in.Make,in.Model,in.Variant,in.ModelYear,in.PassengerCapacity,in.SeatCount,in.Status,r.PathValue("id")).Scan(&id)
-	if err!=nil{if err==pgx.ErrNoRows{writeError(w,404,"model kendaraan tidak ditemukan")}else{writeError(w,400,"gagal memperbarui model kendaraan")};return}
-	if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"update","fleet_vehicle_model",id);err!=nil{writeError(w,500,"gagal mencatat audit model kendaraan");return}
+	tag,err:=tx.Exec(r.Context(),`UPDATE fleet_vehicle_models SET make=$1,model=$2,variant=NULLIF($3,''),model_year=$4,passenger_capacity=$5,seat_count=$6,status=$7,updated_at=NOW() WHERE id=$8`,in.Make,in.Model,in.Variant,in.ModelYear,in.PassengerCapacity,in.SeatCount,in.Status,r.PathValue("id"))
+	if err!=nil{writeError(w,400,"gagal memperbarui model kendaraan");return}
+	if tag.RowsAffected()==0{writeError(w,404,"model kendaraan tidak ditemukan");return}
+	if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"update","fleet_vehicle_model",r.PathValue("id"));err!=nil{writeError(w,500,"gagal mencatat audit model kendaraan");return}
 	if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan model kendaraan");return}
-	writeJSON(w,200,map[string]any{"id":id,"make":in.Make,"model":in.Model,"variant":in.Variant,"model_year":in.ModelYear,"passenger_capacity":in.PassengerCapacity,"seat_count":in.SeatCount,"status":in.Status})
+	writeJSON(w,200,map[string]any{"id":r.PathValue("id"),"make":in.Make,"model":in.Model,"variant":in.Variant,"model_year":in.ModelYear,"passenger_capacity":in.PassengerCapacity,"seat_count":in.SeatCount,"status":in.Status})
 }
