@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,c='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency:c,maximumFractionDigits:0}).format(Number(v||0));
+const statusLabel=s=>({draft:'Draft',issued:'Menunggu pembayaran',partially_paid:'Dibayar sebagian',paid:'Lunas',overdue:'Terlambat',cancelled:'Dibatalkan',void:'Dibatalkan'}[s]||s);
 const date=v=>{if(!v)return '—';try{return new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeZone:'Asia/Makassar'}).format(new Date(v))}catch{return v}};
 const notify=m=>{const t=$('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
 const api=async(path,opt={})=>{const method=(opt.method||'GET').toUpperCase(),headers=new Headers(opt.headers||{});if(opt.body)headers.set('Content-Type','application/json');if(!['GET','HEAD','OPTIONS'].includes(method)){const token=document.cookie.split('; ').find(x=>x.startsWith('bt_admin_csrf='))?.split('=').slice(1).join('=');if(token)headers.set('X-CSRF-Token',decodeURIComponent(token))}const res=await fetch('/api/v1'+path,{...opt,method,headers,credentials:'same-origin'});const data=res.status===204?null:await res.json().catch(()=>null);if(!res.ok)throw new Error(data?.error||'Permintaan gagal');if(!['GET','HEAD','OPTIONS'].includes(method))window.dispatchEvent(new Event('bali:dashboard-refresh'));return data};
