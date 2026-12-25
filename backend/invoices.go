@@ -6,6 +6,7 @@ import (
  "encoding/json"
  "errors"
  "fmt"
+ "encoding/json"
  "net/http"
  "strconv"
  "strings"
@@ -124,7 +125,7 @@ func (a *app) memberInvoicePDF(w http.ResponseWriter,r *http.Request){
  pdf:=buildInvoicePDF(lines)
  w.Header().Set("Content-Type","application/pdf");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",fmt.Sprint(data["invoice_number"])+".pdf"));w.Header().Set("Content-Length",strconv.Itoa(len(pdf)));w.WriteHeader(http.StatusOK);_,_=w.Write(pdf)
 }
-func pdfText(v any)string{if v==nil{return "-"};return strings.TrimSpace(fmt.Sprint(v))}
+func pdfText(v any)string{if v==nil{return "-"};if p,ok:=v.(*string);ok{if p==nil{return "-"};return strings.TrimSpace(*p)};if raw,ok:=v.(json.RawMessage);ok{var bill map[string]any;if json.Unmarshal(raw,&bill)==nil{parts:=[]string{};for _,key:=range []string{"name","full_name","email","phone","address"}{if value:=strings.TrimSpace(fmt.Sprint(bill[key]));value!=""&&value!="<nil>"{parts=append(parts,value)}};if len(parts)>0{return strings.Join(parts," | ")}};return "-"};return strings.TrimSpace(fmt.Sprint(v))}
 func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
 func buildInvoicePDF(lines []string)[]byte{
  var content strings.Builder;content.WriteString("BT /F1 11 Tf 50 790 Td 15 TL ")
