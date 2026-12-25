@@ -170,3 +170,10 @@ body.sidebar-open .bt-menu-scrim{display:block}
  .bt-member-row em{font-size:7px;padding:4px 6px}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
+
+
+.bt-refresh-button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e5eaf0;border-radius:9px;background:#fff;color:#244b70}
+.bt-refresh-button:active{background:#edf4fb}
+.bt-refresh-button.loading .bt-icon{animation:bt-spin .8s linear infinite}
+@keyframes bt-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.bt-refresh-button{width:30px;height:30px;border:0;background:rgba(255,255,255,.12);color:#fff}.bt-top-right{gap:8px}}
