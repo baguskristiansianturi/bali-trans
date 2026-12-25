@@ -376,5 +376,35 @@ $('filterStatus')?.addEventListener('change',renderPackages);
 ['exportTop','exportSide','quickBackup'].forEach(id=>$(id)?.addEventListener('click',exportData));
 $('importButton')?.setAttribute('disabled','disabled');
 $('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah mekanisme migrasi tervalidasi');
-(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){if(!loginSucceeded)showGate();if(!loginSucceeded&&e.name==='TimeoutError')$('apiLoginError').textContent='Server CMS belum merespons. Form login tetap tersedia; coba lagi setelah server aktif.';else if(!loginSucceeded&&e.status&&e.status!==401)$('apiLoginError').textContent=e.message||'Server CMS belum siap.'}finally{if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';loginButton.removeAttribute('aria-describedby')}loginStatus.hidden=true;window.__BALI_ADMIN_BOOT_COMPLETE=true}})();
+(async()=>{
+ try{
+  // Authentication and dashboard data loading are separate states.
+  // Only a failed session check may return the user to the Owner login gate.
+  try{
+   await api('/admin/me');
+  }catch(e){
+   showGate();
+   if(e.name==='TimeoutError'||e.name==='AbortError')loginError.textContent='Server CMS belum merespons. Form login tetap tersedia; coba lagi setelah server aktif.';
+   else if(e.status&&e.status!==401)loginError.textContent=e.message||'Sesi Owner belum dapat diperiksa. Coba lagi.';
+   return;
+  }
+
+  // A valid Owner session must remain inside the dashboard even if a
+  // separate dashboard data endpoint temporarily fails.
+  showApp();
+  try{
+   await load();
+   view('command');
+   await renderDirectory();
+   window.dispatchEvent(new Event('bali:admin-ready'));
+  }catch(e){
+   view('command');
+   notify('Sesi Owner aktif, tetapi data dashboard gagal dimuat: '+(e.message||'silakan muat ulang.'));
+  }
+ }finally{
+  if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';loginButton.removeAttribute('aria-describedby')}
+  loginStatus.hidden=true;
+  window.__BALI_ADMIN_BOOT_COMPLETE=true;
+ }
+})();
 })();
