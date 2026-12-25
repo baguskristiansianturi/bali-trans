@@ -101,7 +101,21 @@ async function refresh(){
   $('btSalesChart').innerHTML=empty('Ringkasan penjualan belum tersedia.');
  }finally{refreshing=false;button?.classList.remove('loading')}
 }
+// Keep browser Back and dashboard logos inside the authenticated CMS workspace.
+let historyGuardReady=false;
+const installHistoryGuard=()=>{
+ if(historyGuardReady)return;
+ historyGuardReady=true;
+ try{history.pushState({baliAdminWorkspace:true},'',window.location.pathname+window.location.search+window.location.hash)}catch{}
+};
+window.addEventListener('popstate',()=>{
+ if(!historyGuardReady)return;
+ try{history.pushState({baliAdminWorkspace:true},'',window.location.pathname+window.location.search+window.location.hash)}catch{}
+ show('command');refresh();
+});
 document.addEventListener('click',e=>{
+ const logo=e.target.closest('.bt-brand,.brand,[aria-label="Bali Trans Admin"]');
+ if(logo){if(logo.tagName==='A')e.preventDefault();show('command');refresh();return}
  const jump=e.target.closest('[data-jump]');if(jump){show(jump.dataset.jump);return}
  if(e.target.closest('[data-menu-toggle]')||e.target.closest('.menu-toggle')){setMenu(!document.body.classList.contains('sidebar-open'));return}
  if(e.target.closest('.bt-menu-scrim')){setMenu(false);return}
@@ -113,7 +127,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sidebar-open'))setMenu(false)});
 $('btGlobalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.currentTarget.value.trim();show('bookings');const input=$('bookingSearch');if(input){input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}))}}});
-window.addEventListener('bali:admin-ready',()=>{show('command');refresh()});
+window.addEventListener('bali:admin-ready',()=>{installHistoryGuard();show('command');refresh()});
 window.addEventListener('bali:dashboard-refresh',()=>refresh());
 window.addEventListener('focus',()=>refresh());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
