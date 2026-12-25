@@ -1,6 +1,5 @@
 (()=>{'use strict';
 if(!window.BALI_TRANS_API_MODE)return;
-if(!window.BALI_TRANS_API_MODE)return;
 // Production dashboard uses the canonical server-backed catalogue workspace.
 // Hide the legacy browser/local package editor to avoid a second product source.
 document.querySelectorAll('.sidebar [data-view="packages"],.sidebar [data-view="editor"],#view-packages,#view-editor,#exportTop,#exportSide,#importButton,#importFile').forEach(el=>{el.hidden=true;el.style.display='none'});
@@ -47,7 +46,9 @@ const gate=document.createElement('section');
 gate.id='apiAuthGate';gate.className='api-auth-gate';
 gate.innerHTML='<form id="apiLoginForm" class="api-login-card"><div class="api-login-mark">BT</div><p class="eyebrow">BALI TRANS · ADMIN</p><h1>Masuk ke CMS</h1><p class="muted">Gunakan akun admin untuk mengelola data yang tersimpan di server.</p><label>Username<input id="apiUsername" name="username" autocomplete="username" required></label><label>Password<input id="apiPassword" name="password" type="password" autocomplete="current-password" required></label><p id="apiLoginError" class="api-login-error" role="alert"></p><button class="button button-primary" type="submit">Masuk</button></form>';
 document.body.prepend(gate);
-const loginButton=gate.querySelector('button[type="submit"]');if(loginButton)loginButton.disabled=true;
+const loginButton=gate.querySelector('button[type="submit"]');
+const loginStatus=document.createElement('p');loginStatus.id='apiLoginStatus';loginStatus.className='api-login-status';loginStatus.setAttribute('role','status');loginStatus.textContent='Memeriksa sesi masuk…';gate.querySelector('.api-login-card').insertBefore(loginStatus,loginButton);
+if(loginButton){loginButton.disabled=true;loginButton.textContent='Memeriksa sesi…';loginButton.setAttribute('aria-describedby','apiLoginStatus');}
 document.body.classList.add('api-locked');
 const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false};
 const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true};
@@ -373,5 +374,5 @@ $('filterStatus')?.addEventListener('change',renderPackages);
 ['exportTop','exportSide','quickBackup'].forEach(id=>$(id)?.addEventListener('click',exportData));
 $('importButton')?.setAttribute('disabled','disabled');
 $('importButton')?.setAttribute('title','Impor data akan diaktifkan setelah mekanisme migrasi tervalidasi');
-(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){showGate();if(e.name==='TimeoutError')$('apiLoginError').textContent='Server CMS belum merespons. Form login tetap tersedia; coba lagi setelah server aktif.';else if(e.status&&e.status!==401)$('apiLoginError').textContent=e.message||'Server CMS belum siap.'}finally{if(loginButton)loginButton.disabled=false;window.__BALI_ADMIN_BOOT_COMPLETE=true}})();
+(async()=>{try{await api('/admin/me');showApp();await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'))}catch(e){showGate();if(e.name==='TimeoutError')$('apiLoginError').textContent='Server CMS belum merespons. Form login tetap tersedia; coba lagi setelah server aktif.';else if(e.status&&e.status!==401)$('apiLoginError').textContent=e.message||'Server CMS belum siap.'}finally{if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';loginButton.removeAttribute('aria-describedby')}loginStatus.hidden=true;window.__BALI_ADMIN_BOOT_COMPLETE=true}})();
 })();
