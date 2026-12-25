@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "backend/**"
+      - "member/**"
+      - "admin/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
