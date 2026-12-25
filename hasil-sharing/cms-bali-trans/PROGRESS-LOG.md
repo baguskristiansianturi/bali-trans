@@ -1068,3 +1068,14 @@ Status verifikasi:
 - Wishlist UI menyimpan produk dari katalog published; item yang disiapkan ke itinerary membawa item_ref. Invoice UI menampilkan detail dari endpoint member invoice.
 - Tidak dilakukan pembuatan akun dummy produksi untuk browser E2E. Bagian account panel tersembunyi sampai pelanggan login; karena itu verifikasi browser hanya mencakup form login/pendaftaran dan asset, sedangkan alur API diuji dengan integration test PostgreSQL.
 - Sisa scope belum selesai tetap tercatat: simpan Wishlist dari pencarian/kartu publik, multi-item checkout, invoice PDF/download, verification/reset/consent, ETA dan budget planner otomatis, public review display, invoice IDOR integration test, serta browser E2E dengan sesi pelanggan.
+
+
+## 25 Desember 2026 — Rekonsiliasi B5 dan lanjutan Member Area
+
+- CHECKLIST.md diperiksa dari branch main dan B5 direkonsiliasi: status parsial ditandai [~], bukan [x], jika masih ada bagian fitur atau pengujian yang terbuka. Review moderation, planning-only Wishlist/itinerary, dan payment-method guard ditandai selesai pada cakupan yang sudah diuji.
+- Member invoice PDF: endpoint privat `GET /api/v1/member/invoices/{id}/pdf` mengambil invoice yang sudah diterbitkan dan memastikan customer ownership sebelum menghasilkan PDF dari immutable invoice snapshot. Tombol Unduh PDF ditambahkan ke daftar invoice Member Area; OpenAPI dan unit test PDF ditambahkan. Belum dinyatakan live sebelum Railway deploy dan verifier.
+- Holiday Planner: agenda kini dapat diedit, dipindahkan tanggal/jam/lokasi, diurutkan ulang, dan dihapus; route PUT membatasi itinerary dan item pada akun pemilik. Form menambahkan end time, jenis agenda, notes dan sort_order. OpenAPI dan PostgreSQL integration test menguji update/reorder serta penolakan edit lintas akun.
+- Planner UI menghitung total estimasi agenda dan sisa terhadap anggaran rencana, memberi peringatan overlap, jadwal di luar rentang tanggal, hari lebih dari 10 jam, dan buffer singkat antar lokasi berbeda. Buffer ditampilkan sebagai hal yang perlu diverifikasi; tidak mengarang ETA. Route-aware feasibility/ETA tetap backlog.
+- Member profile: API PUT `/api/v1/member/me` dan form profil ditambahkan untuk nama, telepon, negara, bahasa. Email login tidak dapat diganti tanpa verifikasi. PostgreSQL integration test ditambahkan. Email/phone verification, password recovery dan consent tetap backlog.
+- CI backend pada commit `744e2a48aefad42ee500ff47fc07049aea3d8e4b` lulus, termasuk integration test itinerary edit/reorder dan ownership. CI untuk perubahan profile/PDF terakhir pada commit `6681bce6282d197624443b5a01cce8f23d371e46` masih harus menuntaskan run sebelum deploy.
+- Multi-item cart checkout belum diimplementasikan; booking API masih satu item per booking. Invoice PDF belum live sampai deploy terverifikasi. Jangan menganggap B5 tuntas hanya karena checklist telah direkonsiliasi.
