@@ -1305,3 +1305,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Added PostgreSQL integration coverage for unclassified publish rejection, rejection of `activity` as a commercial group, explicit day-tour classification, and history persistence.
 - Compatibility boundary: legacy `product_type` remains unchanged. This is a classification foundation only; it does not yet implement self-drive contracts/deposits/inspection, ticket entitlement/slot/quota/issuance/redemption, tour fulfillment components, or migration of existing product records.
 - Backend CI run `51773524119` on commit `3daaf9bde98d835c8c125f24bcbb110da2294669`: PostgreSQL integration tests (including the new classification test), race-enabled Go tests, `go vet`, Go build, and Docker production image build all PASS. Railway production was inspected and remains on its prior successful deployment; this change has not yet been deployed or applied to the production database.
+
+## 26 Desember 2026 — vertical slice ketentuan sewa mobil dengan sopir
+
+- Migration `021_chauffeur_rental_terms.sql` adds a per-product operational terms record without inventing actual prices or policies. It supports included/maximum duration, optional operating hours, overtime amount/unit, booking cutoff, service areas, pickup policy, inclusions/exclusions, and nullable fuel/parking/toll inclusion.
+- Added authenticated `PUT /api/v1/admin/catalog/products/{id}/chauffeur-terms`. It only accepts products whose legacy type is `car_rental` and whose canonical group is explicitly `rental_with_driver`; writes are transactional and audited.
+- Catalogue product detail now exposes `chauffeur_rental_terms`. Publishing a chauffeur rental is blocked until these terms exist, while existing vehicle model and positive rate checks remain active.
+- Classification endpoint now rejects `rental_with_driver` on non-`car_rental` legacy product types.
+- OpenAPI path and a PostgreSQL integration test cover wrong-group rejection, invalid operating hours, persistence, publish guard and successful publication after valid terms.
+- No actual fleet unit, price, service area, pickup rule or production product was seeded. No production migration/deployment is claimed pending CI verification.
