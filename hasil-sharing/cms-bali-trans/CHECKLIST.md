@@ -42,13 +42,30 @@ Snapshot: 26 Desember 2026 — backend foundation, CRM customer API, canonical c
 ### B2 — Dokumen, pembayaran, dan akuntansi (prioritas berikutnya)
 - [x] Document numbering policy API Owner deployed: GET `/api/v1/admin/document-number-policies`, PUT `/api/v1/admin/document-number-policies/{document_type}`. Verifier unauthenticated GET mengembalikan 401 (akses dilindungi sesi Owner). Prefix per quotation/invoice/receipt/credit note, sequence transaksional per bulan, format `PREFIX-YYYYMM-0001`; tanggal default Asia/Makassar. Prefix API sudah live, tetapi OpenAPI path documentation perlu ditambahkan kembali secara terpisah setelah YAML tervalidasi. Quotation/receipt/credit note issuance dan delivery history tetap backlog.
 - [ ] Implementasikan quotation, commercial invoice, receipt, credit note, immutable issued snapshot, numbering policy configurable dan document delivery history.
-- [~] Member checkout payment choices: migration 015 menambahkan pilihan bayar di tempat sebagai satu-satunya metode aktif; transfer bank, kartu, e-wallet, dan gateway disimpan sebagai opsi terkunci. Endpoint katalog metode pembayaran tersedia; alur create booking member, riwayat booking, dan UI checkout masih harus diselesaikan serta diuji.
+- [~] Payment method catalogue: pay on the day is the only enabled option; bank transfer, card, e-wallet and gateway options remain locked. Public payment-method endpoint exists; member checkout/booking integration and UI remain open.
 - [ ] Implementasikan payment adapter + Midtrans sandbox; signature validation, status inquiry, webhook replay/duplicate/out-of-order safety, idempotency, expiry, refund state dan reconciliation.
 - [ ] Implementasikan manual cash/transfer/EDC recording dengan bukti dan verifikasi, tanpa menjadikan screenshot sebagai sumber kebenaran.
 - [ ] Implementasikan chart of accounts configurable, accounting periods, double-entry journal, balanced posting invariant, reversal, cash/bank/gateway clearing.
 - [ ] Implementasikan customer deposits/liabilities, receivable aging, vendor bills/payables, expense claims, reimbursements dan cash movement.
 - [ ] Implementasikan bank statement import/reconciliation, gateway payout reconciliation, P&L, balance sheet, cash flow dan margin per product/channel.
 - [ ] Review invoice/tax/accounting policy bersama akuntan; jangan hardcode tax rate, account codes atau menganggap commercial invoice sebagai faktur pajak.
+
+
+### B5 — Customer portal, booking journey & BDM Holiday Planner
+- [ ] Audit and complete member registration/login/logout/profile, email/phone verification, password recovery, session security and consent. Preserve the existing Owner login and admin session flow.
+- [ ] Build responsive member home/dashboard and navigation: Wishlist, Cart, Bookings, Booking Status, Reviews (create/edit), Invoices and Holiday Planner.
+- [ ] Implement server-backed Wishlist for published products, activities and destinations; allow save/remove and add-to-itinerary without creating a booking.
+- [ ] Implement multi-item Cart distinct from Wishlist and Itinerary; revalidate price, dates, passenger details, promotion and availability at checkout; idempotent submit.
+- [ ] Implement member booking create/list/detail/status timeline/change or cancellation requests, with strict customer ownership checks and links to issued invoices.
+- [ ] Implement customer invoice list/detail/download with immutable issued snapshot and private access.
+- [ ] Implement review create/edit with eligibility, moderation, publication and audit rules; members can only edit their own eligible reviews.
+- [ ] Implement BDM Holiday Planner alongside booking: multiple saved trip plans; arrival/departure date-time-place; traveller count; daily schedule; flexible/free-and-easy blocks; add from Wishlist or public search; reorder/move/remove; duration and transit buffers; map references; budget lines and daily/overall estimate.
+- [ ] Implement itinerary intelligence: warn on time overlaps, unrealistic route sequence, insufficient transfer buffer, schedule outside arrival/departure window and overloaded days. Never silently rewrite a member's plan.
+- [ ] Show budget breakdown as estimate vs server-confirmed quote vs booked amount; retain source and last-updated time; allow contingency and user-entered budget lines.
+- [ ] Keep itinerary and wishlist as planning data only: no inventory hold, no booking and no payment until explicit checkout.
+- [ ] Complete booking flow from product selection through server quote, checkout, pay-on-the-day selection, idempotent submission, booking reference and member status page; test a complete real API journey with synthetic isolated test accounts.
+- [ ] Show disabled future payment options (bank transfer, card, e-wallet, gateway) as locked "Segera tersedia"; disable interaction in UI and reject them server-side. Cash/pay-on-the-day is the only active choice and must remain unpaid until collection is recorded.
+- [ ] Add customer-facing OpenAPI contracts, PostgreSQL integration tests, authorization/IDOR tests, mobile browser tests at 360/390/430px and end-to-end booking journey tests before deployment.
 
 ### B3 — Media, komunikasi, pelaporan
 - [ ] Implementasikan object storage adapter (bukan container disk), public/private media policy, upload validation, checksum, image metadata dan signed access untuk dokumen privat.
