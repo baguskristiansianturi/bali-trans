@@ -2,7 +2,6 @@
 if(!window.BALI_TRANS_API_MODE)return;
 // Server-backed CMS shell; no local-storage dashboard is loaded.
 const $=id=>document.getElementById(id);
-let items=[],busy=false;
 const api=async(path,options={})=>{
  const method=(options.method||'GET').toUpperCase();
  const headers=new Headers(options.headers||{});
@@ -32,7 +31,6 @@ if(loginButton){loginButton.disabled=false;loginButton.textContent='Masuk';login
 document.body.classList.add('api-locked');
 const showGate=()=>{document.body.classList.add('api-locked');gate.hidden=false;document.documentElement.classList.remove('admin-booting')};
 const showApp=()=>{document.body.classList.remove('api-locked');gate.hidden=true;document.documentElement.classList.remove('admin-booting')};
-const view=name=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('hidden',el.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===name));if(name==='packages')renderPackages()};
 const loginForm=gate.querySelector('#apiLoginForm');
 const usernameField=gate.querySelector('#apiUsername'),passwordField=gate.querySelector('#apiPassword'),loginError=gate.querySelector('#apiLoginError');
 let loginSubmitting=false;
@@ -52,8 +50,8 @@ loginForm.addEventListener('submit',async event=>{
   await api('/admin/me');
   showApp();
   loginStatus.textContent='Sesi Owner aktif. Memuat dashboard…';loginStatus.hidden=false;
-  try{await load();view('command');await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'));loginStatus.hidden=true}
-  catch(loadError){view('command');loginStatus.hidden=true;notify('Login berhasil. Dashboard terbuka, tetapi sebagian data gagal dimuat: '+(loadError.message||'coba perbarui.'))}
+  try{await renderDirectory();window.dispatchEvent(new Event('bali:admin-ready'));loginStatus.hidden=true}
+  catch(loadError){loginStatus.hidden=true;notify('Login berhasil. Dashboard terbuka, tetapi sebagian data gagal dimuat: '+(loadError.message||'coba perbarui.'))}
  }catch(e){
   showGate();
   if(e.status===401)setLoginError('Sesi belum terbentuk setelah login. Silakan coba sekali lagi.',true);
@@ -63,55 +61,7 @@ loginForm.addEventListener('submit',async event=>{
   else setLoginError(e.message||'Login gagal. Silakan coba lagi.');
  }finally{loginSubmitting=false;button.disabled=false;button.textContent='Masuk';loginForm.removeAttribute('aria-busy')}
 });
-const lines=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
-const repeatRow=(kind,data={})=>{
- const box=document.createElement('div');box.className='repeat-row';
- if(kind==='price')box.innerHTML='<label>Nama pilihan<input data-k="label" value="'+escapeHTML(data.label||'')+'"></label><label>Harga (Rp)<input data-k="amount" type="number" min="0" inputmode="numeric" value="'+escapeHTML(data.amount||'')+'"></label><label>Satuan<input data-k="unit" value="'+escapeHTML(data.unit||'')+'"></label><label class="wide">Termasuk<textarea data-k="included" rows="3">'+escapeHTML(Array.isArray(data.included)?data.included.join('\n'):data.included||'')+'</textarea></label><label class="wide">Tidak termasuk<textarea data-k="excluded" rows="3">'+escapeHTML(Array.isArray(data.excluded)?data.excluded.join('\n'):data.excluded||'')+'</textarea></label><button type="button" class="remove-row">Hapus</button>';
- else box.innerHTML='<label>Waktu perkiraan<input data-k="time" value="'+escapeHTML(data.time||'')+'"></label><label>Durasi (opsional)<input data-k="duration" value="'+escapeHTML(data.duration||'')+'"></label><label class="wide">Lokasi / aktivitas<input data-k="title" value="'+escapeHTML(data.title||'')+'"></label><label class="wide">Catatan<textarea data-k="note" rows="2">'+escapeHTML(data.note||'')+'</textarea></label><button type="button" class="remove-row">Hapus lokasi</button>';
- box.querySelector('.remove-row').addEventListener('click',()=>box.remove());return box;
-};
-const getRows=(id,kind)=>[...$(id).children].map(row=>{
- const value=Object.fromEntries([...row.querySelectorAll('[data-k]')].map(el=>[el.dataset.k,el.value.trim()]));
- if(kind==='price'){value.included=String(value.included||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);value.excluded=String(value.excluded||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
- return value;
-}).filter(x=>Object.values(x).some(v=>Array.isArray(v)?v.length>0:Boolean(v)));
-const fillRows=(id,kind,data)=>{$(id).innerHTML='';(data?.length?data:[{}]).forEach(x=>$(id).append(repeatRow(kind,x)))};
-const clearForm=()=>{$('packageForm').reset();$('packageId').value='';$('editorTitle').textContent='Tambah paket wisata';$('slug').dataset.manual='';fillRows('priceRows','price',[{label:'Paket reguler',unit:'per mobil'}]);fillRows('itineraryRows','stop',[{}]);$('imagePreview').classList.add('hidden');$('saveStatus').textContent='Belum disimpan'};
-const edit=id=>{
- const p=items.find(x=>x.id===id);if(!p)return;clearForm();$('packageId').value=p.id;$('editorTitle').textContent='Edit paket wisata';
- for(const k of ['name','slug','template','category','duration','summary','description','imageUrl','imageAlt','seoTitle','seoDescription'])$(k).value=p[k]||'';
- for(const k of ['included','excluded','features'])$(k).value=Array.isArray(p[k])?p[k].join('\n'):(p[k]||'');
- $('faqs').value=Array.isArray(p.faqs)?p.faqs.map(x=>x.question+' | '+x.answer).join('\n'):(p.faqs||'');
- $('slug').dataset.manual='1';fillRows('priceRows','price',p.prices);fillRows('itineraryRows','stop',p.itinerary);previewImage();view('editor');window.scrollTo(0,0);
-};
-const collect=()=>({id:$('packageId').value||'',name:$('name').value.trim(),slug:$('slug').value.trim(),template:$('template').value,category:$('category').value,duration:$('duration').value.trim(),summary:$('summary').value.trim(),description:$('description').value.trim(),imageUrl:$('imageUrl').value.trim(),imageAlt:$('imageAlt').value.trim(),prices:getRows('priceRows','price'),itinerary:getRows('itineraryRows','stop'),included:lines('included'),excluded:lines('excluded'),features:lines('features'),faqs:lines('faqs').map(x=>{const a=x.split('|');return {question:a[0].trim(),answer:(a.slice(1).join('|')||'').trim()}}),seoTitle:$('seoTitle').value.trim(),seoDescription:$('seoDescription').value.trim(),status:'draft',updatedAt:new Date().toISOString()});
-const valid=p=>!p.name||!p.slug?'Nama paket dan slug wajib diisi.':!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)?'Format slug belum benar.':items.some(x=>x.slug===p.slug&&x.id!==p.id)?'Slug sudah dipakai paket lain.':!p.prices.length?'Tambahkan minimal satu pilihan harga.':'';
-const card=p=>'<article class="package-item"><div class="package-thumb" '+(p.imageUrl?'style="background-image:url(\''+escapeHTML(p.imageUrl).replace(/'/g,'%27')+'\');background-size:cover;background-position:center"':'')+'></div><div class="package-info"><b>'+escapeHTML(p.name)+'</b><p>'+escapeHTML(p.category)+' · '+escapeHTML(p.duration||'Durasi belum diisi')+'</p><span class="status">'+escapeHTML(p.status||'draft')+'</span></div><div class="package-actions"><button class="mini-button" data-edit="'+escapeHTML(p.id)+'">Edit</button>'+(p.status==='published'?'<button class="mini-button" data-unpublish="'+escapeHTML(p.id)+'">Tarik publikasi</button>':p.status!=='archived'?'<button class="mini-button" data-publish="'+escapeHTML(p.id)+'">Publikasikan</button>':'')+(p.status!=='archived'?'<button class="mini-button" data-delete="'+escapeHTML(p.id)+'">Arsipkan</button>':'')+'</div></article>';
-const renderList=(target,data)=>{$(target).innerHTML=data.length?data.map(card).join(''):'<div class="empty">Belum ada paket tersimpan di database.</div>'};
-const renderPackages=()=>{const q=($('searchPackages').value||'').toLowerCase();const status=$('filterStatus')?.value||'all';renderList('packageList',items.filter(p=>(p.name+' '+p.category+' '+p.slug).toLowerCase().includes(q)&&(status==='all'||p.status===status)))};
-const load=async()=>{items=await api('/admin/packages');renderPackages()};
-const previewImage=()=>{const url=$('imageUrl').value.trim(),box=$('imagePreview');if(!url){box.classList.add('hidden');box.innerHTML='';return}box.classList.remove('hidden');box.innerHTML='<img alt="Pratinjau foto paket" src="'+escapeHTML(url)+'" onerror="this.hidden=true">'};
-
-
-
 // Enterprise workspace directory: the backend registry is the source of truth.
-const moduleDirectory = [
- ['command','Pusat Kendali','Ringkasan bisnis, indikator, dan pekerjaan prioritas','GET /api/v1/admin/dashboard/structure'],
- ['crm','CRM & Pelanggan','Data pelanggan, prospek, dan tindak lanjut','GET /api/v1/admin/customers · GET /api/v1/admin/leads'],
- ['bookings','Reservasi & Booking','Inquiry lintas kanal, status, dan riwayat','GET /api/v1/admin/bookings'],
- ['packages','Produk & Katalog','Paket tour, layanan, itinerary, FAQ, dan SEO','GET /api/v1/admin/packages'],
- ['pricing','Harga & Promosi','Rate, aturan harga, dan kode promosi','GET /api/v1/admin/promotions'],
- ['fleet','Armada & Aset','Model kendaraan, unit fisik, dan status operasional','GET /api/v1/admin/fleet/models · GET /api/v1/admin/fleet/units'],
-  ['operations','Operasional & Dispatch','Jadwal, manifest, dan penugasan layanan','Kontrak backend lanjutan'],
- ['suppliers','Supplier & Mitra','Vendor, guide, hotel, restoran, dan mitra','Kontrak backend lanjutan'],
- ['documents','Dokumen & Invoice','Quotation, invoice komersial, dan receipt','Kontrak backend lanjutan'],
- ['payments','Pembayaran & Settlement','Pembayaran, refund, dan rekonsiliasi','Kontrak backend lanjutan'],
- ['finance','Keuangan & Akuntansi','Kas, bank, hutang-piutang, jurnal, dan laporan','Kontrak backend lanjutan'],
- ['content','Konten & Marketing','Blog, halaman, media, kampanye, dan SEO','Kontrak backend lanjutan'],
- ['automation','Komunikasi & Otomasi','Email, WhatsApp resmi, template, dan antrean','Kontrak backend lanjutan'],
- ['reports','Laporan & BI','Penjualan, margin, utilisasi, dan performa kanal','Kontrak backend lanjutan'],
- ['settings','Pengaturan Sistem','Akun admin dan keamanan akses','POST /api/v1/admin/password']
-];
 const dirDivider=document.createElement('div');dirDivider.className='side-divider';document.querySelector('.sidebar')?.append(dirDivider);
 const dirLabel=document.createElement('div');dirLabel.className='side-label';dirLabel.textContent='MANAJEMEN PERUSAHAAN';document.querySelector('.sidebar')?.append(dirLabel);
 const commandNav=document.createElement('button');commandNav.type='button';commandNav.className='side-link';commandNav.dataset.view='business-overview';commandNav.innerHTML='<span>▦</span> Pusat kendali';document.querySelector('.sidebar')?.insertBefore(commandNav,dirDivider);
@@ -330,19 +280,9 @@ const loadSettings=async()=>{try{const me=await api('/admin/me');$('systemConnec
 document.addEventListener('click',e=>{if(e.target.closest('[data-view="settings"]'))loadSettings()});
 $('changePasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),currentPassword=String(fd.get('currentPassword')||''),newPassword=String(fd.get('newPassword')||''),confirmPassword=String(fd.get('confirmPassword')||''),status=$('passwordStatus');if(newPassword!==confirmPassword){status.textContent='Konfirmasi password tidak sama.';return}if(newPassword.length<14){status.textContent='Password minimal 14 karakter.';return}const button=f.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Menyimpan password…';try{await api('/admin/password',{method:'POST',body:JSON.stringify({currentPassword,newPassword})});f.reset();status.textContent='Password berhasil diubah. Gunakan password baru pada login berikutnya.';notify('Password admin berhasil diperbarui.')}catch(err){status.textContent=err.message||'Password gagal diubah.'}finally{button.disabled=false}});
 
-// Mobile navigation uses a compact drawer instead of a horizontal carousel.
-const save=async event=>{event.preventDefault();if(busy)return;const p=collect(),error=valid(p);if(error){notify(error);return}busy=true;try{if(p.id){await api('/admin/packages/'+encodeURIComponent(p.id),{method:'PUT',body:JSON.stringify(p)})}else{const created=await api('/admin/packages',{method:'POST',body:JSON.stringify(p)});p.id=created.id}$('saveStatus').textContent='Tersimpan di database server';await load();notify('Paket berhasil disimpan ke database.');view('packages')}catch(e){notify(e.message||'Gagal menyimpan paket.')}finally{busy=false}};
-const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}items=[];showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
+const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
 // Production navigation is handled only by dashboard-workspace.js.
 
-$('packageForm').addEventListener('submit',save);
-$('addPrice').addEventListener('click',()=>$('priceRows').append(repeatRow('price')));
-$('addStop').addEventListener('click',()=>$('itineraryRows').append(repeatRow('stop')));
-$('name').addEventListener('input',()=>{if(!$('slug').dataset.manual)$('slug').value=$('name').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')});
-$('slug').addEventListener('input',()=>{$('slug').dataset.manual='1';$('slug').value=$('slug').value.toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-')});
-$('imageUrl').addEventListener('change',previewImage);
-$('searchPackages').addEventListener('input',renderPackages);
-$('filterStatus')?.addEventListener('change',renderPackages);
 (async()=>{
  try{
   // Authentication and dashboard data loading are separate states.
@@ -369,12 +309,12 @@ $('filterStatus')?.addEventListener('change',renderPackages);
   // separate dashboard data endpoint temporarily fails.
   showApp();
   try{
-   await load();
-   view('command');
+   
+   
    await renderDirectory();
    window.dispatchEvent(new Event('bali:admin-ready'));
   }catch(e){
-   view('command');
+   
    notify('Sesi Owner aktif, tetapi data dashboard gagal dimuat: '+(e.message||'silakan muat ulang.'));
   }
  }finally{
