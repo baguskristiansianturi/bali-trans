@@ -21,8 +21,9 @@ view.innerHTML=`
 <section class="bt-panel bt-booking-panel"><div class="bt-panel-head"><div><p class="eyebrow">RESERVATION DESK</p><h2>Booking terbaru</h2></div><button class="text-link" data-jump="bookings">Semua booking →</button></div><div id="btRecentBookings" class="bt-recent-list"><div class="empty">Memuat booking…</div></div></section>
 <section class="bt-panel bt-member-panel"><div class="bt-panel-head"><div><p class="eyebrow">CUSTOMER & MEMBER</p><h2>Pendaftaran member terbaru</h2></div><button class="text-link" data-jump="crm">Semua pelanggan →</button></div><div id="btRecentMembers" class="bt-member-list"><div class="empty">Memuat pelanggan…</div></div></section>
 </div>
-<div class="bt-bottom-nav" aria-label="Navigasi cepat"><button class="active" data-jump="command"><span>⌂</span>Beranda</button><button data-jump="bookings"><span>▣</span>Booking</button><button data-jump="fleet"><span>▰</span>Armada</button><button data-menu-toggle><span>☰</span>Menu</button></div>`;
+`;
 content.prepend(view);
+const mobileNav=document.createElement('nav');mobileNav.className='bt-bottom-nav';mobileNav.setAttribute('aria-label','Navigasi cepat');mobileNav.innerHTML='<button class="active" data-jump="command"><span>⌂</span>Beranda</button><button data-jump="bookings"><span>▣</span>Booking</button><button data-jump="fleet"><span>▰</span>Armada</button><button data-menu-toggle><span>☰</span>Menu</button>';document.body.append(mobileNav);
 const legacy=document.getElementById('view-overview');if(legacy)legacy.classList.add('hidden');
 function show(name){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!=='view-'+name));document.querySelectorAll('.side-link[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));document.querySelectorAll('.bt-bottom-nav [data-jump]').forEach(x=>x.classList.toggle('active',x.dataset.jump===name));document.body.classList.remove('sidebar-open');}
 function empty(text){return '<div class="bt-empty">'+esc(text)+'</div>'}
