@@ -196,6 +196,8 @@ func TestActivityProductPublishActivatesRateAndHidesInternalCost(t *testing.T){
  rateReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/catalog/products/"+productID+"/rates",strings.NewReader(`{"label":"Per person","amount":"100000","cost_amount":"80000","compare_at_amount":"120000","currency":"IDR","rate_unit":"per_person"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));rateReq.SetPathValue("id",productID);rateRec:=httptest.NewRecorder();a.createCatalogRate(rateRec,rateReq)
  if rateRec.Code!=http.StatusCreated{t.Fatalf("create economics rate=%d %s",rateRec.Code,rateRec.Body.String())}
  if err:=db.QueryRow(ctx,"SELECT id::text FROM pricing_rates WHERE product_id=$1",productID).Scan(&rateID);err!=nil{t.Fatal(err)}
+ classifyReq:=httptest.NewRequest(http.MethodPut,"/api/v1/admin/catalog/products/"+productID+"/classification",strings.NewReader(`{"commercial_group":"experience_ticket","reason":"This activity is sold as a customer participation ticket"}`)).WithContext(context.WithValue(ctx,sessionUserKey,actorID));classifyReq.SetPathValue("id",productID);classifyRec:=httptest.NewRecorder();a.classifyCatalogProduct(classifyRec,classifyReq)
+ if classifyRec.Code!=http.StatusOK{t.Fatalf("classify activity ticket=%d %s",classifyRec.Code,classifyRec.Body.String())}
  publishReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/catalog/products/"+productID+"/publish",nil).WithContext(context.WithValue(ctx,sessionUserKey,actorID));publishReq.SetPathValue("id",productID);publishRec:=httptest.NewRecorder();a.publishCatalogProduct(publishRec,publishReq)
  if publishRec.Code!=http.StatusOK{t.Fatalf("publish activity=%d %s",publishRec.Code,publishRec.Body.String())}
  var productStatus,rateStatus,robots string;var cost,compare string
