@@ -1314,3 +1314,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Classification endpoint now rejects `rental_with_driver` on non-`car_rental` legacy product types.
 - OpenAPI path and a PostgreSQL integration test cover wrong-group rejection, invalid operating hours, persistence, publish guard and successful publication after valid terms.
 - No actual fleet unit, price, service area, pickup rule or production product was seeded. CI run `51774758982` on commit `93d470fbac64ff222d13e4f35b37b210f61b726a` completed **SUCCESS**: OpenAPI YAML, PostgreSQL integration tests (including the new chauffeur terms lifecycle), Go race tests, `go vet`, Go build, and Docker production image build all passed. No production database migration/deployment is claimed; Railway still needs a controlled release and post-deploy verification.
+
+## 26 Desember 2026 — chauffeur rental booking controls
+
+- Booking creation now calls `validateChauffeurRentalBooking` inside the same PostgreSQL transaction before customer creation, price calculation and fleet allocation.
+- The validator enforces configured booking cutoff, local service operating hours, maximum duration and included duration using the booking's IANA service timezone.
+- If requested duration exceeds included time, booking is rejected even when an overtime rate is configured because overtime has not yet been integrated into the shared pricing calculation. This prevents under-quoting/under-collection; overtime quote calculation remains the next pricing task.
+- The complete chauffeur terms are copied into the booking item's immutable `price_snapshot`, and booking detail now returns that snapshot.
+- Integration tests cover valid schedule/snapshot, out-of-hours rejection, overtime rejection, and publication prerequisites. CI run `51775089662` on commit `1f242792314bb5f95c7013ccc57ce615fe8fbadc`: OpenAPI, PostgreSQL integration tests, Go race tests, `go vet`, and Go build passed; Docker image build was still in progress at documentation time.
