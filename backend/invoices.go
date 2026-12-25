@@ -57,7 +57,7 @@ func (a *app) createBookingInvoice(w http.ResponseWriter,r *http.Request){
 }
 func (a *app) issueInvoice(w http.ResponseWriter,r *http.Request){
  var in struct{IssueDate string `json:"issue_date"`;DueDate string `json:"due_date"`}
- if !decodeJSON(w,r,&in,4<<10){return};issueDate:=time.Now().UTC().Truncate(24*time.Hour);if strings.TrimSpace(in.IssueDate)!=""{d,err:=time.Parse("2006-01-02",in.IssueDate);if err!=nil{writeError(w,400,"issue_date harus YYYY-MM-DD");return};issueDate=d}
+ if !decodeJSON(w,r,&in,4<<10){return};location,locErr:=time.LoadLocation("Asia/Makassar");if locErr!=nil{location=time.FixedZone("WITA",8*60*60)};nowLocal:=time.Now().In(location);issueDate:=time.Date(nowLocal.Year(),nowLocal.Month(),nowLocal.Day(),0,0,0,0,location);if strings.TrimSpace(in.IssueDate)!=""{d,err:=time.Parse("2006-01-02",in.IssueDate);if err!=nil{writeError(w,400,"issue_date harus YYYY-MM-DD");return};issueDate=d}
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi penerbitan");return};defer tx.Rollback(r.Context())
  var docType,status,currency string;var dueDate *time.Time;var subtotal,discount,tax,total string
  err=tx.QueryRow(r.Context(),`SELECT document_type,status,currency::text,due_date,subtotal_amount::text,discount_amount::text,tax_amount::text,total_amount::text FROM invoices WHERE id=$1 FOR UPDATE`,r.PathValue("id")).Scan(&docType,&status,&currency,&dueDate,&subtotal,&discount,&tax,&total)
