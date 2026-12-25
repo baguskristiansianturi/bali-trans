@@ -300,3 +300,18 @@ The first persistent slice is now in the codebase:
 - Member UI exposes account navigation, wishlist, and Holiday Planner creation/listing with arrival/departure anchors, place, party size, budget, timezone, and daily agenda display.
 - CSRF token is exposed to the authenticated browser client through a response header.
 Still not implemented: cart operations/checkout, customer booking endpoints and booking status, customer invoices, eligible review CRUD, edit/reorder planner items, conflict/route feasibility warnings, itinerary budget aggregation, and adding items directly from public catalog pages. Migration/API/UI require CI and live database verification before production completion.
+
+
+## 14. Customer commerce API and review lifecycle
+
+Customer-facing operations use the same canonical customer, product, pricing, booking, invoice and payment records as the Owner workspace. They are not a second commerce database.
+
+- Customer identity is derived from the authenticated customer_accounts session for member booking creation. A client-supplied customer ID must never override the session identity.
+- Cart stores product references and quantities only. It does not reserve availability, freeze price, issue invoice, or create a booking. Checkout recalculates pricing and availability on the server.
+- Member booking reads are scoped to the linked customer record. Booking creation requires an Idempotency-Key, published/sellable product, valid rate and service window, server-side pricing, and the only enabled method pay_on_arrival.
+- Member invoice list/detail returns only issued/non-draft invoices belonging to the authenticated customer. Invoice issue snapshots remain immutable.
+- Customer reviews are linked to a specific booking item. Eligibility requires the booking to belong to that customer and have status completed; one review is allowed per booking item. Editing creates a revision snapshot and returns the review to pending moderation.
+- Owner moderation is explicit (published or rejected), records moderator identity/time and preserves review revisions. Only published reviews may be exposed publicly.
+- Payment method options are provider-neutral. pay_on_arrival is enabled; transfer, card, e-wallet and online gateway are locked and must be rejected server-side until a provider adapter and reconciliation workflow are accepted.
+
+Current API paths are documented in backend/openapi.yaml. The code additions do not by themselves prove the full customer journey: PostgreSQL integration tests for ownership/IDOR, booking checkout, invoice privacy, review eligibility/moderation, and the matching member/admin UI remain release gates.
