@@ -33,6 +33,7 @@ const api=async(path,options={})=>{
  const type=response.headers.get('content-type')||'';
  const body=type.includes('application/json')?await response.json():null;
  if(!response.ok){const error=new Error(body?.error||'Permintaan gagal.');error.status=response.status;throw error}
+ if(!['GET','HEAD','OPTIONS'].includes(method))window.dispatchEvent(new Event('bali:dashboard-refresh'));
  return body;
 };
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
