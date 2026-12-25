@@ -1036,3 +1036,16 @@ Status verifikasi:
 - Run CI 51735426945 dan 51735185389 gagal sebelum final karena cleanup fixture/JS syntax; penyebab ditemukan dan diperbaiki. Run 51735631304 melewati tes dan sedang menyelesaikan build container. Run terbaru 51735711991 sudah melewati tahap pengujian database dan sedang membangun container (belum dinyatakan sukses sampai status akhir).
 - Migration 017_customer_reviews.sql dan API review belum diterapkan ke database live sampai deployment terbaru selesai. Jangan mengklaim API review live sebelum migration ledger dan endpoint terverifikasi.
 - Backlog yang tetap terbuka: multi-item checkout, invoice detail/PDF, verifikasi akun/reset password/consent, kalkulasi ETA dan budget planner berbasis data, publikasi review ke halaman produk, serta integration test invoice privacy dan end-to-end browser.
+
+
+## 25 Desember 2026 — Rilis produksi member commerce dan review
+
+- Backend CI run 51735711991: PASS, termasuk Go tests, PostgreSQL integration test, vet, build dan production container. Source validation run 51735711904: PASS. GitHub Pages deployment run 51735711890: PASS.
+- Railway deployment b1d79f4a-8b76-4395-953c-3991174e317a: SUCCESS pada commit 53ff1554d97534f36904ab427321b568d4c79b1f.
+- Neon schema_migrations kini mencatat 001–017. Migration 017 diterapkan pada 2026-12-25 06:00:19 UTC; customer_reviews dan customer_review_revisions terdeteksi.
+- Live verifier PASS: /healthz 200, /readyz 200, /api/v1/payment-methods 200; active_method=pay_on_arrival, status enabled; bank_transfer, credit_debit_card, e_wallet, payment_gateway status locked.
+- Live auth-boundary verifier PASS: GET member/cart, member/bookings, member/invoices, member/reviews, dan admin/reviews tanpa sesi masing-masing mengembalikan 401. Ini membuktikan perlindungan login, bukan browser E2E dengan sesi aktif.
+- Browser verifier PASS untuk form login dan tab pendaftaran: klik Daftar akun menampilkan #registerForm dan tombol Buat akun. Pemeriksaan seluruh menu member tanpa login memang gagal karena accountPanel disembunyikan; ini perilaku yang benar. Tidak dibuat akun dummy produksi untuk memaksa browser test.
+- Static asset admin/reviews-workspace.js live mengembalikan 200.
+- Integration test backend mencakup cart ownership, booking ownership, pay_on_arrival vs bank_transfer, review eligibility, edit revision dan admin moderation. Belum mencakup invoice ownership dan seluruh browser journey dengan akun yang sah.
+- Status: backend member commerce/review, schema, OpenAPI, dan moderasi review sudah live; UI member dan admin sudah tersambung pada source. Sisa pekerjaan yang tetap terbuka tercatat di B5: multi-item checkout, invoice PDF/detail, verifikasi akun/reset password/consent, perhitungan ETA/budget planner, public review display, invoice IDOR test, dan browser E2E.
