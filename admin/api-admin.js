@@ -208,13 +208,13 @@ const catalogEditor=catalogSections[0],catalogList=catalogSections[1];
 catalogEditor.id='catalogEditorPanel';catalogEditor.classList.add('hidden');
 catalogList.id='catalogListPanel';catalogList.classList.add('hidden');
 const catalogHome=document.createElement('section');catalogHome.id='catalogHomePanel';
-const catalogLoadError=document.createElement('div');catalogLoadError.className='notice';catalogLoadError.id='catalogLoadError';catalogLoadError.hidden=true;catalogLoadError.setAttribute('role','status');catalogHome.append(catalogLoadError);
 catalogHome.innerHTML+=`<div class="heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Produk & Layanan</h1><p class="muted">Pilih kelompok layanan untuk melihat dan mengelola isinya.</p></div></div><div class="catalog-group-grid">
 <button class="catalog-group-card" data-catalog-group="rental_with_driver"><span class="catalog-group-icon">▱</span><b>Sewa Mobil dengan Sopir</b><small>Armada dan paket sewa</small><span data-group-count="rental_with_driver">Memuat…</span></button>
 <button class="catalog-group-card" data-catalog-group="rental_self_drive"><span class="catalog-group-icon">◇</span><b>Rental Tanpa Sopir</b><small>Kendaraan dan ketentuan rental</small><span data-group-count="rental_self_drive">Memuat…</span></button>
 <button class="catalog-group-card" data-catalog-group="day_tour"><span class="catalog-group-icon">⌖</span><b>Paket Tur Harian</b><small>One day tour dan itinerary</small><span data-group-count="day_tour">Memuat…</span></button>
 <button class="catalog-group-card" data-catalog-group="multi_day_tour"><span class="catalog-group-icon">▦</span><b>Paket Wisata Beberapa Hari</b><small>Program perjalanan multi-day</small><span data-group-count="multi_day_tour">Memuat…</span></button>
 <button class="catalog-group-card" data-catalog-group="experience_ticket"><span class="catalog-group-icon">✧</span><b>Aktivitas & Tiket</b><small>Atraksi dan pengalaman</small><span data-group-count="experience_ticket">Memuat…</span></button></div>`;
+const catalogLoadError=document.createElement('div');catalogLoadError.className='notice';catalogLoadError.id='catalogLoadError';catalogLoadError.hidden=true;catalogLoadError.setAttribute('role','status');catalogHome.prepend(catalogLoadError);
 catalogView.insertBefore(catalogHome,catalogOriginalHeading);
 catalogOriginalHeading.classList.add('hidden');
 catalogOriginalHeading.querySelector('h1').textContent='Daftar Produk & Layanan';
