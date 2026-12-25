@@ -959,6 +959,17 @@ paths:
     post:
       tags: [Member Commerce]
       security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [item_type, item_ref]
+              properties:
+                item_type: { type: string, enum: [product] }
+                item_ref: { type: string, description: Published product UUID or slug }
+                quantity: { type: integer, minimum: 1, maximum: 99, default: 1 }
       responses:
         '201': { description: Product added to cart }
   /api/v1/member/cart/{id}:
@@ -967,6 +978,15 @@ paths:
     patch:
       tags: [Member Commerce]
       security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity: { type: integer, minimum: 1, maximum: 99 }
       responses:
         '200': { description: Cart quantity updated }
     delete:
@@ -1044,6 +1064,19 @@ paths:
       tags: [Member Reviews]
       summary: Create a review for an eligible completed booking item
       security: [{ memberSessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [booking_id, booking_item_id, rating, body]
+              properties:
+                booking_id: { type: string, format: uuid }
+                booking_item_id: { type: string, format: uuid }
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                title: { type: string, maxLength: 160 }
+                body: { type: string, minLength: 20, maxLength: 3000 }
       responses:
         '201': { description: Review submitted for moderation }
         '409': { description: Booking item is not eligible or already reviewed }
@@ -1053,6 +1086,17 @@ paths:
       security: [{ memberSessionCookie: [], csrfHeader: [] }]
       parameters:
         - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating, body]
+              properties:
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                title: { type: string, maxLength: 160 }
+                body: { type: string, minLength: 20, maxLength: 3000 }
       responses:
         '200': { description: Review updated and returned to moderation }
         '404': { description: Review not found or not owned by member }
@@ -1070,6 +1114,17 @@ paths:
       security: [{ sessionCookie: [], csrfHeader: [] }]
       parameters:
         - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [published, rejected] }
+                moderator_note: { type: string, maxLength: 1000 }
+                admin_response: { type: string, maxLength: 2000 }
       responses:
         '200': { description: Review moderation decision saved }
 
