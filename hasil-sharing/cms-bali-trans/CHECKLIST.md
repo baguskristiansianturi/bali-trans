@@ -759,5 +759,7 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 ### Bukti validasi dan deployment
 - [x] Backend CI PASS pada run `51758479686`; PostgreSQL integration, Go vet, API build, Docker build, JS syntax, dan OpenAPI YAML syntax lulus.
 - [x] Railway deployment `a1c90cb5-de7d-469b-a994-3573d9ae18be` SUCCESS; `/readyz` 200, route passenger-first terdaftar dan terlindungi (401 tanpa sesi), serta Owner login page terverifikasi.
-- [~] Authenticated browser smoke diperbarui untuk memilih kategori, mengisi kapasitas, dan menguji pencarian passenger-first. Run ulang masih berjalan.
+- [x] Authenticated Admin CMS browser smoke run `51758777579` PASS: model armada, kategori, unit fisik, dan pencarian passenger-first diuji pada viewport 360/390/430 px dengan API fixture terisolasi. Ini bukti alur UI otomatis, bukan sesi Owner live.
 - [ ] Login Owner dan uji tampilan pencarian kategori setelah autentikasi pada perangkat mobile; belum mengklaim acceptance visual ini selesai.
+
+- [~] Acceptance akhir: login menggunakan akun Owner pada perangkat HP dan periksa data armada aktual; kredensial Owner tidak digunakan atau diubah oleh pengujian otomatis.
