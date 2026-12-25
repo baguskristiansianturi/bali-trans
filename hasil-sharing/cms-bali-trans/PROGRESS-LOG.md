@@ -1001,3 +1001,13 @@ Status verifikasi:
 - Payment policy: pay on the day is the only enabled checkout method. Bank transfer, card, e-wallet and gateway are displayed as disabled "Segera tersedia"; API must reject crafted attempts to use them. Selecting pay on the day does not mark an invoice paid.
 - This is a scope and architecture decision only. Do not claim the member portal, itinerary APIs, checkout UI or full end-to-end booking flow are complete until implemented and tested.
 
+
+
+## 25 Desember 2026 — Implementasi awal member workspace & Holiday Planner
+- Menambahkan migration `016_member_holiday_planner.sql`: tabel wishlist, cart, itinerary, dan item itinerary dengan FK ke akun customer.
+- Menambahkan `backend/member_planner.go`: API wishlist dan itinerary/agenda harian; semua query dibatasi oleh account ID dari session member.
+- Menghubungkan route GET/POST/DELETE melalui `requireMember`; memperbaiki middleware agar token CSRF member tersedia melalui response header untuk client.
+- Memperluas `member/index.html`, `member/member.js`, dan `member/member.css` dengan navigasi member, wishlist, dan formulir/daftar Holiday Planner.
+- Anggaran dan waktu agenda masih bersifat estimasi; itinerary tidak membuat booking dan tidak menahan inventori.
+- Bagian keranjang, booking member, status, review, invoice, edit/reorder itinerary, serta validasi bentrok/rute masih backlog. Jangan menyatakan member journey selesai sebelum CI, tes integrasi, dan live verification lulus.
+- Commits implementasi: migration `795062e`, API `03271fd`, routes `1bf830a`, UI `ada71fc`, client `58472ef`, CSRF `df0df21`, styling `90fc90b`.
