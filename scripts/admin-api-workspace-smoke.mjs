@@ -84,7 +84,7 @@ try{
   // sections must never reload the document, hide the sidebar permanently, or
   // send an authenticated Owner back to the login gate.
   const adminPath=await page.evaluate(()=>location.pathname);
-  for(const name of ['bookings','fleet','crm','pricing','reviews','finance','catalog']){
+  for(const name of ['bookings','fleet','crm','pricing','reviews','finance','catalog','settings']){
    await openView(name);
    await page.waitForFunction(viewName=>{const el=document.getElementById('view-'+viewName);return !!el&&!el.classList.contains('hidden')},name);
    const navState=await page.evaluate(viewName=>({path:location.pathname,locked:document.body.classList.contains('api-locked'),sidebarLinks:document.querySelectorAll('.sidebar .side-link[data-view]').length,active:document.querySelector('.sidebar .side-link.active')?.dataset.view,menuOpen:document.body.classList.contains('sidebar-open')}),name);
