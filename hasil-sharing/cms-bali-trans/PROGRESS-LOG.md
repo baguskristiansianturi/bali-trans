@@ -1163,3 +1163,17 @@ Status verifikasi:
 - Commit perbaikan chart: `cb823f9736b39bcb748a4e64f9c58faf4b3e4b33`; commit responsive/mobile layering: `35e7b5f0875360248472be8ca5a48ac2629ab648`.
 - Validasi browser sebelumnya menemukan menu scrim menutupi sidebar ketika menu mobile terbuka. Ini diperbaiki di CSS; pengujian browser setelah perbaikan masih berjalan.
 - Deployment Railway terbaru belum dibuat pada saat catatan ini ditulis; jangan minta pengguna melakukan uji HP sebelum deploy selesai dan endpoint /admin diperiksa.
+
+
+## 26 Desember 2026 — Finalisasi dashboard Owner/CS dan navigasi mobile
+
+- Menyempurnakan `admin/dashboard-workspace.js` dan `admin/dashboard-workspace.css` mengikuti komposisi mockup desktop/mobile yang disepakati.
+- Mengganti glyph/karakter dekoratif pada navigasi utama, header, KPI, dan bottom navigation dengan inline SVG stroke icons yang konsisten.
+- Menghapus tautan sidebar placeholder yang disabled agar navigasi tidak menampilkan modul yang belum tersedia.
+- Menambahkan drawer sidebar mobile, scrim, close saat tap di luar, dukungan Escape, status `aria-expanded`, serta bottom navigation dengan safe-area padding. Header mobile menyediakan refresh dashboard.
+- Menambahkan panel Member Terbaru dari daftar pelanggan API server; tidak membuat akun atau data contoh. Daftar booking, armada, dan member tetap bersumber dari backend.
+- Source validation `51755199215` PASS; backend validation/container `51755199227` PASS; GitHub Pages deploy `51755199328` PASS.
+- Railway deployment `0f9ca50c-4ad7-4dec-b9a5-90cf88ec54ad` SUCCESS pada commit `307ce2ee177064e54e28e523b65bd9024deaf035`.
+- Railway verifier `6f7629c4-b86f-48ce-9723-b89dfd884972` VERIFIED: `/admin/` menampilkan halaman login Owner; verifier `73011a02-aef9-410a-97ab-df867eaa576a` VERIFIED: `dashboard-workspace.js` HTTP 200 dan memuat panel member; verifier `304dcbb7-fc03-4ca6-a24b-7d6062eb0078` VERIFIED: `/readyz` HTTP 200.
+- Batas verifikasi: verifier browser tidak masuk menggunakan kredensial Owner, sehingga bukti live yang tercatat mencakup halaman login dan asset dashboard, bukan sesi dashboard terautentikasi. Source browser smoke Admin CMS lulus; uji akhir visual pada HP pengguna tetap diperlukan sebagai acceptance test.
+- Tidak ada perubahan pada akun/kredensial Owner, booking lifecycle, alokasi armada, atau data database.
