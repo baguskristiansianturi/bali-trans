@@ -1286,3 +1286,12 @@ Gap yang ditemukan:
 - OpenAPI CatalogProductInput enum tertinggal dari runtime karena tidak mencantumkan `activity`.
 
 Tidak dilakukan perubahan kode atau database pada audit ini. Tidak ada legacy product type yang diubah, tidak ada migration baru, dan tidak ada produk/harga/vendor/stock/transaksi fiktif. Keputusan berikutnya: susun mapping legacy → enam kategori, audit record yang sudah ada, lalu implementasikan additive schema dan contract tests tanpa memutus kompatibilitas.
+
+
+## 26 Desember 2026 — koreksi model bisnis: aktivitas/pengalaman dijual sebagai tiket
+
+Klasifikasi sebelumnya yang memisahkan "Aktivitas" dari "Tiket" sebagai dua kategori produk adalah keliru. Model bisnis yang benar: BDM menjual layanan sewa mobil dengan sopir, sewa mobil tanpa sopir, paket tur harian, paket tur beberapa hari, serta **tiket aktivitas dan pengalaman wisata**. Aktivitas/pengalaman menjelaskan isi dan nilai yang diperoleh pelanggan melalui tiket, bukan kategori penjualan terpisah. Konten (landing page pengalaman, cerita, foto/video, FAQ, artikel, kategori editorial dan materi promosi) adalah lapisan merchandising untuk menjual tiket/produk, bukan SKU atau layanan tersendiri.
+
+Dokumen `BDM-BUSINESS-MODEL-PRODUCT-CATALOGUE.md` direvisi menyeluruh untuk mengunci lima kelompok komersial, memisahkan product data dari merchandising content, memperjelas ticket entitlement/slot/allotment/issuance/redemption serta experience attributes, dan mengubah audit gap backend agar legacy `activity` tidak dimigrasikan otomatis. Record lama harus diklasifikasikan satu per satu sebelum perubahan schema/API.
+
+Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi yang diubah pada koreksi dokumentasi ini.
