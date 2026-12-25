@@ -117,3 +117,15 @@
 .api-login-card input.is-invalid{border-color:#d92d20;background:#fffafa;outline:2px solid rgba(217,45,32,.08)}
 .api-login-card input:focus{outline:2px solid rgba(31,105,150,.16);border-color:#397da4}
 .api-login-card button:disabled{opacity:.7;cursor:wait}
+
+
+/* Clear, tactile feedback for Owner sign-in on touch and pointer devices. */
+.api-login-card .button-primary{position:relative;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.api-login-card .button-primary:not(:disabled):hover{background:#1c456b;border-color:#1c456b;box-shadow:0 5px 14px rgba(16,45,77,.16)}
+.api-login-card .button-primary:not(:disabled):active{background:#0b233b;border-color:#0b233b;transform:translateY(1px);box-shadow:none}
+.api-login-card .button-primary:focus-visible{outline:3px solid rgba(40,93,135,.28);outline-offset:3px}
+.api-login-card .button-primary:disabled{opacity:.72;cursor:wait;box-shadow:none}
+.api-login-status{margin:10px 0 0;color:#60778c;font-size:12px;text-align:center}
+.api-login-status[hidden]{display:none}
+.api-login-card input.is-invalid{border-color:#d92d20;background:#fffafa;box-shadow:0 0 0 3px rgba(217,45,32,.08)}
+.api-login-error:not([hidden]){padding:10px 11px;border:1px solid #f3c7c3;border-radius:8px;background:#fff6f5;line-height:1.45}
