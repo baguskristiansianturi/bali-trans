@@ -643,3 +643,21 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Hubungkan tombol katalog publik ke Wishlist/Cart/Itinerary, serta form booking ke server quote dan checkout.
 - [ ] Tambahkan UI antrean moderasi review ke dashboard Owner.
 - [ ] Lengkapi verifikasi email/telepon dan password recovery; pendaftaran saat ini belum melakukan verifikasi email.
+
+
+## B5 — Update implementasi UI dan pengujian (25 Desember 2026)
+- [x] Member Area menampilkan daftar Cart, Booking/Status, Invoice, dan Review dari API.
+- [x] Form booking mengambil produk published dan rate aktif dari katalog publik; metode bayar yang dapat dipilih hanya pay_on_arrival.
+- [x] Tombol Cart menyiapkan produk pada form booking; tombol Wishlist menyiapkan item untuk agenda itinerary.
+- [x] Form review membuat review dan tombol edit mengirim PUT; perubahan kembali ke antrean pending.
+- [x] Owner workspace memiliki antrean moderasi review (publish/reject, catatan moderator, balasan publik).
+- [x] Monitor booking admin menampilkan metode dan status pembayaran secara terpisah.
+- [x] Integration test member mencakup isolasi Cart lintas akun, review hanya untuk booking selesai milik sendiri, revisi edit/moderasi, pembuatan booking, ownership detail/list, dan penolakan bank transfer.
+- [ ] Deployment terbaru yang membawa migration 017 dan API review ke Railway serta verifikasi migration ledger.
+- [ ] End-to-end browser test menggunakan akun member uji terkontrol untuk register/login → cart → booking → status → invoice → review.
+- [ ] Checkout keranjang multi-item dengan pilihan tanggal/rate per item; saat ini form booking mengirim satu item per booking.
+- [ ] Halaman/detail dan unduh PDF invoice member.
+- [ ] Verifikasi email/telepon, reset password, dan persetujuan privasi/marketing terstruktur.
+- [ ] Estimasi durasi perjalanan dan ETA rute berbasis sumber, kalkulasi total budget harian, serta peringatan bentrok/zig-zag otomatis pada Holiday Planner.
+- [ ] Tampilkan review yang berstatus published pada halaman produk publik dengan agregasi rating.
+- [ ] Integration test akses invoice member dan uji IDOR untuk seluruh endpoint member.
