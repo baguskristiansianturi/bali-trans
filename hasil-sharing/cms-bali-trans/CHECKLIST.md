@@ -755,3 +755,9 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Uji authenticated Booking Desk di desktop dan HP, termasuk skenario banyak pilihan kategori, hanya satu pilihan, penuh, dan konfirmasi unit mitra.
 
 - [x] Tambahkan edit model armada melalui API PUT dan UI Edit agar empat model seed dapat diisi kapasitas terverifikasi, dipetakan kategorinya, lalu diaktifkan tanpa membuat duplikat.
+
+### Bukti validasi dan deployment
+- [x] Backend CI PASS pada run `51758479686`; PostgreSQL integration, Go vet, API build, Docker build, JS syntax, dan OpenAPI YAML syntax lulus.
+- [x] Railway deployment `a1c90cb5-de7d-469b-a994-3573d9ae18be` SUCCESS; `/readyz` 200, route passenger-first terdaftar dan terlindungi (401 tanpa sesi), serta Owner login page terverifikasi.
+- [~] Authenticated browser smoke diperbarui untuk memilih kategori, mengisi kapasitas, dan menguji pencarian passenger-first. Run ulang masih berjalan.
+- [ ] Login Owner dan uji tampilan pencarian kategori setelah autentikasi pada perangkat mobile; belum mengklaim acceptance visual ini selesai.
