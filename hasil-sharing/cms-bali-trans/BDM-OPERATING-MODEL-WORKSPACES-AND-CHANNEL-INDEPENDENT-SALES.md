@@ -1,6 +1,6 @@
 # BDM Trans — Operating Model, Team Workspaces & Channel-Independent Sales
 
-> Status: architectural decision baseline, 26 December 2026. This document defines how BDM staff operate the business before, during and independently of the public website. It is a business workflow specification, not a claim that every screen, permission or API described here is already implemented.
+> Status: architectural decision baseline, 25 December 2026. This document defines how BDM staff operate the business before, during and independently of the public website. It is a business workflow specification, not a claim that every screen, permission or API described here is already implemented.
 
 ## 1. Central decision
 
