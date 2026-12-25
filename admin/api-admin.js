@@ -346,25 +346,11 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-view="settings"
 $('changePasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),currentPassword=String(fd.get('currentPassword')||''),newPassword=String(fd.get('newPassword')||''),confirmPassword=String(fd.get('confirmPassword')||''),status=$('passwordStatus');if(newPassword!==confirmPassword){status.textContent='Konfirmasi password tidak sama.';return}if(newPassword.length<14){status.textContent='Password minimal 14 karakter.';return}const button=f.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Menyimpan password…';try{await api('/admin/password',{method:'POST',body:JSON.stringify({currentPassword,newPassword})});f.reset();status.textContent='Password berhasil diubah. Gunakan password baru pada login berikutnya.';notify('Password admin berhasil diperbarui.')}catch(err){status.textContent=err.message||'Password gagal diubah.'}finally{button.disabled=false}});
 
 // Mobile navigation uses a compact drawer instead of a horizontal carousel.
-const menuButton=document.querySelector('.menu-toggle')||document.createElement('button');menuButton.type='button';menuButton.className='menu-toggle';menuButton.setAttribute('aria-label','Buka menu navigasi');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';
-if(!menuButton.isConnected)document.querySelector('.topbar')?.insertBefore(menuButton,document.querySelector('.top-actions'));
-const syncMenuButtonVisibility=()=>{menuButton.style.display=window.matchMedia('(max-width:700px)').matches?'inline-grid':''};syncMenuButtonVisibility();window.addEventListener('resize',syncMenuButtonVisibility);
-const menuScrim=document.createElement('button');menuScrim.type='button';menuScrim.className='menu-scrim';menuScrim.setAttribute('aria-label','Tutup menu');document.body.append(menuScrim);
-const closeMobileMenu=()=>{document.body.classList.remove('sidebar-open');menuButton.setAttribute('aria-expanded','false')};
-menuButton.addEventListener('click',()=>{const open=document.body.classList.toggle('sidebar-open');menuButton.setAttribute('aria-expanded',String(open))});
-menuScrim.addEventListener('click',closeMobileMenu);
-document.querySelector('.sidebar')?.addEventListener('click',e=>{if(e.target.closest('[data-view]'))closeMobileMenu()});
 const exportData=()=>{const blob=new Blob([JSON.stringify({format:'bali-trans-cms-backup',version:1,exportedAt:new Date().toISOString(),packages:items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bali-trans-cms-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup database diunduh.')};
 const save=async event=>{event.preventDefault();if(busy)return;const p=collect(),error=valid(p);if(error){notify(error);return}busy=true;try{if(p.id){await api('/admin/packages/'+encodeURIComponent(p.id),{method:'PUT',body:JSON.stringify(p)})}else{const created=await api('/admin/packages',{method:'POST',body:JSON.stringify(p)});p.id=created.id}$('saveStatus').textContent='Tersimpan di database server';await load();notify('Paket berhasil disimpan ke database.');view('packages')}catch(e){notify(e.message||'Gagal menyimpan paket.')}finally{busy=false}};
 const logout=document.createElement('button');logout.type='button';logout.className='button button-quiet';logout.textContent='Keluar';logout.addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST'})}catch{}items=[];showGate();window.dispatchEvent(new Event('bali:admin-logout'))});document.querySelector('.top-actions')?.append(logout);
-document.addEventListener('click',async event=>{
- const v=event.target.closest('[data-view]');if(v){if(v.dataset.view==='editor')clearForm();view(v.dataset.view);return}
- const n=event.target.closest('[data-action="new"]');if(n){clearForm();view('editor');window.scrollTo(0,0);return}
- const ed=event.target.closest('[data-edit]');if(ed){edit(ed.dataset.edit);return}
- const pub=event.target.closest('[data-publish]');if(pub&&confirm('Publikasikan paket ini ke website?')){try{await api('/admin/packages/'+encodeURIComponent(pub.dataset.publish)+'/publish',{method:'POST'});await load();notify('Paket berhasil dipublikasikan.')}catch(e){notify(e.message||'Paket belum memenuhi syarat publikasi.')}return}
- const unpub=event.target.closest('[data-unpublish]');if(unpub&&confirm('Tarik paket ini dari website?')){try{await api('/admin/packages/'+encodeURIComponent(unpub.dataset.unpublish)+'/unpublish',{method:'POST'});await load();notify('Paket ditarik dari publikasi dan disimpan sebagai draft.')}catch(e){notify(e.message)}return}
- const del=event.target.closest('[data-delete]');if(del&&confirm('Arsipkan paket ini? Data tidak dihapus permanen.')){try{await api('/admin/packages/'+encodeURIComponent(del.dataset.delete),{method:'DELETE'});await load();notify('Paket diarsipkan.')}catch(e){notify(e.message)}}
-});
+// Production navigation is handled only by dashboard-workspace.js.
+
 $('packageForm').addEventListener('submit',save);
 $('addPrice').addEventListener('click',()=>$('priceRows').append(repeatRow('price')));
 $('addStop').addEventListener('click',()=>$('itineraryRows').append(repeatRow('stop')));
