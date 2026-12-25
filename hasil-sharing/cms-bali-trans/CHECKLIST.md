@@ -786,3 +786,14 @@ Peringatan operasional: belum ada transaksi booking dan unit armada fisik aktual
 - [ ] Audit skema/API katalog, pricing, availability, booking, supplier dan operations yang sudah ada terhadap enam kategori; dokumentasikan gap sebelum migration atau perubahan endpoint.
 - [ ] Pilih kategori pertama untuk vertical slice setelah audit gap dan validasi aturan bisnis oleh Owner; jangan mengaktifkan produk/stock/vendor/harga yang belum diverifikasi.
 - [ ] Lengkapi keputusan komersial yang masih terbuka pada dokumen model sebelum kategori terkait dinyatakan sellable.
+
+
+## Audit gap BDM product model terhadap backend (25 Desember 2026)
+
+- [x] Audit awal `catalog.go`, `bookings.go`, `availability.go`, migrations 002/004/008 dan OpenAPI.
+- [x] Catat reusable foundations: canonical catalogue/rates, fleet model/unit, booking snapshots, vehicle allocation, vendor/assignment, itinerary/media.
+- [x] Catat gap taksonomi legacy, self-drive controls, ticket fulfillment, activity sessions/capacity, tour service components, pricing dimensions, multi-line booking, supplier lifecycle dan OpenAPI mismatch.
+- [ ] Buat mapping eksplisit legacy product types → enam kategori BDM tanpa mengubah record lama secara destruktif.
+- [ ] Audit semua produk existing dan data Bedugul untuk memastikan mapping tidak mengubah makna atau harga.
+- [ ] Tambahkan additive schema/API contract per kategori setelah mapping dan aturan bisnis disetujui; pertahankan legacy API selama masa transisi.
+- [ ] Bangun dan uji vertical slice kategori pertama sampai booking, operational fulfillment, pricing snapshot dan invoice terhubung.
