@@ -130,6 +130,7 @@ func run() error {
 	mux.HandleFunc("POST /api/v1/member/login", a.memberLogin)
 	mux.Handle("POST /api/v1/member/logout", a.requireMember(http.HandlerFunc(a.memberLogout)))
 	mux.Handle("GET /api/v1/member/me", a.requireMember(http.HandlerFunc(a.memberMe)))
+	mux.HandleFunc("GET /api/v1/payment-methods", a.publicPaymentMethods)
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
 	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
