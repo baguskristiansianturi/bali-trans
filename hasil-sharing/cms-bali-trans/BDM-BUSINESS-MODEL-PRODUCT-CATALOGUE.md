@@ -146,3 +146,32 @@ Owner harus mengonfirmasi data komersial/operasional tersebut sebelum produk dip
 ## 7. Hubungan dengan master backend
 
 Dokumen ini melengkapi `MASTER-BACKEND-FOUNDATION.md`. Master backend tetap menjadi acuan arsitektur dan domain perusahaan; dokumen ini menjadi acuan klasifikasi bisnis yang dijual. Jika klasifikasi produk berubah, revisi dokumen ini dan catat dampaknya pada skema/API sebelum implementasi.
+
+
+## 8. Audit awal terhadap backend yang sudah ada (25 Desember 2026)
+
+Audit dilakukan pada `backend/catalog.go`, `backend/bookings.go`, `backend/availability.go`, migrations 002/004/008, dan `backend/openapi.yaml`.
+
+### Yang sudah tersedia dan dapat dipakai ulang
+- Satu `catalog_products` dan `pricing_rates` bersama; harga menggunakan NUMERIC/exact decimal dan rate unit saat ini `per_vehicle`, `per_person`, `per_day`, `per_trip`, `per_package`.
+- Master model kendaraan terpisah dari unit fisik; produk dapat dihubungkan dengan model kendaraan dan minimum unit.
+- Booking ledger dan booking line menyimpan tanggal layanan, peserta, kuantitas, harga, dan price snapshot.
+- Availability kendaraan memakai unit fisik, rentang waktu, hold/confirmed allocation, blok maintenance/operasional, dan perlindungan bentrok.
+- Vendor master sudah mengenali tipe vendor `activity` dan `ticketing`; operational assignment sudah memiliki tipe `activity` dan `ticket`.
+- Itinerary, FAQ, SEO dan media reference sudah memiliki fondasi tabel katalog.
+
+### Gap penting sebelum enam kategori dapat dinyatakan didukung
+1. **Taksonomi belum sama dengan model bisnis BDM.** Database dan Go masih memakai legacy product types `car_rental`, `airport_transfer`, `port_transfer`, `intercity_transfer`, `private_tour`, `one_day_tour`, `multi_day_tour`, `activity`. Belum ada product type eksplisit untuk sewa dengan sopir vs tanpa sopir, atau tiket. `private_tour` dan `one_day_tour` berpotensi tumpang tindih. Jangan mengubah arti record lama atau menghapus alias sebelum pemetaan data diperiksa.
+2. **Pemetaan armada belum cukup untuk dua jenis rental.** Jalur booking saat ini melakukan alokasi unit hanya untuk `car_rental`; belum ada pemisahan kebijakan driver vs self-drive, deposit, dokumen pengemudi, kontrak, inspeksi serah-terima/kembali, odometer dan liability self-drive.
+3. **Tiket belum memiliki domain fulfillment khusus.** Vendor type dan assignment type tersedia, tetapi belum ada model ticket issuer/entitlement, dated validity/slot, allotment/stock, issuance, voucher privacy, redemption, expiry dan refund policy per vendor.
+4. **Aktivitas baru memiliki label katalog umum.** Belum ada session schedule, session capacity, participant constraints, cut-off, operator confirmation, attendance/no-show, safety/weather policy dan reschedule/refund lifecycle.
+5. **Tur belum memiliki sellability/operations lengkap.** Itinerary editorial tersedia, tetapi bukan pengganti jadwal operasional, komponen paket, linked supplier services, manifest, kapasitas, atau resource lintas hari. Day tour dan multi-day perlu aturan berbeda.
+6. **Pricing masih terlalu generik.** Lima rate units tersedia, tetapi belum cukup sendiri untuk participant bands, vehicle class, occupancy, session, date/season, child/adult pricing, add-ons, included components, supplier net cost dan surcharge yang tervalidasi.
+7. **Booking API saat ini satu item per request.** Multi-line atomic checkout, komponen paket, komponen tiket/aktivitas, dan line-level supplier fulfillment belum lengkap.
+8. **OpenAPI tertinggal dari runtime.** Runtime validator mendukung `activity`, tetapi enum `CatalogProductInput.product_type` di OpenAPI belum memasukkannya. Kontrak juga belum mencerminkan enam kategori BDM.
+9. **Lifecycle supplier terpisah dari booking/payment masih perlu diperdalam.** Status booking, supplier confirmation, issuance/fulfillment, service completion, dan payment harus tetap berbeda.
+
+### Keputusan migrasi
+- Jangan langsung mengganti legacy enum atau memaksa semua tipe lama ke enam kategori melalui satu migration.
+- Langkah berikut adalah membuat mapping table legacy → BDM category, mengaudit seluruh produk yang sudah ada termasuk Bedugul, menambahkan contract tests, lalu melakukan additive migration yang mempertahankan kompatibilitas.
+- Jangan publish/aktifkan product type baru sebelum endpoint, pricing, availability/fulfillment, OpenAPI, migration upgrade test dan end-to-end acceptance kategori tersebut lulus.
