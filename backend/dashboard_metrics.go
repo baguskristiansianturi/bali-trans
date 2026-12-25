@@ -102,6 +102,9 @@ SELECT m.id::text, COALESCE(c.name,'Tanpa kategori'), m.make, m.model, m.status,
          AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW()))::int,
        COUNT(u.id) FILTER (WHERE u.operational_status='active' AND u.ownership_type='partner'
          AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
+         AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW()))::int,
+       COUNT(u.id) FILTER (WHERE u.operational_status='active' AND u.ownership_type='on_demand'
+         AND NOT EXISTS (SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.starts_at<=NOW() AND a.ends_at>NOW())
          AND NOT EXISTS (SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.starts_at<=NOW() AND b.ends_at>NOW()))::int
 FROM fleet_vehicle_models m
 LEFT JOIN fleet_vehicle_categories c ON c.id=m.category_id
@@ -117,8 +120,8 @@ ORDER BY COALESCE(c.name,''),m.make,m.model
 	for rows.Next() {
 		var id, category, make, model, status string
 		var capacity *int
-		var total, active, maintenance, inactive, availableOwned, partnerNeedConfirmation int
-		if err := rows.Scan(&id, &category, &make, &model, &status, &capacity, &total, &active, &maintenance, &inactive, &availableOwned, &partnerNeedConfirmation); err != nil {
+		var total, active, maintenance, inactive, availableOwned, partnerNeedConfirmation, onDemandNeedConfirmation int
+		if err := rows.Scan(&id, &category, &make, &model, &status, &capacity, &total, &active, &maintenance, &inactive, &availableOwned, &partnerNeedConfirmation, &onDemandNeedConfirmation); err != nil {
 			writeError(w, http.StatusInternalServerError, "gagal membaca ringkasan inventaris armada")
 			return
 		}
@@ -127,7 +130,7 @@ ORDER BY COALESCE(c.name,''),m.make,m.model
 			"model_status": status, "passenger_capacity": capacity,
 			"total_units": total, "active_units": active, "maintenance_units": maintenance,
 			"inactive_units": inactive, "available_owned_now": availableOwned,
-			"partner_need_confirmation_now": partnerNeedConfirmation,
+			"partner_need_confirmation_now": partnerNeedConfirmation, "on_demand_need_confirmation_now": onDemandNeedConfirmation,
 		})
 	}
 	if rows.Err() != nil {
