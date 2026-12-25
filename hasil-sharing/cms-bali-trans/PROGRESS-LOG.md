@@ -1079,3 +1079,11 @@ Status verifikasi:
 - Member profile: API PUT `/api/v1/member/me` dan form profil ditambahkan untuk nama, telepon, negara, bahasa. Email login tidak dapat diganti tanpa verifikasi. PostgreSQL integration test ditambahkan. Email/phone verification, password recovery dan consent tetap backlog.
 - CI backend pada commit `744e2a48aefad42ee500ff47fc07049aea3d8e4b` lulus, termasuk integration test itinerary edit/reorder dan ownership. CI untuk perubahan profile/PDF terakhir pada commit `6681bce6282d197624443b5a01cce8f23d371e46` masih harus menuntaskan run sebelum deploy.
 - Multi-item cart checkout belum diimplementasikan; booking API masih satu item per booking. Invoice PDF belum live sampai deploy terverifikasi. Jangan menganggap B5 tuntas hanya karena checklist telah direkonsiliasi.
+
+
+## 26 Desember 2026 — Member Holiday Planner: kelola rencana perjalanan
+- Menambahkan PUT /api/v1/member/itineraries/{id} dan DELETE /api/v1/member/itineraries/{id}. Kedua operasi membatasi data berdasarkan account ID sesi aktif; update menyimpan arrival/departure, lokasi, party size, mata uang, budget, timezone, dan catatan.
+- Member Area sekarang menampilkan aksi Edit rencana dan Hapus rencana. Edit mengisi kembali form dengan nilai yang tersimpan; submit memakai PUT, sedangkan hapus memakai DELETE setelah konfirmasi. Agenda harian tetap dikelola melalui endpoint item yang sudah ada.
+- PostgreSQL integration test ditambah untuk update rencana dan memastikan akun lain tidak dapat mengubah rencana tersebut.
+- Commits implementasi: 7e97fa68cfd908ae5896c91472ec623600615c84 (handler), 08a47685e48429e381f2995a8c486b9897cd9c0a (route), 452c3e91b1747dfee41a2a4e6d44902cab343e10 (Member UI), e44170f5dd850dd2e7dd87070e6da93010ab1162 (integration test), ccc3bb98e96940026171a0da35c100a8f92dc794 (checklist).
+- CI Go run 51745585807 dan source validation 51745585714 masih berjalan saat catatan ini dibuat; deploy Pages 51745619344 queued. Belum ada klaim deployment production untuk perubahan ini.
