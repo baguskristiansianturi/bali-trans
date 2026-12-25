@@ -143,9 +143,12 @@ func (a *app) adminFleetCategories(w http.ResponseWriter, r *http.Request) {
 		if in.Name=="" || len(in.Name)>80 || !slugPattern.MatchString(in.Slug) || len(in.Description)>500 || in.SortOrder < 0 || in.SortOrder > 10000 {
 			writeError(w,http.StatusBadRequest,"nama, slug, deskripsi, atau urutan kategori tidak valid"); return
 		}
+		tx,err:=a.db.Begin(r.Context()); if err!=nil { writeError(w,500,"gagal memulai transaksi kategori"); return }; defer tx.Rollback(r.Context())
 		var id string
-		err:=a.db.QueryRow(r.Context(),`INSERT INTO fleet_vehicle_categories(name,slug,description,sort_order) VALUES($1,$2,$3,$4) RETURNING id::text`,in.Name,in.Slug,in.Description,in.SortOrder).Scan(&id)
+		err=tx.QueryRow(r.Context(),`INSERT INTO fleet_vehicle_categories(name,slug,description,sort_order) VALUES($1,$2,$3,$4) RETURNING id::text`,in.Name,in.Slug,in.Description,in.SortOrder).Scan(&id)
 		if err!=nil { writeError(w,http.StatusConflict,"kategori gagal disimpan; nama atau slug mungkin sudah digunakan"); return }
+		if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"create","fleet_vehicle_category",id);err!=nil { writeError(w,500,"gagal mencatat audit kategori"); return }
+		if err=tx.Commit(r.Context());err!=nil { writeError(w,500,"gagal menyimpan kategori"); return }
 		writeJSON(w,http.StatusCreated,map[string]any{"id":id,"name":in.Name,"slug":in.Slug,"description":in.Description,"sort_order":in.SortOrder,"status":"active"})
 		return
 	}
@@ -163,9 +166,12 @@ func (a *app) assignFleetModelCategory(w http.ResponseWriter,r *http.Request) {
 	if !decodeJSON(w,r,&in,4<<10){return}
 	in.CategoryID=strings.TrimSpace(in.CategoryID)
 	if len(in.CategoryID)!=36 {writeError(w,400,"category_id tidak valid");return}
-	tag,err:=a.db.Exec(r.Context(),`UPDATE fleet_vehicle_models m SET category_id=c.id,updated_at=NOW() FROM fleet_vehicle_categories c WHERE m.id=$1 AND c.id=$2 AND c.status='active'`,r.PathValue("id"),in.CategoryID)
+	tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai transaksi kategori model");return};defer tx.Rollback(r.Context())
+	tag,err:=tx.Exec(r.Context(),`UPDATE fleet_vehicle_models m SET category_id=c.id,updated_at=NOW() FROM fleet_vehicle_categories c WHERE m.id=$1 AND c.id=$2 AND c.status='active'`,r.PathValue("id"),in.CategoryID)
 	if err!=nil {writeError(w,500,"gagal memperbarui kategori model kendaraan");return}
-	if tag.RowsAffected()==0 {var exists bool;_ = a.db.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM fleet_vehicle_models WHERE id=$1)",r.PathValue("id")).Scan(&exists);if !exists{writeError(w,404,"model kendaraan tidak ditemukan")}else{writeError(w,409,"kategori aktif tidak ditemukan")};return}
+	if tag.RowsAffected()==0 {var exists bool;_ = tx.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM fleet_vehicle_models WHERE id=$1)",r.PathValue("id")).Scan(&exists);if !exists{writeError(w,404,"model kendaraan tidak ditemukan")}else{writeError(w,409,"kategori aktif tidak ditemukan")};return}
+	if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"update","fleet_vehicle_model",r.PathValue("id"));err!=nil{writeError(w,500,"gagal mencatat audit kategori model");return}
+	if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan kategori model");return}
 	writeJSON(w,200,map[string]string{"model_id":r.PathValue("id"),"category_id":in.CategoryID})
 }
 
