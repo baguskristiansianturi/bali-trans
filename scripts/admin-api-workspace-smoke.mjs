@@ -154,8 +154,9 @@ try{
     await page.locator('#catalogItineraryBuilder [data-stop-location]').fill('Ulun Danu Beratan');
    await page.locator('#catalogProductForm [name=duration_label]').fill('Full Day');
    await page.locator('#catalogProductForm [name=rate_label]').fill('Per orang');
-   await page.locator('#catalogProductForm [name=amount]').fill('350000');
-   await page.locator('#catalogProductForm [name=compare_at_amount]').fill('300000');
+   await page.locator('#catalogProductForm [name=amount]').fill('300000');
+   await page.locator('#catalogProductForm [name=compare_at_amount]').fill('350000');
+   await page.locator('#catalogProductForm [name=cost_amount]').fill('150000');
    await page.locator('#catalogPublishSubmit').click();
    await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Bedugul CMS'));
    const tourCreate=requests.find(x=>x.path==='/api/v1/admin/catalog/products'&&x.method==='POST'&&JSON.parse(x.body||'{}').slug==='ci-bedugul-cms');
@@ -163,7 +164,7 @@ try{
    const tourPublish=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-tour-ci/publish'&&x.method==='POST');
    if(!tourCreate||!tourRate||!tourPublish)throw new Error('One Day Tour CMS must create content, save its price, and publish in one action');
    const tourRateBody=JSON.parse(tourRate.body),tourPublishBody=JSON.parse(tourPublish.body);
-   if(tourRateBody.amount!=='300000'||tourRateBody.compare_at_amount!=='350000')throw new Error('CMS discount must become sale price with original price as compare-at');
+   if(tourRateBody.amount!=='300000'||tourRateBody.compare_at_amount!=='350000'||tourRateBody.cost_amount!=='150000')throw new Error('CMS must save sale price, crossed-out price, and internal cost as three separate values');
    if(tourPublishBody.rate_id!=='rate-tour-ci'||!tourPublished)throw new Error('CMS publish must activate the new price and publish the tour in the same action');
 
   await openView('crm');
