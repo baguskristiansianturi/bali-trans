@@ -91,6 +91,53 @@ func replaceCatalogCategories(ctx context.Context,tx pgx.Tx,productID string,cat
  for _,id:=range categoryIDs{id=strings.TrimSpace(id);if id==""||seen[id]{continue};seen[id]=true;var active bool;if err:=tx.QueryRow(ctx,"SELECT status='active' FROM catalog_categories WHERE id=$1",id).Scan(&active);err!=nil||!active{return errors.New("kategori tidak ditemukan atau tidak aktif")};if _,err:=tx.Exec(ctx,"INSERT INTO catalog_product_categories(product_id,category_id) VALUES($1,$2)",productID,id);err!=nil{return err}}
  return nil
 }
+func (a *app) unpublishCatalogProduct(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	tx, err := a.db.Begin(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memulai penarikan publikasi")
+		return
+	}
+	defer tx.Rollback(r.Context())
+
+	var status string
+	err = tx.QueryRow(r.Context(), "SELECT status FROM catalog_products WHERE id=$1 FOR UPDATE", id).Scan(&status)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "produk katalog tidak ditemukan")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "ID produk katalog tidak valid")
+		return
+	}
+	if status != "published" {
+		writeError(w, http.StatusConflict, "hanya produk terpublikasi yang dapat ditarik")
+		return
+	}
+	if _, err = tx.Exec(r.Context(), "UPDATE catalog_products SET status='draft', updated_at=NOW() WHERE id=$1", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menarik produk dari publikasi")
+		return
+	}
+	if _, err = tx.Exec(r.Context(), "UPDATE catalog_product_seo SET robots_directive='noindex,nofollow', updated_at=NOW() WHERE product_id=$1", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal memperbarui status SEO")
+		return
+	}
+	if err = insertDomainAuditEvent(r.Context(), tx, r.Context().Value(sessionUserKey), "unpublish", "catalog_product", id); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal mencatat audit penarikan publikasi")
+		return
+	}
+	if err = tx.Commit(r.Context()); err != nil {
+		writeError(w, http.StatusInternalServerError, "gagal menyelesaikan penarikan publikasi")
+		return
+	}
+	out, err := readCatalogProductDetail(r.Context(), a.db, id)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "produk ditarik tetapi gagal dibaca")
+		return
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
 func (a *app) adminCatalogProducts(w http.ResponseWriter,r *http.Request){
 	limit,offset:=50,0
 	if v:=r.URL.Query().Get("limit");v!=""{n,e:=strconv.Atoi(v);if e!=nil||n<1||n>100{writeError(w,http.StatusBadRequest,"limit harus 1–100");return};limit=n}
