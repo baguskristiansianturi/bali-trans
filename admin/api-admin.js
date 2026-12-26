@@ -150,7 +150,7 @@ catalogHome.addEventListener('click',e=>{const card=e.target.closest('[data-cata
 $('catalogBackHome').addEventListener('click',()=>{$('catalogClassificationPanel').classList.add('hidden');showCatalogPanel('home')});
 $('catalogBackList').addEventListener('click',()=>showCatalogPanel('list'));
 $('catalogNewProduct').addEventListener('click',async()=>{if(activeCatalogGroup==='unclassified'){notify('Produk lama harus diklasifikasikan terlebih dahulu.');return}editingCatalogProductId='';editingCatalogRateId='';$('catalogProductForm').reset();$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));$('catalogSaveStatus').textContent='Produk baru akan disimpan sebagai draft.';$('catalogProductForm').querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';await Promise.all([loadCatalogCategories(),loadCatalogFleetModels()]);showCatalogPanel('editor');window.scrollTo(0,0)});
-$('catalogListSearch').addEventListener('input',renderCatalogProductList);
+$('catalogListSearch').addEventListener('input',()=>renderCatalogProductList());
 
 const formatCatalogMoney=(v,currency='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency,maximumFractionDigits:2}).format(Number(v||0));
 const loadCatalogCategories=async()=>{
