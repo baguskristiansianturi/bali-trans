@@ -186,3 +186,6 @@ Direct-to-main delivery only; no PR was opened.
 - [ ] Pass authenticated Owner edit/save/preview/publish acceptance and verify the live GitHub Pages page.
 - [ ] Ensure other one-day tours do not inherit Bedugul-specific static content when their own module data is absent.
 - [ ] Complete source validation and mobile browser QA before marking the vertical slice accepted.
+
+- [x] Activate the existing Bedugul catalogue record for the CMS-backed public renderer without changing existing active prices (migration 025).
+- [ ] Verify the public Bedugul product endpoint and full-page content after migration 025.
