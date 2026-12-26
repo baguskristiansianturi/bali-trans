@@ -907,6 +907,16 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Verify clone → edit → save draft → preview → publish on a real Owner session, and confirm the source product remains unchanged.
 - [ ] Confirm GitHub Pages deployment and mobile filter behavior after the latest main commit.
 
+## 27 December 2026 — Dashboard mobile ergonomics and fleet editor clarity
+
+- [x] Move the bottom mobile navigation out of the home dashboard view so it remains available when switching to Booking, Fleet, CMS, Pricing, CRM, Finance, and Settings.
+- [x] Expand non-home workspace views to use the available desktop width instead of the inherited 900px content cap.
+- [x] Add mobile top spacing, full-width stacked form fields, readable 16px controls, larger text areas, and touch-friendly two-axis textarea resizing.
+- [x] Make tables horizontally scrollable on mobile rather than shrinking their columns into unreadable widths.
+- [x] Clarify the fleet workflow: model rows open the related product editor for photo, description, price/discount/cost and rate options; the model availability calendar controls date blocks; physical-unit status remains editable in the unit list.
+- [ ] Verify logged-in Owner mobile and desktop layouts in production, including persistent navigation on non-home views.
+- [ ] Verify fleet photo/price edits and model availability blocks save and reflect on public rental product pages.
+
 - [x] Backfill Bedugul's current product content and activate its existing catalogue record as the already-public one-day tour; migration `025_publish_bedugul_catalog_record.sql` preserves all existing active rate rows and sets the existing canonical SEO metadata.
 - [ ] Verify Railway migration 025 and confirm the Bedugul slug is returned by the public API with the full page content.
 
