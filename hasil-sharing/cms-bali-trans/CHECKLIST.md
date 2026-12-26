@@ -897,6 +897,16 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Confirm missing module content on other tour products hides Bedugul-specific content and does not leak Bedugul destinations/copy.
 - [ ] Complete mobile browser checks and full green source validation after the implementation.
 
+## 27 December 2026 — CMS clone and public catalogue visibility correction
+
+- [x] Add a CMS `Clone` action to product rows. It opens the source product in the same editor, then detaches the source ID/rate IDs and creates a new draft identity with a unique slug; the original product is not modified.
+- [x] Cloned editorial content, itinerary, FAQs, and the selected price option are copied into a new product draft. The new record must be independently reviewed and published; it does not auto-publish.
+- [x] Fix the One Day Tour catalogue filter to query cards dynamically after CMS products are inserted, rather than retaining only the static cards present at initial page load.
+- [x] Dispatch a catalogue-updated event after public API products are rendered so region/search filters and group visibility recalculate.
+- [ ] Verify the exact product created by Owner appears on the live One Day Tour catalogue and opens its shared detail template.
+- [ ] Verify clone → edit → save draft → preview → publish on a real Owner session, and confirm the source product remains unchanged.
+- [ ] Confirm GitHub Pages deployment and mobile filter behavior after the latest main commit.
+
 - [x] Backfill Bedugul's current product content and activate its existing catalogue record as the already-public one-day tour; migration `025_publish_bedugul_catalog_record.sql` preserves all existing active rate rows and sets the existing canonical SEO metadata.
 - [ ] Verify Railway migration 025 and confirm the Bedugul slug is returned by the public API with the full page content.
 
