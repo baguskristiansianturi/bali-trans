@@ -81,6 +81,18 @@ func syncLegacyTourPackagesToCatalog(ctx context.Context, db *pgxpool.Pool) erro
 			return fmt.Errorf("bridge legacy package %q: %w", item.slug, err)
 		}
 	}
+	// Backfill legacy price inclusions once for products bridged by older versions.
+	// Never overwrite editorial content already maintained in the canonical CMS.
+	if _, err := tx.Exec(ctx, `
+		UPDATE catalog_products p
+		SET content = COALESCE(p.content, '{}'::jsonb) || jsonb_build_object('pricing_options', t.data->'prices')
+		FROM tour_packages t
+		WHERE t.catalog_product_id=p.id
+		  AND t.data->'prices' IS NOT NULL
+		  AND p.content->'pricing_options' IS NULL
+	`); err != nil {
+		return fmt.Errorf("backfill canonical legacy pricing terms: %w", err)
+	}
 	if err := tx.Commit(ctx); err != nil {
 		return fmt.Errorf("commit legacy catalogue bridge: %w", err)
 	}
@@ -131,8 +143,8 @@ func bridgeOneLegacyTourPackage(ctx context.Context, tx pgx.Tx, id, slug, name, 
 	summary := rawJSONText(fields["summary"])
 	var productID string
 	if err := tx.QueryRow(ctx, `
-		INSERT INTO catalog_products(product_type,slug,name,status,summary,content,created_at,updated_at)
-		VALUES('one_day_tour',$1,$2,$3,$4,$5,$6,$7)
+		INSERT INTO catalog_products(product_type,commercial_group,slug,name,status,summary,content,created_at,updated_at)
+		VALUES('one_day_tour','day_tour',$1,$2,$3,$4,$5,$6,$7)
 		RETURNING id::text
 	`, slug, name, status, summary, contentJSON, createdAt, updatedAt).Scan(&productID); err != nil {
 		return fmt.Errorf("create canonical catalogue product: %w", err)
