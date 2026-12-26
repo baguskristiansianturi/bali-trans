@@ -115,7 +115,7 @@
       const stops=day.items||[],multiDay=product.commercial_group==='multi_day_tour';
       if(!stops.length)return [{dayNumber:day.day_number,title:day.title||('Hari '+day.day_number),note:day.description||''}];
       return stops.map((stop,index)=>({
-        dayNumber:day.day_number,dayTitle:multiDay&&index===0?day.title:'',time:String(stop.start_time||'').slice(0,5),title:stop.title,note:multiDay&&index===0?[day.description,stop.description].filter(Boolean).join('\n\n'):stop.description
+        dayNumber:day.day_number,dayTitle:multiDay&&index===0?day.title:'',time:[String(stop.start_time||'').slice(0,5),String(stop.end_time||'').slice(0,5)].filter(Boolean).join('–'),title:stop.title,note:index===0?[day.description,stop.description].filter(Boolean).join('\n\n'):stop.description
       }));
     });
     const prices=(product.rates||[]).map(rate=>{
