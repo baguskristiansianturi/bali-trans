@@ -6,6 +6,8 @@
   );
   if (!card) return;
   card.hidden = true;
+  const count = document.getElementById('tc-result-count');
+  if (count) count.textContent = document.querySelectorAll('.tc-card:not([hidden])').length + ' pilihan';
   fetch(API, { headers: { Accept: 'application/json' }, cache: 'no-store' })
     .then(response => response.ok ? response.json() : Promise.reject(new Error('Katalog tidak tersedia')))
     .then(data => {
