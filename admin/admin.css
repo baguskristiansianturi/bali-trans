@@ -273,3 +273,18 @@ button { cursor:pointer; }
   .catalog-service-card { min-height:unset; padding:14px; }
   .catalog-service-options { grid-template-columns:1fr 1fr; }
 }
+
+
+/* Tour-package itinerary editor */
+.catalog-itinerary-editor{display:grid;gap:12px}
+.catalog-itinerary-heading,.catalog-itinerary-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.catalog-itinerary-heading>div{display:grid;gap:4px}
+.catalog-itinerary-heading small,.catalog-itinerary-day small{display:block;color:var(--muted,#64748b);font-size:12px;font-weight:400}
+.catalog-itinerary-builder{display:grid;gap:12px}
+.catalog-itinerary-day{min-width:0;padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.catalog-itinerary-day-head{margin-bottom:12px}
+.catalog-itinerary-stops{display:grid;gap:10px}
+.catalog-itinerary-stop{display:grid;grid-template-columns:110px minmax(160px,1fr) minmax(180px,1.3fr) minmax(150px,1fr) auto;align-items:end;gap:10px;padding:12px;border:1px solid #e8edf3;border-radius:10px;background:#f8fafc}
+.catalog-itinerary-stop label{min-width:0;display:grid;gap:5px;font-size:12px;font-weight:600}
+.catalog-itinerary-stop input{width:100%;min-width:0}
+@media(max-width:760px){.catalog-itinerary-stop{grid-template-columns:1fr 1fr}.catalog-itinerary-stop label:nth-child(2),.catalog-itinerary-stop label:nth-child(3){grid-column:1/-1}.catalog-itinerary-stop button{justify-self:start}.catalog-itinerary-heading{align-items:flex-start;flex-wrap:wrap}}
