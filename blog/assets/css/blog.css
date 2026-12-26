@@ -1,4 +1,4 @@
-.bt-blog{--ink:#183044;--muted:#74818a;--sea:#638f98;--line:#e9edef;--paper:#f6f8f7;box-sizing:border-box;width:100%;max-width:1240px;min-width:0;margin:0 auto;padding:0 28px 70px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.bt-blog{--ink:#183044;--muted:#74818a;--sea:#638f98;--line:#e9edef;--paper:#f6f8f7;box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:0;padding:0 0 70px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 .bt-blog *{box-sizing:border-box}
 .bt-blog img{display:block;width:100%;height:100%;object-fit:cover}
 .bt-blog a{color:inherit;text-decoration:none}
@@ -100,7 +100,7 @@
 .closing-link{display:inline-block;padding:12px 18px;border-radius:3px;background:#315c65;color:white!important;font-size:11px;font-weight:600}
 .closing-link span{padding-left:9px}
 @media(max-width:800px){
- .bt-blog{padding-inline:20px}
+ /* Outer gutter is owned by .bt-blog-frame. */
  .blog-intro{padding-top:42px}
  .blog-featured{grid-template-columns:1.1fr 1fr;gap:25px}
  .feature-image{height:330px}
@@ -114,7 +114,7 @@
 }
 @media(max-width:600px){
  body.bt-blog-page .bt-site-header .bt-shell{padding-inline:12px}
- .bt-blog{padding:0 13px 42px}
+ .bt-blog{padding:0 0 42px}
  .blog-intro{padding:30px 0 23px}
  .blog-kicker{margin-bottom:9px;font-size:10px;letter-spacing:1.7px}
  .blog-intro h1{max-width:440px;margin-bottom:10px;font-size:34px;line-height:1.16;letter-spacing:-.5px}
@@ -185,7 +185,7 @@
  .closing-link{padding:11px 14px;font-size:12px}
 }
 @media(max-width:360px){
- .bt-blog{padding-inline:10px}
+ .bt-blog{padding-bottom:42px}
  .blog-intro h1{font-size:30px}
  .feature-copy h2{font-size:23px}
  .guide-card{grid-template-columns:96px minmax(0,1fr);gap:9px}
