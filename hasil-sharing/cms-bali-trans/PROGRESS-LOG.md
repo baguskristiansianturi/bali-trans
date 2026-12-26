@@ -1420,3 +1420,8 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 
 - CMS API-mode workspace ditambahkan aksi `Setujui harga` untuk rate draft dan `Publikasikan produk` untuk produk draft dengan rate active. Setelah approval, daftar memuat status harga disetujui; publikasi tetap tindakan terpisah.
 - Perubahan UI: commit `870a821226fbce011e747befdc89909a468d0c26`. CI/browser validation run `51954421014` (backend) dan `51954421056` (source) sedang berjalan; deploy ulang CMS menunggu hasil validasi.
+
+- Backend CI run `51954421014` SUCCESS pada commit `870a821226fbce011e747befdc89909a468d0c26`: PostgreSQL integration tests (approval guard), Go vet, API build, Docker image build.
+- Railway deployment `f51cef86-5e02-4548-9f66-310905889f32` SUCCESS pada commit UI `870a821226fbce011e747befdc89909a468d0c26`.
+- Railway verifiers VERIFIED: `/readyz` HTTP 200; unauthenticated POST approval HTTP 401; CMS asset HTTP 200 and contains both `data-approve-catalog-rate` and `data-publish-catalog-product`.
+- Source validation run `51954421056`: authenticated Admin CMS workspace/persistence, Member invoice/payment, Bali Activity responsive and shared shell/footer passed; mobile smoke and final asset checks were still running at this log update.
