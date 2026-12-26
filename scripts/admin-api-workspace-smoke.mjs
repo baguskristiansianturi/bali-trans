@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
-  let models=[],units=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,legacyClassified=false,loggedIn=false,requests=[];
+  let models=[],units=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -44,11 +44,15 @@ try{
    if(path==='/api/v1/admin/bookings/booking-ci-1/allocate'&&method==='POST'){allocated=true;allocationStatus='held';return json(201,{booking_id:'booking-ci-1',status:'held',allocations:[{id:'allocation-ci-1',status:'held'}]})}
    if(path==='/api/v1/admin/bookings/booking-ci-1/allocations/allocation-ci-1/release'&&method==='POST'){allocated=true;allocationStatus='released';return json(200,{allocation_id:'allocation-ci-1',status:'released'})}
    if(path==='/api/v1/admin/catalog/categories'&&method==='GET')return json(200,{items:[{id:'category-activity',parent_id:'',name:'Activity',slug:'activity',status:'active'},{id:'category-watersport',parent_id:'category-activity',name:'Watersport',slug:'watersport',status:'active'}],total:2});
-   if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'},{id:'legacy-ci',product_type:'private_tour',commercial_group:legacyClassified?'day_tour':'',name:'Legacy Private Tour',slug:'legacy-private-tour',status:'published'},...(catalogCreated?[{id:'catalog-new-ci',product_type:'ticket',commercial_group:'experience_ticket',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}]:[])],total:catalogCreated?3:2,limit:100,offset:0});
-   if(path==='/api/v1/admin/catalog/products'&&method==='POST'){catalogCreated=true;return json(201,{product:{id:'catalog-new-ci',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}})}
+   if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'},{id:'legacy-ci',product_type:'private_tour',commercial_group:legacyClassified?'day_tour':'',name:'Legacy Private Tour',slug:'legacy-private-tour',status:'published'},...(catalogCreated?[{id:'catalog-new-ci',product_type:'ticket',commercial_group:'experience_ticket',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}]:[]),...(tourCreated?[{id:'catalog-tour-ci',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul CMS',slug:'ci-bedugul-cms',status:tourPublished?'published':'draft'}]:[])],total:catalogCreated?3:2,limit:100,offset:0});
+   if(path==='/api/v1/admin/catalog/products'&&method==='POST'){const body=req.postDataJSON();if(body.slug==='ci-bedugul-cms'){tourCreated=true;return json(201,{product:{id:'catalog-tour-ci',name:'CI Bedugul CMS',slug:'ci-bedugul-cms',status:'draft'}})}catalogCreated=true;return json(201,{product:{id:'catalog-new-ci',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}})}
    if(path==='/api/v1/admin/catalog/products/legacy-ci'&&method==='GET')return json(200,{product:{id:'legacy-ci',name:'Legacy Private Tour',slug:'legacy-private-tour',status:'published',product_type:'private_tour',commercial_group:legacyClassified?'day_tour':''},rates:[]});
    if((path==='/api/v1/admin/catalog/products/product-ci-1'||path==='/api/v1/admin/catalog/products/catalog-new-ci')&&method==='GET'){const isNew=path.endsWith('catalog-new-ci');return json(200,{product:{id:isNew?'catalog-new-ci':'product-ci-1',name:isNew?'CI Banana Boat':'CI Bedugul Tour',slug:isNew?'ci-banana-boat':'ci-bedugul-tour',status:isNew?'draft':'published',product_type:isNew?'ticket':'one_day_tour',commercial_group:isNew?'experience_ticket':'day_tour'},rates:[{id:isNew?'rate-new-ci':'rate-ci-1',label:'Harga reguler',status:isNew?'draft':'active',amount:isNew?'100000.00':'125000.00',cost_amount:isNew?'80000.00':'90000.00',operational_cost_amount:isNew?'5000.00':'0.00',compare_at_amount:isNew?'120000.00':'150000.00',currency:'IDR',rate_unit:'per_person'}],categories:isNew?[{id:'category-watersport',name:'Watersport',slug:'watersport'}]:[]})}
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/rates'&&method==='POST')return json(201,{id:'rate-new-ci',amount:'100000.00',cost_amount:'80000.00',compare_at_amount:'120000.00',status:'draft'});
+   if(path==='/api/v1/admin/catalog/products/catalog-tour-ci'&&method==='GET')return json(200,{product:{id:'catalog-tour-ci',name:'CI Bedugul CMS',slug:'ci-bedugul-cms',status:tourPublished?'published':'draft',product_type:'one_day_tour',commercial_group:'day_tour'},rates:[{id:'rate-tour-ci',label:'Per orang',status:tourPublished?'active':'draft',amount:'300000.00',compare_at_amount:'350000.00',currency:'IDR',rate_unit:'per_person'}]});
+   if(path==='/api/v1/admin/catalog/products/catalog-tour-ci/rates'&&method==='POST')return json(201,{id:'rate-tour-ci',amount:'300000.00',compare_at_amount:'350000.00',status:'draft'});
+   if(path==='/api/v1/admin/catalog/products/catalog-tour-ci/classification'&&method==='PUT')return json(200,{product_id:'catalog-tour-ci',commercial_group:req.postDataJSON().commercial_group,changed:true});
+   if(path==='/api/v1/admin/catalog/products/catalog-tour-ci/publish'&&method==='POST'){tourPublished=true;return json(200,{id:'catalog-tour-ci',status:'published',rate_id:req.postDataJSON().rate_id})}
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/classification'&&method==='PUT')return json(200,{product_id:'catalog-new-ci',commercial_group:req.postDataJSON().commercial_group,changed:true});
    if(path==='/api/v1/admin/catalog/products/legacy-ci/classification'&&method==='PUT'){legacyClassified=true;return json(200,{product_id:'legacy-ci',commercial_group:req.postDataJSON().commercial_group,changed:true})}
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'&&method==='POST')return json(200,{id:'catalog-new-ci',status:'published'});
@@ -137,6 +141,28 @@ try{
   if(rateBody.amount!=='100000'||rateBody.cost_amount!==undefined)throw new Error('CMS proposed price must remain a draft rate without editor access to internal cost');
   if(!await page.locator('#catalogPublishSubmit').isDisabled())throw new Error('Ticket publication must stay disabled until sessions, allotment, and vouchers are operational');
    if(requests.some(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'))throw new Error('Saving a ticket draft must not publish it or activate its proposed price');
+   await page.locator('#catalogNewProduct').click();
+   await page.locator('#catalogProductForm').waitFor({state:'visible'});
+   await page.locator('#catalogType').selectOption('day_tour');
+   await page.locator('#catalogName').fill('CI Bedugul CMS');
+   await page.locator('#catalogSlug').fill('ci-bedugul-cms');
+   await page.locator('#catalogProductForm [name=summary]').fill('Paket tur harian untuk menguji alur publikasi CMS.');
+   await page.locator('#catalogProductForm [name=description]').fill('Deskripsi paket tur yang dibuat dari dashboard.');
+   await page.locator('#catalogProductForm [name=itinerary]').fill('08:00 | Ulun Danu Beratan | Kunjungan utama | Ulun Danu Beratan');
+   await page.locator('#catalogProductForm [name=duration_label]').fill('Full Day');
+   await page.locator('#catalogProductForm [name=rate_label]').fill('Per orang');
+   await page.locator('#catalogProductForm [name=amount]').fill('350000');
+   await page.locator('#catalogProductForm [name=compare_at_amount]').fill('300000');
+   await page.locator('#catalogPublishSubmit').click();
+   await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Bedugul CMS'));
+   const tourCreate=requests.find(x=>x.path==='/api/v1/admin/catalog/products'&&x.method==='POST'&&JSON.parse(x.body||'{}').slug==='ci-bedugul-cms');
+   const tourRate=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-tour-ci/rates'&&x.method==='POST');
+   const tourPublish=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-tour-ci/publish'&&x.method==='POST');
+   if(!tourCreate||!tourRate||!tourPublish)throw new Error('One Day Tour CMS must create content, save its price, and publish in one action');
+   const tourRateBody=JSON.parse(tourRate.body),tourPublishBody=JSON.parse(tourPublish.body);
+   if(tourRateBody.amount!=='300000'||tourRateBody.compare_at_amount!=='350000')throw new Error('CMS discount must become sale price with original price as compare-at');
+   if(tourPublishBody.rate_id!=='rate-tour-ci'||!tourPublished)throw new Error('CMS publish must activate the new price and publish the tour in the same action');
+
   await openView('crm');
   await page.locator('#crmNewCustomer').click();
   if(await page.locator('#crmCustomerForm [name=full_name]').count()!==1)throw new Error('CRM customer form must contain exactly one full_name field');
