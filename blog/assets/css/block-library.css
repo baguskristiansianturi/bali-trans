@@ -1,6 +1,5 @@
 /* Pustaka Blok — stylesheet khusus, tanpa memuat stylesheet homepage blog. */
 body.bt-blog-page{position:relative;background:#fff;color:#172b3a}
-body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-block-library{--ink:#20343d;--body:#52636a;--muted:#84918d;--line:#e8edeb;--accent:#648783;box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:0;padding:30px 0 76px;color:var(--body);font-family:Inter,Arial,sans-serif}
 .bt-block-library *{box-sizing:border-box}
 .bt-block-library a{color:#547a78;text-decoration:none}
