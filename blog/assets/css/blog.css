@@ -113,7 +113,6 @@
  .latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- body.bt-blog-page .bt-site-header .bt-shell{padding-inline:12px}
  .bt-blog{padding:0 0 42px}
  .blog-intro{padding:30px 0 23px}
  .blog-kicker{margin-bottom:9px;font-size:10px;letter-spacing:1.7px}
