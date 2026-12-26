@@ -896,3 +896,6 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Complete authenticated Owner CMS edit/save/preview/publish acceptance for every section and confirm changes appear on GitHub Pages.
 - [ ] Confirm missing module content on other tour products hides Bedugul-specific content and does not leak Bedugul destinations/copy.
 - [ ] Complete mobile browser checks and full green source validation after the implementation.
+
+- [x] Backfill Bedugul's current product content and activate its existing catalogue record as the already-public one-day tour; migration `025_publish_bedugul_catalog_record.sql` preserves all existing active rate rows and sets the existing canonical SEO metadata.
+- [ ] Verify Railway migration 025 and confirm the Bedugul slug is returned by the public API with the full page content.
