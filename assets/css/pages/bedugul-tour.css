@@ -167,6 +167,9 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 }
 
 
+ .dolphin-image-placeholder{display:grid;place-content:center;justify-items:center;gap:10px;min-height:260px;padding:24px;background:#f1f5f7;color:#718795;text-align:center}
+.dolphin-image-placeholder i{font-size:34px;color:#7d9aa8}
+.dolphin-image-placeholder span{max-width:300px;font-size:12px;line-height:1.55}
 /* Bedugul hero actions: two compact, side-by-side calls to action. */
 .bedugul-landing-page .bedugul-hero-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;width:100%;max-width:470px;margin-top:30px}
 .bedugul-landing-page .bedugul-hero-actions .dolphin-primary-cta{flex:1 1 0;min-width:0;white-space:nowrap}
