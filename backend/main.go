@@ -216,6 +216,7 @@ func run() error {
 	mux.Handle("PUT /api/v1/admin/catalog/products/{id}/classification", a.requireAdmin(http.HandlerFunc(a.classifyCatalogProduct)))
 	mux.Handle("PUT /api/v1/admin/catalog/products/{id}/chauffeur-terms", a.requireAdmin(http.HandlerFunc(a.putChauffeurRentalTerms)))
 	mux.Handle("POST /api/v1/admin/catalog/products/{id}/publish", a.requireAdmin(http.HandlerFunc(a.publishCatalogProduct)))
+	mux.Handle("POST /api/v1/admin/catalog/products/{id}/unpublish", a.requireAdmin(http.HandlerFunc(a.unpublishCatalogProduct)))
 	mux.Handle("POST /api/v1/admin/catalog/products/{id}/rates", a.requireAdmin(http.HandlerFunc(a.createCatalogRate)))
 	mux.Handle("POST /api/v1/admin/catalog/products/{id}/rates/{rate_id}/approve", a.requireAdmin(http.HandlerFunc(a.approveCatalogRate)))
 	mux.Handle("PUT /api/v1/admin/catalog/products/{id}/rates/{rate_id}", a.requireAdmin(http.HandlerFunc(a.updateCatalogRate)))
