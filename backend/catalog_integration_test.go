@@ -101,6 +101,14 @@ func TestLegacyPackagePublishSynchronizesCanonicalCatalog(t *testing.T) {
 	`).Scan(&packageID, &productID); err != nil {
 		t.Fatalf("read Bedugul package link: %v", err)
 	}
+
+	var group, pricingOptions string
+	if err := db.QueryRow(ctx, `SELECT commercial_group, content->'pricing_options' FROM catalog_products WHERE id=$1`, productID).Scan(&group, &pricingOptions); err != nil {
+		t.Fatalf("read canonical Bedugul classification and price terms: %v", err)
+	}
+	if group != "day_tour" || pricingOptions == "" || pricingOptions == "null" {
+		t.Fatalf("Bedugul bridge missing canonical daily-tour group or price inclusions: group=%q pricing_options=%q", group, pricingOptions)
+	}
 	suffix := time.Now().UTC().Format("20060102150405000000000")
 	var actorID string
 	if err := db.QueryRow(ctx, "INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-test-only') RETURNING id::text", "ci-bedugul-publish-"+suffix).Scan(&actorID); err != nil {
