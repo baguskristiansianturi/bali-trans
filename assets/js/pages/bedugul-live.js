@@ -66,7 +66,9 @@
       heading.append(element('h3','',price.label||'Pilihan paket'));
       heading.append(element('p','','Pilihan layanan '+pkg.name+'.'));
       const priceBox=element('div','bedugul-package-price');
-      priceBox.append(element('small','','Harga'));\n      if(Number(price.compareAtAmount||0)>Number(price.amount||0))priceBox.append(element('del','',money(price.compareAtAmount,price.currency)));\n      priceBox.append(element('strong','',money(price.amount,price.currency)),element('span','','/ '+(price.unit||'paket')));
+      priceBox.append(element('small','','Harga'));
+      if(Number(price.compareAtAmount||0)>Number(price.amount||0))priceBox.append(element('del','',money(price.compareAtAmount,price.currency)));
+      priceBox.append(element('strong','',money(price.amount,price.currency)),element('span','','/ '+(price.unit||'paket')));
       const groups=element('div','bedugul-package-inclusions');
       const included=element('div','bedugul-inclusion-group');included.append(element('h4','','Termasuk'));
       const includedList=element('ul','dolphin-inclusion-list');
