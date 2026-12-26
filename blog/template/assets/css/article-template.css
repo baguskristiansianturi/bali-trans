@@ -2,7 +2,7 @@
 .bt-library-page{background:#fff;color:#273943;overflow-x:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .bt-library-page,.bt-library-page *{box-sizing:border-box}
 .bt-library-page img{display:block;max-width:100%}
-.bt-library-page .bt-article{width:min(1180px,calc(100% - clamp(24px,5vw,52px)));max-width:1180px;min-width:0;margin:0 auto;padding:22px 0 72px}
+.bt-library-page .bt-article{width:100%;max-width:none;min-width:0;margin:0;padding:22px 0 72px}
 .bt-library-page .bt-article-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:3px 0 34px;color:#879398;font-size:12px;line-height:1.5}
 .bt-library-page .bt-article-breadcrumb a{color:#55747b;text-decoration:none}
 .bt-library-page .bt-article-breadcrumb a:hover{color:#294d59}
