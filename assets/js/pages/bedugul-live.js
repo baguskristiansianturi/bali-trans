@@ -62,6 +62,7 @@
     const hero=document.querySelector('.dolphin-hero-content');
     const heroEyebrow=hero?.querySelector('.dolphin-eyebrow');
     const heroSubtitle=hero?.querySelector('.dolphin-hero-subtitle');
+    const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
     const isBedugul=product.slug==='bedugul-tour-bali';
     const benefitsSection=document.querySelector('.dolphin-benefits'),placesSection=document.querySelector('.dolphin-places-section');
     const detailsSection=document.querySelector('.dolphin-details-grid'),relatedSection=document.querySelector('.dolphin-related-section'),closingCTA=document.querySelector('.dolphin-final-cta');
@@ -86,7 +87,7 @@
 
     if(content.hero_eyebrow&&heroEyebrow)heroEyebrow.textContent=content.hero_eyebrow;
     if(content.hero_subtitle&&heroSubtitle)heroSubtitle.textContent=content.hero_subtitle;
-    const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
+
     setText('.dolphin-places-section .dolphin-eyebrow',content.destinations_eyebrow);
     setText('.dolphin-places-section .dolphin-section-heading h2',content.destinations_title);
     setText('.dolphin-places-section .dolphin-section-heading p',content.destinations_description);
