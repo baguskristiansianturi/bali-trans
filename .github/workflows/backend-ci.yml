@@ -1,3 +1,4 @@
+# Explicit catalogue rate approval lifecycle is covered by PostgreSQL integration tests.
 name: Validate Bali Trans Go backend
 
 on:
