@@ -22,7 +22,7 @@
 .bt-editorial-toc>p{margin:0 0 13px;color:#849195;font-size:10px;font-weight:650;letter-spacing:1.15px}
 .bt-editorial-toc a{padding:8px 0;border-bottom:1px solid #edf0ef;color:#68777c;font-size:12px;line-height:1.45;text-decoration:none}
 .bt-editorial-toc a:hover{color:#315b63}
-.bt-editorial-body{min-width:0;color:#43545b}
+.bt-editorial-body{width:100%;max-width:760px;min-width:0;color:#43545b}
 .bt-editorial-body>p.bt-editorial-lead{margin:0 0 30px;color:#354a52;font-size:20px;line-height:1.85;font-weight:450}
 .bt-editorial-body section{margin:0 0 38px;scroll-margin-top:28px}
 .bt-editorial-body h2{margin:0 0 15px;color:#20343d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:27px;font-weight:650;letter-spacing:-.55px;line-height:1.3}
