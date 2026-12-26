@@ -180,7 +180,7 @@ let editingCatalogProductId='',editingCatalogRateId='';
 const renderCatalogProductList=()=>{
  const q=($('catalogListSearch')?.value||'').trim().toLowerCase();
  const rows=catalogProductRows.filter(x=>catalogGroupOf(x)===activeCatalogGroup&&(!q||(x.name+' '+x.slug).toLowerCase().includes(q)));
- $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(x=>{const rate=x._rate,cur=rate?.currency||'IDR',act=catalogGroupOf(x)==='unclassified'?'<button class="mini-button" type="button" data-classify-catalog-product="'+escapeHTML(x.id)+'">Klasifikasikan →</button>':x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Buka draft →</button>':'<small>Konten terkunci setelah publikasi</small>';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+(rate?formatCatalogMoney(rate.amount,cur)+'<small>'+escapeHTML(rate.label)+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+act+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">'+(activeCatalogGroup==='unclassified'?'Tidak ada produk yang menunggu klasifikasi.':'Belum ada produk di kelompok ini. Tambahkan produk untuk membuat draft pertama.')+'</div>';
+ $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(x=>{const rate=x._rate,cur=rate?.currency||'IDR',act=catalogGroupOf(x)==='unclassified'?'<button class="mini-button" type="button" data-classify-catalog-product="'+escapeHTML(x.id)+'">Klasifikasikan →</button>':x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Buka draft →</button>':'<small>Konten terkunci setelah publikasi</small>',rateAction=x.status!=='draft'?'':rate?.status==='draft'?'<button class="mini-button" type="button" data-approve-catalog-rate="'+escapeHTML(x.id)+'" data-rate-id="'+escapeHTML(rate.id)+'">Setujui harga</button>':rate?.status==='active'?'<button class="mini-button" type="button" data-publish-catalog-product="'+escapeHTML(x.id)+'">Publikasikan produk</button>':'';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+(rate?formatCatalogMoney(rate.amount,cur)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='active'?'Disetujui':'Menunggu persetujuan')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+act+rateAction+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">'+(activeCatalogGroup==='unclassified'?'Tidak ada produk yang menunggu klasifikasi.':'Belum ada produk di kelompok ini. Tambahkan produk untuk membuat draft pertama.')+'</div>';
 };
 const loadCatalogProducts=async()=>{
  const d=await api('/admin/catalog/products?limit=100'),rows=d.items||[];
@@ -221,6 +221,25 @@ const editCatalogProduct=async id=>{
   showCatalogPanel('editor');window.scrollTo(0,0);
  }catch(err){notify(err.message||'Draft produk gagal dimuat.')}
 };
+document.addEventListener('click',async event=>{
+ const approve=event.target.closest('[data-approve-catalog-rate]');
+ if(approve){
+  const productId=approve.dataset.approveCatalogRate,rateId=approve.dataset.rateId;
+  approve.disabled=true;
+  try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates/'+encodeURIComponent(rateId)+'/approve',{method:'POST'});await loadCatalogProducts();notify('Harga disetujui Admin. Produk masih draft dan belum tampil ke publik.')}
+  catch(err){notify(err.message||'Persetujuan harga gagal.')}
+  finally{approve.disabled=false}
+  return;
+ }
+ const publish=event.target.closest('[data-publish-catalog-product]');
+ if(publish){
+  const productId=publish.dataset.publishCatalogProduct;
+  publish.disabled=true;
+  try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/publish',{method:'POST'});await loadCatalogProducts();notify('Produk berhasil dipublikasikan dengan harga yang sudah disetujui.')}
+  catch(err){notify(err.message||'Publikasi produk gagal.')}
+  finally{publish.disabled=false}
+ }
+});
 document.addEventListener('click',event=>{const legacy=event.target.closest('[data-classify-catalog-product]');if(legacy){const row=catalogProductRows.find(x=>x.id===legacy.dataset.classifyCatalogProduct);if(!row)return;$('catalogClassificationForm').reset();$('catalogClassifyProductId').value=row.id;$('catalogClassifyProductName').value=row.name+' · '+row.product_type;$('catalogClassificationStatus').textContent='Alasan klasifikasi akan disimpan sebagai riwayat audit.';$('catalogClassificationPanel').classList.remove('hidden');$('catalogClassificationPanel').scrollIntoView({behavior:'smooth',block:'nearest'});return}const button=event.target.closest('[data-edit-catalog-product]');if(button){button.disabled=true;editCatalogProduct(button.dataset.editCatalogProduct).finally(()=>button.disabled=false)}});
 $('catalogClassificationClose').addEventListener('click',()=>$('catalogClassificationPanel').classList.add('hidden'));
 $('catalogClassificationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,data=new FormData(form),id=String(data.get('product_id')||''),group=String(data.get('commercial_group')||''),reason=String(data.get('reason')||'').trim(),button=e.submitter;if(!id||!catalogKnownGroups.has(group)||reason.length<10||reason.length>500){notify('Periksa kelompok dan alasan klasifikasi.');return}button.disabled=true;$('catalogClassificationStatus').textContent='Menyimpan klasifikasi dan jejak audit…';try{await api('/admin/catalog/products/'+encodeURIComponent(id)+'/classification',{method:'PUT',body:JSON.stringify({commercial_group:group,reason})});$('catalogClassificationPanel').classList.add('hidden');await loadCatalogProducts();notify('Klasifikasi produk tersimpan.')}catch(err){$('catalogClassificationStatus').textContent=err.message||'Klasifikasi gagal disimpan.';notify(err.message||'Klasifikasi gagal disimpan.')}finally{button.disabled=false}});
