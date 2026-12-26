@@ -1395,7 +1395,7 @@ components:
       additionalProperties: false
       required: [product_type, slug, name]
       properties:
-        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour, activity] }
+        product_type: { type: string, enum: [car_rental, airport_transfer, port_transfer, intercity_transfer, private_tour, one_day_tour, multi_day_tour, activity, ticket] }
         slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
         name: { type: string, minLength: 1, maxLength: 200 }
         summary: { type: string, maxLength: 500 }

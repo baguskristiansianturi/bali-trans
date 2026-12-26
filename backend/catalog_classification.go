@@ -10,7 +10,6 @@ import (
 var canonicalCommercialGroups = map[string]bool{
 	"rental_with_driver": true,
 	"rental_self_drive": true,
-	"rental_motor": true,
 	"day_tour": true,
 	"multi_day_tour": true,
 	"experience_ticket": true,
@@ -28,7 +27,7 @@ func (a *app) classifyCatalogProduct(w http.ResponseWriter, r *http.Request) {
 	in.CommercialGroup = strings.TrimSpace(in.CommercialGroup)
 	in.Reason = strings.TrimSpace(in.Reason)
 	if !canonicalCommercialGroups[in.CommercialGroup] || len(in.Reason) < 10 || len(in.Reason) > 500 {
-		writeError(w, http.StatusBadRequest, "commercial_group harus salah satu dari enam kelompok BDM dan reason harus 10–500 karakter")
+		writeError(w, http.StatusBadRequest, "commercial_group harus salah satu dari lima kelompok komersial BDM dan reason harus 10–500 karakter")
 		return
 	}
 
@@ -50,7 +49,8 @@ func (a *app) classifyCatalogProduct(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "ID produk katalog tidak valid")
 		return
 	}
-	if (in.CommercialGroup=="rental_with_driver" || in.CommercialGroup=="rental_self_drive" || in.CommercialGroup=="rental_motor") && productType!="car_rental" { writeError(w,http.StatusConflict,"kelompok layanan kendaraan hanya dapat dipakai pada produk car_rental"); return }
+	if (in.CommercialGroup=="rental_with_driver" || in.CommercialGroup=="rental_self_drive") && productType!="car_rental" { writeError(w,http.StatusConflict,"kelompok layanan kendaraan hanya dapat dipakai pada produk car_rental"); return }
+	if in.CommercialGroup=="experience_ticket" && productType!="ticket" && productType!="activity" { writeError(w,http.StatusConflict,"tiket pengalaman harus memakai product_type ticket atau activity legacy yang ditinjau"); return }
 	if previous == in.CommercialGroup {
 		if err := tx.Commit(r.Context()); err != nil {
 			writeError(w, http.StatusInternalServerError, "gagal menyelesaikan klasifikasi produk")
