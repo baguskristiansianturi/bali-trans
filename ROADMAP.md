@@ -149,3 +149,28 @@ A change is not complete until source validation passes, deployment succeeds, th
 - Repository audit finding: Bedugul currently starts in `backend/seeds/bedugul.json`, is inserted into legacy `tour_packages`, then bridged transactionally into `catalog_products`. The bridge does not assign a commercial group, so Bedugul needs an explicit audited classification in CMS before it appears in the daily-tour group.
 - Current editor supports draft CRUD, editorial itinerary/FAQ/SEO fields, category/model selection, draft rate proposals, rate approval and publication. It does not yet provide a protected preview that uses the public detail renderer. The public catalogue/detail templates are still partly static and are not yet proven to consume the canonical catalogue API end-to-end.
 - Next acceptance work, in order: (1) finish CI and verify backend deployment/health; (2) verify Bedugul is visible in CMS and classify it as `day_tour`; (3) implement protected preview using the same public renderer; (4) connect the existing Bedugul public detail/catalogue routes to published canonical API data without breaking their URLs; (5) test create → draft → preview → publish → public page → edit/unpublish/republish against the live database. Do not publish unapproved legacy Bedugul prices; treat them as draft data until owner approval.
+
+## Bedugul canonical CMS vertical slice — deployed checkpoint (26 December 2026)
+
+Direct-to-main delivery only; no PR was opened.
+
+### Implemented
+- Canonical public catalogue API now returns safe editorial details: active sell prices only, categories, itinerary days/items, FAQs, and SEO metadata. Internal cost fields and draft rates are not exposed.
+- Legacy Bedugul bridge now classifies the package as `day_tour`, preserves legacy price inclusion/exclusion terms as `content.pricing_options`, and backfills those fields for previously bridged records without overwriting CMS-edited content.
+- Bedugul public catalogue card and detail renderer now read the canonical public API rather than the legacy `/packages` feed. The static legacy price section remains hidden unless the canonical product has published active rates.
+- CMS editor now preserves each price option's inclusion/exclusion terms and preserves itinerary time, title, notes, and location when editing.
+- CMS “Preview tampilan website” opens the actual Bedugul public detail template in preview mode. Unsaved draft data is passed by a strict origin/window handshake; the preview is marked as draft and set to noindex.
+- Added audited catalog unpublish action, restoring a published product to draft and setting SEO to noindex.
+
+### Verified
+- Go backend CI: tests, `go vet`, API build, and production Docker build succeeded for commit `a9d683eebdafb724197830c6c80db10d23e6160e`.
+- GitHub Pages deployment succeeded for the same commit.
+- Source/browser validation succeeded, including admin CMS workspace/persistence, member invoice/payment status, Bali Activity responsive, mobile browser, outbound-link, and asset/CSS checks.
+- Railway production service `bali-trans-api` deployed commit `a9d683eebdafb724197830c6c80db10d23e6160e` successfully; Railway reported the healthcheck succeeded.
+- Railway HTTP logs after deployment recorded HTTP 200 for `GET /api/v1/catalog/products` and `GET /api/v1/catalog/products/bedugul-tour-bali` from HeadlessChrome, confirming the public canonical catalogue endpoints were reached successfully.
+
+### Still required before calling the whole CMS workflow fully accepted
+- Perform a real authenticated Owner session through the CMS on production: open Bedugul, edit and save draft, use preview, approve the proposed rate, publish, verify the live public page, then unpublish and republish.
+- Verify the preview handshake on a real mobile browser; CI currently validates syntax and general browser workflows but does not specifically assert the popup handshake.
+- After Bedugul is accepted, reuse the same type-specific workflow for multi-day tours, activity tickets, rentals, and editorial articles. Do not claim these verticals are fully integrated until each has its own end-to-end acceptance test.
+- Do not alter existing live prices without explicit owner approval. Keep all unapproved proposed prices in draft state.
