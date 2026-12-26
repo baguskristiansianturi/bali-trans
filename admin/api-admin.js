@@ -111,7 +111,7 @@ const loadDashboard=async()=>{
  $('kpiProducts').textContent=Number(d.published_products||0).toLocaleString('id-ID');
  $('kpiFollowups').textContent=Number(d.follow_ups_due||0).toLocaleString('id-ID');
 };
-commandNav.addEventListener('click',()=>{renderDirectory();loadDashboard().catch(e=>notify(e.message))});
+document.addEventListener('click',event=>{if(event.target.closest('.sidebar .side-link[data-view="business-overview"]')){renderDirectory();loadDashboard().catch(e=>notify(e.message))}});
 $('dashboardRefresh')?.addEventListener('click',()=>Promise.all([renderDirectory(),loadDashboard(),loadDashboardPreferences()]).then(()=>notify('Ringkasan diperbarui.')).catch(e=>notify(e.message)));
 
 // Shared product catalogue workspace: internal cost is private; only sell and compare-at prices are public.
