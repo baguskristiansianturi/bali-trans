@@ -292,3 +292,13 @@ button { cursor:pointer; }
 .catalog-itinerary-stop>.itinerary-row-actions{grid-column:1/-1;justify-content:flex-end}
 .itinerary-row-actions .mini-button{min-width:30px;padding:5px 8px}
 @media(max-width:760px){.catalog-itinerary-stop{grid-template-columns:1fr 1fr}.catalog-itinerary-stop label:nth-child(3),.catalog-itinerary-stop label:nth-child(4),.catalog-itinerary-stop label:nth-child(5){grid-column:1/-1}.catalog-itinerary-stop>.itinerary-row-actions{grid-column:1/-1;justify-content:flex-start}.catalog-itinerary-heading{align-items:flex-start;flex-wrap:wrap}.catalog-itinerary-day-head{align-items:flex-start;flex-wrap:wrap}}
+
+/* Product-specific landing page content modules */
+.catalog-page-content-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:18px;border:1px solid #e2e8ef;border-radius:14px;background:#f8fafc;margin:10px 0}
+.catalog-page-content-editor>.catalog-itinerary-heading,.catalog-page-content-editor>label.wide{grid-column:1/-1}
+.catalog-page-content-editor>.catalog-itinerary-heading{padding-bottom:8px;border-bottom:1px solid #e2e8ef}
+.catalog-page-content-editor label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-weight:600;color:#26384b}
+.catalog-page-content-editor input,.catalog-page-content-editor textarea{width:100%;min-width:0;border:1px solid #d8e0e8;border-radius:9px;background:#fff;padding:10px 11px;font:400 13px/1.5 inherit;color:#172b42}
+.catalog-page-content-editor textarea{resize:vertical;min-height:68px}
+.catalog-page-content-editor small{font-size:11px;color:#68798b;font-weight:400}
+@media(max-width:680px){.catalog-page-content-editor{grid-template-columns:minmax(0,1fr);padding:13px;gap:11px}.catalog-page-content-editor>*{grid-column:1/-1}}
