@@ -5,7 +5,8 @@ Folder ini menyimpan template master artikel Bali Trans. Halaman contoh **Pandua
 ## Acuan wajib
 
 1. **Duplikasi seluruh dokumen dan struktur DOM** dari `preview/index.html` sebagai basis artikel. Jangan membangun ulang halaman dari class CSS, ingatan, atau perkiraan.
-2. Gunakan CSS master `assets/css/article-template.css`.
+2. Gunakan CSS master `assets/css/article-template.css` untuk isi editorial artikel.
+3. Gunakan pembungkus bersama `../assets/css/blog-layout.css` pada halaman artikel dan preview agar lebar kontainer, gutter, serta aturan shell sama dengan katalog blog.
 3. Gunakan JavaScript master `assets/js/article-template.js`.
 4. Header dan footer tetap memakai global shell situs; jangan menduplikasi CSS/JS shell.
 5. Pertahankan semua ikon SVG, markup tombol, atribut aksesibilitas, wrapper, urutan komponen, dan elemen master. Ganti hanya data/konten artikel. Jangan menggambar ulang ikon atau membuat komponen pengganti.
