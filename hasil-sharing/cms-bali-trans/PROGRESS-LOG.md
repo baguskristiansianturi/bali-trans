@@ -1407,3 +1407,13 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Source validation run `51953153984` SUCCESS (Admin CMS, Member invoices, Activity responsive, mobile, JS/assets/links).
 - Railway deployment `eff3941d-1812-4e48-98b2-62eba420b171` SUCCESS. Production `/readyz` HTTP 200; browser verifier opened `/admin/` and found `#apiLoginForm` and "Masuk ke CMS".
 - Production fleet data was not fabricated or mutated; still zero physical units at last inspection. Next operational step is Owner entering actual units and verifying each capacity/category before allowing availability search and rental bookings.
+
+## 26 Desember 2026 — explicit approval harga katalog
+
+- Audit menemukan bahwa `createCatalogRate` menyimpan rate sebagai draft, tetapi `publishCatalogProduct` sebelumnya otomatis mengaktifkan semua draft rate saat produk dipublikasikan. Ini mencampur persetujuan editorial dengan persetujuan komersial.
+- Implementasi memisahkan lifecycle: Admin menyetujui tiap rate melalui endpoint `POST /api/v1/admin/catalog/products/{id}/rates/{rate_id}/approve`; hanya rate aktif yang dapat memenuhi syarat publikasi. Rate draft lain tetap draft.
+- Approval mengunci row produk dalam transaksi, hanya menerima produk draft dan rate draft bernilai positif, serta mencatat domain audit event.
+- Test PostgreSQL diperbarui untuk membuktikan publikasi ditolak sebelum approval, rate tetap draft, approval berhasil, lalu publikasi berhasil.
+- OpenAPI diperbarui. UI approval terpisah masih perlu diselesaikan sebelum workflow komersial dapat dipakai dari dashboard tanpa API manual.
+- Perubahan kode langsung ke `main`, tanpa PR. Commit terkait: `f02e1568f006d965dd8bd508bc5f87f08c7d8eed`, `6951a4c1e976a014f05c8fdcebf854003c8fb5ec`, `87aea36fb573057cc45987c5dafdbf79ad386807`, `70f6929237b2866bcdf4060adda44b20cc5de791`.
+- Hasil CI/deploy akan dicatat setelah status final tersedia.
