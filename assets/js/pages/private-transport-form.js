@@ -10,17 +10,17 @@ const fleet=[
 {id:'xpander',name:'Mitsubishi Xpander',make:'Mitsubishi',year:'Tahun kendaraan: 2022+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:800000,image:'',available:true},
 {id:'reborn',name:'Innova Reborn',make:'Toyota',year:'Tahun kendaraan: 2021+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:950000,discountPrice:825000,image:'',available:true},
 {id:'zenix',name:'Innova Zenix',make:'Toyota',year:'Tahun kendaraan: 2023+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:1200000,image:'',available:true},
-{id:'fortuner',name:'Toyota Fortuner',make:'Toyota',year:'Tahun kendaraan: 2023+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:1375000,image:'',available:false},
+{id:'fortuner',name:'Toyota Fortuner',make:'Toyota',year:'Tahun kendaraan: 2023+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:1375000,image:'',available:true},
 {id:'denza',name:'Denza (model konfirmasi)',make:'Denza',year:'Tahun kendaraan: 2023+',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'3 medium',price:2500000,image:'',available:true},
 {id:'alphard',name:'Alphard',make:'Toyota',year:'Tahun kendaraan: 2023+',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'3 medium',price:2800000,image:'',available:true},
-{id:'lexus-lm',name:'Lexus LM 500',make:'Lexus',year:'Tahun kendaraan: 2023+',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'3 medium',price:3500000,image:'',available:false},
+{id:'lexus-lm',name:'Lexus LM 500',make:'Lexus',year:'Tahun kendaraan: 2023+',category:'luxury',categoryLabel:'Mewah',seats:6,bags:'3 medium',price:3500000,image:'',available:true},
 {id:'hiace-premio',name:'Hiace Premio',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'minibus',categoryLabel:'Minivan',seats:11,bags:'10–12 tas/koper kabin',price:1250000,image:'',available:true},
 {id:'hiace-commuter',name:'Hiace Commuter',make:'Toyota',year:'Tahun kendaraan: 2020+',category:'minibus',categoryLabel:'Minibus',seats:14,bags:'Bagasi terbatas sesuai kursi',price:1100000,discountPrice:900000,image:'',available:true},
 {id:'long-elf',name:'Isuzu Long Elf',make:'Isuzu',year:'Tahun kendaraan: 2019+',category:'minibus',categoryLabel:'Minivan',seats:19,bags:'Bagasi luas untuk rombongan',price:1300000,image:'',available:true},
 {id:'bus-25',name:'Bus 25 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:25,bags:'Kompartemen bagasi',price:2000000,image:'',available:true},
 {id:'bus-30',name:'Bus 30 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:30,bags:'Kompartemen bagasi',price:2200000,image:'',available:true},
 {id:'bus-35',name:'Bus 35 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:35,bags:'Kompartemen bagasi',price:2500000,image:'',available:true},
-{id:'bus-40',name:'Bus 40 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:40,bags:'Bagasi bawah bus',price:3000000,image:'',available:false}
+{id:'bus-40',name:'Bus 40 Seat',make:'Bus Pariwisata',year:'Tahun kendaraan: 2017+',category:'bus',categoryLabel:'Bus',seats:40,bags:'Bagasi bawah bus',price:3000000,image:'',available:true}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
