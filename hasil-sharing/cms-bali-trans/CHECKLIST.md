@@ -27,7 +27,8 @@ Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping
 - [x] Backend CI run `51954421014` SUCCESS: PostgreSQL integration tests (termasuk draft tidak dapat dipublikasikan sebelum rate disetujui), Go vet, API build, Docker build.
 - [x] Railway deployment `f51cef86-5e02-4548-9f66-310905889f32` SUCCESS pada commit UI `870a821226fbce011e747befdc89909a468d0c26`.
 - [x] Verifier Railway: asset CMS `/admin/api-admin.js` memuat kedua aksi baru (HTTP 200); `/readyz` 200. Endpoint approval tanpa sesi mengembalikan 401.
-- [~] Source validation run `51954421056`: shared shell/footer, authenticated Admin CMS workspace/persistence, Member invoice/payment, dan Bali Activity responsive sudah PASS; mobile smoke dan pemeriksaan akhir workflow masih berjalan. Owner belum login langsung untuk acceptance visual/perilaku pada HP.
+- [x] Source validation run `51954421056` SUCCESS: shared shell/footer, authenticated Admin CMS workspace/persistence, Member invoice/payment, Bali Activity responsive, mobile smoke, external-link guard, dan pemeriksaan asset/CSS/JS lulus.
+- [!] Login Owner langsung dan acceptance visual/perilaku pada HP masih belum dilakukan; jangan mengklaim sesi Owner live sudah diuji.
 
 ## Status operasional terbaru — 26 Desember 2026
 
