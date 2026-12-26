@@ -46,6 +46,7 @@
     if(rate){price=document.createElement('div');price.className='tc-card-price';const amount=Number(rate.amount),compare=Number(rate.compare_at_amount||0);price.innerHTML=(compare>amount?'<del>'+money(compare)+'</del> ':'')+'<strong>'+money(amount)+'</strong><small> / '+esc(rate.label||'paket')+'</small>';card.querySelector('.tc-card-body')?.appendChild(price)}
    });
    updateCount();
+   document.dispatchEvent(new Event('bali:catalog-updated'));
   })
   .catch(error=>{if(bedugul)bedugul.hidden=false;updateCount();console.warn('Published One Day Tour catalogue is temporarily unavailable.',error)});
 })();
