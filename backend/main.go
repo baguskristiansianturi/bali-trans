@@ -171,6 +171,9 @@ func run() error {
 	mux.Handle("GET /api/v1/admin/customers/{id}", a.requireAdmin(http.HandlerFunc(a.adminCustomer)))
 	mux.Handle("PUT /api/v1/admin/customers/{id}", a.requireAdmin(http.HandlerFunc(a.updateCustomer)))
 	mux.Handle("GET /api/v1/admin/fleet/models", a.requireAdmin(http.HandlerFunc(a.adminFleetModels)))
+	mux.Handle("GET /api/v1/admin/fleet/models/{id}/availability", a.requireAdmin(http.HandlerFunc(a.adminFleetModelAvailability)))
+	mux.Handle("POST /api/v1/admin/fleet/models/{id}/availability-blocks", a.requireAdmin(http.HandlerFunc(a.createFleetModelAvailabilityBlock)))
+	mux.Handle("POST /api/v1/admin/fleet/models/{id}/availability-blocks/{block_id}/cancel", a.requireAdmin(http.HandlerFunc(a.cancelFleetModelAvailabilityBlock)))
 	mux.Handle("GET /api/v1/admin/fleet/categories", a.requireAdmin(http.HandlerFunc(a.adminFleetCategories)))
 	mux.Handle("POST /api/v1/admin/fleet/categories", a.requireAdmin(http.HandlerFunc(a.adminFleetCategories)))
 	mux.Handle("POST /api/v1/admin/fleet/models/{id}/category", a.requireAdmin(http.HandlerFunc(a.assignFleetModelCategory)))
@@ -228,6 +231,7 @@ func run() error {
 	mux.Handle("POST /api/v1/admin/packages/{id}/publish", a.requireAdmin(http.HandlerFunc(a.publishPackage)))
 	mux.Handle("POST /api/v1/admin/packages/{id}/unpublish", a.requireAdmin(http.HandlerFunc(a.unpublishPackage)))
 	mux.Handle("DELETE /api/v1/admin/packages/{id}", a.requireAdmin(http.HandlerFunc(a.deletePackage)))
+	mux.HandleFunc("GET /api/v1/fleet/availability", a.publicFleetModelAvailability)
 	mux.HandleFunc("GET /api/v1/catalog/products", a.publicCatalogProducts)
 	mux.HandleFunc("GET /api/v1/catalog/products/{slug}", a.publicCatalogProduct)
 	mux.HandleFunc("GET /api/v1/packages", a.publicPackages)
@@ -381,7 +385,7 @@ func (a *app) cors(next http.Handler) http.Handler {
 		origin := strings.TrimRight(r.Header.Get("Origin"), "/")
 		// Public package reads contain no session data, so static marketing pages
 		// may consume the published catalogue cross-origin without credentials.
-		if (strings.HasPrefix(r.URL.Path, "/api/v1/packages") || strings.HasPrefix(r.URL.Path, "/api/v1/catalog/products")) && (r.Method == http.MethodGet || r.Method == http.MethodOptions) {
+		if (strings.HasPrefix(r.URL.Path, "/api/v1/packages") || strings.HasPrefix(r.URL.Path, "/api/v1/catalog/products") || r.URL.Path == "/api/v1/fleet/availability") && (r.Method == http.MethodGet || r.Method == http.MethodOptions) {
 			w.Header().Set("Access-Control-Allow-Origin", "*")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
