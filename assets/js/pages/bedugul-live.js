@@ -155,7 +155,7 @@
     banner.style.cssText='position:sticky;top:0;z-index:9999;padding:10px 16px;background:#102d4d;color:#fff;text-align:center;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em';
     document.body.prepend(banner);
     window.addEventListener('message',event=>{
-      if(event.origin!==CMS_ORIGIN||event.data?.type!=='BALI_TRANS_CMS_PREVIEW'||!event.data.product)return;
+      if(event.origin!==CMS_ORIGIN||event.source!==window.opener||event.data?.type!=='BALI_TRANS_CMS_PREVIEW'||!event.data.product)return;
       applyProduct(event.data.product,true);
     });
     if(window.opener)window.opener.postMessage({type:'BALI_TRANS_PREVIEW_READY'},CMS_ORIGIN);
