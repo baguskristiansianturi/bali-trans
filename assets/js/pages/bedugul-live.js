@@ -88,13 +88,16 @@
   }
   function updateItinerary(pkg) {
     const timeline=document.querySelector('.dolphin-timeline');
-    if(!timeline)return;\n    if(!pkg.itinerary.length){timeline.hidden=true;return;}\n    timeline.hidden=false;
+    if(!timeline)return;
+    if(!pkg.itinerary.length){timeline.hidden=true;return;}
+    timeline.hidden=false;
     const note=timeline.querySelector('.dolphin-itinerary-note');
     timeline.querySelectorAll('.dolphin-timeline-item').forEach(node=>node.remove());
     pkg.itinerary.forEach((stop,index)=>{
       const item=element('article','dolphin-timeline-item');
-      item.append(element('span','dolphin-timeline-number',index+1),element('div','dolphin-timeline-time',stop.time||''));
-      const copy=element('div','dolphin-timeline-copy');copy.append(element('h3','',stop.title||'Lokasi perjalanan'));
+      item.append(element('span','dolphin-timeline-number',index+1),element('div','dolphin-timeline-time',stop.time||('Hari '+stop.dayNumber)));
+      const copy=element('div','dolphin-timeline-copy');
+      copy.append(element('h3','',(stop.dayNumber?'Hari '+stop.dayNumber+' · ':'')+(stop.title||'Lokasi perjalanan')));
       if(stop.note)copy.append(element('p','',stop.note));
       item.append(copy);timeline.insertBefore(item,note||null);
     });
@@ -109,7 +112,7 @@
     const content=product.content&&typeof product.content==='object'?product.content:{};
     const pricingOptions=Array.isArray(content.pricing_options)?content.pricing_options:[];
     const itinerary=(product.itinerary_days||[]).flatMap(day=>(day.items||[]).map(stop=>({
-      time:String(stop.start_time||'').slice(0,5),title:stop.title,note:stop.description
+      dayNumber:day.day_number,time:String(stop.start_time||'').slice(0,5),title:stop.title,note:stop.description
     })));
     const prices=(product.rates||[]).map(rate=>{
       const legacy=pricingOptions.find(option=>option.label===rate.label)||{};
