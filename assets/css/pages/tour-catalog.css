@@ -112,4 +112,8 @@ body.bt-tour-catalog-page>.bt-home-site-header{position:relative!important;inset
  .bt-tour-catalog .tc-bottom h2{font-size:18px}
  .bt-tour-catalog .tc-contact{width:100%}
 }
+ .bt-tour-catalog .tc-card-price{display:flex;align-items:baseline;gap:7px;margin-top:12px;color:#183e50}
+.bt-tour-catalog .tc-card-price del{color:#8998a2;font-size:11px;text-decoration:line-through}
+.bt-tour-catalog .tc-card-price strong{font-size:17px;font-weight:700}
+.bt-tour-catalog .tc-card-price small{color:#71838d;font-size:10px}
 @media(prefers-reduced-motion:reduce){.bt-tour-catalog *{scroll-behavior:auto!important;transition:none!important}}
