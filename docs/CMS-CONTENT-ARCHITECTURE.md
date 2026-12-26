@@ -108,3 +108,28 @@ Do not invent or publish commercial prices, availability, or factual destination
 A feature is complete only when it is implemented, tested against PostgreSQL, tested through the CMS, visible correctly on the public website when published, and verified after deployment. A commit, schema table, UI control, or successful health check alone is not proof of end-to-end functionality.
 
 No broad framework migration, mass file move, homepage redesign, or destructive cleanup is authorized by this plan. Preserve approved public layouts and URLs. Work directly on the established main-branch workflow, run the relevant CI and deployment checks, and report exact verified outcomes and any remaining limitations.
+
+
+## 9. Product-owned tour landing-page modules (27 December 2026)
+
+A tour detail page uses one shared renderer and a product-owned content object. The shared renderer is not permission to reuse one tour's copy on every product. Each product stores its own module values in `catalog_products.content` (JSONB); the public catalogue API already returns this object, and the CMS editor must load/save it as part of the same product record.
+
+The Bedugul one-day tour page's editable content scope is:
+- Hero: eyebrow, subtitle, summary, hero facts, hero image, booking CTA label/URL, itinerary CTA label.
+- Benefits: repeatable title/description rows.
+- Introduction: eyebrow, heading, paragraph blocks, image and alt text.
+- Destinations: repeatable name, label, description, image URL and alt text.
+- Itinerary: existing repeatable day/stop model, including start/end time, description, location, add/remove/reorder.
+- Pricing: active rate records and per-rate included/excluded lists, normal/sale/compare-at values, internal cost, unit and currency. Existing rate records remain independent; content options are matched by rate label.
+- Travel information: repeatable title/description rows.
+- Private-tour service block: eyebrow, title and paragraph blocks.
+- FAQ: repeatable question/answer rows.
+- Closing CTA: eyebrow, title, description, button label and URL.
+- Related tours: repeatable label, title, description, URL, image and alt text.
+- SEO metadata remains in the existing SEO object.
+
+The CMS uses newline-separated rows with `|` delimiters for repeatable benefits, destinations, information and related products; paragraphs are separated by a blank line. This is a first operational editor pass, not a final drag-and-drop block builder. Do not remove or silently reuse existing module data when editing a different product.
+
+The renderer must hide or omit a module when a different product has no corresponding content, rather than showing Bedugul's static fallback copy. Bedugul's existing page copy is backfilled by migration `024_bedugul_page_content_modules.sql`; other products are not modified. Preview for one-day tours must use the same Bedugul shared landing template and preview handshake. Multi-day tours retain their own page template.
+
+Acceptance remains open until production CMS Owner can edit each module, save, preview, publish, and see the exact same content on the public page without changing prices unintentionally.
