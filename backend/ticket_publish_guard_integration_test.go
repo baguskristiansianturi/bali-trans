@@ -28,7 +28,7 @@ func TestNewTicketProductCannotPublishBeforeFulfillmentExists(t *testing.T) {
 	if err := db.QueryRow(ctx, "INSERT INTO admin_users(username,password_hash) VALUES($1,'integration-test-only') RETURNING id::text", "ci-ticket-guard-"+suffix).Scan(&actorID); err != nil { t.Fatalf("create test actor: %v", err) }
 	var productID, rateID string
 	defer func() {
-		if productID != "" { _, _ = db.Exec(ctx, "DELETE FROM catalog_products WHERE id=$1", productID) }
+		if productID != "" { _, _ = db.Exec(ctx, "DELETE FROM pricing_rates WHERE product_id=$1", productID); _, _ = db.Exec(ctx, "DELETE FROM catalog_products WHERE id=$1", productID) }
 		_, _ = db.Exec(ctx, "DELETE FROM admin_users WHERE id=$1", actorID)
 	}()
 
