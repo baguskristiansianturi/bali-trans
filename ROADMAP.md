@@ -174,3 +174,15 @@ Direct-to-main delivery only; no PR was opened.
 - Verify the preview handshake on a real mobile browser; CI currently validates syntax and general browser workflows but does not specifically assert the popup handshake.
 - After Bedugul is accepted, reuse the same type-specific workflow for multi-day tours, activity tickets, rentals, and editorial articles. Do not claim these verticals are fully integrated until each has its own end-to-end acceptance test.
 - Do not alter existing live prices without explicit owner approval. Keep all unapproved proposed prices in draft state.
+
+
+## 27 December 2026 — Bedugul full-page CMS vertical slice
+
+- [x] Audit all visible Bedugul sections from hero to related-tour cards.
+- [x] Add per-product content controls for hero, intro, benefits, destinations, itinerary, pricing-section copy, travel information, private-tour block, FAQ, closing CTA and related tours.
+- [x] Connect the product content object to the existing public catalogue API and shared one-day tour renderer.
+- [x] Backfill Bedugul's current public copy via migration 024 without altering existing rate records.
+- [ ] Verify Railway applies migration 024 and the public product API exposes every module.
+- [ ] Pass authenticated Owner edit/save/preview/publish acceptance and verify the live GitHub Pages page.
+- [ ] Ensure other one-day tours do not inherit Bedugul-specific static content when their own module data is absent.
+- [ ] Complete source validation and mobile browser QA before marking the vertical slice accepted.
