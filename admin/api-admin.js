@@ -326,7 +326,7 @@ itineraryBuilder.addEventListener('click',event=>{
  const removeDay=event.target.closest('[data-remove-itinerary-day]');if(removeDay){removeDay.closest('[data-itinerary-day]')?.remove();[...itineraryBuilder.querySelectorAll('[data-itinerary-day]')].forEach((node,index)=>{const label=node.querySelector('.catalog-itinerary-day-head b');if(label)label.textContent='Hari '+(index+1)});if(!itineraryBuilder.querySelector('[data-itinerary-day]'))$('catalogAddItineraryDay').click();syncCatalogItineraryField()}
 });
 itineraryBuilder.addEventListener('input',syncCatalogItineraryField);
-$('catalogType').addEventListener('change',()=>renderCatalogItineraryBuilder(itineraryRaw.value));
+$('catalogType').addEventListener('change',()=>{const group=$('catalogType').value;if(catalogKnownGroups.has(group)){activeCatalogGroup=group;$('catalogGroupTitle').textContent=catalogGroupLabels[group]}renderCatalogItineraryBuilder(itineraryRaw.value)});
 
 $('catalogProductForm').addEventListener('submit',async e=>{
  e.preventDefault();
