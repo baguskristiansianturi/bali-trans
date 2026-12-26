@@ -44,6 +44,7 @@
   }
   function updateDescription(pkg) {
     text(document.querySelector('#bedugul-title'), pkg.name);
+    text(document.querySelector('.dolphin-breadcrumb [aria-current="page"]'),pkg.name);
     text(document.querySelector('.dolphin-hero-content > p:not(.dolphin-hero-subtitle)'), pkg.summary);
     const subtitle=document.querySelector('.dolphin-hero-subtitle');if(subtitle)subtitle.textContent=pkg.durationLabel||'Paket wisata Bali';
     const description = document.querySelector('.dolphin-description-copy');
