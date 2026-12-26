@@ -62,6 +62,28 @@
     const hero=document.querySelector('.dolphin-hero-content');
     const heroEyebrow=hero?.querySelector('.dolphin-eyebrow');
     const heroSubtitle=hero?.querySelector('.dolphin-hero-subtitle');
+    const isBedugul=product.slug==='bedugul-tour-bali';
+    const benefitsSection=document.querySelector('.dolphin-benefits'),placesSection=document.querySelector('.dolphin-places-section');
+    const detailsSection=document.querySelector('.dolphin-details-grid'),relatedSection=document.querySelector('.dolphin-related-section'),closingCTA=document.querySelector('.dolphin-final-cta');
+    const faqSection=document.querySelector('.dolphin-faq-section'),introSection=document.querySelector('.dolphin-description-section');
+    if(!isBedugul){
+      if(benefitsSection)benefitsSection.hidden=!(Array.isArray(content.benefits)&&content.benefits.length);
+      if(placesSection)placesSection.hidden=!(Array.isArray(content.destinations)&&content.destinations.length);
+      if(detailsSection){const panels=detailsSection.querySelectorAll('.dolphin-info-panel');if(panels[0])panels[0].hidden=!(Array.isArray(content.trip_info)&&content.trip_info.length);if(panels[1])panels[1].hidden=!(content.service_title||content.service_paragraphs?.length);detailsSection.hidden=[...panels].every(panel=>panel.hidden)}
+      if(relatedSection)relatedSection.hidden=!(Array.isArray(content.related)&&content.related.length);
+      if(closingCTA)closingCTA.hidden=!content.cta_title;
+      if(heroEyebrow)heroEyebrow.hidden=!content.hero_eyebrow;
+      if(hero?.querySelector('.dolphin-hero-facts'))hero.querySelector('.dolphin-hero-facts').hidden=!(Array.isArray(content.hero_facts)&&content.hero_facts.length);
+      if(introSection)introSection.hidden=!(content.intro_title||content.description||content.intro_paragraphs?.length);
+      if(faqSection)faqSection.hidden=!(Array.isArray(product.faqs)&&product.faqs.length);
+      const booking=hero?.querySelector('.bedugul-booking-cta');
+      if(booking&&!content.hero_booking_url)booking.href='https://wa.me/628218187917?text='+encodeURIComponent('Halo Bali Trans, saya ingin menanyakan '+(product.name||'paket tour')+'.');
+      setText('.dolphin-description-copy .dolphin-eyebrow',content.intro_eyebrow||('MENGENAL '+String(product.name||'PERJALANAN').toUpperCase()));
+      setText('.dolphin-description-copy h2',content.intro_title||('Mengenal '+(product.name||'perjalanan ini')));
+      setText('#bedugul-rencana h2',content.pricing_title||('Harga Paket '+(product.name||'Tour')));
+      setText('.dolphin-faq-section h2',content.faq_title||('Pertanyaan seputar '+(product.name||'tour')));
+    }
+
     if(content.hero_eyebrow&&heroEyebrow)heroEyebrow.textContent=content.hero_eyebrow;
     if(content.hero_subtitle&&heroSubtitle)heroSubtitle.textContent=content.hero_subtitle;
     const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
