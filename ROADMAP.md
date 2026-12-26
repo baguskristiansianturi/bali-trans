@@ -1,5 +1,12 @@
 # Bali Trans — Roadmap
 
+## 27 December 2026 — Dashboard responsive layout and fleet editor
+
+- Persistent mobile bottom navigation now sits outside the home-only dashboard view and remains visible across workspaces.
+- Non-home workspaces use the available desktop width; mobile workspaces receive top breathing room, single-column controls, readable input sizing, larger resizable text areas, and horizontally scrollable data tables.
+- Fleet editor rows route to the associated rental catalog product editor for photo URL, alt text, descriptive content, and rates; date availability is managed in the model calendar and physical unit operational status remains editable.
+- Owner-authenticated production acceptance is still required; this UI change does not claim photo uploads or image storage beyond the existing product image URL field.
+
 Updated: 2026-11-01
 Rule: preserve the approved homepage and existing approved page designs. Avoid broad redesigns while fixing specific functionality.
 
