@@ -899,3 +899,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 
 - [x] Backfill Bedugul's current product content and activate its existing catalogue record as the already-public one-day tour; migration `025_publish_bedugul_catalog_record.sql` preserves all existing active rate rows and sets the existing canonical SEO metadata.
 - [ ] Verify Railway migration 025 and confirm the Bedugul slug is returned by the public API with the full page content.
+
+
+### Deployment and verification — 27 December 2026
+- [x] GitHub Pages frontend deployment succeeded on commit `86e6cf6b9fe7059548ee04820584c4af695a7e42`; includes the complete shared one-day tour renderer and expanded CMS form.
+- [x] Railway production deployment `0e1a7003-eaba-4d62-b26c-da76d0aeb556` SUCCESS on commit `cf90c979f2fd162c90789a033e9b82070a03f8f8`; migrations 024 and 025 applied at startup.
+- [x] Railway verifier `31098568-2119-4fa1-8b49-f0fb1fe5f7e2` VERIFIED: Bedugul public API returns page modules, itinerary, two active published rates, and CMS editor asset controls.
+- [x] Railway browser verifier `8c1c06bc-d345-4418-96ce-11a15b28b449` VERIFIED: `/admin/` login page and username/password controls render.
+- [x] Backend integration workflow `51979739636` SUCCESS on commit `ee00cebaa079dd8aab860b43866967221a5f9e1c` (includes migration 025 and 26-migration ledger expectations).
+- [!] Source validation workflow `51979779310`: JS syntax and route/content checks passed; broader Admin workspace smoke timed out at `#fleetCategorySelect` (script line 213) after the booking flow, so full workspace suite remains red for this unrelated Fleet step.
+- [ ] Owner-authenticated edit/save/preview/publish acceptance on production remains outstanding; no Owner credentials were used or simulated.
