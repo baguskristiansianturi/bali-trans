@@ -24,7 +24,10 @@ Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping
 - [x] OpenAPI diperbarui untuk endpoint approval dan perilaku draft.
 - [~] PostgreSQL integration CI dan production deployment untuk perubahan ini sedang diverifikasi.
 - [x] Workspace CMS kini menampilkan aksi **Setujui harga** untuk rate draft dan **Publikasikan produk** hanya setelah rate berstatus active. Kedua aksi memanggil endpoint backend terpisah; produk tetap draft setelah approval harga.
-- [~] Source validation/browser test dan deploy ulang image CMS yang memuat aksi tersebut sedang berjalan; belum dinyatakan live sampai verifier halaman CMS selesai.
+- [x] Backend CI run `51954421014` SUCCESS: PostgreSQL integration tests (termasuk draft tidak dapat dipublikasikan sebelum rate disetujui), Go vet, API build, Docker build.
+- [x] Railway deployment `f51cef86-5e02-4548-9f66-310905889f32` SUCCESS pada commit UI `870a821226fbce011e747befdc89909a468d0c26`.
+- [x] Verifier Railway: asset CMS `/admin/api-admin.js` memuat kedua aksi baru (HTTP 200); `/readyz` 200. Endpoint approval tanpa sesi mengembalikan 401.
+- [~] Source validation run `51954421056`: shared shell/footer, authenticated Admin CMS workspace/persistence, Member invoice/payment, dan Bali Activity responsive sudah PASS; mobile smoke dan pemeriksaan akhir workflow masih berjalan. Owner belum login langsung untuk acceptance visual/perilaku pada HP.
 
 ## Status operasional terbaru — 26 Desember 2026
 
