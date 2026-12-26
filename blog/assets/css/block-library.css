@@ -1,10 +1,7 @@
 /* Pustaka Blok — stylesheet khusus, tanpa memuat stylesheet homepage blog. */
-html,body.bt-blog-page{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 body.bt-blog-page{position:relative;background:#fff;color:#172b3a}
-body.bt-blog-page .bt-site-header.bt-home-site-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;max-width:100%!important;transform:none!important}
-body.bt-blog-page .bt-site-header .bt-shell,body.bt-blog-page .bt-site-header .bt-header-row{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
 body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
-.bt-block-library{--ink:#20343d;--body:#52636a;--muted:#84918d;--line:#e8edeb;--accent:#648783;max-width:1120px;margin:0 auto;padding:30px 28px 76px;color:var(--body);font-family:Inter,Arial,sans-serif}
+.bt-block-library{--ink:#20343d;--body:#52636a;--muted:#84918d;--line:#e8edeb;--accent:#648783;box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:0;padding:30px 0 76px;color:var(--body);font-family:Inter,Arial,sans-serif}
 .bt-block-library *{box-sizing:border-box}
 .bt-block-library a{color:#547a78;text-decoration:none}
 .bt-block-library .bl-breadcrumb{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 32px;color:#879398;font-size:12px}
@@ -60,7 +57,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 .bt-block-library .bl-end p{max-width:680px;margin:0;color:#64747a;font-size:14px;line-height:1.8}
 .bt-block-library .bl-footer-link{display:flex;justify-content:space-between;gap:14px;margin-top:38px;padding-top:17px;border-top:1px solid var(--line);font-size:12px}
 @media(max-width:680px){
- .bt-block-library{padding:20px 15px 48px}
+ .bt-block-library{padding:20px 0 48px}
  .bt-block-library .bl-breadcrumb{margin-bottom:24px;font-size:11px}
  .bt-block-library .bl-head{margin-bottom:26px}
  .bt-block-library h1{font-size:30px;letter-spacing:-.7px}
@@ -89,7 +86,7 @@ body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
  .bt-block-library .bl-price strong{font-size:16px}
  .bt-block-library .bl-footer-link{font-size:11px}
 }
-@media(max-width:360px){.bt-block-library{padding-inline:13px}.bt-block-library h1{font-size:28px}}
+@media(max-width:360px){.bt-block-library h1{font-size:28px}}
 
 .bt-block-library .bl-faq{max-width:760px}
 .bt-block-library .bl-faq details{padding:13px 0;border-bottom:1px solid var(--line)}
