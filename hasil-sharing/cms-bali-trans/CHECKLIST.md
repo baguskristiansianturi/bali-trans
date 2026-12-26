@@ -23,7 +23,8 @@ Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping
 - [x] Rate yang belum disetujui tetap draft dan tidak dapat dipakai quote/booking; approval dicatat sebagai audit event `approve` pada resource `pricing_rate`.
 - [x] OpenAPI diperbarui untuk endpoint approval dan perilaku draft.
 - [~] PostgreSQL integration CI dan production deployment untuk perubahan ini sedang diverifikasi.
-- [ ] UI CMS perlu menampilkan aksi Setujui Harga secara terpisah dari Publikasikan Produk; jangan menyatukan dua persetujuan ini.
+- [x] Workspace CMS kini menampilkan aksi **Setujui harga** untuk rate draft dan **Publikasikan produk** hanya setelah rate berstatus active. Kedua aksi memanggil endpoint backend terpisah; produk tetap draft setelah approval harga.
+- [~] Source validation/browser test dan deploy ulang image CMS yang memuat aksi tersebut sedang berjalan; belum dinyatakan live sampai verifier halaman CMS selesai.
 
 ## Status operasional terbaru — 26 Desember 2026
 
