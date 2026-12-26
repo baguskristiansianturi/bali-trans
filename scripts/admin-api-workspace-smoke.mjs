@@ -115,7 +115,7 @@ try{
   await page.locator('#catalogCategory').selectOption('category-watersport');
   await page.locator('#catalogName').fill('CI Banana Boat');
   await page.locator('#catalogSlug').fill('ci-banana-boat');
-  await page.locator('#catalogProductForm [name=rate_label]').fill('Harga usulan per orang');
+  await page.locator('#catalogProductForm [name=rate_label]').fill('Per tiket');
   await page.locator('#catalogProductForm [name=summary]').fill('Draft ticket product for CMS smoke test');
   await page.locator('#catalogProductForm [name=description]').fill('CMS description');
   await page.locator('#catalogProductForm [name=image_url]').fill('https://example.test/banana-boat.jpg');
@@ -125,7 +125,7 @@ try{
   await page.locator('#catalogProductForm [name=seo_title]').fill('CI Banana Boat');
   await page.locator('#catalogProductForm [name=seo_description]').fill('CMS product smoke test');
   await page.locator('#catalogProductForm [name=amount]').fill('100000');
-  await page.locator('#catalogProductForm button[type=submit]').click();
+  await page.locator('#catalogSaveDraft').click();
   await page.waitForFunction(()=>document.querySelector('#catalogProductList')?.textContent.includes('CI Banana Boat'));
   const catalogCreate=requests.find(x=>x.path==='/api/v1/admin/catalog/products'&&x.method==='POST');
   const catalogClassify=requests.find(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/classification'&&x.method==='PUT');
@@ -135,7 +135,8 @@ try{
   if(createBody.product_type!=='ticket'||createBody.itinerary_days?.length!==1||createBody.faqs?.length!==1||createBody.content?.image_url!=='https://example.test/banana-boat.jpg')throw new Error('CMS editorial fields were not mapped to the canonical product API');
   if(classifyBody.commercial_group!=='experience_ticket'||!classifyBody.reason)throw new Error('CMS did not explicitly classify the commercial group');
   if(rateBody.amount!=='100000'||rateBody.cost_amount!==undefined)throw new Error('CMS proposed price must remain a draft rate without editor access to internal cost');
-  if(requests.some(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'))throw new Error('Content Editor must not publish a product or activate a proposed price');
+  if(!await page.locator('#catalogPublishSubmit').isDisabled())throw new Error('Ticket publication must stay disabled until sessions, allotment, and vouchers are operational');
+   if(requests.some(x=>x.path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'))throw new Error('Saving a ticket draft must not publish it or activate its proposed price');
   await openView('crm');
   await page.locator('#crmNewCustomer').click();
   if(await page.locator('#crmCustomerForm [name=full_name]').count()!==1)throw new Error('CRM customer form must contain exactly one full_name field');
