@@ -316,10 +316,8 @@ $('catalogProductForm').addEventListener('submit',async e=>{
  }catch(err){$('catalogSaveStatus').textContent=err.message||'Gagal menyimpan produk.';notify(err.message||'Gagal menyimpan produk.')}
  finally{button.disabled=false}
 });
-// Bedugul draft preview opens the actual public detail template and sends unsaved editor data
-// through a strict origin + window handshake. Draft content never enters a public API.
+// Preview uses the same public detail templates; draft data is passed only to the opener window.
 const catalogPreviewOrigin='https://baguskristiansianturi.github.io';
-const catalogPreviewURL=catalogPreviewOrigin+'/bali-trans/bedugul-tour.html?cms-preview=1';
 let catalogPreviewWindow=null,catalogPreviewProduct=null;
 window.addEventListener('message',event=>{
  if(event.origin!==catalogPreviewOrigin||event.source!==catalogPreviewWindow)return;
@@ -328,26 +326,20 @@ window.addEventListener('message',event=>{
  }
 });
 $('catalogPreviewProduct').addEventListener('click',()=>{
- const form=$('catalogProductForm');
- if(!form.reportValidity())return;
- const f=new FormData(form),group=String(f.get('commercial_group')),slug=String(f.get('slug')||'').trim();
- if(group!=='day_tour'||slug!=='bedugul-tour-bali'){
-  notify('Preview template saat ini tersedia untuk paket tur harian Bedugul.');
-  return;
- }
- let itineraryDays,faqs;
- try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'))}
- catch(err){notify(err.message);return}
- const label=String(f.get('rate_label')||'Harga usulan');
- const pricingOptions=[{label,amount:String(f.get('amount')),unit:String(f.get('rate_unit')||'per_person'),included:String(f.get('rate_included')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),excluded:String(f.get('rate_excluded')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}];
- catalogPreviewProduct={
-  name:String(f.get('name')||''),summary:String(f.get('summary')||''),
-  content:{description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||''),pricing_options:pricingOptions},
-  rates:[{label,amount:String(f.get('amount')),compare_at_amount:String(f.get('compare_at_amount')||''),currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_person')}],
-  itinerary_days:itineraryDays,faqs,
-  seo:{meta_title:String(f.get('seo_title')||f.get('name')||''),meta_description:String(f.get('seo_description')||f.get('summary')||'')}
- };
- catalogPreviewWindow=window.open(catalogPreviewURL,'bt-bedugul-cms-preview');
+ const form=$('catalogProductForm');if(!form.reportValidity())return;
+ const f=new FormData(form),group=String(f.get('commercial_group')),slug=String(f.get('slug')||'').trim(),name=String(f.get('name')||'').trim();
+ const normalPrice=Number(f.get('amount')),discountText=String(f.get('compare_at_amount')||'').trim(),discountPrice=discountText?Number(discountText):0;
+ if(!Number.isFinite(normalPrice)||normalPrice<=0||(discountText&&(!Number.isFinite(discountPrice)||discountPrice<=0||discountPrice>=normalPrice))){notify('Periksa harga normal dan harga diskon sebelum preview.');return}
+ const salePrice=discountText?discountPrice:normalPrice,compareAt=discountText?String(normalPrice):'';
+ let itineraryDays,faqs;try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'))}catch(err){notify(err.message);return}
+ const vehicleCode=slug.replace(/^sewa-mobil-/,'').replace(/-bali$/,'');
+ const content={...editingCatalogContent,description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||''),vehicle_code:vehicleCode,pricing_options:[{label:String(f.get('rate_label')||'Per hari'),amount:String(salePrice),compare_at_amount:compareAt,unit:String(f.get('rate_unit')||'per_day'),included:String(f.get('rate_included')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),excluded:String(f.get('rate_excluded')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}]};
+ catalogPreviewProduct={product_type:group.startsWith('rental_')?'car_rental':group==='day_tour'?'one_day_tour':group==='multi_day_tour'?'multi_day_tour':'ticket',commercial_group:group,slug,name,summary:String(f.get('summary')||''),content,rates:[{label:String(f.get('rate_label')||'Per hari'),amount:String(salePrice),compare_at_amount:compareAt,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_day')}],itinerary_days:itineraryDays,faqs,seo:{meta_title:String(f.get('seo_title')||name),meta_description:String(f.get('seo_description')||f.get('summary')||'')}};
+ let previewURL='';
+ if(group==='rental_with_driver'||group==='rental_self_drive')previewURL=catalogPreviewOrigin+'/bali-trans/detail-mobil-bali.html?vehicle='+encodeURIComponent(vehicleCode)+'&cms-preview=1';
+ else if(group==='day_tour'||group==='multi_day_tour')previewURL=catalogPreviewOrigin+'/bali-trans/paket-tour-detail.html?slug='+encodeURIComponent(slug)+'&cms-preview=1';
+ else {notify('Preview template untuk tiket aktivitas belum diaktifkan.');return}
+ catalogPreviewWindow=window.open(previewURL,'bt-catalog-preview');
  if(!catalogPreviewWindow)notify('Browser memblokir jendela preview. Izinkan pop-up untuk membuka pratinjau.');
 });
 // Real account settings: password is changed against the authenticated database account.
