@@ -82,6 +82,11 @@
       if(booking&&!content.hero_booking_url)booking.href='https://wa.me/628218187917?text='+encodeURIComponent('Halo Bali Trans, saya ingin menanyakan '+(product.name||'paket tour')+'.');
       setText('.dolphin-description-copy .dolphin-eyebrow',content.intro_eyebrow||('MENGENAL '+String(product.name||'PERJALANAN').toUpperCase()));
       setText('.dolphin-description-copy h2',content.intro_title||('Mengenal '+(product.name||'perjalanan ini')));
+      setText('.dolphin-places-section .dolphin-section-heading h2',content.destinations_title||('Destinasi '+(product.name||'perjalanan ini')));
+      setText('.dolphin-itinerary-section .dolphin-section-heading h2',content.itinerary_title||('Itinerary '+(product.name||'perjalanan ini')));
+      setText('.dolphin-details-grid .dolphin-info-panel:first-child h2',content.trip_info_title||'Informasi perjalanan');
+      setText('.dolphin-related-section .dolphin-section-heading h2',content.related_title||'Pilihan perjalanan lainnya');
+
       setText('#bedugul-rencana h2',content.pricing_title||('Harga Paket '+(product.name||'Tour')));
       setText('.dolphin-faq-section h2',content.faq_title||('Pertanyaan seputar '+(product.name||'tour')));
     }
