@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const fleet=[
 {id:'calya',name:'Toyota Calya',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:650000,discountPrice:625000,image:'./assets/images/toyota-calya.webp',available:true},
 {id:'avanza',name:'Toyota Avanza',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:700000,discountPrice:650000,image:'',available:true},
-{id:'ertiga',name:'Suzuki Ertiga',make:'Suzuki',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:700000,image:'',available:false},
+{id:'ertiga',name:'Suzuki Ertiga',make:'Suzuki',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:700000,image:'',available:true},
 {id:'rush',name:'Toyota Rush',make:'Toyota',year:'Tahun kendaraan: 2022+',category:'regular',categoryLabel:'Reguler',seats:6,bags:'3 medium',price:750000,image:'',available:true},
 {id:'xpander',name:'Mitsubishi Xpander',make:'Mitsubishi',year:'Tahun kendaraan: 2022+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:800000,image:'',available:true},
 {id:'reborn',name:'Innova Reborn',make:'Toyota',year:'Tahun kendaraan: 2021+',category:'premium',categoryLabel:'Premium',seats:7,bags:'3 medium',price:950000,discountPrice:825000,image:'',available:true},
@@ -26,7 +26,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
 const luggageLabel=s=>{const m=String(s).match(/^(\d+)(?:–(\d+))?/);return m?(m[2]?m[1]+'–'+m[2]:m[1])+(String(s).includes('medium')?' Medium Bags':' Bags'):/terbatas/i.test(s)?'Limited luggage':'Luggage space';};
 const list=$('vehicleList'),tabs=$('categoryTabs');
-let activeCategory='all',hasSearched=false,filtered=fleet.slice();
+let activeCategory='all',hasSearched=false,availabilityKnown=false,filtered=fleet.slice();
 function render(){
 const rows=filtered.filter(v=>activeCategory==='all'||v.category===activeCategory);
 $('fleetCount').textContent=rows.length+' pilihan kendaraan';
@@ -34,7 +34,7 @@ if(!rows.length){list.innerHTML='<div class="bt-vehicle-empty"><i class="fa-soli
 const categoryOrder=['regular','premium','luxury','minibus','bus'];
 const categoryNames={regular:'Reguler',premium:'Premium',luxury:'Luxury',minibus:'Minivan',bus:'Bus'};
 const badgeConfig=window.BT_FLEET_BADGE_CONFIG||{labels:{},vehicleLabels:{}};
-const vehicleDisplayName=v=>v.name.toLowerCase().includes(v.make.toLowerCase())?v.name:(v.make==='Bus Pariwisata'?v.name:v.make+' '+v.name);const cardMarkup=v=>{const discountedPrice=Number(v.discountPrice);const hasDiscount=Number.isFinite(discountedPrice)&&discountedPrice>0&&discountedPrice<v.price;const discountPercent=hasDiscount?Math.round((v.price-discountedPrice)/v.price*100):0;const currentPrice=hasDiscount?discountedPrice:v.price;const currentPriceMarkup='<strong><span class="bt-price-currency">Rp</span> <span class="bt-price-amount">'+new Intl.NumberFormat('id-ID').format(currentPrice)+'</span> <em>/ hari</em></strong>';const priceMarkup=hasDiscount?'<del>'+formatPrice(v.price)+'</del>'+currentPriceMarkup:'<small>Mulai dari</small>'+currentPriceMarkup;const labels=(badgeConfig.vehicleLabels[v.id]||[]).map(key=>({key,label:badgeConfig.labels[key]})).filter(item=>item.label&&item.label.text).map(item=>'<span class="bt-vehicle-ribbon bt-vehicle-ribbon--'+esc(item.key)+'">'+esc(item.label.text)+'</span>').join('');const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);return '<article class="bt-vehicle-card" data-detail-url="'+detailUrl+'" tabindex="0" role="link" aria-label="Buka detail '+esc(v.name)+'"><div class="bt-vehicle-photo bt-vehicle-photo-pending'+(v.id==='calya'?' bt-vehicle-photo--calya':'')+'">'+(hasDiscount?'<span class="bt-vehicle-discount">-'+discountPercent+'%</span>':'')+'<img class="bt-vehicle-seo-image"'+(v.image?' src="'+esc(v.image)+'"':'')+' alt="'+esc(vehicleDisplayName(v)+' untuk layanan sewa mobil di Bali')+'" width="640" height="360" loading="lazy" decoding="async"><div class="bt-vehicle-image-placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span><strong>'+esc('Sewa '+vehicleDisplayName(v)+' di Bali')+'</strong></span></div></div><div class="bt-vehicle-copy'+(labels?' has-ribbon':'')+'">'+labels+'<div class="bt-vehicle-top"><div><h3 class="bt-vehicle-name">'+esc(v.name)+'</h3><span class="bt-vehicle-make">'+esc(v.year||'')+'</span></div>'+(hasSearched?'<span class="bt-vehicle-status '+(v.available?'':'is-unavailable')+'">'+(v.available?'Tersedia':'Tidak tersedia')+'</span>':'')+'</div><div class="bt-vehicle-specs"><span class="bt-vehicle-spec"><i class="fa-solid fa-users"></i>'+v.seats+' Seats</span><span class="bt-vehicle-spec"><i class="fa-solid fa-suitcase"></i>'+luggageLabel(v.bags)+'</span></div><div class="bt-vehicle-bottom"><div class="bt-vehicle-price">'+priceMarkup+'</div><div class="bt-vehicle-action">'+labels+'<a class="bt-vehicle-detail" href="'+(v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id))+'" aria-label="Lihat detail '+esc(v.name)+'">Lihat Detail</a></div></div></div></article>';}
+const vehicleDisplayName=v=>v.name.toLowerCase().includes(v.make.toLowerCase())?v.name:(v.make==='Bus Pariwisata'?v.name:v.make+' '+v.name);const cardMarkup=v=>{const discountedPrice=Number(v.discountPrice);const hasDiscount=Number.isFinite(discountedPrice)&&discountedPrice>0&&discountedPrice<v.price;const discountPercent=hasDiscount?Math.round((v.price-discountedPrice)/v.price*100):0;const currentPrice=hasDiscount?discountedPrice:v.price;const currentPriceMarkup='<strong><span class="bt-price-currency">Rp</span> <span class="bt-price-amount">'+new Intl.NumberFormat('id-ID').format(currentPrice)+'</span> <em>/ hari</em></strong>';const priceMarkup=hasDiscount?'<del>'+formatPrice(v.price)+'</del>'+currentPriceMarkup:'<small>Mulai dari</small>'+currentPriceMarkup;const labels=(badgeConfig.vehicleLabels[v.id]||[]).map(key=>({key,label:badgeConfig.labels[key]})).filter(item=>item.label&&item.label.text).map(item=>'<span class="bt-vehicle-ribbon bt-vehicle-ribbon--'+esc(item.key)+'">'+esc(item.label.text)+'</span>').join('');const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);return '<article class="bt-vehicle-card" data-detail-url="'+detailUrl+'" tabindex="0" role="link" aria-label="Buka detail '+esc(v.name)+'"><div class="bt-vehicle-photo bt-vehicle-photo-pending'+(v.id==='calya'?' bt-vehicle-photo--calya':'')+'">'+(hasDiscount?'<span class="bt-vehicle-discount">-'+discountPercent+'%</span>':'')+'<img class="bt-vehicle-seo-image"'+(v.image?' src="'+esc(v.image)+'"':'')+' alt="'+esc(vehicleDisplayName(v)+' untuk layanan sewa mobil di Bali')+'" width="640" height="360" loading="lazy" decoding="async"><div class="bt-vehicle-image-placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span><strong>'+esc('Sewa '+vehicleDisplayName(v)+' di Bali')+'</strong></span></div></div><div class="bt-vehicle-copy'+(labels?' has-ribbon':'')+'">'+labels+'<div class="bt-vehicle-top"><div><h3 class="bt-vehicle-name">'+esc(v.name)+'</h3><span class="bt-vehicle-make">'+esc(v.year||'')+'</span></div>'+(hasSearched?'<span class="bt-vehicle-status '+(v.available?'':'is-unavailable')+'">'+(availabilityKnown?(v.available?'Tersedia':'Tidak tersedia'):'Perlu konfirmasi')+'</span>':'')+'</div><div class="bt-vehicle-specs"><span class="bt-vehicle-spec"><i class="fa-solid fa-users"></i>'+v.seats+' Seats</span><span class="bt-vehicle-spec"><i class="fa-solid fa-suitcase"></i>'+luggageLabel(v.bags)+'</span></div><div class="bt-vehicle-bottom"><div class="bt-vehicle-price">'+priceMarkup+'</div><div class="bt-vehicle-action">'+labels+'<a class="bt-vehicle-detail" href="'+(v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id))+'" aria-label="Lihat detail '+esc(v.name)+'">Lihat Detail</a></div></div></div></article>';}
 const groups=activeCategory==='all'?categoryOrder:categoryOrder.filter(key=>key===activeCategory);
 list.innerHTML=groups.map(key=>{const groupRows=rows.filter(v=>v.category===key);if(!groupRows.length)return '';return '<section class="bt-fleet-category-group" aria-label="Kategori '+categoryNames[key]+'"><div class="bt-fleet-category-heading"><span>'+categoryNames[key]+'</span><i></i></div><div class="bt-vehicle-category-list">'+groupRows.map(cardMarkup).join('')+'</div></section>';}).join('')+'<div class="bt-fleet-list-end" aria-hidden="true"></div>';
 }
@@ -46,13 +46,30 @@ const pickup=$('pickupDate'),ret=$('returnDate'),todayDate=()=>{const d=new Date
 const today=todayDate();
 [pickup,ret].forEach(input=>{input.min=today;input.addEventListener('blur',()=>{if(!input.value)input.type='text';});});
 pickup.addEventListener('change',()=>{ret.min=pickup.value||today;if(ret.value&&ret.value<=pickup.value){ret.value='';ret.type='text';}});
-$('rentalSearchForm').addEventListener('submit',e=>{e.preventDefault();if(!pickup.value||!ret.value){alert('Silakan pilih tanggal penggunaan dan tanggal selesai.');return;}if(ret.value<=pickup.value){alert('Tanggal selesai harus setelah tanggal penggunaan.');return;}
-const guests=Number($('guestCount').value);hasSearched=true;
-filtered=fleet.filter(v=>v.seats>=guests&&v.available);
-$('fleetHeading').textContent='Rekomendasi Mobil untuk Perjalanan Anda';
-$('fleetDescription').textContent='Pilihan mobil yang sesuai untuk '+guests+' penumpang.';
-$('resultsNote').textContent='Menampilkan '+filtered.length+' pilihan kendaraan yang sesuai dengan tanggal dan jumlah penumpang Anda.';
-activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
+const API_ORIGIN='https://bali-trans-api-production.up.railway.app/api/v1';
+async function syncCanonicalRates(){
+ try{const response=await fetch(API_ORIGIN+'/catalog/products?commercial_group=rental_with_driver&limit=100',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('catalog API '+response.status);const data=await response.json();
+  (data.items||[]).forEach(product=>{let content={};try{content=typeof product.content==='string'?JSON.parse(product.content):(product.content||{})}catch{}const v=fleet.find(item=>item.id===content.vehicle_code);if(!v)return;const rate=(product.rates||[]).find(x=>x.rate_unit==='per_day')||(product.rates||[])[0];if(rate){const amount=Number(rate.amount),compare=Number(rate.compare_at_amount||0);if(Number.isFinite(amount)&&amount>0){v.price=compare>amount?compare:amount;if(compare>amount)v.discountPrice=amount;else delete v.discountPrice;}}if(product.summary)v.summary=product.summary;});
+  render();
+ }catch(error){console.warn('Bali Trans canonical vehicle prices could not be refreshed.',error)}
+}
+async function loadAvailability(startDate,endDate,passengers){
+ const q=new URLSearchParams({start_date:startDate,end_date:endDate}),response=await fetch(API_ORIGIN+'/fleet/availability?'+q.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
+ if(!response.ok)throw new Error('Ketersediaan armada gagal dimuat ('+response.status+').');
+ const data=await response.json(),map=new Map((data.items||[]).map(x=>[x.vehicle_code,!!x.available]));
+ fleet.forEach(v=>{v.availabilityKnown=true;v.available=map.get(v.id)===true;});
+ availabilityKnown=true;
+ filtered=fleet.filter(v=>v.seats>=passengers&&v.available);
+}
+$('rentalSearchForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!pickup.value||!ret.value){alert('Silakan pilih tanggal penggunaan dan tanggal selesai.');return;}if(ret.value<=pickup.value){alert('Tanggal selesai harus setelah tanggal penggunaan.');return;}
+ const guests=Number($('guestCount').value);hasSearched=true;availabilityKnown=false;
+ $('fleetHeading').textContent='Rekomendasi Mobil untuk Perjalanan Anda';
+ $('fleetDescription').textContent='Pilihan mobil untuk '+guests+' penumpang pada tanggal '+pickup.value+' hingga '+ret.value+'.';
+ $('resultsNote').textContent='Memeriksa kalender ketersediaan mobil…';filtered=fleet.filter(v=>v.seats>=guests);render();
+ try{await loadAvailability(pickup.value,ret.value,guests);$('resultsNote').textContent='Menampilkan '+filtered.length+' mobil yang tersedia untuk tanggal pilihan Anda.';}
+ catch(error){availabilityKnown=false;$('resultsNote').textContent='Status tanggal belum dapat dipastikan. '+error.message+' Tim Bali Trans perlu mengonfirmasi ketersediaan.';filtered=fleet.filter(v=>v.seats>=guests);}
+ activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
 });
-render();
+render();syncCanonicalRates();
 })();
