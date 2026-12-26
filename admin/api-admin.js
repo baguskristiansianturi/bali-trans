@@ -219,11 +219,12 @@ const editCatalogProduct=async id=>{
   form.querySelector('[name=image_url]').value=body.image_url||'';
   form.querySelector('[name=image_alt]').value=body.image_alt||'';
   const days=detail.itinerary_days||[];
-  form.querySelector('[name=itinerary]').value=days.map(day=>group==='multi_day_tour'?'Hari '+day.day_number+' | '+(day.title||'')+' | '+(day.description||'')+' | '+(day.items||[]).map(x=>x.location_name||x.title).filter(Boolean).join('; '):(day.items||[]).map(x=>[String(x.start_time||'').slice(0,5),x.title||'',x.description||'',x.location_name||x.title||''].join(' | ')).filter(x=>x.trim().replaceAll('|','')).join('\n')).join('\n');renderCatalogItineraryBuilder(form.querySelector('[name=itinerary]').value);
+  form.querySelector('[name=itinerary]').value=JSON.stringify(days.map((day,index)=>({day_number:index+1,title:day.title||('Hari '+(index+1)),description:day.description||'',items:(day.items||[]).map(x=>({start_time:String(x.start_time||'').slice(0,5),title:x.title||'',description:x.description||'',location_name:x.location_name||x.title||''}))})));renderCatalogItineraryBuilder(form.querySelector('[name=itinerary]').value);
   form.querySelector('[name=faqs]').value=(detail.faqs||[]).map(x=>x.question+' | '+x.answer).join('\n');
   const seo=detail.seo||{};form.querySelector('[name=seo_title]').value=seo.meta_title||'';form.querySelector('[name=seo_description]').value=seo.meta_description||'';
-  form.querySelector('[name=amount]').value=rate?.compare_at_amount||rate?.amount||'';
-  form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount?rate.amount:'';
+  form.querySelector('[name=amount]').value=rate?.amount||'';
+  form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount||'';
+  form.querySelector('[name=cost_amount]').value=rate?.cost_amount||'';
   form.querySelector('[name=rate_unit]').value=rate?.rate_unit||(['rental_with_driver','rental_self_drive'].includes(group)?'per_day':'per_person');
   form.querySelector('[name=currency]').value=rate?.currency||'IDR';
   editingCatalogProductStatus=p.status;
@@ -331,9 +332,10 @@ $('catalogProductForm').addEventListener('submit',async e=>{
  if(group==='experience_ticket'&&!category){notify('Pilih kategori untuk tiket aktivitas atau pengalaman.');return}
  const fleetModel=['rental_with_driver','rental_self_drive'].includes(group)?String(f.get('fleet_vehicle_model_id')||''):'';
  if(['rental_with_driver','rental_self_drive'].includes(group)&&!fleetModel){notify('Pilih salah satu model mobil yang sudah tersedia di katalog tetap.');return}
- if(!Number.isFinite(normalPrice)||normalPrice<=0){notify('Harga normal harus berupa nominal positif.');return}
- if(discountText&&(!Number.isFinite(discountPrice)||discountPrice<=0||discountPrice>=normalPrice)){notify('Harga diskon harus lebih rendah daripada harga normal.');return}
- const salePrice=discountText?discountPrice:normalPrice,compareAt=discountText?String(normalPrice):'';
+ if(!Number.isFinite(salePrice)||salePrice<=0){notify('Harga awal / harga jual harus berupa nominal positif.');return}
+ if(compareText&&(!Number.isFinite(comparePrice)||comparePrice<=salePrice)){notify('Harga coret harus lebih tinggi daripada harga awal / harga jual.');return}
+ if(costText&&(!Number.isFinite(costPrice)||costPrice<0)){notify('Harga modal tidak valid.');return}
+ const compareAt=compareText?String(comparePrice):'';
  let itineraryDays,faqs;try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'))}catch(err){notify(err.message);return}
  if(faqs.some(x=>!x.question||!x.answer)){notify('Setiap FAQ harus berisi pertanyaan dan jawaban yang dipisahkan tanda |.');return}
  button.disabled=true;
@@ -383,8 +385,8 @@ $('catalogPreviewProduct').addEventListener('click',()=>{
  syncCatalogItineraryField();
  const f=new FormData(form),group=String(f.get('commercial_group')),slug=String(f.get('slug')||'').trim(),name=String(f.get('name')||'').trim();
  const salePrice=Number(f.get('amount')),compareText=String(f.get('compare_at_amount')||'').trim(),comparePrice=compareText?Number(compareText):0,costText=String(f.get('cost_amount')||'').trim(),costPrice=costText?Number(costText):0;
- if(!Number.isFinite(normalPrice)||normalPrice<=0||(discountText&&(!Number.isFinite(discountPrice)||discountPrice<=0||discountPrice>=normalPrice))){notify('Periksa harga normal dan harga diskon sebelum preview.');return}
- const salePrice=discountText?discountPrice:normalPrice,compareAt=discountText?String(normalPrice):'';
+ if(!Number.isFinite(salePrice)||salePrice<=0||(compareText&&(!Number.isFinite(comparePrice)||comparePrice<=salePrice))){notify('Periksa harga awal dan harga coret sebelum preview.');return}
+ const compareAt=compareText?String(comparePrice):'';
  let itineraryDays,faqs;try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'))}catch(err){notify(err.message);return}
  const vehicleCode=slug.replace(/^sewa-mobil-/,'').replace(/-bali$/,'');
  const content={...editingCatalogContent,description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||''),vehicle_code:vehicleCode,catalog_group:String(f.get('tour_catalog_group')||editingCatalogContent.catalog_group||'normal'),region_slug:String(f.get('region_slug')||editingCatalogContent.region_slug||'central'),region_label:({north:'Bali Utara',central:'Bali Tengah',south:'Bali Selatan',east:'Bali Timur',island:'Pulau sekitar Bali'})[String(f.get('region_slug')||editingCatalogContent.region_slug||'central')],location_label:String(f.get('location_label')||''),duration_label:String(f.get('duration_label')||''),duration_days:Number(f.get('duration_days')||0),duration_nights:Number(f.get('duration_nights')||0),pricing_options:[{label:String(f.get('rate_label')||'Per hari'),amount:String(salePrice),compare_at_amount:compareAt,unit:String(f.get('rate_unit')||'per_day'),included:String(f.get('rate_included')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),excluded:String(f.get('rate_excluded')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}]};
