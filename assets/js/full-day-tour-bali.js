@@ -1,5 +1,5 @@
 (function(){
- const cards=[...document.querySelectorAll('.tc-card')];
+ const cards=()=>[...document.querySelectorAll('.tc-card')];
  const groups=[...document.querySelectorAll('.tc-trip-group')];
  const count=document.getElementById('tc-result-count');
  const search=document.getElementById('tc-tour-search');
@@ -8,7 +8,7 @@
  let region='all',query='';
  function applyFilters(){
   let visible=0;
-  cards.forEach(card=>{
+  cards().forEach(card=>{
    const show=(region==='all'||card.dataset.region===region)&&
     (!query||card.textContent.toLocaleLowerCase('id').includes(query));
    card.hidden=!show;
@@ -17,6 +17,7 @@
   groups.forEach(group=>{group.hidden=!group.querySelector('.tc-card:not([hidden])');});
   count.textContent=visible+' pilihan';
  }
+ document.addEventListener('bali:catalog-updated',applyFilters);
  regionSelect.addEventListener('change',()=>{
   region=regionSelect.value;applyFilters();
  });
