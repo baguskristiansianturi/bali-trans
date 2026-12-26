@@ -22,14 +22,14 @@ func TestPassengerFirstFleetAvailabilitySearch(t *testing.T) {
 	suffix:=time.Now().UTC().Format("20060102150405000000000")
 	var categoryID,modelID,unitID,blockID string
 	if err=db.QueryRow(ctx,"INSERT INTO fleet_vehicle_categories(name,slug) VALUES($1,$2) RETURNING id::text","CI Search "+suffix,"ci-search-"+suffix).Scan(&categoryID);err!=nil{t.Fatal(err)}
-	if err=db.QueryRow(ctx,"INSERT INTO fleet_vehicle_models(make,model,passenger_capacity,status,category_id) VALUES('Toyota',$1,6,'active',$2) RETURNING id::text","CI Passenger Search "+suffix,categoryID).Scan(&modelID);err!=nil{t.Fatal(err)}
+	if err=db.QueryRow(ctx,"INSERT INTO fleet_vehicle_models(make,model,passenger_capacity,status,category_id) VALUES('Toyota',$1,99,'active',$2) RETURNING id::text","CI Passenger Search "+suffix,categoryID).Scan(&modelID);err!=nil{t.Fatal(err)}
 	if err=db.QueryRow(ctx,"INSERT INTO fleet_units(vehicle_model_id,unit_code,ownership_type,operational_status) VALUES($1,$2,'owned','active') RETURNING id::text",modelID,"CI-SEARCH-"+suffix).Scan(&unitID);err!=nil{t.Fatal(err)}
 	defer func(){if blockID!=""{_,_=db.Exec(ctx,"DELETE FROM fleet_unit_blocks WHERE id=$1",blockID)};if unitID!=""{_,_=db.Exec(ctx,"DELETE FROM fleet_units WHERE id=$1",unitID)};if modelID!=""{_,_=db.Exec(ctx,"DELETE FROM fleet_vehicle_models WHERE id=$1",modelID)};if categoryID!=""{_,_=db.Exec(ctx,"DELETE FROM fleet_vehicle_categories WHERE id=$1",categoryID)}}()
 
 	a:=&app{db:db}
 	start:=time.Now().UTC().Add(96*time.Hour).Truncate(time.Minute)
 	search:=func(want string){
-		q:=url.Values{"passenger_count":[]string{"6"},"starts_at":[]string{start.Format(time.RFC3339)},"duration_hours":[]string{"8"}}
+		q:=url.Values{"passenger_count":[]string{"99"},"starts_at":[]string{start.Format(time.RFC3339)},"duration_hours":[]string{"8"}}
 		req:=httptest.NewRequest(http.MethodGet,"/api/v1/admin/fleet/availability-search?"+q.Encode(),nil).WithContext(ctx)
 		rec:=httptest.NewRecorder();a.adminFleetAvailabilitySearch(rec,req)
 		if rec.Code!=http.StatusOK{t.Fatalf("search status=%d body=%s",rec.Code,rec.Body.String())}
