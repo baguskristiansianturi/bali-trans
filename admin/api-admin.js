@@ -180,7 +180,7 @@ let editingCatalogProductId='',editingCatalogRateId='';
 const renderCatalogProductList=()=>{
  const q=($('catalogListSearch')?.value||'').trim().toLowerCase();
  const rows=catalogProductRows.filter(x=>catalogGroupOf(x)===activeCatalogGroup&&(!q||(x.name+' '+x.slug).toLowerCase().includes(q)));
- $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(x=>{const rate=x._rate,cur=rate?.currency||'IDR',act=catalogGroupOf(x)==='unclassified'?'<button class="mini-button" type="button" data-classify-catalog-product="'+escapeHTML(x.id)+'">Klasifikasikan →</button>':x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Buka draft →</button>':'<small>Konten terkunci setelah publikasi</small>',rateAction=x.status!=='draft'?'':rate?.status==='draft'?'<button class="mini-button" type="button" data-approve-catalog-rate="'+escapeHTML(x.id)+'" data-rate-id="'+escapeHTML(rate.id)+'">Setujui harga</button>':rate?.status==='active'?'<button class="mini-button" type="button" data-publish-catalog-product="'+escapeHTML(x.id)+'">Publikasikan produk</button>':'';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+(rate?formatCatalogMoney(rate.amount,cur)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='active'?'Disetujui':'Menunggu persetujuan')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+act+rateAction+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">'+(activeCatalogGroup==='unclassified'?'Tidak ada produk yang menunggu klasifikasi.':'Belum ada produk di kelompok ini. Tambahkan produk untuk membuat draft pertama.')+'</div>';
+ $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(x=>{const rate=x._rate,cur=rate?.currency||'IDR',act=catalogGroupOf(x)==='unclassified'?'<button class="mini-button" type="button" data-classify-catalog-product="'+escapeHTML(x.id)+'">Klasifikasikan →</button>':x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Buka draft →</button>':'<button class="mini-button" type="button" data-unpublish-catalog-product="'+escapeHTML(x.id)+'">Tarik publikasi</button>',rateAction=x.status!=='draft'?'':rate?.status==='draft'?'<button class="mini-button" type="button" data-approve-catalog-rate="'+escapeHTML(x.id)+'" data-rate-id="'+escapeHTML(rate.id)+'">Setujui harga</button>':rate?.status==='active'?'<button class="mini-button" type="button" data-publish-catalog-product="'+escapeHTML(x.id)+'">Publikasikan produk</button>':'';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+(rate?formatCatalogMoney(rate.amount,cur)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='active'?'Disetujui':'Menunggu persetujuan')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+act+rateAction+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">'+(activeCatalogGroup==='unclassified'?'Tidak ada produk yang menunggu klasifikasi.':'Belum ada produk di kelompok ini. Tambahkan produk untuk membuat draft pertama.')+'</div>';
 };
 const loadCatalogProducts=async()=>{
  const d=await api('/admin/catalog/products?limit=100'),rows=d.items||[];
@@ -229,6 +229,18 @@ document.addEventListener('click',async event=>{
   try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates/'+encodeURIComponent(rateId)+'/approve',{method:'POST'});await loadCatalogProducts();notify('Harga disetujui Admin. Produk masih draft dan belum tampil ke publik.')}
   catch(err){notify(err.message||'Persetujuan harga gagal.')}
   finally{approve.disabled=false}
+  return;
+ }
+ const unpublish=event.target.closest('[data-unpublish-catalog-product]');
+ if(unpublish){
+  const productId=unpublish.dataset.unpublishCatalogProduct;
+  unpublish.disabled=true;
+  try{
+   await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/unpublish',{method:'POST'});
+   await loadCatalogProducts();
+   notify('Produk ditarik dari website dan kembali menjadi draft.');
+  }catch(err){notify(err.message||'Penarikan publikasi gagal.')}
+  finally{unpublish.disabled=false}
   return;
  }
  const publish=event.target.closest('[data-publish-catalog-product]');
