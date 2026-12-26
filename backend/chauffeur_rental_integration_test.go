@@ -50,6 +50,13 @@ func TestChauffeurRentalTermsRequireCorrectCommercialGroupAndPersist(t *testing.
 	a.classifyCatalogProduct(classifyRec, classify)
 	if classifyRec.Code != http.StatusOK { t.Fatalf("classification failed: status=%d body=%s", classifyRec.Code, classifyRec.Body.String()) }
 
+	approveRate := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/catalog/products/"+productID+"/rates/"+rateID+"/approve", nil))
+	approveRate.SetPathValue("id", productID)
+	approveRate.SetPathValue("rate_id", rateID)
+	approveRateRec := httptest.NewRecorder()
+	a.approveCatalogRate(approveRateRec, approveRate)
+	if approveRateRec.Code != http.StatusOK { t.Fatalf("approve draft rate: status=%d body=%s", approveRateRec.Code, approveRateRec.Body.String()) }
+
 	publishWithoutTerms := withActor(httptest.NewRequest(http.MethodPost, "/api/v1/admin/catalog/products/"+productID+"/publish", nil))
 	publishWithoutTerms.SetPathValue("id", productID)
 	publishWithoutTermsRec := httptest.NewRecorder()
