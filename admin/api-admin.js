@@ -274,7 +274,7 @@ const itineraryBuilder=$('catalogItineraryBuilder'),itineraryRaw=$('catalogItine
 const itineraryEscape=escapeHTML;
 function renderCatalogItineraryBuilder(raw=''){
  const group=$('catalogType').value,multi=group==='multi_day_tour',isTour=group==='day_tour'||multi;
- const wrapper=itineraryBuilder.closest('.catalog-itinerary-editor');wrapper?.classList.toggle('hidden',!isTour);itineraryRaw.hidden=isTour;
+ const wrapper=itineraryBuilder.closest('.catalog-itinerary-editor');wrapper?.classList.remove('hidden');itineraryBuilder.hidden=!isTour;itineraryRaw.hidden=isTour;
  if(!isTour){itineraryBuilder.replaceChildren();return}
  let days=[];
  try{days=parseCatalogItinerary(raw,group)}catch{}
