@@ -288,7 +288,15 @@ function renderCatalogItineraryBuilder(raw=''){
  $('catalogItineraryHelp').textContent='Isi jam dan destinasi. Tambahkan atau hapus kunjungan di dalam setiap hari.';
  $('catalogAddItineraryDay').hidden=!multi;
  itineraryBuilder.innerHTML=days.map((day,index)=>'<section class="catalog-itinerary-day" data-itinerary-day><div class="catalog-itinerary-day-head"><b>Hari '+(index+1)+'</b><button type="button" class="mini-button" data-remove-itinerary-day>Hapus hari</button></div><div class="field-grid"><label class="wide">Judul hari<input data-day-title maxlength="200" value="'+itineraryEscape(day.title||('Hari '+(index+1)))+'" placeholder="Contoh: Bedugul & sekitarnya"></label><label class="wide">Keterangan hari<textarea data-day-description rows="2" maxlength="1000" placeholder="Gambaran singkat perjalanan hari ini">'+itineraryEscape(day.description||'')+'</textarea></label></div><div class="catalog-itinerary-stops">'+(day.items||[]).map(stop=>'<div class="catalog-itinerary-stop" data-itinerary-stop><label>Mulai<input type="time" data-stop-time value="'+itineraryEscape(String(stop.start_time||'').slice(0,5))+'"></label><label>Selesai<input type="time" data-stop-end-time value="'+itineraryEscape(String(stop.end_time||'').slice(0,5))+'"></label><label>Destinasi / kegiatan<input data-stop-title maxlength="200" value="'+itineraryEscape(stop.title||'')+'" placeholder="Contoh: Ulun Danu Beratan"></label><label class="wide">Keterangan<input data-stop-note maxlength="5000" value="'+itineraryEscape(stop.description||'')+'" placeholder="Apa yang dilakukan di sini?"></label><label class="wide">Lokasi<input data-stop-location maxlength="200" value="'+itineraryEscape(stop.location_name||stop.title||'')+'" placeholder="Contoh: Bedugul, Tabanan"></label><button type="button" class="mini-button" data-remove-itinerary-stop>Hapus kunjungan</button></div>').join('')+'</div><button type="button" class="mini-button" data-add-itinerary-stop>＋ Tambah kunjungan</button></section>').join('');
+ addItineraryReorderControls();
  syncCatalogItineraryField();
+}
+function addItineraryReorderControls(){
+ itineraryBuilder.querySelectorAll('[data-itinerary-day]').forEach(day=>{
+  const head=day.querySelector('.catalog-itinerary-day-head');
+  if(head&&!head.querySelector('[data-move-day]')){const actions=document.createElement('span');actions.className='itinerary-row-actions';actions.innerHTML='<button type="button" class="mini-button" data-move-day="up" aria-label="Pindah hari ke atas">↑</button><button type="button" class="mini-button" data-move-day="down" aria-label="Pindah hari ke bawah">↓</button>';head.append(actions)}
+  day.querySelectorAll('[data-itinerary-stop]').forEach(stop=>{if(!stop.querySelector('[data-move-stop]')){const actions=document.createElement('span');actions.className='itinerary-row-actions';actions.innerHTML='<button type="button" class="mini-button" data-move-stop="up" aria-label="Pindah kunjungan ke atas">↑</button><button type="button" class="mini-button" data-move-stop="down" aria-label="Pindah kunjungan ke bawah">↓</button>';stop.append(actions)}});
+ });
 }
 function syncCatalogItineraryField(){
  if(!itineraryBuilder||!itineraryRaw||!['day_tour','multi_day_tour'].includes($('catalogType').value))return;
@@ -304,18 +312,20 @@ function addCatalogItineraryStop(day){
  const wrap=day?.querySelector('.catalog-itinerary-stops');if(!wrap)return;
  const row=document.createElement('div');row.className='catalog-itinerary-stop';row.dataset.itineraryStop='';
  row.innerHTML='<label>Mulai<input type="time" data-stop-time></label><label>Selesai<input type="time" data-stop-end-time></label><label>Destinasi / kegiatan<input data-stop-title maxlength="200" placeholder="Contoh: Pura Ulun Danu Beratan"></label><label class="wide">Keterangan<input data-stop-note maxlength="5000" placeholder="Apa yang dilakukan di sini?"></label><label class="wide">Lokasi<input data-stop-location maxlength="200" placeholder="Contoh: Bedugul, Tabanan"></label><button type="button" class="mini-button" data-remove-itinerary-stop>Hapus kunjungan</button>';
- wrap.append(row);syncCatalogItineraryField();
+ wrap.append(row);addItineraryReorderControls();syncCatalogItineraryField();
 }
 function addCatalogItineraryDay(){
  const dayCount=itineraryBuilder.querySelectorAll('[data-itinerary-day]').length+1;
  const day=document.createElement('section');day.className='catalog-itinerary-day';day.dataset.itineraryDay='';
  day.innerHTML='<div class="catalog-itinerary-day-head"><b>Hari '+dayCount+'</b><button type="button" class="mini-button" data-remove-itinerary-day>Hapus hari</button></div><div class="field-grid"><label class="wide">Judul hari<input data-day-title maxlength="200" value="Hari '+dayCount+'" placeholder="Judul perjalanan"></label><label class="wide">Keterangan hari<textarea data-day-description rows="2" maxlength="1000" placeholder="Gambaran singkat perjalanan hari ini"></textarea></label></div><div class="catalog-itinerary-stops"></div><button type="button" class="mini-button" data-add-itinerary-stop>＋ Tambah kunjungan</button>';
- itineraryBuilder.append(day);addCatalogItineraryStop(day);syncCatalogItineraryField();
+ itineraryBuilder.append(day);addCatalogItineraryStop(day);addItineraryReorderControls();syncCatalogItineraryField();
 }
 $('catalogAddItineraryDay').addEventListener('click',addCatalogItineraryDay);
 itineraryBuilder.addEventListener('click',event=>{
  const addStop=event.target.closest('[data-add-itinerary-stop]');if(addStop){addCatalogItineraryStop(addStop.closest('[data-itinerary-day]'));return}
  const removeStop=event.target.closest('[data-remove-itinerary-stop]');if(removeStop){const day=removeStop.closest('[data-itinerary-day]');removeStop.closest('[data-itinerary-stop]')?.remove();if(day&&!day.querySelector('[data-itinerary-stop]'))addCatalogItineraryStop(day);syncCatalogItineraryField();return}
+ const moveStop=event.target.closest('[data-move-stop]');if(moveStop){const stop=moveStop.closest('[data-itinerary-stop]'),target=moveStop.dataset.moveStop==='up'?stop?.previousElementSibling:stop?.nextElementSibling;if(stop&&target?.matches('[data-itinerary-stop]')){if(moveStop.dataset.moveStop==='up')stop.parentElement.insertBefore(stop,target);else stop.parentElement.insertBefore(target,stop);syncCatalogItineraryField()}return}
+ const moveDay=event.target.closest('[data-move-day]');if(moveDay){const day=moveDay.closest('[data-itinerary-day]'),target=moveDay.dataset.moveDay==='up'?day?.previousElementSibling:day?.nextElementSibling;if(day&&target?.matches('[data-itinerary-day]')){if(moveDay.dataset.moveDay==='up')day.parentElement.insertBefore(day,target);else day.parentElement.insertBefore(target,day);[...itineraryBuilder.querySelectorAll('[data-itinerary-day]')].forEach((node,index)=>{const label=node.querySelector('.catalog-itinerary-day-head b');if(label)label.textContent='Hari '+(index+1)});syncCatalogItineraryField()}return}
  const removeDay=event.target.closest('[data-remove-itinerary-day]');if(removeDay){removeDay.closest('[data-itinerary-day]')?.remove();[...itineraryBuilder.querySelectorAll('[data-itinerary-day]')].forEach((node,index)=>{const label=node.querySelector('.catalog-itinerary-day-head b');if(label)label.textContent='Hari '+(index+1);const title=node.querySelector('[data-day-title]');if(title&&!title.value.trim())title.value='Hari '+(index+1)});if(!itineraryBuilder.querySelector('[data-itinerary-day]'))addCatalogItineraryDay();syncCatalogItineraryField()}
 });
 itineraryBuilder.addEventListener('input',syncCatalogItineraryField);
