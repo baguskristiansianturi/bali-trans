@@ -251,6 +251,17 @@ func (a *app) publishCatalogProduct(w http.ResponseWriter,r *http.Request){
  if errors.Is(err,pgx.ErrNoRows){writeError(w,http.StatusNotFound,"produk katalog tidak ditemukan");return};if err!=nil{writeError(w,http.StatusBadRequest,"ID produk katalog tidak valid");return}
  if status!="draft"&&status!="published"{writeError(w,http.StatusConflict,"hanya produk draft atau terbit yang dapat diproses");return}
  if commercialGroup==""{writeError(w,http.StatusConflict,"produk harus memiliki klasifikasi komersial sebelum dipublikasikan");return}
+ if commercialGroup=="day_tour"||commercialGroup=="multi_day_tour"{
+  var summary string;var itineraryCount int
+  if err=tx.QueryRow(r.Context(),"SELECT summary,(SELECT COUNT(*) FROM catalog_product_itinerary_days WHERE product_id=$1) FROM catalog_products WHERE id=$1",id).Scan(&summary,&itineraryCount);err!=nil{writeError(w,http.StatusInternalServerError,"gagal memvalidasi konten paket tur");return}
+  if strings.TrimSpace(summary)==""||itineraryCount==0{writeError(w,http.StatusConflict,"paket tur wajib memiliki ringkasan dan itinerary sebelum diterbitkan");return}
+  if commercialGroup=="day_tour"&&productType!="one_day_tour"{writeError(w,http.StatusConflict,"Paket Tur Harian harus menggunakan template one_day_tour");return}
+  if commercialGroup=="multi_day_tour"{
+   var durationDays,durationNights int
+   if err=tx.QueryRow(r.Context(),"SELECT COALESCE((content->>'duration_days')::int,0),COALESCE((content->>'duration_nights')::int,-1) FROM catalog_products WHERE id=$1",id).Scan(&durationDays,&durationNights);err!=nil||durationDays<1||durationNights<0||itineraryCount!=durationDays{writeError(w,http.StatusConflict,"paket beberapa hari wajib mengisi jumlah hari, jumlah malam, dan itinerary untuk setiap hari");return}
+   if productType!="multi_day_tour"{writeError(w,http.StatusConflict,"Paket Tur Beberapa Hari harus menggunakan template multi_day_tour");return}
+  }
+ }
  if productType=="ticket"{writeError(w,http.StatusConflict,"tiket belum dapat dipublikasikan: sesi, kuota/allotment supplier, konfirmasi operator, penerbitan voucher, dan masa berlaku belum tersedia");return}
  if in.RateID!=""{
   var activatedID string
