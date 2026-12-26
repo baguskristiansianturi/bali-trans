@@ -38,7 +38,7 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 23 {
+	if migrationCount != 24 {
 		t.Fatalf("expected twenty-four recorded migrations, got %d", migrationCount)
 	}
 	var memberTables, economicsColumns, watersportCategory int
@@ -628,7 +628,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
-	if migrationCount != 23 {
+	if migrationCount != 24 {
 		t.Fatalf("expected all twenty-four migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
@@ -637,8 +637,8 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger after reapply: %v", err)
 	}
-	if migrationCount != 23 {
-		t.Fatalf("reapply must not duplicate twenty-three migration rows, got %d", migrationCount)
+	if migrationCount != 24 {
+		t.Fatalf("reapply must not duplicate twenty-four migration rows, got %d", migrationCount)
 	}
 }
 
