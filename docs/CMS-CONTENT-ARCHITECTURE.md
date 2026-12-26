@@ -133,3 +133,5 @@ The CMS uses newline-separated rows with `|` delimiters for repeatable benefits,
 The renderer must hide or omit a module when a different product has no corresponding content, rather than showing Bedugul's static fallback copy. Bedugul's existing page copy is backfilled by migration `024_bedugul_page_content_modules.sql`; other products are not modified. Preview for one-day tours must use the same Bedugul shared landing template and preview handshake. Multi-day tours retain their own page template.
 
 Acceptance remains open until production CMS Owner can edit each module, save, preview, publish, and see the exact same content on the public page without changing prices unintentionally.
+
+Migration 025 activates the existing Bedugul catalog record as a published `day_tour` and restores its existing public SEO metadata so the public renderer can read the product. It does not create or modify pricing-rate rows. This activation reflects the fact that the Bedugul landing page and its active prices were already public on the static site.
