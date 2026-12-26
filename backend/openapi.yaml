@@ -963,7 +963,7 @@ paths:
       - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
     post:
       tags: [Admin Catalogue]
-      summary: Add a draft exact-decimal price rate
+      summary: Add a proposed draft exact-decimal price rate; it is never approved by publishing a product
       security: [{ sessionCookie: [], csrfHeader: [] }]
       requestBody:
         required: true
@@ -971,17 +971,29 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/CatalogRateInput' }
       responses:
-        '201': { description: Draft rate created }
+        '201': { description: Proposed draft rate created; separate approval is required before publication }
         '400': { description: Invalid amount, currency, unit or validity date }
         '404': { description: Product not found }
         '409': { description: Only draft products can receive new rates }
+  /api/v1/admin/catalog/products/{id}/rates/{rate_id}/approve:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      - { in: path, name: rate_id, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [Admin Catalogue]
+      summary: Explicitly approve a draft selling rate before product publication
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Rate approved and audit event recorded }
+        '404': { description: Product not found }
+        '409': { description: Product is not draft or rate is not an approvable positive draft }
   /api/v1/admin/catalog/products/{id}/rates/{rate_id}:
     parameters:
       - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
       - { in: path, name: rate_id, required: true, schema: { type: string, format: uuid } }
     put:
       tags: [Admin Catalogue]
-      summary: Update a draft rate; active rates cannot be overwritten
+      summary: Update a proposed draft rate; approved rates cannot be overwritten
       security: [{ sessionCookie: [], csrfHeader: [] }]
       requestBody:
         required: true
