@@ -419,7 +419,7 @@ $('catalogPreviewProduct').addEventListener('click',()=>{
  catalogPreviewProduct={product_type:group.startsWith('rental_')?'car_rental':group==='day_tour'?'one_day_tour':group==='multi_day_tour'?'multi_day_tour':'ticket',commercial_group:group,self_drive_available:group==='rental_self_drive',slug,name,summary:String(f.get('summary')||''),content,rates:[{label:String(f.get('rate_label')||'Per hari'),amount:String(salePrice),compare_at_amount:compareAt,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_day')}],itinerary_days:itineraryDays,faqs,seo:{meta_title:String(f.get('seo_title')||name),meta_description:String(f.get('seo_description')||f.get('summary')||'')}};
  let previewURL='';
  if(group==='rental_with_driver'||group==='rental_self_drive')previewURL=catalogPreviewOrigin+'/bali-trans/detail-mobil-bali.html?vehicle='+encodeURIComponent(vehicleCode)+'&cms-preview=1';
- else if(group==='day_tour'||group==='multi_day_tour')previewURL=catalogPreviewOrigin+'/bali-trans/paket-tour-detail.html?slug='+encodeURIComponent(slug)+'&cms-preview=1';
+ else if(group==='day_tour'||group==='multi_day_tour')previewURL=catalogPreviewOrigin+'/bali-trans/bedugul-tour.html?slug='+encodeURIComponent(slug)+'&cms-preview=1';
  else {notify('Preview template untuk tiket aktivitas belum diaktifkan.');return}
  catalogPreviewWindow=window.open(previewURL,'bt-catalog-preview');
  if(!catalogPreviewWindow)notify('Browser memblokir jendela preview. Izinkan pop-up untuk membuka pratinjau.');
