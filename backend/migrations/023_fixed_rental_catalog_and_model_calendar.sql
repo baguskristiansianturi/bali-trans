@@ -83,6 +83,17 @@ JOIN fleet_vehicle_models m ON lower(m.make)=lower(s.make) AND lower(m.model)=lo
 WHERE NOT EXISTS (SELECT 1 FROM catalog_products p WHERE p.slug='sewa-mobil-'||s.code||'-bali')
 ON CONFLICT (slug) DO NOTHING;
 
+-- Preserve the existing Calya self-drive option as its own commercial product.
+INSERT INTO catalog_products(product_type,commercial_group,slug,name,status,summary,content,fleet_vehicle_model_id,published_at)
+SELECT 'car_rental','rental_self_drive','sewa-mobil-calya-lepas-kunci-bali','Toyota Calya Lepas Kunci','published',
+ 'Sewa Toyota Calya lepas kunci di Bali untuk penggunaan mandiri.',
+ jsonb_build_object('vehicle_code','calya','category_slug','reguler','passenger_capacity',6,'luggage','3 medium','description','Toyota Calya untuk penggunaan mandiri. Durasi sewa dan persyaratan mengikuti ketentuan lepas kunci Bali Trans.','image_url','./assets/images/toyota-calya.webp','detail_template','vehicle'),
+ m.id,NOW()
+FROM fleet_vehicle_models m
+WHERE lower(m.make)='toyota' AND lower(m.model)='calya'
+AND NOT EXISTS(SELECT 1 FROM catalog_products p WHERE p.slug='sewa-mobil-calya-lepas-kunci-bali')
+ON CONFLICT (slug) DO NOTHING;
+
 INSERT INTO catalog_chauffeur_rental_terms(
  product_id,included_duration_minutes,maximum_duration_minutes,operating_start,operating_end,
  booking_cutoff_minutes,service_areas,pickup_policy,inclusions,exclusions,
@@ -110,4 +121,11 @@ SELECT p.id,'Per hari',v.sale_price,CASE WHEN v.sale_price<v.normal_price THEN v
 FROM vehicle_rates v
 JOIN catalog_products p ON p.slug='sewa-mobil-'||v.code||'-bali'
 WHERE NOT EXISTS (SELECT 1 FROM pricing_rates r WHERE r.product_id=p.id AND r.status='active');
+
+INSERT INTO pricing_rates(product_id,label,amount,currency,rate_unit,status)
+SELECT p.id,'Lepas Kunci',250000,'IDR','per_day','active'
+FROM catalog_products p
+WHERE p.slug='sewa-mobil-calya-lepas-kunci-bali'
+AND NOT EXISTS(SELECT 1 FROM pricing_rates r WHERE r.product_id=p.id AND r.status='active');
+
 
