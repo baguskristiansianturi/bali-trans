@@ -1,0 +1,52 @@
+/* Bali Trans Blog — shared page frame and global shell rules.
+   Keep catalog and article content styles in their own isolated stylesheets. */
+:root{
+  --bt-blog-frame-max:1240px;
+  --bt-blog-frame-gutter:28px;
+  --bt-blog-frame-gutter-tablet:20px;
+  --bt-blog-frame-gutter-mobile:13px;
+}
+html,body.bt-blog-page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  overflow-x:clip;
+}
+body.bt-blog-page{
+  position:relative;
+  background:#fff;
+  color:#172b3a;
+}
+body.bt-blog-page .bt-site-header.bt-home-site-header{
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  transform:none!important;
+}
+body.bt-blog-page .bt-site-header .bt-shell,
+body.bt-blog-page .bt-site-header .bt-header-row{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
+body.bt-blog-page .bt-blog-frame{
+  box-sizing:border-box;
+  width:min(var(--bt-blog-frame-max),100%);
+  max-width:var(--bt-blog-frame-max);
+  min-width:0;
+  margin-inline:auto;
+  padding-inline:var(--bt-blog-frame-gutter);
+}
+@media(max-width:800px){
+  body.bt-blog-page .bt-blog-frame{padding-inline:var(--bt-blog-frame-gutter-tablet)}
+}
+@media(max-width:600px){
+  body.bt-blog-page .bt-blog-frame{padding-inline:var(--bt-blog-frame-gutter-mobile)}
+  body.bt-blog-page .bt-site-header .bt-shell{padding-inline:12px}
+}
