@@ -113,8 +113,10 @@ func bridgeOneLegacyTourPackage(ctx context.Context, tx pgx.Tx, id, slug, name, 
 	contentFields := make(map[string]json.RawMessage, len(fields))
 	for key, value := range fields {
 		switch key {
-		case "id", "slug", "name", "status", "summary", "description", "prices", "itinerary", "faqs", "seoTitle", "seoDescription", "updatedAt":
+		case "id", "slug", "name", "status", "summary", "description", "itinerary", "faqs", "seoTitle", "seoDescription", "updatedAt":
 			continue
+		case "prices":
+			contentFields["pricing_options"] = value
 		default:
 			contentFields[key] = value
 		}
