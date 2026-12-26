@@ -223,7 +223,7 @@ const editCatalogProduct=async id=>{
   const seo=detail.seo||{};form.querySelector('[name=seo_title]').value=seo.meta_title||'';form.querySelector('[name=seo_description]').value=seo.meta_description||'';
   form.querySelector('[name=amount]').value=rate?.compare_at_amount||rate?.amount||'';
   form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount?rate.amount:'';
-  form.querySelector('[name=rate_unit]').value=rate?.rate_unit||'per_person';
+  form.querySelector('[name=rate_unit]').value=rate?.rate_unit||(['rental_with_driver','rental_self_drive'].includes(group)?'per_day':'per_person');
   form.querySelector('[name=currency]').value=rate?.currency||'IDR';
   editingCatalogProductStatus=p.status;
   $('catalogSaveStatus').textContent=p.status==='published'?'Perubahan konten tersimpan langsung ke website. Harga baru diterapkan saat tombol Simpan perubahan ditekan.':'Produk masih draft. Pilih Simpan draft atau Simpan & terbitkan.';
@@ -257,7 +257,7 @@ const loadCatalog=async()=>{const status=$('catalogLoadError');if(status){status
 document.addEventListener('click',event=>{if(event.target.closest('.side-link[data-view="catalog"]'))loadCatalog()});
 $('catalogType').dispatchEvent(new Event('change'));
 $('catalogReload').addEventListener('click',()=>loadCatalog().then(()=>notify('Katalog diperbarui.')));
-$('catalogType').addEventListener('change',e=>{const group=e.target.value;$('catalogCategory').disabled=group!=='experience_ticket';$('catalogFleetModelWrap').classList.toggle('hidden',!['rental_with_driver','rental_self_drive'].includes(group));$('catalogTicketNote').classList.toggle('hidden',group!=='experience_ticket')});
+$('catalogType').addEventListener('change',e=>{const group=e.target.value,isRental=['rental_with_driver','rental_self_drive'].includes(group);$('catalogCategory').disabled=group!=='experience_ticket';$('catalogFleetModelWrap').classList.toggle('hidden',!isRental);$('catalogTicketNote').classList.toggle('hidden',group!=='experience_ticket');if(!editingCatalogProductId){$('catalogProductForm').querySelector('[name=rate_label]').value=isRental?'Per hari':group==='day_tour'||group==='multi_day_tour'?'Per orang':'Per tiket';$('catalogProductForm').querySelector('[name=rate_unit]').value=isRental?'per_day':group==='day_tour'||group==='multi_day_tour'?'per_person':'per_person'}});
 $('catalogName').addEventListener('input',()=>{$('catalogSlug').value=$('catalogName').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')});
 const parseCatalogItinerary=(raw,group)=>{
  const lines=String(raw||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
