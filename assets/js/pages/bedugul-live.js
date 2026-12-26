@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const API = 'https://bali-trans-api-production.up.railway.app/api/v1/catalog/products';
-  const SLUG = 'bedugul-tour-bali';
+  const SLUG = new URLSearchParams(window.location.search).get('slug') || 'bedugul-tour-bali';
   const CMS_ORIGIN = 'https://bali-trans-api-production.up.railway.app';
   const PREVIEW_MODE = new URLSearchParams(window.location.search).get('cms-preview') === '1';
   const text = (node, value) => { if (node && value != null) node.textContent = String(value); };
@@ -21,6 +21,8 @@
 
   function updateMetadata(pkg) {
     if (pkg.seoTitle) document.title = pkg.seoTitle;
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if(canonical)canonical.href=window.location.origin+window.location.pathname+(SLUG!=='bedugul-tour-bali'?'?slug='+encodeURIComponent(SLUG):'');
     if (pkg.seoDescription) {
       ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(selector => {
         const node = document.querySelector(selector);
@@ -62,9 +64,9 @@
       const heading=element('div','bedugul-package-heading');
       heading.append(element('span','dolphin-package-tag','PAKET '+String(index+1).padStart(2,'0')));
       heading.append(element('h3','',price.label||'Pilihan paket'));
-      heading.append(element('p','','Pilihan layanan Bedugul Tour Bali.'));
+      heading.append(element('p','','Pilihan layanan '+pkg.name+'.'));
       const priceBox=element('div','bedugul-package-price');
-      priceBox.append(element('small','','Harga'),element('strong','',money(price.amount,price.currency)),element('span','','/ '+(price.unit||'paket')));
+      priceBox.append(element('small','','Harga'));\n      if(Number(price.compareAtAmount||0)>Number(price.amount||0))priceBox.append(element('del','',money(price.compareAtAmount,price.currency)));\n      priceBox.append(element('strong','',money(price.amount,price.currency)),element('span','','/ '+(price.unit||'paket')));
       const groups=element('div','bedugul-package-inclusions');
       const included=element('div','bedugul-inclusion-group');included.append(element('h4','','Termasuk'));
       const includedList=element('ul','dolphin-inclusion-list');
@@ -84,7 +86,7 @@
   }
   function updateItinerary(pkg) {
     const timeline=document.querySelector('.dolphin-timeline');
-    if(!timeline||!pkg.itinerary.length)return;
+    if(!timeline)return;\n    if(!pkg.itinerary.length){timeline.hidden=true;return;}\n    timeline.hidden=false;
     const note=timeline.querySelector('.dolphin-itinerary-note');
     timeline.querySelectorAll('.dolphin-timeline-item').forEach(node=>node.remove());
     pkg.itinerary.forEach((stop,index)=>{
@@ -109,7 +111,7 @@
     })));
     const prices=(product.rates||[]).map(rate=>{
       const legacy=pricingOptions.find(option=>option.label===rate.label)||{};
-      return {label:rate.label,amount:rate.amount,currency:rate.currency||'IDR',unit:rateUnit(rate.rate_unit),included:legacy.included||[],excluded:legacy.excluded||[]};
+      return {label:rate.label,amount:rate.amount,compareAtAmount:rate.compare_at_amount,currency:rate.currency||'IDR',unit:rateUnit(rate.rate_unit),included:legacy.included||[],excluded:legacy.excluded||[]};
     });
     return {
       name:product.name,summary:product.summary,description:content.description||'',
