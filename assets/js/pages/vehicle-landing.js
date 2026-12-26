@@ -60,8 +60,8 @@ function applyProduct(product,preview=false){
  if(rateList){
   rateList.innerHTML=rates.length?rates.map(rate=>{
    const amount=Number(rate.amount),compare=Number(rate.compare_at_amount||0),unit=rate.rate_unit==='per_day'?'per hari':rate.rate_unit==='per_person'?'per orang':rate.rate_unit==='per_vehicle'?'per kendaraan':'per paket';
-   const service=product.commercial_group==='rental_self_drive'?'Tanpa Sopir (Lepas Kunci)':'Dengan Sopir';
-   const duration=product.commercial_group==='rental_self_drive'?'Durasi 24 jam':'Durasi layanan hingga 12 jam';
+   const service=rate.service_mode==='without_driver'?'Tanpa Sopir (Lepas Kunci)':'Dengan Sopir';
+   const duration=rate.service_mode==='without_driver'?'Durasi 24 jam':'Durasi layanan hingga 12 jam';
    return '<div class="bt-rental-rate-option"><strong>'+service+'</strong><span class="bt-rental-rate-duration">'+duration+'</span><div class="bt-rental-rate-price">'+(compare>amount?'<del>'+money(compare)+'</del> ':'')+'<b>'+money(amount)+'</b></div><span class="bt-rental-rate-period">'+unit+'</span></div>';
   }).join(''):'<div class="bt-rental-rate-option"><strong>Harga belum tersedia</strong><span class="bt-rental-rate-duration">Hubungi Bali Trans untuk informasi tarif</span><b>—</b><span class="bt-rental-rate-period">Harga dikonfirmasi</span></div>';
  }
@@ -69,13 +69,24 @@ function applyProduct(product,preview=false){
  const offer=rates[0]?{ '@type':'Offer',price:Number(rates[0].amount),priceCurrency:rates[0].currency||'IDR',availability:'https://schema.org/InStock'}:undefined;
  schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name,description,image:imageURL?[new URL(imageURL,location.href).href]:undefined,brand:{'@type':'Brand',name:car.name.split(' ')[0]},offers:offer});
  if(!schema.parentNode)document.head.appendChild(schema);
+ const selfDriveOption=$('vDriverOption')?.querySelector('option[value="without_driver"]');if(selfDriveOption){selfDriveOption.disabled=!product.self_drive_available&&product.commercial_group!=='rental_self_drive';if(selfDriveOption.disabled&&$('vDriverOption').value==='without_driver')$('vDriverOption').value=''}
  document.documentElement.dataset.cmsVehicle=preview?'preview':'published';
  if(preview){const form=$('vAvailabilityForm');if(form){form.querySelectorAll('input,select,button').forEach(el=>el.disabled=true)}}
 }
 async function loadPublished(){
- const slug='sewa-mobil-'+id+'-bali';
- try{const response=await fetch(API_ORIGIN+'/api/v1/catalog/products/'+encodeURIComponent(slug),{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('Produk kendaraan tidak ditemukan.');applyProduct(await response.json(),false)}
- catch(error){console.warn('Gagal memuat detail kendaraan dari CMS.',error);setText('vHeroIntro','Informasi kendaraan sedang tidak dapat dimuat. Silakan coba kembali.')}
+ try{
+  const [driverResponse,selfResponse]=await Promise.all([
+   fetch(API_ORIGIN+'/api/v1/catalog/products?commercial_group=rental_with_driver&limit=100',{headers:{Accept:'application/json'},cache:'no-store'}),
+   fetch(API_ORIGIN+'/api/v1/catalog/products?commercial_group=rental_self_drive&limit=100',{headers:{Accept:'application/json'},cache:'no-store'})
+  ]);
+  if(!driverResponse.ok||!selfResponse.ok)throw new Error('Katalog kendaraan gagal dimuat.');
+  const [driverData,selfData]=await Promise.all([driverResponse.json(),selfResponse.json()]);
+  const findVehicle=items=>items.find(product=>{let data={};try{data=typeof product.content==='string'?JSON.parse(product.content):(product.content||{})}catch{}return data.vehicle_code===id});
+  const driver=findVehicle(driverData.items||[]),selfDrive=findVehicle(selfData.items||[]),primary=driver||selfDrive;
+  if(!primary)throw new Error('Detail kendaraan tidak ditemukan.');
+  const rates=[...(driver?.rates||[]).map(rate=>({...rate,service_mode:'with_driver'})),...(selfDrive?.rates||[]).map(rate=>({...rate,service_mode:'without_driver'}))];
+  applyProduct({...primary,rates,self_drive_available:!!selfDrive},false);
+ }catch(error){console.warn('Gagal memuat detail kendaraan dari CMS.',error);setText('vHeroIntro','Informasi kendaraan sedang tidak dapat dimuat. Silakan coba kembali.')}
 }
 if(PREVIEW_MODE){
  addPreviewBanner();
