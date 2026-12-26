@@ -139,3 +139,13 @@ A change is not complete until source validation passes, deployment succeeds, th
 - [ ] Verify a second daily-tour record can use the same template without a code change.
 - [ ] Only after the vertical slice passes, expand the same content workflow to multi-day tours, rental products, activity/tickets, blog, and destination information.
 - [ ] Keep public root-level paths stable until a tested deployment and URL migration plan exists; no cosmetic bulk move to `apps/web` / `apps/admin`.
+
+## CMS Bedugul vertical slice — implementation checkpoint (26 December 2026)
+
+- Direct commits to `main`; no pull request was opened.
+- Added an authenticated `POST /api/v1/admin/catalog/products/{id}/unpublish` operation. It locks the product row, only accepts currently published products, returns the product to draft, sets SEO robots to `noindex,nofollow`, and records an audit event.
+- Added the CMS catalogue action “Tarik publikasi” for published products.
+- GitHub Pages deployment for commit `9a947966d28b77789958f5d7730d9a65fd44a31d` completed successfully. Backend Go CI and source/browser regression workflows were still running at the time of this checkpoint; do not treat backend deployment or end-to-end CMS acceptance as verified yet.
+- Repository audit finding: Bedugul currently starts in `backend/seeds/bedugul.json`, is inserted into legacy `tour_packages`, then bridged transactionally into `catalog_products`. The bridge does not assign a commercial group, so Bedugul needs an explicit audited classification in CMS before it appears in the daily-tour group.
+- Current editor supports draft CRUD, editorial itinerary/FAQ/SEO fields, category/model selection, draft rate proposals, rate approval and publication. It does not yet provide a protected preview that uses the public detail renderer. The public catalogue/detail templates are still partly static and are not yet proven to consume the canonical catalogue API end-to-end.
+- Next acceptance work, in order: (1) finish CI and verify backend deployment/health; (2) verify Bedugul is visible in CMS and classify it as `day_tour`; (3) implement protected preview using the same public renderer; (4) connect the existing Bedugul public detail/catalogue routes to published canonical API data without breaking their URLs; (5) test create → draft → preview → publish → public page → edit/unpublish/republish against the live database. Do not publish unapproved legacy Bedugul prices; treat them as draft data until owner approval.
