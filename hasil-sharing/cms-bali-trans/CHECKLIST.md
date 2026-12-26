@@ -883,3 +883,16 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Tambahkan pelaporan gross/discount/net sales, collection, receivables, supplier cost dan margin berdasarkan source channel.
 
 **Catatan status:** keputusan dan desain workflow di atas sudah didokumentasikan; belum berarti seluruh workspace, quote lifecycle, permission matrix, channel integrations atau assisted-sale E2E sudah diimplementasikan.
+
+## 27 December 2026 — Full one-day tour landing-page CMS content
+
+- [x] Audit the complete Bedugul public page from hero through related-tour cards and identify all product-specific copy/media modules.
+- [x] Extend the product editor to capture hero copy/facts/actions, introduction, benefits, destination cards, itinerary headings and stops, pricing section copy, travel information, private-tour explanation, FAQ headings/items, closing CTA, related tours and SEO.
+- [x] Store the page-specific modules inside each product's existing JSONB `content`; the public catalog API already exposes this object, avoiding a second disconnected content store.
+- [x] Bind the shared one-day tour renderer to product-owned module content, including hero/closing background image and editable headings/actions.
+- [x] Change one-day tour preview to open the actual shared tour landing page; multi-day preview remains on its own template.
+- [x] Backfill the current Bedugul public page copy into the Bedugul product using migration `024_bedugul_page_content_modules.sql`; existing prices and rate records are not changed by this migration.
+- [ ] Verify migration 024 applied on Railway production and public API returns the complete Bedugul module object.
+- [ ] Complete authenticated Owner CMS edit/save/preview/publish acceptance for every section and confirm changes appear on GitHub Pages.
+- [ ] Confirm missing module content on other tour products hides Bedugul-specific content and does not leak Bedugul destinations/copy.
+- [ ] Complete mobile browser checks and full green source validation after the implementation.
