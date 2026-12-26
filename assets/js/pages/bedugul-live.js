@@ -95,9 +95,9 @@
     timeline.querySelectorAll('.dolphin-timeline-item').forEach(node=>node.remove());
     pkg.itinerary.forEach((stop,index)=>{
       const item=element('article','dolphin-timeline-item');
-      item.append(element('span','dolphin-timeline-number',index+1),element('div','dolphin-timeline-time',stop.time||('Hari '+stop.dayNumber)));
+      item.append(element('span','dolphin-timeline-number',index+1),element('div','dolphin-timeline-time',stop.time||(stop.dayNumber?'Hari '+stop.dayNumber:'')));
       const copy=element('div','dolphin-timeline-copy');
-      copy.append(element('h3','',(stop.dayNumber?'Hari '+stop.dayNumber+' · ':'')+(stop.title||'Lokasi perjalanan')));
+      copy.append(element('h3','',(stop.dayTitle?stop.dayTitle+' · ':'')+(stop.title||'Lokasi perjalanan')));
       if(stop.note)copy.append(element('p','',stop.note));
       item.append(copy);timeline.insertBefore(item,note||null);
     });
@@ -111,9 +111,13 @@
   function normalizeProduct(product) {
     const content=product.content&&typeof product.content==='object'?product.content:{};
     const pricingOptions=Array.isArray(content.pricing_options)?content.pricing_options:[];
-    const itinerary=(product.itinerary_days||[]).flatMap(day=>(day.items||[]).map(stop=>({
-      dayNumber:day.day_number,time:String(stop.start_time||'').slice(0,5),title:stop.title,note:stop.description
-    })));
+    const itinerary=(product.itinerary_days||[]).flatMap(day=>{
+      const stops=day.items||[],multiDay=product.commercial_group==='multi_day_tour';
+      if(!stops.length)return [{dayNumber:day.day_number,title:day.title||('Hari '+day.day_number),note:day.description||''}];
+      return stops.map((stop,index)=>({
+        dayNumber:day.day_number,dayTitle:multiDay&&index===0?day.title:'',time:String(stop.start_time||'').slice(0,5),title:stop.title,note:multiDay&&index===0?[day.description,stop.description].filter(Boolean).join('\n\n'):stop.description
+      }));
+    });
     const prices=(product.rates||[]).map(rate=>{
       const legacy=pricingOptions.find(option=>option.label===rate.label)||{};
       return {label:rate.label,amount:rate.amount,compareAtAmount:rate.compare_at_amount,currency:rate.currency||'IDR',unit:rateUnit(rate.rate_unit),included:legacy.included||[],excluded:legacy.excluded||[]};
