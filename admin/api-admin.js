@@ -234,33 +234,19 @@ const editCatalogProduct=async id=>{
  }catch(err){notify(err.message||'Draft produk gagal dimuat.')}
 };
 document.addEventListener('click',async event=>{
- const approve=event.target.closest('[data-approve-catalog-rate]');
- if(approve){
-  const productId=approve.dataset.approveCatalogRate,rateId=approve.dataset.rateId;
-  approve.disabled=true;
-  try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates/'+encodeURIComponent(rateId)+'/approve',{method:'POST'});await loadCatalogProducts();notify('Harga disetujui Admin. Produk masih draft dan belum tampil ke publik.')}
-  catch(err){notify(err.message||'Persetujuan harga gagal.')}
-  finally{approve.disabled=false}
-  return;
- }
  const unpublish=event.target.closest('[data-unpublish-catalog-product]');
  if(unpublish){
-  const productId=unpublish.dataset.unpublishCatalogProduct;
-  unpublish.disabled=true;
-  try{
-   await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/unpublish',{method:'POST'});
-   await loadCatalogProducts();
-   notify('Produk ditarik dari website dan kembali menjadi draft.');
-  }catch(err){notify(err.message||'Penarikan publikasi gagal.')}
+  const productId=unpublish.dataset.unpublishCatalogProduct;unpublish.disabled=true;
+  try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/unpublish',{method:'POST'});await loadCatalogProducts();notify('Produk ditarik dari website dan kembali menjadi draft.')}
+  catch(err){notify(err.message||'Penarikan publikasi gagal.')}
   finally{unpublish.disabled=false}
   return;
  }
  const publish=event.target.closest('[data-publish-catalog-product]');
  if(publish){
-  const productId=publish.dataset.publishCatalogProduct;
-  publish.disabled=true;
-  try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/publish',{method:'POST'});await loadCatalogProducts();notify('Produk berhasil dipublikasikan dengan harga yang sudah disetujui.')}
-  catch(err){notify(err.message||'Publikasi produk gagal.')}
+  const productId=publish.dataset.publishCatalogProduct,rateId=publish.dataset.rateId||'';publish.disabled=true;
+  try{await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/publish',{method:'POST',body:JSON.stringify({rate_id:rateId})});await loadCatalogProducts();notify('Produk dan harga berhasil diterapkan ke website.')}
+  catch(err){notify(err.message||'Publikasi atau penerapan harga gagal.')}
   finally{publish.disabled=false}
  }
 });
