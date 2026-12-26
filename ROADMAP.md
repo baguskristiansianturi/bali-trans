@@ -189,3 +189,10 @@ Direct-to-main delivery only; no PR was opened.
 
 - [x] Activate the existing Bedugul catalogue record for the CMS-backed public renderer without changing existing active prices (migration 025).
 - [ ] Verify the public Bedugul product endpoint and full-page content after migration 025.
+
+
+### Verification notes — 27 December 2026
+- [x] GitHub Pages deployment `86e6cf6b` SUCCESS; Railway deployment `0e1a7003` SUCCESS.
+- [x] Bedugul content API verifier `31098568-2119-4fa1-8b49-f0fb1fe5f7e2` VERIFIED; CMS login browser verifier `8c1c06bc-d345-4418-96ce-11a15b28b449` VERIFIED.
+- [!] Broad source validation `51979779310` still fails at the Fleet category selector smoke step (`#fleetCategorySelect`), after syntax and route checks pass. Keep this separate from the Bedugul CMS slice.
+- [ ] Real Owner-authenticated editing and mobile preview acceptance remains open.
