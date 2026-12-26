@@ -149,7 +149,7 @@ const showCatalogPanel=panel=>{catalogHome.classList.toggle('hidden',panel!=='ho
 catalogHome.addEventListener('click',e=>{const card=e.target.closest('[data-catalog-group]');if(!card)return;activeCatalogGroup=card.dataset.catalogGroup;$('catalogGroupTitle').textContent=catalogGroupLabels[activeCatalogGroup];$('catalogListSearch').value='';$('catalogNewProduct').hidden=activeCatalogGroup==='unclassified';$('catalogClassificationPanel').classList.add('hidden');renderCatalogProductList();showCatalogPanel('list')});
 $('catalogBackHome').addEventListener('click',()=>{$('catalogClassificationPanel').classList.add('hidden');showCatalogPanel('home')});
 $('catalogBackList').addEventListener('click',()=>showCatalogPanel('list'));
-$('catalogNewProduct').addEventListener('click',async()=>{if(activeCatalogGroup==='unclassified'){notify('Produk lama harus diklasifikasikan terlebih dahulu.');return}editingCatalogProductId='';editingCatalogRateId='';editingCatalogContent={};$('catalogProductForm').reset();$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));$('catalogSaveStatus').textContent='Produk baru akan disimpan sebagai draft.';$('catalogProductForm').querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';await Promise.all([loadCatalogCategories(),loadCatalogFleetModels()]);showCatalogPanel('editor');window.scrollTo(0,0)});
+$('catalogNewProduct').addEventListener('click',async()=>{if(activeCatalogGroup==='unclassified'){notify('Produk lama harus diklasifikasikan terlebih dahulu.');return}editingCatalogProductId='';editingCatalogRateId='';editingCatalogContent={};editingCatalogOriginalRate=null;$('catalogProductForm').reset();$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));$('catalogSaveStatus').textContent='Produk baru akan disimpan sebagai draft.';$('catalogProductForm').querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';await Promise.all([loadCatalogCategories(),loadCatalogFleetModels()]);showCatalogPanel('editor');window.scrollTo(0,0)});
 $('catalogListSearch').addEventListener('input',()=>renderCatalogProductList());
 
 const formatCatalogMoney=(v,currency='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency,maximumFractionDigits:2}).format(Number(v||0));
@@ -175,12 +175,12 @@ $('catalogAddCategory').addEventListener('click',()=>$('catalogCategoryFormWrap'
 $('catalogCancelCategory').addEventListener('click',()=>$('catalogCategoryFormWrap').classList.add('hidden'));
 $('catalogCategoryName').addEventListener('input',()=>{$('catalogCategorySlug').value=$('catalogCategoryName').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')});
 $('catalogCategoryForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),name=String(f.get('name')||'').trim(),slug=String(f.get('slug')||'').trim();const button=e.submitter;button.disabled=true;try{await api('/admin/catalog/categories',{method:'POST',body:JSON.stringify({name,slug,parent_id:String(f.get('parent_id')||''),description:String(f.get('description')||'')})});e.currentTarget.reset();$('catalogCategoryFormWrap').classList.add('hidden');await loadCatalogCategories();$('catalogCategory').value='';notify('Kategori baru berhasil disimpan.')}catch(err){notify(err.message)}finally{button.disabled=false}});
-let editingCatalogProductId='',editingCatalogRateId='',editingCatalogContent={};
+let editingCatalogProductId='',editingCatalogRateId='',editingCatalogContent={},editingCatalogOriginalRate=null;
 
 const renderCatalogProductList=()=>{
  const q=($('catalogListSearch')?.value||'').trim().toLowerCase();
  const rows=catalogProductRows.filter(x=>catalogGroupOf(x)===activeCatalogGroup&&(!q||(x.name+' '+x.slug).toLowerCase().includes(q)));
- $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(x=>{const rate=x._rate,cur=rate?.currency||'IDR',act=catalogGroupOf(x)==='unclassified'?'<button class="mini-button" type="button" data-classify-catalog-product="'+escapeHTML(x.id)+'">Klasifikasikan →</button>':x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Buka draft →</button>':'<button class="mini-button" type="button" data-unpublish-catalog-product="'+escapeHTML(x.id)+'">Tarik publikasi</button>',rateAction=x.status!=='draft'?'':rate?.status==='draft'?'<button class="mini-button" type="button" data-approve-catalog-rate="'+escapeHTML(x.id)+'" data-rate-id="'+escapeHTML(rate.id)+'">Setujui harga</button>':rate?.status==='active'?'<button class="mini-button" type="button" data-publish-catalog-product="'+escapeHTML(x.id)+'">Publikasikan produk</button>':'';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+(rate?formatCatalogMoney(rate.amount,cur)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='active'?'Disetujui':'Menunggu persetujuan')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+act+rateAction+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">'+(activeCatalogGroup==='unclassified'?'Tidak ada produk yang menunggu klasifikasi.':'Belum ada produk di kelompok ini. Tambahkan produk untuk membuat draft pertama.')+'</div>';
+ $('catalogProductList').innerHTML=rows.length?'<table class="workspace-table"><thead><tr><th>Produk / layanan</th><th>Harga usulan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(x=>{const rate=x._rate,cur=rate?.currency||'IDR',act=catalogGroupOf(x)==='unclassified'?'<button class="mini-button" type="button" data-classify-catalog-product="'+escapeHTML(x.id)+'">Klasifikasikan →</button>':x.status==='draft'?'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Edit draft</button>':'<button class="mini-button" type="button" data-edit-catalog-product="'+escapeHTML(x.id)+'">Edit konten & harga</button><button class="mini-button" type="button" data-unpublish-catalog-product="'+escapeHTML(x.id)+'">Tarik publikasi</button>',rateAction=rate?.status==='draft'?'<button class="mini-button" type="button" data-approve-catalog-rate="'+escapeHTML(x.id)+'" data-rate-id="'+escapeHTML(rate.id)+'">'+(x.status==='published'?'Aktifkan harga baru':'Setujui harga')+'</button>':x.status==='draft'&&rate?.status==='active'?'<button class="mini-button" type="button" data-publish-catalog-product="'+escapeHTML(x.id)+'">Publikasikan produk</button>':'';return '<tr><td><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.slug)+'</small></td><td>'+(rate?formatCatalogMoney(rate.amount,cur)+'<small>'+escapeHTML(rate.label)+' · '+escapeHTML(rate.status==='active'?'Disetujui':'Menunggu persetujuan')+'</small>':'Belum ada harga')+'</td><td><span class="status">'+escapeHTML(x.status)+'</span></td><td>'+act+rateAction+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">'+(activeCatalogGroup==='unclassified'?'Tidak ada produk yang menunggu klasifikasi.':'Belum ada produk di kelompok ini. Tambahkan produk untuk membuat draft pertama.')+'</div>';
 };
 const loadCatalogProducts=async()=>{
  const d=await api('/admin/catalog/products?limit=100'),rows=d.items||[];
@@ -192,12 +192,12 @@ const loadCatalogProducts=async()=>{
 const editCatalogProduct=async id=>{
  try{
   const detail=await api('/admin/catalog/products/'+encodeURIComponent(id)),p=detail.product||detail;
-  if(p.status!=='draft'){notify('Produk yang sudah dipublikasikan tidak dapat diedit melalui Content Editor.');return}
+  if(!['draft','published'].includes(p.status)){notify('Produk arsip tidak dapat diedit sebelum dipulihkan.');return}
   await loadCatalogCategories();await loadCatalogFleetModels();
   const group=catalogGroupOf(p);if(group==='unclassified'){notify('Produk lama perlu diklasifikasikan terlebih dahulu.');return}
   let body={};try{body=typeof p.content==='string'?JSON.parse(p.content||'{}'):(p.content||{})}catch{}
-  const rate=(detail.rates||[]).find(x=>x.status==='draft')||null;
-  const form=$('catalogProductForm');editingCatalogProductId=id;editingCatalogRateId=rate?.id||'';editingCatalogContent=body;
+  const rate=(detail.rates||[]).find(x=>x.status==='draft')||(detail.rates||[]).find(x=>x.status==='active')||null;
+  const form=$('catalogProductForm');editingCatalogProductId=id;editingCatalogRateId=rate?.status==='draft'?rate.id:'';editingCatalogOriginalRate=rate?.status==='active'?rate:null;editingCatalogContent=body;
   $('catalogType').value=group;$('catalogType').dispatchEvent(new Event('change'));
   $('catalogCategory').value=detail.categories?.[0]?.id||'';
   $('catalogFleetModel').value=p.fleet_vehicle_model_id||'';
@@ -219,8 +219,8 @@ const editCatalogProduct=async id=>{
   form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount||'';
   form.querySelector('[name=rate_unit]').value=rate?.rate_unit||'per_person';
   form.querySelector('[name=currency]').value=rate?.currency||'IDR';
-  $('catalogSaveStatus').textContent='Mengedit draft. Harga aktif tidak akan ditimpa.';
-  form.querySelector('button[type=submit]').textContent='Simpan perubahan draft';
+  $('catalogSaveStatus').textContent=p.status==='published'?'Mengedit konten terbit. Perubahan harga akan masuk sebagai usulan baru; harga aktif tidak ditimpa.':'Mengedit draft. Harga aktif tidak akan ditimpa.';
+  form.querySelector('button[type=submit]').textContent=p.status==='published'?'Simpan perubahan konten':'Simpan perubahan draft';
   $('catalogView')?.scrollIntoView({behavior:'smooth',block:'start'});
   showCatalogPanel('editor');window.scrollTo(0,0);
  }catch(err){notify(err.message||'Draft produk gagal dimuat.')}
@@ -293,11 +293,12 @@ $('catalogProductForm').addEventListener('submit',async e=>{
   const product=productResponse.product||productResponse,productId=product.id||editingCatalogProductId;
   await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/classification',{method:'PUT',body:JSON.stringify({commercial_group:group,reason:'Klasifikasi awal produk dari workspace CMS editor.'})});
   const ratePayload={label:rateLabel,amount:String(f.get('amount')),compare_at_amount:compare,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_person')};
+  const rateChanged=!editingCatalogOriginalRate||String(editingCatalogOriginalRate.amount)!==ratePayload.amount||String(editingCatalogOriginalRate.compare_at_amount||'')!==ratePayload.compare_at_amount||editingCatalogOriginalRate.label!==ratePayload.label||editingCatalogOriginalRate.rate_unit!==ratePayload.rate_unit||editingCatalogOriginalRate.currency!==ratePayload.currency;
   if(editingCatalogProductId&&editingCatalogRateId)await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates/'+encodeURIComponent(editingCatalogRateId),{method:'PUT',body:JSON.stringify(ratePayload)});
-  else await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates',{method:'POST',body:JSON.stringify(ratePayload)});
+  else if(rateChanged)await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates',{method:'POST',body:JSON.stringify(ratePayload)});
   $('catalogSaveStatus').textContent='Produk tersimpan sebagai draft. Harga menunggu keputusan Admin.';
-  notify(editingCatalogProductId?'Perubahan draft produk tersimpan.':'Draft produk dan harga usulan tersimpan.');
-  form.reset();editingCatalogProductId='';editingCatalogRateId='';form.querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';$('catalogSlug').value='';$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));await loadCatalog();showCatalogPanel('list');
+  notify(editingCatalogProductId?'Perubahan konten tersimpan. Jika harga berubah, periksa dan aktifkan harga baru dari daftar produk.':'Draft produk dan harga usulan tersimpan.');
+  form.reset();editingCatalogProductId='';editingCatalogRateId='';editingCatalogOriginalRate=null;form.querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';$('catalogSlug').value='';$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));await loadCatalog();showCatalogPanel('list');
  }catch(err){$('catalogSaveStatus').textContent=err.message||'Gagal menyimpan produk.';notify(err.message||'Gagal menyimpan produk.')}finally{button.disabled=false}
 });
 // Bedugul draft preview opens the actual public detail template and sends unsaved editor data
