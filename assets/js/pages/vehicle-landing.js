@@ -60,8 +60,9 @@ function applyProduct(product,preview=false){
  if(rateList){
   rateList.innerHTML=rates.length?rates.map(rate=>{
    const amount=Number(rate.amount),compare=Number(rate.compare_at_amount||0),unit=rate.rate_unit==='per_day'?'per hari':rate.rate_unit==='per_person'?'per orang':rate.rate_unit==='per_vehicle'?'per kendaraan':'per paket';
-   const service=rate.service_mode==='without_driver'?'Tanpa Sopir (Lepas Kunci)':'Dengan Sopir';
-   const duration=rate.service_mode==='without_driver'?'Durasi 24 jam':'Durasi layanan hingga 12 jam';
+   const serviceMode=rate.service_mode||(product.commercial_group==='rental_self_drive'?'without_driver':'with_driver');
+   const service=serviceMode==='without_driver'?'Tanpa Sopir (Lepas Kunci)':'Dengan Sopir';
+   const duration=serviceMode==='without_driver'?'Durasi 24 jam':'Durasi layanan hingga 12 jam';
    return '<div class="bt-rental-rate-option"><strong>'+service+'</strong><span class="bt-rental-rate-duration">'+duration+'</span><div class="bt-rental-rate-price">'+(compare>amount?'<del>'+money(compare)+'</del> ':'')+'<b>'+money(amount)+'</b></div><span class="bt-rental-rate-period">'+unit+'</span></div>';
   }).join(''):'<div class="bt-rental-rate-option"><strong>Harga belum tersedia</strong><span class="bt-rental-rate-duration">Hubungi Bali Trans untuk informasi tarif</span><b>—</b><span class="bt-rental-rate-period">Harga dikonfirmasi</span></div>';
  }
