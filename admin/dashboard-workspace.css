@@ -241,3 +241,53 @@ body.sidebar-open .bt-menu-scrim { display:block; }
   .bt-refresh-button { width:30px; height:30px; border:0; background:rgba(255,255,255,.12); color:#fff; }
   .bt-top-right { margin-left:auto; gap:12px; gap:8px; }
 }
+
+
+/* Workspace ergonomics: use the available desktop width and keep forms comfortable. */
+.content > .view:not(.bt-command-view) { width:100%; max-width:none; }
+.content > .view:not(.bt-command-view) { padding-top:20px; }
+.field-grid textarea,.repeat-row textarea,.workspace-form textarea {
+  min-height:112px;
+  width:100%;
+  max-width:100%;
+  padding:12px 13px;
+  font-size:14px;
+  line-height:1.55;
+}
+.field-grid input,.field-grid select,.repeat-row input,.repeat-row textarea,
+.workspace-form input,.workspace-form select,.workspace-form textarea {
+  min-height:42px;
+}
+@media (min-width:701px) {
+  .content > .view:not(.bt-command-view) { padding:22px 10px 36px; }
+  .field-grid textarea,.repeat-row textarea,.workspace-form textarea { min-height:128px; resize:vertical; }
+}
+@media (max-width:700px) {
+  .content { padding-top:14px; padding-bottom:calc(100px + env(safe-area-inset-bottom)); }
+  .content > .view:not(.bt-command-view) { padding:14px 0 28px; }
+  .content > .view:not(.bt-command-view) .heading { margin:0 0 17px; padding:0 2px; }
+  .content > .view:not(.bt-command-view) .section-card,
+  .content > .view:not(.bt-command-view) .form-card { padding:14px; margin-bottom:13px; }
+  .field-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .field-grid .wide { grid-column:1; }
+  .field-grid label,.workspace-form>label { font-size:12px; }
+  .field-grid input,.field-grid select,.repeat-row input,
+  .workspace-form input,.workspace-form select {
+    min-height:46px;
+    font-size:16px;
+    padding:11px 12px;
+  }
+  .field-grid textarea,.repeat-row textarea,.workspace-form textarea {
+    min-height:132px;
+    max-height:55vh;
+    resize:both;
+    overflow:auto;
+    font-size:16px;
+    padding:12px;
+    touch-action:pan-y;
+  }
+  .table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .workspace-table { min-width:620px; }
+  .bt-mobile-nav { display:grid; }
+  .bt-mobile-nav button { min-height:48px; }
+}
