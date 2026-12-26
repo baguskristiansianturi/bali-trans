@@ -1417,3 +1417,6 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - OpenAPI diperbarui. UI approval terpisah masih perlu diselesaikan sebelum workflow komersial dapat dipakai dari dashboard tanpa API manual.
 - Perubahan kode langsung ke `main`, tanpa PR. Commit terkait: `f02e1568f006d965dd8bd508bc5f87f08c7d8eed`, `6951a4c1e976a014f05c8fdcebf854003c8fb5ec`, `87aea36fb573057cc45987c5dafdbf79ad386807`, `70f6929237b2866bcdf4060adda44b20cc5de791`.
 - Hasil CI/deploy akan dicatat setelah status final tersedia.
+
+- CMS API-mode workspace ditambahkan aksi `Setujui harga` untuk rate draft dan `Publikasikan produk` untuk produk draft dengan rate active. Setelah approval, daftar memuat status harga disetujui; publikasi tetap tindakan terpisah.
+- Perubahan UI: commit `870a821226fbce011e747befdc89909a468d0c26`. CI/browser validation run `51954421014` (backend) dan `51954421056` (source) sedang berjalan; deploy ulang CMS menunggu hasil validasi.
