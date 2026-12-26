@@ -1360,3 +1360,37 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Commit UI utama: `cc7fc4a41fcfd5d35845290871308c7c1b8d79ca`; penyatuan single source CMS: `c17000400fb09d50e5ab707b6867f741d5be43d2`; pengalihan quick link: `c81d016a2d1cc705d91a495adb0194ebd79fafae`; fokus form harga usulan: `2ba94f5b71b7ad0bda8de211a975423b3dea09a8`; shortcut master kendaraan: `837de2a4719fa3d88fcea181ef676fab3b85664b`.
 - Batas yang belum selesai: edit/update produk existing pada CMS katalog; upload permanen Media Library (saat ini URL gambar); destination master relation (itinerary saat ini text locations); editorial blog/pages; explicit commercial rate approval and separation from publish lifecycle; fine-grained Content Editor/Admin/CS RBAC; complete preview/publication workflow. Backend publish endpoint still has legacy draft-rate activation behavior and must be corrected before exposing product publication controls.
 - Tidak ada migration/database production, data pelanggan/produk/booking nyata, ataupun deployment Railway yang dilakukan dalam pekerjaan ini. Dashboard server-backed UI berubah di repository; deploy Railway harus diverifikasi sebelum menyatakan dapat diuji di URL produksi.
+
+
+
+## 26 Desember 2026 — sinkronisasi CMS, katalog publik, dan data awal operasional
+
+### Perubahan aplikasi
+- Menyamakan CMS dengan lima kelompok komersial kanonis. Menghapus kelompok Rental Motor yang tidak termasuk taxonomy bisnis.
+- Menambahkan kartu Tiket Aktivitas & Pengalaman dan Perlu Klasifikasi; item lama yang belum diklasifikasikan tidak lagi di-default menjadi Paket Tur Harian.
+- Menambahkan workflow klasifikasi manual dengan alasan wajib dan history/audit. Kategori bisnis dipisahkan dari legacy `product_type`; tiket memakai `product_type=ticket`.
+- Public catalogue DTO kini menyertakan `commercial_group` dan mendukung filter kelompok yang tervalidasi.
+- Publishing tiket ditolak secara aman sampai entitlement/session/slot, capacity, supplier allotment, operator confirmation, voucher issuance dan expiry tersedia.
+- Memperbaiki dua error JavaScript bootstrap CMS: listener memakai `commandNav` yang tidak dideklarasikan, serta referensi callback renderer katalog sebelum inisialisasi. Ini sebelumnya menghentikan pembentukan workspace CMS dan Pengaturan setelah shell dashboard tampil.
+- Menghapus sebutan pra-peluncuran yang tidak boleh tampil dari aset CMS publik; label tetap Bali Trans.
+- Memperbarui backend CI agar memeriksa file JavaScript admin/member yang benar-benar ada; memperluas browser smoke untuk klasifikasi legacy dan ticket draft guard.
+
+### Migrasi dan pemeriksaan
+- Migration `022_canonical_groups_and_ticket_drafts.sql` diterapkan melalui migration runner backend; Neon production mencatat 23 migration rows.
+- Backend integration tests (termasuk PostgreSQL) / Go tests / vet / API build / Docker production image: CI run `51950947631` PASS pada commit `e9db973d887fe5bbd1e7fb0bdf0c39f8e34a89bb`.
+- Source validation run `51951263571` PASS: 57 halaman, authenticated Admin CMS workspace/persistence, Member invoice/payment status, Activity responsive, mobile/browser, asset, link dan content checks.
+- Railway runtime deployment `42d392f6-aaa2-4351-bb74-c42196dfc195` SUCCESS pada commit `38b6afca21c97b3d98e689ebc94b539687424706`.
+- Production verifier PASS: `/admin/` menampilkan halaman login CMS; `/readyz` HTTP 200 dengan `{"status":"ready"}`; catalogue filter `/api/v1/catalog/products?commercial_group=day_tour` HTTP 200.
+
+### Rekonsiliasi data produksi
+- Satu-satunya record `catalog_products` yang terbit adalah **Bedugul Tour Bali**, dengan legacy type `one_day_tour`, status `published`, dan dua rate aktif. Record legacy `tour_packages` terhubung ke record katalog yang sama.
+- Produk Bedugul diklasifikasikan ke `day_tour`. Nama, slug, konten, status terbit dan kedua rate tidak diubah. Riwayat klasifikasi menyimpan alasan: produk ini adalah paket wisata satu hari. Domain audit event juga dicatat; `changed_by`/actor kosong karena rekonsiliasi dilakukan melalui transaksi sistem, bukan sesi Owner, sehingga tidak mengatribusikannya kepada pengguna.
+- Setelah rekonsiliasi, verifier public API mengembalikan Bedugul Tour Bali dalam filter `day_tour`; response mengandung `commercial_group=day_tour`, ringkasan dan konten paket.
+- Kelompok terbit lain masih nol produk. Empat master model kendaraan tersedia (satu active, tiga draft), enam kategori armada aktif, tetapi tidak ada physical `fleet_units`. Availability search hanya menghitung unit fisik active; jangan membuat unit/plat/ownership/availability fiktif. Satu booking berstatus inquiry tidak mengunci armada.
+- Ticket product dan penjualan ticket fulfillment tetap diblok sampai fungsi slot, allotment, konfirmasi operator, voucher, validity dan redemption siap.
+
+### Status / batas penerimaan
+- CMS taxonomy, klasifikasi Bedugul, API filter publik, dashboard bootstrap, login page dan database readiness telah diperbaiki serta diverifikasi.
+- Dashboard dapat dipakai untuk mengelola data produk yang memang sudah ada; ini **belum berarti seluruh katalog layanan/front end sudah siap dijual**. Rental membutuhkan unit fisik aktual; kelompok produk selain Bedugul belum memiliki record published; tiket menunggu fulfillment.
+- Owner login dengan kredensial produksi dan acceptance test pada perangkat HP belum dilakukan dalam sesi ini. Jangan menyatakan booking rental atau ticketing sudah live hanya berdasarkan keberhasilan deployment.
+- Commits runtime: `3d467af306f055736ebdb0b4c79cbfa178361dca` (catalog sync), `8d31782160377a4123b1b64973ae29be1c64fe12` (CMS bootstrap), `e9db973d887fe5bbd1e7fb0bdf0c39f8e34a89bb` (catalog renderer init), `38b6afca21c97b3d98e689ebc94b539687424706` (public label + deployment).

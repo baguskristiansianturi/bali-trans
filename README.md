@@ -1,18 +1,26 @@
 # Bali Trans — Travel Website & CMS
 
-Repository utama untuk website publik Bali Trans dan pengembangan CMS operasional. Frontend publik saat ini masih disajikan sebagai website statis melalui GitHub Pages. Fondasi backend Go + PostgreSQL tersedia di folder backend dan sedang disempurnakan; belum ada VPS/database produksi yang terhubung. Karena itu, checkout dan booking publik belum boleh dianggap sebagai transaksi produksi.
+Repository utama untuk website publik dan CMS server-backed Bali Trans. Website publik tetap mempertahankan frontend yang ada; dashboard operasional disajikan oleh backend Go + PostgreSQL. Checkout/booking/payment tetap mengikuti capability yang benar-benar sudah aktif, bukan sekadar tampilan UI.
 
-Pengembangan mengikuti pendekatan production-first: bangun backend Go dan PostgreSQL yang persisten, uji alur nyata secara bertahap, dan integrasikan ke frontend yang sudah ada tanpa membuat ulang desain yang telah disetujui. Supabase tidak digunakan. Konten, harga, ketersediaan armada, dan klaim komersial tetap harus diverifikasi sebelum dipublikasikan sebagai penawaran aktif.
+## Status terverifikasi — 26 Desember 2026
+
+- **Dashboard admin:** [Buka CMS Bali Trans](https://bali-trans-api-production.up.railway.app/admin/).
+- **API:** [bali-trans-api-production.up.railway.app](https://bali-trans-api-production.up.railway.app). Database readiness `/readyz` terverifikasi HTTP 200.
+- **Runtime deployment aktif:** `42d392f6-aaa2-4351-bb74-c42196dfc195` — Railway SUCCESS; runtime commit `38b6afca21c97b3d98e689ebc94b539687424706`.
+- **Backend/database:** Go API terhubung ke Neon PostgreSQL; 23 migration rows diterapkan. Railway/Neon Free masih lingkungan transisi untuk uji/non-kritis, bukan hosting final.
+- **CMS/catalogue alignment:** lima kelompok komersial kanonis digunakan oleh CMS dan public catalogue API. Produk lama tanpa kelompok masuk antrean klasifikasi manual. Tiket tetap draft sampai slot/allotment/operator confirmation/voucher/expiry siap.
+- **Produk terbit saat snapshot:** satu produk, **Bedugul Tour Bali**, diklasifikasikan sebagai Paket Tur Harian; API filter `/api/v1/catalog/products?commercial_group=day_tour` mengembalikan produk tersebut (HTTP 200). Kelompok rental dengan sopir, rental tanpa sopir, tur beberapa hari, dan tiket belum memiliki produk terbit di database.
+- **Armada saat snapshot:** enam kategori; empat master model kendaraan (satu active, tiga draft); belum ada unit fisik pada `fleet_units`. Pencarian availability tidak akan mengarang ketersediaan tanpa unit aktual.
+- **Validasi:** source validation run `51951263571` PASS. Backend PostgreSQL integration/Go test/vet/API/container run `51950947631` PASS pada commit backend `e9db973d887fe5bbd1e7fb0bdf0c39f8e34a89bb`. Verifier Railway login CMS, database readiness, dan katalog Bedugul PASS.
+- **Batas operasional:** CMS dan paket Bedugul terhubung; belum menyatakan rental availability atau ticket fulfillment siap dipakai untuk transaksi. Owner login produksi dan acceptance test di HP masih perlu dilakukan.
 
 ## Prioritas pengembangan
 
-- Validate the homepage discovery flow and horizontal swipe/carousel behavior on mobile.
-- Validate breadcrumb hierarchy and back-navigation for every detail view.
-- Keep navigation, category filters, search, cards, and calls to action consistent.
-- Validate activity/package detail, date and option selection, cart, checkout steps, and the demo confirmation state.
-- Validate article listing, article detail, related content, and return navigation.
-- Keep footer sections, contact paths, and policy links consistent.
-- Clearly label any booking/payment UI as a prototype until a real backend and payment/booking process exist.
+- Daftarkan hanya unit armada fisik yang benar-benar tersedia, lalu lengkapi kapasitas/ownership/kondisi serta cek passenger-first availability.
+- Isi dan review produk untuk kelompok layanan lain melalui CMS; jangan menambah produk/harga/stock fiktif.
+- Selesaikan ticket session/slot, supplier allotment, operator confirmation, voucher issuance, expiry dan redemption sebelum membuka publikasi tiket.
+- Selesaikan pemisahan harga usulan dan rate resmi serta approval komersial sebelum memperluas penjualan.
+- Lanjutkan security, backup off-server/restore drill, dan migrasi ke Hostinger VPS saat siap.
 
 ## Repository architecture
 

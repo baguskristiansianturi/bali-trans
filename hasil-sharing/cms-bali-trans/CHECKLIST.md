@@ -1,8 +1,24 @@
 # Checklist Aktif — Pengembangan Bali Trans
 
-Snapshot: 25 Desember 2026 — backend foundation, CRM customer API, canonical catalogue API, reservation + fleet APIs, serta workspace admin Booking + Fleet telah deployed dan diuji; domain perusahaan lain tetap bertahap. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run lama disimpan di `PROGRESS-LOG.md`; jangan menumpuk catatan harian panjang di bawah checklist ini.
+Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping, dan navigasi workspace sudah disinkronkan serta deployed. Satu produk terbit Bedugul sudah diklasifikasikan ke Paket Tur Harian dan terverifikasi muncul dari API produksi. Kesiapan rental masih terbatas karena belum ada unit fisik yang terdaftar; tiket tetap draft sampai fulfillment siap. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run disimpan di `PROGRESS-LOG.md`.
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
+
+## Status operasional terbaru — 26 Desember 2026
+
+- [x] CMS memakai tepat lima kelompok komersial kanonis: Sewa Mobil dengan Sopir, Sewa Mobil Tanpa Sopir, Paket Tur Harian, Paket Tur Beberapa Hari, dan Tiket Aktivitas & Pengalaman. Kelompok nonkanonis Rental Motor dihapus.
+- [x] Produk lama tanpa kelompok komersial tidak lagi otomatis dimasukkan ke Paket Tur Harian. Produk masuk antrean **Perlu Klasifikasi** dan perubahan membutuhkan alasan 10–500 karakter yang dicatat ke riwayat klasifikasi.
+- [x] CMS menampilkan kartu Tiket Aktivitas & Pengalaman serta antrean Perlu Klasifikasi. Produk tiket menggunakan product_type `ticket`; publikasi tiket ditolak sampai sesi/slot, kapasitas, allotment supplier, konfirmasi operator, penerbitan voucher, dan masa berlaku tersedia.
+- [x] Public catalogue API mengembalikan `commercial_group` dan menerima filter kelompok kanonis.
+- [x] Perbaiki dua error inisialisasi `admin/api-admin.js` yang sebelumnya menghentikan pembuatan workspace: referensi `commandNav` yang tidak didefinisikan dan callback renderer katalog yang dibaca sebelum deklarasinya.
+- [x] Railway production deployment `42d392f6-aaa2-4351-bb74-c42196dfc195` SUCCESS pada runtime commit `38b6afca21c97b3d98e689ebc94b539687424706`. Admin login page, database readiness, dan filter public catalogue sudah diverifikasi.
+- [x] Produk `Bedugul Tour Bali` (legacy type `one_day_tour`) diklasifikasikan ke `day_tour`; konten dan dua rate aktif tidak diubah. Perubahan disertai row classification history dan domain audit event.
+- [!] Data produksi katalog yang terbit saat verifikasi: Paket Tur Harian 1 produk (Bedugul); Sewa Mobil dengan Sopir 0; Sewa Mobil Tanpa Sopir 0; Paket Tur Beberapa Hari 0; Tiket Aktivitas & Pengalaman 0. Kategori kosong tidak boleh ditampilkan sebagai produk aktif.
+- [!] Armada: enam kategori armada tersedia; empat master model kendaraan tersimpan (satu active, tiga draft), tetapi `fleet_units` masih 0. Pencarian ketersediaan hanya menghitung unit fisik aktif; jangan mengarang unit, plat, kepemilikan, atau availability. Rental belum siap menerima booking kendaraan sampai unit aktual dimasukkan.
+- [!] Tiket aktivitas belum siap dijual sebagai tiket digital karena fulfillment, allotment/slot, voucher dan redemption belum tersedia.
+- [!] Verifikasi live menggunakan halaman login CMS dan API readiness; autentikasi dengan kredensial Owner nyata serta acceptance test visual pasca-login pada HP masih perlu dilakukan.
+- [x] Source validation run `51951263571` SUCCESS pada HEAD runtime; backend Go integration/Go vet/API build/container validation run `51950947631` SUCCESS pada commit `e9db973d887fe5bbd1e7fb0bdf0c39f8e34a89bb` (kode backend tidak berubah setelah run itu).
+- [x] Verifier produksi: login admin `78e1c03d-c26c-4d50-9a18-bdef1c2e764c`; readiness `c8687ee4-110f-473c-b7fc-82689d1b9387`; katalog tur harian `23959fd3-08bf-47fe-a2ba-f57267a98ae0`.
 
 ## P0 — Fondasi sistem bisnis, workspace internal, dan integrasi frontend bertahap
 
