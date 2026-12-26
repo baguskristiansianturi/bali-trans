@@ -22,7 +22,8 @@ Modul blog terpisah. Seluruh pengembangan isi blog harus mengikuti standar edito
 - `pustaka-blok.html` — katalog visual blok konten reusable.
 - `architecture/` — standar editorial, SEO, desain, dan arsitektur.
 - `components/` — dokumentasi komponen blog.
-- `assets/css/` dan `assets/js/` — aset khusus blog.
+- `assets/css/blog-layout.css` — pembungkus halaman bersama untuk katalog dan artikel (lebar maksimum, gutter, dan aturan shell blog).
+- `assets/css/` dan `assets/js/` — aset khusus blog; `blog.css` hanya mengatur katalog, sedangkan CSS master artikel hanya mengatur isi editorial.
 - `assets/images/` — foto editorial lokal dan placeholder gambar; hindari sumber gambar eksternal saat halaman dirender.
 
 ## Aturan halaman internal
