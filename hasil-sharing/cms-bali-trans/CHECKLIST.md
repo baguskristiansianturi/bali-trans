@@ -15,6 +15,16 @@ Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping
 - [x] Verifier produksi PASS: `/readyz` HTTP 200 dalam 356 ms; `/admin/` menampilkan form login CMS.
 - [!] Data armada produksi masih memerlukan unit fisik aktual. Perbaikan ini membuka jalur pendaftaran; tidak otomatis menambah kendaraan. Owner/admin perlu memasukkan kendaraan nyata berikut kategori, kapasitas, tahun, kepemilikan, dan plat jika tersedia.
 
+
+## 26 Desember 2026 — pemisahan persetujuan harga dan publikasi produk
+
+- [x] Tambahkan endpoint Owner/Admin untuk menyetujui rate draft secara eksplisit: `POST /api/v1/admin/catalog/products/{id}/rates/{rate_id}/approve`.
+- [x] Publikasi produk tidak lagi mengaktifkan semua rate draft secara otomatis. Produk hanya dapat dipublikasikan jika sedikitnya satu rate positif sudah berstatus active melalui persetujuan terpisah.
+- [x] Rate yang belum disetujui tetap draft dan tidak dapat dipakai quote/booking; approval dicatat sebagai audit event `approve` pada resource `pricing_rate`.
+- [x] OpenAPI diperbarui untuk endpoint approval dan perilaku draft.
+- [~] PostgreSQL integration CI dan production deployment untuk perubahan ini sedang diverifikasi.
+- [ ] UI CMS perlu menampilkan aksi Setujui Harga secara terpisah dari Publikasikan Produk; jangan menyatukan dua persetujuan ini.
+
 ## Status operasional terbaru — 26 Desember 2026
 
 - [x] CMS memakai tepat lima kelompok komersial kanonis: Sewa Mobil dengan Sopir, Sewa Mobil Tanpa Sopir, Paket Tur Harian, Paket Tur Beberapa Hari, dan Tiket Aktivitas & Pengalaman. Kelompok nonkanonis Rental Motor dihapus.
