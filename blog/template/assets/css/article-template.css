@@ -338,14 +338,6 @@
 
 
 /* Article navigation, clear separation, and next-reading modules. */
-body.bt-article-page .bt-home-site-header{
-  position:relative!important;
-  background:#fff!important;
-  border-bottom:1px solid #e5ebe8!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
 .bt-article-page .bt-library-page .bt-article-breadcrumb,
 body.bt-article-page .bt-article-breadcrumb{
   display:flex;
