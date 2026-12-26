@@ -137,6 +137,9 @@
     }catch(error){console.warn('Bali Trans published Bedugul data is temporarily unavailable.',error)}
   }
   if (PREVIEW_MODE) {
+    const previewGrid=document.querySelector('.bedugul-plan-grid');
+    const previewPricingSection=previewGrid?.closest('section');
+    if(previewPricingSection)previewPricingSection.hidden=true;
     const robots=document.querySelector('meta[name="robots"]');
     if(robots)robots.setAttribute('content','noindex,nofollow');
     const banner=element('div','', 'PREVIEW DRAFT · Tampilan pratinjau CMS — belum dipublikasikan');
