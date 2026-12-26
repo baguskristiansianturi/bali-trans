@@ -149,7 +149,7 @@ const showCatalogPanel=panel=>{catalogHome.classList.toggle('hidden',panel!=='ho
 catalogHome.addEventListener('click',e=>{const card=e.target.closest('[data-catalog-group]');if(!card)return;activeCatalogGroup=card.dataset.catalogGroup;$('catalogGroupTitle').textContent=catalogGroupLabels[activeCatalogGroup];$('catalogListSearch').value='';$('catalogNewProduct').hidden=activeCatalogGroup==='unclassified';$('catalogClassificationPanel').classList.add('hidden');renderCatalogProductList();showCatalogPanel('list')});
 $('catalogBackHome').addEventListener('click',()=>{$('catalogClassificationPanel').classList.add('hidden');showCatalogPanel('home')});
 $('catalogBackList').addEventListener('click',()=>showCatalogPanel('list'));
-$('catalogNewProduct').addEventListener('click',async()=>{if(activeCatalogGroup==='unclassified'){notify('Produk lama harus diklasifikasikan terlebih dahulu.');return}editingCatalogProductId='';editingCatalogRateId='';editingCatalogContent={};editingCatalogOriginalRate=null;$('catalogProductForm').reset();$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));$('catalogSaveStatus').textContent='Produk baru akan disimpan sebagai draft.';$('catalogProductForm').querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';await Promise.all([loadCatalogCategories(),loadCatalogFleetModels()]);showCatalogPanel('editor');window.scrollTo(0,0)});
+$('catalogNewProduct').addEventListener('click',async()=>{if(activeCatalogGroup==='unclassified'){notify('Produk lama harus diklasifikasikan terlebih dahulu.');return}editingCatalogProductId='';editingCatalogRateId='';editingCatalogContent={};editingCatalogOriginalRate=null;editingCatalogProductStatus='draft';$('catalogProductForm').reset();$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));$('catalogSaveStatus').textContent='Produk baru akan disimpan sebagai draft.';$('catalogProductForm').querySelector('#catalogPublishSubmit').textContent='Simpan & terbitkan';$('catalogProductForm').querySelector('#catalogSaveDraft').hidden=false;$('catalogProductForm').querySelector('#catalogPublishSubmit').hidden=false;await Promise.all([loadCatalogCategories(),loadCatalogFleetModels()]);showCatalogPanel('editor');window.scrollTo(0,0)});
 $('catalogListSearch').addEventListener('input',()=>renderCatalogProductList());
 
 const formatCatalogMoney=(v,currency='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency,maximumFractionDigits:2}).format(Number(v||0));
@@ -191,7 +191,7 @@ const renderCatalogProductList=()=>{
 const loadCatalogProducts=async()=>{
  const d=await api('/admin/catalog/products?limit=100'),rows=d.items||[];
  const details=await Promise.all(rows.map(async x=>{try{return await api('/admin/catalog/products/'+encodeURIComponent(x.id))}catch{return null}}));
- catalogProductRows=rows.map((x,i)=>({...x,_rate:(details[i]?.rates||[]).find(r=>r.status==='draft')||(details[i]?.rates||[])[0]}));
+ catalogProductRows=rows.map((x,i)=>({...x,_rate:(details[i]?.rates||[]).find(r=>r.status==='draft')||(details[i]?.rates||[]).find(r=>r.status==='active')||null}));
  Object.keys(catalogGroupLabels).forEach(g=>{const el=catalogHome.querySelector('[data-group-count="'+g+'"]');if(el)el.textContent=catalogProductRows.filter(x=>catalogGroupOf(x)===g).length+' produk'});const tourTotal=catalogHome.querySelector('[data-group-count="tour_total"]');if(tourTotal)tourTotal.textContent=catalogProductRows.filter(x=>['day_tour','multi_day_tour'].includes(catalogGroupOf(x))).length+' produk';
  renderCatalogProductList();
 };
@@ -208,7 +208,7 @@ const editCatalogProduct=async id=>{
   $('catalogCategory').value=detail.categories?.[0]?.id||'';
   $('catalogFleetModel').value=p.fleet_vehicle_model_id||'';
   $('catalogName').value=p.name||'';$('catalogSlug').value=p.slug||'';
-  form.querySelector('[name=rate_label]').value=rate?.label||'Harga usulan';
+  form.querySelector('[name=rate_label]').value=rate?.label||'Per hari';
   const pricingOptions=Array.isArray(body.pricing_options)?body.pricing_options:[];
   const matchingOption=pricingOptions.find(option=>option.label===(rate?.label||''))||pricingOptions[0]||{};
   form.querySelector('[name=rate_included]').value=(matchingOption.included||[]).join('\n');
@@ -221,12 +221,14 @@ const editCatalogProduct=async id=>{
   form.querySelector('[name=itinerary]').value=days.map(day=>group==='multi_day_tour'?'Hari '+day.day_number+' | '+(day.title||'')+' | '+(day.description||'')+' | '+(day.items||[]).map(x=>x.location_name||x.title).filter(Boolean).join('; '):(day.items||[]).map(x=>[String(x.start_time||'').slice(0,5),x.title||'',x.description||'',x.location_name||x.title||''].join(' | ')).filter(x=>x.trim().replaceAll('|','')).join('\n')).join('\n');
   form.querySelector('[name=faqs]').value=(detail.faqs||[]).map(x=>x.question+' | '+x.answer).join('\n');
   const seo=detail.seo||{};form.querySelector('[name=seo_title]').value=seo.meta_title||'';form.querySelector('[name=seo_description]').value=seo.meta_description||'';
-  form.querySelector('[name=amount]').value=rate?.amount||'';
-  form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount||'';
+  form.querySelector('[name=amount]').value=rate?.compare_at_amount||rate?.amount||'';
+  form.querySelector('[name=compare_at_amount]').value=rate?.compare_at_amount?rate.amount:'';
   form.querySelector('[name=rate_unit]').value=rate?.rate_unit||'per_person';
   form.querySelector('[name=currency]').value=rate?.currency||'IDR';
-  $('catalogSaveStatus').textContent=p.status==='published'?'Mengedit konten terbit. Perubahan harga akan masuk sebagai usulan baru; harga aktif tidak ditimpa.':'Mengedit draft. Harga aktif tidak akan ditimpa.';
-  form.querySelector('button[type=submit]').textContent=p.status==='published'?'Simpan perubahan konten':'Simpan perubahan draft';
+  editingCatalogProductStatus=p.status;
+  $('catalogSaveStatus').textContent=p.status==='published'?'Perubahan konten tersimpan langsung ke website. Harga baru diterapkan saat tombol Simpan perubahan ditekan.':'Produk masih draft. Pilih Simpan draft atau Simpan & terbitkan.';
+  form.querySelector('#catalogSaveDraft').hidden=p.status==='published';
+  form.querySelector('#catalogPublishSubmit').textContent=p.status==='published'?'Simpan perubahan langsung':'Simpan & terbitkan';
   $('catalogView')?.scrollIntoView({behavior:'smooth',block:'start'});
   showCatalogPanel('editor');window.scrollTo(0,0);
  }catch(err){notify(err.message||'Draft produk gagal dimuat.')}
