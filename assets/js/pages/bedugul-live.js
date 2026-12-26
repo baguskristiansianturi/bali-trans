@@ -62,6 +62,29 @@
     const heroSubtitle=hero?.querySelector('.dolphin-hero-subtitle');
     if(content.hero_eyebrow&&heroEyebrow)heroEyebrow.textContent=content.hero_eyebrow;
     if(content.hero_subtitle&&heroSubtitle)heroSubtitle.textContent=content.hero_subtitle;
+    const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
+    setText('.dolphin-places-section .dolphin-eyebrow',content.destinations_eyebrow);
+    setText('.dolphin-places-section .dolphin-section-heading h2',content.destinations_title);
+    setText('.dolphin-places-section .dolphin-section-heading p',content.destinations_description);
+    setText('.dolphin-itinerary-section .dolphin-eyebrow',content.itinerary_eyebrow);
+    setText('.dolphin-itinerary-section .dolphin-section-heading h2',content.itinerary_title);
+    setText('.dolphin-itinerary-section .dolphin-section-heading p',content.itinerary_description);
+    setText('#bedugul-rencana .dolphin-eyebrow',content.pricing_eyebrow);
+    setText('#bedugul-rencana h2',content.pricing_title);
+    setText('#bedugul-rencana .dolphin-section-intro p',content.pricing_description);
+    setText('.dolphin-details-grid .dolphin-info-panel:first-child .dolphin-eyebrow',content.trip_info_eyebrow);
+    setText('.dolphin-details-grid .dolphin-info-panel:first-child h2',content.trip_info_title);
+    setText('.dolphin-details-grid .dolphin-info-panel:last-child .dolphin-eyebrow',content.service_eyebrow);
+    setText('.dolphin-faq-grid',null);
+    setText('.dolphin-faq-section .dolphin-eyebrow',content.faq_eyebrow);
+    setText('.dolphin-faq-section h2',content.faq_title);
+    setText('.dolphin-faq-section .dolphin-section-heading p',content.faq_description);
+    setText('.dolphin-related-section .dolphin-eyebrow',content.related_eyebrow);
+    setText('.dolphin-related-section .dolphin-section-heading p',content.related_description);
+    const book=hero?.querySelector('.bedugul-booking-cta'),itineraryLink=hero?.querySelector('.bedugul-itinerary-cta');
+    if(content.hero_booking_label&&book)book.textContent=content.hero_booking_label;
+    if(content.hero_booking_url&&book)book.href=content.hero_booking_url;
+    if(content.hero_itinerary_label&&itineraryLink)itineraryLink.textContent=content.hero_itinerary_label;
     if(Array.isArray(content.hero_facts)&&content.hero_facts.length){
       const facts=hero?.querySelector('.dolphin-hero-facts');
       if(facts){facts.replaceChildren();content.hero_facts.forEach((fact,index)=>{const span=element('span');const icon=element('i');icon.className=['fas fa-clock','fas fa-car-side','fas fa-mountain-sun','fas fa-route'][index%4];icon.setAttribute('aria-hidden','true');span.append(icon,document.createTextNode(' '+fact));facts.append(span)})}
