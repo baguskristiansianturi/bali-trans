@@ -1394,3 +1394,16 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Dashboard dapat dipakai untuk mengelola data produk yang memang sudah ada; ini **belum berarti seluruh katalog layanan/front end sudah siap dijual**. Rental membutuhkan unit fisik aktual; kelompok produk selain Bedugul belum memiliki record published; tiket menunggu fulfillment.
 - Owner login dengan kredensial produksi dan acceptance test pada perangkat HP belum dilakukan dalam sesi ini. Jangan menyatakan booking rental atau ticketing sudah live hanya berdasarkan keberhasilan deployment.
 - Commits runtime: `3d467af306f055736ebdb0b4c79cbfa178361dca` (catalog sync), `8d31782160377a4123b1b64973ae29be1c64fe12` (CMS bootstrap), `e9db973d887fe5bbd1e7fb0bdf0c39f8e34a89bb` (catalog renderer init), `38b6afca21c97b3d98e689ebc94b539687424706` (public label + deployment).
+
+
+## 26 Desember 2026 — perbaikan jalur pendaftaran unit armada
+
+- Root cause: `fleet_units.unit_code` adalah `NOT NULL UNIQUE`, sedangkan form Armada & Kendaraan mengirim string kosong. Endpoint mencoba memasukkan NULL melalui `NULLIF($2,'')`, sehingga pendaftaran unit dari CMS gagal pada database produksi.
+- Backend kini menghasilkan kode inventaris internal `BT-ARM-XXXXXXXXXX` bila unit_code tidak diberikan, dengan UUID database; respons create mengembalikan kode yang sama. Nomor polisi tetap NULL sampai admin memasukkan nilai aktual.
+- Workspace Armada kini menampilkan kode inventaris internal sebagai kolom terpisah dari nomor polisi.
+- Test integrasi PostgreSQL `TestFleetModelAndPhysicalUnitRegistration` sekarang mengirim payload tanpa unit_code dan memverifikasi kode unik terbuat serta nomor polisi tetap NULL.
+- Commit kode langsung ke main (tanpa PR): `524d022b74c5b99c282d9558861d816c281f7b23` — `Fix fleet unit registration with generated inventory codes`.
+- Backend CI run `51953154095` SUCCESS (Go/PostgreSQL integration, vet, API build, Docker image).
+- Source validation run `51953153984` SUCCESS (Admin CMS, Member invoices, Activity responsive, mobile, JS/assets/links).
+- Railway deployment `eff3941d-1812-4e48-98b2-62eba420b171` SUCCESS. Production `/readyz` HTTP 200; browser verifier opened `/admin/` and found `#apiLoginForm` and "Masuk ke CMS".
+- Production fleet data was not fabricated or mutated; still zero physical units at last inspection. Next operational step is Owner entering actual units and verifying each capacity/category before allowing availability search and rental bookings.

@@ -4,6 +4,17 @@ Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping
 
 **Legenda:** `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai dan memiliki bukti · `[!]` terblokir/menunggu prasyarat atau keputusan.
 
+## 26 Desember 2026 — perbaikan pendaftaran unit armada
+
+- [x] Pendaftaran unit armada tidak lagi gagal ketika form mengirim `unit_code` kosong. Backend membuat kode inventaris unik `BT-ARM-XXXXXXXXXX` menggunakan `gen_random_uuid()`; kode dikembalikan oleh API dan ditampilkan pada daftar unit.
+- [x] Nomor polisi tetap NULL sampai Owner/admin memasukkan nomor polisi aktual. Tidak ada plat atau kendaraan contoh yang dibuat.
+- [x] Test integrasi PostgreSQL diperbarui agar membuat unit tanpa kode inventaris, memastikan kode otomatis terbit dan nomor polisi tetap kosong.
+- [x] Backend CI run `51953154095` SUCCESS: Go tests (termasuk PostgreSQL), vet, API build, Docker image build.
+- [x] Source validation run `51953153984` SUCCESS: authenticated Admin CMS workspace/persistence, Member invoice/payment, Activity responsive, mobile browser, JS syntax, links, assets dan content.
+- [x] Railway production deployment `eff3941d-1812-4e48-98b2-62eba420b171` SUCCESS pada commit `524d022b74c5b99c282d9558861d816c281f7b23`.
+- [x] Verifier produksi PASS: `/readyz` HTTP 200 dalam 356 ms; `/admin/` menampilkan form login CMS.
+- [!] Data armada produksi masih memerlukan unit fisik aktual. Perbaikan ini membuka jalur pendaftaran; tidak otomatis menambah kendaraan. Owner/admin perlu memasukkan kendaraan nyata berikut kategori, kapasitas, tahun, kepemilikan, dan plat jika tersedia.
+
 ## Status operasional terbaru — 26 Desember 2026
 
 - [x] CMS memakai tepat lima kelompok komersial kanonis: Sewa Mobil dengan Sopir, Sewa Mobil Tanpa Sopir, Paket Tur Harian, Paket Tur Beberapa Hari, dan Tiket Aktivitas & Pengalaman. Kelompok nonkanonis Rental Motor dihapus.
