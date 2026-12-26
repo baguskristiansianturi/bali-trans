@@ -30,11 +30,11 @@ func parseFleetCalendarRange(r *http.Request) (time.Time,time.Time,bool) {
 func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request) {
 	start,end,ok:=parseFleetCalendarRange(r)
 	if !ok { writeError(w,http.StatusBadRequest,"start_date dan end_date wajib berformat YYYY-MM-DD dan rentang maksimal satu tahun");return }
-	rows,err:=a.db.Query(r.Context(),`SELECT p.slug,p.name,COALESCE(p.content->>'vehicle_code',''),m.id::text,COALESCE(m.passenger_capacity,0),
+	rows,err:=a.db.Query(r.Context(),`SELECT DISTINCT ON (m.id) p.slug,p.name,COALESCE(p.content->>'vehicle_code',''),m.id::text,COALESCE(m.passenger_capacity,0),
 		NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks b WHERE b.vehicle_model_id=m.id AND b.status='active' AND b.starts_on<=$2 AND b.ends_on>=$1) AS available
 		FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
 		WHERE p.status='published' AND p.product_type='car_rental' AND p.commercial_group IN ('rental_with_driver','rental_self_drive')
-		AND m.status='active' ORDER BY m.make,m.model`,start,end)
+		AND m.status='active' ORDER BY m.id,p.commercial_group`,start,end)
 	if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }
 	type item struct { Slug string `json:"slug"`; Name string `json:"name"`; VehicleCode string `json:"vehicle_code"`; ModelID string `json:"model_id"`; PassengerCapacity int `json:"passenger_capacity"`; Available bool `json:"available"` }
 	items:=make([]item,0)
