@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -47,7 +48,7 @@ type publicCatalogProduct struct {
 	Slug string `json:"slug"`
 	Name string `json:"name"`
 	Summary string `json:"summary"`
-	Content []byte `json:"content"`
+	Content json.RawMessage `json:"content"`
 	Rates []publicCatalogRate `json:"rates"`
 	Categories []map[string]string `json:"categories"`
 	ItineraryDays []publicCatalogItineraryDay `json:"itinerary_days"`
