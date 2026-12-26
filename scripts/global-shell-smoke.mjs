@@ -101,8 +101,14 @@ try {
   }
   console.log('PASS all ' + shellPages.length + ' HTML pages that load the shared shell.');
 
+  const vehicleDetail = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await vehicleDetail.goto('http://127.0.0.1:4174' + prefix + '/detail-mobil-bali.html?vehicle=xpander', { waitUntil: 'domcontentloaded' });
+  assert.equal(new URL(vehicleDetail.url()).pathname, prefix + '/detail-mobil-bali.html', 'shared vehicle detail must retain the reusable template route');
+  assert.equal(new URL(vehicleDetail.url()).searchParams.get('vehicle'), 'xpander', 'shared vehicle detail must retain the selected vehicle');
+  console.log('PASS shared vehicle detail template retains the selected model.');
+  await vehicleDetail.close();
+
   const redirects = [
-    { from: '/detail-mobil-bali.html?vehicle=xpander', to: '/kendaraan-mitsubishi-xpander.html' },
     { from: '/private-transport.html', to: '/sewa-mobil-bali.html' },
     { from: '/bali-adventure-activities.html', to: '/bali-activity/' },
     { from: '/blog/pustaka-blok.html', to: '/blog/pustaka-blok/' },
