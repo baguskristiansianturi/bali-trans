@@ -42,7 +42,9 @@ function applyProduct(product,preview=false){
  document.title=title;
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=metaDescription;
  const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=title;
+ const twitterTitle=document.querySelector('meta[name="twitter:title"]');if(twitterTitle)twitterTitle.content=title;
  const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=metaDescription;
+ const twitterDesc=document.querySelector('meta[name="twitter:description"]');if(twitterDesc)twitterDesc.content=metaDescription;
  const canonical=document.querySelector('link[rel="canonical"]');
  if(canonical){const path=id==='calya'&&location.pathname.endsWith('sewa-mobil-calya-bali.html')?'sewa-mobil-calya-bali.html':'detail-mobil-bali.html?vehicle='+encodeURIComponent(id);canonical.href='https://baguskristiansianturi.github.io/bali-trans/'+path}
  const ogURL=document.querySelector('meta[property="og:url"]');if(ogURL)ogURL.content=canonical?.href||location.href;
@@ -56,7 +58,7 @@ function applyProduct(product,preview=false){
  if(imageURL&&image){image.src=imageURL;image.alt='Tampilan kendaraan '+name;image.hidden=false;if(placeholder)placeholder.hidden=true}
  else if(image){image.removeAttribute('src');image.hidden=true;if(placeholder)placeholder.hidden=false}
  setText('vRateTitle','Harga sewa '+name+' Bali');
- const rateList=$('vRateList'),rates=(product.rates||[]).filter(rate=>Number(rate.amount)>0);
+ const rateList=$('vRateList'),rates=(product.rates||[]).filter(rate=>Number(rate.amount)>0);rateList?.closest('.bt-rental-rate-section')?.setAttribute('aria-label','Harga dan fasilitas sewa '+name);
  if(rateList){
   rateList.innerHTML=rates.length?rates.map(rate=>{
    const amount=Number(rate.amount),compare=Number(rate.compare_at_amount||0),unit=rate.rate_unit==='per_day'?'per hari':rate.rate_unit==='per_person'?'per orang':rate.rate_unit==='per_vehicle'?'per kendaraan':'per paket';
