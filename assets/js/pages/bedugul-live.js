@@ -45,15 +45,15 @@
   function updateDescription(pkg) {
     text(document.querySelector('#bedugul-title'), pkg.name);
     text(document.querySelector('.dolphin-hero-content > p:not(.dolphin-hero-subtitle)'), pkg.summary);
+    const subtitle=document.querySelector('.dolphin-hero-subtitle');if(subtitle)subtitle.textContent=pkg.durationLabel||'Paket wisata Bali';
     const description = document.querySelector('.dolphin-description-copy');
     if (description && pkg.description) {
       description.querySelectorAll('p').forEach(node => node.remove());
       String(pkg.description).split(/\n\s*\n/).filter(Boolean).forEach(paragraph => description.append(element('p','',paragraph.trim())));
     }
-    if (pkg.imageUrl) {
-      const image = document.querySelector('.dolphin-description-media img');
-      if (image) { image.src = pkg.imageUrl; image.alt = pkg.imageAlt || pkg.name; }
-    }
+    const image=document.querySelector('.dolphin-description-media img'),placeholder=document.getElementById('tourImagePlaceholder');
+    if(pkg.imageUrl){if(image){image.src=pkg.imageUrl;image.alt=pkg.imageAlt||pkg.name;image.hidden=false}if(placeholder)placeholder.hidden=true}
+    else{if(image)image.hidden=true;if(placeholder)placeholder.hidden=false}
   }
   function updatePrices(pkg) {
     const grid = document.querySelector('.bedugul-plan-grid');
@@ -121,6 +121,7 @@
     return {
       name:product.name,summary:product.summary,description:content.description||'',
       imageUrl:content.image_url||'',imageAlt:content.image_alt||product.name,
+      durationLabel:content.duration_label||(product.commercial_group==='multi_day_tour'?(Number(content.duration_days||itinerary.length||0)+' Hari'+(content.duration_nights!==undefined&&content.duration_nights!==null?' '+Number(content.duration_nights)+' Malam':'')):'One Day Tour Bali'),
       prices,itinerary,faqs:product.faqs||[],
       seoTitle:product.seo?.meta_title||'',seoDescription:product.seo?.meta_description||''
     };
