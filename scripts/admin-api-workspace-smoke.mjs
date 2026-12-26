@@ -88,7 +88,7 @@ try{
   const adminPath=await page.evaluate(()=>location.pathname);
   for(const name of ['bookings','fleet','crm','pricing','reviews','finance','catalog','settings']){
    await openView(name);
-   await page.waitForFunction(viewName=>{const el=document.getElementById('view-'+viewName);return !!el&&!el.classList.contains('hidden')},name);
+   await page.waitForFunction(viewName=>{const el=document.getElementById('view-'+viewName);return !!el&&!el.classList.contains('hidden')},name,{timeout:6000}).catch(async error=>{const state=await page.evaluate(viewName=>({requested:viewName,bodyClass:document.body.className,views:[...document.querySelectorAll('.view')].map(el=>({id:el.id,hidden:el.classList.contains('hidden'),display:getComputedStyle(el).display})),nav:[...document.querySelectorAll('.sidebar .side-link[data-view]')].map(el=>({view:el.dataset.view,active:el.classList.contains('active'),text:el.textContent.trim()})),errors:window.__BALI_ADMIN_BOOT_ERROR||null}),name);throw new Error('Workspace view did not become visible: '+JSON.stringify(state)+'; '+error.message)});
    const navState=await page.evaluate(viewName=>({path:location.pathname,locked:document.body.classList.contains('api-locked'),sidebarLinks:document.querySelectorAll('.sidebar .side-link[data-view]').length,active:document.querySelector('.sidebar .side-link.active')?.dataset.view,menuOpen:document.body.classList.contains('sidebar-open')}),name);
    if(navState.path!==adminPath||navState.locked||navState.sidebarLinks<7||navState.active!==name||navState.menuOpen)throw new Error('Workspace navigation became inconsistent at '+name+': '+JSON.stringify(navState));
   }
