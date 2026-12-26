@@ -273,7 +273,9 @@ const parseCatalogFAQs=raw=>String(raw||'').split(/\r?\n/).map(x=>x.trim()).filt
 const itineraryBuilder=$('catalogItineraryBuilder'),itineraryRaw=$('catalogItineraryRaw');
 const itineraryEscape=escapeHTML;
 function renderCatalogItineraryBuilder(raw=''){
- const group=$('catalogType').value,multi=group==='multi_day_tour';
+ const group=$('catalogType').value,multi=group==='multi_day_tour',isTour=group==='day_tour'||multi;
+ const wrapper=itineraryBuilder.closest('.catalog-itinerary-editor');wrapper?.classList.toggle('hidden',!isTour);itineraryRaw.hidden=isTour;
+ if(!isTour){itineraryBuilder.replaceChildren();return}
  let days=[];
  try{days=parseCatalogItinerary(raw,group)}catch{}
  if(multi&&!days.length)days=[{day_number:1,title:'Hari 1',description:'',items:[]}];
@@ -289,7 +291,7 @@ function renderCatalogItineraryBuilder(raw=''){
  syncCatalogItineraryField();
 }
 function syncCatalogItineraryField(){
- if(!itineraryBuilder||!itineraryRaw)return;
+ if(!itineraryBuilder||!itineraryRaw||!['day_tour','multi_day_tour'].includes($('catalogType').value))return;
  if($('catalogType').value==='multi_day_tour'){
   itineraryRaw.value=[...itineraryBuilder.querySelectorAll('[data-itinerary-day]')].map((day,index)=>{
    const title=day.querySelector('[data-day-title]')?.value.trim()||('Hari '+(index+1));
