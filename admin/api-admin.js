@@ -283,31 +283,52 @@ const parseCatalogItinerary=(raw,group)=>{
 };
 const parseCatalogFAQs=raw=>String(raw||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(line=>{const p=line.split('|');return {question:(p.shift()||'').trim(),answer:p.join('|').trim()}});
 $('catalogProductForm').addEventListener('submit',async e=>{
- e.preventDefault();const form=e.currentTarget,f=new FormData(form),button=e.submitter;
+ e.preventDefault();
+ const form=e.currentTarget,f=new FormData(form),button=e.submitter,intent=String(button?.value||'draft');
  const group=String(f.get('commercial_group')),types={rental_with_driver:'car_rental',rental_self_drive:'car_rental',day_tour:'one_day_tour',multi_day_tour:'multi_day_tour',experience_ticket:'ticket'};
- const type=types[group],category=String(f.get('category_id')||''),name=String(f.get('name')||'').trim(),slug=String(f.get('slug')||'').trim(),price=Number(f.get('amount')),compare=String(f.get('compare_at_amount')||'');
+ const type=types[group],category=String(f.get('category_id')||''),name=String(f.get('name')||'').trim(),slug=String(f.get('slug')||'').trim();
+ const normalPrice=Number(f.get('amount')),discountText=String(f.get('compare_at_amount')||'').trim(),discountPrice=discountText?Number(discountText):0;
  if(!type){notify('Pilih kelompok layanan yang valid.');return}
  if(group==='experience_ticket'&&!category){notify('Pilih kategori untuk tiket aktivitas atau pengalaman.');return}
- const fleetModel=String(f.get('fleet_vehicle_model_id')||'');
- if(['rental_with_driver','rental_self_drive'].includes(group)&&!fleetModel){notify('Pilih model kendaraan yang sudah terdaftar.');return}
- if(compare&&Number(compare)<=price){notify('Harga coret harus lebih tinggi daripada harga usulan.');return}
- if(!Number.isFinite(price)||price<=0){notify('Harga sementara harus berupa nominal positif.');return}
- let itineraryDays,faqs;try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'));}catch(err){notify(err.message);return}
+ const fleetModel=['rental_with_driver','rental_self_drive'].includes(group)?String(f.get('fleet_vehicle_model_id')||''):'';
+ if(['rental_with_driver','rental_self_drive'].includes(group)&&!fleetModel){notify('Pilih salah satu model mobil yang sudah tersedia di katalog tetap.');return}
+ if(!Number.isFinite(normalPrice)||normalPrice<=0){notify('Harga normal harus berupa nominal positif.');return}
+ if(discountText&&(!Number.isFinite(discountPrice)||discountPrice<=0||discountPrice>=normalPrice)){notify('Harga diskon harus lebih rendah daripada harga normal.');return}
+ const salePrice=discountText?discountPrice:normalPrice,compareAt=discountText?String(normalPrice):'';
+ let itineraryDays,faqs;try{itineraryDays=parseCatalogItinerary(f.get('itinerary'),group);faqs=parseCatalogFAQs(f.get('faqs'))}catch(err){notify(err.message);return}
  if(faqs.some(x=>!x.question||!x.answer)){notify('Setiap FAQ harus berisi pertanyaan dan jawaban yang dipisahkan tanda |.');return}
- button.disabled=true;$('catalogSaveStatus').textContent=editingCatalogProductId?'Memperbarui draft produk dan harga usulan…':'Menyimpan draft produk dan harga usulan…';
+ button.disabled=true;
+ $('catalogSaveStatus').textContent=intent==='publish'?'Menyimpan konten dan menerapkan harga ke website…':'Menyimpan perubahan…';
  try{
-  const rateLabel=String(f.get('rate_label')||'Harga usulan');const pricingOptions=Array.isArray(editingCatalogContent.pricing_options)?editingCatalogContent.pricing_options.slice():[];const priceOption={label:rateLabel,amount:String(f.get('amount')),unit:String(f.get('rate_unit')||'per_person'),included:String(f.get('rate_included')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),excluded:String(f.get('rate_excluded')||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean)};const optionIndex=pricingOptions.findIndex(option=>option.label===rateLabel);if(optionIndex>=0)pricingOptions[optionIndex]=priceOption;else pricingOptions.push(priceOption);const productPayload={product_type:type,category_ids:category?[category]:[],fleet_vehicle_model_id:fleetModel,slug,name,summary:String(f.get('summary')||''),content:{...editingCatalogContent,description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||''),pricing_options:pricingOptions},itinerary_days:itineraryDays,faqs,seo:{meta_title:String(f.get('seo_title')||name),meta_description:String(f.get('seo_description')||f.get('summary')||''),robots_directive:'noindex,nofollow',structured_data:{}}};
+  const rateLabel=String(f.get('rate_label')||'Per hari');
+  const pricingOptions=Array.isArray(editingCatalogContent.pricing_options)?editingCatalogContent.pricing_options.slice():[];
+  const included=String(f.get('rate_included')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const excluded=String(f.get('rate_excluded')||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const priceOption={label:rateLabel,amount:String(salePrice),normal_amount:String(normalPrice),discount_amount:discountText?String(discountPrice):'',compare_at_amount:compareAt,unit:String(f.get('rate_unit')||'per_day'),included,excluded};
+  const optionIndex=pricingOptions.findIndex(option=>option.label===rateLabel);if(optionIndex>=0)pricingOptions[optionIndex]=priceOption;else pricingOptions.push(priceOption);
+  const content={...editingCatalogContent,description:String(f.get('description')||''),image_url:String(f.get('image_url')||''),image_alt:String(f.get('image_alt')||''),pricing_options:pricingOptions};
+  if(fleetModel){content.vehicle_code=String(content.vehicle_code||slug.replace(/^sewa-mobil-/,'').replace(/-bali$/,''));content.detail_template='vehicle'}
+  const productPayload={product_type:type,category_ids:category?[category]:[],fleet_vehicle_model_id:fleetModel,slug,name,summary:String(f.get('summary')||''),content,itinerary_days:itineraryDays,faqs,seo:{meta_title:String(f.get('seo_title')||name),meta_description:String(f.get('seo_description')||f.get('summary')||''),robots_directive:editingCatalogProductStatus==='published'?'index,follow':'noindex,nofollow',structured_data:{}}};
   const productResponse=editingCatalogProductId?await api('/admin/catalog/products/'+encodeURIComponent(editingCatalogProductId),{method:'PUT',body:JSON.stringify(productPayload)}):await api('/admin/catalog/products',{method:'POST',body:JSON.stringify(productPayload)});
   const product=productResponse.product||productResponse,productId=product.id||editingCatalogProductId;
-  await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/classification',{method:'PUT',body:JSON.stringify({commercial_group:group,reason:'Klasifikasi awal produk dari workspace CMS editor.'})});
-  const ratePayload={label:rateLabel,amount:String(f.get('amount')),compare_at_amount:compare,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_person')};
-  const rateChanged=!editingCatalogOriginalRate||String(editingCatalogOriginalRate.amount)!==ratePayload.amount||String(editingCatalogOriginalRate.compare_at_amount||'')!==ratePayload.compare_at_amount||editingCatalogOriginalRate.label!==ratePayload.label||editingCatalogOriginalRate.rate_unit!==ratePayload.rate_unit||editingCatalogOriginalRate.currency!==ratePayload.currency;
+  await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/classification',{method:'PUT',body:JSON.stringify({commercial_group:group,reason:'Perubahan klasifikasi melalui CMS Owner.'})});
+  const ratePayload={label:rateLabel,amount:String(salePrice),compare_at_amount:compareAt,currency:String(f.get('currency')||'IDR'),rate_unit:String(f.get('rate_unit')||'per_day')};
+  const rateChanged=!!editingCatalogRateId||!editingCatalogOriginalRate||String(Number(editingCatalogOriginalRate.amount))!==String(Number(ratePayload.amount))||String(Number(editingCatalogOriginalRate.compare_at_amount||0))!==String(Number(ratePayload.compare_at_amount||0))||editingCatalogOriginalRate.label!==ratePayload.label||editingCatalogOriginalRate.rate_unit!==ratePayload.rate_unit||editingCatalogOriginalRate.currency!==ratePayload.currency;
   if(editingCatalogProductId&&editingCatalogRateId)await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates/'+encodeURIComponent(editingCatalogRateId),{method:'PUT',body:JSON.stringify(ratePayload)});
   else if(rateChanged)await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/rates',{method:'POST',body:JSON.stringify(ratePayload)});
-  $('catalogSaveStatus').textContent='Produk tersimpan sebagai draft. Harga menunggu keputusan Admin.';
-  notify(editingCatalogProductId?'Perubahan konten tersimpan. Jika harga berubah, periksa dan aktifkan harga baru dari daftar produk.':'Draft produk dan harga usulan tersimpan.');
-  form.reset();editingCatalogProductId='';editingCatalogRateId='';editingCatalogOriginalRate=null;form.querySelector('button[type=submit]').textContent='Simpan produk sebagai draft';$('catalogSlug').value='';$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));await loadCatalog();showCatalogPanel('list');
- }catch(err){$('catalogSaveStatus').textContent=err.message||'Gagal menyimpan produk.';notify(err.message||'Gagal menyimpan produk.')}finally{button.disabled=false}
+  const detail=await api('/admin/catalog/products/'+encodeURIComponent(productId));
+  const pendingRate=(detail.rates||[]).find(x=>x.status==='draft');
+  if(intent==='publish'&&(product.status==='draft'||pendingRate)){
+   await api('/admin/catalog/products/'+encodeURIComponent(productId)+'/publish',{method:'POST',body:JSON.stringify({rate_id:pendingRate?.id||''})});
+  }
+  const message=intent==='publish'?(product.status==='published'?'Perubahan dan harga baru berhasil diterapkan ke website.':'Produk berhasil diterbitkan ke website.'):(product.status==='published'?'Perubahan konten langsung tersimpan di website. Harga baru masih menunggu diterapkan.':'Draft tersimpan. Tekan Simpan & terbitkan saat siap ditayangkan.');
+  $('catalogSaveStatus').textContent=message;notify(message);
+  form.reset();editingCatalogProductId='';editingCatalogRateId='';editingCatalogOriginalRate=null;editingCatalogContent={};editingCatalogProductStatus='draft';
+  $('catalogSlug').value='';$('catalogType').value=activeCatalogGroup;$('catalogType').dispatchEvent(new Event('change'));
+  form.querySelector('#catalogSaveDraft').hidden=false;form.querySelector('#catalogPublishSubmit').hidden=false;form.querySelector('#catalogPublishSubmit').textContent='Simpan & terbitkan';
+  await loadCatalog();showCatalogPanel('list');
+ }catch(err){$('catalogSaveStatus').textContent=err.message||'Gagal menyimpan produk.';notify(err.message||'Gagal menyimpan produk.')}
+ finally{button.disabled=false}
 });
 // Bedugul draft preview opens the actual public detail template and sends unsaved editor data
 // through a strict origin + window handshake. Draft content never enters a public API.
