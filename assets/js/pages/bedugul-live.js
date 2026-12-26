@@ -52,7 +52,9 @@
       String(pkg.description).split(/\n\s*\n/).filter(Boolean).forEach(paragraph => description.append(element('p','',paragraph.trim())));
     }
     const image=document.querySelector('.dolphin-description-media img'),placeholder=document.getElementById('tourImagePlaceholder');
-    if(pkg.imageUrl){if(image){image.src=pkg.imageUrl;image.alt=pkg.imageAlt||pkg.name;image.hidden=false}if(placeholder)placeholder.hidden=true}
+    if(pkg.imageUrl){
+      try{const heroURL=new URL(pkg.imageUrl,window.location.href);if(heroURL.protocol==='https:'){const safe=heroURL.href.replace(/["\\\\)]/g,'');const hero=document.querySelector('.dolphin-hero');if(hero)hero.style.setProperty('--dolphin-hero-image','url("'+safe+'")');const cta=document.querySelector('.dolphin-final-cta');if(cta)cta.style.setProperty('--dolphin-cta-image','url("'+safe+'")')}}catch{}
+      if(image){image.src=pkg.imageUrl;image.alt=pkg.imageAlt||pkg.name;image.hidden=false}if(placeholder)placeholder.hidden=true}
     else{if(image)image.hidden=true;if(placeholder)placeholder.hidden=false}
   }
   function updatePageSections(product) {
