@@ -63,6 +63,13 @@ The CMS authoring flow is:
 
 Drafts must never appear in public API responses. Public pages must consume published records from the API; they must not silently fall back to hard-coded duplicate product data for CMS-managed content.
 
+## Dashboard and fleet editing contract
+
+- Mobile navigation must remain visible on every admin workspace, not only the dashboard home.
+- Non-home workspaces should use the available desktop width and mobile forms should keep readable controls and resizable multiline fields.
+- Fleet model editing is linked to the corresponding rental catalog product: the product editor owns the main image URL, alt text, descriptive content, and rate records. Model availability blocks are managed separately by date; physical unit operational status is edited on the unit record.
+- Current image editing is via an image URL and alt-text field, not a binary upload manager. Do not describe this as direct photo upload until an upload/storage workflow exists.
+
 ## 5. First vertical slice: Bedugul daily tour
 
 Bedugul is the first implementation and acceptance test for the daily-tour template.
