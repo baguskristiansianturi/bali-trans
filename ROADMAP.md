@@ -176,6 +176,13 @@ Direct-to-main delivery only; no PR was opened.
 - Do not alter existing live prices without explicit owner approval. Keep all unapproved proposed prices in draft state.
 
 
+## 27 December 2026 — CMS cloning and dynamic public catalogue visibility
+
+- Added an independent clone workflow in the CMS: content and the currently selected price option are copied into a new draft record with a fresh slug and no reused product/rate IDs. Publishing remains a separate explicit action.
+- Corrected the One Day Tour public filter so it re-queries cards after CMS catalogue data arrives; previously its static card snapshot was captured before the deferred API renderer inserted newly published products, leaving CMS cards outside subsequent search/region filtering.
+- The public detail route remains a shared static GitHub Pages template with a `?slug=` parameter; GitHub Pages does not create a separate physical HTML file for each CMS product. New published day tours should be discoverable in the One Day Tour catalogue and open `paket-tour-detail.html?slug=<slug>`.
+- Acceptance remains open until the specific Owner-created product and clone are verified against production API and live GitHub Pages.
+
 ## 27 December 2026 — Bedugul full-page CMS vertical slice
 
 - [x] Audit all visible Bedugul sections from hero to related-tour cards.
