@@ -134,4 +134,12 @@ The renderer must hide or omit a module when a different product has no correspo
 
 Acceptance remains open until production CMS Owner can edit each module, save, preview, publish, and see the exact same content on the public page without changing prices unintentionally.
 
+### Clone and public static-site contract
+
+- Cloning creates a new `catalog_products` record; it must never reuse the source product ID, slug, SEO row, itinerary IDs, FAQ rows, or pricing-rate IDs.
+- Clone copies the source editorial JSON, itinerary, FAQ, and selected price values into an editable draft. The copied rate is a draft rate on the new product; the source's active rate is never changed.
+- Publishing is explicit and runs through the existing server publication lifecycle. A clone is not public merely because its source is public.
+- GitHub Pages is static. CMS products do not create physical HTML files. The supported daily-tour public route is the shared `paket-tour-detail.html?slug=<product-slug>` renderer, and the One Day Tour catalogue must fetch published records from the canonical public API and link to that route.
+- Public catalogue filters must run against dynamically inserted CMS cards as well as initial static cards.
+
 Migration 025 activates the existing Bedugul catalog record as a published `day_tour` and restores its existing public SEO metadata so the public renderer can read the product. It does not create or modify pricing-rate rows. This activation reflects the fact that the Bedugul landing page and its active prices were already public on the static site.
