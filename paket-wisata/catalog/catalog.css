@@ -49,6 +49,7 @@
 .btpw-card-meta i{color:#6595a0}
 .btpw-card-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -20px;padding:15px 20px 17px;border-top:1px solid #edf1f3;background:#f8fafb;border-radius:0 0 15px 15px}
 .btpw-card-price-wrap{min-width:0}
+ .btpw-card-old-price{display:block;margin:0 0 2px;color:#8b9aa3;font-size:12px;line-height:1.2;text-decoration:line-through}
 .btpw-card-price-prefix{display:block;margin:0 0 3px;color:#82919a;font-size:11px;font-weight:500}
 .btpw-card-price{display:block;margin:0;color:#173b4b;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.035em;white-space:nowrap}
 .btpw-card-price small{margin-left:4px;color:#74848d;font-size:11px;font-weight:500;letter-spacing:0}
