@@ -128,3 +128,14 @@ A change is not complete until source validation passes, deployment succeeds, th
 - [ ] Connect a real vehicle calendar/inventory so availability can be checked automatically and overlapping reservations prevented.
 - [ ] Reconcile homepage navigation and service discovery so the public launch presents only Private Transport and Tour Packages.
 - [ ] Complete the launch audit: final brand/legal details, contact number, pricing, vehicle fleet, policies and mobile QA.
+
+## CMS content production architecture — 26 December 2026
+
+- [x] Record the agreed target architecture and safe migration rules in `docs/CMS-CONTENT-ARCHITECTURE.md`.
+- [x] Verify current repository boundaries: root-level public static site, `admin/`, `member/`, `backend/`, `backend/migrations/`, and separate Pages/backend CI workflows.
+- [x] Verify that catalog CRUD/publication and public catalog read endpoints already exist in the Go API; do not duplicate them without an implementation gap.
+- [ ] Audit the actual CMS catalog authoring UI against the existing catalog API; identify missing forms, preview, media, and publish workflows.
+- [ ] Complete Bedugul as the first end-to-end daily-tour content vertical slice: CMS draft → PostgreSQL → preview → publish → public catalog/detail page.
+- [ ] Verify a second daily-tour record can use the same template without a code change.
+- [ ] Only after the vertical slice passes, expand the same content workflow to multi-day tours, rental products, activity/tickets, blog, and destination information.
+- [ ] Keep public root-level paths stable until a tested deployment and URL migration plan exists; no cosmetic bulk move to `apps/web` / `apps/admin`.
