@@ -81,6 +81,18 @@ func syncLegacyTourPackagesToCatalog(ctx context.Context, db *pgxpool.Pool) erro
 			return fmt.Errorf("bridge legacy package %q: %w", item.slug, err)
 		}
 	}
+	// The legacy tour_packages table represents daily-tour inventory. Backfill
+	// its canonical group for records linked before commercial groups existed.
+	if _, err := tx.Exec(ctx, `
+		UPDATE catalog_products p
+		SET commercial_group='day_tour'
+		FROM tour_packages t
+		WHERE t.catalog_product_id=p.id
+		  AND p.product_type='one_day_tour'
+		  AND COALESCE(p.commercial_group,'')=''
+	`); err != nil {
+		return fmt.Errorf("backfill canonical daily-tour classification: %w", err)
+	}
 	// Backfill legacy price inclusions once for products bridged by older versions.
 	// Never overwrite editorial content already maintained in the canonical CMS.
 	if _, err := tx.Exec(ctx, `
