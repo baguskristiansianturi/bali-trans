@@ -148,7 +148,10 @@ try{
    await page.locator('#catalogSlug').fill('ci-bedugul-cms');
    await page.locator('#catalogProductForm [name=summary]').fill('Paket tur harian untuk menguji alur publikasi CMS.');
    await page.locator('#catalogProductForm [name=description]').fill('Deskripsi paket tur yang dibuat dari dashboard.');
-   await page.locator('#catalogProductForm [name=itinerary]').fill('08:00 | Ulun Danu Beratan | Kunjungan utama | Ulun Danu Beratan');
+   await page.locator('#catalogItineraryBuilder [data-stop-time]').fill('08:00');
+    await page.locator('#catalogItineraryBuilder [data-stop-title]').fill('Ulun Danu Beratan');
+    await page.locator('#catalogItineraryBuilder [data-stop-note]').fill('Kunjungan utama');
+    await page.locator('#catalogItineraryBuilder [data-stop-location]').fill('Ulun Danu Beratan');
    await page.locator('#catalogProductForm [name=duration_label]').fill('Full Day');
    await page.locator('#catalogProductForm [name=rate_label]').fill('Per orang');
    await page.locator('#catalogProductForm [name=amount]').fill('350000');
