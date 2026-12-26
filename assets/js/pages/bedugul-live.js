@@ -2,6 +2,8 @@
   'use strict';
   const API = 'https://bali-trans-api-production.up.railway.app/api/v1/catalog/products';
   const SLUG = 'bedugul-tour-bali';
+  const CMS_ORIGIN = 'https://bali-trans-api-production.up.railway.app';
+  const PREVIEW_MODE = new URLSearchParams(window.location.search).get('cms-preview') === '1';
   const text = (node, value) => { if (node && value != null) node.textContent = String(value); };
   const element = (tag, className, value) => {
     const node = document.createElement(tag);
@@ -116,6 +118,14 @@
       seoTitle:product.seo?.meta_title||'',seoDescription:product.seo?.meta_description||''
     };
   }
+  function applyProduct(product, preview = false) {
+    const grid=document.querySelector('.bedugul-plan-grid');
+    const pricingSection=grid?.closest('section');
+    const normalized=normalizeProduct(product);
+    updateMetadata(normalized);updateDescription(normalized);updateItinerary(normalized);updateFAQs(normalized);
+    if(updatePrices(normalized)&&pricingSection)pricingSection.hidden=false;
+    document.documentElement.dataset.cmsPackage=preview?'preview':'published';
+  }
   async function load() {
     const grid=document.querySelector('.bedugul-plan-grid');
     const pricingSection=grid?.closest('section');
@@ -123,11 +133,22 @@
     try{
       const response=await fetch(API+'/'+encodeURIComponent(SLUG),{headers:{Accept:'application/json'},cache:'no-store'});
       if(!response.ok)return;
-      const product=normalizeProduct(await response.json());
-      updateMetadata(product);updateDescription(product);updateItinerary(product);updateFAQs(product);
-      if(updatePrices(product)&&pricingSection)pricingSection.hidden=false;
-      document.documentElement.dataset.cmsPackage='published';
+      applyProduct(await response.json(),false);
     }catch(error){console.warn('Bali Trans published Bedugul data is temporarily unavailable.',error)}
   }
-  load();
+  if (PREVIEW_MODE) {
+    const robots=document.querySelector('meta[name="robots"]');
+    if(robots)robots.setAttribute('content','noindex,nofollow');
+    const banner=element('div','', 'PREVIEW DRAFT · Tampilan pratinjau CMS — belum dipublikasikan');
+    banner.setAttribute('role','status');
+    banner.style.cssText='position:sticky;top:0;z-index:9999;padding:10px 16px;background:#102d4d;color:#fff;text-align:center;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em';
+    document.body.prepend(banner);
+    window.addEventListener('message',event=>{
+      if(event.origin!==CMS_ORIGIN||event.data?.type!=='BALI_TRANS_CMS_PREVIEW'||!event.data.product)return;
+      applyProduct(event.data.product,true);
+    });
+    if(window.opener)window.opener.postMessage({type:'BALI_TRANS_PREVIEW_READY'},CMS_ORIGIN);
+  } else {
+    load();
+  }
 })();
