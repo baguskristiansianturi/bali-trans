@@ -215,5 +215,6 @@ Direct-to-main delivery only; no PR was opened.
 
 - [x] Replace the static “Inspirasi Pilihan” hero with the currently published article, “Mengapa Pantai Kuta Menjadi Pusat Aktivitas Wisata?”, linking its image, headline, and CTA to the canonical article URL.
 - [x] Show the article category, publication date, and reading time in the feature metadata.
-- [ ] Verify GitHub Pages deployment and the rendered mobile/desktop page at `/bali-trans/blog/`.
+- [x] GitHub Pages deployment succeeded: workflow run `52187938830` (run #5193); build/upload and deploy jobs both completed successfully.
+- [ ] Independently verify the rendered live page on mobile/desktop; external page fetch was unavailable during this check.
 - [ ] Replace the remaining hard-coded editorial placeholders with CMS-published article records when the blog content vertical slice is implemented; do not present placeholder cards as published CMS content.
