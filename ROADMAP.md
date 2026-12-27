@@ -218,3 +218,10 @@ Direct-to-main delivery only; no PR was opened.
 - [x] GitHub Pages deployment succeeded: workflow run `52187938830` (run #5193); build/upload and deploy jobs both completed successfully.
 - [ ] Independently verify the rendered live page on mobile/desktop; external page fetch was unavailable during this check.
 - [ ] Replace the remaining hard-coded editorial placeholders with CMS-published article records when the blog content vertical slice is implemented; do not present placeholder cards as published CMS content.
+
+## 28 December 2026 — Destination catalog mobile proportions
+
+- [x] Reduce excessive vertical whitespace above the destination breadcrumb and tighten heading/search spacing in `assets/css/pages/destination-hub.css`.
+- [x] Reduce mobile spacing before the destination collection so search, location selector, category rail, and first results enter the viewport sooner.
+- [x] Bump the destination stylesheet cache key in `index.html` so mobile browsers request the updated CSS.
+- [ ] Verify GitHub Pages deployment and inspect the live destination page at mobile width.
