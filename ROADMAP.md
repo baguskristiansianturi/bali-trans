@@ -210,3 +210,10 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Bedugul content API verifier `31098568-2119-4fa1-8b49-f0fb1fe5f7e2` VERIFIED; CMS login browser verifier `8c1c06bc-d345-4418-96ce-11a15b28b449` VERIFIED.
 - [!] Broad source validation `51979779310` still fails at the Fleet category selector smoke step (`#fleetCategorySelect`), after syntax and route checks pass. Keep this separate from the Bedugul CMS slice.
 - [ ] Real Owner-authenticated editing and mobile preview acceptance remains open.
+
+## 28 December 2026 — Blog catalog latest-article feature
+
+- [x] Replace the static “Inspirasi Pilihan” hero with the currently published article, “Mengapa Pantai Kuta Menjadi Pusat Aktivitas Wisata?”, linking its image, headline, and CTA to the canonical article URL.
+- [x] Show the article category, publication date, and reading time in the feature metadata.
+- [ ] Verify GitHub Pages deployment and the rendered mobile/desktop page at `/bali-trans/blog/`.
+- [ ] Replace the remaining hard-coded editorial placeholders with CMS-published article records when the blog content vertical slice is implemented; do not present placeholder cards as published CMS content.
