@@ -72,6 +72,13 @@ try {
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
 
+    const mobileHeader = await page.locator('.bt-site-header').evaluate(el => ({
+      height: el.getBoundingClientRect().height,
+      logoWidth: el.querySelector('.bt-brand-mark')?.getBoundingClientRect().width
+    }));
+    assert.equal(mobileHeader.height, 54, item.label + ': mobile navbar background height is reduced to 54px');
+
+
     const structure = await page.evaluate(() => ({
       headers: document.querySelectorAll('.bt-site-header').length,
       footers: document.querySelectorAll('.bt-site-footer').length,
@@ -88,6 +95,28 @@ try {
     assert.ok(structure.footerLeft >= -1 && structure.footerRight <= structure.viewport + 1, item.label + ': footer fits mobile viewport');
 
     await page.setViewportSize({ width: 1280, height: 900 });
+    const desktopHeader = await page.locator('.bt-site-header').evaluate(el => {
+      const locale = el.querySelector('.bt-locale');
+      const link = el.querySelector('.bt-desktop-link');
+      const logo = el.querySelector('.bt-brand-mark');
+      return {
+        height: el.getBoundingClientRect().height,
+        logoWidth: logo?.getBoundingClientRect().width,
+        localeBorder: getComputedStyle(locale).borderTopWidth,
+        localeBackground: getComputedStyle(locale).backgroundColor,
+        localeWeight: getComputedStyle(locale).fontWeight,
+        localeSize: getComputedStyle(locale).fontSize,
+        iconTextGap: getComputedStyle(link).gap
+      };
+    });
+    assert.equal(desktopHeader.height, 64, item.label + ': desktop navbar background height is reduced to 64px');
+    assert.equal(desktopHeader.logoWidth, 42, item.label + ': desktop logo size remains unchanged');
+    assert.equal(desktopHeader.localeBorder, '0px', item.label + ': navbar language selector has no border');
+    assert.equal(desktopHeader.localeBackground, 'rgba(0, 0, 0, 0)', item.label + ': navbar language selector has no button background');
+    assert.equal(desktopHeader.localeWeight, '500', item.label + ': navbar language text uses regular-medium weight');
+    assert.equal(desktopHeader.localeSize, '12px', item.label + ': navbar language text matches utility menu size');
+    assert.equal(desktopHeader.iconTextGap, '4px', item.label + ': utility icons sit closer to their labels');
+
     const desktopFooter = await page.locator('.bt-site-footer').evaluate(el => {
       const rect = el.getBoundingClientRect();
       return { left: rect.left, right: rect.right, viewport: document.documentElement.clientWidth };
