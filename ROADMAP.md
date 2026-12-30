@@ -1,3 +1,11 @@
+# 31 Desember 2026 — pencarian inline pada navbar kategori
+
+- [x] Menambahkan ikon search SVG abu-abu di sisi kiri tautan Thing to Do pada baris navigasi kedua.
+- [x] Klik ikon membuka kolom pencarian secara horizontal dengan garis bawah tipis; tidak menggunakan border kotak atau latar.
+- [x] Tautan kategori bergeser ke kanan mengikuti ruang pencarian dan tetap berada dalam batas container navbar.
+- [x] Escape menutup pencarian; input menerima kata kunci dan submit meneruskan pencarian ke halaman tur melalui parameter q.
+- [ ] Menjalankan regression browser desktop/mobile, validasi keseluruhan, dan memverifikasi deployment GitHub Pages.
+
 # 31 Desember 2026 — konsistensi mega menu seluruh halaman
 
 - [x] Menormalisasi varian header server-rendered lama agar memakai secondary navigation dan mega menu bersama yang sama.
