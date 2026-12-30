@@ -133,7 +133,7 @@ try {
       const icon = el.querySelector('.bt-discovery-search-toggle').getBoundingClientRect();
       const input = el.querySelector('.bt-discovery-search-input').getBoundingClientRect();
       const firstLink = el.querySelector('[data-mega-trigger]').getBoundingClientRect();
-      return { expanded: el.classList.contains('bt-discovery-search-open'), iconColor: getComputedStyle(el.querySelector('.bt-discovery-search-toggle')).color, inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, inputWidth: input.width, firstLinkLeft: firstLink.left, shellRight: el.getBoundingClientRect().right };
+      return { expanded: el.classList.contains('bt-discovery-search-open'), iconColor: getComputedStyle(el.querySelector('.bt-discovery-search-toggle svg')).stroke, inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, inputWidth: input.width, firstLinkLeft: firstLink.left, shellRight: el.getBoundingClientRect().right };
     });
     assert.equal(expandedSearch.expanded, true, item.label + ': search click expands inline search');
     assert.equal(expandedSearch.iconColor, 'rgb(148, 163, 184)', item.label + ': search icon uses grey');
