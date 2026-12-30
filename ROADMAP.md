@@ -405,3 +405,10 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Pada desktop, konten mengikuti container maksimum 1180px; pada mobile, mengikuti gutter 12px yang sudah ditetapkan pada `.bt-wrap` (gutter 10px untuk viewport terkecil sesuai aturan responsif yang ada).
 - [x] Memperkuat browser smoke test di 320px, 390px, 768px, dan 1280px agar posisi awal konten hero harus sejajar tepat dengan container homepage.
 - [ ] Validasi dan deployment menunggu hasil workflow commit terbaru.
+
+## 30 Desember 2026 — koreksi posisi konten hero homepage
+
+- Mengoreksi arah penyesuaian: konten hero digeser sedikit ke kanan/ke arah tengah, bukan dirapatkan ke kiri.
+- Menambahkan inset kiri responsif yang ringan (12–20px desktop dan 6px mobile); gambar latar hero tetap full-width dan container utama tidak diubah.
+- Memperbarui browser regression agar menguji inset konten terhadap batas container pada 320px, 390px, 768px, dan 1280px.
+- Validasi browser dan deployment untuk commit koreksi ini masih menunggu hasil workflow.
