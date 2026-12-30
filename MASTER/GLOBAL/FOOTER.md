@@ -101,3 +101,13 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 ## Jarak responsif homepage sebelum footer — 30 Desember 2026
 - Ruang antara bawah empat kartu benefit dan garis batas footer: 70px desktop, 50px mobile pada breakpoint 760px.
 - Nilai diterapkan pada `.bt-why-section`; ketebalan border dan jarak internal footer tetap.
+
+
+## Kunci lebar master kerangka global — 30 Desember 2026
+
+- Token tunggal `:root --bt-shell-max-width: 1180px` di `assets/css/global-shell.css` adalah sumber ukuran maksimum untuk container header (`.bt-shell`) dan footer (`.bt-footer-inner`).
+- Nilai 1180px adalah batas maksimum desktop yang dikunci; jangan mengganti nilai ini melalui CSS halaman, selector khusus halaman, inline style, atau override lokal.
+- Header dan footer harus mempertahankan lebar serta posisi horizontal yang sama. Pada viewport yang lebih sempit, keduanya menyusut bersama mengikuti gutter responsif yang sudah ada; pada viewport desktop 1280px atau lebih, lebar konten keduanya tetap maksimal 1180px.
+- Konten artikel/detail boleh memakai lebar baca yang lebih sempit. Lebar konten halaman tidak boleh diwariskan ke container header/footer.
+- Perubahan pada token master hanya boleh dilakukan sebagai keputusan desain global yang disengaja, dengan pemeriksaan regresi seluruh halaman shell; bukan sebagai efek samping penataan halaman.
+- Browser smoke test mengunci nilai token 1180px dan memastikan container header/footer masing-masing tetap 1180px serta sejajar pada viewport desktop 1280px.
