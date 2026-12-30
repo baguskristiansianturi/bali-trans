@@ -339,4 +339,5 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Hapus event handler navigasi/expand review dan inisialisasi autoplay review carousel yang tidak lagi memiliki elemen target.
 - [x] Ubah area “Mengapa Memilih Bali Trans?” menjadi empat kolom sejajar pada desktop dengan separator tipis, ikon konsisten, dan proporsi teks yang seimbang.
 - [x] Sediakan layout dua kolom pada tablet dan layar kecil; pertahankan batas dan padding agar tidak overflow.
-- [ ] Jalankan pemeriksaan sintaks, browser regression homepage, pemeriksaan breakpoint, dan deployment Pages untuk commit akhir.
+- [x] Perluas `homepage-layout-smoke.mjs` untuk memeriksa 320px, 390px, 768px, dan 1280px; pastikan section review tidak ada, jumlah kolom sesuai breakpoint, dan tidak terjadi horizontal overflow.
+- [ ] Jalankan pemeriksaan sintaks, browser regression homepage, dan deployment Pages untuk commit akhir.
