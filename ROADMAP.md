@@ -1,3 +1,12 @@
+## 31 Desember 2026 — Promo Transport Hiace Commuter
+
+- [x] Mengganti kartu promo transport dari Toyota Avanza menjadi Toyota Hiace Commuter.
+- [x] Mengikuti data armada pada `assets/js/pages/private-transport-form.js`: harga normal Rp1.100.000/hari dan harga diskon Rp900.000/hari.
+- [x] Mengganti teks generik di bawah judul dengan harga normal tercoret, harga promo, dan satuan per hari pada homepage serta halaman Semua Promo.
+- [x] Mengarahkan kartu promo ke halaman kanonis `sewa-mobil-bali.html` dan menggunakan foto Toyota Hiace Commuter.
+- [x] Menambahkan regression assertion untuk nama kendaraan, harga, satuan, teks alternatif gambar, dan tujuan tautan pada viewport 320, 390, 768, dan 1280px.
+- [ ] Menjalankan validasi browser penuh dan memeriksa deployment GitHub Pages; belum mengklaim verifikasi visual live.
+
 ## 31 Desember 2026 — pembaruan 12 kartu Aktivitas Seru di Bali
 
 - [x] Mengganti daftar lama menjadi 12 aktivitas sesuai urutan permintaan: Mt Batur Jeep Sunrise, Bali Swing, Bali Zoo, White Water Rafting, Trekking, Bali Safari and Marine Park, Bali Spa Massage, Scuba Diving, Adventure Parasailing, Watching Dolphin, ATV Ride, dan Bali Zoo – Animal Encounter.
