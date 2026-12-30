@@ -155,3 +155,5 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Bumped the shared shell CSS/JS query versions in `index.html` to prevent the previous header assets from being served from browser cache.
 
 - Updated `scripts/homepage-layout-smoke.mjs` so the automated layout expectation matches the new sticky-header requirement and explicitly tests desktop/mobile menu visibility plus the mobile menu open interaction.
+
+- Final CSS cascade check: removed the homepage-specific forced `display:grid` from the hamburger sizing rule so the existing desktop breakpoint reliably hides it while the mobile default remains visible.

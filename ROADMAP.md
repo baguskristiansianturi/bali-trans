@@ -238,3 +238,5 @@ Direct-to-main delivery only; no PR was opened.
 - Bump the shared shell CSS/JS cache keys in `index.html` so the published SPA requests the updated desktop navigation and sticky-header code.
 
 - Extend the homepage browser smoke test to assert sticky header behavior after scroll, desktop-only utility links, and unchanged mobile hamburger/menu behavior at mobile and desktop viewports.
+
+- Keep the homepage hamburger sizing rule free of a forced desktop display value so the existing desktop breakpoint can hide it correctly.
