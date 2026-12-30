@@ -281,3 +281,10 @@ Direct-to-main delivery only; no PR was opened.
 - Tampilkan kembali avatar editorial berbentuk lingkaran dengan ikon profil SVG yang sudah ada; tidak menambah aset atau mengubah markup konten.
 - Tambahkan regression check desktop/mobile untuk background transparan, avatar terlihat, dan jarak aman sebelum discovery.
 - Cache stylesheet master dan artikel publik diperbarui. Menunggu hasil validasi dan deployment.
+
+
+## 30 Desember 2026 — proporsi dan hierarki judul rekomendasi artikel
+
+- Grid desktop/tablet bagian “Jelajahi cerita lain dari Bali” dan “Jelajahi kategori lain” memakai dua kolom sama lebar (50:50), dengan gutter tetap di antaranya.
+- Perbesar judul bagian cerita menjadi 22px desktop dan judul kategori menjadi 18px; ukuran mobile disetel 19px dan 16px agar tetap proporsional.
+- Tambahkan regression browser yang membandingkan lebar kedua kolom dan ukuran judul di desktop/mobile. Struktur konten, daftar isi, byline, dan komponen lain tidak diubah.
