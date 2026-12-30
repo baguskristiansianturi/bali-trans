@@ -213,4 +213,5 @@ Untuk setiap pembaruan Master, catat:
 - Mengubah lebar `.bt-hero-content` dari 60% menjadi 70% dari lebar `.bt-wrap` pada desktop; posisi awal tetap rata kiri dan mengikuti batas master shell.
 - Mobile tetap 100%; gambar latar hero tetap full-width. Tidak mengubah navbar, footer, shell global, maupun interaksi pencarian.
 - Memperbarui browser regression agar mengukur proporsi desktop 70% dan mengganti query versi `home.js` untuk menghindari cache lama.
-- Status validasi browser dan deployment dicatat setelah workflow selesai.
+- Pengujian Chromium homepage header/hero responsif lulus, termasuk pemeriksaan desktop 70% dan mobile 100%; validasi route/footer, artikel blog, dan katalog blog juga lulus.
+- GitHub Pages deployment berhasil. Workflow validasi keseluruhan gagal pada tes Admin CMS karena timeout; tahapan setelahnya dilewati. Kegagalan ini tidak berasal dari perubahan hero.
