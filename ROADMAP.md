@@ -533,3 +533,14 @@ Direct-to-main delivery only; no PR was opened.
 - Validasi ulang untuk commit final sedang berjalan; deployment sebelumnya berhasil tetapi mendahului koreksi markup terakhir.
 
 - Hashtag diberi `data-no-translate` agar nama topik tetap berupa hashtag yang utuh dan tidak diubah menjadi frasa ber-spasi oleh mesin lokalisasi bahasa Indonesia.
+
+
+## 31 Desember 2026 — Perilaku pencarian navbar desktop
+
+- Warna ikon search disamakan dengan warna teks tautan navigasi sekunder (#475569); hover memakai aksen link navbar.
+- Jarak ikon ke Thing to Do dirapatkan dengan pengaturan jarak lokal pada ikon, tanpa mengubah jarak antarkategori lain. Jarak ikon ke input juga dirapikan.
+- Fitur pencarian inline hanya aktif pada desktop (mulai 768px); tombol dan form disembunyikan pada mobile.
+- Search terbuka otomatis setelah hero terlewati saat scroll, terbuka ketika ikon di-hover, dan bisa ditutup manual/tekan Escape. Search otomatis kembali tertutup saat hero masuk kembali ke viewport.
+- Jika pengguna menutup search ketika sedang berada di bawah hero, fitur tidak memaksa terbuka lagi sampai hero kembali terlihat; hover tetap dapat membukanya.
+- Regression browser mencakup warna, proporsi jarak, desktop-only, auto-open saat scroll, dismiss manual, auto-close saat hero kembali, dan perilaku hover.
+- Status validasi dan deployment dicatat setelah workflow commit selesai.
