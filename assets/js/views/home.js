@@ -15,16 +15,18 @@ function renderHomeView(){
  ['Denpasar','20+ aktivitas seru','https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85','region:south']
  ];
  const activities=[
- ['Sunrise Ship Tour','Mulai Rp 650.000','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=85','category:activities'],
- ['Dolphin Watching','Mulai Rp 150.000','https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&fit=crop&w=700&q=85','category:activities'],
- ['Bali Swing','Mulai Rp 250.000','https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=85','category:adventure'],
- ['Bali Spa & Massage','Mulai Rp 150.000','https://images.unsplash.com/photo-1540555700478-4be289fbeauto=format&fit=crop&w=700&q=85','category:wellness'],
- ['ATV Adventure','Mulai Rp 350.000','https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=700&q=85','category:adventure'],
- ['White Water Rafting','Mulai Rp 250.000','https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=700&q=85','category:adventure'],
- ['Parasailing','Mulai Rp 250.000','https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=700&q=85','category:watersport'],
- ['Tari Kecak Uluwatu','Mulai Rp 150.000','https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=700&q=85','category:temples'],
- ['Snorkeling','Mulai Rp 200.000','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=85','category:watersport'],
- ['Jet Ski','Mulai Rp 250.000','https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=700&q=85','category:watersport'],
+ ['Mt Batur Jeep Sunrise','Perkiraan Rp 450.000 / orang','https://res.klook.com/images/fl_lossy.progressive%2Cq_65/c_fill%2Cw_1200%2Ch_630/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/sjlemcozkfs4gmshqn6w/EsperienzacombinataallalbainjeepsulMonteBaturaBali-KlookItalia.jpg','category:activities'],
+ ['Bali Swing','Perkiraan Rp 250.000 / orang','https://image.kkday.com/v2/image/get/s1.kkday.com/product_133477/20220921041934_J644v/jpg','category:activities'],
+ ['Bali Zoo','Perkiraan Rp 150.000 / orang','https://cdn-imgix.headout.com/media/images/9e7c6084-e6b7-4bdf-9078-89e7dc9a196a-1751868759292-289580.jpg?auto=compress%2Cformat&crop=faces&fit=min&h=651&w=1041.6000000000001','category:activities'],
+ ['White Water Rafting','Perkiraan Rp 250.000 / orang','https://cdn.getyourguide.com/img/tour/591c5ee65ad48.jpeg/155.jpg','category:activities'],
+ ['Trekking','Perkiraan Rp 200.000 / orang','https://cdn.getyourguide.com/image/format%3Dauto%2Cfit%3Dcrop%2Cgravity%3Dauto%2Cquality%3D60%2Cwidth%3D450%2Cheight%3D450%2Cdpr%3D2/tour_img/d451b63fc28aa485.jpeg','category:activities'],
+ ['Bali Safari and Marine Park','Perkiraan Rp 250.000 / orang','https://cdn-imgix.headout.com/tour/23484/TOUR-IMAGE/bd461dec-c911-444b-a015-3f3e9679e640-12244-bali-jungle-hopper-tickets--bali-safari-and-marine-park--02.jpg?auto=compress%2Cformat&crop=faces&fit=min&h=651&w=1041.6000000000001','category:activities'],
+ ['Bali Spa Massage','Perkiraan Rp 150.000 / orang','https://skystatic08.atmos.id/18921/2026977391/2005160800/2003725600/L1100205-min.jpg','category:activities'],
+ ['Scuba Diving','Perkiraan Rp 650.000 / orang','https://www.lotusbungalows.com/wp-content/uploads/2025/07/Dive-Bali-coral-reefs-with-Gangga-Divers-a-PADI-5-Star-Eco-Dive-resort1200x800.jpg','category:activities'],
+ ['Adventure Parasailing','Perkiraan Rp 250.000 / orang','https://www.getbalitour.com/wp-content/uploads/2023/08/parasailing-tanjung-benoa.jpg.webp','category:activities'],
+ ['Watching Dolphin','Perkiraan Rp 150.000 / orang','https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0f/4e/5f/0b.jpg','category:activities'],
+ ['ATV Ride','Perkiraan Rp 350.000 / orang','https://jwc.gotra-resources.my.id/web-upload/1744952587-18-04-2025-9oPNjVvWyFGYBlufwb8eLm2AMSi1pg3E.webp','category:activities'],
+ ['Bali Zoo – Animal Encounter','Perkiraan Rp 350.000 / orang','https://images.myguide-cdn.com/bali/companies/large/bali-zoo-415393.jpg','category:activities'],
  ];
  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const destinationCards=destinations.map(d=>'<a class="bt-image-card" href="./index.html?page=discovery&amp;item='+encodeURIComponent(d[3])+'" onclick="event.preventDefault();navigateTo(\'discovery\',\''+d[3]+'\')"><img src="'+d[2]+'" alt="'+esc(d[0])+'" loading="lazy"><span class="bt-image-card-copy"><strong><i class="fas fa-map-marker-alt"></i> '+esc(d[0])+'</strong><small>'+esc(d[1])+'</small></span></a>').join('');
