@@ -32,6 +32,7 @@ try {
       const header = document.querySelector('.bt-editorial-header');
       const title = header.querySelector('h1');
       const deck = header.querySelector('.bt-editorial-deck');
+      const byline = header.querySelector('.bt-editorial-byline');
       const cover = document.querySelector('.bt-editorial-cover');
       const editorialLayout = document.querySelector('.bt-editorial-layout');
       const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, width: r.width, right: r.right }; };
@@ -40,6 +41,9 @@ try {
         header: rect(header),
         title: rect(title),
         deck: rect(deck),
+        byline: rect(byline),
+        bylineItems: [...byline.querySelectorAll('.bt-editorial-meta-item')].map(item => ({ text: item.textContent.trim(), icon: getComputedStyle(item.querySelector('.bt-editorial-meta-icon')).color, iconWidth: rect(item.querySelector('svg')).width })),
+        headerBorderBottom: getComputedStyle(header).borderBottomWidth,
         cover: rect(cover),
         editorialLayout: rect(editorialLayout),
         titleAlign: getComputedStyle(title).textAlign,
@@ -56,6 +60,11 @@ try {
     assert.ok(layout.title.width >= layout.header.width * .9, viewport.label + ': H1 should use the balanced desktop/mobile text column');
     assert.ok(['left', 'start'].includes(layout.titleAlign), viewport.label + ': title must remain left aligned');
     assert.ok(layout.deck.width <= layout.header.width + 1, viewport.label + ': deck must remain inside the title header');
+    assert.equal(layout.headerBorderBottom, '0px', viewport.label + ': remove divider below the editorial header');
+    assert.equal(layout.bylineItems.length, 2, viewport.label + ': show publication date and author metadata');
+    assert.ok(layout.byline.top >= layout.deck.bottom + 10, viewport.label + ': metadata must have breathing room below the deck');
+    assert.ok(layout.cover.top >= layout.byline.bottom + 18, viewport.label + ': cover must have breathing room below metadata');
+    assert.ok(layout.bylineItems.every(item => item.iconWidth >= 13 && item.iconWidth <= 15), viewport.label + ': metadata SVG icons must stay compact');
     console.log('PASS Pantai Kuta article ' + viewport.label + ' title/cover alignment: ' + JSON.stringify(layout));
     await page.close();
   }
