@@ -4,8 +4,9 @@
 
 - Komponen terdampak: `assets/css/global-shell.css` dan `scripts/global-shell-smoke.mjs`.
 - Dokumen Master terkait: `MASTER/00-SYSTEM-MAP.md`, `MASTER/05-CHANGE-REGISTER.md`, dan `ROADMAP.md`.
+- Penyesuaian lanjutan setelah evaluasi visual: tinggi desktop dari 64px menjadi 60px; tinggi mobile tetap 54px. Ukuran konten navbar tidak diubah.
 - Sebelumnya: bidang navbar 68px desktop dan 58px mobile; pemilih bahasa desktop berbingkai dan lebih tebal; jarak ikon-label utilitas 6px.
-- Terbaru: bidang navbar 64px desktop dan 54px mobile. Ukuran logo/ikon/teks di dalam navbar tidak diubah. Pemilih bahasa tanpa border/latar, Inter 12px bobot 500. Gap ikon-label utilitas 4px.
+- Terbaru: bidang navbar 60px desktop dan 54px mobile. Ukuran logo/ikon/teks di dalam navbar tidak diubah. Pemilih bahasa tanpa border/latar, Inter 12px bobot 500. Gap ikon-label utilitas 4px.
 - Pemeriksaan yang ditambahkan: browser regression menguji tinggi navbar mobile/desktop, ukuran logo desktop, border/latar/typografi pemilih bahasa, dan jarak ikon-label. Percobaan pertama menemukan beberapa halaman mandiri memakai varian header tanpa pemilih bahasa/utilitas; test diperbaiki agar hanya menguji kontrol yang benar-benar ada, tanpa melemahkan pemeriksaan halaman homepage.
 - Deployment: berhasil untuk commit awal perubahan navbar. Validasi: percobaan pertama gagal karena test mengasumsikan semua varian header memiliki pemilih bahasa; test diperbaiki dan validasi ulang dijalankan.
 
