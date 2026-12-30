@@ -454,3 +454,11 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Mobile tetap 100%; hero background tetap full-width.
 - [x] Regression test Chromium desktop/mobile untuk homepage header dan hero lulus; pengukuran desktop memverifikasi lebar blok isi 70% dari shell.
 - [x] GitHub Pages deployment berhasil. Validasi workflow keseluruhan berhenti pada tes Admin CMS yang timeout (terpisah dari tes hero).
+
+
+## 31 Desember 2026 — penyempurnaan hashtag hero dan jarak kartu kategori
+
+- Hashtag hero memakai Inter upright, bobot 650, ukuran 10.5px, tracking 0.075em, warna teks biru-abu terang dengan aksen biru lembut pada karakter `#`; hover diberi penegasan halus. Tidak menggunakan italic, pill, border, atau latar tombol.
+- Kartu kategori di bawah hero diberi jarak vertikal 15px dari batas bawah hero pada desktop dan mobile.
+- Browser regression mengukur jarak hero ke kartu kategori pada empat viewport.
+- Validasi dan deployment untuk commit terbaru menunggu hasil workflow.

@@ -186,3 +186,10 @@ Matriks keputusan seluruh 70 berkas HTML dan route SPA/query disimpan di MASTER/
 
 - Maintain exactly 40px vertical spacing between the search form and the topic hashtag row on desktop and mobile.
 - The row contains `#MUSLIMTOURBALI`, `#FAMILYTRIP`, `#TOURPACKAGES`, and `#ITINERARY` as clean text links only: no icons, button backgrounds, borders, pills, or button padding.
+
+
+## Homepage — hashtag hero dan jarak kartu kategori (31 Desember 2026)
+
+- Hashtag menggunakan Inter upright, bobot 650, ukuran 10.5px, tracking 0.075em, warna biru-abu terang dengan aksen biru lembut pada tanda `#`; hover tetap halus. Hindari italic dan gaya tombol.
+- Jarak vertikal dari batas bawah hero ke navigasi kartu kategori: 15px pada desktop dan mobile.
+- Smoke test mengukur jarak tersebut pada viewport 320, 390, 768, dan 1280px.
