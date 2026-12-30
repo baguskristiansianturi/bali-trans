@@ -10,13 +10,12 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 ## Struktur yang diterapkan
 
-1. Identitas Bali Trans, deskripsi singkat, dan tautan Tentang Kami.
-2. Navigasi **Jelajah**: Destinasi, Aktivitas & Pengalaman, dan Blog Bali Trans.
-3. Navigasi **Layanan Pelanggan**: Bantuan, Kontak Kami, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi.
-4. Navigasi **Produk & Layanan**: One Day Tour, Paket Wisata Multi-Hari, Transportasi Privat, Transfer Bandara, Transfer Pelabuhan, dan Sewa Mobil Bali. Tiket Atraksi masuk kelompok ini setelah katalog tiket/transaksi benar-benar aktif; saat ini tidak ditautkan karena halaman tiket masih placeholder noindex.
-5. Area media sosial.
-6. Metode pembayaran.
-7. Baris hak cipta dan penutup.
+1. Identitas Bali Trans dan deskripsi singkat di sisi kiri.
+2. Kolom **Produk & Layanan** di sebelah kanan identitas.
+3. Kolom **Layanan Pelanggan** di sebelah kanan Produk & Layanan.
+4. Ruang fleksibel di antara kolom navigasi dan kolom pembayaran.
+5. **Metode Pembayaran** di sisi paling kanan, berisi 12 kartu kecil: Visa, Mastercard, JCB, American Express, BCA, BNI, BRI, Permata Bank, Bank Mandiri, GoPay, ShopeePay, dan QRIS.
+6. Baris penutup dengan kredit di kiri dan empat ikon sosial yang sudah digunakan (Instagram, Facebook, YouTube, TikTok) di kanan.
 
 ## Aturan rute
 
@@ -46,9 +45,9 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 
 ## Pembaruan layout footer — 30 Desember 2026
 
-- Desktop memakai satu grid identitas, Produk & Layanan, Layanan Pelanggan, ruang fleksibel, dan Metode Pembayaran di kolom paling kanan.
+- Desktop memakai grid identitas, Produk & Layanan, Layanan Pelanggan, ruang fleksibel, dan Metode Pembayaran di kolom paling kanan.
 - Footer menggunakan latar putih, teks slate/navy, garis pembatas abu-abu lembut, dan kartu pembayaran putih.
 - Dua belas metode pembayaran ditampilkan sebagai kartu kecil dalam grid 3 kolom desktop dan 4 kolom mobile.
-- Baris penutup memuat kredit di kiri dan ikon Instagram, Facebook, YouTube, TikTok di kanan; ikon media sosial yang dipakai tetap sama.
-- Pada lebar tablet/mobile, layout menjadi dua kolom navigasi, identitas di atas, pembayaran setelah navigasi, dan baris kredit/sosial di bawah. Breakpoint terkecil diuji sampai 320px.
+- Baris penutup memuat kredit di kiri dan ikon Instagram, Facebook, YouTube, TikTok di kanan; ikon yang ada dipertahankan sebagai ikon visual tanpa tautan placeholder.
+- Pada tablet/mobile, layout menjadi dua kolom navigasi, identitas di atas, pembayaran setelah navigasi, dan baris kredit/sosial di bawah. Breakpoint terkecil diuji sampai 320px.
 - Markup footer tetap hanya dirakit dari `assets/js/global-shell.js`; jangan membuat variasi footer per halaman.
