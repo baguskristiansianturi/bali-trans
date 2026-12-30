@@ -65,7 +65,8 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
 .bt-desktop-utilities{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.45vw,22px);min-width:0}
 .bt-desktop-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 0;border:0;background:transparent;color:#334155;text-decoration:none;font:650 12px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .bt-desktop-link:hover{color:var(--bt-blue)}
-.bt-desktop-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bt-desktop-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:#a7b2bd}
+.bt-desktop-link:hover svg{color:#93a3b2}
 .bt-login-link{gap:6px}
 .bt-login-link svg{width:19px;height:19px}
 @media(min-width:768px){
