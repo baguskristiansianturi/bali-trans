@@ -376,3 +376,9 @@ Direct-to-main delivery only; no PR was opened.
 - Menghapus padding atas 30px dari footer; footer kembali memakai struktur normal dan tidak mengubah jarak internalnya.
 - Memperbarui cache key CSS/JS homepage dan menambahkan browser regression yang mengukur jarak aktual 30px antara kartu benefit dan garis footer.
 - Menunggu hasil validasi dan deployment.
+
+
+## 30 Desember 2026 — penambahan ruang kartu benefit ke footer
+- Setelah evaluasi visual, jarak dari tepi bawah empat kartu benefit ke garis batas atas footer diperbesar dari 30px menjadi 40px.
+- Perubahan tetap berada pada `padding-bottom` section terakhir homepage; tinggi/ketebalan garis dan padding internal footer tidak diubah.
+- Browser regression diperbarui untuk mengukur jarak aktual 40px.
