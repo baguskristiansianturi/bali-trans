@@ -929,3 +929,10 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Backend integration workflow `51979739636` SUCCESS on commit `ee00cebaa079dd8aab860b43866967221a5f9e1c` (includes migration 025 and 26-migration ledger expectations).
 - [!] Source validation workflow `51979779310`: JS syntax and route/content checks passed; broader Admin workspace smoke timed out at `#fleetCategorySelect` (script line 213) after the booking flow, so full workspace suite remains red for this unrelated Fleet step.
 - [ ] Owner-authenticated edit/save/preview/publish acceptance on production remains outstanding; no Owner credentials were used or simulated.
+
+
+## 30 Desember 2026 — penyamaan lebar global navbar dan frame Blog
+
+- [x] Standarkan token lebar shell global pada `assets/css/global-shell.css`: maksimum 1.280 px, gutter 16 px pada mobile dan 24 px mulai breakpoint 768 px.
+- [x] Selaraskan header Blog/Pustaka Blok dan `.bt-blog-frame` ke token shell yang sama; hapus aturan blog yang sebelumnya memaksa inner navbar menjadi selebar viewport dan membuat gutter konten berbeda.
+- [ ] Jalankan validasi CSS/source dan browser responsive pada homepage, Blog, Pustaka Blok, dan artikel; periksa hasil deployment Pages sebelum menyatakan visual final terverifikasi.
