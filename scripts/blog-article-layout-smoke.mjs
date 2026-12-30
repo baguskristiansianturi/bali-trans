@@ -35,6 +35,8 @@ try {
       const byline = header.querySelector('.bt-editorial-byline');
       const cover = document.querySelector('.bt-editorial-cover');
       const editorialLayout = document.querySelector('.bt-editorial-layout');
+      const discovery = document.querySelector('.bt-article-discovery');
+      const discoveryGrid = document.querySelector('.bt-article-discovery__grid');
       const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; };
       return {
         breadcrumb: rect(breadcrumb),
@@ -46,6 +48,11 @@ try {
         headerBorderBottom: getComputedStyle(header).borderBottomWidth,
         cover: rect(cover),
         editorialLayout: rect(editorialLayout),
+        discovery: rect(discovery),
+        discoveryColumns: getComputedStyle(discoveryGrid).gridTemplateColumns,
+        relatedStoryCount: discovery.querySelectorAll('.bt-article-related .bt-related-card').length,
+        otherCategoryCount: discovery.querySelectorAll('.bt-category-mini-card').length,
+        categorySide: rect(discovery.querySelector('.bt-article-category-side')),
         titleAlign: getComputedStyle(title).textAlign,
         coverRatio: getComputedStyle(cover.querySelector('img')).aspectRatio,
         viewportWidth: document.documentElement.clientWidth
@@ -65,6 +72,17 @@ try {
     assert.ok(layout.byline.top >= layout.deck.bottom + 10, viewport.label + ': metadata must have breathing room below the deck');
     assert.ok(layout.cover.top >= layout.byline.bottom + 18, viewport.label + ': cover must have breathing room below metadata');
     assert.ok(layout.bylineItems.every(item => item.iconWidth >= 13 && item.iconWidth <= 15), viewport.label + ': metadata SVG icons must stay compact');
+    assert.equal(layout.relatedStoryCount, 4, viewport.label + ': show four same-category story rows');
+    assert.equal(layout.otherCategoryCount, 2, viewport.label + ': show two compact links to other categories');
+    assert.ok(Math.abs(layout.discovery.left - layout.editorialLayout.left) <= 1, viewport.label + ': related-story section must align with the article/TOC left edge');
+    assert.ok(Math.abs(layout.discovery.width - layout.editorialLayout.width) <= 1, viewport.label + ': related-story section must match the article layout width');
+    if (viewport.label === 'desktop') {
+      assert.equal(layout.discoveryColumns.split(' ').length, 2, 'desktop: discovery must use two columns');
+      assert.ok(layout.categorySide.left > layout.discovery.left, 'desktop: other categories must sit in the right column');
+    } else {
+      assert.equal(layout.discoveryColumns.split(' ').length, 1, 'mobile: discovery columns must stack');
+      assert.ok(layout.categorySide.top > layout.discovery.top, 'mobile: other categories must stack below same-category stories');
+    }
     console.log('PASS Pantai Kuta article ' + viewport.label + ' title/cover alignment: ' + JSON.stringify(layout));
     await page.close();
   }
