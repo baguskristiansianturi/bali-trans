@@ -185,3 +185,8 @@ Untuk setiap pembaruan Master, catat:
 - Mengatur ruang pada section pemilik konten terakhir homepage (`.bt-why-section`), bukan di dalam footer; menghapus padding atas 30px footer.
 - Memperbarui cache key homepage dan menambah browser regression untuk mengukur jarak 30px secara langsung.
 - Validasi dan deployment: menunggu hasil workflow.
+
+
+### 30 Desember 2026 — Penambahan jarak kartu benefit ke garis footer
+- Memperbesar jarak dari bawah empat kartu benefit homepage ke garis batas atas footer dari 30px menjadi 40px.
+- Tidak mengubah tinggi/ketebalan border footer atau padding bagian dalam footer; cache key JS homepage dan regression test diperbarui.
