@@ -367,3 +367,12 @@ Direct-to-main delivery only; no PR was opened.
 - Memperbarui cache key CSS pada homepage, About, katalog Blog, dan halaman Sewa Mobil.
 - Menambahkan regression assertion untuk memastikan margin atas 0px dan padding atas 30px.
 - Menunggu hasil validasi dan deployment GitHub Pages.
+
+
+## 30 Desember 2026 — jarak 30px dari kartu benefit homepage ke footer
+
+- Menelusuri struktur homepage dan memastikan empat kartu benefit di `.bt-why-section` merupakan konten terakhir sebelum footer bersama.
+- Menempatkan jarak 30px sebagai `padding-bottom` pada section terakhir homepage, sehingga jarak diukur dari bawah empat kartu ke garis batas atas footer.
+- Menghapus padding atas 30px dari footer; footer kembali memakai struktur normal dan tidak mengubah jarak internalnya.
+- Memperbarui cache key CSS/JS homepage dan menambahkan browser regression yang mengukur jarak aktual 30px antara kartu benefit dan garis footer.
+- Menunggu hasil validasi dan deployment.
