@@ -1,3 +1,11 @@
+## 31 Desember 2026 — pembaruan 12 kartu Aktivitas Seru di Bali
+
+- [x] Mengganti daftar lama menjadi 12 aktivitas sesuai urutan permintaan: Mt Batur Jeep Sunrise, Bali Swing, Bali Zoo, White Water Rafting, Trekking, Bali Safari and Marine Park, Bali Spa Massage, Scuba Diving, Adventure Parasailing, Watching Dolphin, ATV Ride, dan Bali Zoo – Animal Encounter.
+- [x] Menggunakan foto yang relevan untuk masing-masing aktivitas dan teks alternatif yang mengikuti nama kartu.
+- [x] Menandai seluruh harga sebagai perkiraan sementara dalam rupiah per orang.
+- [x] Memperluas browser regression agar memeriksa jumlah, urutan, label harga, alt text, dan URL gambar pada viewport 320, 390, 768, dan 1280px.
+- [ ] Menunggu hasil CI dan deployment GitHub Pages.
+
 ## 31 Desember 2026 — jarak vertikal seluruh section homepage
 
 - [x] Menetapkan ritme jarak 60px di antara konten section Promo, Destinasi, Aktivitas, Pilihan Perjalanan, Blog Bali Trans, dan Mengapa Memilih Bali Trans.
