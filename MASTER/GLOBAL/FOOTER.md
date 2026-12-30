@@ -59,3 +59,12 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - `assets/js/global-shell.js` tetap menjadi satu-satunya pembentuk markup footer. Footer tidak memiliki event handler khusus; interaksi header dan navigasi lain tetap terpisah.
 - `assets/css/footer.css` berisi aturan legacy generik `.footer-link` dan `.footer-coming-soon`, bukan selector footer master. Tidak dihapus sebelum seluruh referensi HTML dipastikan karena berpotensi dipakai komponen legacy lain.
 - `assets/css/global-shell.css` masih memuat gaya halaman informasi/About/Help selain kerangka global. Pemisahan file tersebut adalah pekerjaan arsitektur lintas halaman tersendiri; tidak dilakukan dalam perubahan kecil ini agar tidak mengubah urutan cascade atau tampilan halaman yang sudah disetujui.
+
+
+## Penyelarasan lebar kerangka global — 30 Desember 2026
+
+- Menetapkan lebar maksimum kerangka header dan footer bersama sebesar 1180px, mengikuti lebar konten utama homepage Bali Trans.
+- Header dan footer menggunakan container terpusat dengan batas kiri/kanan yang sama pada desktop; lebar konten halaman yang lebih sempit, seperti artikel blog, tidak mengubah lebar kerangka global.
+- Pada mobile, container footer mengikuti gutter 12px yang seirama dengan header mobile. Grid internal footer tetap responsif dan tidak dipaksa mengikuti lebar konten artikel.
+- Perubahan dilakukan pada aturan dasar container bersama dan ukuran container footer yang sudah ada, bukan dengan menambahkan selector koreksi atau override halaman.
+- Browser smoke test memeriksa kesamaan batas kiri/kanan container header dan footer pada seluruh halaman yang memuat kerangka bersama.
