@@ -396,3 +396,12 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menetapkan aturan isolasi: konten artikel/detail boleh lebih sempit, tetapi tidak boleh mengubah ukuran atau posisi horizontal header/footer.
 - [x] Memperkuat browser regression test agar memeriksa nilai token 1180px dan lebar aktual kedua container pada viewport desktop 1280px.
 - [ ] Menjalankan validasi, browser smoke test, dan deployment; status akhir dicatat setelah workflow selesai.
+
+
+## 30 Desember 2026 — penyelarasan konten hero homepage
+
+- [x] Mempertahankan gambar/latar hero full-width dari tepi ke tepi.
+- [x] Menghilangkan inset horizontal tambahan pada `.bt-hero-copy`; konten hero kini mengikuti batas container `.bt-wrap` yang sama dengan logo/header dan section homepage lain.
+- [x] Pada desktop, konten mengikuti container maksimum 1180px; pada mobile, mengikuti gutter 12px yang sudah ditetapkan pada `.bt-wrap` (gutter 10px untuk viewport terkecil sesuai aturan responsif yang ada).
+- [x] Memperkuat browser smoke test di 320px, 390px, 768px, dan 1280px agar posisi awal konten hero harus sejajar tepat dengan container homepage.
+- [ ] Validasi dan deployment menunggu hasil workflow commit terbaru.
