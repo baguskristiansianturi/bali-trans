@@ -108,6 +108,10 @@ jobs:
         shell: bash
         run: node scripts/homepage-layout-smoke.mjs
 
+      - name: Run blog article title and cover alignment tests
+        shell: bash
+        run: node scripts/blog-article-layout-smoke.mjs
+
       - name: Run authenticated Admin CMS workspace and persistence tests
         shell: bash
         run: node scripts/admin-api-workspace-smoke.mjs
