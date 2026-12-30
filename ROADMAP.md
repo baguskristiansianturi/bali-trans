@@ -490,3 +490,5 @@ Direct-to-main delivery only; no PR was opened.
 
 - Pemeriksaan pertama menemukan teks markup masih uppercase walaupun style telah diperbarui; empat label markup kemudian diperbaiki menjadi mixed case sebelum validasi ulang.
 - Validasi ulang untuk commit final sedang berjalan; deployment sebelumnya berhasil tetapi mendahului koreksi markup terakhir.
+
+- Hashtag diberi `data-no-translate` agar nama topik tetap berupa hashtag yang utuh dan tidak diubah menjadi frasa ber-spasi oleh mesin lokalisasi bahasa Indonesia.
