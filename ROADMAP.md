@@ -1,3 +1,12 @@
+# 31 Desember 2026 — tipografi dan mega menu navbar
+
+- [x] Menurunkan ketebalan teks tautan secondary navigation dari 550 menjadi 450 tanpa mengubah tinggi baris 40px atau area tautan 30px.
+- [x] Mengaktifkan mega menu desktop berbasis hover dan keyboard focus pada keempat kategori navigasi.
+- [x] Menata panel dropdown menjadi beberapa kolom kategori dengan area pengantar dan feature panel, mengambil inspirasi pola kategori Klook tanpa menyalin identitas visualnya.
+- [x] Menambahkan perilaku Escape, penutupan saat pointer meninggalkan panel, dan status aksesibilitas aria-expanded.
+- [x] Menjaga mobile tetap memakai navigasi geser horizontal tanpa mega menu hover.
+- [ ] Menjalankan regression test desktop/mobile dan memverifikasi deployment GitHub Pages.
+
 # 31 Desember 2026 — navbar dua tingkat
 
 - [x] Menata navbar menjadi dua baris: baris utama 55px dan baris navigasi kategori 40px (total 95px).

@@ -67,9 +67,47 @@
       '<div class="bt-secondary-nav"><div class="bt-shell"><nav class="bt-secondary-nav-links" aria-label="Explore Bali">' +
         '<a href="' + page('things-to-do-bali.html') + '" data-no-translate="true">Thing to Do in Bali</a>' +
         '<a href="' + page('full-day-tour-bali.html') + '" data-no-translate="true">Popular Tours</a>' +
-        '<a href="' + routes.destinations + '" data-no-translate="true">Popular Destinations</a>' +
-        '<a href="' + routes.guides + '" data-no-translate="true">Culture and Budaya</a>' +
-      '</nav></div></div>' +
+        '<a href="' + routes.destinations + '" data-no-translate="true" data-mega-trigger="destinations" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Destinations</a>' +
+        '<a href="' + routes.guides + '" data-no-translate="true" data-mega-trigger="culture" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Culture and Budaya</a>' +
+      '</nav></div>' +
+      '<div class="bt-mega-menu hidden" id="btMegaMenu" role="region" aria-label="Explore Bali categories">' +
+        '<section class="bt-mega-panel hidden" data-mega-panel="things">' +
+          '<div class="bt-mega-menu-inner">' +
+            '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">EXPLORE BALI</span><h3>Things to do in Bali</h3><p>Temukan aktivitas, pengalaman, dan cara seru menikmati Pulau Dewata.</p><a class="bt-mega-primary-link" href="' + page('things-to-do-bali.html') + '">Jelajahi semua <span aria-hidden="true">→</span></a></div>' +
+            '<div class="bt-mega-column"><h4>Aktivitas &amp; Pengalaman</h4><a href="' + page('bali-activity/') + '">Aktivitas dan pengalaman</a><a href="' + page('watersport-paket-watersport-wisata-laut.html') + '">Watersport Bali</a><a href="' + page('bali-activity/') + '">Tiket dan atraksi</a></div>' +
+            '<div class="bt-mega-column"><h4>Jelajahi Bali</h4><a href="' + routes.destinations + '">Destinasi pilihan</a><a href="' + page('things-to-do-bali.html') + '">Inspirasi kegiatan</a></div>' +
+            '<div class="bt-mega-column"><h4>Pengalaman populer</h4><a href="' + page('watersport-paket-watersport-wisata-laut.html') + '">Wisata bahari</a><a href="' + page('bali-activity/') + '">Lihat katalog aktivitas</a></div>' +
+            '<a class="bt-mega-feature" href="' + page('bali-activity/') + '"><span class="bt-mega-feature-kicker">FIND YOUR EXPERIENCE</span><strong>Hari liburan yang lebih berkesan dimulai di sini.</strong><span class="bt-mega-feature-action">Lihat aktivitas <b aria-hidden="true">↗</b></span></a>' +
+          '</div>' +
+        '</section>' +
+        '<section class="bt-mega-panel hidden" data-mega-panel="tours">' +
+          '<div class="bt-mega-menu-inner">' +
+            '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">BALI TOUR COLLECTION</span><h3>Popular Tours</h3><p>Pilih perjalanan satu hari atau susun liburan Bali untuk beberapa hari.</p><a class="bt-mega-primary-link" href="' + page('full-day-tour-bali.html') + '">Jelajahi semua tur <span aria-hidden="true">→</span></a></div>' +
+            '<div class="bt-mega-column"><h4>One Day Tour</h4><a href="' + page('full-day-tour-bali.html') + '">Paket tur harian</a><a href="' + page('bedugul-tour.html') + '">Bedugul Tour</a><a href="' + page('full-day-tour-bali.html') + '">Tur privat sehari</a></div>' +
+            '<div class="bt-mega-column"><h4>Multi-Day Tour</h4><a href="' + page('paket-wisata-bali.html') + '">Paket wisata beberapa hari</a><a href="' + page('paket-wisata-bali-3-hari-2-malam.html') + '">3 Hari 2 Malam</a><a href="' + page('paket-wisata-bali-4-hari-3-malam.html') + '">4 Hari 3 Malam</a></div>' +
+            '<div class="bt-mega-column"><h4>Perjalanan privat</h4><a href="' + page('private-tour-bali.html') + '">Private Tour Bali</a><a href="' + page('bali-private-day-tour.html') + '">Bali Private Day Tour</a></div>' +
+            '<a class="bt-mega-feature bt-mega-feature-tour" href="' + page('full-day-tour-bali.html') + '"><span class="bt-mega-feature-kicker">PLAN YOUR DAY</span><strong>Temukan rute wisata yang sesuai dengan waktu Anda.</strong><span class="bt-mega-feature-action">Pilih tur <b aria-hidden="true">↗</b></span></a>' +
+          '</div>' +
+        '</section>' +
+        '<section class="bt-mega-panel hidden" data-mega-panel="destinations">' +
+          '<div class="bt-mega-menu-inner">' +
+            '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">PLACES TO DISCOVER</span><h3>Popular Destinations</h3><p>Jelajahi pantai, alam, pura, desa, dan kawasan menarik di seluruh Bali.</p><a class="bt-mega-primary-link" href="' + routes.destinations + '">Lihat destinasi <span aria-hidden="true">→</span></a></div>' +
+            '<div class="bt-mega-column"><h4>Alam &amp; Pemandangan</h4><a href="' + routes.destinations + '">Pantai dan pesisir</a><a href="' + routes.destinations + '">Danau dan pegunungan</a><a href="' + routes.destinations + '">Air terjun dan persawahan</a></div>' +
+            '<div class="bt-mega-column"><h4>Budaya &amp; Warisan</h4><a href="' + routes.destinations + '">Pura dan tempat bersejarah</a><a href="' + routes.destinations + '">Desa tradisional</a><a href="' + routes.destinations + '">Seni dan landmark Bali</a></div>' +
+            '<div class="bt-mega-column"><h4>Kawasan Bali</h4><a href="' + routes.destinations + '">Bali Selatan</a><a href="' + routes.destinations + '">Bali Tengah &amp; Utara</a><a href="' + routes.destinations + '">Bali Timur &amp; Barat</a></div>' +
+            '<a class="bt-mega-feature bt-mega-feature-destination" href="' + routes.destinations + '"><span class="bt-mega-feature-kicker">DISCOVER THE ISLAND</span><strong>Dari pesisir hingga dataran tinggi, temukan Bali lebih dekat.</strong><span class="bt-mega-feature-action">Jelajahi destinasi <b aria-hidden="true">↗</b></span></a>' +
+          '</div>' +
+        '</section>' +
+        '<section class="bt-mega-panel hidden" data-mega-panel="culture">' +
+          '<div class="bt-mega-menu-inner">' +
+            '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">LOCAL STORIES</span><h3>Culture and Budaya</h3><p>Mengenal tradisi, seni, kehidupan lokal, dan cerita di balik tempat-tempat di Bali.</p><a class="bt-mega-primary-link" href="' + routes.guides + '">Baca cerita Bali <span aria-hidden="true">→</span></a></div>' +
+            '<div class="bt-mega-column"><h4>Warisan Bali</h4><a href="' + routes.guides + '">Tradisi dan upacara</a><a href="' + routes.guides + '">Pura dan arsitektur</a><a href="' + routes.guides + '">Desa adat</a></div>' +
+            '<div class="bt-mega-column"><h4>Seni &amp; Kehidupan</h4><a href="' + routes.guides + '">Tari dan pertunjukan</a><a href="' + routes.guides + '">Kerajinan lokal</a><a href="' + routes.guides + '">Kuliner Bali</a></div>' +
+            '<div class="bt-mega-column"><h4>Panduan perjalanan</h4><a href="' + routes.guides + '">Cerita dan panduan Bali</a><a href="' + page('things-to-do-bali.html') + '">Hal menarik untuk dilakukan</a></div>' +
+            '<a class="bt-mega-feature bt-mega-feature-culture" href="' + routes.guides + '"><span class="bt-mega-feature-kicker">BEYOND THE JOURNEY</span><strong>Kenali Bali melalui budaya dan kisah masyarakatnya.</strong><span class="bt-mega-feature-action">Jelajahi cerita <b aria-hidden="true">↗</b></span></a>' +
+          '</div>' +
+        '</section>' +
+      '</div></div>' +
       '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-menu-category-rail" aria-label="Kategori navigasi">' +
         '<a class="bt-menu-category" href="' + page('booking-form.html') + '"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Form</span></a>' +
         '<a class="bt-menu-category" href="' + routes.contact + '"><i class="fas fa-headset" aria-hidden="true"></i><span>Kontak</span></a>' +
@@ -187,6 +225,30 @@
     }
     refreshAccountMenu();
 
+    const megaNavigation = header.querySelector('.bt-secondary-nav');
+    const megaMenu = header.querySelector('#btMegaMenu');
+    const megaTriggers = [...header.querySelectorAll('[data-mega-trigger]')];
+    let megaCloseTimer = null;
+    function closeMegaMenu() {
+      if (megaCloseTimer) window.clearTimeout(megaCloseTimer);
+      megaCloseTimer = null;
+      megaMenu?.classList.add('hidden');
+      megaMenu?.querySelectorAll('[data-mega-panel]').forEach(panel => panel.classList.add('hidden'));
+      megaTriggers.forEach(link => link.setAttribute('aria-expanded', 'false'));
+      megaNavigation?.classList.remove('bt-mega-open');
+    }
+    function openMegaMenu(key, trigger) {
+      if (window.matchMedia('(max-width: 767px)').matches || !megaMenu) return;
+      if (megaCloseTimer) window.clearTimeout(megaCloseTimer);
+      closePanels();
+      const activePanel = megaMenu.querySelector('[data-mega-panel="' + key + '"]');
+      if (!activePanel) return;
+      megaMenu.classList.remove('hidden');
+      activePanel.classList.remove('hidden');
+      megaNavigation?.classList.add('bt-mega-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
     function closePanels() {
       if (localeMenu) localeMenu.classList.add('hidden');
       if (searchPanel) searchPanel.classList.add('hidden');
@@ -203,7 +265,28 @@
       const mobileIcon = document.getElementById('mobileMenuIcon');
       if (searchIcon) searchIcon.innerHTML = '<circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path>';
       if (mobileIcon) mobileIcon.innerHTML = '<path d="M4 6h16M4 12h16M4 18h16"></path>';
+      closeMegaMenu();
     }
+
+    megaTriggers.forEach(link => {
+      const key = link.dataset.megaTrigger;
+      link.addEventListener('mouseenter', () => openMegaMenu(key, link));
+      link.addEventListener('focus', () => openMegaMenu(key, link));
+    });
+    megaNavigation?.addEventListener('mouseenter', () => {
+      if (megaCloseTimer) window.clearTimeout(megaCloseTimer);
+      megaCloseTimer = null;
+    });
+    megaNavigation?.addEventListener('mouseleave', () => {
+      if (window.matchMedia('(max-width: 767px)').matches) return;
+      megaCloseTimer = window.setTimeout(closeMegaMenu, 160);
+    });
+    megaNavigation?.addEventListener('focusout', event => {
+      if (!megaNavigation.contains(event.relatedTarget)) closeMegaMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMegaMenu();
+    });
 
     localeButton?.addEventListener('click', function (event) {
       event.stopPropagation();

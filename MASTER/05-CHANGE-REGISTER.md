@@ -1,4 +1,12 @@
 
+### 2026-12-31 — Tipografi dan mega menu navbar
+
+- Mengurangi font weight secondary navigation menjadi 450.
+- Mengaktifkan mega menu hover/focus desktop untuk Thing to Do in Bali, Popular Tours, Popular Destinations, dan Culture and Budaya.
+- Menambahkan panel multi-kolom, kategori tautan, feature panel, keyboard Escape, dan aria-expanded.
+- Mega menu tidak aktif pada mobile; navigasi kategori tetap dapat digeser horizontal.
+- Menambah browser smoke test untuk font weight dan interaksi hover/keyboard.
+
 ### 2026-12-31 — Navbar dua tingkat
 
 - Mengubah header bersama menjadi dua baris: 55px navbar utama + 40px secondary navigation.

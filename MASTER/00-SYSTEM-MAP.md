@@ -100,6 +100,14 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 - Perubahan lebar isi hero tidak boleh mengubah lebar atau posisi container master.
 - Browser regression `scripts/homepage-layout-smoke.mjs` memeriksa keselarasan tepi shell serta proporsi blok isi di beberapa breakpoint. Setiap perubahan sumber `home.js` wajib disertai pembaruan query versi script di `index.html` agar browser tidak menggunakan aset JavaScript lama dari cache.
 
+### Mega menu discovery navigation — 31 Desember 2026
+
+- Tautan secondary navigation memakai font weight 450 agar lebih ringan.
+- Pada desktop, hover/focus membuka mega menu kategori yang berisi tautan terkelompok dalam beberapa kolom dan satu feature panel.
+- Panel ditutup dengan Escape atau setelah pointer meninggalkan area navigasi; status aksesibilitas memakai `aria-expanded`.
+- Pada mobile, mega menu hover tidak digunakan; rail kategori tetap horizontal-scroll.
+- Pola visual mengambil inspirasi struktur kategori multi-kolom Klook, dengan warna dan komposisi Bali Trans sendiri.
+
 ## 9. Aturan Pembaruan
 
 Setiap perubahan pada kelompok halaman, komponen global, rute, berkas data acuan, atau alur penerapan harus diikuti pembaruan catatan Master terkait. Jika perubahan memengaruhi beberapa komponen, sebutkan semuanya. Jangan tandai peta ini terkini sebelum penerapan yang berubah benar-benar diperiksa.

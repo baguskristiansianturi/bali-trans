@@ -65,6 +65,7 @@ const server = http.createServer((req, res) => {
 
 await new Promise(resolve => server.listen(4174, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
+let megaMenuVerified = false;
 try {
   for (const item of shellPages) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -122,6 +123,26 @@ try {
     assert.equal(desktopHeader.rowHeight, 55, item.label + ': primary navbar row is exactly 55px');
     assert.equal(desktopHeader.secondaryHeight, 40, item.label + ': secondary navigation row is exactly 40px');
     assert.deepEqual(desktopHeader.secondaryLinks, ['Thing to Do in Bali', 'Popular Tours', 'Popular Destinations', 'Culture and Budaya'], item.label + ': secondary navigation labels and order remain exact');
+    const secondaryFontWeight = await page.locator('.bt-secondary-nav-links a').first().evaluate(el => getComputedStyle(el).fontWeight);
+    assert.equal(secondaryFontWeight, '450', item.label + ': secondary navigation uses lighter font weight');
+    if (!megaMenuVerified) {
+      const firstMegaTrigger = page.locator('.bt-secondary-nav-links a[data-mega-trigger="things"]');
+      await firstMegaTrigger.hover();
+      await page.locator('#btMegaMenu').waitFor({ state: 'visible', timeout: 3000 });
+      const megaState = await page.locator('#btMegaMenu').evaluate(el => ({
+        visible: getComputedStyle(el).display !== 'none',
+        activePanels: [...el.querySelectorAll('[data-mega-panel]')].filter(p => getComputedStyle(p).display !== 'none').map(p => p.dataset.megaPanel),
+        linkCount: el.querySelectorAll('a').length,
+        expanded: document.querySelector('[data-mega-trigger="things"]')?.getAttribute('aria-expanded')
+      }));
+      assert.equal(megaState.visible, true, item.label + ': hover opens desktop mega menu');
+      assert.deepEqual(megaState.activePanels, ['things'], item.label + ': hover opens matching category panel only');
+      assert.ok(megaState.linkCount >= 10, item.label + ': mega menu exposes grouped discovery links');
+      assert.equal(megaState.expanded, 'true', item.label + ': mega menu trigger exposes expanded state');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#btMegaMenu').evaluate(el => el.classList.contains('hidden')), true, item.label + ': Escape closes mega menu');
+      megaMenuVerified = true;
+    }
     assert.equal(desktopHeader.logoWidth, 42, item.label + ': desktop logo size remains unchanged');
     if (desktopHeader.localeBorder !== null) {
       assert.equal(desktopHeader.localeBorder, '0px', item.label + ': navbar language selector has no border');
