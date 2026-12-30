@@ -1559,3 +1559,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Penyebab: saat menambahkan blok CSS rekomendasi artikel, bagian akhir CSS master terpotong sehingga aturan final daftar isi (aksen kiri desktop, active state, dan divider mobile) hilang.
 - Perbaikan: pulihkan CSS master utuh dari revisi sebelum perubahan rekomendasi, lalu tambahkan kembali blok discovery baru di bagian akhir. HTML/JS TOC tetap tidak diubah.
 - Cache CSS diperbarui dan browser smoke test ditambah pemeriksaan tampilan TOC desktop/mobile.
+
+
+## 30 Desember 2026 — perbaikan blok tim editorial
+- Penyebab: CSS akhir memberi background hijau penuh pada `.bt-article-byline-bottom`, sedangkan aturan khusus Pantai Kuta membuat avatar transparan dan menyembunyikan SVG-nya.
+- Perbaikan terbatas: reset background/pita ke transparan, kembalikan avatar lingkaran dan ikon profil SVG yang sudah tersedia. Tidak ada perubahan markup artikel, daftar isi, atau layout rekomendasi.
+- Cache stylesheet master dan artikel publik diperbarui; regression test desktop/mobile ditambahkan untuk memastikan avatar tampil dan tidak ada tumpang tindih.
+- Status validasi/deploy: menunggu workflow.
