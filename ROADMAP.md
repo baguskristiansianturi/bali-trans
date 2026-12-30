@@ -560,3 +560,9 @@ Direct-to-main delivery only; no PR was opened.
 - Saat tertutup, jarak ikon search ke Thing to Do ditetapkan sekitar 20px.
 - Menghapus pengecualian lebar tetap pada breakpoint desktop menengah agar proporsi 40% konsisten.
 - Browser regression diperluas untuk mengukur lebar search dan kedua kondisi jarak tersebut. Hasil validasi/deployment menunggu workflow commit terbaru.
+
+### 2026-12-31 — Jarak section Spesial Untuk Anda
+- Jarak vertikal dari bawah kartu kategori homepage ke heading section “SPESIAL UNTUK ANDA — Promo & Penawaran” ditetapkan 40px pada desktop dan mobile.
+- Perubahan dibatasi pada padding atas section promo; jarak dan section homepage lain tidak diubah.
+- Regression browser homepage ditambah pengukuran jarak 40px pada viewport 320, 390, 768, dan 1280px.
+- Validasi dan deployment commit ini menunggu workflow.
