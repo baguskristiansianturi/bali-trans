@@ -93,6 +93,17 @@ try {
       return { left: rect.left, right: rect.right, viewport: document.documentElement.clientWidth };
     });
     assert.ok(desktopFooter.left >= -1 && desktopFooter.right <= desktopFooter.viewport + 1, item.label + ': footer fits desktop viewport');
+    const alignedShell = await page.evaluate(() => {
+      const headerContent = document.querySelector('.bt-site-header .bt-shell')?.getBoundingClientRect();
+      const footerContent = document.querySelector('.bt-site-footer .bt-footer-inner')?.getBoundingClientRect();
+      return headerContent && footerContent ? {
+        headerLeft: headerContent.left, headerRight: headerContent.right,
+        footerLeft: footerContent.left, footerRight: footerContent.right
+      } : null;
+    });
+    assert.ok(alignedShell, item.label + ': shared header and footer content containers exist');
+    assert.ok(Math.abs(alignedShell.headerLeft - alignedShell.footerLeft) <= 1 && Math.abs(alignedShell.headerRight - alignedShell.footerRight) <= 1,
+      item.label + ': shared header and footer align to the same homepage-based content width');
 
     await page.locator('.bt-site-header a[href*="/blog/"]').first().click();
     await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/bali-trans/blog', { timeout: 10000 });
