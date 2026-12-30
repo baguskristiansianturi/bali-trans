@@ -300,3 +300,14 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Pertahankan Font Awesome pada halaman artikel karena `global-shell.js` menyuntikkan ikon dengan class Font Awesome; penghapusan CDN akan merusak ikon shell.
 - [ ] Jalankan browser regression dan SEO audit pada commit audit ini; pastikan layout Pantai Kuta tidak berubah pada desktop/mobile.
 - [ ] Verifikasi GitHub Pages deployment dan halaman publik setelah workflow selesai.
+
+## 30 Desember 2026 — tindak lanjut audit CSS/JS katalog blog
+
+- [x] Menemukan tombol “Jelajahi lebih banyak cerita” tidak melakukan pagination atau navigasi; semua kartu sudah dirender dan handler hanya mengganti label lalu menonaktifkan tombol.
+- [x] Menghapus tombol semu, handler JavaScript, serta dua aturan CSS khusus yang menjadi tidak terpakai. Pencarian, filter kategori, empty state, dan carousel tetap dipertahankan.
+- [x] Memperbarui cache key CSS/JS katalog.
+- [x] Menambahkan `scripts/blog-catalog-smoke.mjs` untuk memeriksa filter, pencarian, empty state, carousel, tidak adanya tombol semu, dan overflow pada desktop 1280px serta mobile 390px.
+- [x] Memasukkan regression katalog ke workflow validasi utama.
+- [x] Mendokumentasikan bahwa selector CSS berulang adalah cascade berlapis dan header blog memiliki override statis eksplisit; tidak meratakan cascade atau mengubah header tanpa baseline/keputusan desain.
+- [ ] Menunggu browser regression katalog + artikel, SEO monitor, dan deployment Pages pada commit terbaru.
+- [ ] Lakukan audit lanjutan atas aset gambar katalog eksternal, status `noindex` katalog, serta pemakaian `article.css` di seluruh repository sebelum memutuskan perubahan.
