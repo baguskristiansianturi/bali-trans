@@ -5,7 +5,8 @@
 - [x] Menetapkan jarak 60px dari konten manfaat terakhir ke footer bersama.
 - [x] Menggunakan satu aturan padding section yang konsisten untuk desktop, tablet, dan mobile; menghapus override mobile yang sebelumnya memperkecil jarak.
 - [x] Memperluas homepage browser regression untuk memeriksa urutan, padding, dan jarak 60px pada viewport 320, 390, 768, dan 1280px.
-- [ ] Menunggu hasil browser regression/CI dan deployment GitHub Pages untuk commit spacing ini.
+- [x] Deployment GitHub Pages berhasil untuk commit perubahan spacing; SEO Monitor juga berhasil.
+- [ ] Browser regression homepage belum dijalankan karena workflow berhenti lebih awal pada regression shared-shell yang gagal di halaman `about-us.html` (assertion lebar search navbar); kegagalan tersebut berada di luar perubahan homepage spacing.
 
 # 31 Desember 2026 — perbaikan navbar kedua desktop dan perilaku homepage
 
