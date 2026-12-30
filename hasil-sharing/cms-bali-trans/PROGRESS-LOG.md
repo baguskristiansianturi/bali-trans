@@ -1503,3 +1503,7 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 ### Koreksi regression test — 30 Desember 2026
 - Browser test awal mencapai halaman dan seluruh pemeriksaan sebelumnya lulus, tetapi gagal pada assertion lama yang hanya menerima `text-align:left`; Chromium melaporkan nilai ekuivalen `start` untuk teks yang tetap rata kiri.
 - Assertion diperbaiki agar menerima `left` dan `start`. Tidak ada perubahan pada CSS/layout dari koreksi test ini. Validasi ulang dan deployment ulang berjalan pada commit berikutnya.
+
+### Penyelarasan lanjutan ke area isi
+- Karena area grid isi sebelumnya lebih sempit dan terpusat, titik awal daftar isi/badan artikel masih sedikit lebih ke kanan dibanding header dan cover. Lebar maksimum layout isi kini 1040 px dengan `justify-content:start`, sehingga breadcrumb, judul, cover, dan konten bawah memiliki garis kiri yang sama.
+- Regression test browser diperluas untuk mengukur batas kiri area isi terhadap header pada desktop dan mobile. Breakpoint serta susunan mobile tetap dipertahankan.
