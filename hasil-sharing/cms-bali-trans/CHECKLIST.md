@@ -1,4 +1,11 @@
-# Checklist Aktif — Pengembangan Bali Trans
+# Checklist
+
+## Blog — rekomendasi artikel
+- [x] Sejajarkan blok rekomendasi dengan layout/daftar isi artikel pada desktop.
+- [x] Tampilkan empat cerita satu kategori secara vertikal dan kategori lain sebagai kartu ringkas di kolom kanan.
+- [x] Pertahankan susunan satu kolom pada mobile dan tambahkan regresi browser desktop/mobile.
+- [ ] Konfirmasi source validation, GitHub Pages deployment, dan URL artikel live untuk perubahan ini.
+ Aktif — Pengembangan Bali Trans
 
 Snapshot: 26 Desember 2026 — CMS catalogue taxonomy, public catalogue grouping, dan navigasi workspace sudah disinkronkan serta deployed. Satu produk terbit Bedugul sudah diklasifikasikan ke Paket Tur Harian dan terverifikasi muncul dari API produksi. Kesiapan rental masih terbatas karena belum ada unit fisik yang terdaftar; tiket tetap draft sampai fulfillment siap. Checklist ini adalah daftar kerja aktif dan kanonis. Riwayat rinci serta bukti commit/run disimpan di `PROGRESS-LOG.md`.
 
