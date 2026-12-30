@@ -10,10 +10,13 @@
 .bt-editorial-header{width:100%;max-width:1040px;margin:0 auto 28px}
 .bt-editorial-category{margin:0 0 15px;color:#668b8a;font-size:11px;font-weight:650;letter-spacing:1.35px}
 .bt-editorial-header h1{max-width:980px;margin:0 0 18px;color:#1c3039;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:clamp(36px,4.2vw,52px);font-weight:650;letter-spacing:-1.65px;line-height:1.13;text-wrap:balance}
-.bt-editorial-deck{max-width:760px;margin:0 0 20px;color:#63737a;font-size:18px;line-height:1.75;font-weight:400}
-.bt-editorial-byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#879297;font-size:12px;line-height:1.5}
-.bt-editorial-byline span:first-child{color:#425860;font-weight:600}
-.bt-byline-dot{width:3px;height:3px;border-radius:50%;background:#aab5b7}
+.bt-editorial-deck{max-width:760px;margin:0;color:#63737a;font-size:18px;line-height:1.75;font-weight:400}
+.bt-editorial-byline{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px;row-gap:8px;margin-top:17px;color:#63737a;font-size:12px;line-height:1.5}
+.bt-editorial-meta-item{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.bt-editorial-meta-icon{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:14px;height:14px;color:#a3adb0}
+.bt-editorial-meta-icon svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.bt-editorial-meta-item time{color:#6f7e83}
+.bt-editorial-meta-author{color:#425860;font-weight:600}
 .bt-editorial-cover{max-width:1040px;margin:0 auto 48px}
 .bt-editorial-cover img{width:100%;height:auto;max-height:510px;aspect-ratio:16/8.2;object-fit:cover;border-radius:5px}
 .bt-editorial-cover figcaption,.bt-editorial-inline-image figcaption{margin-top:9px;color:#8a969a;font-size:12px;line-height:1.55}
@@ -364,8 +367,8 @@ body.bt-article-page .bt-article-breadcrumb [aria-current="page"]{
 }
 body.bt-article-page .bt-editorial-header{
   margin-bottom:25px;
-  padding-bottom:24px;
-  border-bottom:1px solid #e8edeb;
+  padding-bottom:0;
+  border-bottom:0;
 }
 .bt-article-related,
 .bt-article-recommendations{
@@ -488,9 +491,11 @@ body.bt-article-page .bt-editorial-header{
     font-size:10px;
   }
   body.bt-article-page .bt-editorial-header{
-    margin-bottom:20px;
-    padding-bottom:19px;
+    margin-bottom:22px;
+    padding-bottom:0;
+    border-bottom:0;
   }
+  .bt-editorial-byline{column-gap:14px;row-gap:7px;margin-top:13px;font-size:11px}
   .bt-article-related{margin-top:36px}
   .bt-article-section-heading h2{font-size:20px}
   .bt-article-section-heading>span{font-size:12px}
