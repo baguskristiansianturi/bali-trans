@@ -462,3 +462,10 @@ Direct-to-main delivery only; no PR was opened.
 - Kartu kategori di bawah hero diberi jarak vertikal 15px dari batas bawah hero pada desktop dan mobile.
 - Browser regression mengukur jarak hero ke kartu kategori pada empat viewport.
 - Validasi dan deployment untuk commit terbaru menunggu hasil workflow.
+
+
+## 31 Desember 2026 — perubahan copy judul hero
+
+- Copy H1 homepage diperbarui menjadi “Jelajahi Bali Bersama Ahlinya” dengan pemenggalan dua baris.
+- Tipografi Manrope pada H1 tetap; layout, posisi, lebar, dan spacing hero tidak diubah.
+- Deployment dan pemeriksaan browser untuk perubahan copy ini menunggu workflow terbaru.
