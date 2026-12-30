@@ -1,5 +1,12 @@
 # Bali Trans — Roadmap
 
+## 30 Desember 2026 — penataan rekomendasi artikel blog
+
+- [x] Area rekomendasi artikel disejajarkan dengan lebar dan tepi kiri layout artikel/daftar isi pada desktop.
+- [x] Rekomendasi dibagi menjadi daftar vertikal empat cerita satu kategori dan dua kartu ringkas kategori lain; mobile tetap satu kolom.
+- [x] Master preview, artikel publik Pantai Kuta, dan browser smoke test diperbarui. Verifikasi workflow/deployment dicatat setelah hasil tersedia.
+
+
 ## 27 December 2026 — Dashboard responsive layout and fleet editor
 
 - Persistent mobile bottom navigation now sits outside the home-only dashboard view and remains visible across workspaces.
