@@ -266,3 +266,10 @@ Direct-to-main delivery only; no PR was opened.
 - Lembutkan warna SVG ikon utilitas desktop saja agar teks Recently viewed, Wishlist, Blog, Help, dan Log in lebih dominan secara visual.
 - Pertahankan warna teks, ukuran/ketebalan ikon, spacing, susunan navbar, dropdown, dan seluruh perilaku desktop/mobile lainnya.
 - Tambahkan regression assertion untuk warna ikon lembut dan memastikan warna teks tautan tetap sama.
+
+
+## 30 Desember 2026 — pemulihan desain daftar isi artikel
+
+- Mengembalikan seluruh aturan CSS daftar isi dari master sebelum perubahan rekomendasi artikel, termasuk aksen kiri desktop, permukaan transparan, item aktif sage, dan pembatas atas/bawah pada mobile.
+- Mempertahankan CSS rekomendasi dua kolom yang baru sebagai tambahan setelah aturan master; tidak mengubah HTML/JS daftar isi.
+- Menambahkan regresi browser untuk tampilan dan status aktif daftar isi desktop/mobile; cache CSS artikel diperbarui.
