@@ -4,7 +4,8 @@
 - [x] Mempertahankan ukuran logo, ikon, dan teks/kontrol lain di dalam navbar.
 - [x] Menghilangkan border dan latar tombol pada pemilih bahasa; bobot teks menjadi 500 dan ukuran 12px agar setara dengan menu utilitas.
 - [x] Mendekatkan jarak ikon ke label Recently viewed, Wishlist, Blog, Help, dan Log in menjadi 4px tanpa membuatnya berhimpitan.
-- [x] Menambahkan pemeriksaan browser untuk tinggi navbar, ukuran logo, tampilan pemilih bahasa, dan jarak ikon-label pada seluruh halaman shared-shell.
+- [x] Menambahkan pemeriksaan browser untuk tinggi navbar dan ukuran logo pada seluruh halaman shared-shell, serta pemilih bahasa dan jarak ikon-label pada halaman yang memang menampilkan kontrol tersebut.
+- [x] Memperbaiki regression test agar tidak menganggap kontrol bahasa/utilitas wajib ada pada halaman mandiri yang memakai varian header berbeda.
 
 ## 31 Desember 2026 — jarak pencarian dan hashtag hero homepage
 
