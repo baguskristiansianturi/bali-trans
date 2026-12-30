@@ -50,7 +50,7 @@ try {
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
     assert.ok(layout.copyLeft > layout.heroLeft && layout.copyLeft < layout.heroLeft + 100, viewport.label + ': hero copy must be anchored to the left gutter');
-    assert.equal(layout.textAlign, 'left', viewport.label + ': hero copy must be left aligned');
+    assert.ok(['left', 'start'].includes(layout.textAlign), viewport.label + ': hero copy must be left aligned in LTR layout');
     console.log('PASS homepage ' + viewport.label + ' layout: ' + JSON.stringify(layout));
     await page.close();
   }
