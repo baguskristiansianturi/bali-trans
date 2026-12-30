@@ -945,3 +945,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Konten hero desktop menggunakan lebar penuh dengan gutter kiri responsif; konten tetap rata kiri dan area pencarian tetap dibatasi lebarnya.
 - [ ] Jalankan validasi source/browser responsive, pastikan GitHub Pages deployment berhasil, lalu cek URL live.
 - [ ] Pemeriksaan visual manual pada perangkat Android dan desktop tetap diperlukan.
+
+
+## 30 Desember 2026 — proporsi header judul dan cover artikel Blog
+
+- [x] Header editorial desktop disamakan lebar maksimumnya dengan cover (1040 px) agar tepi kiri/kanan judul dan gambar sejajar.
+- [x] Batas H1 diperluas menjadi 980 px; deck tetap 760 px agar baris deskripsi tidak terlalu panjang.
+- [x] Breakpoint dan ukuran mobile dipertahankan; perubahan mengikuti master LDP dan diterapkan pada artikel publik Pantai Kuta serta preview master melalui cache-busting stylesheet.
+- [ ] Jalankan browser regression desktop/mobile, validasi SEO, deploy GitHub Pages, dan verifikasi URL live.
