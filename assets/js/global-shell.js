@@ -248,7 +248,14 @@
     let searchDismissedAtScroll = false;
     let searchHoverTimer = null;
     function setDiscoverySearch(open, focusInput = false) {
-      if (!desktopSearchMedia.matches || !megaNavigation || !discoverySearchToggle) return;
+      if (!megaNavigation || !discoverySearchToggle) return;
+      if (!desktopSearchMedia.matches) {
+        megaNavigation.classList.remove('bt-discovery-search-open');
+        discoverySearchToggle.setAttribute('aria-expanded', 'false');
+        discoverySearchToggle.setAttribute('aria-label', 'Open navigation search');
+        discoverySearchInput?.setAttribute('tabindex', '-1');
+        return;
+      }
       closeMegaMenu();
       megaNavigation.classList.toggle('bt-discovery-search-open', open);
       discoverySearchToggle.setAttribute('aria-expanded', String(open));
