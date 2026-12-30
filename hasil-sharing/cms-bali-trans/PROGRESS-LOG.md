@@ -1552,3 +1552,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Desktop memakai dua kolom: empat baris cerita dalam kategori artikel di kiri dan dua kartu kategori lain di kanan. Mobile menumpuk kedua area menjadi satu kolom.
 - Cache-busting CSS artikel diperbarui dan `scripts/blog-article-layout-smoke.mjs` menambahkan pemeriksaan alignment, jumlah item, serta grid desktop/mobile.
 - Hasil commit, workflow, deployment, dan pemeriksaan URL live akan ditambahkan setelah diverifikasi.
+
+
+## 30 Desember 2026 — pemulihan desain daftar isi
+
+- Penyebab: saat menambahkan blok CSS rekomendasi artikel, bagian akhir CSS master terpotong sehingga aturan final daftar isi (aksen kiri desktop, active state, dan divider mobile) hilang.
+- Perbaikan: pulihkan CSS master utuh dari revisi sebelum perubahan rekomendasi, lalu tambahkan kembali blok discovery baru di bagian akhir. HTML/JS TOC tetap tidak diubah.
+- Cache CSS diperbarui dan browser smoke test ditambah pemeriksaan tampilan TOC desktop/mobile.
