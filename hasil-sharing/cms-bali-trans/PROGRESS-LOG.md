@@ -1535,3 +1535,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - GitHub Pages deployment run `52754553448` SUCCESS pada commit `750662af848229517711cdcbb412abd8a5446a14`.
 - Source validation workflow masih FAIL pada tes Admin CMS yang tidak terkait perubahan artikel (`scripts/admin-api-workspace-smoke.mjs:213`, timeout 30 detik menunggu `#fleetCategorySelect`). Blog article browser regression sudah PASS sebelum langkah Admin CMS tersebut.
 - Live URL: `https://baguskristiansianturi.github.io/bali-trans/blog/pantai-kuta-bali/`. Akses browser eksternal untuk pemeriksaan visual langsung tidak tersedia pada sesi ini; hasil yang dapat dipastikan adalah deployment workflow dan browser regression pada source commit.
+
+
+## 30 Desember 2026 — penyempurnaan warna ikon navbar desktop
+
+- `assets/css/global-shell.css`: ikon SVG pada lima tautan utilitas desktop menggunakan warna abu lembut `#a7b2bd`; hover `#93a3b2`.
+- Warna teks tautan, ukuran ikon 17/19 px, `stroke-width`, spacing, urutan menu, markup, dan interaksi tidak diubah. Menu hamburger/mobile tetap sama.
+- `index.html`: cache key stylesheet shell diperbarui agar browser mengambil warna ikon terbaru.
+- `scripts/homepage-layout-smoke.mjs`: regression test memeriksa warna ikon desktop dan memastikan warna teks tautan tetap `rgb(51, 65, 85)`.
+- Validasi dan deployment GitHub Pages menunggu hasil workflow untuk commit implementasi.
