@@ -65,6 +65,10 @@
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
       '<div class="bt-secondary-nav"><div class="bt-shell"><nav class="bt-secondary-nav-links" aria-label="Explore Bali">' +
+        '<button class="bt-discovery-search-toggle" type="button" aria-label="Open navigation search" aria-controls="btDiscoverySearchForm" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>' +
+        '<form class="bt-discovery-search-form" id="btDiscoverySearchForm" role="search">' +
+          '<input class="bt-discovery-search-input" id="btDiscoverySearchInput" type="search" placeholder="Cari aktivitas, tur, atau destinasi..." aria-label="Cari aktivitas, tur, atau destinasi" tabindex="-1">' +
+        '</form>' +
         '<a href="' + page('things-to-do-bali.html') + '" data-no-translate="true" data-mega-trigger="things" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Thing to Do in Bali</a>' +
         '<a href="' + page('full-day-tour-bali.html') + '" data-no-translate="true" data-mega-trigger="tours" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Tours</a>' +
         '<a href="' + routes.destinations + '" data-no-translate="true" data-mega-trigger="destinations" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Destinations</a>' +
@@ -235,6 +239,28 @@
     refreshAccountMenu();
 
     const megaNavigation = header.querySelector('.bt-secondary-nav');
+    const discoverySearchToggle = header.querySelector('.bt-discovery-search-toggle');
+    const discoverySearchForm = header.querySelector('#btDiscoverySearchForm');
+    const discoverySearchInput = header.querySelector('#btDiscoverySearchInput');
+    discoverySearchToggle?.addEventListener('click', event => {
+      event.stopPropagation();
+      const opening = !megaNavigation?.classList.contains('bt-discovery-search-open');
+      closeMegaMenu();
+      megaNavigation?.classList.toggle('bt-discovery-search-open', opening);
+      discoverySearchToggle.setAttribute('aria-expanded', String(opening));
+      discoverySearchToggle.setAttribute('aria-label', opening ? 'Close navigation search' : 'Open navigation search');
+      discoverySearchInput?.setAttribute('tabindex', opening ? '0' : '-1');
+      if (opening) window.setTimeout(() => discoverySearchInput?.focus(), 40);
+      else if (discoverySearchInput) discoverySearchInput.value = '';
+    });
+    discoverySearchForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const query = String(discoverySearchInput?.value || '').trim();
+      if (!query) { discoverySearchInput?.focus(); return; }
+      const target = new URL(routes.tours, window.location.href);
+      target.searchParams.set('q', query);
+      window.location.href = target.href;
+    });
     const megaMenu = header.querySelector('#btMegaMenu');
     const megaTriggers = [...header.querySelectorAll('[data-mega-trigger]')];
     let megaCloseTimer = null;
@@ -294,7 +320,13 @@
       if (!megaNavigation.contains(event.relatedTarget)) closeMegaMenu();
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeMegaMenu();
+      if (event.key === 'Escape') {
+        closeMegaMenu();
+        megaNavigation?.classList.remove('bt-discovery-search-open');
+        discoverySearchToggle?.setAttribute('aria-expanded', 'false');
+        discoverySearchToggle?.setAttribute('aria-label', 'Open navigation search');
+        discoverySearchInput?.setAttribute('tabindex', '-1');
+      }
     });
 
     localeButton?.addEventListener('click', function (event) {
