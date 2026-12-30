@@ -1,3 +1,11 @@
+# 31 Desember 2026 — proporsi navbar global
+
+- [x] Mengurangi tinggi bidang/background navbar desktop dari 68px menjadi 64px dan mobile dari 58px menjadi 54px.
+- [x] Mempertahankan ukuran logo, ikon, dan teks/kontrol lain di dalam navbar.
+- [x] Menghilangkan border dan latar tombol pada pemilih bahasa; bobot teks menjadi 500 dan ukuran 12px agar setara dengan menu utilitas.
+- [x] Mendekatkan jarak ikon ke label Recently viewed, Wishlist, Blog, Help, dan Log in menjadi 4px tanpa membuatnya berhimpitan.
+- [x] Menambahkan pemeriksaan browser untuk tinggi navbar, ukuran logo, tampilan pemilih bahasa, dan jarak ikon-label pada seluruh halaman shared-shell.
+
 ## 31 Desember 2026 — jarak pencarian dan hashtag hero homepage
 
 - [x] Memberi jarak vertikal 40px antara search bar dan baris topik di bawahnya pada desktop maupun mobile.
