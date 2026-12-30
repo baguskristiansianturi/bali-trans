@@ -123,6 +123,7 @@ try {
     assert.equal(desktopHeader.rowHeight, 55, item.label + ': primary navbar row is exactly 55px');
     assert.equal(desktopHeader.secondaryHeight, 40, item.label + ': secondary navigation row is exactly 40px');
     assert.deepEqual(desktopHeader.secondaryLinks, ['Thing to Do in Bali', 'Popular Tours', 'Popular Destinations', 'Culture and Budaya'], item.label + ': secondary navigation labels and order remain exact');
+    assert.equal(await page.locator('.bt-secondary-nav-links [data-mega-trigger]').count(), 4, item.label + ': all four secondary links activate mega menus');
     const secondaryFontWeight = await page.locator('.bt-secondary-nav-links a').first().evaluate(el => getComputedStyle(el).fontWeight);
     assert.equal(secondaryFontWeight, '450', item.label + ': secondary navigation uses lighter font weight');
     if (!megaMenuVerified) {

@@ -65,8 +65,8 @@
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
       '<div class="bt-secondary-nav"><div class="bt-shell"><nav class="bt-secondary-nav-links" aria-label="Explore Bali">' +
-        '<a href="' + page('things-to-do-bali.html') + '" data-no-translate="true">Thing to Do in Bali</a>' +
-        '<a href="' + page('full-day-tour-bali.html') + '" data-no-translate="true">Popular Tours</a>' +
+        '<a href="' + page('things-to-do-bali.html') + '" data-no-translate="true" data-mega-trigger="things" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Thing to Do in Bali</a>' +
+        '<a href="' + page('full-day-tour-bali.html') + '" data-no-translate="true" data-mega-trigger="tours" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Tours</a>' +
         '<a href="' + routes.destinations + '" data-no-translate="true" data-mega-trigger="destinations" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Destinations</a>' +
         '<a href="' + routes.guides + '" data-no-translate="true" data-mega-trigger="culture" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Culture and Budaya</a>' +
       '</nav></div>' +
