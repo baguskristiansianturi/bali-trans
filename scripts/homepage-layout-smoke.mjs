@@ -89,7 +89,7 @@ try {
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
     assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must start at the shared content container edge');
-    if (viewport.width > 760) assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth * 0.6) <= 2, viewport.label + ': inner hero content must occupy 60% of the shared shell');
+    if (viewport.width > 760) assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth * 0.7) <= 2, viewport.label + ': inner hero content must occupy 70% of the shared shell');
     else assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth) <= 1, viewport.label + ': mobile hero content must use the available shared shell width');
     assert.ok(Math.abs(layout.contentBlockLeft - layout.contentLeft) <= 1, viewport.label + ': inner hero content must remain left-aligned to the shared shell');
     assert.ok(Math.abs(layout.contentLeft - layout.brandLeft) <= 1, viewport.label + ': homepage content must align with the navbar brand edge; measured ' + JSON.stringify({ contentLeft: layout.contentLeft, brandLeft: layout.brandLeft, footerLeft: layout.footerLeft, sectionLeft: layout.sectionLeft, contentWidth: layout.contentWidth, shellGutter: layout.shellGutter, shellMax: layout.shellMax, wrapWidth: layout.wrapWidth }));
