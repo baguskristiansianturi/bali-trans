@@ -91,3 +91,8 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - Jarak menjadi tanggung jawab section terakhir homepage `.bt-why-section` melalui `padding-bottom:30px`, bukan margin atau padding tambahan pada footer.
 - Footer tidak diberi margin/padding atas khusus untuk menghasilkan jarak tersebut; ini menjaga garis batas footer tetap menjadi awal permukaan footer.
 - Browser regression mengukur jarak aktual kartu benefit ke garis footer dan memeriksa footer tetap tanpa margin/padding atas tambahan.
+
+
+## Penyesuaian jarak homepage — 30 Desember 2026
+- Jarak kosong antara bawah empat kartu benefit dan garis batas atas footer ditetapkan 40px agar tidak terlalu rapat.
+- Perubahan hanya pada ruang setelah kartu (`.bt-why-section`); tidak mengubah ketebalan garis maupun jarak internal konten footer.
