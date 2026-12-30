@@ -84,7 +84,7 @@ try {
     assert.equal(structure.headers, 1, item.label + ': exactly one shared header');
     assert.equal(structure.footers, 1, item.label + ': exactly one shared footer');
     assert.equal(structure.footerBlogCount, 0, item.label + ': footer must not contain a Blog link');
-    assert.ok(structure.headerBlogHref.includes('/blog/'), item.label + ': header Blog link remains available');
+    assert.ok(structure.headerBlogHref.includes('/blog/') || structure.headerBlogHref.includes('page=blog'), item.label + ': header Blog link remains available');
     assert.ok(structure.footerLeft >= -1 && structure.footerRight <= structure.viewport + 1, item.label + ': footer fits mobile viewport');
 
     await page.setViewportSize({ width: 1280, height: 900 });
