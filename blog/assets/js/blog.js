@@ -27,10 +27,6 @@
     chip.classList.toggle('is-active',selected);
     chip.setAttribute('aria-pressed',String(selected));
   });
-  if(active!=='semua'){
-    const selectedChip=chips.find(chip=>chip.dataset.filter===active);
-    if(selectedChip) selectedChip.click();
-  }
   chips.forEach(chip=>chip.addEventListener('click',()=>{
     active=chip.dataset.filter;
     chips.forEach(item=>{
