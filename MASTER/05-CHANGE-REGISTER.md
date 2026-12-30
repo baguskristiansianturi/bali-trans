@@ -149,3 +149,13 @@ Untuk setiap pembaruan Master, catat:
 - Menghapus section review homepage berikut markup, CSS carousel, handler expand/scroll, dan inisialisasi autoplay yang hanya digunakan section tersebut.
 - Menata empat benefit homepage dalam empat kolom desktop, dua kolom pada viewport di bawah 900px, dengan detail visual ringan dan responsive treatment sampai layar kecil.
 - Scope perubahan dibatasi ke `assets/js/views/home.js` dan dokumentasi; halaman lain tidak disentuh.
+
+### 2026-12-30 — Penyelarasan lebar container header dan footer global
+
+- Komponen terdampak: header bersama, footer bersama, serta seluruh halaman publik yang memuat kerangka global.
+- Dokumen acuan: `MASTER/GLOBAL/FOOTER.md`.
+- Sebelumnya: header memakai batas maksimum container 1280px dan footer 1280px; konten homepage menggunakan 1180px sehingga batas visual kerangka tidak konsisten.
+- Terbaru: container header dan footer memakai lebar maksimum 1180px dengan gutter desktop 26px, mengikuti acuan homepage. Lebar kerangka tetap sama pada halaman detail yang kontennya lebih sempit.
+- Implementasi: memperbaiki token lebar container dasar dan aturan utama footer yang sudah ada. Tidak menambahkan override halaman atau selector tambalan.
+- Pengujian: browser smoke test diperluas untuk membandingkan batas kiri/kanan container header dan footer pada desktop; hasil workflow menunggu.
+- Status deployment: menunggu validasi dan GitHub Pages deployment.
