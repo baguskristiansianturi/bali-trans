@@ -97,11 +97,15 @@ try {
       const headerContent = document.querySelector('.bt-site-header .bt-shell')?.getBoundingClientRect();
       const footerContent = document.querySelector('.bt-site-footer .bt-footer-inner')?.getBoundingClientRect();
       return headerContent && footerContent ? {
-        headerLeft: headerContent.left, headerRight: headerContent.right,
-        footerLeft: footerContent.left, footerRight: footerContent.right
+        headerLeft: headerContent.left, headerRight: headerContent.right, headerWidth: headerContent.width,
+        footerLeft: footerContent.left, footerRight: footerContent.right, footerWidth: footerContent.width,
+        masterMaxWidth: getComputedStyle(document.documentElement).getPropertyValue('--bt-shell-max-width').trim()
       } : null;
     });
     assert.ok(alignedShell, item.label + ': shared header and footer content containers exist');
+    assert.equal(alignedShell.masterMaxWidth, '1180px', item.label + ': shared shell master maximum width remains locked at 1180px');
+    assert.equal(Math.round(alignedShell.headerWidth), 1180, item.label + ': desktop header content remains exactly 1180px at a 1280px viewport');
+    assert.equal(Math.round(alignedShell.footerWidth), 1180, item.label + ': desktop footer content remains exactly 1180px at a 1280px viewport');
     assert.ok(Math.abs(alignedShell.headerLeft - alignedShell.footerLeft) <= 1 && Math.abs(alignedShell.headerRight - alignedShell.footerRight) <= 1,
       item.label + ': shared header and footer align to the same homepage-based content width');
 
