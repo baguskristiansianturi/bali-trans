@@ -75,3 +75,11 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - Footer bersama memiliki jarak vertikal tambahan 30px dari konten sebelumnya melalui properti `margin-block-start` pada aturan dasar `.bt-site-footer`.
 - Jarak ini merupakan bagian dari aturan global footer, bukan margin khusus per halaman atau spacer kosong.
 - Setelah perubahan CSS, cache key stylesheet perlu diperbarui pada halaman yang memuat kerangka global dan tampilan publik wajib diperiksa; status deployment saja tidak dianggap verifikasi visual.
+
+
+## Penyamaan background ruang atas footer — 30 Desember 2026
+
+- Jarak 30px sebelum konten footer diterapkan sebagai `padding-block-start` pada `.bt-site-footer`, bukan margin luar.
+- Dengan demikian, ruang tambahan menjadi bagian dari permukaan putih footer dan tidak memperlihatkan background elemen induk.
+- Tidak menambahkan selector per halaman, pseudo-element, spacer, JavaScript, atau aturan background duplikat.
+- Browser regression memeriksa `margin-top: 0px` dan `padding-top: 30px`; cache key stylesheet diperbarui pada halaman utama yang memuat shell.
