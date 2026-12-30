@@ -177,3 +177,11 @@ Untuk setiap pembaruan Master, catat:
 - Memperbarui cache key stylesheet pada homepage, About, katalog Blog, dan halaman Sewa Mobil.
 - Menambahkan pemeriksaan regresi untuk memastikan margin atas 0px dan padding atas 30px.
 - Validasi browser dan deployment: menunggu hasil workflow.
+
+
+### 30 Desember 2026 — Jarak 30px dari kartu benefit homepage ke footer
+
+- Menetapkan acuan 30px dari bawah empat kartu benefit terakhir (`.bt-benefit-band`) sampai garis batas atas footer bersama.
+- Mengatur ruang pada section pemilik konten terakhir homepage (`.bt-why-section`), bukan di dalam footer; menghapus padding atas 30px footer.
+- Memperbarui cache key homepage dan menambah browser regression untuk mengukur jarak 30px secara langsung.
+- Validasi dan deployment: menunggu hasil workflow.
