@@ -47,6 +47,9 @@ try {
         contentLeft: copy.getBoundingClientRect().left,
         contentWidth: copy.getBoundingClientRect().width,
         contentPaddingLeft: parseFloat(getComputedStyle(copy).paddingLeft),
+        brandLeft: document.querySelector('.bt-site-header .bt-brand').getBoundingClientRect().left,
+        footerLeft: document.querySelector('.bt-site-footer .bt-footer-inner').getBoundingClientRect().left,
+        sectionLeft: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().left,
         heroLeft: hero.getBoundingClientRect().left,
         textAlign: getComputedStyle(copy).textAlign,
         viewportWidth: document.documentElement.clientWidth,
@@ -80,7 +83,10 @@ try {
     assert.equal(layout.heroImages, 1, viewport.label + ': hero must contain only one image');
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
-    assert.ok(Math.abs(layout.copyLeft - layout.contentLeft - layout.contentPaddingLeft) <= 1, viewport.label + ': hero content must respect the small inward offset from its shared homepage content container');
+    assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must start at the shared content container edge');
+    assert.ok(Math.abs(layout.contentLeft - layout.brandLeft) <= 1, viewport.label + ': homepage content must align with the navbar brand edge');
+    assert.ok(Math.abs(layout.contentLeft - layout.footerLeft) <= 1, viewport.label + ': homepage content must align with the footer shell edge');
+    assert.ok(Math.abs(layout.contentLeft - layout.sectionLeft) <= 1, viewport.label + ': hero and homepage sections must share one horizontal grid');
     assert.ok(['left', 'start'].includes(layout.textAlign), viewport.label + ': hero copy must be left aligned in LTR layout');
     console.log('PASS homepage ' + viewport.label + ' layout: ' + JSON.stringify(layout));
     await page.close();
