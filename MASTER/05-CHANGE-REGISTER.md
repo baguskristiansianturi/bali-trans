@@ -168,3 +168,12 @@ Untuk setiap pembaruan Master, catat:
 - Perubahan berlaku pada footer bersama tanpa menambahkan selector per halaman atau elemen spacer.
 - Cache key stylesheet diperbarui pada homepage dan halaman utama terkait untuk menghindari CSS lama dari browser cache.
 - Validasi browser dan deployment: menunggu hasil workflow.
+
+
+### 30 Desember 2026 — Penyamaan background ruang atas footer
+
+- Mengganti jarak luar `margin-block-start:30px` menjadi `padding-block-start:30px` pada aturan dasar `.bt-site-footer`; background putih footer kini mengisi ruang tambahan.
+- Mempertahankan posisi konten footer dengan menambahkan ruang di dalam permukaan footer, tanpa selector tambalan, spacer, atau JavaScript tambahan.
+- Memperbarui cache key stylesheet pada homepage, About, katalog Blog, dan halaman Sewa Mobil.
+- Menambahkan pemeriksaan regresi untuk memastikan margin atas 0px dan padding atas 30px.
+- Validasi browser dan deployment: menunggu hasil workflow.
