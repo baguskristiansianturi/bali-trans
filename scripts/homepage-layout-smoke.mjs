@@ -67,6 +67,9 @@ try {
         categoryNavTop: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().top,
         categoryNavBottom: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().bottom,
         promoHeadTop: document.querySelector('.bt-home .bt-promo-section .bt-promo-head').getBoundingClientRect().top,
+        sectionWraps: ['#bt-special-offers','#bt-destinations','#bt-activities','#bt-popular-tours','#bt-custom','.bt-why-section'].map(selector => { const section=document.querySelector(selector); const wrap=section.querySelector('.bt-wrap'); return {selector,top:wrap.getBoundingClientRect().top,bottom:wrap.getBoundingClientRect().bottom,paddingTop:parseFloat(getComputedStyle(section).paddingTop),paddingBottom:parseFloat(getComputedStyle(section).paddingBottom)}; }),
+        benefitsBottom: document.querySelector('.bt-home .bt-benefit-band').getBoundingClientRect().bottom,
+        footerTop: document.querySelector('.bt-site-footer').getBoundingClientRect().top,
         heroBottom: hero.getBoundingClientRect().bottom,
         shortcutLabels: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => a.textContent.trim()),
         shortcutDecorations: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => ({ border: getComputedStyle(a).borderTopWidth, background: getComputedStyle(a).backgroundColor, padding: getComputedStyle(a).padding, fontFamily: getComputedStyle(a).fontFamily, fontWeight: getComputedStyle(a).fontWeight, textTransform: getComputedStyle(a).textTransform, textDecoration: getComputedStyle(a).textDecorationLine, color: getComputedStyle(a).color })),
@@ -103,7 +106,11 @@ try {
     assert.ok(Math.abs(layout.searchTop - layout.descriptionBottom - 40) <= 1, viewport.label + ': search bar must sit 40px below the short description');
     assert.ok(Math.abs(layout.shortcutTop - layout.searchBottom - 15) <= 1, viewport.label + ': hashtag row must sit 15px below the search bar');
     assert.ok(Math.abs(layout.categoryNavTop - layout.heroBottom - 15) <= 1, viewport.label + ': category cards must sit at least 15px below the hero');
-    assert.ok(Math.abs(layout.promoHeadTop - layout.categoryNavBottom - 40) <= 1, viewport.label + ': Special for You section heading must sit exactly 40px below the category cards');
+    assert.ok(Math.abs(layout.promoHeadTop - layout.categoryNavBottom - 60) <= 1, viewport.label + ': Special for You section heading must sit exactly 60px below the category cards');
+    assert.deepEqual(layout.sectionWraps.map(x=>x.selector), ['#bt-special-offers','#bt-destinations','#bt-activities','#bt-popular-tours','#bt-custom','.bt-why-section'], viewport.label + ': homepage sections must retain the approved order');
+    assert.ok(layout.sectionWraps.every((x,i)=>Math.abs(x.paddingTop-(i===0?60:30))<=1 && Math.abs(x.paddingBottom-(i===5?60:30))<=1), viewport.label + ': homepage sections must use 30px vertical padding on both sides (60px combined rhythm), with 60px at the opening and footer boundaries');
+    for(let i=1;i<layout.sectionWraps.length;i++) assert.ok(Math.abs(layout.sectionWraps[i].top-layout.sectionWraps[i-1].bottom-60)<=1, viewport.label + ': each homepage section must have exactly 60px of clear vertical spacing');
+    assert.ok(Math.abs(layout.footerTop-layout.benefitsBottom-60)<=1, viewport.label + ': final homepage benefits content must sit 60px above the shared footer');
     assert.deepEqual(layout.shortcutLabels, ['#MuslimTourBali', '#FamilyTrip', '#TourPackages', '#Itinerary'], viewport.label + ': hero hashtags must use sentence-style mixed case and the approved order');
     assert.ok(layout.shortcutDecorations.every(x => x.border === '0px' && x.padding === '0px' && x.fontFamily.toLowerCase().includes('inter') && x.fontWeight === '500' && x.textTransform === 'none' && x.textDecoration === 'none' && x.color === 'rgb(240, 245, 248)'), viewport.label + ': hashtags must use light Inter typography, mixed case, no underline, and no button treatment');
     assert.equal(layout.hashtagMarkColor, 'rgb(85, 173, 216)', viewport.label + ': hashtag marker must use the approved sea-blue accent');
