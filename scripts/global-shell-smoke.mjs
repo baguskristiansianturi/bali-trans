@@ -109,7 +109,7 @@ try {
         iconTextGap: link ? getComputedStyle(link).gap : null
       };
     });
-    assert.equal(desktopHeader.height, 64, item.label + ': desktop navbar background height is reduced to 64px');
+    assert.equal(desktopHeader.height, 60, item.label + ': desktop navbar background height is set to 60px');
     assert.equal(desktopHeader.logoWidth, 42, item.label + ': desktop logo size remains unchanged');
     if (desktopHeader.localeBorder !== null) {
       assert.equal(desktopHeader.localeBorder, '0px', item.label + ': navbar language selector has no border');
