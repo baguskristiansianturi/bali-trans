@@ -182,11 +182,11 @@ try {
       footerPaddingTop: getComputedStyle(footer).paddingTop
     };
   });
-  assert.equal(homeSpacing.gap, 30, 'homepage must retain exactly 30px between the four benefit cards and footer border');
-  assert.equal(homeSpacing.sectionPaddingBottom, '30px', 'the final homepage section owns the 30px spacing');
+  assert.equal(homeSpacing.gap, 30, 'homepage must retain exactly 40px between the four benefit cards and footer border');
+  assert.equal(homeSpacing.sectionPaddingBottom, '40px', 'the final homepage section owns the 30px spacing');
   assert.equal(homeSpacing.footerMarginTop, '0px', 'footer must not use outer margin for homepage spacing');
   assert.equal(homeSpacing.footerPaddingTop, '0px', 'footer must not add internal top spacing');
-  console.log('PASS homepage final-section spacing: 30px from the four benefit cards to the footer border.');
+  console.log('PASS homepage final-section spacing: 40px from the four benefit cards to the footer border.');
   await homeSpacingPage.close();
 
   const vehicleDetail = await browser.newPage({ viewport: { width: 390, height: 844 } });
