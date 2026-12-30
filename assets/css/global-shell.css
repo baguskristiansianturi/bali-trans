@@ -1,7 +1,7 @@
 /* Shared site shell — homepage-aligned navigation and footer. Page content styles must not target these components. */
-:root{--bt-blue:#4267A9;--bt-navy:#172B4D;--bt-ink:#0f172a;--bt-line:#e2e8f0;--bt-muted:#64748b;--bt-header-height:68px}
+:root{--bt-blue:#4267A9;--bt-navy:#172B4D;--bt-ink:#0f172a;--bt-line:#e2e8f0;--bt-muted:#64748b;--bt-header-height:68px;--bt-shell-max-width:1280px;--bt-shell-gutter:16px;--bt-shell-gutter-desktop:24px}
 .bt-site-header{position:sticky;top:0;display:block;flex:0 0 auto;box-sizing:border-box;width:100%;height:var(--bt-header-height);min-height:var(--bt-header-height);overflow:visible;align-self:flex-start;isolation:isolate;z-index:1000;transition:transform .22s ease;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,229,236,.78);box-shadow:none;font-family:Inter,system-ui,sans-serif;color:var(--bt-ink)}
-.bt-shell{width:min(1280px,100%);margin-inline:auto;padding-inline:16px}
+.bt-shell{box-sizing:border-box;width:min(var(--bt-shell-max-width),100%);max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:var(--bt-shell-gutter)}
 .bt-header-row{height:var(--bt-header-height);min-height:var(--bt-header-height);display:flex;align-items:center;justify-content:space-between;gap:14px}
 .bt-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--bt-ink)}
 .bt-brand-mark{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;background:linear-gradient(135deg,#4267A9,#172B4D);color:#fff;font-size:21px;font-weight:900;box-shadow:0 4px 10px #172b4d20}
@@ -17,7 +17,7 @@
 .bt-mobile-links a{min-height:46px;display:flex;align-items:center;padding:11px;border:1px solid var(--bt-line);border-radius:12px;color:#334155;text-decoration:none;font-size:13px;font-weight:650}
 .bt-mobile-links a:hover{background:#eef3fb;border-color:#cbd8ee}.bt-search-input{width:100%;min-height:46px;padding:12px 14px;border:1px solid var(--bt-line);border-radius:12px;background:#f8fafc;font:inherit;color:#172b4d}
 .bt-hidden{display:none!important}
-@media(min-width:768px){.bt-shell{padding-inline:24px}.bt-header-row{min-height:var(--bt-header-height)}.bt-main-nav{display:flex}.bt-mobile-toggle{display:none!important}}
+@media(min-width:768px){.bt-shell{padding-inline:var(--bt-shell-gutter-desktop)}.bt-header-row{min-height:var(--bt-header-height)}.bt-main-nav{display:flex}.bt-mobile-toggle{display:none!important}}
 @media(max-width:380px){:root{--bt-header-height:54px}.bt-site-header{height:var(--bt-header-height);min-height:var(--bt-header-height)}.bt-header-row{height:var(--bt-header-height)}.bt-brand-name{font-size:18px}.bt-locale{padding-inline:9px;font-size:12px}.bt-actions{gap:5px}}
  
 /* Shared language, search, live-chat and mobile menu controls */
