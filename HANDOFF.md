@@ -142,3 +142,12 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - **Backend/payment boundary:** no booking is submitted and no payment is collected. Online methods show an integration notice until the booking API and payment gateway are connected. A structured draft payload is exposed as `window.BALI_TRANS_BOOKING_DRAFT` and a `bali-trans:booking-ready` browser event for later integration.
 - GitHub Pages deployment succeeded on commit `b68623e20e1bb7cc6bb370d0ec21ee2588326a1e` (workflow: https://github.com/baguskristiansianturi/bali-trans/actions/runs/49063076071).
 - JavaScript syntax and route/content reference checks passed. The overall browser validation stopped earlier on the existing homepage hero-search assertion at `scripts/browser-smoke.mjs:93` (expected `page=discovery` URL); it did not reach the new booking flow. The live page could not be visually inspected by the current browser retrieval tool, so physical Android/mobile visual QA remains outstanding.
+
+
+## Desktop navbar and sticky header — 30 December 2026
+
+- Updated the shared desktop header to show the locale/currency selector (**ID | IDR** / **EN | USD**), Recently viewed, Wishlist, Blog, Help, and Log in with an account icon.
+- The desktop category navigation row and desktop hamburger are removed from the visible desktop layout. The existing mobile hamburger and its separate menu content remain intact.
+- Header sticky positioning is retained on all viewport sizes; homepage and rental-page CSS exceptions that previously forced relative/absolute positioning were adjusted.
+- Source files changed: `assets/js/global-shell.js` and `assets/css/global-shell.css`; no new CSS/JS files or duplicate event handlers.
+- Validation and Pages deployment are pending for this change. Do not call it complete until the matching workflow run succeeds and the live site is checked.

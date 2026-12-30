@@ -100,3 +100,14 @@ Dampak tinggi. Perubahan dapat memengaruhi rute SPA dan halaman mandiri yang mem
 - Blog: katalog /blog/.
 
 Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut sekarang diteruskan ke katalog One Day Tour /full-day-tour-bali.html. One Day Tour dan Multi-Day Tour adalah dua jenis produk berbeda dan tidak boleh saling menggantikan.
+
+
+## Pembaruan menu desktop dan sticky header — 30 Desember 2026
+
+- Desktop memakai satu baris utilitas di sisi kanan logo, berurutan: pemilih bahasa/mata uang (**ID | IDR** atau **EN | USD**), **Recently viewed**, **Wishlist**, **Blog**, **Help**, dan **Log in** dengan ikon akun.
+- Dropdown bahasa mempertahankan sinkronisasi bahasa dan mata uang yang sudah ada; pilihan Indonesia menampilkan IDR dan English menampilkan USD.
+- Menu kategori desktop lama tidak ditampilkan pada header. Navigasi kategori dan pintasan mobile tetap berada di panel hamburger tersendiri; struktur serta perilaku panel mobile tidak diubah.
+- Tombol hamburger hanya tampil pada breakpoint mobile. Desktop menggunakan tautan utilitas tanpa hamburger.
+- Header bersama sticky pada desktop dan mobile, termasuk homepage dan variasi halaman rental.
+- Sumber markup tetap `assets/js/global-shell.js`; seluruh aturan header berada di `assets/css/global-shell.css`. Tidak ditambahkan modul JavaScript atau stylesheet baru.
+- Pengujian responsive dan deployment dicatat setelah workflow selesai; inspeksi visual manual tetap menjadi pemeriksaan terpisah.

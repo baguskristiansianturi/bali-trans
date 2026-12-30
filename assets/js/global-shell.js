@@ -36,8 +36,8 @@
   };
   const isHomePage = !!document.querySelector('#appContainer');
   const localeOptions = [
-    { code: 'id', flag: '🇮🇩', name: 'Bahasa Indonesia', detail: 'IDR · Indonesian Rupiah', check: 'localeCheckId' },
-    { code: 'en', flag: '🇺🇸', name: 'English', detail: 'USD · US Dollar', check: 'localeCheckEn' }
+    { code: 'id', flag: '🇮🇩', name: 'ID | IDR', detail: 'Bahasa Indonesia · Indonesian Rupiah', check: 'localeCheckId' },
+    { code: 'en', flag: '🇺🇸', name: 'EN | USD', detail: 'English · US Dollar', check: 'localeCheckEn' }
   ];
   const localeHTML = localeOptions.map(option =>
     '<button type="button" class="bt-locale-option locale-option" data-locale="' + option.code + '">' +
@@ -53,17 +53,15 @@
         '<a class="bt-brand bt-home-brand" href="' + routes.home + '" aria-label="' + brandName + ' home">' +
           '<span class="bt-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42"><path d="M5 29c8-12 15-16 24-14 5 1 9 5 14 12-8-4-14-4-20 1-6 5-11 6-18 1Z" fill="#0799d4"/><path d="M5 35c8-7 15-9 23-5 5 2 9 2 15-1-7 9-15 12-24 8-5-2-9-2-14-2Z" fill="#0878bd"/><circle cx="29" cy="10" r="5" fill="#28b5e7"/></svg></span><span class="bt-brand-copy"><span class="bt-brand-name">Bali Trans</span></span>' +
         '</a>' +
-        '<nav class="bt-home-nav" aria-label="Main navigation">' +
-          '<a href="' + routes.destinations + '">Destinasi <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="' + page('things-to-do-bali.html') + '">Things to Do <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="' + page('bali-activity/') + '">Aktivitas &amp; Pengalaman</a>' +
-          '<a href="' + routes.tours + '">Paket Tour <i class="fas fa-chevron-down"></i></a>' +
-          '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil</a>' +
-          '<a href="' + routes.about + '">Tentang Kami</a>' +
-          '<a href="' + routes.guides + '">Blog</a>' +
-        '</nav>' +
         '<div class="bt-actions bt-home-header-actions">' +
-          '<div class="bt-locale-control" id="localeControl"><button class="bt-locale" type="button" id="localeButton" aria-label="Choose language and currency" aria-controls="localeMenu" aria-expanded="false"><span class="bt-locale-flag" id="localeCurrentFlag" aria-hidden="true">🇮🇩</span><span id="localeCurrentCode" class="bt-locale-current-code">IDR</span><i class="fas fa-chevron-down"></i></button><div class="bt-locale-menu hidden" id="localeMenu">' + localeHTML + '</div></div>' +
+          '<div class="bt-locale-control" id="localeControl"><button class="bt-locale" type="button" id="localeButton" aria-label="Choose language and currency" aria-controls="localeMenu" aria-expanded="false"><span class="bt-locale-flag" id="localeCurrentFlag" aria-hidden="true">🇮🇩</span><span id="localeCurrentCode" class="bt-locale-current-code">IDR</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="bt-locale-menu hidden" id="localeMenu">' + localeHTML + '</div></div>' +
+          '<nav class="bt-desktop-utilities" aria-label="Quick links">' +
+            '<button class="bt-desktop-link" type="button" data-shell-action="recent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Recently viewed</span></button>' +
+            '<button class="bt-desktop-link" type="button" data-shell-action="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"></path></svg><span>Wishlist</span></button>' +
+            '<a class="bt-desktop-link" href="' + routes.guides + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10a4 4 0 0 1 4 4v11H9a4 4 0 0 0-4 0v-15Z"></path><path d="M5 8h10M9 12h7"></path></svg><span>Blog</span></a>' +
+            '<a class="bt-desktop-link" href="' + routes.help + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.1-2 1.5-2 3"></path><path d="M12 17.2h.01"></path></svg><span>Help</span></a>' +
+            '<a class="bt-desktop-link bt-login-link" href="' + routes.account + '" aria-label="Log in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.5 3.2-5.2 7-5.2s6.2 1.7 7 5.2"></path></svg><span>Log in</span></a>' +
+          '</nav>' +
           '<button class="bt-action bt-mobile-toggle" type="button" id="mobileMenuButton" aria-label="Open menu" aria-controls="mobileMenuPanel" aria-expanded="false"><svg id="mobileMenuIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>' +
         '</div></div></div>' +
       '<div class="bt-mobile-panel hidden" id="mobileMenuPanel"><div class="bt-shell"><nav class="bt-menu-category-rail" aria-label="Kategori navigasi">' +

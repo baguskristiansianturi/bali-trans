@@ -225,3 +225,12 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Reduce mobile spacing before the destination collection so search, location selector, category rail, and first results enter the viewport sooner.
 - [x] Bump the destination stylesheet cache key in `index.html` so mobile browsers request the updated CSS.
 - [ ] Verify GitHub Pages deployment and inspect the live destination page at mobile width.
+
+
+## 30 December 2026 — Desktop utility navbar and sticky header
+
+- Replace the desktop category-link row with the compact utility navigation: locale/currency dropdown (ID | IDR or EN | USD), Recently viewed, Wishlist, Blog, Help, and Log in with account icon.
+- Keep the existing mobile hamburger, mobile menu content, and locale flag presentation unchanged.
+- Ensure the shared header remains sticky at desktop and mobile breakpoints, including the homepage and rental-page shell variants.
+- Keep the implementation in the existing shared files only: `assets/js/global-shell.js` and `assets/css/global-shell.css`; do not add duplicate scripts/stylesheets.
+- Pending: run source/browser validation, verify GitHub Pages deployment, and visually inspect the published header at desktop and mobile widths.

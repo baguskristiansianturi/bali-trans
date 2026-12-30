@@ -979,3 +979,14 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [!] Source validation keseluruhan masih gagal di Admin CMS (`scripts/admin-api-workspace-smoke.mjs:213`, timeout menunggu `#fleetCategorySelect`); tes artikel yang berjalan sebelumnya PASS. Pemeriksaan visual langsung URL publik belum tersedia pada sesi ini.
 
 - [x] Perluasan helper pengukuran regression test agar memvalidasi jarak vertikal deck → metadata → cover, selain alignment horizontal.
+
+
+## 30 Desember 2026 — Desktop navbar and sticky header
+
+- [x] Desktop header content is defined as locale/currency dropdown (ID | IDR / EN | USD), Recently viewed, Wishlist, Blog, Help, and Log in with account icon.
+- [x] Keep the current mobile hamburger and its separate menu structure unchanged.
+- [x] Keep the shared implementation in the existing global shell JS/CSS files; do not add duplicate scripts or stylesheets.
+- [x] Remove homepage/rental positioning overrides that prevented the shared header from sticking at the viewport top.
+- [ ] Confirm source validation and browser checks pass.
+- [ ] Confirm GitHub Pages deployment succeeds for the exact source commit.
+- [ ] Inspect the published desktop and mobile header visually; automated checks do not replace this review.
