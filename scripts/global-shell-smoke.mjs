@@ -77,13 +77,15 @@ try {
       height: el.getBoundingClientRect().height,
       logoWidth: el.querySelector('.bt-brand-mark')?.getBoundingClientRect().width
     }));
-    assert.equal(mobileHeader.height, 95, item.label + ': two-row mobile navbar totals 95px');
+    assert.equal(mobileHeader.height, 55, item.label + ': mobile uses only the 55px primary navbar');
     const mobileRows = await page.locator('.bt-site-header').evaluate(el => ({
       primary: el.querySelector('.bt-header-row')?.getBoundingClientRect().height,
       secondary: el.querySelector('.bt-secondary-nav')?.getBoundingClientRect().height,
       linkCount: el.querySelectorAll('.bt-secondary-nav-links a').length
     }));
-    assert.deepEqual(mobileRows, { primary: 55, secondary: 40, linkCount: 4 }, item.label + ': mobile navbar row dimensions and links');
+    assert.deepEqual(mobileRows, { primary: 55, secondary: 0, linkCount: 4 }, item.label + ': secondary navbar is removed from mobile while desktop links remain in the shared shell');
+    assert.equal(await page.locator('.bt-secondary-nav').isVisible(), false, item.label + ': secondary navbar is desktop-only');
+    assert.equal(await page.locator('.bt-discovery-search-toggle').isVisible(), false, item.label + ': inline search is not exposed on mobile');
     assert.ok(await page.locator('#btMegaMenu').count() === 1, item.label + ': shared mega menu exists on every shared-shell page');
 
 
@@ -126,7 +128,7 @@ try {
     assert.deepEqual(desktopHeader.secondaryLinks, ['Thing to Do in Bali', 'Popular Tours', 'Popular Destinations', 'Culture and Budaya'], item.label + ': secondary navigation labels and order remain exact');
     assert.equal(await page.locator('.bt-secondary-nav-links [data-mega-trigger]').count(), 4, item.label + ': all four secondary links activate mega menus');
     assert.equal(await page.locator('.bt-discovery-search-toggle').count(), 1, item.label + ': one inline discovery search toggle is present');
-    assert.equal(await page.locator('.bt-discovery-search-toggle').isVisible(), false, item.label + ': inline discovery search is desktop-only on mobile');
+    assert.equal(await page.locator('.bt-discovery-search-toggle').isVisible(), true, item.label + ': desktop inline discovery search is visible beside Thing to Do');
     const discoverySearch = page.locator('.bt-discovery-search-toggle');
     await discoverySearch.click();
     await page.locator('#btDiscoverySearchInput').waitFor({ state: 'visible' });
@@ -153,6 +155,11 @@ try {
     await homeSearchPage.evaluate(() => window.scrollTo(0, document.querySelector('.bt-home .bt-hero').offsetHeight + 200));
     await homeSearchPage.waitForTimeout(120);
     assert.equal(await homeSearchPage.locator('.bt-secondary-nav').evaluate(el => el.classList.contains('bt-discovery-search-open')), true, item.label + ': search auto-opens after hero scrolls away');
+    const scrollSearchPlacement = await homeSearchPage.evaluate(() => ({
+      insideSecondaryNav: !!document.querySelector('.bt-secondary-nav #btDiscoverySearchInput'),
+      duplicateInPrimaryRow: !!document.querySelector('.bt-header-row #btDiscoverySearchInput')
+    }));
+    assert.deepEqual(scrollSearchPlacement, { insideSecondaryNav: true, duplicateInPrimaryRow: false }, item.label + ': scrolling keeps the existing search inline beside Thing to Do, with no second search bar');
     await homeSearchPage.locator('.bt-discovery-search-toggle').click();
     assert.equal(await homeSearchPage.locator('.bt-secondary-nav').evaluate(el => el.classList.contains('bt-discovery-search-open')), false, item.label + ': user can dismiss scroll-opened search');
     await homeSearchPage.evaluate(() => window.scrollTo(0, 0));
