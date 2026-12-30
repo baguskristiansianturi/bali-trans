@@ -953,3 +953,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Batas H1 diperluas menjadi 980 px; deck tetap 760 px agar baris deskripsi tidak terlalu panjang.
 - [x] Breakpoint dan ukuran mobile dipertahankan; perubahan mengikuti master LDP dan diterapkan pada artikel publik Pantai Kuta serta preview master melalui cache-busting stylesheet.
 - [ ] Jalankan browser regression desktop/mobile, validasi SEO, deploy GitHub Pages, dan verifikasi URL live.
+
+
+## 30 Desember 2026 — penyelarasan breadcrumb artikel
+
+- [x] Lebar maksimum breadcrumb master disamakan dengan header editorial dan cover (1040 px), sehingga titik awal breadcrumb sejajar dengan judul dan gambar pada desktop.
+- [x] Panduan desain dan standar editorial diperbarui; cache-busting stylesheet diperbarui pada preview master dan artikel publik Pantai Kuta.
+- [x] Regression test browser diperluas untuk mengukur posisi dan lebar breadcrumb terhadap header pada desktop dan mobile.
+- [ ] Tunggu hasil browser regression, SEO/source validation, dan deployment GitHub Pages sebelum menyatakan verifikasi selesai.
