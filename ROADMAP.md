@@ -478,3 +478,12 @@ Direct-to-main delivery only; no PR was opened.
 - Mempertahankan tipografi Manrope, lebar konten hero, posisi, jarak, pencarian, hashtag, dan seluruh layout lainnya.
 - Memperbarui cache key `home.js` agar copy terbaru dimuat browser.
 - Deployment dan pengujian setelah commit: menunggu hasil workflow terbaru.
+
+
+## 31 Desember 2026 — penyempurnaan hashtag hero dan search bar
+- Hashtag diubah ke gaya campuran/camel case: `#MuslimTourBali`, `#FamilyTrip`, `#TourPackages`, `#Itinerary`; tidak lagi full uppercase.
+- Tipografi hashtag memakai Inter 500, warna teks terang yang lembut, ukuran 12px desktop dan 11px mobile; tanda `#` memakai aksen sea-blue. Hover/focus hanya mengubah warna, tanpa underline.
+- Search bar hero memakai border-radius 10px pada desktop dan mobile.
+- Jarak deskripsi→search 40px, search→hashtag 15px, dan hero→kartu kategori 15px tetap dipertahankan.
+- Regression browser diperluas untuk memeriksa label, font, bobot, warna, dekorasi link, dan radius search bar pada empat viewport.
+- Deployment dan validasi workflow commit terbaru: menunggu.
