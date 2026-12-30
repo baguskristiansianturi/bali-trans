@@ -595,3 +595,13 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Memperluas homepage browser smoke test untuk memeriksa 12 kartu, urutan, gambar, label, dan tujuan tautan pada viewport 320, 390, 768, dan 1280px.
 - [ ] Validasi penuh, deployment, dan pemeriksaan visual live menunggu hasil workflow; regression shared-shell sebelumnya masih memiliki kegagalan terpisah pada lebar search navbar di about-us.html.
 
+
+## 31 Desember 2026 — Proporsi dan carousel Destinasi Populer di Bali
+
+- [x] Atur baris editorial destinasi homepage menjadi 35% untuk judul/deskripsi dan 65% untuk area kartu.
+- [x] Tampilkan tepat tiga kartu penuh pada area desktop; gunakan 2,5% gap di antara kartu (total 5% area rail) dan lebar kartu sekitar 31,667% dari rail.
+- [x] Aktifkan autoplay carousel destinasi setiap 2,5 detik tanpa mengubah interval carousel promo.
+- [x] Pertahankan kontrol alami pengguna: autoplay berhenti saat pointer berada di rail, fokus keyboard masuk, atau pengguna mulai berinteraksi; setelah interaksi selesai, autoplay melanjutkan dengan jeda 5 detik. Carousel juga berhenti saat tab tidak terlihat.
+- [x] Perluas homepage browser smoke test untuk proporsi 35/65, tiga kartu penuh, ruang gap, dan overflow rail pada desktop/tablet.
+- [ ] Validasi browser penuh masih terhalang regression shared-shell navbar yang gagal pada about-us.html; deployment dan pemeriksaan visual live harus diverifikasi terpisah.
+
