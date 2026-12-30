@@ -77,6 +77,12 @@ try {
       logoWidth: el.querySelector('.bt-brand-mark')?.getBoundingClientRect().width
     }));
     assert.equal(mobileHeader.height, 95, item.label + ': two-row mobile navbar totals 95px');
+    const mobileRows = await page.locator('.bt-site-header').evaluate(el => ({
+      primary: el.querySelector('.bt-header-row')?.getBoundingClientRect().height,
+      secondary: el.querySelector('.bt-secondary-nav')?.getBoundingClientRect().height,
+      linkCount: el.querySelectorAll('.bt-secondary-nav-links a').length
+    }));
+    assert.deepEqual(mobileRows, { primary: 55, secondary: 40, linkCount: 4 }, item.label + ': mobile navbar row dimensions and links');
 
 
     const structure = await page.evaluate(() => ({
