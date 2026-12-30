@@ -22,14 +22,13 @@ Menyediakan identitas website, pintu masuk navigasi, dan kontrol alat bantu bers
 | Elemen | Penerapan saat ini | Catatan |
 |---|---|---|
 | Tautan merek/logo | `.bt-brand` | Mengarah ke halaman utama; penanda berupa huruf B dan teks merek |
-| Tombol pencarian | `#headerSearchButton` | Membuka panel pencarian header |
-| Bantuan | `.bt-help-link` | Tautan alat bantu desktop |
-| Blog | `.bt-blog-link` | Tautan desktop menuju halaman Blog |
-| Baru dilihat | `.bt-recent-action` | Aksi alat bantu desktop |
-| Akun | `#accountMenuButton` | Membuka menu akun |
-| Bahasa/mata uang | `#localeButton` | Membuka menu bahasa/wilayah |
-| Menu hamburger | `#mobileMenuButton` | Membuka panel menu perangkat seluler |
-| Obrolan langsung | `.bt-live-chat` | Tautan kontak dengan status luring; tidak ditampilkan jika elemen status obrolan langsung utama tersedia |
+| Bahasa/mata uang | `.bt-locale-control`, `#localeButton` | Dropdown pilihan bahasa dan mata uang; desktop menampilkan ID | IDR atau EN | USD |
+| Recently viewed | `[data-shell-action="recent"]` dalam `.bt-desktop-utilities` | Membuka riwayat item yang baru dilihat |
+| Wishlist | `[data-shell-action="wishlist"]` dalam `.bt-desktop-utilities` | Membuka wishlist |
+| Blog | `.bt-desktop-utilities` | Tautan ke katalog Blog |
+| Help | `.bt-desktop-utilities` | Tautan ke halaman Help |
+| Log in | `.bt-login-link` | Ikon akun dan label Log in; menuju Member Area |
+| Menu hamburger | `#mobileMenuButton` | Hanya tampil pada mobile; membuka panel menu tersendiri `#mobileMenuPanel` |
 
 ## Isi Menu Perangkat Seluler
 
@@ -54,11 +53,11 @@ Khusus halaman utama SPA, terdapat tindakan menu tambahan:
 
 ## Catatan Desktop dan Perangkat Seluler
 
-- Header menggunakan `.bt-site-header` dan dibuat tetap menempel di bagian atas dengan z-index 1000 di `global-shell.css`.
+- Header menggunakan `.bt-site-header` dan `position: sticky; top: 0` dengan z-index 1000 di `global-shell.css`, pada desktop dan mobile.
 - Tinggi minimum baris header secara bawaan 68px dan menjadi 78px mulai lebar tampilan 768px.
-- Tombol hamburger disembunyikan mulai lebar 768px.
-- CSS memiliki aturan navigasi desktop `.bt-main-nav`, tetapi HTML header yang dibuat oleh `global-shell.js` saat ini tidak menyertakan elemen `.bt-main-nav`. Catat sebagai ketidaksesuaian pemetaan; jangan menganggap aturan CSS tersebut merupakan menu desktop yang aktif.
-- Menu perangkat seluler menggunakan kisi tautan dua kolom pada stylesheet bersama saat ini.
+- Tombol hamburger hanya tampil hingga lebar 767px; desktop menggunakan baris utilitas tanpa hamburger.
+- Navigasi utilitas desktop aktif melalui `.bt-desktop-utilities`; tidak ada menu kategori desktop paralel.
+- Menu perangkat seluler mempertahankan panel hamburger tersendiri, kisi kategori/shortcut, dan area akun.
 - Pada lebar hingga 380px, tindakan header dan label obrolan langsung menggunakan gaya yang lebih ringkas.
 
 ## Perilaku dan Ketergantungan

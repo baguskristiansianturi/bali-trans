@@ -242,3 +242,13 @@ Direct-to-main delivery only; no PR was opened.
 - Keep the homepage hamburger sizing rule free of a forced desktop display value so the existing desktop breakpoint can hide it correctly.
 
 - Remove the remaining earlier homepage-specific forced hamburger display declaration; keep the shared 768px desktop breakpoint as the single visibility authority.
+
+
+### Verification — desktop utility navbar and sticky header (30 December 2026)
+
+- Commit: `264f507b116259c79baac6f2e3b970649b26f25b`.
+- GitHub Pages deployment: SUCCESS, workflow run `52758426876`.
+- Navbar-specific browser coverage: PASS at 390px mobile and 1280px desktop. Header computed position is sticky at both sizes and remains pinned after scroll; desktop utility links are visible, hamburger hidden; mobile utility row is hidden, hamburger visible, and the existing mobile panel opens.
+- Shared-shell regression: PASS across all 60 HTML pages that load the shared shell. JavaScript syntax and route/content reference checks also passed.
+- Overall source-validation workflow still reports an unrelated existing CMS/Fleet smoke timeout at `scripts/admin-api-workspace-smoke.mjs:213` while waiting for `#fleetCategorySelect` options. This is outside the navbar change; keep it tracked separately.
+- Published URL: https://baguskristiansianturi.github.io/bali-trans/. Automated layout checks passed, but a separate manual visual inspection of the published URL remains outstanding.

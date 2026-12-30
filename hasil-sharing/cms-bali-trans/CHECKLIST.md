@@ -998,3 +998,17 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Ensure the homepage hamburger sizing rule does not override the desktop breakpoint's `display:none` behavior.
 
 - [x] Remove all homepage-specific forced hamburger display declarations so the shared desktop breakpoint is authoritative.
+
+
+## 30 Desember 2026 — Final navbar verification
+
+- [x] JavaScript syntax check passed.
+- [x] Route/content reference check passed.
+- [x] Shared-shell browser regression passed across all 60 pages using the shared shell.
+- [x] Homepage browser layout test passed at 390px mobile and 1280px desktop.
+- [x] Sticky header remained pinned after scrolling on mobile and desktop.
+- [x] Desktop utility links visible; desktop hamburger hidden.
+- [x] Mobile utility links hidden; existing hamburger visible and opens the existing mobile menu.
+- [x] GitHub Pages deployment succeeded for commit `264f507b116259c79baac6f2e3b970649b26f25b` (run `52758426876`).
+- [!] Overall source validation still fails at the unrelated Admin CMS/Fleet test `scripts/admin-api-workspace-smoke.mjs:213`, timing out while waiting for `#fleetCategorySelect` options. Do not attribute this to the navbar change.
+- [ ] Manual visual inspection of the published URL on a real desktop and Android device remains outstanding.

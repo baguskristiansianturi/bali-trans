@@ -159,3 +159,13 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Final CSS cascade check: removed the homepage-specific forced `display:grid` from the hamburger sizing rule so the existing desktop breakpoint reliably hides it while the mobile default remains visible.
 
 - A cascade audit found a second earlier homepage-specific `display:grid!important` on the hamburger; removed it so the shared desktop breakpoint is the single rule hiding the hamburger above 767px.
+
+
+## Final verification — desktop navbar and sticky header (30 December 2026)
+
+- Final source commit: `264f507b116259c79baac6f2e3b970649b26f25b`.
+- GitHub Pages build/upload/deploy workflow `52758426876`: SUCCESS.
+- Navbar-specific Chromium checks passed at 390px and 1280px: sticky positioning, pinned header after scroll, five desktop utility actions, desktop hamburger hidden, mobile hamburger visible, and existing mobile panel opens.
+- Shared-shell route/layout regression passed for all 60 pages using the shared shell; JavaScript syntax and route/content reference checks passed.
+- The overall source-validation run `52758426901` remains failed only at the separate Admin CMS/Fleet browser test, `scripts/admin-api-workspace-smoke.mjs:213`, which timed out waiting for `#fleetCategorySelect` options. This is a known unrelated validation issue and was not modified as part of the navbar task.
+- Published URL: https://baguskristiansianturi.github.io/bali-trans/. Manual visual inspection of the live URL remains unverified because the current page-inspection route could not load the published page.
