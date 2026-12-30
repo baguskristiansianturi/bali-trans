@@ -260,3 +260,5 @@ Untuk setiap pembaruan Master, catat:
 - Status validasi dan deployment: menunggu workflow commit terbaru.
 
 - Catatan verifikasi: run browser pertama menemukan label HTML masih uppercase; markup diperbaiki ke mixed case, cache key diperbarui, dan validasi/deployment dijalankan ulang pada commit berikutnya.
+
+- Menetapkan `data-no-translate` pada navigasi hashtag agar label branded tetap utuh lintas bahasa; regression pertama mendeteksi lokalisasi otomatis pada kata `Itinerary`, lalu proteksi ini ditambahkan.
