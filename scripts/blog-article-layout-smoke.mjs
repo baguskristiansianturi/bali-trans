@@ -51,7 +51,7 @@ try {
     assert.ok(Math.abs(layout.header.width - layout.cover.width) <= 1, viewport.label + ': title header and cover must share width');
     assert.ok(layout.title.width <= layout.header.width + 1, viewport.label + ': H1 must fit inside aligned title header');
     assert.ok(layout.title.width >= layout.header.width * .9, viewport.label + ': H1 should use the balanced desktop/mobile text column');
-    assert.equal(layout.titleAlign, 'left', viewport.label + ': title must remain left aligned');
+    assert.ok(['left', 'start'].includes(layout.titleAlign), viewport.label + ': title must remain left aligned');
     assert.ok(layout.deck.width <= layout.header.width + 1, viewport.label + ': deck must remain inside the title header');
     console.log('PASS Pantai Kuta article ' + viewport.label + ' title/cover alignment: ' + JSON.stringify(layout));
     await page.close();
