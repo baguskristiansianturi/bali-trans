@@ -130,16 +130,17 @@ try {
     assert.equal(await page.locator('.bt-discovery-search-toggle').count(), 1, item.label + ': one inline discovery search toggle is present');
     assert.equal(await page.locator('.bt-discovery-search-toggle').isVisible(), true, item.label + ': desktop inline discovery search is visible beside Thing to Do');
     const discoverySearch = page.locator('.bt-discovery-search-toggle');
+    const defaultSearchIconColor = await discoverySearch.locator('svg').evaluate(el => getComputedStyle(el).stroke);
+    assert.equal(defaultSearchIconColor, 'rgb(71, 85, 105)', item.label + ': search icon matches secondary navigation link color before interaction');
     await discoverySearch.click();
     await page.locator('#btDiscoverySearchInput').waitFor({ state: 'visible' });
     const expandedSearch = await page.locator('.bt-secondary-nav').evaluate(el => {
       const icon = el.querySelector('.bt-discovery-search-toggle').getBoundingClientRect();
       const input = el.querySelector('.bt-discovery-search-input').getBoundingClientRect();
       const firstLink = el.querySelector('[data-mega-trigger]').getBoundingClientRect();
-      return { expanded: el.classList.contains('bt-discovery-search-open'), iconColor: getComputedStyle(el.querySelector('.bt-discovery-search-toggle svg')).stroke, inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, inputWidth: input.width, firstLinkLeft: firstLink.left, shellRight: el.getBoundingClientRect().right };
+      return { expanded: el.classList.contains('bt-discovery-search-open'), inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, inputWidth: input.width, firstLinkLeft: firstLink.left, shellRight: el.getBoundingClientRect().right };
     });
     assert.equal(expandedSearch.expanded, true, item.label + ': search click expands inline search');
-    assert.equal(expandedSearch.iconColor, 'rgb(71, 85, 105)', item.label + ': search icon matches secondary navigation link color');
     assert.equal(expandedSearch.inputBorder, '1px', item.label + ': search uses a subtle bottom border');
     assert.equal(expandedSearch.inputBorderTop, '0px', item.label + ': search has no full box border');
     assert.ok(expandedSearch.inputWidth >= 170, item.label + ': search field expands horizontally');
