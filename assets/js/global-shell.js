@@ -92,44 +92,48 @@
         '</a>' +
         '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan destinasi, aktivitas, paket wisata, dan layanan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda. <a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya <svg class="bt-footer-about-arrow" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>' +
       '</section>' +
-      '<div class="bt-footer-navigation">' +
-        '<div class="bt-footer-navigation-left">' +
-          '<nav class="bt-footer-links" aria-label="Jelajahi Bali"><h2>Jelajah</h2>' +
-            '<a href="' + routes.destinations + '">Destinasi</a>' +
-            '<a href="' + page('things-to-do-bali.html') + '">Things to Do</a>' +
-            '<a href="' + page('bali-activity/') + '">Aktivitas &amp; Pengalaman</a>' +
-            '<a href="' + routes.guides + '">Blog Bali Trans</a>' +
-          '</nav>' +
-          '<nav class="bt-footer-links" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
-            '<a href="' + routes.help + '">Bantuan</a>' +
-            '<a href="' + routes.contact + '">Kontak Kami</a>' +
-            '<a href="' + routes.account + '">Member Area</a>' +
-            '<a href="' + routes.confirmation + '">Konfirmasi Pesanan</a>' +
-            '<a href="' + routes.terms + '">Syarat &amp; Ketentuan</a>' +
-            '<a href="' + routes.privacy + '">Kebijakan Privasi</a>' +
-          '</nav>' +
+      '<nav class="bt-footer-links bt-footer-products" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
+        '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
+        '<a href="' + routes.tours + '">Paket Wisata Multi-Hari</a>' +
+        '<a href="' + page('transport-service.html') + '">Transportasi Privat</a>' +
+        '<a href="' + page('bali-airport-transfer.html') + '">Transfer Bandara</a>' +
+        '<a href="' + page('bali-port-transfer.html') + '">Transfer Pelabuhan</a>' +
+        '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
+      '</nav>' +
+      '<nav class="bt-footer-links bt-footer-customer" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
+        '<a href="' + routes.help + '">Bantuan</a>' +
+        '<a href="' + routes.contact + '">Kontak Kami</a>' +
+        '<a href="' + routes.account + '">Member Area</a>' +
+        '<a href="' + routes.confirmation + '">Konfirmasi Pesanan</a>' +
+        '<a href="' + routes.terms + '">Syarat &amp; Ketentuan</a>' +
+        '<a href="' + routes.privacy + '">Kebijakan Privasi</a>' +
+      '</nav>' +
+      '<section class="bt-payment-methods" aria-label="Metode pembayaran">' +
+        '<h2>Metode Pembayaran</h2>' +
+        '<div class="bt-payment-grid">' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/visa.png" alt="Visa" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/mastercard.png" alt="Mastercard" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/jcb.png" alt="JCB" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/american_express.png" alt="American Express" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/bca.png" alt="BCA" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/bni.png" alt="BNI" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/bri.png" alt="BRI" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/permata_bank.png" alt="Permata Bank" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/mandiri.png" alt="Bank Mandiri" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/gopay.png" alt="GoPay" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/shopeepay.png" alt="ShopeePay" loading="lazy" decoding="async"></span>' +
+          '<span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/qris.png" alt="QRIS" loading="lazy" decoding="async"></span>' +
         '</div>' +
-        '<div class="bt-footer-navigation-right">' +
-          '<nav class="bt-footer-links" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-            '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
-            '<a href="' + routes.tours + '">Paket Wisata Multi-Hari</a>' +
-            '<a href="' + page('transport-service.html') + '">Transportasi Privat</a>' +
-            '<a href="' + page('bali-airport-transfer.html') + '">Transfer Bandara</a>' +
-            '<a href="' + page('bali-port-transfer.html') + '">Transfer Pelabuhan</a>' +
-            '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
-          '</nav>' +
-          '<section class="bt-footer-social" aria-label="Ikuti Kami"><h2>Ikuti Kami</h2><p>Ikuti media sosial Bali Trans untuk inspirasi dan informasi terbaru.</p><div class="bt-social-links"><span aria-label="Instagram"><i class="fab fa-instagram"></i></span><span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span><span aria-label="YouTube"><i class="fab fa-youtube"></i></span><span aria-label="TikTok"><i class="fab fa-tiktok"></i></span></div></section>' +
+      '</section>' +
+      '<div class="bt-footer-bottom">' +
+        '<span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span>' +
+        '<div class="bt-social-links" aria-label="Ikuti Bali Trans di media sosial">' +
+          '<a href="#" aria-label="Instagram" rel="nofollow"><i class="fab fa-instagram"></i></a>' +
+          '<a href="#" aria-label="Facebook" rel="nofollow"><i class="fab fa-facebook-f"></i></a>' +
+          '<a href="#" aria-label="YouTube" rel="nofollow"><i class="fab fa-youtube"></i></a>' +
+          '<a href="#" aria-label="TikTok" rel="nofollow"><i class="fab fa-tiktok"></i></a>' +
         '</div>' +
       '</div>' +
-      '<section class="bt-payment-methods" aria-label="Metode pembayaran">' +
-        '<div class="bt-payment-heading"><strong>Metode Pembayaran</strong></div>' +
-        '<div class="bt-payment-groups">' +
-          '<div class="bt-payment-group"><h3>Kartu</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/visa.png" alt="Visa" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/mastercard.png" alt="Mastercard" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/jcb.png" alt="JCB" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/american_express.png" alt="American Express" loading="lazy" decoding="async"></span></div></div>' +
-          '<div class="bt-payment-group"><h3>Transfer Bank / Virtual Account</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/bca.png" alt="BCA" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/bni.png" alt="BNI" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/bri.png" alt="BRI" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/permata_bank.png" alt="Permata Bank" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/mandiri.png" alt="Bank Mandiri" loading="lazy" decoding="async"></span></div></div>' +
-          '<div class="bt-payment-group"><h3>Dompet Digital</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/gopay.png" alt="GoPay" loading="lazy" decoding="async"></span><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/shopeepay.png" alt="ShopeePay" loading="lazy" decoding="async"></span></div></div>' +
-          '<div class="bt-payment-group"><h3>QRIS</h3><div class="bt-payment-logos"><span class="bt-payment-card"><img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/qris.png" alt="QRIS" loading="lazy" decoding="async"></span></div></div>' +
-        '</div></section>' +
-      '<div class="bt-footer-bottom"><span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span><span>Explore Bali, Better Together</span></div>' +
     '</div>';
 
 
