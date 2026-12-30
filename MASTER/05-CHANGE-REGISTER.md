@@ -296,3 +296,12 @@ Untuk setiap pembaruan Master, catat:
 - Catatan verifikasi: run browser pertama menemukan label HTML masih uppercase; markup diperbaiki ke mixed case, cache key diperbarui, dan validasi/deployment dijalankan ulang pada commit berikutnya.
 
 - Menetapkan `data-no-translate` pada navigasi hashtag agar label branded tetap utuh lintas bahasa; regression pertama mendeteksi lokalisasi otomatis pada kata `Itinerary`, lalu proteksi ini ditambahkan.
+
+
+### 2026-12-31 — Pencarian inline pada secondary navigation
+- Menambahkan pemicu search SVG berwarna grey sebelum Thing to Do, beserta input inline yang membuka secara horizontal.
+- Input memakai bottom border 1px tanpa border samping/atas, background transparan, dan warna placeholder abu-abu lembut.
+- Saat terbuka, tautan kategori bergeser ke kanan dan tetap dibatasi shell; Escape menutup input.
+- Submit mengarahkan kata kunci ke rute tur dengan parameter `q`.
+- Regression browser memeriksa warna ikon, garis input, lebar ekspansi, pergeseran tautan, batas shell, dan perilaku Escape.
+- Hasil validasi dan deployment dicatat setelah workflow selesai.
