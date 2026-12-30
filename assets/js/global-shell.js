@@ -242,6 +242,9 @@
     const discoverySearchToggle = header.querySelector('.bt-discovery-search-toggle');
     const discoverySearchForm = header.querySelector('#btDiscoverySearchForm');
     const discoverySearchInput = header.querySelector('#btDiscoverySearchInput');
+    const megaMenu = header.querySelector('#btMegaMenu');
+    const megaTriggers = [...header.querySelectorAll('[data-mega-trigger]')];
+    let megaCloseTimer = null;
     const desktopSearchMedia = window.matchMedia('(min-width: 768px)');
     const getDiscoveryHero = () => document.querySelector('.bt-home .bt-hero, .bt-hero');
     let searchOpenedByScroll = false;
@@ -348,9 +351,6 @@
       target.searchParams.set('q', query);
       window.location.href = target.href;
     });
-    const megaMenu = header.querySelector('#btMegaMenu');
-    const megaTriggers = [...header.querySelectorAll('[data-mega-trigger]')];
-    let megaCloseTimer = null;
     function closeMegaMenu() {
       if (megaCloseTimer) window.clearTimeout(megaCloseTimer);
       megaCloseTimer = null;
