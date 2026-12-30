@@ -67,7 +67,9 @@ try {
         categoryNavTop: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().top,
         heroBottom: hero.getBoundingClientRect().bottom,
         shortcutLabels: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => a.textContent.trim()),
-        shortcutDecorations: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => ({ border: getComputedStyle(a).borderTopWidth, background: getComputedStyle(a).backgroundColor, padding: getComputedStyle(a).padding })),
+        shortcutDecorations: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => ({ border: getComputedStyle(a).borderTopWidth, background: getComputedStyle(a).backgroundColor, padding: getComputedStyle(a).padding, fontFamily: getComputedStyle(a).fontFamily, fontWeight: getComputedStyle(a).fontWeight, textTransform: getComputedStyle(a).textTransform, textDecoration: getComputedStyle(a).textDecorationLine, color: getComputedStyle(a).color })),
+        hashtagMarkColor: getComputedStyle(hero.querySelector('.bt-search-shortcuts .bt-hash-mark')).color,
+        searchRadius: getComputedStyle(hero.querySelector('#btSearchForm')).borderTopLeftRadius,
         pageScrollWidth: document.documentElement.scrollWidth
       };
     });
@@ -99,8 +101,10 @@ try {
     assert.ok(Math.abs(layout.searchTop - layout.descriptionBottom - 40) <= 1, viewport.label + ': search bar must sit 40px below the short description');
     assert.ok(Math.abs(layout.shortcutTop - layout.searchBottom - 15) <= 1, viewport.label + ': hashtag row must sit 15px below the search bar');
     assert.ok(Math.abs(layout.categoryNavTop - layout.heroBottom - 15) <= 1, viewport.label + ': category cards must sit at least 15px below the hero');
-    assert.deepEqual(layout.shortcutLabels, ['#MUSLIMTOURBALI', '#FAMILYTRIP', '#TOURPACKAGES', '#ITINERARY'], viewport.label + ': hero hashtags must use the approved labels and order');
-    assert.ok(layout.shortcutDecorations.every(x => x.border === '0px' && x.padding === '0px'), viewport.label + ': hashtags must not look like bordered buttons');
+    assert.deepEqual(layout.shortcutLabels, ['#MuslimTourBali', '#FamilyTrip', '#TourPackages', '#Itinerary'], viewport.label + ': hero hashtags must use sentence-style mixed case and the approved order');
+    assert.ok(layout.shortcutDecorations.every(x => x.border === '0px' && x.padding === '0px' && x.fontFamily.toLowerCase().includes('inter') && x.fontWeight === '500' && x.textTransform === 'none' && x.textDecoration === 'none' && x.color === 'rgb(240, 245, 248)'), viewport.label + ': hashtags must use light Inter typography, mixed case, no underline, and no button treatment');
+    assert.equal(layout.hashtagMarkColor, 'rgb(85, 173, 216)', viewport.label + ': hashtag marker must use the approved sea-blue accent');
+    assert.equal(layout.searchRadius, '10px', viewport.label + ': hero search bar corners must use a restrained 10px radius');
     assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must start at the shared content container edge');
     if (viewport.width > 760) assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth * 0.7) <= 2, viewport.label + ': inner hero content must occupy 70% of the shared shell');
     else assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth) <= 1, viewport.label + ': mobile hero content must use the available shared shell width');
