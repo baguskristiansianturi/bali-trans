@@ -334,5 +334,5 @@ Untuk setiap pembaruan Master, catat:
 - Terbaru: ritme antar konten section menjadi 60px (padding 30px pada sisi bawah section sebelumnya + 30px pada sisi atas section berikutnya); jarak pembuka dari navigasi kategori ke Promo 60px; jarak konten manfaat terakhir ke footer 60px.
 - Cakupan: Promo & Penawaran, Destinasi, Aktivitas Seru di Bali, Pilihan Perjalanan, Blog Bali Trans, dan Mengapa Memilih Bali Trans.
 - Tidak mengubah urutan, konten, lebar, komponen, atau perilaku section; hanya jarak vertikal. Mobile memakai aturan ritme yang sama, bukan override lebih kecil.
-- Pemeriksaan: browser regression diperluas untuk memeriksa urutan dan jarak pada viewport 320, 390, 768, dan 1280px. Hasil CI/deployment dicatat setelah workflow selesai.
-- Commit penerapan: dicatat setelah perubahan kode dan dokumentasi selesai.
+- Pemeriksaan: perubahan kode dan JavaScript lolos pemeriksaan sintaks; SEO Monitor berhasil. Deployment GitHub Pages berhasil. Homepage browser regression belum berjalan karena validasi berhenti pada regression shared-shell halaman `about-us.html` yang gagal pada assertion lebar search navbar, di luar file homepage yang diubah.
+- Commit kode spacing: `b5e96a9e234d5b6fafb90ab7e75021e0267582a3` (perubahan source, cache, dan smoke test); dokumentasi status diperbarui setelah hasil workflow tersedia.
