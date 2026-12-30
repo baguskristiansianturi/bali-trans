@@ -252,3 +252,10 @@ Direct-to-main delivery only; no PR was opened.
 - Shared-shell regression: PASS across all 60 HTML pages that load the shared shell. JavaScript syntax and route/content reference checks also passed.
 - Overall source-validation workflow still reports an unrelated existing CMS/Fleet smoke timeout at `scripts/admin-api-workspace-smoke.mjs:213` while waiting for `#fleetCategorySelect` options. This is outside the navbar change; keep it tracked separately.
 - Published URL: https://baguskristiansianturi.github.io/bali-trans/. Automated layout checks passed, but a separate manual visual inspection of the published URL remains outstanding.
+
+
+## 30 Desember 2026 — warna ikon navbar desktop
+
+- Lembutkan warna SVG ikon utilitas desktop saja agar teks Recently viewed, Wishlist, Blog, Help, dan Log in lebih dominan secara visual.
+- Pertahankan warna teks, ukuran/ketebalan ikon, spacing, susunan navbar, dropdown, dan seluruh perilaku desktop/mobile lainnya.
+- Tambahkan regression assertion untuk warna ikon lembut dan memastikan warna teks tautan tetap sama.
