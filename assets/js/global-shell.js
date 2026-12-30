@@ -128,10 +128,10 @@
       '<div class="bt-footer-bottom">' +
         '<span>© ' + new Date().getFullYear() + ' Bali Trans. All rights reserved.</span>' +
         '<div class="bt-social-links" aria-label="Ikuti Bali Trans di media sosial">' +
-          '<a href="#" aria-label="Instagram" rel="nofollow"><i class="fab fa-instagram"></i></a>' +
-          '<a href="#" aria-label="Facebook" rel="nofollow"><i class="fab fa-facebook-f"></i></a>' +
+          '<span aria-label="Instagram"><i class="fab fa-instagram"></i></span>' +
+          '<span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span>' +
           '<a href="#" aria-label="YouTube" rel="nofollow"><i class="fab fa-youtube"></i></a>' +
-          '<a href="#" aria-label="TikTok" rel="nofollow"><i class="fab fa-tiktok"></i></a>' +
+          '<span aria-label="TikTok"><i class="fab fa-tiktok"></i></span>' +
         '</div>' +
       '</div>' +
     '</div>';
