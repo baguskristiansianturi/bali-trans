@@ -382,3 +382,9 @@ Direct-to-main delivery only; no PR was opened.
 - Setelah evaluasi visual, jarak dari tepi bawah empat kartu benefit ke garis batas atas footer diperbesar dari 30px menjadi 40px.
 - Perubahan tetap berada pada `padding-bottom` section terakhir homepage; tinggi/ketebalan garis dan padding internal footer tidak diubah.
 - Browser regression diperbarui untuk mengukur jarak aktual 40px.
+
+
+## 30 Desember 2026 — jarak responsif kartu benefit ke footer
+- Jarak dari bawah empat kartu benefit ke garis batas atas footer ditetapkan 70px pada desktop dan 50px pada layar mobile (breakpoint 760px).
+- Jarak tetap diatur oleh padding bawah section terakhir homepage; border dan padding internal footer tidak berubah.
+- Browser regression mengukur kedua ukuran viewport secara terpisah.
