@@ -546,8 +546,8 @@ body.bt-article-page .bt-editorial-header{
   margin:0;
   color:#263b3d;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  font-size:19px;
-  font-weight:600;
+  font-size:22px;
+  font-weight:650;
   line-height:1.4;
   letter-spacing:-.2px;
 }
@@ -624,7 +624,7 @@ body.bt-article-page .bt-editorial-header{
     padding:18px 15px;
     border-radius:4px;
   }
-  .bt-article-discovery .bt-article-section-heading h2{font-size:18px}
+  .bt-article-discovery .bt-article-section-heading h2{font-size:19px}
   .bt-article-discovery .bt-article-section-heading p{font-size:12px}
   .bt-article-discovery .bt-related-card{
     grid-template-columns:104px minmax(0,1fr);
@@ -864,7 +864,7 @@ body.bt-article-page .bt-editorial-header{
 }
 .bt-article-discovery__grid{
   display:grid;
-  grid-template-columns:minmax(0,1.65fr) minmax(220px,.85fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:start;
   gap:30px;
 }
@@ -940,8 +940,8 @@ body.bt-article-page .bt-editorial-header{
 .bt-article-category-side h3{
   margin:0;
   color:#263b3d;
-  font-size:16px;
-  font-weight:600;
+  font-size:18px;
+  font-weight:650;
   line-height:1.4;
 }
 .bt-article-category-side>p{
@@ -984,7 +984,7 @@ body.bt-article-page .bt-editorial-header{
   line-height:1.5;
 }
 @media(max-width:900px) and (min-width:681px){
-  .bt-article-discovery__grid{grid-template-columns:minmax(0,1.45fr) minmax(205px,.85fr);gap:20px}
+  .bt-article-discovery__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .bt-article-category-side{padding-left:18px}
 }
 @media(max-width:680px){
@@ -1004,7 +1004,7 @@ body.bt-article-page .bt-editorial-header{
   .bt-article-discovery .bt-related-copy>span{font-size:11px;line-height:1.5}
   .bt-article-discovery .bt-related-copy>em{margin-top:5px;font-size:11px}
   .bt-article-category-side{padding:17px 0 0;border-top:1px solid #e2eae5;border-left:0}
-  .bt-article-category-side h3{font-size:15px}
+  .bt-article-category-side h3{font-size:16px}
   .bt-article-category-side>p{font-size:11px}
   .bt-category-mini-grid{grid-template-columns:minmax(0,1fr);gap:8px}
   .bt-category-mini-card{padding:11px 12px}
