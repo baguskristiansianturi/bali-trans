@@ -43,6 +43,7 @@ CSS dan JS artikel telah dipisahkan dari aset halaman beranda blog. Jangan menam
 - Kontainer artikel: maksimum 1160px.
 - Breadcrumb, header judul, cover, dan area layout isi berbagi batas kiri yang sama pada desktop; breadcrumb/header/cover maksimum 1040px.
 - Header judul dan cover berbagi lebar maksimum 1040px dan tepi kiri/kanan yang sama pada desktop; H1 maksimum 980px agar pemenggalan judul tetap seimbang, sedangkan deck maksimum 760px untuk menjaga panjang baris.
+- Di bawah deck tampil metadata tanggal publikasi dan penulis dengan ikon SVG kecil berwarna abu lembut; tanpa garis pemisah di bawah header. Jarak metadata ke cover harus terasa lega dan konsisten pada desktop/mobile.
 - Cover: maksimum 1040px; gambar rasio desktop 16:8.2, mobile 16:10.
 - Area isi: grid sidebar 205px + isi 720px, gap 62px. Pada ≤900px: sidebar 175px, isi maksimum 680px, gap 34px.
 - Pada ≤680px, sidebar/daftar isi berpindah ke atas isi artikel dan layout menjadi satu kolom.
@@ -54,7 +55,7 @@ CSS dan JS artikel telah dipisahkan dari aset halaman beranda blog. Jangan menam
 ## Urutan dan struktur HTML artikel
 
 1. Breadcrumb.
-2. Header editorial: H1 dan deskripsi singkat.
+2. Header editorial: H1, deskripsi singkat, metadata tanggal publikasi dan penulis.
 3. Gambar cover dan caption.
 4. Layout baca: daftar isi + badan artikel.
 5. Badan artikel: lead, section ber-ID unik dengan H2, paragraf, dan komponen editorial bila diperlukan.
