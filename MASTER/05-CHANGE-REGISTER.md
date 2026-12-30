@@ -258,3 +258,5 @@ Untuk setiap pembaruan Master, catat:
 - Menjaga jarak vertikal hero yang telah disepakati dan tidak mengubah struktur, lebar, posisi, atau copy hero.
 - Memperluas Chromium regression untuk memeriksa gaya hashtag dan radius search pada viewport 320, 390, 768, dan 1280px.
 - Status validasi dan deployment: menunggu workflow commit terbaru.
+
+- Catatan verifikasi: run browser pertama menemukan label HTML masih uppercase; markup diperbaiki ke mixed case, cache key diperbarui, dan validasi/deployment dijalankan ulang pada commit berikutnya.
