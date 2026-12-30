@@ -125,6 +125,25 @@ try {
     assert.equal(desktopHeader.secondaryHeight, 40, item.label + ': secondary navigation row is exactly 40px');
     assert.deepEqual(desktopHeader.secondaryLinks, ['Thing to Do in Bali', 'Popular Tours', 'Popular Destinations', 'Culture and Budaya'], item.label + ': secondary navigation labels and order remain exact');
     assert.equal(await page.locator('.bt-secondary-nav-links [data-mega-trigger]').count(), 4, item.label + ': all four secondary links activate mega menus');
+    assert.equal(await page.locator('.bt-discovery-search-toggle').count(), 1, item.label + ': one inline discovery search toggle is present');
+    const discoverySearch = page.locator('.bt-discovery-search-toggle');
+    await discoverySearch.click();
+    await page.locator('#btDiscoverySearchInput').waitFor({ state: 'visible' });
+    const expandedSearch = await page.locator('.bt-secondary-nav').evaluate(el => {
+      const icon = el.querySelector('.bt-discovery-search-toggle').getBoundingClientRect();
+      const input = el.querySelector('.bt-discovery-search-input').getBoundingClientRect();
+      const firstLink = el.querySelector('[data-mega-trigger]').getBoundingClientRect();
+      return { expanded: el.classList.contains('bt-discovery-search-open'), iconColor: getComputedStyle(el.querySelector('.bt-discovery-search-toggle')).color, inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, inputWidth: input.width, firstLinkLeft: firstLink.left, shellRight: el.getBoundingClientRect().right };
+    });
+    assert.equal(expandedSearch.expanded, true, item.label + ': search click expands inline search');
+    assert.equal(expandedSearch.iconColor, 'rgb(148, 163, 184)', item.label + ': search icon uses grey');
+    assert.equal(expandedSearch.inputBorder, '1px', item.label + ': search uses a subtle bottom border');
+    assert.equal(expandedSearch.inputBorderTop, '0px', item.label + ': search has no full box border');
+    assert.ok(expandedSearch.inputWidth >= 200, item.label + ': search field expands horizontally');
+    assert.ok(expandedSearch.firstLinkLeft > expandedSearch.inputWidth + expandedSearch.iconLeft, item.label + ': navigation links are pushed right after search opens');
+    assert.ok(expandedSearch.firstLinkLeft < expandedSearch.shellRight, item.label + ': navigation links remain within navbar shell');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.bt-secondary-nav').evaluate(el => el.classList.contains('bt-discovery-search-open')), false, item.label + ': Escape closes inline search');
     const secondaryFontWeight = await page.locator('.bt-secondary-nav-links a').first().evaluate(el => getComputedStyle(el).fontWeight);
     assert.equal(secondaryFontWeight, '450', item.label + ': secondary navigation uses lighter font weight');
     if (!megaMenuVerified) {
