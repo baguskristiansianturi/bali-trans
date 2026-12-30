@@ -967,3 +967,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Koreksi assertion browser test: perataan kiri menerima nilai computed `left` maupun `start`; jalankan ulang validasi dan deployment.
 
 - [x] Area layout isi (daftar isi + badan artikel) juga memakai batas kiri yang sama dengan breadcrumb, header, dan cover pada desktop; breakpoint mobile tetap satu kolom.
+
+
+## 30 Desember 2026 — metadata publikasi di bawah deck
+
+- [x] Hapus garis pemisah di bawah header editorial pada desktop dan mobile.
+- [x] Tambahkan tanggal publikasi dan nama penulis di bawah short description/deck, sebelum gambar cover; ikon kalender dan penulis berupa SVG kecil warna abu lembut.
+- [x] Atur ulang jarak deck → metadata → cover agar memiliki ruang napas yang konsisten pada desktop dan mobile.
+- [ ] Jalankan browser regression desktop/mobile, SEO monitor, dan deployment GitHub Pages.
