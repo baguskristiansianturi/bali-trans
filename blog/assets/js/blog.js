@@ -51,11 +51,5 @@
     if(!track)return;
     track.scrollBy({left:Number(button.dataset.direction||1)*Math.max(240,track.clientWidth*.78),behavior:'smooth'});
   }));
-  const more=root.querySelector('#loadMore');
-  more.addEventListener('click',()=>{
-    more.innerHTML='Semua cerita terbaru sudah ditampilkan <i class="fa-solid fa-check"></i>';
-    more.disabled=true;
-    more.classList.add('is-complete');
-  });
   applyFilters();
 })();
