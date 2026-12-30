@@ -469,3 +469,12 @@ Direct-to-main delivery only; no PR was opened.
 - Copy H1 homepage diperbarui menjadi “Jelajahi Bali Bersama Ahlinya” dengan pemenggalan dua baris.
 - Tipografi Manrope pada H1 tetap; layout, posisi, lebar, dan spacing hero tidak diubah.
 - Deployment dan pemeriksaan browser untuk perubahan copy ini menunggu workflow terbaru.
+
+
+### 31 Desember 2026 — Copy judul dan deskripsi hero homepage
+
+- Mengubah judul hero menjadi “Jelajahi Pulau Dewata Bersama Ahlinya” dengan susunan dua baris.
+- Mengubah deskripsi menjadi “Temukan inspirasi, panduan, dan atur perjalanan liburan Anda dengan mudah.”
+- Mempertahankan tipografi Manrope, lebar konten hero, posisi, jarak, pencarian, hashtag, dan seluruh layout lainnya.
+- Memperbarui cache key `home.js` agar copy terbaru dimuat browser.
+- Deployment dan pengujian setelah commit: menunggu hasil workflow terbaru.
