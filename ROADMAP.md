@@ -388,3 +388,11 @@ Direct-to-main delivery only; no PR was opened.
 - Jarak dari bawah empat kartu benefit ke garis batas atas footer ditetapkan 70px pada desktop dan 50px pada layar mobile (breakpoint 760px).
 - Jarak tetap diatur oleh padding bawah section terakhir homepage; border dan padding internal footer tidak berubah.
 - Browser regression mengukur kedua ukuran viewport secara terpisah.
+
+
+## 30 Desember 2026 — penguncian lebar master header/footer
+
+- [x] Menetapkan `--bt-shell-max-width: 1180px` sebagai satu-satunya token lebar maksimum bersama untuk container header dan footer.
+- [x] Menetapkan aturan isolasi: konten artikel/detail boleh lebih sempit, tetapi tidak boleh mengubah ukuran atau posisi horizontal header/footer.
+- [x] Memperkuat browser regression test agar memeriksa nilai token 1180px dan lebar aktual kedua container pada viewport desktop 1280px.
+- [ ] Menjalankan validasi, browser smoke test, dan deployment; status akhir dicatat setelah workflow selesai.
