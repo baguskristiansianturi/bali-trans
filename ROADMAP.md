@@ -445,4 +445,5 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Lebar isi hero desktop diubah dari 60% menjadi 70% dari shell bersama.
 - [x] Posisi kiri tetap sejajar dengan batas logo/navbar dan konten section; tidak dipusatkan atau diberi offset.
 - [x] Mobile tetap 100%; hero background tetap full-width.
-- [x] Regression test dan cache key script diperbarui; menunggu validasi dan deployment.
+- [x] Regression test Chromium desktop/mobile untuk homepage header dan hero lulus; pengukuran desktop memverifikasi lebar blok isi 70% dari shell.
+- [x] GitHub Pages deployment berhasil. Validasi workflow keseluruhan berhenti pada tes Admin CMS yang timeout (terpisah dari tes hero).
