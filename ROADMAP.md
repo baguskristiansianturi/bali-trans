@@ -5,7 +5,7 @@
 - [x] Pada layar mobile, elemen isi memakai lebar shell yang tersedia; hero background tetap full-width.
 - [x] Mempertahankan heading desktop 44px/600 dan deskripsi 16px, termasuk layar sangat kecil.
 - [x] Memperluas browser regression test untuk memastikan lebar 60% desktop dan alignment shell pada 320/390/768/1280px.
-- [ ] Menunggu validasi CI, deployment GitHub Pages, dan pemeriksaan URL live.
+- [ ] Validasi CI dan deployment GitHub Pages untuk commit cache-bust terbaru; pemeriksaan visual URL live belum dapat dilakukan melalui kanal browser yang tersedia.
 
 ## 30 Desember 2026 — penyatuan grid homepage dengan master shell
 
