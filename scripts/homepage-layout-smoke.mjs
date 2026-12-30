@@ -44,6 +44,8 @@ try {
         heroBackgroundImages: hero.querySelectorAll('img.bt-hero-bg').length,
         familyOverlays: hero.querySelectorAll('.bt-hero-family').length,
         copyLeft: copyLead.getBoundingClientRect().left,
+        contentLeft: copy.getBoundingClientRect().left,
+        contentWidth: copy.getBoundingClientRect().width,
         heroLeft: hero.getBoundingClientRect().left,
         textAlign: getComputedStyle(copy).textAlign,
         viewportWidth: document.documentElement.clientWidth,
@@ -77,7 +79,7 @@ try {
     assert.equal(layout.heroImages, 1, viewport.label + ': hero must contain only one image');
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
-    assert.ok(layout.copyLeft > layout.heroLeft && layout.copyLeft < layout.heroLeft + 100, viewport.label + ': hero copy must be anchored to the left gutter');
+    assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must align exactly with its shared homepage content container, matching the logo and other sections');
     assert.ok(['left', 'start'].includes(layout.textAlign), viewport.label + ': hero copy must be left aligned in LTR layout');
     console.log('PASS homepage ' + viewport.label + ' layout: ' + JSON.stringify(layout));
     await page.close();
