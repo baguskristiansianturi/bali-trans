@@ -242,17 +242,71 @@
     const discoverySearchToggle = header.querySelector('.bt-discovery-search-toggle');
     const discoverySearchForm = header.querySelector('#btDiscoverySearchForm');
     const discoverySearchInput = header.querySelector('#btDiscoverySearchInput');
+    const desktopSearchMedia = window.matchMedia('(min-width: 768px)');
+    const discoveryHero = document.querySelector('.bt-home .bt-hero, .bt-hero');
+    let searchOpenedByScroll = false;
+    let searchDismissedAtScroll = false;
+    let searchHoverTimer = null;
+    function setDiscoverySearch(open, focusInput = false) {
+      if (!desktopSearchMedia.matches || !megaNavigation || !discoverySearchToggle) return;
+      closeMegaMenu();
+      megaNavigation.classList.toggle('bt-discovery-search-open', open);
+      discoverySearchToggle.setAttribute('aria-expanded', String(open));
+      discoverySearchToggle.setAttribute('aria-label', open ? 'Close navigation search' : 'Open navigation search');
+      discoverySearchInput?.setAttribute('tabindex', open ? '0' : '-1');
+      if (focusInput && open) window.setTimeout(() => discoverySearchInput?.focus(), 40);
+      if (!open && discoverySearchInput) discoverySearchInput.value = '';
+    }
+    function updateScrollSearch() {
+      if (!desktopSearchMedia.matches || !discoveryHero) return;
+      const headerBottom = header.getBoundingClientRect().height;
+      const heroHasPassed = discoveryHero.getBoundingClientRect().bottom <= headerBottom;
+      if (!heroHasPassed) {
+        searchOpenedByScroll = false;
+        searchDismissedAtScroll = false;
+        setDiscoverySearch(false);
+        return;
+      }
+      if (!searchDismissedAtScroll) {
+        searchOpenedByScroll = true;
+        setDiscoverySearch(true);
+      }
+    }
     discoverySearchToggle?.addEventListener('click', event => {
       event.stopPropagation();
       const opening = !megaNavigation?.classList.contains('bt-discovery-search-open');
-      closeMegaMenu();
-      megaNavigation?.classList.toggle('bt-discovery-search-open', opening);
-      discoverySearchToggle.setAttribute('aria-expanded', String(opening));
-      discoverySearchToggle.setAttribute('aria-label', opening ? 'Close navigation search' : 'Open navigation search');
-      discoverySearchInput?.setAttribute('tabindex', opening ? '0' : '-1');
-      if (opening) window.setTimeout(() => discoverySearchInput?.focus(), 40);
-      else if (discoverySearchInput) discoverySearchInput.value = '';
+      if (!opening && searchOpenedByScroll) searchDismissedAtScroll = true;
+      searchOpenedByScroll = false;
+      setDiscoverySearch(opening, opening);
     });
+    discoverySearchToggle?.addEventListener('mouseenter', () => {
+      if (!desktopSearchMedia.matches) return;
+      if (searchHoverTimer) window.clearTimeout(searchHoverTimer);
+      setDiscoverySearch(true);
+    });
+    discoverySearchToggle?.addEventListener('mouseleave', () => {
+      if (!desktopSearchMedia.matches) return;
+      searchHoverTimer = window.setTimeout(() => {
+        if (!searchOpenedByScroll && document.activeElement !== discoverySearchInput) setDiscoverySearch(false);
+      }, 180);
+    });
+    discoverySearchForm?.addEventListener('mouseenter', () => {
+      if (searchHoverTimer) window.clearTimeout(searchHoverTimer);
+    });
+    discoverySearchForm?.addEventListener('mouseleave', () => {
+      if (!desktopSearchMedia.matches) return;
+      searchHoverTimer = window.setTimeout(() => {
+        if (!searchOpenedByScroll && document.activeElement !== discoverySearchInput) setDiscoverySearch(false);
+      }, 180);
+    });
+    window.addEventListener('scroll', updateScrollSearch, { passive: true });
+    window.addEventListener('resize', () => {
+      if (!desktopSearchMedia.matches) {
+        searchOpenedByScroll = false;
+        setDiscoverySearch(false);
+      } else updateScrollSearch();
+    }, { passive: true });
+    updateScrollSearch();
     discoverySearchForm?.addEventListener('submit', event => {
       event.preventDefault();
       const query = String(discoverySearchInput?.value || '').trim();
@@ -322,7 +376,9 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         closeMegaMenu();
-        megaNavigation?.classList.remove('bt-discovery-search-open');
+        searchOpenedByScroll = false;
+        if (window.scrollY > 0 && discoveryHero && discoveryHero.getBoundingClientRect().bottom <= header.getBoundingClientRect().height) searchDismissedAtScroll = true;
+        setDiscoverySearch(false);
         discoverySearchToggle?.setAttribute('aria-expanded', 'false');
         discoverySearchToggle?.setAttribute('aria-label', 'Open navigation search');
         discoverySearchInput?.setAttribute('tabindex', '-1');
