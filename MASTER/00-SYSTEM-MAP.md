@@ -260,3 +260,7 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Searchbar terbuka menggunakan sekitar 40% lebar ruang secondary navigation, bukan lebar tetap.
 - Jarak ujung searchbar ke Thing to Do: 50px ketika terbuka; jarak ikon search ke Thing to Do: sekitar 20px ketika tertutup.
 - Berlaku desktop saja; perilaku dan tampilan mobile tidak berubah.
+
+### Homepage — Spesial Untuk Anda
+- Section `#bt-special-offers` memiliki jarak atas 40px dari batas bawah kartu kategori, konsisten pada desktop dan mobile.
+- Implementasi berada pada style scoped `.bt-home .bt-promo-section`; section lain tidak ikut diubah.
