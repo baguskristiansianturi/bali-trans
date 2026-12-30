@@ -41,7 +41,8 @@ CSS dan JS artikel telah dipisahkan dari aset halaman beranda blog. Jangan menam
 ## Lebar, grid, dan jarak
 
 - Kontainer artikel: maksimum 1160px.
-- Breadcrumb dan header judul: maksimum 850px.
+- Breadcrumb: maksimum 850px.
+- Header judul dan cover berbagi lebar maksimum 1040px dan tepi kiri/kanan yang sama pada desktop; H1 maksimum 980px agar pemenggalan judul tetap seimbang, sedangkan deck maksimum 760px untuk menjaga panjang baris.
 - Cover: maksimum 1040px; gambar rasio desktop 16:8.2, mobile 16:10.
 - Area isi: grid sidebar 205px + isi 720px, gap 62px. Pada ≤900px: sidebar 175px, isi maksimum 680px, gap 34px.
 - Pada ≤680px, sidebar/daftar isi berpindah ke atas isi artikel dan layout menjadi satu kolom.
