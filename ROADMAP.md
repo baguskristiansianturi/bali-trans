@@ -273,3 +273,11 @@ Direct-to-main delivery only; no PR was opened.
 - Mengembalikan seluruh aturan CSS daftar isi dari master sebelum perubahan rekomendasi artikel, termasuk aksen kiri desktop, permukaan transparan, item aktif sage, dan pembatas atas/bawah pada mobile.
 - Mempertahankan CSS rekomendasi dua kolom yang baru sebagai tambahan setelah aturan master; tidak mengubah HTML/JS daftar isi.
 - Menambahkan regresi browser untuk tampilan dan status aktif daftar isi desktop/mobile; cache CSS artikel diperbarui.
+
+
+## 30 Desember 2026 — penyempurnaan identitas tim editorial sebelum rekomendasi
+
+- Hilangkan bidang background penuh pada blok “Disusun oleh Tim Editorial Bali Trans” tepat sebelum “Jelajahi cerita lain”; blok kembali transparan dan tidak lagi membentuk pita yang bertumpuk dengan section berikutnya.
+- Tampilkan kembali avatar editorial berbentuk lingkaran dengan ikon profil SVG yang sudah ada; tidak menambah aset atau mengubah markup konten.
+- Tambahkan regression check desktop/mobile untuk background transparan, avatar terlihat, dan jarak aman sebelum discovery.
+- Cache stylesheet master dan artikel publik diperbarui. Menunggu hasil validasi dan deployment.
