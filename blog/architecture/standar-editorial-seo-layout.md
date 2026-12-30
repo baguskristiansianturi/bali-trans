@@ -55,7 +55,7 @@ Ukuran di atas adalah skala acuan, bukan alasan untuk memaksakan semua elemen. P
 ## 4. Lebar konten, grid, dan jarak
 
 - Container artikel maksimum sekitar 1160 px; padding desktop sekitar 28 px.
-- Kolom editorial utama maksimum sekitar 720 px; header artikel maksimum sekitar 850 px.
+- Kolom editorial utama maksimum sekitar 720 px. Pada desktop, header judul dan cover memakai lebar maksimum yang sama (1040 px) dan tepi kiri/kanan sejajar; H1 maksimum 980 px dan deck maksimum 760 px agar hierarki judul tetap proporsional.
 - Layout desktop dapat memakai kolom daftar isi sekitar 205 px dan isi sekitar 720 px dengan jarak sekitar 62 px.
 - Tablet: kurangi jarak antarkolom dan padding tanpa membuat teks terlalu sempit.
 - Mobile: padding halaman umumnya 13–16 px; jarak antarbagian 25–38 px sesuai konteks.
