@@ -371,7 +371,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
 
 /* Bali Trans footer — white, four-zone desktop layout with compact mobile stacking. */
 .bt-site-footer{position:relative;isolation:isolate;overflow:hidden;margin:0;background:#fff;color:#334155;border-top:1px solid #e8edf2;font:400 13px/1.55 Inter,system-ui,sans-serif}
-.bt-footer-inner{box-sizing:border-box;width:min(1280px,100%);margin:0 auto;padding:38px 24px 18px;display:grid;grid-template-columns:minmax(205px,1.12fr) minmax(145px,.82fr) minmax(155px,.88fr) minmax(24px,.38fr) minmax(220px,1.12fr);align-items:start;column-gap:clamp(16px,2vw,30px);row-gap:28px}
+.bt-footer-inner{box-sizing:border-box;width:min(1280px,100%);margin:0 auto;padding:38px 24px 18px;display:grid;grid-template-columns:minmax(190px,230px) minmax(140px,160px) minmax(150px,180px) minmax(220px,240px);justify-content:space-between;align-items:start;column-gap:clamp(20px,3vw,42px);row-gap:28px}
 .bt-footer-identity{min-width:0;max-width:310px;margin:0}
 .bt-footer-brand{display:inline-flex;align-items:center;gap:10px;margin:0 0 13px;color:#172b4d;text-decoration:none}
 .bt-footer-mark{display:grid;box-sizing:border-box;flex:0 0 42px;width:42px;height:42px;place-items:center;overflow:hidden;border:1px solid #e5ebf1;border-radius:50%;background-color:#fff}
@@ -394,8 +394,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
 .bt-footer-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:3px;padding:15px 0 0;border-top:1px solid #e8edf2;color:#8491a0;font-size:10px;line-height:1.5}
 .bt-footer-bottom>span{min-width:0}
 .bt-social-links{display:flex;align-items:center;gap:8px}
-.bt-social-links a{display:grid;width:31px;height:31px;place-items:center;border:1px solid #e1e7ee;border-radius:50%;background:#fff;color:#64748b;font-size:13px;text-decoration:none;transition:color .18s,border-color .18s,background .18s}
-.bt-social-links a:hover,.bt-social-links a:focus-visible{border-color:#b8c8da;background:#f8fafc;color:#172b4d}
+ .bt-social-links span{display:grid;width:31px;height:31px;place-items:center;border:1px solid #e1e7ee;border-radius:50%;background:#fff;color:#64748b;font-size:13px}
 .bt-social-links .fab{display:inline-block;font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;line-height:1;-webkit-font-smoothing:antialiased}
 @media(max-width:1050px) and (min-width:761px){
  .bt-footer-inner{grid-template-columns:minmax(190px,1.05fr) minmax(135px,.8fr) minmax(145px,.85fr) minmax(205px,1.05fr);column-gap:18px}
@@ -415,7 +414,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
  .bt-payment-card{height:36px}
  .bt-footer-bottom{grid-column:1/-1;align-items:center;flex-direction:row;gap:12px;margin-top:0;padding-top:13px;font-size:10px}
  .bt-social-links{gap:6px}
- .bt-social-links a{width:29px;height:29px}
+ .bt-social-links span{width:29px;height:29px}
 }
 @media(max-width:380px){
  .bt-footer-inner{gap:22px 13px;padding:25px 13px 13px}
@@ -433,7 +432,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
  .bt-payment-card{height:32px;padding:3px}
  .bt-payment-card img{max-width:48px;max-height:22px}
  .bt-footer-bottom{align-items:flex-start;flex-direction:column;gap:9px;font-size:9px}
- .bt-social-links a{width:28px;height:28px}
+ .bt-social-links span{width:28px;height:28px}
 }
 /* Shared sticky header and package navigation handoff. */
 .bt-site-header.bt-header-yielded{transform:translateY(-110%);pointer-events:none}
