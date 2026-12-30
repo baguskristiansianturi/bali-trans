@@ -356,3 +356,11 @@ Untuk setiap pembaruan Master, catat:
 - Menambahkan foto relevan per destinasi, alt text yang mengikuti nama kartu, dan label “Cek detail paket” agar tidak menampilkan harga yang belum dikonfirmasi.
 - Mempertahankan renderer kartu, grid responsif, wishlist, serta tujuan tautan katalog yang telah tersedia.
 - Browser smoke test diperluas untuk memvalidasi 12 kartu pada empat viewport. Validasi CI dan deployment akan dicatat setelah workflow berjalan.
+
+## 2026-12-31 — Destinasi Populer: 35/65 dan carousel 2,5 detik
+
+- Mengubah rasio editorial copy dan area kartu menjadi 35% : 65% pada desktop.
+- Mengubah lebar kartu destinasi agar terlihat tepat tiga kartu penuh; total 5% lebar rail dialokasikan untuk dua gap 2,5%.
+- Mengubah autoplay destinasi dari tiga detik menjadi 2,5 detik secara terpisah dari carousel promo.
+- Mempertahankan jeda/resume berbasis interaksi pengguna, keyboard focus, hover, pointer, dan visibility tab.
+- Memperbarui browser smoke test untuk memeriksa proporsi dan tiga kartu penuh.
