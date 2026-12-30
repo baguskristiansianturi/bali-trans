@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const prefix = '/bali-trans';
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+  const relative = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname;
+  let requested = path.resolve(root, '.' + (relative || '/'));
+  if (!requested.startsWith(root)) return res.writeHead(403).end('Forbidden');
+  if (fs.existsSync(requested) && fs.statSync(requested).isDirectory()) requested = path.join(requested, 'index.html');
+  if (!fs.existsSync(requested) || !fs.statSync(requested).isFile()) return res.writeHead(404).end('Not found');
+  res.writeHead(200, { 'Content-Type': mime[path.extname(requested).toLowerCase()] || 'application/octet-stream' });
+  fs.createReadStream(requested).pipe(res);
+});
+await new Promise(resolve => server.listen(4175, '127.0.0.1', resolve));
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const viewport of [{ width: 390, height: 844, label: 'mobile' }, { width: 1280, height: 900, label: 'desktop' }]) {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    await page.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.bt-home .bt-hero', { timeout: 15000 });
+    await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
+    const layout = await page.evaluate(() => {
+      const header = document.querySelector('.bt-site-header');
+      const hero = document.querySelector('.bt-home .bt-hero');
+      const copy = hero.querySelector('.bt-hero-copy');
+      const copyLead = copy.firstElementChild;
+      return {
+        headerBottom: header.getBoundingClientRect().bottom,
+        heroTop: hero.getBoundingClientRect().top,
+        headerPosition: getComputedStyle(header).position,
+        heroImages: hero.querySelectorAll('img').length,
+        heroBackgroundImages: hero.querySelectorAll('img.bt-hero-bg').length,
+        familyOverlays: hero.querySelectorAll('.bt-hero-family').length,
+        copyLeft: copyLead.getBoundingClientRect().left,
+        heroLeft: hero.getBoundingClientRect().left,
+        textAlign: getComputedStyle(copy).textAlign,
+        viewportWidth: document.documentElement.clientWidth
+      };
+    });
+    assert.ok(layout.headerBottom <= layout.heroTop + 1, viewport.label + ': header must occupy its own layout row above the hero');
+    assert.equal(layout.headerPosition, 'relative', viewport.label + ': homepage header must remain in normal document flow');
+    assert.equal(layout.heroImages, 1, viewport.label + ': hero must contain only one image');
+    assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
+    assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
+    assert.ok(layout.copyLeft > layout.heroLeft && layout.copyLeft < layout.heroLeft + 100, viewport.label + ': hero copy must be anchored to the left gutter');
+    assert.equal(layout.textAlign, 'left', viewport.label + ': hero copy must be left aligned');
+    console.log('PASS homepage ' + viewport.label + ' layout: ' + JSON.stringify(layout));
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
