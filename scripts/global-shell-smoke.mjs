@@ -127,6 +127,7 @@ try {
     const rect = selector => { const r = el.querySelector(selector).getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height }; };
     return {
       background: getComputedStyle(el).backgroundColor,
+      topSpacing: { marginTop: getComputedStyle(el).marginTop, paddingTop: getComputedStyle(el).paddingTop },
       identity: rect('.bt-footer-identity'),
       products: rect('.bt-footer-products'),
       customer: rect('.bt-footer-customer'),
@@ -138,6 +139,8 @@ try {
     };
   });
   assert.equal(desktopLayout.background, 'rgb(255, 255, 255)', 'desktop footer background should be white');
+  assert.equal(desktopLayout.topSpacing.marginTop, '0px', 'footer top spacing must not expose the parent background');
+  assert.equal(desktopLayout.topSpacing.paddingTop, '30px', 'the 30px top spacing must use the footer white surface');
   assert.equal(desktopLayout.cards, 12, 'footer should display twelve payment cards');
   assert.equal(desktopLayout.socialIcons, 4, 'keep the four existing social icons');
   assert.ok(desktopLayout.identity.x < desktopLayout.products.x, 'identity should be left of products');
