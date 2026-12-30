@@ -140,7 +140,7 @@ try {
   });
   assert.equal(desktopLayout.background, 'rgb(255, 255, 255)', 'desktop footer background should be white');
   assert.equal(desktopLayout.topSpacing.marginTop, '0px', 'footer top spacing must not expose the parent background');
-  assert.equal(desktopLayout.topSpacing.paddingTop, '30px', 'the 30px top spacing must use the footer white surface');
+  assert.equal(desktopLayout.topSpacing.paddingTop, '0px', 'footer must not create internal top spacing');
   assert.equal(desktopLayout.cards, 12, 'footer should display twelve payment cards');
   assert.equal(desktopLayout.socialIcons, 4, 'keep the four existing social icons');
   assert.ok(desktopLayout.identity.x < desktopLayout.products.x, 'identity should be left of products');
@@ -168,6 +168,26 @@ try {
     console.log('PASS footer responsive width ' + width + 'px.');
   }
   await footerPage.close();
+
+  const homeSpacingPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await homeSpacingPage.goto('http://127.0.0.1:4174' + prefix + '/', { waitUntil: 'domcontentloaded' });
+  await homeSpacingPage.waitForSelector('.bt-site-footer');
+  const homeSpacing = await homeSpacingPage.evaluate(() => {
+    const benefits = document.querySelector('.bt-why-section .bt-benefit-band');
+    const footer = document.querySelector('.bt-site-footer');
+    return {
+      gap: footer.getBoundingClientRect().top - benefits.getBoundingClientRect().bottom,
+      sectionPaddingBottom: getComputedStyle(document.querySelector('.bt-why-section')).paddingBottom,
+      footerMarginTop: getComputedStyle(footer).marginTop,
+      footerPaddingTop: getComputedStyle(footer).paddingTop
+    };
+  });
+  assert.equal(homeSpacing.gap, 30, 'homepage must retain exactly 30px between the four benefit cards and footer border');
+  assert.equal(homeSpacing.sectionPaddingBottom, '30px', 'the final homepage section owns the 30px spacing');
+  assert.equal(homeSpacing.footerMarginTop, '0px', 'footer must not use outer margin for homepage spacing');
+  assert.equal(homeSpacing.footerPaddingTop, '0px', 'footer must not add internal top spacing');
+  console.log('PASS homepage final-section spacing: 30px from the four benefit cards to the footer border.');
+  await homeSpacingPage.close();
 
   const vehicleDetail = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await vehicleDetail.goto('http://127.0.0.1:4174' + prefix + '/detail-mobil-bali.html?vehicle=xpander', { waitUntil: 'domcontentloaded' });
