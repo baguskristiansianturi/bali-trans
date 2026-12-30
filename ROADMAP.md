@@ -553,3 +553,10 @@ Direct-to-main delivery only; no PR was opened.
 - Jika pengguna menutup search ketika sedang berada di bawah hero, fitur tidak memaksa terbuka lagi sampai hero kembali terlihat; hover tetap dapat membukanya.
 - Regression browser mencakup warna, proporsi jarak, desktop-only, auto-open saat scroll, dismiss manual, auto-close saat hero kembali, dan perilaku hover.
 - Status validasi dan deployment dicatat setelah workflow commit selesai.
+
+### 2026-12-31 — Proporsi dan jarak search navbar desktop
+- Memperbesar area search inline saat terbuka menjadi sekitar 40% lebar ruang secondary navigation, menggantikan batas lebar tetap 240px.
+- Menetapkan jarak dari ujung search ke tautan Thing to Do sebesar 50px saat terbuka.
+- Saat tertutup, jarak ikon search ke Thing to Do ditetapkan sekitar 20px.
+- Menghapus pengecualian lebar tetap pada breakpoint desktop menengah agar proporsi 40% konsisten.
+- Browser regression diperluas untuk mengukur lebar search dan kedua kondisi jarak tersebut. Hasil validasi/deployment menunggu workflow commit terbaru.
