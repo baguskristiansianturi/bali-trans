@@ -1483,3 +1483,18 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 
 ### Status
 - Implementasi source dan dokumen telah diterapkan; browser regression, SEO validation, deployment, dan live visual verification masih menunggu hasil workflow.
+
+
+## 30 Desember 2026 — breadcrumb sejajar dengan header dan cover artikel
+
+### Temuan
+- Breadcrumb masih memiliki `max-width:850px`, sedangkan header editorial dan cover menggunakan `max-width:1040px`; margin auto membuat breadcrumb lebih masuk ke tengah pada desktop.
+
+### Perubahan
+- `blog/template/assets/css/article-template.css`: lebar maksimum breadcrumb dinaikkan menjadi 1040 px, mengikuti lebar header dan cover. Margin tetap terpusat pada frame bersama sehingga tepi kiri dan kanan sejajar.
+- `blog/template/ACUAN-DESAIN.md` dan `blog/architecture/standar-editorial-seo-layout.md`: aturan breadcrumb diperbarui agar menjadi bagian dari satu garis editorial dengan judul dan cover.
+- Cache-busting stylesheet diperbarui pada `blog/template/preview/index.html` dan `blog/pantai-kuta-bali/index.html`.
+- `scripts/blog-article-layout-smoke.mjs`: pemeriksaan desktop 1280 px dan mobile 390 px kini juga memastikan breadcrumb dan header berbagi tepi kiri serta lebar yang sama.
+
+### Status verifikasi
+- Source change disiapkan untuk commit langsung ke `main`; hasil browser regression, SEO/source validation, deployment, dan live URL check harus dicatat setelah workflow selesai.
