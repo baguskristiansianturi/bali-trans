@@ -25,8 +25,9 @@ Untuk setiap pembaruan Master, catat:
 - Terbaru: `.bt-hero-copy` tetap menjadi `.bt-wrap` penuh; elemen anak `.bt-hero-content` memegang lebar 60% desktop dan 100% pada mobile, selalu mulai dari tepi kiri shell.
 - Tipografi: heading desktop 44px/600 dan deskripsi 16px di seluruh ukuran layar.
 - Tidak ada perubahan pada navbar, footer, shell global, rute, atau JavaScript interaksi pencarian.
-- Pemeriksaan: browser regression diperluas untuk mengukur alignment dan proporsi isi pada 320, 390, 768, dan 1280px; hasil CI/deployment menunggu.
-- Commit: menunggu penerapan.
+- Pemeriksaan: browser regression diperluas untuk mengukur alignment dan proporsi isi pada 320, 390, 768, dan 1280px. Audit lanjutan menemukan URL script `home.js` di `index.html` masih memakai query versi sebelum perubahan; browser yang menyimpan cache dapat tetap memakai kode lama. Query versi diperbarui pada 31 Desember 2026 agar browser mengambil aset hero terbaru.
+- Status deployment: menunggu workflow GitHub Pages untuk commit pembaruan query cache.
+- Commit: dicatat setelah perubahan diterapkan.
 
 ## Catatan Awal
 
