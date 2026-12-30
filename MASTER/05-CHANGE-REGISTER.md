@@ -190,3 +190,8 @@ Untuk setiap pembaruan Master, catat:
 ### 30 Desember 2026 — Penambahan jarak kartu benefit ke garis footer
 - Memperbesar jarak dari bawah empat kartu benefit homepage ke garis batas atas footer dari 30px menjadi 40px.
 - Tidak mengubah tinggi/ketebalan border footer atau padding bagian dalam footer; cache key JS homepage dan regression test diperbarui.
+
+
+### 30 Desember 2026 — Jarak responsif benefit-footer
+- Mengatur jarak dari empat kartu benefit ke garis footer menjadi 70px desktop dan 50px mobile (maksimum 760px).
+- Regression test desktop dan mobile diperbarui untuk mengukur jarak aktual.
