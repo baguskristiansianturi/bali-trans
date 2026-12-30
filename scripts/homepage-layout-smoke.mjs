@@ -38,6 +38,8 @@ try {
         desktopUtilitiesVisible: getComputedStyle(document.querySelector('.bt-desktop-utilities')).display !== 'none',
         mobileToggleVisible: getComputedStyle(document.querySelector('#mobileMenuButton')).display !== 'none',
         desktopUtilityCount: document.querySelectorAll('.bt-desktop-utilities .bt-desktop-link').length,
+        desktopIconColor: getComputedStyle(document.querySelector('.bt-desktop-utilities .bt-desktop-link svg')).color,
+        desktopLinkTextColor: getComputedStyle(document.querySelector('.bt-desktop-utilities .bt-desktop-link span')).color,
         heroImages: hero.querySelectorAll('img').length,
         heroBackgroundImages: hero.querySelectorAll('img.bt-hero-bg').length,
         familyOverlays: hero.querySelectorAll('.bt-hero-family').length,
@@ -52,6 +54,10 @@ try {
     assert.equal(layout.desktopUtilitiesVisible, viewport.label === 'desktop', viewport.label + ': desktop utility navigation visibility must match the viewport');
     assert.equal(layout.mobileToggleVisible, viewport.label === 'mobile', viewport.label + ': hamburger visibility must remain mobile-only');
     assert.equal(layout.desktopUtilityCount, 5, viewport.label + ': desktop utility navigation must retain five actions');
+    if (viewport.label === 'desktop') {
+      assert.equal(layout.desktopIconColor, 'rgb(167, 178, 189)', 'desktop: utility icons must use a soft muted grey');
+      assert.equal(layout.desktopLinkTextColor, 'rgb(51, 65, 85)', 'desktop: utility link text color must remain unchanged');
+    }
     if (viewport.label === 'mobile') {
       const mobileToggle = page.locator('#mobileMenuButton');
       await mobileToggle.click();
