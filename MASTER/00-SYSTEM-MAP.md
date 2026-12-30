@@ -217,7 +217,7 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 
 ## 9. Proporsi navbar global — keputusan 31 Desember 2026
 
-- Tinggi bidang navbar: 64px desktop dan 54px mobile; perubahan hanya pada tinggi bidang/background dan baris header.
+- Tinggi bidang navbar: 60px desktop dan 54px mobile; perubahan hanya pada tinggi bidang/background dan baris header.
 - Ukuran logo, ikon, serta ukuran teks/kontrol di dalam navbar dipertahankan.
 - Pemilih bahasa pada desktop tampil tanpa border dan tanpa latar tombol; teks Inter 12px dengan bobot 500, mengikuti ukuran dan ketebalan menu utilitas.
 - Jarak ikon ke label tautan utilitas desktop (Recently viewed, Wishlist, Blog, Help, Log in) adalah 4px. Ikon dan label tetap terbaca sebagai satu kelompok tanpa saling menempel.
