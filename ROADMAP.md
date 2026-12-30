@@ -1,3 +1,11 @@
+## 30 Desember 2026 — penyelarasan lebar header dan footer global
+
+- [x] Menyatukan lebar maksimum container header dan footer pada 1180px sesuai acuan konten homepage.
+- [x] Menjaga lebar header/footer tetap konsisten pada halaman dengan konten lebih sempit, termasuk detail artikel blog.
+- [x] Menggunakan aturan container dasar yang sama; tidak menambah override CSS per halaman atau tambalan selector.
+- [x] Menambahkan browser regression check untuk memastikan batas kiri dan kanan container header/footer sejajar pada desktop.
+- [ ] Menunggu validasi penuh dan deployment GitHub Pages sebelum menandai rilis selesai.
+
 # Bali Trans — Roadmap
 
 ## 30 Desember 2026 — penataan rekomendasi artikel blog
