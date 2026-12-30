@@ -75,14 +75,16 @@ try {
     const structure = await page.evaluate(() => ({
       headers: document.querySelectorAll('.bt-site-header').length,
       footers: document.querySelectorAll('.bt-site-footer').length,
-      footerBlogHref: document.querySelector('.bt-site-footer a[href*="/blog/"]')?.getAttribute('href') || '',
+      footerBlogCount: document.querySelectorAll('.bt-site-footer a[href*="/blog/"]').length,
+      headerBlogHref: document.querySelector('.bt-site-header a[href*="/blog/"]')?.getAttribute('href') || '',
       footerLeft: document.querySelector('.bt-site-footer').getBoundingClientRect().left,
       footerRight: document.querySelector('.bt-site-footer').getBoundingClientRect().right,
       viewport: document.documentElement.clientWidth
     }));
     assert.equal(structure.headers, 1, item.label + ': exactly one shared header');
     assert.equal(structure.footers, 1, item.label + ': exactly one shared footer');
-    assert.ok(structure.footerBlogHref.includes('/blog/'), item.label + ': footer Blog link points to blog catalog');
+    assert.equal(structure.footerBlogCount, 0, item.label + ': footer must not contain a Blog link');
+    assert.ok(structure.headerBlogHref.includes('/blog/'), item.label + ': header Blog link remains available');
     assert.ok(structure.footerLeft >= -1 && structure.footerRight <= structure.viewport + 1, item.label + ': footer fits mobile viewport');
 
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -92,11 +94,11 @@ try {
     });
     assert.ok(desktopFooter.left >= -1 && desktopFooter.right <= desktopFooter.viewport + 1, item.label + ': footer fits desktop viewport');
 
-    await page.locator('.bt-site-footer a').filter({ hasText: 'Blog Bali Trans' }).click();
+    await page.locator('.bt-site-header a[href*="/blog/"]').first().click();
     await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/bali-trans/blog', { timeout: 10000 });
-    assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), '/bali-trans/blog', item.label + ': Blog link navigates to blog catalog, not SPA homepage');
+    assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), '/bali-trans/blog', item.label + ': header Blog link navigates to blog catalog, not SPA homepage');
 
-    console.log('PASS ' + item.label + ': shared header/footer, mobile/desktop fit, and Blog route.');
+    console.log('PASS ' + item.label + ': shared header/footer, mobile/desktop fit, and header Blog route.');
     await page.close();
   }
   console.log('PASS all ' + shellPages.length + ' HTML pages that load the shared shell.');
