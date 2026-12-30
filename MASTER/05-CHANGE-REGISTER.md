@@ -158,4 +158,5 @@ Untuk setiap pembaruan Master, catat:
 - Terbaru: container header dan footer memakai lebar maksimum 1180px dengan gutter desktop 26px, mengikuti acuan homepage. Lebar kerangka tetap sama pada halaman detail yang kontennya lebih sempit.
 - Implementasi: memperbaiki token lebar container dasar dan aturan utama footer yang sudah ada. Tidak menambahkan override halaman atau selector tambalan.
 - Pengujian: browser smoke test diperluas untuk membandingkan batas kiri/kanan container header dan footer pada desktop; hasil workflow menunggu.
-- Status deployment: menunggu validasi dan GitHub Pages deployment.
+- Pemeriksaan: shared shell/footer, homepage header/hero, blog article, dan blog catalog browser tests lulus; keselarasan header/footer diperiksa pada desktop. Validasi penuh terhenti pada timeout pengujian Admin CMS yang tidak terkait perubahan shell.
+- Status deployment: GitHub Pages deployment berhasil untuk commit `ef4124f82c609b2e37daa101ef77ca78ec12108d`.
