@@ -1467,3 +1467,19 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Source edit telah diterapkan ke branch `main`; pemeriksaan string memastikan tidak ada lagi referensi `bt-hero-family` dan hanya satu elemen `.bt-hero-bg` pada markup hero.
 - Source validation, browser responsive, GitHub Pages deployment, dan live URL verification menunggu hasil workflow setelah commit dokumentasi ini.
 - Jangan menyatakan perbaikan selesai/deployed sebelum workflow dan URL live diperiksa.
+
+
+## 30 Desember 2026 — perbaikan proporsi judul dan cover artikel Pantai Kuta
+
+### Temuan
+- Pada master LDP, `.bt-editorial-header` dibatasi 850 px, sedangkan `.bt-editorial-cover` mencapai 1040 px. Akibatnya blok judul/deck terlihat lebih sempit dan tidak sejajar dengan gambar cover pada desktop.
+- Artikel publik Pantai Kuta memakai CSS master yang sama; tidak diperlukan perubahan markup artikel.
+
+### Perubahan
+- `blog/template/assets/css/article-template.css`: lebar header editorial disamakan dengan cover pada maksimum 1040 px; H1 diperluas dari maksimum 830 px menjadi 980 px. Deck tetap maksimum 760 px untuk menjaga panjang baris.
+- Breakpoint mobile, ukuran H1/deck mobile, rasio cover desktop/mobile, urutan DOM, dan komponen artikel tidak diubah.
+- `blog/template/ACUAN-DESAIN.md` dan `blog/architecture/standar-editorial-seo-layout.md` diperbarui agar standar header-cover alignment tercatat.
+- Cache-busting stylesheet diperbarui pada master preview dan satu artikel publik terdaftar di sitemap, `blog/pantai-kuta-bali/`.
+
+### Status
+- Implementasi source dan dokumen telah diterapkan; browser regression, SEO validation, deployment, dan live visual verification masih menunggu hasil workflow.
