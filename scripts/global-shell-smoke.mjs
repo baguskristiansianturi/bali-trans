@@ -76,7 +76,7 @@ try {
       headers: document.querySelectorAll('.bt-site-header').length,
       footers: document.querySelectorAll('.bt-site-footer').length,
       footerBlogCount: document.querySelectorAll('.bt-site-footer a[href*="/blog/"]').length,
-      headerBlogHref: document.querySelector('.bt-site-header a[href*="/blog/"]')?.getAttribute('href') || '',
+      headerBlogHref: document.querySelector('.bt-site-header a[href*="/blog/"], .bt-site-header a[href*="page=blog"]')?.getAttribute('href') || '',
       footerLeft: document.querySelector('.bt-site-footer').getBoundingClientRect().left,
       footerRight: document.querySelector('.bt-site-footer').getBoundingClientRect().right,
       viewport: document.documentElement.clientWidth
