@@ -248,3 +248,10 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Tombol ikon SVG abu-abu membuka input horizontal; garis bawah halus menjadi satu-satunya garis pembatas input.
 - Ketika terbuka, item navigasi terdorong ke kanan dalam lebar shell yang tersedia; pencarian ditutup dengan Escape dan submit memakai rute pencarian tur yang sudah ada.
 - Perubahan dilakukan pada shared shell agar berlaku konsisten di halaman publik yang memakai header bersama.
+
+
+## 2026-12-31 — Search navbar desktop: warna, jarak, dan state adaptif
+
+- Ikon search memakai warna teks tautan sekunder dan jarak lokal yang lebih rapat ke Thing to Do.
+- Search hanya ditampilkan pada desktop. Auto-open mengikuti posisi hero ketika pengguna scroll melewati hero; kembali tertutup ketika hero terlihat lagi.
+- Hover pada ikon membuka search sementara; klik dapat membuka/menutup secara manual; Escape menutup. Dismiss manual saat scroll dihormati sampai hero kembali terlihat.
