@@ -231,3 +231,10 @@ Untuk setiap pembaruan Master, catat:
 - Menambahkan jarak 15px dari batas bawah hero ke kartu kategori, berlaku pada desktop dan mobile.
 - Browser smoke test diperluas untuk memverifikasi jarak tersebut pada empat viewport.
 - Commit kode dan hasil validasi/deployment dicatat setelah workflow selesai.
+
+
+### 2026-12-31 — Copy judul hero homepage
+
+- Mengubah H1 menjadi “Jelajahi Bali Bersama Ahlinya”.
+- Mempertahankan Manrope, susunan dua baris, dan seluruh posisi/spacing/layout hero.
+- Status verifikasi: menunggu deployment dan browser regression workflow terbaru.
