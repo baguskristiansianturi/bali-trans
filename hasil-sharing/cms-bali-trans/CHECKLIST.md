@@ -1026,3 +1026,9 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Ubah warna ikon SVG utilitas desktop menjadi abu lembut tanpa mengubah warna teks, ukuran, ketebalan garis, jarak, susunan, atau interaksi.
 - [x] Batasi perubahan pada ikon utilitas desktop; menu hamburger dan seluruh tampilan mobile tetap tidak diubah.
 - [x] Tambahkan browser assertion untuk warna ikon dan kestabilan warna teks; hasil workflow dicatat setelah selesai.
+
+
+## Perbaikan daftar isi artikel
+- [x] Pulihkan gaya master daftar isi desktop/mobile tanpa mengubah struktur atau perilaku JavaScript.
+- [x] Tambahkan pemeriksaan browser untuk aksen, latar transparan, dan item aktif daftar isi.
+- [ ] Konfirmasi workflow validasi dan deployment setelah perbaikan.
