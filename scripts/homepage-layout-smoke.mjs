@@ -60,6 +60,7 @@ try {
         viewportWidth: document.documentElement.clientWidth,
         benefitColumns: getComputedStyle(document.querySelector('.bt-home .bt-benefit-band')).gridTemplateColumns.split(' ').length,
         reviewSectionCount: document.querySelectorAll('#bt-reviews, .bt-review-section, .bt-review-grid, [data-review-carousel]').length,
+        activityCards: [...document.querySelectorAll('#bt-activities .bt-activity-card')].map(card => ({name:card.querySelector('.bt-activity-info strong')?.textContent.trim(),price:card.querySelector('.bt-activity-info small')?.textContent.trim(),alt:card.querySelector('img')?.alt,src:card.querySelector('img')?.getAttribute('src')})),
         descriptionBottom: hero.querySelector('.bt-hero-content>p').getBoundingClientRect().bottom,
         searchTop: hero.querySelector('#btSearchForm').getBoundingClientRect().top,
         searchBottom: hero.querySelector('#btSearchForm').getBoundingClientRect().bottom,
@@ -84,6 +85,8 @@ try {
     assert.equal(layout.mobileToggleVisible, viewport.width <= 760, viewport.label + ': hamburger visibility must remain mobile-only');
     assert.equal(layout.desktopUtilityCount, 5, viewport.label + ': desktop utility navigation must retain five actions');
     assert.equal(layout.reviewSectionCount, 0, viewport.label + ': homepage review section and carousel must be fully removed');
+    assert.deepEqual(layout.activityCards.map(x=>x.name), ['Mt Batur Jeep Sunrise','Bali Swing','Bali Zoo','White Water Rafting','Trekking','Bali Safari and Marine Park','Bali Spa Massage','Scuba Diving','Adventure Parasailing','Watching Dolphin','ATV Ride','Bali Zoo – Animal Encounter'], viewport.label + ': activity cards must retain the approved 12-item order');
+    assert.ok(layout.activityCards.every(x=>x.price?.startsWith('Perkiraan Rp ') && x.alt===x.name && x.src?.startsWith('https://')), viewport.label + ': all activity cards must show temporary estimated prices and relevant loaded image references');
     assert.equal(layout.benefitColumns, viewport.width > 900 ? 4 : 2, viewport.label + ': why-choose-us benefits must use four desktop columns and two smaller-screen columns');
     assert.equal(layout.pageScrollWidth, layout.viewportWidth, viewport.label + ': homepage must not overflow horizontally');
     if (viewport.label === 'desktop') {
