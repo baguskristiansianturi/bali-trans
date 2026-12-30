@@ -1,5 +1,16 @@
 # 05 — Daftar Perubahan Master
 
+## 2026-12-31 — Proporsi navbar global
+
+- Komponen terdampak: `assets/css/global-shell.css` dan `scripts/global-shell-smoke.mjs`.
+- Dokumen Master terkait: `MASTER/00-SYSTEM-MAP.md`, `MASTER/05-CHANGE-REGISTER.md`, dan `ROADMAP.md`.
+- Sebelumnya: bidang navbar 68px desktop dan 58px mobile; pemilih bahasa desktop berbingkai dan lebih tebal; jarak ikon-label utilitas 6px.
+- Terbaru: bidang navbar 64px desktop dan 54px mobile. Ukuran logo/ikon/teks di dalam navbar tidak diubah. Pemilih bahasa tanpa border/latar, Inter 12px bobot 500. Gap ikon-label utilitas 4px.
+- Pemeriksaan yang ditambahkan: browser regression menguji tinggi navbar mobile/desktop, ukuran logo desktop, border/latar/typografi pemilih bahasa, dan jarak ikon-label.
+- Status deployment dan hasil CI: menunggu workflow setelah commit.
+
+# 05 — Daftar Perubahan Master
+
 Daftar ini mencatat perubahan pada Cetak Biru Master dan menghubungkannya dengan commit penerapan jika perubahan kode juga dilakukan.
 
 Daftar ini bukan tempat menyimpan pekerjaan tertunda dan tidak boleh berisi kode percobaan atau tugas penerapan yang belum disetujui.
