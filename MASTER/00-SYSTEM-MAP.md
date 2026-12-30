@@ -193,3 +193,8 @@ Matriks keputusan seluruh 70 berkas HTML dan route SPA/query disimpan di MASTER/
 - Hashtag menggunakan Inter upright, bobot 650, ukuran 10.5px, tracking 0.075em, warna biru-abu terang dengan aksen biru lembut pada tanda `#`; hover tetap halus. Hindari italic dan gaya tombol.
 - Jarak vertikal dari batas bawah hero ke navigasi kartu kategori: 15px pada desktop dan mobile.
 - Smoke test mengukur jarak tersebut pada viewport 320, 390, 768, dan 1280px.
+
+
+## Homepage hero copy — 31 Desember 2026
+
+Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan Manrope khusus pada H1; font utama area lain tetap Inter. Perubahan ini hanya copy judul, tidak mengubah geometri/layout hero.
