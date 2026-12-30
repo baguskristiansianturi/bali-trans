@@ -4,7 +4,8 @@
 - [x] Menggunakan foto yang relevan untuk masing-masing aktivitas dan teks alternatif yang mengikuti nama kartu.
 - [x] Menandai seluruh harga sebagai perkiraan sementara dalam rupiah per orang.
 - [x] Memperluas browser regression agar memeriksa jumlah, urutan, label harga, alt text, dan URL gambar pada viewport 320, 390, 768, dan 1280px.
-- [ ] Menunggu hasil CI dan deployment GitHub Pages.
+- [x] Deployment GitHub Pages berhasil pada commit `c602679b29c4838e71d1d951590d2527c6ace4d2`.
+- [ ] Validasi penuh gagal sebelum homepage smoke dijalankan: regression shared-shell pada `about-us.html` gagal di assertion lebar search navbar (40% shell). Pemeriksaan sintaks dan SEO Monitor berhasil; validasi urutan/gambar 12 kartu belum terkonfirmasi melalui browser.
 
 ## 31 Desember 2026 — jarak vertikal seluruh section homepage
 
