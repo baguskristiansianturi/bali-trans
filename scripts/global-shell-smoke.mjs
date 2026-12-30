@@ -182,12 +182,28 @@ try {
       footerPaddingTop: getComputedStyle(footer).paddingTop
     };
   });
-  assert.equal(homeSpacing.gap, 30, 'homepage must retain exactly 40px between the four benefit cards and footer border');
-  assert.equal(homeSpacing.sectionPaddingBottom, '40px', 'the final homepage section owns the 30px spacing');
+  assert.equal(homeSpacing.gap, 70, 'desktop homepage must retain exactly 70px between benefit cards and footer border');
+  assert.equal(homeSpacing.sectionPaddingBottom, '70px', 'the desktop final homepage section owns the 70px spacing');
   assert.equal(homeSpacing.footerMarginTop, '0px', 'footer must not use outer margin for homepage spacing');
   assert.equal(homeSpacing.footerPaddingTop, '0px', 'footer must not add internal top spacing');
-  console.log('PASS homepage final-section spacing: 40px from the four benefit cards to the footer border.');
+  console.log('PASS homepage final-section spacing: 70px from the four benefit cards to the footer border.');
   await homeSpacingPage.close();
+
+  const homeMobileSpacingPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await homeMobileSpacingPage.goto('http://127.0.0.1:4174' + prefix + '/', { waitUntil: 'domcontentloaded' });
+  await homeMobileSpacingPage.waitForSelector('.bt-site-footer');
+  const homeMobileSpacing = await homeMobileSpacingPage.evaluate(() => {
+    const benefits = document.querySelector('.bt-why-section .bt-benefit-band');
+    const footer = document.querySelector('.bt-site-footer');
+    return {
+      gap: footer.getBoundingClientRect().top - benefits.getBoundingClientRect().bottom,
+      sectionPaddingBottom: getComputedStyle(document.querySelector('.bt-why-section')).paddingBottom
+    };
+  });
+  assert.equal(homeMobileSpacing.gap, 50, 'mobile homepage must retain exactly 50px between benefit cards and footer border');
+  assert.equal(homeMobileSpacing.sectionPaddingBottom, '50px', 'mobile final homepage section owns the 50px spacing');
+  console.log('PASS mobile homepage final-section spacing: 50px from benefit cards to footer border.');
+  await homeMobileSpacingPage.close();
 
   const vehicleDetail = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await vehicleDetail.goto('http://127.0.0.1:4174' + prefix + '/detail-mobil-bali.html?vehicle=xpander', { waitUntil: 'domcontentloaded' });
