@@ -314,3 +314,9 @@ Untuk setiap pembaruan Master, catat:
 - Menambahkan perlindungan agar search yang sengaja ditutup saat scroll tidak langsung terbuka kembali sampai hero masuk lagi.
 - Memperluas browser regression untuk seluruh perilaku di atas.
 - Hasil deployment dan validasi akhir akan dicatat setelah workflow selesai.
+
+### 2026-12-31 — Penyesuaian lebar dan jarak search navbar
+- Mengubah lebar search inline terbuka menjadi sekitar 40% dari ruang secondary navigation.
+- Menetapkan jarak 50px antara ujung searchbar dan Thing to Do ketika terbuka, serta sekitar 20px antara ikon search dan Thing to Do ketika tertutup.
+- Menyamakan aturan pada seluruh breakpoint desktop dan menambahkan pengukuran browser regression untuk proporsi lebar serta jarak kedua state.
+- Status validasi/deployment: menunggu workflow commit terbaru.
