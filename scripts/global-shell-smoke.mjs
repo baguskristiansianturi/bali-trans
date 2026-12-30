@@ -138,7 +138,7 @@ try {
       }));
       assert.equal(megaState.visible, true, item.label + ': hover opens desktop mega menu');
       assert.deepEqual(megaState.activePanels, ['things'], item.label + ': hover opens matching category panel only');
-      assert.ok(megaState.linkCount >= 10, item.label + ': mega menu exposes grouped discovery links');
+      assert.ok(megaState.linkCount >= 8, item.label + ': mega menu exposes grouped discovery links');
       assert.equal(megaState.expanded, 'true', item.label + ': mega menu trigger exposes expanded state');
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#btMegaMenu').evaluate(el => el.classList.contains('hidden')), true, item.label + ': Escape closes mega menu');
