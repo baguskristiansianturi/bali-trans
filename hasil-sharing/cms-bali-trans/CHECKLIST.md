@@ -952,7 +952,9 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Header editorial desktop disamakan lebar maksimumnya dengan cover (1040 px) agar tepi kiri/kanan judul dan gambar sejajar.
 - [x] Batas H1 diperluas menjadi 980 px; deck tetap 760 px agar baris deskripsi tidak terlalu panjang.
 - [x] Breakpoint dan ukuran mobile dipertahankan; perubahan mengikuti master LDP dan diterapkan pada artikel publik Pantai Kuta serta preview master melalui cache-busting stylesheet.
-- [ ] Jalankan browser regression desktop/mobile, validasi SEO, deploy GitHub Pages, dan verifikasi URL live.
+- [x] Browser regression artikel desktop 1280 px dan mobile 390 px PASS: breadcrumb, header, cover, dan area isi memiliki batas kiri sama; ukuran/struktur responsif terjaga.
+- [x] SEO Monitor run `52753427730` SUCCESS; GitHub Pages deployment run `52753427652` SUCCESS pada commit `6eac5c7572fe0e9060f8b49bbc585040678aa212`.
+- [ ] Source validation keseluruhan masih FAIL pada test Admin CMS yang tidak terkait artikel (`scripts/admin-api-workspace-smoke.mjs:213`, timeout menunggu `#fleetCategorySelect`); seluruh langkah sebelum itu termasuk browser regression artikel PASS. Verifikasi visual langsung URL live belum dapat dilakukan dari browser eksternal pada sesi ini.
 
 
 ## 30 Desember 2026 — penyelarasan breadcrumb artikel
