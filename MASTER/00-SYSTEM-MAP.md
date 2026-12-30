@@ -205,3 +205,11 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - H1 publik: “Jelajahi Pulau Dewata Bersama Ahlinya”.
 - Deskripsi: “Temukan inspirasi, panduan, dan atur perjalanan liburan Anda dengan mudah.”
 - Perubahan hanya pada copy hero dan cache key file homepage; struktur/layout hero tetap dipertahankan.
+
+
+## Homepage hero — hashtag dan search bar (31 Desember 2026)
+- Label topik: `#MuslimTourBali`, `#FamilyTrip`, `#TourPackages`, `#Itinerary` (mixed case, bukan uppercase penuh).
+- Tipografi: Inter 500, 12px desktop / 11px mobile; teks terang lembut dan tanda `#` aksen sea-blue.
+- Hover/focus link hanya mengganti warna; tanpa underline, border, background, atau pill.
+- Search bar menggunakan radius 10px di desktop dan mobile.
+- Pertahankan jarak deskripsi→search 40px, search→hashtag 15px, dan hero→kartu kategori 15px.
