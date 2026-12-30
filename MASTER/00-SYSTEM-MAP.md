@@ -280,3 +280,11 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Harga saat ini adalah estimasi sementara, ditampilkan sebagai perkiraan rupiah per orang; bukan harga jual final atau data inventori.
 - Foto setiap kartu menggunakan URL gambar yang relevan dan alt text sesuai nama kartu. Perubahan daftar tidak mengubah layout section atau grid responsif.
 - Regression: `scripts/homepage-layout-smoke.mjs` memeriksa urutan 12 kartu, harga, alt text, dan URL gambar di empat viewport.
+
+## Homepage — Paket Tour Populer Kami (31 Desember 2026)
+
+- Sumber data dan renderer: `assets/js/views/home.js`.
+- Daftar publik terdiri dari 12 kartu dalam urutan yang disetujui: Nusa Penida, Bedugul, Lempuyang, Uluwatu, Ubud, Kintamani, Lovina, East Bali, Besakih, Nusa Lembongan, Penglipuran, dan Jatiluwih Tour.
+- Setiap kartu memakai gambar destinasi dan alt text yang sesuai. Harga tidak ditampilkan sebagai angka sampai tarif resmi dikonfirmasi; label sementara berbunyi “Cek detail paket”.
+- Kartu mempertahankan grid responsif, wishlist, dan tautan ke katalog `full-day-tour-bali.html`.
+- Perubahan `home.js` wajib diikuti pembaruan cache key pada `index.html` dan pemeriksaan urutan kartu melalui `scripts/homepage-layout-smoke.mjs`.
