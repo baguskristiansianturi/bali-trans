@@ -71,7 +71,7 @@ Urutan umum:
 3. Label kategori yang dapat menuju kategori terkait.
 4. H1 unik dan deskriptif.
 5. Deskripsi singkat/deck.
-6. Informasi penulis, tanggal, dan estimasi baca bila relevan.
+6. Metadata tanggal publikasi dan penulis setelah deck, sebelum gambar utama; ikon kecil dan tanpa garis pemisah header-cover.
 7. Gambar utama dengan alt text yang deskriptif.
 8. Isi artikel dengan H2/H3 terstruktur.
 9. Daftar isi bila artikel cukup panjang.
