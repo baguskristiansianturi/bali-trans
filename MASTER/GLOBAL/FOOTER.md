@@ -68,3 +68,10 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - Pada mobile, container footer mengikuti gutter 12px yang seirama dengan header mobile. Grid internal footer tetap responsif dan tidak dipaksa mengikuti lebar konten artikel.
 - Perubahan dilakukan pada aturan dasar container bersama dan ukuran container footer yang sudah ada, bukan dengan menambahkan selector koreksi atau override halaman.
 - Browser smoke test memeriksa kesamaan batas kiri/kanan container header dan footer pada seluruh halaman yang memuat kerangka bersama.
+ 
+
+## Jarak sebelum footer — 30 Desember 2026
+
+- Footer bersama memiliki jarak vertikal tambahan 30px dari konten sebelumnya melalui properti `margin-block-start` pada aturan dasar `.bt-site-footer`.
+- Jarak ini merupakan bagian dari aturan global footer, bukan margin khusus per halaman atau spacer kosong.
+- Setelah perubahan CSS, cache key stylesheet perlu diperbarui pada halaman yang memuat kerangka global dan tampilan publik wajib diperiksa; status deployment saja tidak dianggap verifikasi visual.
