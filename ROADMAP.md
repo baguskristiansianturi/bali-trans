@@ -1,3 +1,12 @@
+# 31 Desember 2026 — perbaikan navbar kedua desktop dan perilaku homepage
+
+- [x] Deteksi hero untuk auto-open search dilakukan secara dinamis, termasuk setelah SPA memasukkan konten homepage; homepage tidak lagi kehilangan pemicu scroll karena hero belum ada saat shared shell diinisialisasi.
+- [x] Search saat scroll tetap memakai satu form yang sama di baris navigasi kedua, tepat di sebelah Thing to Do; tidak membuat search bar baru pada baris navbar utama.
+- [x] Saat hero kembali terlihat, pencarian otomatis menutup; hover, klik, Escape, dan dismiss manual tetap memakai kontrol yang sama.
+- [x] Navbar kedua disembunyikan sepenuhnya pada viewport mobile; tinggi header mobile menjadi satu baris 55px.
+- [x] Menambahkan regression browser untuk memastikan navbar kedua tidak tampil di mobile, search homepage terbuka saat hero terlewati di desktop, form tetap berada di baris kedua, dan search menutup saat kembali ke hero.
+- [ ] Menjalankan browser regression/CI, memverifikasi GitHub Pages deployment, lalu memeriksa hasil live desktop dan mobile.
+
 # 31 Desember 2026 — pencarian inline pada navbar kategori
 
 - [x] Menambahkan ikon search SVG abu-abu di sisi kiri tautan Thing to Do pada baris navigasi kedua.
