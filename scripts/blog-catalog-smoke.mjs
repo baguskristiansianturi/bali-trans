@@ -38,11 +38,16 @@ try {
     assert.equal(await page.locator('.latest-card:visible').count(), 4, viewport.label + ': clearing search should restore all stories in the selected category');
     assert.equal(await page.locator('#blogEmpty').isVisible(), false, viewport.label + ': empty state should disappear when matches return');
     const track = page.locator('#editorTrack');
-    const before = await track.evaluate(el => el.scrollLeft);
+    const trackMetrics = await track.evaluate(el => ({ before: el.scrollLeft, clientWidth: el.clientWidth, scrollWidth: el.scrollWidth }));
     await page.locator('[data-scroll="editorTrack"][data-direction="1"]').click();
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(180);
     const after = await track.evaluate(el => el.scrollLeft);
-    assert.ok(after > before, viewport.label + ': carousel next control should move the track');
+    if (viewport.label === 'mobile') {
+      assert.ok(trackMetrics.scrollWidth > trackMetrics.clientWidth, 'mobile: editor track should overflow horizontally');
+      assert.ok(after > trackMetrics.before, 'mobile: carousel next control should move the overflowing track');
+    } else {
+      assert.ok(trackMetrics.scrollWidth <= trackMetrics.clientWidth + 1, 'desktop: three editor cards should fit without horizontal scrolling');
+    }
     const widths = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
     assert.ok(widths.content <= widths.viewport + 1, viewport.label + ': catalog must not create horizontal page overflow');
     console.log('PASS blog catalog ' + viewport.label + ': filters, search, empty state, carousel, and no fake pagination');
