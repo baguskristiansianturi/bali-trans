@@ -90,3 +90,12 @@ After editing another page, verify:
 The current homepage header has a dedicated homepage variant inside `global-shell.js`, while standalone pages may currently receive a different generic header variant. The current homepage hero/filter are embedded in `home.js`. Treat the homepage versions as canonical. Any future work to make these components directly reusable across standalone pages must preserve their exact rendered appearance and must not change the homepage as part of that extraction.
 
 This document locks the design contract; it does not authorize a visual redesign or a speculative refactor of the approved homepage.
+
+
+## Homepage hero — detail hashtag dan search bar (31 Desember 2026)
+- Topik berupa text link mixed case: `#MuslimTourBali`, `#FamilyTrip`, `#TourPackages`, `#Itinerary`.
+- Gunakan Inter dengan bobot normal-medium (500), tanpa uppercase transform atau tracking lebar.
+- Tanda `#` memakai aksen sea-blue; teks memakai warna terang lembut yang terbaca pada overlay hero.
+- Hover/focus menggunakan perubahan warna tanpa underline atau gaya tombol.
+- Radius luar search bar: 10px pada desktop dan mobile.
+- Jarak yang dipertahankan: deskripsi ke search 40px; search ke hashtag 15px; hero ke kartu kategori 15px.
