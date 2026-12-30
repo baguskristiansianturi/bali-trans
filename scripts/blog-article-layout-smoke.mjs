@@ -35,7 +35,7 @@ try {
       const byline = header.querySelector('.bt-editorial-byline');
       const cover = document.querySelector('.bt-editorial-cover');
       const editorialLayout = document.querySelector('.bt-editorial-layout');
-      const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, width: r.width, right: r.right }; };
+      const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; };
       return {
         breadcrumb: rect(breadcrumb),
         header: rect(header),
