@@ -1507,3 +1507,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 ### Penyelarasan lanjutan ke area isi
 - Karena area grid isi sebelumnya lebih sempit dan terpusat, titik awal daftar isi/badan artikel masih sedikit lebih ke kanan dibanding header dan cover. Lebar maksimum layout isi kini 1040 px dengan `justify-content:start`, sehingga breadcrumb, judul, cover, dan konten bawah memiliki garis kiri yang sama.
 - Regression test browser diperluas untuk mengukur batas kiri area isi terhadap header pada desktop dan mobile. Breakpoint serta susunan mobile tetap dipertahankan.
+
+
+### Hasil validasi breadcrumb dan area isi — 30 Desember 2026
+- Browser regression `52753427636`: `scripts/blog-article-layout-smoke.mjs` PASS pada desktop 1280×900 dan mobile 390×844. Desktop mengukur breadcrumb/header/cover/layout semuanya mulai di x=120 dengan lebar 1040 px; H1 980 px dan deck 760 px. Mobile seluruh elemen mulai di x=16 dengan lebar 358 px. Judul computed `text-align:start` (rata kiri) dan rasio cover 16:8.2.
+- SEO Monitor run `52753427730` SUCCESS.
+- GitHub Pages deployment run `52753427652` SUCCESS pada commit `6eac5c7572fe0e9060f8b49bbc585040678aa212`.
+- Source validation workflow secara keseluruhan masih FAIL pada test Admin CMS (`scripts/admin-api-workspace-smoke.mjs:213`, timeout 30 detik menunggu `#fleetCategorySelect`). Kegagalan ini terjadi setelah tes artikel lulus dan tidak terkait perubahan Blog. Langkah validasi sesudahnya dilewati oleh workflow.
+- URL artikel yang dideploy: `https://baguskristiansianturi.github.io/bali-trans/blog/pantai-kuta-bali/`. Akses browser eksternal ke URL tersebut tidak tersedia pada sesi ini; tidak mengklaim pemeriksaan visual live selesai. Hasil browser smoke di atas mengukur source yang sama dengan commit deployment.
