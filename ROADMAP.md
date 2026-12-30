@@ -1,6 +1,6 @@
 # 31 Desember 2026 — proporsi navbar global
 
-- [x] Mengurangi tinggi bidang/background navbar desktop dari 68px menjadi 64px dan mobile dari 58px menjadi 54px.
+- [x] Mengurangi tinggi bidang/background navbar desktop dari 68px menjadi 60px dan mobile dari 58px menjadi 54px.
 - [x] Mempertahankan ukuran logo, ikon, dan teks/kontrol lain di dalam navbar.
 - [x] Menghilangkan border dan latar tombol pada pemilih bahasa; bobot teks menjadi 500 dan ukuran 12px agar setara dengan menu utilitas.
 - [x] Mendekatkan jarak ikon ke label Recently viewed, Wishlist, Blog, Help, dan Log in menjadi 4px tanpa membuatnya berhimpitan.
