@@ -198,3 +198,10 @@ Matriks keputusan seluruh 70 berkas HTML dan route SPA/query disimpan di MASTER/
 ## Homepage hero copy — 31 Desember 2026
 
 Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan Manrope khusus pada H1; font utama area lain tetap Inter. Perubahan ini hanya copy judul, tidak mengubah geometri/layout hero.
+
+
+### 2026-12-31 — Copy hero homepage terbaru
+
+- H1 publik: “Jelajahi Pulau Dewata Bersama Ahlinya”.
+- Deskripsi: “Temukan inspirasi, panduan, dan atur perjalanan liburan Anda dengan mudah.”
+- Perubahan hanya pada copy hero dan cache key file homepage; struktur/layout hero tetap dipertahankan.
