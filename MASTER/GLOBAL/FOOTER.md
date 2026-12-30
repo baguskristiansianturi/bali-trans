@@ -111,3 +111,7 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - Konten artikel/detail boleh memakai lebar baca yang lebih sempit. Lebar konten halaman tidak boleh diwariskan ke container header/footer.
 - Perubahan pada token master hanya boleh dilakukan sebagai keputusan desain global yang disengaja, dengan pemeriksaan regresi seluruh halaman shell; bukan sebagai efek samping penataan halaman.
 - Browser smoke test mengunci nilai token 1180px dan memastikan container header/footer masing-masing tetap 1180px serta sejajar pada viewport desktop 1280px.
+
+## Shared horizontal grid
+
+Footer inner width uses the same global shell tokens as the navbar and homepage content: 1180px maximum width, 26px desktop gutter, and 12px mobile gutter. Do not add footer-specific horizontal offsets or widths.
