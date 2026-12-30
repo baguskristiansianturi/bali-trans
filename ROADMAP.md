@@ -311,3 +311,12 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Mendokumentasikan bahwa selector CSS berulang adalah cascade berlapis dan header blog memiliki override statis eksplisit; tidak meratakan cascade atau mengubah header tanpa baseline/keputusan desain.
 - [ ] Menunggu browser regression katalog + artikel, SEO monitor, dan deployment Pages pada commit terbaru.
 - [ ] Lakukan audit lanjutan atas aset gambar katalog eksternal, status `noindex` katalog, serta pemakaian `article.css` di seluruh repository sebelum memutuskan perubahan.
+## 30 Desember 2026 — pembaruan master footer
+
+- [x] Susun ulang footer desktop menjadi identitas di kiri, Produk & Layanan, Layanan Pelanggan, dan Metode Pembayaran di sisi paling kanan dengan ruang fleksibel yang proporsional.
+- [x] Ubah latar footer menjadi putih dan sesuaikan warna teks, judul, link, kartu pembayaran, serta garis pembatas.
+- [x] Tampilkan 12 kartu metode pembayaran dalam grid ringkas.
+- [x] Pindahkan kredit ke kiri dan pertahankan empat ikon sosial yang ada di kanan pada baris bawah.
+- [x] Pertahankan satu sumber markup master di `assets/js/global-shell.js`.
+- [x] Tambahkan browser regression untuk urutan kolom desktop, warna latar, jumlah kartu, ikon sosial, dan overflow pada 320–1440px.
+- [ ] Tunggu hasil validasi browser seluruh halaman, inspeksi visual live desktop/mobile, dan deployment Pages.
