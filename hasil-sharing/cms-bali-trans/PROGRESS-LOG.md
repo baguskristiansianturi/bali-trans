@@ -1526,3 +1526,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 
 ### Koreksi browser test metadata — 30 Desember 2026
 - Pemeriksaan pertama berhasil memuat artikel, tetapi assertion jarak vertikal memakai helper pengukuran yang hanya mengembalikan koordinat horizontal. Helper diperluas agar menyertakan `top` dan `bottom`; CSS/layout tidak berubah pada koreksi test ini.
+
+- Regression test now measures vertical coordinates (`top`/`bottom`) as well as horizontal bounds so deck-to-metadata and metadata-to-cover spacing assertions can run accurately.
