@@ -91,7 +91,6 @@
           '<span class="bt-footer-brand-copy"><strong>Bali Trans</strong><small>Your Trusted Travel Partner in Bali</small></span>' +
         '</a>' +
         '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan destinasi, aktivitas, paket wisata, dan layanan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda. <a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya <svg class="bt-footer-about-arrow" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>' +
-        '<a class="bt-footer-blog-link" href="' + routes.guides + '">Blog Bali Trans</a>' +
       '</section>' +
       '<nav class="bt-footer-links bt-footer-products" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
         '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
