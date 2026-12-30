@@ -358,3 +358,12 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menambahkan jarak vertikal 30px di atas footer bersama melalui aturan dasar `.bt-site-footer`, berlaku konsisten lintas halaman.
 - [x] Memperbarui cache key stylesheet kerangka global pada homepage dan halaman utama yang memakai kerangka bersama agar perubahan CSS dimuat ulang.
 - [ ] Menunggu browser regression, validasi repository, dan deployment GitHub Pages.
+
+
+## 30 Desember 2026 — penyamaan background ruang atas footer
+
+- Menghapus margin luar 30px dari `.bt-site-footer` karena ruang tersebut memperlihatkan background elemen induk.
+- Memindahkan jarak 30px ke `padding-block-start` footer sehingga seluruh ruang tambahan memakai permukaan putih footer yang sama; tinggi posisi konten footer dipertahankan.
+- Memperbarui cache key CSS pada homepage, About, katalog Blog, dan halaman Sewa Mobil.
+- Menambahkan regression assertion untuk memastikan margin atas 0px dan padding atas 30px.
+- Menunggu hasil validasi dan deployment GitHub Pages.
