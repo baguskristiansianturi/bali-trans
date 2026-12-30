@@ -961,3 +961,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Panduan desain dan standar editorial diperbarui; cache-busting stylesheet diperbarui pada preview master dan artikel publik Pantai Kuta.
 - [x] Regression test browser diperluas untuk mengukur posisi dan lebar breadcrumb terhadap header pada desktop dan mobile.
 - [ ] Tunggu hasil browser regression, SEO/source validation, dan deployment GitHub Pages sebelum menyatakan verifikasi selesai.
+
+- [x] Koreksi assertion browser test: perataan kiri menerima nilai computed `left` maupun `start`; jalankan ulang validasi dan deployment.
