@@ -1444,3 +1444,26 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - URL publik: `https://baguskristiansianturi.github.io/bali-trans/`. Akses browser langsung untuk memeriksa visual halaman Blog dan Pustaka Blok tidak tersedia pada sesi ini; jangan mengklaim pengukuran visual final telah dilakukan.
 
 - Update hasil workflow `52740395640`: shared shell/footer route regression **PASS**. Workflow keseluruhan masih berjalan pada langkah pengujian Admin CMS; belum ada hasil akhir keseluruhan.
+
+
+## 30 Desember 2026 — perbaikan homepage: header, hero, dan alignment desktop
+
+### Temuan
+- Header homepage sebelumnya dipaksa `position:absolute` pada aturan `.bt-home-view .bt-home-site-header` dan aturan mobile terkait. Karena header dimasukkan sebelum `#appContainer`, posisi absolut membuatnya keluar dari alur normal dan menimpa bagian atas hero.
+- Hero memuat dua gambar terpisah: background Bali dan gambar keluarga sebagai overlay di sisi kanan.
+- Konten hero memakai `.bt-wrap` dengan lebar maksimum dan margin otomatis, sehingga blok copy tampak berada di tengah halaman pada desktop.
+
+### Perubahan
+- `assets/css/global-shell.css`: header homepage menggunakan `position:relative` dan reset `top/left/right`, termasuk override mobile, sehingga tinggi header mengambil ruang layout sendiri sebelum hero.
+- `assets/js/views/home.js`: menghapus gambar overlay kedua beserta aturan styling desktop/mobile-nya; hero sekarang hanya memiliki satu gambar latar.
+- `assets/js/views/home.js`: area copy hero menjadi full-width dengan gutter kiri responsif (`clamp(24px,5vw,72px)`), tetap rata kiri; lebar form pencarian tetap dibatasi oleh aturan komponen pencarian.
+
+### Commit implementasi
+- `d5e5fbb129e824e913006c56fbeb3bffdb8d6d21` — header homepage kembali ke alur layout normal.
+- `57e5dca6ad1eec5a47f5e21588a4d60f2563c9ee` — satu gambar hero dan alignment copy desktop.
+- `5d926f390d7572e60b775db96c7cc8fd282e0bda` — hapus aturan overlay gambar hero mobile yang tersisa.
+
+### Status verifikasi
+- Source edit telah diterapkan ke branch `main`; pemeriksaan string memastikan tidak ada lagi referensi `bt-hero-family` dan hanya satu elemen `.bt-hero-bg` pada markup hero.
+- Source validation, browser responsive, GitHub Pages deployment, dan live URL verification menunggu hasil workflow setelah commit dokumentasi ini.
+- Jangan menyatakan perbaikan selesai/deployed sebelum workflow dan URL live diperiksa.
