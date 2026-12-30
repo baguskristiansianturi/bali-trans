@@ -246,6 +246,7 @@
     const getDiscoveryHero = () => document.querySelector('.bt-home .bt-hero, .bt-hero');
     let searchOpenedByScroll = false;
     let searchDismissedAtScroll = false;
+    let searchOpenedByClick = false;
     let searchHoverTimer = null;
     function setDiscoverySearch(open, focusInput = false) {
       if (!megaNavigation || !discoverySearchToggle) return;
@@ -262,6 +263,7 @@
       discoverySearchToggle.setAttribute('aria-label', open ? 'Close navigation search' : 'Open navigation search');
       discoverySearchInput?.setAttribute('tabindex', open ? '0' : '-1');
       if (focusInput && open) window.setTimeout(() => discoverySearchInput?.focus(), 40);
+      if (!open) searchOpenedByClick = false;
       if (!open && discoverySearchInput) discoverySearchInput.value = '';
     }
     function updateScrollSearch() {
@@ -283,8 +285,21 @@
     }
     discoverySearchToggle?.addEventListener('click', event => {
       event.stopPropagation();
-      const opening = !megaNavigation?.classList.contains('bt-discovery-search-open');
-      if (!opening && searchOpenedByScroll) searchDismissedAtScroll = true;
+      const isOpen = !!megaNavigation?.classList.contains('bt-discovery-search-open');
+      let opening = !isOpen;
+      if (isOpen && searchOpenedByScroll) {
+        opening = false;
+        searchDismissedAtScroll = true;
+        searchOpenedByClick = false;
+      } else if (isOpen && searchOpenedByClick) {
+        opening = false;
+        searchOpenedByClick = false;
+      } else {
+        // Pointer entry may already have opened the field; a click should focus it,
+        // not immediately undo the hover-open state.
+        opening = true;
+        searchOpenedByClick = true;
+      }
       searchOpenedByScroll = false;
       setDiscoverySearch(opening, opening);
     });
