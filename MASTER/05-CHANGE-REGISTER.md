@@ -320,3 +320,8 @@ Untuk setiap pembaruan Master, catat:
 - Menetapkan jarak 50px antara ujung searchbar dan Thing to Do ketika terbuka, serta sekitar 20px antara ikon search dan Thing to Do ketika tertutup.
 - Menyamakan aturan pada seluruh breakpoint desktop dan menambahkan pengukuran browser regression untuk proporsi lebar serta jarak kedua state.
 - Status validasi/deployment: menunggu workflow commit terbaru.
+
+### 2026-12-31 — Homepage promo section spacing
+- Menetapkan 40px antara kartu kategori dan heading section “SPESIAL UNTUK ANDA — Promo & Penawaran” untuk semua viewport yang diuji.
+- Menambahkan assertion browser regression pada viewport 320/390/768/1280px.
+- Perubahan terbatas pada section promo homepage; validasi/deployment menunggu workflow.
