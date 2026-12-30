@@ -157,3 +157,5 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Updated `scripts/homepage-layout-smoke.mjs` so the automated layout expectation matches the new sticky-header requirement and explicitly tests desktop/mobile menu visibility plus the mobile menu open interaction.
 
 - Final CSS cascade check: removed the homepage-specific forced `display:grid` from the hamburger sizing rule so the existing desktop breakpoint reliably hides it while the mobile default remains visible.
+
+- A cascade audit found a second earlier homepage-specific `display:grid!important` on the hamburger; removed it so the shared desktop breakpoint is the single rule hiding the hamburger above 767px.

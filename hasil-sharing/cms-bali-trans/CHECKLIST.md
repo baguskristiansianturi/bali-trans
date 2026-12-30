@@ -996,3 +996,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Update homepage layout browser assertions from the former relative-header assumption to the requested sticky header; include sticky-after-scroll, desktop utility visibility, and mobile hamburger/menu interaction checks.
 
 - [x] Ensure the homepage hamburger sizing rule does not override the desktop breakpoint's `display:none` behavior.
+
+- [x] Remove all homepage-specific forced hamburger display declarations so the shared desktop breakpoint is authoritative.

@@ -117,3 +117,5 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - Regression coverage: `scripts/homepage-layout-smoke.mjs` now asserts sticky positioning after scroll at 390px and 1280px, checks desktop utility visibility and mobile hamburger visibility, and opens the existing mobile menu.
 
 - Desktop hamburger visibility is controlled by the shared desktop breakpoint; the homepage-specific mobile button sizing rule does not force it to display on desktop.
+
+- Remove the earlier homepage-header forced hamburger display declaration as well; the shared desktop breakpoint is the single authority for hiding the hamburger above 767px.
