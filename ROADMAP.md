@@ -1,3 +1,12 @@
+## 31 Desember 2026 — jarak vertikal seluruh section homepage
+
+- [x] Menetapkan ritme jarak 60px di antara konten section Promo, Destinasi, Aktivitas, Pilihan Perjalanan, Blog Bali Trans, dan Mengapa Memilih Bali Trans.
+- [x] Menetapkan jarak awal 60px dari navigasi kategori ke section Promo.
+- [x] Menetapkan jarak 60px dari konten manfaat terakhir ke footer bersama.
+- [x] Menggunakan satu aturan padding section yang konsisten untuk desktop, tablet, dan mobile; menghapus override mobile yang sebelumnya memperkecil jarak.
+- [x] Memperluas homepage browser regression untuk memeriksa urutan, padding, dan jarak 60px pada viewport 320, 390, 768, dan 1280px.
+- [ ] Menunggu hasil browser regression/CI dan deployment GitHub Pages untuk commit spacing ini.
+
 # 31 Desember 2026 — perbaikan navbar kedua desktop dan perilaku homepage
 
 - [x] Deteksi hero untuk auto-open search dilakukan secara dinamis, termasuk setelah SPA memasukkan konten homepage; homepage tidak lagi kehilangan pemicu scroll karena hero belum ada saat shared shell diinisialisasi.
