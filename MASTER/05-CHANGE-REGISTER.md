@@ -160,3 +160,11 @@ Untuk setiap pembaruan Master, catat:
 - Pengujian: browser smoke test diperluas untuk membandingkan batas kiri/kanan container header dan footer pada desktop; hasil workflow menunggu.
 - Pemeriksaan: shared shell/footer, homepage header/hero, blog article, dan blog catalog browser tests lulus; keselarasan header/footer diperiksa pada desktop. Validasi penuh terhenti pada timeout pengujian Admin CMS yang tidak terkait perubahan shell.
 - Status deployment: GitHub Pages deployment berhasil untuk commit `ef4124f82c609b2e37daa101ef77ca78ec12108d`.
+ 
+
+### 30 Desember 2026 — Penambahan jarak atas footer global
+
+- Menambahkan `margin-block-start: 30px` pada aturan dasar `.bt-site-footer` untuk memberi ruang tambahan 30px antara konten halaman dan footer.
+- Perubahan berlaku pada footer bersama tanpa menambahkan selector per halaman atau elemen spacer.
+- Cache key stylesheet diperbarui pada homepage dan halaman utama terkait untuk menghindari CSS lama dari browser cache.
+- Validasi browser dan deployment: menunggu hasil workflow.
