@@ -13,6 +13,6 @@ Semua interaksi khusus blog disimpan di sini. Hindari perubahan pada router dan 
 - Artikel harus tetap terbaca dan memiliki struktur konten lengkap tanpa JavaScript.
 - Muat setiap script hanya sekali dan gunakan `defer` untuk script halaman bila memungkinkan.
 - Jangan menambahkan framework/library untuk interaksi sederhana.
-- Jangan mengklaim pagination pada katalog: script saat ini hanya memfilter daftar yang sudah dirender dan tombol “Jelajahi lebih banyak cerita” menampilkan status bahwa seluruh cerita yang tersedia sudah ditampilkan. Pagination nyata memerlukan sumber data/halaman tambahan.
+- Katalog hanya memfilter daftar cerita yang sudah dirender. Jangan menambahkan tombol pagination semu; pagination nyata memerlukan sumber data atau halaman tambahan.
 - Pastikan setiap handler memiliki elemen target yang sesuai dan tidak melakukan inisialisasi ganda.
 - Jangan mengubah perilaku atau DOM LDP untuk membersihkan kode katalog.
