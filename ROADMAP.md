@@ -288,3 +288,15 @@ Direct-to-main delivery only; no PR was opened.
 - Grid desktop/tablet bagian “Jelajahi cerita lain dari Bali” dan “Jelajahi kategori lain” memakai dua kolom sama lebar (50:50), dengan gutter tetap di antaranya.
 - Perbesar judul bagian cerita menjadi 22px desktop dan judul kategori menjadi 18px; ukuran mobile disetel 19px dan 16px agar tetap proporsional.
 - Tambahkan regression browser yang membandingkan lebar kedua kolom dan ukuran judul di desktop/mobile. Struktur konten, daftar isi, byline, dan komponen lain tidak diubah.
+
+## 30 Desember 2026 — audit tumpang tindih CSS/JS blog
+
+- [x] Baca ulang instruksi blog, standar editorial/SEO, arsitektur komponen, panduan LDP, master preview, CSS/JS master, dan halaman Pantai Kuta sebelum perubahan.
+- [x] Hapus pemanggilan `.click()` yang tidak menghasilkan apa pun saat inisialisasi filter kategori; status chip sudah ditetapkan langsung dan filter tetap dijalankan sekali pada akhir inisialisasi.
+- [x] Dokumentasikan kepemilikan stylesheet dan script agar katalog, artikel LDP, pustaka blok, dan global shell tidak saling memuat aset yang bukan miliknya.
+- [x] Catat bahwa selector berulang dalam `article-template.css` adalah cascade berlapis yang dapat memengaruhi hasil akhir master; jangan konsolidasikan tanpa baseline visual dan pemeriksaan computed styles.
+- [x] Catat `blog/assets/css/article.css` sebagai kandidat stylesheet lama, tetapi belum dihapus karena bukti pencarian referensi menyeluruh seluruh repository belum tersedia.
+- [x] Konfirmasi halaman artikel Pantai Kuta dan preview hanya memuat CSS master artikel + frame blog, dan JS artikel + global shell; tidak memuat CSS katalog atau script blog katalog.
+- [x] Pertahankan Font Awesome pada halaman artikel karena `global-shell.js` menyuntikkan ikon dengan class Font Awesome; penghapusan CDN akan merusak ikon shell.
+- [ ] Jalankan browser regression dan SEO audit pada commit audit ini; pastikan layout Pantai Kuta tidak berubah pada desktop/mobile.
+- [ ] Verifikasi GitHub Pages deployment dan halaman publik setelah workflow selesai.
