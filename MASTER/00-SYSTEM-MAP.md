@@ -288,3 +288,10 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Setiap kartu memakai gambar destinasi dan alt text yang sesuai. Harga tidak ditampilkan sebagai angka sampai tarif resmi dikonfirmasi; label sementara berbunyi “Cek detail paket”.
 - Kartu mempertahankan grid responsif, wishlist, dan tautan ke katalog `full-day-tour-bali.html`.
 - Perubahan `home.js` wajib diikuti pembaruan cache key pada `index.html` dan pemeriksaan urutan kartu melalui `scripts/homepage-layout-smoke.mjs`.
+
+## Homepage — Destinasi Populer di Bali (31 Desember 2026)
+
+- Layout desktop: editorial copy mengambil 35% lebar row; destination carousel mengambil 65%.
+- Destination carousel memperlihatkan tepat tiga kartu penuh. Lebar kartu sekitar 31,667% dari rail dan dua gap masing-masing 2,5% (total 5% rail).
+- Autoplay khusus destinasi berjalan setiap 2.500 ms. Interaksi pointer, keyboard, hover/focus, dan tab visibility dihormati; setelah interaksi pengguna, autoplay menunggu lima detik sebelum melanjutkan. Interval carousel promo tidak berubah.
+- Pada breakpoint mobile, aturan layout satu kolom dan rail horizontal yang telah ada tetap dipertahankan.
