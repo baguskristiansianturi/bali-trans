@@ -60,8 +60,10 @@ try {
         viewportWidth: document.documentElement.clientWidth,
         benefitColumns: getComputedStyle(document.querySelector('.bt-home .bt-benefit-band')).gridTemplateColumns.split(' ').length,
         reviewSectionCount: document.querySelectorAll('#bt-reviews, .bt-review-section, .bt-review-grid, [data-review-carousel]').length,
-        shortcutTop: hero.querySelector('.bt-search-shortcuts').getBoundingClientRect().top,
+        descriptionBottom: hero.querySelector('.bt-hero-content>p').getBoundingClientRect().bottom,
+        searchTop: hero.querySelector('#btSearchForm').getBoundingClientRect().top,
         searchBottom: hero.querySelector('#btSearchForm').getBoundingClientRect().bottom,
+        shortcutTop: hero.querySelector('.bt-search-shortcuts').getBoundingClientRect().top,
         shortcutLabels: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => a.textContent.trim()),
         shortcutDecorations: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => ({ border: getComputedStyle(a).borderTopWidth, background: getComputedStyle(a).backgroundColor, padding: getComputedStyle(a).padding })),
         pageScrollWidth: document.documentElement.scrollWidth
@@ -92,7 +94,8 @@ try {
     assert.equal(layout.heroImages, 1, viewport.label + ': hero must contain only one image');
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
-    assert.ok(Math.abs(layout.shortcutTop - layout.searchBottom - 40) <= 1, viewport.label + ': hashtag row must sit 40px below the search bar');
+    assert.ok(Math.abs(layout.searchTop - layout.descriptionBottom - 40) <= 1, viewport.label + ': search bar must sit 40px below the short description');
+    assert.ok(Math.abs(layout.shortcutTop - layout.searchBottom - 15) <= 1, viewport.label + ': hashtag row must sit 15px below the search bar');
     assert.deepEqual(layout.shortcutLabels, ['#MUSLIMTOURBALI', '#FAMILYTRIP', '#TOURPACKAGES', '#ITINERARY'], viewport.label + ': hero hashtags must use the approved labels and order');
     assert.ok(layout.shortcutDecorations.every(x => x.border === '0px' && x.padding === '0px'), viewport.label + ': hashtags must not look like bordered buttons');
     assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must start at the shared content container edge');
