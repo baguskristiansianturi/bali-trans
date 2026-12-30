@@ -62,6 +62,7 @@ try {
         reviewSectionCount: document.querySelectorAll('#bt-reviews, .bt-review-section, .bt-review-grid, [data-review-carousel]').length,
         activityCards: [...document.querySelectorAll('#bt-activities .bt-activity-card')].map(card => ({name:card.querySelector('.bt-activity-info strong')?.textContent.trim(),price:card.querySelector('.bt-activity-info small')?.textContent.trim(),alt:card.querySelector('img')?.alt,src:card.querySelector('img')?.getAttribute('src')})),
         popularTourCards: [...document.querySelectorAll('#bt-popular-tours .bt-activity-card')].map(card => ({name:card.querySelector('.bt-activity-info strong')?.textContent.trim(),label:card.querySelector('.bt-activity-info small')?.textContent.trim(),alt:card.querySelector('img')?.alt,src:card.querySelector('img')?.getAttribute('src'),href:card.querySelector('.bt-activity-link')?.getAttribute('href')})),
+        destinationLayout: (()=>{const section=document.querySelector('#bt-destinations .bt-discover-row');const copy=section.querySelector('.bt-side-copy');const rail=section.querySelector('.bt-destination-rail');const cards=[...rail.querySelectorAll('.bt-image-card')];return {sectionWidth:section.getBoundingClientRect().width,copyWidth:copy.getBoundingClientRect().width,railWidth:rail.getBoundingClientRect().width,gap:getComputedStyle(rail).gap,cardWidths:cards.slice(0,3).map(card=>card.getBoundingClientRect().width),cardCount:cards.length,overflow:rail.scrollWidth>rail.clientWidth};})(),
         descriptionBottom: hero.querySelector('.bt-hero-content>p').getBoundingClientRect().bottom,
         searchTop: hero.querySelector('#btSearchForm').getBoundingClientRect().top,
         searchBottom: hero.querySelector('#btSearchForm').getBoundingClientRect().bottom,
@@ -90,6 +91,13 @@ try {
     assert.ok(layout.activityCards.every(x=>x.price?.startsWith('Perkiraan Rp ') && x.alt===x.name && x.src?.startsWith('https://')), viewport.label + ': all activity cards must show temporary estimated prices and relevant loaded image references');
     assert.deepEqual(layout.popularTourCards.map(x=>x.name), ['Nusa Penida Tour','Bedugul Tour','Lempuyang Tour','Uluwatu Tour','Ubud Tour','Kintamani Tour','Lovina Tour','East Bali Tour','Besakih Tour','Nusa Lembongan Tour','Penglipuran Tour','Jatiluwih Tour'], viewport.label + ': popular tour cards must retain the approved 12-item order');
     assert.ok(layout.popularTourCards.every(x=>x.label==='Cek detail paket' && x.alt===x.name && x.src?.startsWith('https://') && x.href==='./full-day-tour-bali.html'), viewport.label + ': all popular tour cards must have relevant image references, honest non-price labels, and the existing tour catalog destination');
+    if (viewport.width > 760) {
+      assert.ok(Math.abs(layout.destinationLayout.copyWidth/layout.destinationLayout.sectionWidth-0.35)<0.015, viewport.label + ': destination editorial copy must occupy 35% of the row');
+      assert.ok(Math.abs(layout.destinationLayout.railWidth/layout.destinationLayout.sectionWidth-0.65)<0.015, viewport.label + ': destination cards rail must occupy 65% of the row');
+      const cardRatio=layout.destinationLayout.cardWidths[0]/layout.destinationLayout.railWidth;
+      assert.ok(Math.abs(cardRatio-0.31666667)<0.015, viewport.label + ': destination carousel must show exactly three full cards, with the remaining 5% split across two gaps');
+      assert.ok(layout.destinationLayout.overflow, viewport.label + ': destination rail must retain additional cards for carousel navigation');
+    }
     assert.equal(layout.benefitColumns, viewport.width > 900 ? 4 : 2, viewport.label + ': why-choose-us benefits must use four desktop columns and two smaller-screen columns');
     assert.equal(layout.pageScrollWidth, layout.viewportWidth, viewport.label + ': homepage must not overflow horizontally');
     if (viewport.label === 'desktop') {
