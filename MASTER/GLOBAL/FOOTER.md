@@ -43,3 +43,12 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 - Tidak ada uncaught page error pada halaman yang diuji.
 
 Perubahan footer global wajib menjalankan validasi repository dan pengujian browser tersebut. Setelah deployment, periksa kembali URL publik dan hasil render pada ponsel serta desktop. Status workflow/deployment yang sukses saja bukan bukti bahwa tampilan sudah benar.
+
+## Pembaruan layout footer — 30 Desember 2026
+
+- Desktop memakai satu grid identitas, Produk & Layanan, Layanan Pelanggan, ruang fleksibel, dan Metode Pembayaran di kolom paling kanan.
+- Footer menggunakan latar putih, teks slate/navy, garis pembatas abu-abu lembut, dan kartu pembayaran putih.
+- Dua belas metode pembayaran ditampilkan sebagai kartu kecil dalam grid 3 kolom desktop dan 4 kolom mobile.
+- Baris penutup memuat kredit di kiri dan ikon Instagram, Facebook, YouTube, TikTok di kanan; ikon media sosial yang dipakai tetap sama.
+- Pada lebar tablet/mobile, layout menjadi dua kolom navigasi, identitas di atas, pembayaran setelah navigasi, dan baris kredit/sosial di bawah. Breakpoint terkecil diuji sampai 320px.
+- Markup footer tetap hanya dirakit dari `assets/js/global-shell.js`; jangan membuat variasi footer per halaman.
