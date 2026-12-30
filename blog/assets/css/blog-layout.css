@@ -1,10 +1,9 @@
 /* Bali Trans Blog — shared page frame and global shell rules.
    Keep catalog and article content styles in their own isolated stylesheets. */
 :root{
-  --bt-blog-frame-max:1240px;
-  --bt-blog-frame-gutter:28px;
-  --bt-blog-frame-gutter-tablet:20px;
-  --bt-blog-frame-gutter-mobile:13px;
+  --bt-blog-frame-max:var(--bt-shell-max-width,1280px);
+  --bt-blog-frame-gutter:var(--bt-shell-gutter-desktop,24px);
+  --bt-blog-frame-gutter-mobile:var(--bt-shell-gutter,16px);
 }
 html,body.bt-blog-page{
   width:100%;
@@ -27,28 +26,31 @@ body.bt-blog-page .bt-site-header.bt-home-site-header{
   max-width:100%!important;
   transform:none!important;
 }
-body.bt-blog-page .bt-site-header .bt-shell,
+body.bt-blog-page .bt-site-header .bt-shell{
+  box-sizing:border-box;
+  width:min(var(--bt-shell-max-width,1280px),100%);
+  max-width:var(--bt-shell-max-width,1280px);
+  min-width:0;
+  margin-inline:auto;
+  padding-inline:var(--bt-shell-gutter,16px);
+}
 body.bt-blog-page .bt-site-header .bt-header-row{
   box-sizing:border-box;
   width:100%;
   max-width:100%;
   min-width:0;
+  padding-inline:0;
 }
-body.bt-blog-page .bt-site-header .bt-shell{padding-inline:16px}
 body.bt-blog-page .bt-blog-frame{
   box-sizing:border-box;
-  width:min(var(--bt-blog-frame-max),100%);
-  max-width:var(--bt-blog-frame-max);
+  width:min(var(--bt-shell-max-width,1280px),100%);
+  max-width:var(--bt-shell-max-width,1280px);
   min-width:0;
   margin-inline:auto;
-  padding-inline:var(--bt-blog-frame-gutter);
+  padding-inline:var(--bt-shell-gutter,16px);
 }
-@media(max-width:800px){
-  body.bt-blog-page .bt-blog-frame{padding-inline:var(--bt-blog-frame-gutter-tablet)}
-}
-@media(max-width:600px){
-  body.bt-blog-page .bt-blog-frame{padding-inline:var(--bt-blog-frame-gutter-mobile)}
-  body.bt-blog-page .bt-site-header .bt-shell{padding-inline:12px}
+@media(min-width:768px){
+  body.bt-blog-page .bt-blog-frame{padding-inline:var(--bt-shell-gutter-desktop,24px)}
 }
 
 /* Article pages use the same global shell with a restrained, static header treatment. */
