@@ -96,3 +96,8 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 ## Penyesuaian jarak homepage — 30 Desember 2026
 - Jarak kosong antara bawah empat kartu benefit dan garis batas atas footer ditetapkan 40px agar tidak terlalu rapat.
 - Perubahan hanya pada ruang setelah kartu (`.bt-why-section`); tidak mengubah ketebalan garis maupun jarak internal konten footer.
+
+
+## Jarak responsif homepage sebelum footer — 30 Desember 2026
+- Ruang antara bawah empat kartu benefit dan garis batas footer: 70px desktop, 50px mobile pada breakpoint 760px.
+- Nilai diterapkan pada `.bt-why-section`; ketebalan border dan jarak internal footer tetap.
