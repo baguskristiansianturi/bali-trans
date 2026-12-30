@@ -166,6 +166,7 @@ try {
     await homeSearchPage.evaluate(() => window.scrollTo(0, 0));
     await homeSearchPage.waitForTimeout(120);
     assert.equal(await homeSearchPage.locator('.bt-secondary-nav').evaluate(el => el.classList.contains('bt-discovery-search-open')), false, item.label + ': search stays closed when hero returns');
+    await homeSearchPage.mouse.move(0, 0);
     await homeSearchPage.locator('.bt-discovery-search-toggle').hover();
     assert.equal(await homeSearchPage.locator('.bt-secondary-nav').evaluate(el => el.classList.contains('bt-discovery-search-open')), true, item.label + ': hovering the icon opens search');
     await homeSearchPage.locator('.bt-discovery-search-input').evaluate(el => el.blur());
