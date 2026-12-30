@@ -1426,3 +1426,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Railway verifiers VERIFIED: `/readyz` HTTP 200; unauthenticated POST approval HTTP 401; CMS asset HTTP 200 and contains both `data-approve-catalog-rate` and `data-publish-catalog-product`.
 - Source validation run `51954421056`: authenticated Admin CMS workspace/persistence, Member invoice/payment, Bali Activity responsive and shared shell/footer passed; mobile smoke and final asset checks were still running at this log update.
 - Source validation run `51954421056` SUCCESS: shared shell/footer, authenticated Admin CMS workspace/persistence, Member invoice/payment, Bali Activity responsive, mobile browser smoke, external-link guard, and HTML/CSS/JS asset checks all passed.
+
+
+## 30 Desember 2026 — shared shell width alignment
+
+- Menyatukan ukuran lebar shell navbar dan frame konten Blog/Pustaka Blok melalui token global: max-width 1.280 px, gutter 24 px pada desktop dan 16 px pada mobile.
+- Menghapus override Blog yang sebelumnya membuat `.bt-site-header .bt-shell` selebar viewport (`max-width:100%`) serta gutter 12/16 px yang tidak sama dengan frame konten.
+- Menetapkan header row Blog tanpa padding tambahan agar gutter hanya dikendalikan shell global.
+- Belum ada klaim browser visual QA atau deployment pada catatan ini; validasi responsive dan status Pages harus diperiksa setelah perubahan.
