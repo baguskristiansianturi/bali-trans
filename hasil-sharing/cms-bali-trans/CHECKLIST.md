@@ -1032,3 +1032,10 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Pulihkan gaya master daftar isi desktop/mobile tanpa mengubah struktur atau perilaku JavaScript.
 - [x] Tambahkan pemeriksaan browser untuk aksen, latar transparan, dan item aktif daftar isi.
 - [ ] Konfirmasi workflow validasi dan deployment setelah perbaikan.
+
+
+## 30 Desember 2026 — blok tim editorial sebelum rekomendasi
+- [x] Hapus background penuh pada blok “Disusun oleh Tim Editorial Bali Trans”; pertahankan blok transparan tanpa mengubah struktur artikel.
+- [x] Pulihkan tampilan avatar SVG tim editorial yang sebelumnya tersembunyi oleh aturan CSS khusus artikel Pantai Kuta.
+- [x] Tambahkan browser regression untuk avatar, background transparan, dan jarak ke “Jelajahi cerita lain” pada desktop/mobile.
+- [ ] Konfirmasi browser test dan deployment pada commit perbaikan.
