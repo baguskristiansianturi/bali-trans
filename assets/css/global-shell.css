@@ -788,6 +788,7 @@ html,body{min-height:100%;overflow-x:clip}
 .bt-secondary-nav{box-sizing:border-box;height:40px;min-height:40px;border-top:1px solid #edf1f5;background:rgba(255,255,255,.98)}
 .bt-secondary-nav>.bt-shell{height:100%;min-height:0}
 .bt-secondary-nav-links{height:100%;display:flex;align-items:center;justify-content:flex-start;gap:clamp(22px,2.7vw,38px);overflow:hidden}
+.bt-secondary-nav .bt-discovery-search-toggle{color:#94a3b8}
 .bt-discovery-search-toggle{flex:0 0 18px;width:18px;height:30px;min-height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#94a3b8;cursor:pointer;transition:color .16s ease}
 .bt-discovery-search-toggle:hover,.bt-discovery-search-toggle:focus-visible{color:#64748b}
 .bt-discovery-search-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
