@@ -1566,3 +1566,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Perbaikan terbatas: reset background/pita ke transparan, kembalikan avatar lingkaran dan ikon profil SVG yang sudah tersedia. Tidak ada perubahan markup artikel, daftar isi, atau layout rekomendasi.
 - Cache stylesheet master dan artikel publik diperbarui; regression test desktop/mobile ditambahkan untuk memastikan avatar tampil dan tidak ada tumpang tindih.
 - Status validasi/deploy: menunggu workflow.
+
+
+## 30 Desember 2026 — penyetaraan kolom discovery
+- Layout rekomendasi artikel diubah menjadi dua kolom 1fr/1fr; gutter dipertahankan sehingga area konten kiri dan kanan mendapat porsi sama.
+- Judul “Jelajahi cerita lain dari Bali” menjadi 22px desktop/19px mobile; judul “Jelajahi kategori lain” menjadi 18px desktop/16px mobile.
+- Ditambahkan browser assertion untuk lebar kolom 50:50 dan ukuran heading. Markup/isi dan komponen di luar blok discovery tidak diubah.
+- Status workflow/deployment menunggu hasil.
