@@ -336,3 +336,14 @@ Untuk setiap pembaruan Master, catat:
 - Tidak mengubah urutan, konten, lebar, komponen, atau perilaku section; hanya jarak vertikal. Mobile memakai aturan ritme yang sama, bukan override lebih kecil.
 - Pemeriksaan: perubahan kode dan JavaScript lolos pemeriksaan sintaks; SEO Monitor berhasil. Deployment GitHub Pages berhasil. Homepage browser regression belum berjalan karena validasi berhenti pada regression shared-shell halaman `about-us.html` yang gagal pada assertion lebar search navbar, di luar file homepage yang diubah.
 - Commit kode spacing: `b5e96a9e234d5b6fafb90ab7e75021e0267582a3` (perubahan source, cache, dan smoke test); dokumentasi status diperbarui setelah hasil workflow tersedia.
+
+
+## 2026-12-31 — Pembaruan 12 kartu Aktivitas Seru di Bali
+
+- Komponen terdampak: `assets/js/views/home.js`, cache asset di `index.html`, dan `scripts/homepage-layout-smoke.mjs`.
+- Mengganti 10 kartu aktivitas lama menjadi 12 kartu dalam urutan yang diminta: Mt Batur Jeep Sunrise; Bali Swing; Bali Zoo; White Water Rafting; Trekking; Bali Safari and Marine Park; Bali Spa Massage; Scuba Diving; Adventure Parasailing; Watching Dolphin; ATV Ride; Bali Zoo – Animal Encounter.
+- Bali Zoo pertama ditampilkan sebagai tiket masuk umum; entri terakhir dibedakan sebagai pengalaman interaksi satwa agar tidak menjadi kartu duplikat visual.
+- Setiap kartu menggunakan foto relevan, alt text sesuai nama, dan harga perkiraan sementara per orang. Harga bukan tarif final.
+- Mempertahankan renderer kartu, wishlist, navigasi discovery, struktur section, dan aturan grid responsif yang ada.
+- Regression diperluas untuk memeriksa 12 nama/urutan, label perkiraan harga, alt text, dan URL gambar pada empat ukuran layar.
+- Commit kode dicatat setelah deployment dan pemeriksaan selesai.
