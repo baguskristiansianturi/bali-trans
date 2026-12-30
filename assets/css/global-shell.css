@@ -19,7 +19,7 @@
 .bt-hidden{display:none!important}
 @media(min-width:768px){.bt-shell{width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter-desktop)))}.bt-header-row{height:55px;min-height:55px}.bt-main-nav{display:flex}.bt-mobile-toggle{display:none!important}}
 @media(max-width:760px){:root{--bt-shell-gutter:12px}}
-@media(max-width:380px){:root{--bt-header-height:55px}.bt-site-header{height:95px;min-height:95px}.bt-header-row{height:55px;min-height:55px}.bt-brand-name{font-size:18px}.bt-locale{padding-inline:9px;font-size:12px}.bt-actions{gap:5px}}
+@media(max-width:380px){:root{--bt-header-height:55px}.bt-site-header{height:55px;min-height:55px}.bt-header-row{height:55px;min-height:55px}.bt-brand-name{font-size:18px}.bt-locale{padding-inline:9px;font-size:12px}.bt-actions{gap:5px}}
  
 /* Shared language, search, live-chat and mobile menu controls */
 .hidden{display:none!important}
@@ -59,7 +59,7 @@ body.checkout-mode{padding-bottom:0!important;background:#f7f9fc}
 body.checkout-mode #appContainer{padding-bottom:0!important}
 
 /* Mobile header: only search, flag-based language/currency and hamburger in the action row. */
-@media(max-width:767px){:root{--bt-header-height:55px}.bt-site-header{height:95px;min-height:95px}.bt-header-row{height:55px;gap:8px;min-height:55px}.bt-brand-mark{width:34px;height:34px;border-radius:10px;font-size:18px}.bt-brand-name{font-size:18px}.bt-actions{gap:6px}.bt-live-chat{display:none!important}.bt-action{width:36px;height:36px}.bt-locale{height:36px;min-width:36px;padding:0 7px;display:flex;align-items:center;justify-content:center;gap:0}.bt-locale-control #localeButton .bt-locale-flag{display:inline-block!important;font-size:21px;line-height:1}.bt-locale-current-code{display:none!important}}
+@media(max-width:767px){:root{--bt-header-height:55px}.bt-site-header{height:55px;min-height:55px}.bt-secondary-nav{display:none!important}.bt-header-row{height:55px;gap:8px;min-height:55px}.bt-brand-mark{width:34px;height:34px;border-radius:10px;font-size:18px}.bt-brand-name{font-size:18px}.bt-actions{gap:6px}.bt-live-chat{display:none!important}.bt-action{width:36px;height:36px}.bt-locale{height:36px;min-width:36px;padding:0 7px;display:flex;align-items:center;justify-content:center;gap:0}.bt-locale-control #localeButton .bt-locale-flag{display:inline-block!important;font-size:21px;line-height:1}.bt-locale-current-code{display:none!important}}
 @media(max-width:380px){.bt-header-row{gap:5px}.bt-brand{gap:7px}.bt-brand-name{font-size:16px}.bt-brand-mark{width:31px;height:31px}.bt-actions{gap:4px}}
 
 /* Desktop utility navigation: locale first, followed by recent, wishlist, blog, help and account. */
