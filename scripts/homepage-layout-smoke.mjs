@@ -35,6 +35,9 @@ try {
         headerBottom: header.getBoundingClientRect().bottom,
         heroTop: hero.getBoundingClientRect().top,
         headerPosition: getComputedStyle(header).position,
+        desktopUtilitiesVisible: getComputedStyle(document.querySelector('.bt-desktop-utilities')).display !== 'none',
+        mobileToggleVisible: getComputedStyle(document.querySelector('#mobileMenuButton')).display !== 'none',
+        desktopUtilityCount: document.querySelectorAll('.bt-desktop-utilities .bt-desktop-link').length,
         heroImages: hero.querySelectorAll('img').length,
         heroBackgroundImages: hero.querySelectorAll('img.bt-hero-bg').length,
         familyOverlays: hero.querySelectorAll('.bt-hero-family').length,
@@ -45,10 +48,20 @@ try {
       };
     });
     assert.ok(layout.headerBottom <= layout.heroTop + 1, viewport.label + ': header must occupy its own layout row above the hero');
-    assert.equal(layout.headerPosition,
-        desktopUtilitiesVisible: getComputedStyle(document.querySelector('.bt-desktop-utilities')).display !== 'none',
-        mobileToggleVisible: getComputedStyle(document.querySelector('#mobileMenuButton')).display !== 'none',
-        desktopUtilityCount: document.querySelectorAll('.bt-desktop-utilities .bt-desktop-link').length, 'relative', viewport.label + ': homepage header must remain in normal document flow');
+    assert.equal(layout.headerPosition, 'sticky', viewport.label + ': homepage header must remain sticky');
+    assert.equal(layout.desktopUtilitiesVisible, viewport.label === 'desktop', viewport.label + ': desktop utility navigation visibility must match the viewport');
+    assert.equal(layout.mobileToggleVisible, viewport.label === 'mobile', viewport.label + ': hamburger visibility must remain mobile-only');
+    assert.equal(layout.desktopUtilityCount, 5, viewport.label + ': desktop utility navigation must retain five actions');
+    if (viewport.label === 'mobile') {
+      const mobileToggle = page.locator('#mobileMenuButton');
+      await mobileToggle.click();
+      assert.equal(await mobileToggle.getAttribute('aria-expanded'), 'true', 'mobile: hamburger must still open the existing menu');
+      assert.ok(await page.locator('#mobileMenuPanel').isVisible(), 'mobile: existing menu panel must remain visible');
+    }
+    await page.evaluate(() => window.scrollTo(0, 420));
+    await page.waitForTimeout(100);
+    const stickyTop = await page.locator('.bt-site-header').evaluate(header => header.getBoundingClientRect().top);
+    assert.ok(Math.abs(stickyTop) <= 1, viewport.label + ': header must stay pinned to the top while scrolling');
     assert.equal(layout.heroImages, 1, viewport.label + ': hero must contain only one image');
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
