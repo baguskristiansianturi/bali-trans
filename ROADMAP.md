@@ -1,3 +1,10 @@
+## 31 Desember 2026 — jarak pencarian dan hashtag hero homepage
+
+- [x] Memberi jarak vertikal 40px antara search bar dan baris topik di bawahnya pada desktop maupun mobile.
+- [x] Mengganti shortcut berikon dan berbingkai menjadi empat hashtag teks tanpa border, latar tombol, atau padding tombol: `#MUSLIMTOURBALI`, `#FAMILYTRIP`, `#TOURPACKAGES`, `#ITINERARY`.
+- [x] Memperbarui browser smoke test untuk memeriksa jarak 40px, urutan hashtag, dan ketiadaan tampilan tombol.
+- [ ] Menjalankan validasi browser/CI dan memastikan deployment Pages terbaru.
+
 ## 31 Desember 2026 — perbaikan struktur konten hero homepage
 
 - [x] Mempertahankan `.bt-hero-copy` sebagai container luar `.bt-wrap` dengan lebar dan batas kiri/kanan mengikuti master shell.
