@@ -1,7 +1,7 @@
 /* Shared site shell — homepage-aligned navigation and footer. Page content styles must not target these components. */
-:root{--bt-blue:#4267A9;--bt-navy:#172B4D;--bt-ink:#0f172a;--bt-line:#e2e8f0;--bt-muted:#64748b;--bt-header-height:68px;--bt-shell-max-width:1280px;--bt-shell-gutter:16px;--bt-shell-gutter-desktop:24px}
+:root{--bt-blue:#4267A9;--bt-navy:#172B4D;--bt-ink:#0f172a;--bt-line:#e2e8f0;--bt-muted:#64748b;--bt-header-height:68px;--bt-shell-max-width:1180px;--bt-shell-gutter:26px;--bt-shell-gutter-desktop:26px}
 .bt-site-header{position:sticky;top:0;display:block;flex:0 0 auto;box-sizing:border-box;width:100%;height:var(--bt-header-height);min-height:var(--bt-header-height);overflow:visible;align-self:flex-start;isolation:isolate;z-index:1000;transition:transform .22s ease;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,229,236,.78);box-shadow:none;font-family:Inter,system-ui,sans-serif;color:var(--bt-ink)}
-.bt-shell{box-sizing:border-box;width:min(var(--bt-shell-max-width),100%);max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:var(--bt-shell-gutter)}
+.bt-shell{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
 .bt-header-row{height:var(--bt-header-height);min-height:var(--bt-header-height);display:flex;align-items:center;justify-content:space-between;gap:14px}
 .bt-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--bt-ink)}
 .bt-brand-mark{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;background:linear-gradient(135deg,#4267A9,#172B4D);color:#fff;font-size:21px;font-weight:900;box-shadow:0 4px 10px #172b4d20}
@@ -17,7 +17,7 @@
 .bt-mobile-links a{min-height:46px;display:flex;align-items:center;padding:11px;border:1px solid var(--bt-line);border-radius:12px;color:#334155;text-decoration:none;font-size:13px;font-weight:650}
 .bt-mobile-links a:hover{background:#eef3fb;border-color:#cbd8ee}.bt-search-input{width:100%;min-height:46px;padding:12px 14px;border:1px solid var(--bt-line);border-radius:12px;background:#f8fafc;font:inherit;color:#172b4d}
 .bt-hidden{display:none!important}
-@media(min-width:768px){.bt-shell{padding-inline:var(--bt-shell-gutter-desktop)}.bt-header-row{min-height:var(--bt-header-height)}.bt-main-nav{display:flex}.bt-mobile-toggle{display:none!important}}
+@media(min-width:768px){.bt-shell{width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter-desktop)))}.bt-header-row{min-height:var(--bt-header-height)}.bt-main-nav{display:flex}.bt-mobile-toggle{display:none!important}}
 @media(max-width:380px){:root{--bt-header-height:54px}.bt-site-header{height:var(--bt-header-height);min-height:var(--bt-header-height)}.bt-header-row{height:var(--bt-header-height)}.bt-brand-name{font-size:18px}.bt-locale{padding-inline:9px;font-size:12px}.bt-actions{gap:5px}}
  
 /* Shared language, search, live-chat and mobile menu controls */
@@ -371,7 +371,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
 
 /* Bali Trans footer — white, four-zone desktop layout with compact mobile stacking. */
 .bt-site-footer{position:relative;isolation:isolate;overflow:hidden;margin:0;background:#fff;color:#334155;border-top:1px solid #e8edf2;font:400 13px/1.55 Inter,system-ui,sans-serif}
-.bt-footer-inner{box-sizing:border-box;width:min(1280px,100%);margin:0 auto;padding:38px 24px 18px;display:grid;grid-template-columns:minmax(190px,230px) minmax(140px,160px) minmax(150px,180px) minmax(220px,240px);justify-content:space-between;align-items:start;column-gap:clamp(20px,3vw,42px);row-gap:28px}
+.bt-footer-inner{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter-desktop)));margin:0 auto;padding:38px 0 18px;display:grid;grid-template-columns:minmax(190px,230px) minmax(140px,160px) minmax(150px,180px) minmax(220px,240px);justify-content:space-between;align-items:start;column-gap:clamp(20px,3vw,42px);row-gap:28px}
 .bt-footer-identity{min-width:0;max-width:310px;margin:0}
 .bt-footer-brand{display:inline-flex;align-items:center;gap:10px;margin:0 0 13px;color:#172b4d;text-decoration:none}
 .bt-footer-mark{display:grid;box-sizing:border-box;flex:0 0 42px;width:42px;height:42px;place-items:center;overflow:hidden;border:1px solid #e5ebf1;border-radius:50%;background-color:#fff}
@@ -402,7 +402,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
  .bt-payment-card{height:33px;padding:3px}
 }
 @media(max-width:760px){
- .bt-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px;padding:29px 18px 15px}
+ .bt-footer-inner{width:calc(100% - 24px);grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px;padding:29px 0 15px}
  .bt-footer-identity{grid-column:1/-1;max-width:520px}
  .bt-footer-tagline{max-width:520px}
  .bt-footer-links{gap:9px}
@@ -416,7 +416,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
  .bt-social-links span{width:29px;height:29px}
 }
 @media(max-width:380px){
- .bt-footer-inner{gap:22px 13px;padding:25px 13px 13px}
+ .bt-footer-inner{width:calc(100% - 24px);gap:22px 13px;padding:25px 0 13px}
  .bt-footer-brand{gap:8px}
  .bt-footer-mark{flex-basis:36px;width:36px;height:36px}
  .bt-footer-mark svg{flex-basis:33px;width:33px;height:33px}
