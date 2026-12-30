@@ -10,7 +10,7 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 ## Struktur yang diterapkan
 
-1. Identitas Bali Trans, deskripsi singkat, dan tautan Blog Bali Trans di sisi kiri.
+1. Identitas Bali Trans dan deskripsi singkat di sisi kiri; tidak ada tautan Blog di dalam footer.
 2. Kolom **Produk & Layanan** di sebelah kanan identitas.
 3. Kolom **Layanan Pelanggan** di sebelah kanan Produk & Layanan.
 4. Ruang fleksibel di antara kolom navigasi dan kolom pembayaran.
@@ -20,7 +20,7 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 ## Aturan rute
 
 - Semua tautan footer dirakit dari objek rute bersama di `assets/js/global-shell.js`.
-- Tautan **Blog Bali Trans** harus menuju katalog blog di `/blog/`, bukan rute SPA homepage.
+- Navigasi Blog tetap tersedia pada header bersama dan menuju katalog `/blog/`; footer tidak menampilkan tautan Blog.
 - Tautan **Aktivitas & Pengalaman** harus menuju satu katalog kanonis `/things-to-do-bali.html`; jangan menambahkan tautan katalog Activity/Experience/Adventure yang terpisah.
 - Jangan menampilkan halaman placeholder `noindex` sebagai jalur utama footer. Halaman tiket atraksi saat ini belum aktif dan tidak ditautkan dari footer.
 - Penanganan navigasi SPA hanya boleh mengambil alih tautan yang benar-benar menunjuk dokumen entry `index.html` pada origin dan path homepage yang sama.
@@ -37,8 +37,7 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 `scripts/global-shell-smoke.mjs` menguji homepage, halaman Sewa Mobil yang memiliki header markup sendiri, dan artikel blog. Pengujian memastikan:
 - Tepat satu header dan satu footer master tampil.
-- Tautan Blog Bali Trans menuju katalog blog.
-- Klik tautan blog tidak tertangkap sebagai navigasi SPA homepage.
+- Footer tidak memiliki tautan Blog; navigasi Blog di header tetap menuju katalog blog dan tidak tertangkap sebagai navigasi SPA homepage.
 - Tidak ada uncaught page error pada halaman yang diuji.
 
 Perubahan footer global wajib menjalankan validasi repository dan pengujian browser tersebut. Setelah deployment, periksa kembali URL publik dan hasil render pada ponsel serta desktop. Status workflow/deployment yang sukses saja bukan bukti bahwa tampilan sudah benar.
@@ -51,3 +50,12 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - Baris penutup memuat kredit di kiri dan ikon Instagram, Facebook, YouTube, TikTok di kanan; ikon yang ada dipertahankan sebagai ikon visual tanpa tautan placeholder.
 - Pada tablet/mobile, layout menjadi dua kolom navigasi, identitas di atas, pembayaran setelah navigasi, dan baris kredit/sosial di bawah. Breakpoint terkecil diuji sampai 320px.
 - Markup footer tetap hanya dirakit dari `assets/js/global-shell.js`; jangan membuat variasi footer per halaman.
+
+## Audit isolasi footer — 30 Desember 2026
+
+- Menghapus tautan Blog Bali Trans dari blok identitas footer sesuai keputusan terbaru; navigasi Blog pada header tetap dipertahankan.
+- Menghapus selector `.bt-footer-blog-link` yang tidak lagi memiliki elemen pemakai dan selector `.bt-footer-payment-spacer` yang tidak memiliki node markup.
+- Semua selector footer tetap berada dalam namespace `.bt-site-footer` / `.bt-footer-*`; aturan media query desktop, tablet, mobile, dan 320–380px adalah override responsif yang disengaja, bukan salinan footer per halaman.
+- `assets/js/global-shell.js` tetap menjadi satu-satunya pembentuk markup footer. Footer tidak memiliki event handler khusus; interaksi header dan navigasi lain tetap terpisah.
+- `assets/css/footer.css` berisi aturan legacy generik `.footer-link` dan `.footer-coming-soon`, bukan selector footer master. Tidak dihapus sebelum seluruh referensi HTML dipastikan karena berpotensi dipakai komponen legacy lain.
+- `assets/css/global-shell.css` masih memuat gaya halaman informasi/About/Help selain kerangka global. Pemisahan file tersebut adalah pekerjaan arsitektur lintas halaman tersendiri; tidak dilakukan dalam perubahan kecil ini agar tidak mengubah urutan cascade atau tampilan halaman yang sudah disetujui.
