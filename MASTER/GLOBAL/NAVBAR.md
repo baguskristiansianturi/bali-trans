@@ -118,3 +118,10 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - Desktop hamburger visibility is controlled by the shared desktop breakpoint; the homepage-specific mobile button sizing rule does not force it to display on desktop.
 
 - Remove the earlier homepage-header forced hamburger display declaration as well; the shared desktop breakpoint is the single authority for hiding the hamburger above 767px.
+
+
+## Penyempurnaan warna ikon utilitas desktop — 30 Desember 2026
+
+- Warna ikon SVG pada Recently viewed, Wishlist, Blog, Help, dan Log in dibuat lebih lembut (`#a7b2bd`) agar perhatian visual lebih tertuju pada label teks.
+- Saat hover, ikon bergeser sedikit ke abu-biru (`#93a3b2`); warna teks, ukuran ikon, ketebalan garis, jarak, urutan, dan perilaku tautan tidak diubah.
+- Perubahan hanya berlaku pada ikon utilitas desktop. Struktur dan tampilan menu hamburger mobile tidak disentuh.
