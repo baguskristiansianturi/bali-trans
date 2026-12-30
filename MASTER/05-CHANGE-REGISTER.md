@@ -238,3 +238,12 @@ Untuk setiap pembaruan Master, catat:
 - Mengubah H1 menjadi “Jelajahi Bali Bersama Ahlinya”.
 - Mempertahankan Manrope, susunan dua baris, dan seluruh posisi/spacing/layout hero.
 - Status verifikasi: menunggu deployment dan browser regression workflow terbaru.
+
+
+### 2026-12-31 — Copy judul dan deskripsi hero homepage
+
+- Mengganti H1 menjadi “Jelajahi Pulau Dewata Bersama Ahlinya”.
+- Mengganti deskripsi menjadi “Temukan inspirasi, panduan, dan atur perjalanan liburan Anda dengan mudah.”
+- Tidak mengubah ukuran, tipografi, posisi, jarak, lebar konten, elemen pencarian, hashtag, maupun layout hero.
+- Memperbarui cache key `home.js` untuk memastikan browser mengambil copy baru.
+- Status: menunggu hasil deployment dan validasi browser pada commit terbaru.
