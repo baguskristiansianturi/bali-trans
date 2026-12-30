@@ -1523,3 +1523,6 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Master preview dan artikel publik Pantai Kuta kini menampilkan tanggal publikasi dan penulis setelah deck, sebelum cover. Data Pantai Kuta memakai tanggal publikasi asli `1 November 2026` dan penulis `Tim Bali Trans`, sesuai data BlogPosting.
 - Ikon kalender dan penulis memakai SVG inline yang sama bentuk/ukurannya (14 px), warna abu lembut; teks metadata sedikit lebih gelap. Spacing dibuat lebih lapang dan responsif.
 - Regression test diperluas untuk memastikan divider hilang, dua metadata tampil, ukuran ikon proporsional, dan jarak deck/metadata/cover memadai pada desktop 1280 px dan mobile 390 px.
+
+### Koreksi browser test metadata — 30 Desember 2026
+- Pemeriksaan pertama berhasil memuat artikel, tetapi assertion jarak vertikal memakai helper pengukuran yang hanya mengembalikan koordinat horizontal. Helper diperluas agar menyertakan `top` dan `bottom`; CSS/layout tidak berubah pada koreksi test ini.
