@@ -130,7 +130,7 @@
         '<div class="bt-social-links" aria-label="Ikuti Bali Trans di media sosial">' +
           '<span aria-label="Instagram"><i class="fab fa-instagram"></i></span>' +
           '<span aria-label="Facebook"><i class="fab fa-facebook-f"></i></span>' +
-          '<a href="#" aria-label="YouTube" rel="nofollow"><i class="fab fa-youtube"></i></a>' +
+          '<span aria-label="YouTube"><i class="fab fa-youtube"></i></span>' +
           '<span aria-label="TikTok"><i class="fab fa-tiktok"></i></span>' +
         '</div>' +
       '</div>' +
