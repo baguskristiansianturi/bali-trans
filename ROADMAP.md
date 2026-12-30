@@ -1,3 +1,11 @@
+## 30 Desember 2026 — penyatuan grid homepage dengan master shell
+
+- [x] Menghapus override gutter homepage mobile yang membuat tepi konten berbeda dari navbar/footer; `.bt-wrap` kini memakai rumus lebar dan gutter master shell pada seluruh breakpoint.
+- [x] Hero tetap full-width; isi hero mengikuti batas container homepage yang sama dengan logo/navbar, section, dan footer tanpa inset khusus atau geser manual.
+- [x] Memindahkan aturan jarak bawah section manfaat mobile setelah aturan padding section mobile agar jarak 50px tidak tertimpa shorthand CSS.
+- [x] Memakai ulang browser regression tests yang sudah ada untuk menguji keselarasan hero pada 320/390/768/1280px serta jarak footer 70px desktop dan 50px mobile.
+- [ ] Menunggu hasil validasi penuh dan deployment GitHub Pages untuk commit perbaikan ini.
+
 ## 30 Desember 2026 — penyelarasan lebar header dan footer global
 
 - [x] Menyatukan lebar maksimum container header dan footer pada 1180px sesuai acuan konten homepage.
