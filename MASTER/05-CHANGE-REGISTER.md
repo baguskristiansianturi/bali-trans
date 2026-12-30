@@ -247,3 +247,14 @@ Untuk setiap pembaruan Master, catat:
 - Tidak mengubah ukuran, tipografi, posisi, jarak, lebar konten, elemen pencarian, hashtag, maupun layout hero.
 - Memperbarui cache key `home.js` untuk memastikan browser mengambil copy baru.
 - Status: menunggu hasil deployment dan validasi browser pada commit terbaru.
+
+
+### 2026-12-31 — Penyempurnaan hashtag hero dan radius search bar
+- Mengganti label hashtag menjadi `#MuslimTourBali`, `#FamilyTrip`, `#TourPackages`, dan `#Itinerary`; sentence-style mixed case, bukan uppercase penuh.
+- Menormalkan tipografi ke Inter 500, ukuran 12px desktop dan 11px mobile, tanpa tracking berlebihan.
+- Memperhalus warna teks dan mengganti warna tanda `#` ke aksen sea-blue.
+- Hover/focus hanya menggunakan perubahan warna; underline dihilangkan.
+- Mengubah radius luar search bar menjadi 10px pada desktop dan mobile.
+- Menjaga jarak vertikal hero yang telah disepakati dan tidak mengubah struktur, lebar, posisi, atau copy hero.
+- Memperluas Chromium regression untuk memeriksa gaya hashtag dan radius search pada viewport 320, 390, 768, dan 1280px.
+- Status validasi dan deployment: menunggu workflow commit terbaru.
