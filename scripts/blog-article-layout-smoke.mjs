@@ -33,6 +33,7 @@ try {
       const title = header.querySelector('h1');
       const deck = header.querySelector('.bt-editorial-deck');
       const cover = document.querySelector('.bt-editorial-cover');
+      const editorialLayout = document.querySelector('.bt-editorial-layout');
       const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, width: r.width, right: r.right }; };
       return {
         breadcrumb: rect(breadcrumb),
@@ -40,6 +41,7 @@ try {
         title: rect(title),
         deck: rect(deck),
         cover: rect(cover),
+        editorialLayout: rect(editorialLayout),
         titleAlign: getComputedStyle(title).textAlign,
         coverRatio: getComputedStyle(cover.querySelector('img')).aspectRatio,
         viewportWidth: document.documentElement.clientWidth
@@ -48,6 +50,7 @@ try {
     assert.ok(Math.abs(layout.breadcrumb.left - layout.header.left) <= 1, viewport.label + ': breadcrumb and title header must share left edge');
     assert.ok(Math.abs(layout.breadcrumb.width - layout.header.width) <= 1, viewport.label + ': breadcrumb and title header must share width');
     assert.ok(Math.abs(layout.header.left - layout.cover.left) <= 1, viewport.label + ': title header and cover must share left edge');
+    assert.ok(Math.abs(layout.header.left - layout.editorialLayout.left) <= 1, viewport.label + ': title header and lower article content must share left edge');
     assert.ok(Math.abs(layout.header.width - layout.cover.width) <= 1, viewport.label + ': title header and cover must share width');
     assert.ok(layout.title.width <= layout.header.width + 1, viewport.label + ': H1 must fit inside aligned title header');
     assert.ok(layout.title.width >= layout.header.width * .9, viewport.label + ': H1 should use the balanced desktop/mobile text column');
