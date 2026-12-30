@@ -65,6 +65,8 @@ try {
         searchBottom: hero.querySelector('#btSearchForm').getBoundingClientRect().bottom,
         shortcutTop: hero.querySelector('.bt-search-shortcuts').getBoundingClientRect().top,
         categoryNavTop: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().top,
+        categoryNavBottom: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().bottom,
+        promoHeadTop: document.querySelector('.bt-home .bt-promo-section .bt-promo-head').getBoundingClientRect().top,
         heroBottom: hero.getBoundingClientRect().bottom,
         shortcutLabels: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => a.textContent.trim()),
         shortcutDecorations: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => ({ border: getComputedStyle(a).borderTopWidth, background: getComputedStyle(a).backgroundColor, padding: getComputedStyle(a).padding, fontFamily: getComputedStyle(a).fontFamily, fontWeight: getComputedStyle(a).fontWeight, textTransform: getComputedStyle(a).textTransform, textDecoration: getComputedStyle(a).textDecorationLine, color: getComputedStyle(a).color })),
@@ -101,6 +103,7 @@ try {
     assert.ok(Math.abs(layout.searchTop - layout.descriptionBottom - 40) <= 1, viewport.label + ': search bar must sit 40px below the short description');
     assert.ok(Math.abs(layout.shortcutTop - layout.searchBottom - 15) <= 1, viewport.label + ': hashtag row must sit 15px below the search bar');
     assert.ok(Math.abs(layout.categoryNavTop - layout.heroBottom - 15) <= 1, viewport.label + ': category cards must sit at least 15px below the hero');
+    assert.ok(Math.abs(layout.promoHeadTop - layout.categoryNavBottom - 40) <= 1, viewport.label + ': Special for You section heading must sit exactly 40px below the category cards');
     assert.deepEqual(layout.shortcutLabels, ['#MuslimTourBali', '#FamilyTrip', '#TourPackages', '#Itinerary'], viewport.label + ': hero hashtags must use sentence-style mixed case and the approved order');
     assert.ok(layout.shortcutDecorations.every(x => x.border === '0px' && x.padding === '0px' && x.fontFamily.toLowerCase().includes('inter') && x.fontWeight === '500' && x.textTransform === 'none' && x.textDecoration === 'none' && x.color === 'rgb(240, 245, 248)'), viewport.label + ': hashtags must use light Inter typography, mixed case, no underline, and no button treatment');
     assert.equal(layout.hashtagMarkColor, 'rgb(85, 173, 216)', viewport.label + ': hashtag marker must use the approved sea-blue accent');
