@@ -243,7 +243,7 @@
     const discoverySearchForm = header.querySelector('#btDiscoverySearchForm');
     const discoverySearchInput = header.querySelector('#btDiscoverySearchInput');
     const desktopSearchMedia = window.matchMedia('(min-width: 768px)');
-    const discoveryHero = document.querySelector('.bt-home .bt-hero, .bt-hero');
+    const getDiscoveryHero = () => document.querySelector('.bt-home .bt-hero, .bt-hero');
     let searchOpenedByScroll = false;
     let searchDismissedAtScroll = false;
     let searchHoverTimer = null;
@@ -265,7 +265,9 @@
       if (!open && discoverySearchInput) discoverySearchInput.value = '';
     }
     function updateScrollSearch() {
-      if (!desktopSearchMedia.matches || !discoveryHero) return;
+      if (!desktopSearchMedia.matches) return;
+      const discoveryHero = getDiscoveryHero();
+      if (!discoveryHero) return;
       const headerBottom = header.getBoundingClientRect().height;
       const heroHasPassed = discoveryHero.getBoundingClientRect().bottom <= headerBottom;
       if (!heroHasPassed) {
@@ -314,6 +316,15 @@
       } else updateScrollSearch();
     }, { passive: true });
     updateScrollSearch();
+    // The SPA homepage renders its hero after the shared shell initializes.
+    // Observe the app container so desktop scroll-search binds as soon as that hero exists.
+    const homeContentRoot = document.getElementById('appContainer');
+    if (homeContentRoot && 'MutationObserver' in window) {
+      const homeHeroObserver = new MutationObserver(() => {
+        if (getDiscoveryHero()) updateScrollSearch();
+      });
+      homeHeroObserver.observe(homeContentRoot, { childList: true, subtree: true });
+    }
     discoverySearchForm?.addEventListener('submit', event => {
       event.preventDefault();
       const query = String(discoverySearchInput?.value || '').trim();
