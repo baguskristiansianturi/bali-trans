@@ -975,3 +975,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Tambahkan tanggal publikasi dan nama penulis di bawah short description/deck, sebelum gambar cover; ikon kalender dan penulis berupa SVG kecil warna abu lembut.
 - [x] Atur ulang jarak deck → metadata → cover agar memiliki ruang napas yang konsisten pada desktop dan mobile.
 - [ ] Jalankan browser regression desktop/mobile, SEO monitor, dan deployment GitHub Pages.
+
+- [x] Perluasan helper pengukuran regression test agar memvalidasi jarak vertikal deck → metadata → cover, selain alignment horizontal.
