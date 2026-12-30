@@ -370,7 +370,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
 
 
 /* Bali Trans footer — white, four-zone desktop layout with compact mobile stacking. */
-.bt-site-footer{position:relative;isolation:isolate;overflow:hidden;margin:0;background:#fff;color:#334155;border-top:1px solid #e8edf2;font:400 13px/1.55 Inter,system-ui,sans-serif}
+.bt-site-footer{position:relative;isolation:isolate;overflow:hidden;margin-block-start:30px;background:#fff;color:#334155;border-top:1px solid #e8edf2;font:400 13px/1.55 Inter,system-ui,sans-serif}
 .bt-footer-inner{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter-desktop)));margin:0 auto;padding:38px 0 18px;display:grid;grid-template-columns:minmax(190px,230px) minmax(140px,160px) minmax(150px,180px) minmax(220px,240px);justify-content:space-between;align-items:start;column-gap:clamp(20px,3vw,42px);row-gap:28px}
 .bt-footer-identity{min-width:0;max-width:310px;margin:0}
 .bt-footer-brand{display:inline-flex;align-items:center;gap:10px;margin:0 0 13px;color:#172b4d;text-decoration:none}
