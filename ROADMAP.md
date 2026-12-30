@@ -320,3 +320,13 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Pertahankan satu sumber markup master di `assets/js/global-shell.js`.
 - [x] Tambahkan browser regression untuk urutan kolom desktop, warna latar, jumlah kartu, ikon sosial, dan overflow pada 320–1440px.
 - [ ] Tunggu hasil validasi browser seluruh halaman, inspeksi visual live desktop/mobile, dan deployment Pages.
+
+
+## 30 Desember 2026 — finalisasi footer global dan audit isolasi
+
+- [x] Hapus tautan Blog Bali Trans dari blok identitas footer; navigasi Blog pada header tetap tersedia.
+- [x] Hapus selector footer yang sudah tidak memiliki elemen pemakai (`.bt-footer-blog-link`, `.bt-footer-payment-spacer`).
+- [x] Perbarui browser regression agar memastikan footer bebas tautan Blog dan header tetap mengarah ke katalog Blog.
+- [x] Audit namespace footer: selector master terisolasi pada `.bt-site-footer` / `.bt-footer-*`; breakpoint responsif dipertahankan sebagai override yang disengaja.
+- [x] Pastikan markup footer tetap dirakit dari satu file JS global dan tidak memiliki handler footer duplikat.
+- [ ] Jalankan ulang validasi penuh dan deploy untuk commit perubahan ini; audit terpisah untuk pemecahan CSS halaman informasi masih ditunda demi menjaga cascade halaman yang sudah disetujui.
