@@ -990,3 +990,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Confirm source validation and browser checks pass.
 - [ ] Confirm GitHub Pages deployment succeeds for the exact source commit.
 - [ ] Inspect the published desktop and mobile header visually; automated checks do not replace this review.
+
+- [x] Bump the shared shell CSS/JS cache keys in `index.html` for the navbar/sticky-header update.

@@ -111,3 +111,5 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - Header bersama sticky pada desktop dan mobile, termasuk homepage dan variasi halaman rental.
 - Sumber markup tetap `assets/js/global-shell.js`; seluruh aturan header berada di `assets/css/global-shell.css`. Tidak ditambahkan modul JavaScript atau stylesheet baru.
 - Pengujian responsive dan deployment dicatat setelah workflow selesai; inspeksi visual manual tetap menjadi pemeriksaan terpisah.
+
+- Cache-busting versions for the shared global shell CSS and JS were updated in the SPA entry point so the new desktop layout and sticky behavior are not masked by stale browser assets.

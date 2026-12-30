@@ -151,3 +151,5 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Header sticky positioning is retained on all viewport sizes; homepage and rental-page CSS exceptions that previously forced relative/absolute positioning were adjusted.
 - Source files changed: `assets/js/global-shell.js` and `assets/css/global-shell.css`; no new CSS/JS files or duplicate event handlers.
 - Validation and Pages deployment are pending for this change. Do not call it complete until the matching workflow run succeeds and the live site is checked.
+
+- Bumped the shared shell CSS/JS query versions in `index.html` to prevent the previous header assets from being served from browser cache.

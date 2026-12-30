@@ -234,3 +234,5 @@ Direct-to-main delivery only; no PR was opened.
 - Ensure the shared header remains sticky at desktop and mobile breakpoints, including the homepage and rental-page shell variants.
 - Keep the implementation in the existing shared files only: `assets/js/global-shell.js` and `assets/css/global-shell.css`; do not add duplicate scripts/stylesheets.
 - Pending: run source/browser validation, verify GitHub Pages deployment, and visually inspect the published header at desktop and mobile widths.
+
+- Bump the shared shell CSS/JS cache keys in `index.html` so the published SPA requests the updated desktop navigation and sticky-header code.
