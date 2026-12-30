@@ -325,3 +325,14 @@ Untuk setiap pembaruan Master, catat:
 - Menetapkan 40px antara kartu kategori dan heading section “SPESIAL UNTUK ANDA — Promo & Penawaran” untuk semua viewport yang diuji.
 - Menambahkan assertion browser regression pada viewport 320/390/768/1280px.
 - Perubahan terbatas pada section promo homepage; validasi/deployment menunggu workflow.
+
+## 2026-12-31 — Ritme vertikal seluruh section homepage
+
+- Komponen terdampak: `assets/js/views/home.js`, `index.html`, dan `scripts/homepage-layout-smoke.mjs`.
+- Dokumen Master terkait: `MASTER/00-SYSTEM-MAP.md` dan `ROADMAP.md`.
+- Sebelumnya: padding section 25px desktop dan 18px mobile, jarak Promo 40px, serta jarak bawah section manfaat 70px desktop/50px mobile.
+- Terbaru: ritme antar konten section menjadi 60px (padding 30px pada sisi bawah section sebelumnya + 30px pada sisi atas section berikutnya); jarak pembuka dari navigasi kategori ke Promo 60px; jarak konten manfaat terakhir ke footer 60px.
+- Cakupan: Promo & Penawaran, Destinasi, Aktivitas Seru di Bali, Pilihan Perjalanan, Blog Bali Trans, dan Mengapa Memilih Bali Trans.
+- Tidak mengubah urutan, konten, lebar, komponen, atau perilaku section; hanya jarak vertikal. Mobile memakai aturan ritme yang sama, bukan override lebih kecil.
+- Pemeriksaan: browser regression diperluas untuk memeriksa urutan dan jarak pada viewport 320, 390, 768, dan 1280px. Hasil CI/deployment dicatat setelah workflow selesai.
+- Commit penerapan: dicatat setelah perubahan kode dan dokumentasi selesai.
