@@ -974,6 +974,8 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Hapus garis pemisah di bawah header editorial pada desktop dan mobile.
 - [x] Tambahkan tanggal publikasi dan nama penulis di bawah short description/deck, sebelum gambar cover; ikon kalender dan penulis berupa SVG kecil warna abu lembut.
 - [x] Atur ulang jarak deck → metadata → cover agar memiliki ruang napas yang konsisten pada desktop dan mobile.
-- [ ] Jalankan browser regression desktop/mobile, SEO monitor, dan deployment GitHub Pages.
+- [x] Browser regression artikel desktop 1280 px dan mobile 390 px PASS pada run `52754553514`; divider hilang, tanggal/penulis tampil, ikon 14 px, dan jarak deck → metadata → cover lolos.
+- [x] SEO Monitor run `52754553505` SUCCESS; GitHub Pages deployment run `52754553448` SUCCESS pada commit `750662af848229517711cdcbb412abd8a5446a14`.
+- [!] Source validation keseluruhan masih gagal di Admin CMS (`scripts/admin-api-workspace-smoke.mjs:213`, timeout menunggu `#fleetCategorySelect`); tes artikel yang berjalan sebelumnya PASS. Pemeriksaan visual langsung URL publik belum tersedia pada sesi ini.
 
 - [x] Perluasan helper pengukuran regression test agar memvalidasi jarak vertikal deck → metadata → cover, selain alignment horizontal.
