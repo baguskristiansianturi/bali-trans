@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(4175, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const viewport of [{ width: 390, height: 844, label: 'mobile' }, { width: 1280, height: 900, label: 'desktop' }]) {
+  for (const viewport of [{ width: 320, height: 740, label: 'mobile-small' }, { width: 390, height: 844, label: 'mobile' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     await page.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-home .bt-hero', { timeout: 15000 });
@@ -46,19 +46,25 @@ try {
         copyLeft: copyLead.getBoundingClientRect().left,
         heroLeft: hero.getBoundingClientRect().left,
         textAlign: getComputedStyle(copy).textAlign,
-        viewportWidth: document.documentElement.clientWidth
+        viewportWidth: document.documentElement.clientWidth,
+        benefitColumns: getComputedStyle(document.querySelector('.bt-home .bt-benefit-band')).gridTemplateColumns.split(' ').length,
+        reviewSectionCount: document.querySelectorAll('#bt-reviews, .bt-review-section, .bt-review-grid, [data-review-carousel]').length,
+        pageScrollWidth: document.documentElement.scrollWidth
       };
     });
     assert.ok(layout.headerBottom <= layout.heroTop + 1, viewport.label + ': header must occupy its own layout row above the hero');
     assert.equal(layout.headerPosition, 'sticky', viewport.label + ': homepage header must remain sticky');
-    assert.equal(layout.desktopUtilitiesVisible, viewport.label === 'desktop', viewport.label + ': desktop utility navigation visibility must match the viewport');
-    assert.equal(layout.mobileToggleVisible, viewport.label === 'mobile', viewport.label + ': hamburger visibility must remain mobile-only');
+    assert.equal(layout.desktopUtilitiesVisible, viewport.width > 760, viewport.label + ': desktop utility navigation visibility must match the viewport');
+    assert.equal(layout.mobileToggleVisible, viewport.width <= 760, viewport.label + ': hamburger visibility must remain mobile-only');
     assert.equal(layout.desktopUtilityCount, 5, viewport.label + ': desktop utility navigation must retain five actions');
+    assert.equal(layout.reviewSectionCount, 0, viewport.label + ': homepage review section and carousel must be fully removed');
+    assert.equal(layout.benefitColumns, viewport.width > 900 ? 4 : 2, viewport.label + ': why-choose-us benefits must use four desktop columns and two smaller-screen columns');
+    assert.equal(layout.pageScrollWidth, layout.viewportWidth, viewport.label + ': homepage must not overflow horizontally');
     if (viewport.label === 'desktop') {
       assert.equal(layout.desktopIconColor, 'rgb(167, 178, 189)', 'desktop: utility icons must use a soft muted grey');
       assert.equal(layout.desktopLinkTextColor, 'rgb(51, 65, 85)', 'desktop: utility link text color must remain unchanged');
     }
-    if (viewport.label === 'mobile') {
+    if (viewport.width <= 760) {
       const mobileToggle = page.locator('#mobileMenuButton');
       await mobileToggle.click();
       assert.equal(await mobileToggle.getAttribute('aria-expanded'), 'true', 'mobile: hamburger must still open the existing menu');
