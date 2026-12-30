@@ -180,3 +180,9 @@ Matriks keputusan seluruh 70 berkas HTML dan route SPA/query disimpan di MASTER/
 - Sumber gambar, kredit fotografer, dan jenis lisensi boleh ditampilkan sebagai teks; jangan menjadikannya tautan keluar.
 - Gambar, font, dan resource teknis eksternal bukan tautan navigasi; jangan mengubah atau menghapusnya hanya karena berasal dari CDN/sumber gambar, kecuali ada keputusan terpisah untuk self-host.
 - Semua tautan dinamis harus divalidasi agar hanya menerima path internal. Aturan ini ditegakkan melalui scripts/no-external-links.mjs pada workflow validasi.
+
+
+## Homepage hero — hashtag search topics (31 December 2026)
+
+- Maintain exactly 40px vertical spacing between the search form and the topic hashtag row on desktop and mobile.
+- The row contains `#MUSLIMTOURBALI`, `#FAMILYTRIP`, `#TOURPACKAGES`, and `#ITINERARY` as clean text links only: no icons, button backgrounds, borders, pills, or button padding.
