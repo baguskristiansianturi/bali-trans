@@ -1012,3 +1012,10 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] GitHub Pages deployment succeeded for commit `264f507b116259c79baac6f2e3b970649b26f25b` (run `52758426876`).
 - [!] Overall source validation still fails at the unrelated Admin CMS/Fleet test `scripts/admin-api-workspace-smoke.mjs:213`, timing out while waiting for `#fleetCategorySelect` options. Do not attribute this to the navbar change.
 - [ ] Manual visual inspection of the published URL on a real desktop and Android device remains outstanding.
+
+
+## 30 Desember 2026 — penyempurnaan warna ikon navbar desktop
+
+- [x] Ubah warna ikon SVG utilitas desktop menjadi abu lembut tanpa mengubah warna teks, ukuran, ketebalan garis, jarak, susunan, atau interaksi.
+- [x] Batasi perubahan pada ikon utilitas desktop; menu hamburger dan seluruh tampilan mobile tetap tidak diubah.
+- [x] Tambahkan browser assertion untuk warna ikon dan kestabilan warna teks; hasil workflow dicatat setelah selesai.
