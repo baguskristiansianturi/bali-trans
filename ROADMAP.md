@@ -4,7 +4,9 @@
 - [x] Menjaga lebar header/footer tetap konsisten pada halaman dengan konten lebih sempit, termasuk detail artikel blog.
 - [x] Menggunakan aturan container dasar yang sama; tidak menambah override CSS per halaman atau tambalan selector.
 - [x] Menambahkan browser regression check untuk memastikan batas kiri dan kanan container header/footer sejajar pada desktop.
-- [ ] Menunggu validasi penuh dan deployment GitHub Pages sebelum menandai rilis selesai.
+- [x] Deployment GitHub Pages berhasil untuk commit `ef4124f82c609b2e37daa101ef77ca78ec12108d`.
+- [x] Browser regression kerangka global/footer, homepage header/hero, dan artikel/katalog blog lulus; pemeriksaan keselarasan header-footer lulus pada seluruh halaman kerangka global.
+- [ ] Validasi penuh masih gagal pada pengujian Admin CMS (`admin-api-workspace-smoke.mjs`, timeout menunggu kondisi workspace); kegagalan berada di luar komponen header/footer dan perlu ditangani terpisah.
 
 # Bali Trans — Roadmap
 
