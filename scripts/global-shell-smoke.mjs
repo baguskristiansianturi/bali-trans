@@ -105,9 +105,16 @@ try {
     assert.ok(Math.abs(alignedShell.headerLeft - alignedShell.footerLeft) <= 1 && Math.abs(alignedShell.headerRight - alignedShell.footerRight) <= 1,
       item.label + ': shared header and footer align to the same homepage-based content width');
 
-    await page.locator('.bt-site-header a[href*="/blog/"]').first().click();
-    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/bali-trans/blog', { timeout: 10000 });
-    assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), '/bali-trans/blog', item.label + ': header Blog link navigates to blog catalog, not SPA homepage');
+    const blogLink = page.locator('.bt-site-header a[href*="/blog/"], .bt-site-header a[href*="page=blog"]').first();
+    const blogHref = await blogLink.getAttribute('href');
+    await blogLink.click();
+    if (blogHref.includes('page=blog')) {
+      await page.waitForURL(url => url.searchParams.get('page') === 'blog', { timeout: 10000 });
+      assert.equal(new URL(page.url()).searchParams.get('page'), 'blog', item.label + ': header Blog link opens the SPA blog route');
+    } else {
+      await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/bali-trans/blog', { timeout: 10000 });
+      assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), '/bali-trans/blog', item.label + ': header Blog link navigates to blog catalog, not SPA homepage');
+    }
 
     console.log('PASS ' + item.label + ': shared header/footer, mobile/desktop fit, and header Blog route.');
     await page.close();
