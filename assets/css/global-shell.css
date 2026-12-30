@@ -115,7 +115,7 @@ body.checkout-mode #appContainer{padding-bottom:0!important}
 
 
 /* Homepage header/footer match the approved Bali Trans destination-first design. */
-.bt-home-view .bt-home-site-header{position:absolute!important;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;border:0!important;border-bottom:1px solid rgba(220,229,236,.68)!important;box-shadow:none!important;backdrop-filter:blur(7px)}
+.bt-home-view .bt-home-site-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:1000;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;border:0!important;border-bottom:1px solid rgba(220,229,236,.68)!important;box-shadow:none!important;backdrop-filter:blur(7px)}
 body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0!important;left:0!important;right:0!important;inset:0 0 auto!important;display:block!important;width:100%!important;opacity:1!important;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;background-image:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.45))!important;border:0!important;border-bottom:1px solid rgba(220,229,236,.68)!important;box-shadow:none!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
 .bt-home-site-header .bt-header-row{min-height:var(--bt-header-height)!important;gap:20px}
 .bt-home-site-header .bt-home-brand{gap:7px}
@@ -137,7 +137,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:absolute!important;top:0
  .bt-home-site-header .bt-home-nav a{font-size:9px}
 }
 @media(max-width:700px){
- body.bt-home-view:not(.bt-rental-page-shell) .bt-home-site-header{position:absolute!important}
+ body.bt-home-view:not(.bt-rental-page-shell) .bt-home-site-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important}
  .bt-home-site-header .bt-header-row{min-height:var(--bt-header-height)!important;padding-inline:8px}
  .bt-home-site-header .bt-home-nav{display:none}
  .bt-home-site-header .bt-home-brand .bt-brand-mark{width:37px;height:37px}
