@@ -1434,3 +1434,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Menghapus override Blog yang sebelumnya membuat `.bt-site-header .bt-shell` selebar viewport (`max-width:100%`) serta gutter 12/16 px yang tidak sama dengan frame konten.
 - Menetapkan header row Blog tanpa padding tambahan agar gutter hanya dikendalikan shell global.
 - Belum ada klaim browser visual QA atau deployment pada catatan ini; validasi responsive dan status Pages harus diperiksa setelah perubahan.
+
+
+### Validasi dan deployment — 30 Desember 2026
+
+- GitHub Pages deployment run `52740395675` pada commit `fce647b688b36c94b31a7381e78d332b6b57f41b` completed **SUCCESS**. Build dan upload artifact berhasil, kemudian job deploy website berhasil.
+- SEO Monitor run `52740395591` completed **SUCCESS**.
+- Source validation run `52740395640` masih berjalan ketika catatan ini diperbarui; pemeriksaan JavaScript syntax, route/content references, dan instalasi Chromium telah lulus. Shared shell/footer route regression masih berjalan.
+- URL publik: `https://baguskristiansianturi.github.io/bali-trans/`. Akses browser langsung untuk memeriksa visual halaman Blog dan Pustaka Blok tidak tersedia pada sesi ini; jangan mengklaim pengukuran visual final telah dilakukan.
