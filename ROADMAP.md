@@ -1,3 +1,12 @@
+## 31 Desember 2026 — perbaikan struktur konten hero homepage
+
+- [x] Mempertahankan `.bt-hero-copy` sebagai container luar `.bt-wrap` dengan lebar dan batas kiri/kanan mengikuti master shell.
+- [x] Memindahkan batas lebar 60% ke elemen isi bagian dalam `.bt-hero-content`, tanpa centering atau pergeseran horizontal.
+- [x] Pada layar mobile, elemen isi memakai lebar shell yang tersedia; hero background tetap full-width.
+- [x] Mempertahankan heading desktop 44px/600 dan deskripsi 16px, termasuk layar sangat kecil.
+- [x] Memperluas browser regression test untuk memastikan lebar 60% desktop dan alignment shell pada 320/390/768/1280px.
+- [ ] Menunggu validasi CI, deployment GitHub Pages, dan pemeriksaan URL live.
+
 ## 30 Desember 2026 — penyatuan grid homepage dengan master shell
 
 - [x] Menghapus override gutter homepage mobile yang membuat tepi konten berbeda dari navbar/footer; `.bt-wrap` kini memakai rumus lebar dan gutter master shell pada seluruh breakpoint.

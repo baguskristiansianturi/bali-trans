@@ -83,7 +83,16 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 - Berkas bersama berdampak ke banyak halaman dan memerlukan pengujian ulang.
 - Commit yang berhasil bukan bukti bahwa penerapan berhasil atau tampilan sudah benar.
 
-## 7. Aturan Pembaruan
+## 7. Struktur hero homepage — keputusan 31 Desember 2026
+
+- Sumber penerapan hero homepage: `assets/js/views/home.js`.
+- `.bt-hero` dan gambar latar tetap full-width.
+- `.bt-hero-copy` adalah container luar `.bt-wrap`; lebar, gutter, dan posisi horizontalnya wajib mengikuti master shell yang sama dengan navbar, section homepage, dan footer.
+- `.bt-hero-content` adalah pembungkus isi di dalam shell: lebar 60% pada desktop, 100% pada mobile, dan selalu rata kiri. Jangan memberi `margin-inline:auto`, transform, atau offset horizontal pada blok isi.
+- Perubahan lebar isi hero tidak boleh mengubah lebar atau posisi container master.
+- Browser regression `scripts/homepage-layout-smoke.mjs` memeriksa keselarasan tepi shell serta proporsi blok isi di beberapa breakpoint.
+
+## 8. Aturan Pembaruan
 
 Setiap perubahan pada kelompok halaman, komponen global, rute, berkas data acuan, atau alur penerapan harus diikuti pembaruan catatan Master terkait. Jika perubahan memengaruhi beberapa komponen, sebutkan semuanya. Jangan tandai peta ini terkini sebelum penerapan yang berubah benar-benar diperiksa.
 

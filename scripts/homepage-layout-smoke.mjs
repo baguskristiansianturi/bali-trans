@@ -30,7 +30,7 @@ try {
       const header = document.querySelector('.bt-site-header');
       const hero = document.querySelector('.bt-home .bt-hero');
       const copy = hero.querySelector('.bt-hero-copy');
-      const copyLead = copy.firstElementChild;
+      const copyLead = copy.querySelector('.bt-hero-content');
       return {
         headerBottom: header.getBoundingClientRect().bottom,
         heroTop: hero.getBoundingClientRect().top,
@@ -46,6 +46,8 @@ try {
         copyLeft: copyLead.getBoundingClientRect().left,
         contentLeft: copy.getBoundingClientRect().left,
         contentWidth: copy.getBoundingClientRect().width,
+        contentBlockWidth: copyLead.getBoundingClientRect().width,
+        contentBlockLeft: copyLead.getBoundingClientRect().left,
         shellGutter: getComputedStyle(document.documentElement).getPropertyValue('--bt-shell-gutter').trim(),
         shellMax: getComputedStyle(document.documentElement).getPropertyValue('--bt-shell-max-width').trim(),
         wrapWidth: getComputedStyle(copy).width,
@@ -87,6 +89,9 @@ try {
     assert.equal(layout.heroBackgroundImages, 1, viewport.label + ': one background image must be present');
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
     assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must start at the shared content container edge');
+    if (viewport.width > 760) assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth * 0.6) <= 2, viewport.label + ': inner hero content must occupy 60% of the shared shell');
+    else assert.ok(Math.abs(layout.contentBlockWidth - layout.contentWidth) <= 1, viewport.label + ': mobile hero content must use the available shared shell width');
+    assert.ok(Math.abs(layout.contentBlockLeft - layout.contentLeft) <= 1, viewport.label + ': inner hero content must remain left-aligned to the shared shell');
     assert.ok(Math.abs(layout.contentLeft - layout.brandLeft) <= 1, viewport.label + ': homepage content must align with the navbar brand edge; measured ' + JSON.stringify({ contentLeft: layout.contentLeft, brandLeft: layout.brandLeft, footerLeft: layout.footerLeft, sectionLeft: layout.sectionLeft, contentWidth: layout.contentWidth, shellGutter: layout.shellGutter, shellMax: layout.shellMax, wrapWidth: layout.wrapWidth }));
     assert.ok(Math.abs(layout.contentLeft - layout.footerLeft) <= 1, viewport.label + ': homepage content must align with the footer shell edge');
     assert.ok(Math.abs(layout.contentLeft - layout.sectionLeft) <= 1, viewport.label + ': hero and homepage sections must share one horizontal grid');

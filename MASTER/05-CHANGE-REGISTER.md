@@ -17,6 +17,17 @@ Untuk setiap pembaruan Master, catat:
 - Pemeriksaan yang dilakukan.
 - Status penerapan website jika kode website berubah.
 
+## 2026-12-31 — Struktur lebar isi hero homepage
+
+- Komponen terdampak: hero homepage pada `assets/js/views/home.js` dan browser regression `scripts/homepage-layout-smoke.mjs`.
+- Dokumen Master terkait: `MASTER/00-SYSTEM-MAP.md`, `ROADMAP.md`, dan daftar perubahan ini.
+- Sebelumnya: `.bt-hero-copy` menjadi container shell sekaligus dibatasi 60% dan dipusatkan, sehingga tepi kiri isi hero bergeser dari batas logo/navbar dan footer.
+- Terbaru: `.bt-hero-copy` tetap menjadi `.bt-wrap` penuh; elemen anak `.bt-hero-content` memegang lebar 60% desktop dan 100% pada mobile, selalu mulai dari tepi kiri shell.
+- Tipografi: heading desktop 44px/600 dan deskripsi 16px di seluruh ukuran layar.
+- Tidak ada perubahan pada navbar, footer, shell global, rute, atau JavaScript interaksi pencarian.
+- Pemeriksaan: browser regression diperluas untuk mengukur alignment dan proporsi isi pada 320, 390, 768, dan 1280px; hasil CI/deployment menunggu.
+- Commit: menunggu penerapan.
+
 ## Catatan Awal
 
 ### 2026-11-01 — Inventaris Awal Cetak Biru Master
