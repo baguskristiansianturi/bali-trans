@@ -88,7 +88,7 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 - Sumber penerapan hero homepage: `assets/js/views/home.js`.
 - `.bt-hero` dan gambar latar tetap full-width.
 - `.bt-hero-copy` adalah container luar `.bt-wrap`; lebar, gutter, dan posisi horizontalnya wajib mengikuti master shell yang sama dengan navbar, section homepage, dan footer.
-- `.bt-hero-content` adalah pembungkus isi di dalam shell: lebar 60% pada desktop, 100% pada mobile, dan selalu rata kiri. Jangan memberi `margin-inline:auto`, transform, atau offset horizontal pada blok isi.
+- `.bt-hero-content` adalah pembungkus isi di dalam shell: lebar 70% pada desktop, 100% pada mobile, dan selalu rata kiri. Jangan memberi `margin-inline:auto`, transform, atau offset horizontal pada blok isi.
 - Perubahan lebar isi hero tidak boleh mengubah lebar atau posisi container master.
 - Browser regression `scripts/homepage-layout-smoke.mjs` memeriksa keselarasan tepi shell serta proporsi blok isi di beberapa breakpoint. Setiap perubahan sumber `home.js` wajib disertai pembaruan query versi script di `index.html` agar browser tidak menggunakan aset JavaScript lama dari cache.
 
