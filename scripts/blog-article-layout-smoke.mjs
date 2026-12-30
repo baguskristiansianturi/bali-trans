@@ -36,6 +36,8 @@ try {
       const cover = document.querySelector('.bt-editorial-cover');
       const editorialLayout = document.querySelector('.bt-editorial-layout');
       const discovery = document.querySelector('.bt-article-discovery');
+      const toc = document.querySelector('.bt-editorial-toc');
+      const activeTocLink = toc.querySelector('a[aria-current="location"]');
       const discoveryGrid = document.querySelector('.bt-article-discovery__grid');
       const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; };
       return {
@@ -49,6 +51,13 @@ try {
         cover: rect(cover),
         editorialLayout: rect(editorialLayout),
         discovery: rect(discovery),
+        toc: rect(toc),
+        tocBorderLeft: getComputedStyle(toc).borderLeftWidth,
+        tocBorderTop: getComputedStyle(toc).borderTopWidth,
+        tocBorderBottom: getComputedStyle(toc).borderBottomWidth,
+        tocBackground: getComputedStyle(toc).backgroundColor,
+        tocLinkFontSize: getComputedStyle(toc.querySelector('a')).fontSize,
+        tocActiveBackground: activeTocLink ? getComputedStyle(activeTocLink).backgroundColor : 'missing',
         discoveryColumns: getComputedStyle(discoveryGrid).gridTemplateColumns,
         relatedStoryCount: discovery.querySelectorAll('.bt-article-related .bt-related-card').length,
         otherCategoryCount: discovery.querySelectorAll('.bt-category-mini-card').length,
@@ -73,13 +82,22 @@ try {
     assert.ok(layout.cover.top >= layout.byline.bottom + 18, viewport.label + ': cover must have breathing room below metadata');
     assert.ok(layout.bylineItems.every(item => item.iconWidth >= 13 && item.iconWidth <= 15), viewport.label + ': metadata SVG icons must stay compact');
     assert.equal(layout.relatedStoryCount, 4, viewport.label + ': show four same-category story rows');
+    assert.ok(layout.toc.height > 0, viewport.label + ': table of contents must remain visible');
+    assert.notEqual(layout.tocActiveBackground, 'missing', viewport.label + ': one table-of-contents item must be active');
+    assert.notEqual(layout.tocActiveBackground, 'rgba(0, 0, 0, 0)', viewport.label + ': active table-of-contents item must retain its soft highlight');
+    assert.equal(layout.tocBackground, 'rgba(0, 0, 0, 0)', viewport.label + ': table of contents must keep its transparent surface');
     assert.equal(layout.otherCategoryCount, 2, viewport.label + ': show two compact links to other categories');
     assert.ok(Math.abs(layout.discovery.left - layout.editorialLayout.left) <= 1, viewport.label + ': related-story section must align with the article/TOC left edge');
     assert.ok(Math.abs(layout.discovery.width - layout.editorialLayout.width) <= 1, viewport.label + ': related-story section must match the article layout width');
     if (viewport.label === 'desktop') {
+      assert.equal(layout.tocBorderLeft, '2px', 'desktop: table of contents must retain its sage left accent');
+      assert.equal(layout.tocBorderTop, '0px', 'desktop: table of contents must not gain a top border');
       assert.equal(layout.discoveryColumns.split(' ').length, 2, 'desktop: discovery must use two columns');
       assert.ok(layout.categorySide.left > layout.discovery.left, 'desktop: other categories must sit in the right column');
     } else {
+      assert.equal(layout.tocBorderLeft, '0px', 'mobile: table of contents must not use the desktop left accent');
+      assert.equal(layout.tocBorderTop, '1px', 'mobile: table of contents must retain its top divider');
+      assert.equal(layout.tocBorderBottom, '1px', 'mobile: table of contents must retain its bottom divider');
       assert.equal(layout.discoveryColumns.split(' ').length, 1, 'mobile: discovery columns must stack');
       assert.ok(layout.categorySide.top > layout.discovery.top, 'mobile: other categories must stack below same-category stories');
     }
