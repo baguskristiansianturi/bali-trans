@@ -1498,3 +1498,8 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 
 ### Status verifikasi
 - Source change disiapkan untuk commit langsung ke `main`; hasil browser regression, SEO/source validation, deployment, dan live URL check harus dicatat setelah workflow selesai.
+
+
+### Koreksi regression test — 30 Desember 2026
+- Browser test awal mencapai halaman dan seluruh pemeriksaan sebelumnya lulus, tetapi gagal pada assertion lama yang hanya menerima `text-align:left`; Chromium melaporkan nilai ekuivalen `start` untuk teks yang tetap rata kiri.
+- Assertion diperbaiki agar menerima `left` dan `start`. Tidak ada perubahan pada CSS/layout dari koreksi test ini. Validasi ulang dan deployment ulang berjalan pada commit berikutnya.
