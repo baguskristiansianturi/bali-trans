@@ -383,6 +383,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
 .bt-footer-about-link{display:inline-flex;align-items:center;gap:2px;color:#315b8f;font-size:11px;font-weight:650;text-decoration:none;white-space:nowrap;vertical-align:baseline}
 .bt-footer-about-link:hover,.bt-footer-about-link:focus-visible{color:#172b4d;text-decoration:underline;text-underline-offset:3px}
 .bt-footer-about-arrow{display:block;flex:0 0 10px;width:10px;height:10px}
+.bt-footer-blog-link{display:inline-flex;align-items:center;margin-top:10px;color:#315b8f;font-size:11px;font-weight:700;text-decoration:none}.bt-footer-blog-link:hover,.bt-footer-blog-link:focus-visible{color:#172b4d;text-decoration:underline;text-underline-offset:3px}
 .bt-footer-links{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:10px}
 .bt-footer-links h2,.bt-payment-methods h2{margin:2px 0 5px;color:#172b4d;font-size:12px;font-weight:750;line-height:1.4}
 .bt-footer-links a{color:#64748b;font-size:11px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
