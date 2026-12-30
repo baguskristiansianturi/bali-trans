@@ -64,6 +64,8 @@ try {
         searchTop: hero.querySelector('#btSearchForm').getBoundingClientRect().top,
         searchBottom: hero.querySelector('#btSearchForm').getBoundingClientRect().bottom,
         shortcutTop: hero.querySelector('.bt-search-shortcuts').getBoundingClientRect().top,
+        categoryNavTop: document.querySelector('.bt-home .bt-category-nav').getBoundingClientRect().top,
+        heroBottom: hero.getBoundingClientRect().bottom,
         shortcutLabels: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => a.textContent.trim()),
         shortcutDecorations: [...hero.querySelectorAll('.bt-search-shortcuts a')].map(a => ({ border: getComputedStyle(a).borderTopWidth, background: getComputedStyle(a).backgroundColor, padding: getComputedStyle(a).padding })),
         pageScrollWidth: document.documentElement.scrollWidth
@@ -96,6 +98,7 @@ try {
     assert.equal(layout.familyOverlays, 0, viewport.label + ': no second hero image may overlap the background');
     assert.ok(Math.abs(layout.searchTop - layout.descriptionBottom - 40) <= 1, viewport.label + ': search bar must sit 40px below the short description');
     assert.ok(Math.abs(layout.shortcutTop - layout.searchBottom - 15) <= 1, viewport.label + ': hashtag row must sit 15px below the search bar');
+    assert.ok(Math.abs(layout.categoryNavTop - layout.heroBottom - 15) <= 1, viewport.label + ': category cards must sit at least 15px below the hero');
     assert.deepEqual(layout.shortcutLabels, ['#MUSLIMTOURBALI', '#FAMILYTRIP', '#TOURPACKAGES', '#ITINERARY'], viewport.label + ': hero hashtags must use the approved labels and order');
     assert.ok(layout.shortcutDecorations.every(x => x.border === '0px' && x.padding === '0px'), viewport.label + ': hashtags must not look like bordered buttons');
     assert.ok(Math.abs(layout.copyLeft - layout.contentLeft) <= 1, viewport.label + ': hero content must start at the shared content container edge');
