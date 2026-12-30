@@ -1,3 +1,11 @@
+# 31 Desember 2026 — navbar dua tingkat
+
+- [x] Menata navbar menjadi dua baris: baris utama 55px dan baris navigasi kategori 40px (total 95px).
+- [x] Menambahkan tautan Thing to Do in Bali, Popular Tours, Popular Destinations, dan Culture and Budaya pada baris kedua.
+- [x] Menjaga logo dan kontrol utama tetap pada baris pertama; tautan baris kedua memiliki area interaksi 30px dan tanpa dekorasi tombol.
+- [x] Menyediakan rail horizontal yang dapat digeser pada layar mobile tanpa menyebabkan overflow halaman.
+- [ ] Menjalankan regression test shared-shell, memeriksa navigasi desktop/mobile, dan memastikan deployment GitHub Pages terbaru.
+
 # 31 Desember 2026 — proporsi navbar global
 
 - [x] Mengurangi tinggi bidang/background navbar desktop dari 68px menjadi 60px dan mobile dari 58px menjadi 54px.

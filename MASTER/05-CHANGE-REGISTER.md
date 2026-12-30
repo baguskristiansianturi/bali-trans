@@ -1,3 +1,11 @@
+
+### 2026-12-31 — Navbar dua tingkat
+
+- Mengubah header bersama menjadi dua baris: 55px navbar utama + 40px secondary navigation.
+- Menambahkan empat tautan discovery: Thing to Do in Bali, Popular Tours, Popular Destinations, Culture and Budaya.
+- Area tautan baris kedua setinggi 30px; rail horizontal responsif pada mobile.
+- Memperbarui browser regression test untuk tinggi, urutan label, dan struktur kedua baris.
+- Status validasi dan deployment dicatat setelah workflow selesai.
 # 05 — Daftar Perubahan Master
 
 ## 2026-12-31 — Proporsi navbar global

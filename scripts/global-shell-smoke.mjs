@@ -76,7 +76,7 @@ try {
       height: el.getBoundingClientRect().height,
       logoWidth: el.querySelector('.bt-brand-mark')?.getBoundingClientRect().width
     }));
-    assert.equal(mobileHeader.height, 54, item.label + ': mobile navbar background height is reduced to 54px');
+    assert.equal(mobileHeader.height, 95, item.label + ': two-row mobile navbar totals 95px');
 
 
     const structure = await page.evaluate(() => ({
@@ -101,6 +101,9 @@ try {
       const logo = el.querySelector('.bt-brand-mark');
       return {
         height: el.getBoundingClientRect().height,
+        rowHeight: el.querySelector('.bt-header-row')?.getBoundingClientRect().height,
+        secondaryHeight: el.querySelector('.bt-secondary-nav')?.getBoundingClientRect().height,
+        secondaryLinks: [...el.querySelectorAll('.bt-secondary-nav-links a')].map(a => a.textContent.trim()),
         logoWidth: logo?.getBoundingClientRect().width,
         localeBorder: locale ? getComputedStyle(locale).borderTopWidth : null,
         localeBackground: locale ? getComputedStyle(locale).backgroundColor : null,
@@ -109,7 +112,10 @@ try {
         iconTextGap: link ? getComputedStyle(link).gap : null
       };
     });
-    assert.equal(desktopHeader.height, 60, item.label + ': desktop navbar background height is set to 60px');
+    assert.equal(desktopHeader.height, 95, item.label + ': two-row desktop navbar totals 95px');
+    assert.equal(desktopHeader.rowHeight, 55, item.label + ': primary navbar row is exactly 55px');
+    assert.equal(desktopHeader.secondaryHeight, 40, item.label + ': secondary navigation row is exactly 40px');
+    assert.deepEqual(desktopHeader.secondaryLinks, ['Thing to Do in Bali', 'Popular Tours', 'Popular Destinations', 'Culture and Budaya'], item.label + ': secondary navigation labels and order remain exact');
     assert.equal(desktopHeader.logoWidth, 42, item.label + ': desktop logo size remains unchanged');
     if (desktopHeader.localeBorder !== null) {
       assert.equal(desktopHeader.localeBorder, '0px', item.label + ': navbar language selector has no border');

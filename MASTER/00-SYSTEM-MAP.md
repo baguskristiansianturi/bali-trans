@@ -83,7 +83,15 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 - Berkas bersama berdampak ke banyak halaman dan memerlukan pengujian ulang.
 - Commit yang berhasil bukan bukti bahwa penerapan berhasil atau tampilan sudah benar.
 
-## 7. Struktur hero homepage — keputusan 31 Desember 2026
+## 7. Navbar dua tingkat — keputusan 31 Desember 2026
+
+- Header bersama memakai dua baris: navbar utama 55px dan secondary discovery navigation 40px; tinggi total 95px.
+- Baris utama mempertahankan logo, pemilih bahasa/mata uang, tautan utilitas, dan menu seluler.
+- Baris kedua memuat empat tautan: Thing to Do in Bali, Popular Tours, Popular Destinations, dan Culture and Budaya.
+- Area tautan pada baris kedua setinggi 30px. Pada mobile, rail dapat digeser horizontal dan tidak boleh menambah lebar dokumen.
+- Sumber markup: `assets/js/global-shell.js`; sumber gaya: `assets/css/global-shell.css`.
+
+## 8. Struktur hero homepage — keputusan 31 Desember 2026
 
 - Sumber penerapan hero homepage: `assets/js/views/home.js`.
 - `.bt-hero` dan gambar latar tetap full-width.
@@ -92,12 +100,12 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 - Perubahan lebar isi hero tidak boleh mengubah lebar atau posisi container master.
 - Browser regression `scripts/homepage-layout-smoke.mjs` memeriksa keselarasan tepi shell serta proporsi blok isi di beberapa breakpoint. Setiap perubahan sumber `home.js` wajib disertai pembaruan query versi script di `index.html` agar browser tidak menggunakan aset JavaScript lama dari cache.
 
-## 8. Aturan Pembaruan
+## 9. Aturan Pembaruan
 
 Setiap perubahan pada kelompok halaman, komponen global, rute, berkas data acuan, atau alur penerapan harus diikuti pembaruan catatan Master terkait. Jika perubahan memengaruhi beberapa komponen, sebutkan semuanya. Jangan tandai peta ini terkini sebelum penerapan yang berubah benar-benar diperiksa.
 
 
-## 8. Arsitektur informasi publik — keputusan 24 Desember 2026
+## 10. Arsitektur informasi publik — keputusan 24 Desember 2026
 
 Bali Trans menggunakan **satu halaman kanonis untuk setiap tujuan penelusuran**, bukan beberapa katalog dengan isi yang saling tumpang tindih. Halaman lain boleh menjadi sumber tautan kontekstual, landing kampanye, atau detail produk, tetapi tidak boleh menjadi katalog tandingan.
 
