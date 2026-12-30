@@ -1528,3 +1528,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Pemeriksaan pertama berhasil memuat artikel, tetapi assertion jarak vertikal memakai helper pengukuran yang hanya mengembalikan koordinat horizontal. Helper diperluas agar menyertakan `top` dan `bottom`; CSS/layout tidak berubah pada koreksi test ini.
 
 - Regression test now measures vertical coordinates (`top`/`bottom`) as well as horizontal bounds so deck-to-metadata and metadata-to-cover spacing assertions can run accurately.
+
+### Hasil final metadata editorial — 30 Desember 2026
+- Browser regression run `52754553514`: artikel desktop 1280×900 dan mobile 390×844 PASS. Test mengonfirmasi divider di bawah header 0 px, dua metadata (tanggal publikasi dan penulis), ikon SVG berukuran 14 px, ruang vertikal deck → metadata → cover, serta alignment breadcrumb/header/cover/area isi.
+- SEO Monitor run `52754553505` SUCCESS.
+- GitHub Pages deployment run `52754553448` SUCCESS pada commit `750662af848229517711cdcbb412abd8a5446a14`.
+- Source validation workflow masih FAIL pada tes Admin CMS yang tidak terkait perubahan artikel (`scripts/admin-api-workspace-smoke.mjs:213`, timeout 30 detik menunggu `#fleetCategorySelect`). Blog article browser regression sudah PASS sebelum langkah Admin CMS tersebut.
+- Live URL: `https://baguskristiansianturi.github.io/bali-trans/blog/pantai-kuta-bali/`. Akses browser eksternal untuk pemeriksaan visual langsung tidak tersedia pada sesi ini; hasil yang dapat dipastikan adalah deployment workflow dan browser regression pada source commit.
