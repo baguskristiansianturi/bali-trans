@@ -1515,3 +1515,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - GitHub Pages deployment run `52753427652` SUCCESS pada commit `6eac5c7572fe0e9060f8b49bbc585040678aa212`.
 - Source validation workflow secara keseluruhan masih FAIL pada test Admin CMS (`scripts/admin-api-workspace-smoke.mjs:213`, timeout 30 detik menunggu `#fleetCategorySelect`). Kegagalan ini terjadi setelah tes artikel lulus dan tidak terkait perubahan Blog. Langkah validasi sesudahnya dilewati oleh workflow.
 - URL artikel yang dideploy: `https://baguskristiansianturi.github.io/bali-trans/blog/pantai-kuta-bali/`. Akses browser eksternal ke URL tersebut tidak tersedia pada sesi ini; tidak mengklaim pemeriksaan visual live selesai. Hasil browser smoke di atas mengukur source yang sama dengan commit deployment.
+
+
+## 30 Desember 2026 — metadata artikel sebelum cover
+
+- Garis horizontal yang terlihat di antara short description dan cover berasal dari `border-bottom` pada `body.bt-article-page .bt-editorial-header`; border dan padding bawah dihapus.
+- Master preview dan artikel publik Pantai Kuta kini menampilkan tanggal publikasi dan penulis setelah deck, sebelum cover. Data Pantai Kuta memakai tanggal publikasi asli `1 November 2026` dan penulis `Tim Bali Trans`, sesuai data BlogPosting.
+- Ikon kalender dan penulis memakai SVG inline yang sama bentuk/ukurannya (14 px), warna abu lembut; teks metadata sedikit lebih gelap. Spacing dibuat lebih lapang dan responsif.
+- Regression test diperluas untuk memastikan divider hilang, dua metadata tampil, ukuran ikon proporsional, dan jarak deck/metadata/cover memadai pada desktop 1280 px dan mobile 390 px.
