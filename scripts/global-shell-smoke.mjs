@@ -84,6 +84,7 @@ try {
       linkCount: el.querySelectorAll('.bt-secondary-nav-links a').length
     }));
     assert.deepEqual(mobileRows, { primary: 55, secondary: 40, linkCount: 4 }, item.label + ': mobile navbar row dimensions and links');
+    assert.ok(await page.locator('#btMegaMenu').count() === 1, item.label + ': shared mega menu exists on every shared-shell page');
 
 
     const structure = await page.evaluate(() => ({

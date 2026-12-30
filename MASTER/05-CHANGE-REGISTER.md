@@ -1,4 +1,10 @@
 
+### 2026-12-31 — Normalisasi header server-rendered
+
+- Menyamakan varian header statis lama dengan secondary navigation dan mega menu bersama dari global shell.
+- Menambahkan assertion bahwa seluruh halaman shared-shell memiliki panel mega menu.
+- Regression test sebelumnya menemukan halaman sewa mobil memakai header varian lama tanpa baris kedua; perbaikannya dilakukan di initializer bersama, bukan dengan CSS tambalan per halaman.
+
 ### 2026-12-31 — Tipografi dan mega menu navbar
 
 - Mengurangi font weight secondary navigation menjadi 450.

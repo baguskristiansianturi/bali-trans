@@ -102,6 +102,8 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 
 ### Mega menu discovery navigation — 31 Desember 2026
 
+- Saat halaman memiliki markup header server-rendered versi lama, initializer mengganti/menambahkan secondary navigation dengan markup discovery bersama terbaru. Ini menjaga mega menu identik di seluruh halaman tanpa menduplikasi header.
+
 - Tautan secondary navigation memakai font weight 450 agar lebih ringan.
 - Pada desktop, hover/focus membuka mega menu kategori yang berisi tautan terkelompok dalam beberapa kolom dan satu feature panel.
 - Panel ditutup dengan Escape atau setelah pointer meninggalkan area navigasi; status aksesibilitas memakai `aria-expanded`.

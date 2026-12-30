@@ -1,3 +1,10 @@
+# 31 Desember 2026 — konsistensi mega menu seluruh halaman
+
+- [x] Menormalisasi varian header server-rendered lama agar memakai secondary navigation dan mega menu bersama yang sama.
+- [x] Memastikan empat pemicu hover/focus dan panel mega menu hadir di seluruh halaman yang memakai shared shell.
+- [x] Memperbaiki regression test untuk memeriksa keberadaan mega menu pada semua varian header.
+- [ ] Menjalankan ulang browser regression test penuh dan memeriksa deployment terbaru.
+
 # 31 Desember 2026 — tipografi dan mega menu navbar
 
 - [x] Menurunkan ketebalan teks tautan secondary navigation dari 550 menjadi 450 tanpa mengubah tinggi baris 40px atau area tautan 30px.

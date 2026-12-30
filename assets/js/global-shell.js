@@ -183,8 +183,17 @@
 
   function init() {
     // Reuse server-rendered header markup when present; this prevents late insertion and layout shift.
+    const generatedDiscoveryNav = header.querySelector('.bt-secondary-nav');
     const existingHeader = document.querySelector('.bt-site-header');
-    if (existingHeader) header = existingHeader;
+    if (existingHeader) {
+      header = existingHeader;
+      // Normalize older server-rendered header variants to the current shared discovery navigation.
+      if (generatedDiscoveryNav) {
+        const existingDiscoveryNav = header.querySelector('.bt-secondary-nav');
+        if (existingDiscoveryNav) existingDiscoveryNav.replaceWith(generatedDiscoveryNav.cloneNode(true));
+        else header.appendChild(generatedDiscoveryNav.cloneNode(true));
+      }
+    }
     // Keep exactly one shared header and footer on the page.
     document.querySelectorAll('.bt-site-header, .bt-site-footer').forEach(node => { if (node !== header) node.remove(); });
 
