@@ -36,6 +36,8 @@ try {
       const cover = document.querySelector('.bt-editorial-cover');
       const editorialLayout = document.querySelector('.bt-editorial-layout');
       const discovery = document.querySelector('.bt-article-discovery');
+      const authorSection = document.querySelector('.bt-article-byline-bottom');
+      const authorAvatar = authorSection.querySelector('.bt-author-avatar');
       const toc = document.querySelector('.bt-editorial-toc');
       const activeTocLink = toc.querySelector('a[aria-current="location"]');
       const discoveryGrid = document.querySelector('.bt-article-discovery__grid');
@@ -51,6 +53,11 @@ try {
         cover: rect(cover),
         editorialLayout: rect(editorialLayout),
         discovery: rect(discovery),
+        authorSection: rect(authorSection),
+        authorBackground: getComputedStyle(authorSection).backgroundColor,
+        authorAvatar: rect(authorAvatar),
+        authorAvatarIconDisplay: getComputedStyle(authorAvatar.querySelector('svg')).display,
+        authorAvatarIconStroke: getComputedStyle(authorAvatar.querySelector('svg')).stroke,
         toc: rect(toc),
         tocBorderLeft: getComputedStyle(toc).borderLeftWidth,
         tocBorderTop: getComputedStyle(toc).borderTopWidth,
@@ -81,6 +88,11 @@ try {
     assert.ok(layout.byline.top >= layout.deck.bottom + 10, viewport.label + ': metadata must have breathing room below the deck');
     assert.ok(layout.cover.top >= layout.byline.bottom + 18, viewport.label + ': cover must have breathing room below metadata');
     assert.ok(layout.bylineItems.every(item => item.iconWidth >= 13 && item.iconWidth <= 15), viewport.label + ': metadata SVG icons must stay compact');
+    assert.equal(layout.authorBackground, 'rgba(0, 0, 0, 0)', viewport.label + ': editorial byline before discovery must have no background band');
+    assert.ok(layout.authorAvatar.width >= 35 && layout.authorAvatar.height >= 35, viewport.label + ': editorial team avatar must be visible');
+    assert.equal(layout.authorAvatarIconDisplay, 'block', viewport.label + ': editorial team avatar icon must be displayed');
+    assert.notEqual(layout.authorAvatarIconStroke, 'none', viewport.label + ': editorial team avatar icon must retain its stroke');
+    assert.ok(layout.discovery.top >= layout.authorSection.bottom, viewport.label + ': discovery must follow the editorial byline without overlap');
     assert.equal(layout.relatedStoryCount, 4, viewport.label + ': show four same-category story rows');
     assert.ok(layout.toc.height > 0, viewport.label + ': table of contents must remain visible');
     assert.notEqual(layout.tocActiveBackground, 'missing', viewport.label + ': one table-of-contents item must be active');
