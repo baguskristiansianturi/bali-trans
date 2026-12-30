@@ -101,6 +101,52 @@ try {
   }
   console.log('PASS all ' + shellPages.length + ' HTML pages that load the shared shell.');
 
+  const footerPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await footerPage.goto('http://127.0.0.1:4174' + prefix + '/blog/', { waitUntil: 'domcontentloaded' });
+  await footerPage.waitForSelector('.bt-site-footer');
+  const desktopLayout = await footerPage.locator('.bt-site-footer').evaluate(el => {
+    const rect = selector => { const r = el.querySelector(selector).getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height }; };
+    return {
+      background: getComputedStyle(el).backgroundColor,
+      identity: rect('.bt-footer-identity'),
+      products: rect('.bt-footer-products'),
+      customer: rect('.bt-footer-customer'),
+      payment: rect('.bt-payment-methods'),
+      bottom: rect('.bt-footer-bottom'),
+      socials: rect('.bt-social-links'),
+      cards: el.querySelectorAll('.bt-payment-card').length,
+      socialIcons: el.querySelectorAll('.bt-social-links .fab').length
+    };
+  });
+  assert.equal(desktopLayout.background, 'rgb(255, 255, 255)', 'desktop footer background should be white');
+  assert.equal(desktopLayout.cards, 12, 'footer should display twelve payment cards');
+  assert.equal(desktopLayout.socialIcons, 4, 'keep the four existing social icons');
+  assert.ok(desktopLayout.identity.x < desktopLayout.products.x, 'identity should be left of products');
+  assert.ok(desktopLayout.products.x < desktopLayout.customer.x, 'products should be left of customer service');
+  assert.ok(desktopLayout.customer.x < desktopLayout.payment.x, 'payment should be the rightmost desktop zone');
+  assert.ok(desktopLayout.bottom.y > desktopLayout.identity.y, 'credit/social row should sit beneath the main footer content');
+  assert.ok(desktopLayout.socials.x > desktopLayout.bottom.x, 'social icons should align to the right of the credit row');
+  console.log('PASS footer desktop composition: white surface, four zones, twelve payment cards, and social footer row.');
+
+  for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440]) {
+    await footerPage.setViewportSize({ width, height: 900 });
+    const metrics = await footerPage.locator('.bt-site-footer').evaluate(el => ({
+      viewport: document.documentElement.clientWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      footerWidth: el.getBoundingClientRect().width,
+      cardCount: el.querySelectorAll('.bt-payment-card').length,
+      cardBounds: [...el.querySelectorAll('.bt-payment-card')].every(card => {
+        const r = card.getBoundingClientRect(); return r.left >= -1 && r.right <= document.documentElement.clientWidth + 1;
+      })
+    }));
+    assert.ok(metrics.documentWidth <= metrics.viewport + 1, width + 'px: no horizontal page overflow');
+    assert.ok(metrics.footerWidth <= metrics.viewport + 1, width + 'px: footer fits viewport');
+    assert.equal(metrics.cardCount, 12, width + 'px: all payment cards remain visible');
+    assert.ok(metrics.cardBounds, width + 'px: payment cards stay inside viewport');
+    console.log('PASS footer responsive width ' + width + 'px.');
+  }
+  await footerPage.close();
+
   const vehicleDetail = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await vehicleDetail.goto('http://127.0.0.1:4174' + prefix + '/detail-mobil-bali.html?vehicle=xpander', { waitUntil: 'domcontentloaded' });
   assert.equal(new URL(vehicleDetail.url()).pathname, prefix + '/detail-mobil-bali.html', 'shared vehicle detail must retain the reusable template route');
