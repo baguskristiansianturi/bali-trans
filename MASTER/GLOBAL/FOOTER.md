@@ -10,7 +10,7 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 ## Struktur yang diterapkan
 
-1. Identitas Bali Trans dan deskripsi singkat di sisi kiri.
+1. Identitas Bali Trans, deskripsi singkat, dan tautan Blog Bali Trans di sisi kiri.
 2. Kolom **Produk & Layanan** di sebelah kanan identitas.
 3. Kolom **Layanan Pelanggan** di sebelah kanan Produk & Layanan.
 4. Ruang fleksibel di antara kolom navigasi dan kolom pembayaran.
