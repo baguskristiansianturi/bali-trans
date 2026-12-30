@@ -1544,3 +1544,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - `index.html`: cache key stylesheet shell diperbarui agar browser mengambil warna ikon terbaru.
 - `scripts/homepage-layout-smoke.mjs`: regression test memeriksa warna ikon desktop dan memastikan warna teks tautan tetap `rgb(51, 65, 85)`.
 - Validasi dan deployment GitHub Pages menunggu hasil workflow untuk commit implementasi.
+
+
+## 30 Desember 2026 — layout rekomendasi artikel blog
+
+- Blok rekomendasi artikel di master LDP dan artikel publik Pantai Kuta disusun ulang mengikuti lebar 1040px yang sama dengan layout artikel/daftar isi.
+- Desktop memakai dua kolom: empat baris cerita dalam kategori artikel di kiri dan dua kartu kategori lain di kanan. Mobile menumpuk kedua area menjadi satu kolom.
+- Cache-busting CSS artikel diperbarui dan `scripts/blog-article-layout-smoke.mjs` menambahkan pemeriksaan alignment, jumlah item, serta grid desktop/mobile.
+- Hasil commit, workflow, deployment, dan pemeriksaan URL live akan ditambahkan setelah diverifikasi.
