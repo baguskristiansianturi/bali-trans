@@ -412,3 +412,12 @@ Direct-to-main delivery only; no PR was opened.
 - Menambahkan inset kiri responsif yang ringan (12–20px desktop dan 6px mobile); gambar latar hero tetap full-width dan container utama tidak diubah.
 - Memperbarui browser regression agar menguji inset konten terhadap batas container pada 320px, 390px, 768px, dan 1280px.
 - Validasi browser dan deployment untuk commit koreksi ini masih menunggu hasil workflow.
+
+## 30 Desember 2026 — satu grid horizontal navbar hingga footer
+
+- [x] Menghapus seluruh inset khusus hero yang sebelumnya membuat konten bergeser sendiri.
+- [x] Menjadikan token kerangka global `--bt-shell-max-width` dan `--bt-shell-gutter` sebagai satu-satunya acuan lebar homepage, header, dan footer.
+- [x] Menyamakan gutter seluler menjadi 12px pada kerangka global; desktop tetap memakai gutter 26px dan lebar maksimum 1180px.
+- [x] Menggunakan token yang sama pada `.bt-home .bt-wrap` dan `.bt-footer-inner`; gambar hero tetap full-width.
+- [x] Memperluas browser regression untuk membandingkan tepi kiri konten hero, logo navbar, section homepage, dan footer pada 320px, 390px, 768px, dan 1280px.
+- [ ] Menunggu validasi source, browser regression, dan deployment untuk commit final.
