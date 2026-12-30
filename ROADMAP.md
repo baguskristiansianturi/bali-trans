@@ -236,3 +236,5 @@ Direct-to-main delivery only; no PR was opened.
 - Pending: run source/browser validation, verify GitHub Pages deployment, and visually inspect the published header at desktop and mobile widths.
 
 - Bump the shared shell CSS/JS cache keys in `index.html` so the published SPA requests the updated desktop navigation and sticky-header code.
+
+- Extend the homepage browser smoke test to assert sticky header behavior after scroll, desktop-only utility links, and unchanged mobile hamburger/menu behavior at mobile and desktop viewports.

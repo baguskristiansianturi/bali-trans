@@ -113,3 +113,5 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - Pengujian responsive dan deployment dicatat setelah workflow selesai; inspeksi visual manual tetap menjadi pemeriksaan terpisah.
 
 - Cache-busting versions for the shared global shell CSS and JS were updated in the SPA entry point so the new desktop layout and sticky behavior are not masked by stale browser assets.
+
+- Regression coverage: `scripts/homepage-layout-smoke.mjs` now asserts sticky positioning after scroll at 390px and 1280px, checks desktop utility visibility and mobile hamburger visibility, and opens the existing mobile menu.

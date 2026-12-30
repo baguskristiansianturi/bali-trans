@@ -153,3 +153,5 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Validation and Pages deployment are pending for this change. Do not call it complete until the matching workflow run succeeds and the live site is checked.
 
 - Bumped the shared shell CSS/JS query versions in `index.html` to prevent the previous header assets from being served from browser cache.
+
+- Updated `scripts/homepage-layout-smoke.mjs` so the automated layout expectation matches the new sticky-header requirement and explicitly tests desktop/mobile menu visibility plus the mobile menu open interaction.
