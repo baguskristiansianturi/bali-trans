@@ -41,6 +41,8 @@ try {
       const toc = document.querySelector('.bt-editorial-toc');
       const activeTocLink = toc.querySelector('a[aria-current="location"]');
       const discoveryGrid = document.querySelector('.bt-article-discovery__grid');
+      const relatedHeading = discovery.querySelector('.bt-article-section-heading h2');
+      const categoryHeading = discovery.querySelector('.bt-article-category-side h3');
       const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; };
       return {
         breadcrumb: rect(breadcrumb),
@@ -66,6 +68,10 @@ try {
         tocLinkFontSize: getComputedStyle(toc.querySelector('a')).fontSize,
         tocActiveBackground: activeTocLink ? getComputedStyle(activeTocLink).backgroundColor : 'missing',
         discoveryColumns: getComputedStyle(discoveryGrid).gridTemplateColumns,
+        relatedColumn: rect(discovery.querySelector('.bt-article-related')),
+        categoryColumn: rect(discovery.querySelector('.bt-article-category-side')),
+        relatedHeadingFontSize: parseFloat(getComputedStyle(relatedHeading).fontSize),
+        categoryHeadingFontSize: parseFloat(getComputedStyle(categoryHeading).fontSize),
         relatedStoryCount: discovery.querySelectorAll('.bt-article-related .bt-related-card').length,
         otherCategoryCount: discovery.querySelectorAll('.bt-category-mini-card').length,
         categorySide: rect(discovery.querySelector('.bt-article-category-side')),
@@ -105,12 +111,17 @@ try {
       assert.equal(layout.tocBorderLeft, '2px', 'desktop: table of contents must retain its sage left accent');
       assert.equal(layout.tocBorderTop, '0px', 'desktop: table of contents must not gain a top border');
       assert.equal(layout.discoveryColumns.split(' ').length, 2, 'desktop: discovery must use two columns');
+      assert.ok(Math.abs(layout.relatedColumn.width - layout.categoryColumn.width) <= 1, 'desktop: discovery left and right columns must each use 50% of available grid space');
+      assert.ok(layout.relatedHeadingFontSize >= 22, 'desktop: related-story heading must be prominent');
+      assert.ok(layout.categoryHeadingFontSize >= 18, 'desktop: other-category heading must be prominent');
       assert.ok(layout.categorySide.left > layout.discovery.left, 'desktop: other categories must sit in the right column');
     } else {
       assert.equal(layout.tocBorderLeft, '0px', 'mobile: table of contents must not use the desktop left accent');
       assert.equal(layout.tocBorderTop, '1px', 'mobile: table of contents must retain its top divider');
       assert.equal(layout.tocBorderBottom, '1px', 'mobile: table of contents must retain its bottom divider');
       assert.equal(layout.discoveryColumns.split(' ').length, 1, 'mobile: discovery columns must stack');
+      assert.ok(layout.relatedHeadingFontSize >= 19, 'mobile: related-story heading remains readable');
+      assert.ok(layout.categoryHeadingFontSize >= 16, 'mobile: other-category heading remains readable');
       assert.ok(layout.categorySide.top > layout.discovery.top, 'mobile: other categories must stack below same-category stories');
     }
     console.log('PASS Pantai Kuta article ' + viewport.label + ' title/cover alignment: ' + JSON.stringify(layout));
