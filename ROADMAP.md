@@ -439,3 +439,10 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menggunakan token yang sama pada `.bt-home .bt-wrap` dan `.bt-footer-inner`; gambar hero tetap full-width.
 - [x] Memperluas browser regression untuk membandingkan tepi kiri konten hero, logo navbar, section homepage, dan footer pada 320px, 390px, 768px, dan 1280px.
 - [ ] Menunggu validasi source, browser regression, dan deployment untuk commit final.
+
+
+## 31 Desember 2026 — Penyesuaian lebar isi hero
+- [x] Lebar isi hero desktop diubah dari 60% menjadi 70% dari shell bersama.
+- [x] Posisi kiri tetap sejajar dengan batas logo/navbar dan konten section; tidak dipusatkan atau diberi offset.
+- [x] Mobile tetap 100%; hero background tetap full-width.
+- [x] Regression test dan cache key script diperbarui; menunggu validasi dan deployment.
