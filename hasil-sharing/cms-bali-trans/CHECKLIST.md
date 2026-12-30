@@ -1039,3 +1039,10 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Pulihkan tampilan avatar SVG tim editorial yang sebelumnya tersembunyi oleh aturan CSS khusus artikel Pantai Kuta.
 - [x] Tambahkan browser regression untuk avatar, background transparan, dan jarak ke “Jelajahi cerita lain” pada desktop/mobile.
 - [ ] Konfirmasi browser test dan deployment pada commit perbaikan.
+
+
+## 30 Desember 2026 — proporsi rekomendasi artikel
+- [x] Bagi kolom cerita dan kategori lain secara seimbang 50:50 pada desktop/tablet.
+- [x] Perbesar judul kedua bagian untuk hierarki visual yang lebih jelas; tetap responsif di mobile.
+- [x] Tambahkan regression test untuk lebar kolom dan ukuran judul desktop/mobile.
+- [ ] Konfirmasi workflow validasi dan deployment.
