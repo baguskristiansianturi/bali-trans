@@ -487,3 +487,6 @@ Direct-to-main delivery only; no PR was opened.
 - Jarak deskripsi→search 40px, search→hashtag 15px, dan hero→kartu kategori 15px tetap dipertahankan.
 - Regression browser diperluas untuk memeriksa label, font, bobot, warna, dekorasi link, dan radius search bar pada empat viewport.
 - Deployment dan validasi workflow commit terbaru: menunggu.
+
+- Pemeriksaan pertama menemukan teks markup masih uppercase walaupun style telah diperbarui; empat label markup kemudian diperbaiki menjadi mixed case sebelum validasi ulang.
+- Validasi ulang untuk commit final sedang berjalan; deployment sebelumnya berhasil tetapi mendahului koreksi markup terakhir.
