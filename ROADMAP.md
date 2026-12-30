@@ -585,3 +585,13 @@ Direct-to-main delivery only; no PR was opened.
 - Perubahan dibatasi pada padding atas section promo; jarak dan section homepage lain tidak diubah.
 - Regression browser homepage ditambah pengukuran jarak 40px pada viewport 320, 390, 768, dan 1280px.
 - Validasi dan deployment commit ini menunggu workflow.
+
+## 31 Desember 2026 — 12 kartu Paket Tour Populer Kami
+
+- [x] Mengganti enam kartu lama menjadi 12 pilihan sesuai urutan: Nusa Penida, Bedugul, Lempuyang, Uluwatu, Ubud, Kintamani, Lovina, East Bali, Besakih, Nusa Lembongan, Penglipuran, dan Jatiluwih Tour.
+- [x] Memasangkan gambar destinasi yang relevan dan alt text sesuai nama masing-masing kartu.
+- [x] Tidak mengarang harga; label kartu sementara mengarahkan pengunjung untuk melihat detail paket.
+- [x] Mempertahankan grid, tombol wishlist, dan tautan katalog tour yang sudah ada.
+- [x] Memperluas homepage browser smoke test untuk memeriksa 12 kartu, urutan, gambar, label, dan tujuan tautan pada viewport 320, 390, 768, dan 1280px.
+- [ ] Validasi penuh, deployment, dan pemeriksaan visual live menunggu hasil workflow; regression shared-shell sebelumnya masih memiliki kegagalan terpisah pada lebar search navbar di about-us.html.
+
