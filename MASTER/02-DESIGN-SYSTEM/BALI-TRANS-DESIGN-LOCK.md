@@ -99,3 +99,5 @@ This document locks the design contract; it does not authorize a visual redesign
 - Hover/focus menggunakan perubahan warna tanpa underline atau gaya tombol.
 - Radius luar search bar: 10px pada desktop dan mobile.
 - Jarak yang dipertahankan: deskripsi ke search 40px; search ke hashtag 15px; hero ke kartu kategori 15px.
+
+- Pertahankan teks hashtag sebagai label branded lintas bahasa (`data-no-translate`); jangan diterjemahkan menjadi frasa yang mengandung spasi.
