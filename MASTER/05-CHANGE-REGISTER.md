@@ -305,3 +305,12 @@ Untuk setiap pembaruan Master, catat:
 - Submit mengarahkan kata kunci ke rute tur dengan parameter `q`.
 - Regression browser memeriksa warna ikon, garis input, lebar ekspansi, pergeseran tautan, batas shell, dan perilaku Escape.
 - Hasil validasi dan deployment dicatat setelah workflow selesai.
+
+
+### 2026-12-31 — Penyempurnaan search navbar desktop
+- Menyamakan warna ikon search dengan warna teks navigasi sekunder dan merapikan jarak ikon ke Thing to Do serta jarak ikon ke input.
+- Membatasi komponen search ke desktop saja; tidak mengubah navigasi horizontal mobile.
+- Menambahkan state adaptif: otomatis terbuka setelah hero terlewati saat scroll, tertutup ketika hero kembali terlihat, hover membuka sementara, dan pengguna dapat menutup manual atau dengan Escape.
+- Menambahkan perlindungan agar search yang sengaja ditutup saat scroll tidak langsung terbuka kembali sampai hero masuk lagi.
+- Memperluas browser regression untuk seluruh perilaku di atas.
+- Hasil deployment dan validasi akhir akan dicatat setelah workflow selesai.
