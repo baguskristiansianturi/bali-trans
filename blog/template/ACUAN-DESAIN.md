@@ -68,6 +68,13 @@ CSS dan JS artikel telah dipisahkan dari aset halaman beranda blog. Jangan menam
 
 Gunakan elemen semantik `article`, `header`, `nav`, `aside`, `section`, `figure`, `figcaption`, dan `footer` seperti contoh. Setiap tautan daftar isi harus mengarah ke ID section yang benar dan unik. Jangan mengubah urutan komponen atau menambahkan blok baru tanpa kebutuhan konten yang jelas.
 
+## Rekomendasi artikel dan penjelajahan kategori
+
+- Blok rekomendasi di bagian akhir artikel mengikuti lebar area artikel/daftar isi (maksimum 1040px) dan rata kiri dengan area tersebut; jangan diposisikan sebagai panel sempit di tengah.
+- Pada desktop, susun dua kolom: daftar vertikal sekitar empat cerita dari kategori yang sama di sisi kiri, serta kartu kategori lain berukuran ringkas di sisi kanan.
+- Pada mobile, kedua area ditumpuk menjadi satu kolom; daftar cerita tetap vertikal dan kartu kategori tetap mudah disentuh.
+- Tautan rekomendasi harus menuju artikel atau kategori yang benar-benar tersedia. Konten contoh pada preview harus diganti dengan data editorial yang valid sebelum publikasi.
+
 ## Perilaku JavaScript yang sudah menjadi standar
 
 - Daftar isi menggulir ke section yang dituju.
