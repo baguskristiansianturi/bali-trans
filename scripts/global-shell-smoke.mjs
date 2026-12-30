@@ -138,17 +138,23 @@ try {
       const icon = el.querySelector('.bt-discovery-search-toggle').getBoundingClientRect();
       const input = el.querySelector('.bt-discovery-search-input').getBoundingClientRect();
       const firstLink = el.querySelector('[data-mega-trigger]').getBoundingClientRect();
-      return { expanded: el.classList.contains('bt-discovery-search-open'), inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, inputWidth: input.width, firstLinkLeft: firstLink.left, shellRight: el.getBoundingClientRect().right };
+      return { expanded: el.classList.contains('bt-discovery-search-open'), inputBorder: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderBottomWidth, inputBorderTop: getComputedStyle(el.querySelector('.bt-discovery-search-input')).borderTopWidth, iconLeft: icon.left, iconRight: icon.right, inputLeft: input.left, inputRight: input.right, inputWidth: input.width, firstLinkLeft: firstLink.left, shellLeft: el.querySelector('.bt-shell').getBoundingClientRect().left, shellWidth: el.querySelector('.bt-shell').getBoundingClientRect().width, shellRight: el.getBoundingClientRect().right };
     });
     assert.equal(expandedSearch.expanded, true, item.label + ': search click expands inline search');
     assert.equal(expandedSearch.inputBorder, '1px', item.label + ': search uses a subtle bottom border');
     assert.equal(expandedSearch.inputBorderTop, '0px', item.label + ': search has no full box border');
-    assert.ok(expandedSearch.inputWidth >= 170, item.label + ': search field expands horizontally');
-    assert.ok(expandedSearch.firstLinkLeft - expandedSearch.iconLeft < 360, item.label + ': search icon and first category remain proportionally spaced when closed');
+    assert.ok(expandedSearch.inputWidth >= expandedSearch.shellWidth * 0.36 && expandedSearch.inputWidth <= expandedSearch.shellWidth * 0.42, item.label + ': open search occupies approximately 40% of the secondary navbar shell');
+    assert.ok(Math.abs((expandedSearch.firstLinkLeft - expandedSearch.inputRight) - 50) <= 2, item.label + ': Thing to Do stays 50px after the open search field');
     assert.ok(expandedSearch.firstLinkLeft > expandedSearch.inputWidth + expandedSearch.iconLeft, item.label + ': navigation links are pushed right after search opens');
     assert.ok(expandedSearch.firstLinkLeft < expandedSearch.shellRight, item.label + ': navigation links remain within navbar shell');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.bt-secondary-nav').evaluate(el => el.classList.contains('bt-discovery-search-open')), false, item.label + ': Escape closes inline search');
+    const closedSearchGap = await page.locator('.bt-secondary-nav').evaluate(el => {
+      const icon = el.querySelector('.bt-discovery-search-toggle').getBoundingClientRect();
+      const firstLink = el.querySelector('[data-mega-trigger]').getBoundingClientRect();
+      return firstLink.left - icon.right;
+    });
+    assert.ok(Math.abs(closedSearchGap - 20) <= 2, item.label + ': closed search leaves approximately 20px before Thing to Do');
     const homeSearchPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await homeSearchPage.goto('http://127.0.0.1:' + server.address().port + prefix + '/index.html', { waitUntil: 'domcontentloaded' });
     await homeSearchPage.evaluate(() => window.scrollTo(0, 0));
