@@ -346,4 +346,5 @@ Untuk setiap pembaruan Master, catat:
 - Setiap kartu menggunakan foto relevan, alt text sesuai nama, dan harga perkiraan sementara per orang. Harga bukan tarif final.
 - Mempertahankan renderer kartu, wishlist, navigasi discovery, struktur section, dan aturan grid responsif yang ada.
 - Regression diperluas untuk memeriksa 12 nama/urutan, label perkiraan harga, alt text, dan URL gambar pada empat ukuran layar.
-- Commit kode dicatat setelah deployment dan pemeriksaan selesai.
+- Commit implementasi aktivitas: `f380bc0c8fff44b61926e4e8d596361c0e256b59`; cache final: `c602679b29c4838e71d1d951590d2527c6ace4d2`.
+- Deployment GitHub Pages berhasil untuk commit cache final. SEO Monitor berhasil. Validasi penuh gagal pada regression shared-shell halaman `about-us.html` (assertion lebar search navbar 40%); langkah homepage browser regression ter-skip akibat kegagalan sebelumnya. Pemeriksaan sintaks JavaScript dan referensi konten lolos.
