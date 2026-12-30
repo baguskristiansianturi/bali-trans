@@ -142,3 +142,10 @@ Untuk setiap pembaruan Master, catat:
 - Memperbarui Katalog Master dan Daftar Pekerjaan agar seluruh tindak lanjut tetap terlihat.
 - Status: arah empat SOP dan kerangka Master disetujui; detail bisnis dan standar produk masih akan dibahas. Perubahan ini tidak menyatakan seluruh SOP final telah direstrukturisasi.
 - Cakupan: dokumentasi Markdown saja. Tidak ada perubahan HTML, CSS, JavaScript, data runtime, desain, URL publik, aset, atau konfigurasi deployment.
+
+
+### 30 Desember 2026 — Homepage review removal and benefit grid
+
+- Menghapus section review homepage berikut markup, CSS carousel, handler expand/scroll, dan inisialisasi autoplay yang hanya digunakan section tersebut.
+- Menata empat benefit homepage dalam empat kolom desktop, dua kolom pada viewport di bawah 900px, dengan detail visual ringan dan responsive treatment sampai layar kecil.
+- Scope perubahan dibatasi ke `assets/js/views/home.js` dan dokumentasi; halaman lain tidak disentuh.
