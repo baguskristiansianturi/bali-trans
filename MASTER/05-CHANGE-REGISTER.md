@@ -348,3 +348,11 @@ Untuk setiap pembaruan Master, catat:
 - Regression diperluas untuk memeriksa 12 nama/urutan, label perkiraan harga, alt text, dan URL gambar pada empat ukuran layar.
 - Commit implementasi aktivitas: `f380bc0c8fff44b61926e4e8d596361c0e256b59`; cache final: `c602679b29c4838e71d1d951590d2527c6ace4d2`.
 - Deployment GitHub Pages berhasil untuk commit cache final. SEO Monitor berhasil. Validasi penuh gagal pada regression shared-shell halaman `about-us.html` (assertion lebar search navbar 40%); langkah homepage browser regression ter-skip akibat kegagalan sebelumnya. Pemeriksaan sintaks JavaScript dan referensi konten lolos.
+
+## 2026-12-31 — Paket Tour Populer Kami
+
+- Komponen terdampak: section `#bt-popular-tours` pada `assets/js/views/home.js`.
+- Mengganti enam entri lama menjadi 12 destinasi/tour sesuai urutan yang diminta; kartu lama “Bali Dolphin Tour” dan “South Bali Tour” tidak lagi tampil sebagai item terpisah.
+- Menambahkan foto relevan per destinasi, alt text yang mengikuti nama kartu, dan label “Cek detail paket” agar tidak menampilkan harga yang belum dikonfirmasi.
+- Mempertahankan renderer kartu, grid responsif, wishlist, serta tujuan tautan katalog yang telah tersedia.
+- Browser smoke test diperluas untuk memvalidasi 12 kartu pada empat viewport. Validasi CI dan deployment akan dicatat setelah workflow berjalan.
