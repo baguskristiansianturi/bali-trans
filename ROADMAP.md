@@ -351,3 +351,10 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Sediakan layout dua kolom pada tablet dan layar kecil; pertahankan batas dan padding agar tidak overflow.
 - [x] Perluas `homepage-layout-smoke.mjs` untuk memeriksa 320px, 390px, 768px, dan 1280px; pastikan section review tidak ada, jumlah kolom sesuai breakpoint, dan tidak terjadi horizontal overflow.
 - [ ] Jalankan pemeriksaan sintaks, browser regression homepage, dan deployment Pages untuk commit akhir.
+
+
+## 30 Desember 2026 — penambahan ruang sebelum footer global
+
+- [x] Menambahkan jarak vertikal 30px di atas footer bersama melalui aturan dasar `.bt-site-footer`, berlaku konsisten lintas halaman.
+- [x] Memperbarui cache key stylesheet kerangka global pada homepage dan halaman utama yang memakai kerangka bersama agar perubahan CSS dimuat ulang.
+- [ ] Menunggu browser regression, validasi repository, dan deployment GitHub Pages.
