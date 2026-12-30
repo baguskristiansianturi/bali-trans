@@ -255,3 +255,8 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Ikon search memakai warna teks tautan sekunder dan jarak lokal yang lebih rapat ke Thing to Do.
 - Search hanya ditampilkan pada desktop. Auto-open mengikuti posisi hero ketika pengguna scroll melewati hero; kembali tertutup ketika hero terlihat lagi.
 - Hover pada ikon membuka search sementara; klik dapat membuka/menutup secara manual; Escape menutup. Dismiss manual saat scroll dihormati sampai hero kembali terlihat.
+
+### Search inline pada secondary navigation — proporsi desktop
+- Searchbar terbuka menggunakan sekitar 40% lebar ruang secondary navigation, bukan lebar tetap.
+- Jarak ujung searchbar ke Thing to Do: 50px ketika terbuka; jarak ikon search ke Thing to Do: sekitar 20px ketika tertutup.
+- Berlaku desktop saja; perilaku dan tampilan mobile tidak berubah.
