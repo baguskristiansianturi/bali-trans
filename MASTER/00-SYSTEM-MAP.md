@@ -272,3 +272,11 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Konten manfaat terakhir memiliki jarak 60px dari footer bersama.
 - Implementasi berada pada aturan section bersama di `assets/js/views/home.js`; jangan menambahkan override khusus mobile atau tambalan per-section untuk mengubah ritme ini.
 - Browser regression `scripts/homepage-layout-smoke.mjs` memeriksa ukuran 320, 390, 768, dan 1280px.
+
+## 9. Kartu aktivitas homepage — 31 Desember 2026
+
+- Section Aktivitas Seru di Bali menggunakan 12 entri berurutan sesuai daftar produk/aktivitas yang disetujui.
+- Sumber data presentasi berada pada array `activities` di `assets/js/views/home.js`; render kartu, wishlist, dan navigasi discovery tetap memakai renderer bersama yang sudah ada.
+- Harga saat ini adalah estimasi sementara, ditampilkan sebagai perkiraan rupiah per orang; bukan harga jual final atau data inventori.
+- Foto setiap kartu menggunakan URL gambar yang relevan dan alt text sesuai nama kartu. Perubahan daftar tidak mengubah layout section atau grid responsif.
+- Regression: `scripts/homepage-layout-smoke.mjs` memeriksa urutan 12 kartu, harga, alt text, dan URL gambar di empat viewport.
