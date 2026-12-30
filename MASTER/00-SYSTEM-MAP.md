@@ -264,3 +264,11 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 ### Homepage — Spesial Untuk Anda
 - Section `#bt-special-offers` memiliki jarak atas 40px dari batas bawah kartu kategori, konsisten pada desktop dan mobile.
 - Implementasi berada pada style scoped `.bt-home .bt-promo-section`; section lain tidak ikut diubah.
+
+## 8. Ritme vertikal homepage — 31 Desember 2026
+
+- Section Promo, Destinasi, Aktivitas, Pilihan Perjalanan, Blog Bali Trans, dan Mengapa Memilih Bali Trans memakai ritme vertikal gabungan 60px antar konten section.
+- Section pembuka Promo memiliki jarak 60px dari navigasi kategori homepage.
+- Konten manfaat terakhir memiliki jarak 60px dari footer bersama.
+- Implementasi berada pada aturan section bersama di `assets/js/views/home.js`; jangan menambahkan override khusus mobile atau tambalan per-section untuk mengubah ritme ini.
+- Browser regression `scripts/homepage-layout-smoke.mjs` memeriksa ukuran 320, 390, 768, dan 1280px.
