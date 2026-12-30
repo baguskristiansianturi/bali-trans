@@ -207,3 +207,10 @@ Untuk setiap pembaruan Master, catat:
 ### 30 Desember 2026 — Jarak responsif benefit-footer
 - Mengatur jarak dari empat kartu benefit ke garis footer menjadi 70px desktop dan 50px mobile (maksimum 760px).
 - Regression test desktop dan mobile diperbarui untuk mengukur jarak aktual.
+
+
+### 31 Desember 2026 — Lebar isi hero homepage 70%
+- Mengubah lebar `.bt-hero-content` dari 60% menjadi 70% dari lebar `.bt-wrap` pada desktop; posisi awal tetap rata kiri dan mengikuti batas master shell.
+- Mobile tetap 100%; gambar latar hero tetap full-width. Tidak mengubah navbar, footer, shell global, maupun interaksi pencarian.
+- Memperbarui browser regression agar mengukur proporsi desktop 70% dan mengganti query versi `home.js` untuk menghindari cache lama.
+- Status validasi browser dan deployment dicatat setelah workflow selesai.
