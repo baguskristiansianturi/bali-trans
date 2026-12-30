@@ -330,3 +330,13 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Audit namespace footer: selector master terisolasi pada `.bt-site-footer` / `.bt-footer-*`; breakpoint responsif dipertahankan sebagai override yang disengaja.
 - [x] Pastikan markup footer tetap dirakit dari satu file JS global dan tidak memiliki handler footer duplikat.
 - [ ] Jalankan ulang validasi penuh dan deploy untuk commit perubahan ini; audit terpisah untuk pemecahan CSS halaman informasi masih ditunda demi menjaga cascade halaman yang sudah disetujui.
+
+
+## 30 Desember 2026 — pembersihan review homepage dan perapian benefit
+
+- [x] Hapus seluruh section ulasan/review pelanggan dari template homepage, termasuk empat kartu contoh dan ID `bt-reviews`.
+- [x] Hapus CSS khusus review carousel/card dari stylesheet inline template homepage.
+- [x] Hapus event handler navigasi/expand review dan inisialisasi autoplay review carousel yang tidak lagi memiliki elemen target.
+- [x] Ubah area “Mengapa Memilih Bali Trans?” menjadi empat kolom sejajar pada desktop dengan separator tipis, ikon konsisten, dan proporsi teks yang seimbang.
+- [x] Sediakan layout dua kolom pada tablet dan layar kecil; pertahankan batas dan padding agar tidak overflow.
+- [ ] Jalankan pemeriksaan sintaks, browser regression homepage, pemeriksaan breakpoint, dan deployment Pages untuk commit akhir.
