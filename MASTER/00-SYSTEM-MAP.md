@@ -295,3 +295,10 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Destination carousel memperlihatkan tepat tiga kartu penuh. Lebar kartu sekitar 31,667% dari rail dan dua gap masing-masing 2,5% (total 5% rail).
 - Autoplay khusus destinasi berjalan setiap 2.500 ms. Interaksi pointer, keyboard, hover/focus, dan tab visibility dihormati; setelah interaksi pengguna, autoplay menunggu lima detik sebelum melanjutkan. Interval carousel promo tidak berubah.
 - Pada breakpoint mobile, aturan layout satu kolom dan rail horizontal yang telah ada tetap dipertahankan.
+
+## 9. Promo Transport Hiace Commuter — keputusan 31 Desember 2026
+
+- Kartu transport pada Promo & Penawaran menggunakan Toyota Hiace Commuter, bukan Avanza.
+- Harga mengikuti nilai armada pada `assets/js/pages/private-transport-form.js`: Rp1.100.000/hari sebagai harga normal dan Rp900.000/hari sebagai harga diskon.
+- Harga ditampilkan dengan harga normal tercoret dan harga diskon sebagai fokus utama, baik di carousel homepage maupun halaman Semua Promo.
+- Kartu mengarah ke halaman kanonis `sewa-mobil-bali.html` dan memakai foto Toyota Hiace Commuter.
