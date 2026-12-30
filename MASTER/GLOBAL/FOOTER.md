@@ -83,3 +83,11 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 - Dengan demikian, ruang tambahan menjadi bagian dari permukaan putih footer dan tidak memperlihatkan background elemen induk.
 - Tidak menambahkan selector per halaman, pseudo-element, spacer, JavaScript, atau aturan background duplikat.
 - Browser regression memeriksa `margin-top: 0px` dan `padding-top: 30px`; cache key stylesheet diperbarui pada halaman utama yang memuat shell.
+
+
+## Jarak homepage sebelum garis footer — 30 Desember 2026
+
+- Acuan jarak pada homepage adalah tepi bawah `.bt-benefit-band` (empat kartu benefit terakhir) ke garis batas atas `.bt-site-footer`, tepat 30px.
+- Jarak menjadi tanggung jawab section terakhir homepage `.bt-why-section` melalui `padding-bottom:30px`, bukan margin atau padding tambahan pada footer.
+- Footer tidak diberi margin/padding atas khusus untuk menghasilkan jarak tersebut; ini menjaga garis batas footer tetap menjadi awal permukaan footer.
+- Browser regression mengukur jarak aktual kartu benefit ke garis footer dan memeriksa footer tetap tanpa margin/padding atas tambahan.
