@@ -215,3 +215,10 @@ Untuk setiap pembaruan Master, catat:
 - Memperbarui browser regression agar mengukur proporsi desktop 70% dan mengganti query versi `home.js` untuk menghindari cache lama.
 - Pengujian Chromium homepage header/hero responsif lulus, termasuk pemeriksaan desktop 70% dan mobile 100%; validasi route/footer, artikel blog, dan katalog blog juga lulus.
 - GitHub Pages deployment berhasil. Workflow validasi keseluruhan gagal pada tes Admin CMS karena timeout; tahapan setelahnya dilewati. Kegagalan ini tidak berasal dari perubahan hero.
+
+
+## 31 December 2026 — homepage hero hashtag row
+
+- Increased the space between the search bar and topic links to 40px across desktop and mobile.
+- Replaced icon-and-pill shortcuts with four text-only hashtags in the requested order; retained relevant internal destinations.
+- Added responsive browser assertions for exact spacing, hashtag labels/order, and absence of button borders/padding. CI/deployment verification pending.
