@@ -28,12 +28,14 @@ try {
     await page.waitForSelector('.bt-editorial-header h1');
     await page.waitForSelector('.bt-editorial-cover img');
     const layout = await page.evaluate(() => {
+      const breadcrumb = document.querySelector('.bt-article-breadcrumb');
       const header = document.querySelector('.bt-editorial-header');
       const title = header.querySelector('h1');
       const deck = header.querySelector('.bt-editorial-deck');
       const cover = document.querySelector('.bt-editorial-cover');
       const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left, width: r.width, right: r.right }; };
       return {
+        breadcrumb: rect(breadcrumb),
         header: rect(header),
         title: rect(title),
         deck: rect(deck),
@@ -43,6 +45,8 @@ try {
         viewportWidth: document.documentElement.clientWidth
       };
     });
+    assert.ok(Math.abs(layout.breadcrumb.left - layout.header.left) <= 1, viewport.label + ': breadcrumb and title header must share left edge');
+    assert.ok(Math.abs(layout.breadcrumb.width - layout.header.width) <= 1, viewport.label + ': breadcrumb and title header must share width');
     assert.ok(Math.abs(layout.header.left - layout.cover.left) <= 1, viewport.label + ': title header and cover must share left edge');
     assert.ok(Math.abs(layout.header.width - layout.cover.width) <= 1, viewport.label + ': title header and cover must share width');
     assert.ok(layout.title.width <= layout.header.width + 1, viewport.label + ': H1 must fit inside aligned title header');
