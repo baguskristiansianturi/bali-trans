@@ -173,7 +173,7 @@ try {
   if (!(await page.locator('#bt4p-sticky-navigation').isVisible())) throw new Error('Package day navigation must remain visible while navigating to day 4');
   if (!(await page.locator('[data-subsection="description"]').isVisible())) throw new Error('Package subsection navigation must remain visible on day 4');
   console.log('PASS package 4D3N mobile overflow, image bounds and day navigation at 360/390/430px');
-  await checkRoute('homepage', '', 'Jelajahi Keindahan');
+  await checkRoute('homepage', '', 'Jelajahi Pulau Dewata');
   await page.waitForSelector('.bt-site-header[data-ready="true"]');
   await page.waitForSelector('.bt-site-footer');
   const homepageShellCounts = await page.evaluate(() => ({
@@ -182,6 +182,13 @@ try {
   }));
   if (homepageShellCounts.headers !== 1 || homepageShellCounts.footers !== 1) {
     throw new Error('Homepage must use exactly one shared header and footer: ' + JSON.stringify(homepageShellCounts));
+  }
+  const mobileHeaderAudit = await page.evaluate(() => ({
+    headerHeight: Math.round(document.querySelector('.bt-site-header').getBoundingClientRect().height),
+    secondaryDisplay: getComputedStyle(document.querySelector('.bt-secondary-nav')).display
+  }));
+  if (mobileHeaderAudit.secondaryDisplay !== 'none' || mobileHeaderAudit.headerHeight > 60) {
+    throw new Error('Mobile must show only the 55px primary navbar: ' + JSON.stringify(mobileHeaderAudit));
   }
   await page.locator('#localeButton').click();
   if (!(await page.locator('#localeMenu').isVisible())) throw new Error('Shared language/currency menu did not open on the homepage');
@@ -193,6 +200,27 @@ try {
   if (!(await page.locator('#btSearchForm').isVisible()) || !(await page.locator('#btDestination').isVisible())) {
     throw new Error('Homepage hero destination search is missing');
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.bt-secondary-nav')).display !== 'none');
+  await page.evaluate(() => {
+    const hero = document.querySelector('.bt-home .bt-hero');
+    if (hero) window.scrollTo(0, window.scrollY + hero.getBoundingClientRect().bottom + 140);
+  });
+  await page.waitForFunction(() => document.querySelector('.bt-secondary-nav')?.classList.contains('bt-discovery-search-open'), { timeout: 5000 });
+  const desktopSearchAudit = await page.evaluate(() => ({
+    inputInsideSecondaryNav: !!document.querySelector('.bt-secondary-nav #btDiscoverySearchInput'),
+    duplicateInputInPrimaryRow: !!document.querySelector('.bt-header-row #btDiscoverySearchInput'),
+    inputVisible: !!document.querySelector('.bt-secondary-nav #btDiscoverySearchInput') &&
+      getComputedStyle(document.querySelector('.bt-secondary-nav #btDiscoverySearchForm')).display !== 'none'
+  }));
+  if (!desktopSearchAudit.inputInsideSecondaryNav || desktopSearchAudit.duplicateInputInPrimaryRow || !desktopSearchAudit.inputVisible) {
+    throw new Error('Desktop scroll search must open only beside Thing to Do in the secondary navbar: ' + JSON.stringify(desktopSearchAudit));
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => !document.querySelector('.bt-secondary-nav')?.classList.contains('bt-discovery-search-open'));
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.waitForTimeout(100);
+  if (await page.locator('.bt-secondary-nav').isVisible()) throw new Error('Secondary navbar must remain hidden at mobile width');
   await page.locator('#btDestination').selectOption('region:south');
   await page.locator('#btSearchForm button').click();
   await page.waitForURL(/page=discovery/);
