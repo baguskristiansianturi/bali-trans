@@ -364,3 +364,12 @@ Untuk setiap pembaruan Master, catat:
 - Mengubah autoplay destinasi dari tiga detik menjadi 2,5 detik secara terpisah dari carousel promo.
 - Mempertahankan jeda/resume berbasis interaksi pengguna, keyboard focus, hover, pointer, dan visibility tab.
 - Memperbarui browser smoke test untuk memeriksa proporsi dan tiga kartu penuh.
+
+## 2026-12-31 — Promo Transport Hiace Commuter
+
+- Komponen terdampak: `assets/js/views/home.js`, `scripts/homepage-layout-smoke.mjs`, dan query cache `home.js` pada `index.html`.
+- Sebelumnya: kartu transport menampilkan Toyota Avanza dengan teks generik “Penawaran spesial”.
+- Terbaru: kartu menampilkan Toyota Hiace Commuter dengan harga normal Rp1.100.000 dicoret dan harga promo Rp900.000/hari, mengikuti data armada pada halaman Sewa Mobil.
+- Gambar dan tautan diarahkan ke kendaraan/halaman sewa mobil yang sesuai; halaman Semua Promo memakai informasi harga yang sama.
+- Regression browser ditambah untuk memastikan nama, kedua harga, satuan, alt gambar, dan tujuan tautan pada empat viewport.
+- Status: kode dan dokumentasi diperbarui; validasi browser penuh serta deployment terbaru menunggu workflow.
