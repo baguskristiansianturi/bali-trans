@@ -240,3 +240,11 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Pemilih bahasa pada desktop tampil tanpa border dan tanpa latar tombol; teks Inter 12px dengan bobot 500, mengikuti ukuran dan ketebalan menu utilitas.
 - Jarak ikon ke label tautan utilitas desktop (Recently viewed, Wishlist, Blog, Help, Log in) adalah 4px. Ikon dan label tetap terbaca sebagai satu kelompok tanpa saling menempel.
 - Regression test `scripts/global-shell-smoke.mjs` mengukur tinggi navbar pada mobile/desktop, ukuran logo desktop, gaya pemilih bahasa, dan gap ikon-label.
+
+
+## 2026-12-31 — Pencarian inline secondary navigation
+
+- Komponen pencarian inline berada di sisi kiri tautan Thing to Do pada secondary navigation bersama.
+- Tombol ikon SVG abu-abu membuka input horizontal; garis bawah halus menjadi satu-satunya garis pembatas input.
+- Ketika terbuka, item navigasi terdorong ke kanan dalam lebar shell yang tersedia; pencarian ditutup dengan Escape dan submit memakai rute pencarian tur yang sudah ada.
+- Perubahan dilakukan pada shared shell agar berlaku konsisten di halaman publik yang memakai header bersama.
