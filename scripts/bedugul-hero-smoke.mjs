@@ -193,6 +193,27 @@ try {
     await page.waitForFunction(() => !document.querySelector('.bt-secondary-nav')?.classList.contains('bt-discovery-search-open'), { timeout: 3000 });
   }
   console.log('PASS shared navbar scroll-search handoff on homepage and Bedugul');
+
+  for (const [page, label] of [[homepage, 'Homepage'], [bedugul, 'Bedugul']]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo(0, 720));
+    await page.waitForTimeout(120);
+    const sticky = await page.evaluate(() => {
+      const header = document.querySelector('.bt-site-header');
+      return {
+        scrollY: window.scrollY,
+        position: getComputedStyle(header).position,
+        top: header.getBoundingClientRect().top,
+        overflowX: getComputedStyle(document.body).overflowX,
+        documentHeight: document.documentElement.scrollHeight
+      };
+    });
+    assert.ok(sticky.scrollY > 100, label + ': page must actually scroll for sticky-header regression: ' + JSON.stringify(sticky));
+    assert.equal(sticky.position, 'sticky', label + ': shared header must use position:sticky');
+    assert.ok(Math.abs(sticky.top) <= 1, label + ': shared header must remain pinned to viewport top while scrolling: ' + JSON.stringify(sticky));
+    console.log('PASS sticky navbar remains pinned ' + label + ' ' + JSON.stringify(sticky));
+  }
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
