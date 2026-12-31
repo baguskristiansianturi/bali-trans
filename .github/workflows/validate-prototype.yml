@@ -112,6 +112,10 @@ jobs:
         shell: bash
         run: node scripts/global-shell-smoke.mjs
 
+      - name: Run rental master shell and desktop sticky layout tests
+        shell: bash
+        run: node scripts/rental-layout-smoke.mjs
+
       - name: Run homepage header and hero responsive layout tests
         shell: bash
         run: node scripts/homepage-layout-smoke.mjs
