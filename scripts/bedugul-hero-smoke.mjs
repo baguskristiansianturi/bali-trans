@@ -123,6 +123,25 @@ try {
     await bedugul.waitForTimeout(80);
     const master = await heroAudit(homepage, '.bt-home .bt-hero');
     const actual = await heroAudit(bedugul, '.one-day-tour-hero');
+    const spacingAudit = await bedugul.evaluate(() => {
+      const pairs = [
+        ['MENJELAJAHI BEDUGUL', '.tour-benefits', '.tour-description-section'],
+        ['3 DESTINASI UTAMA', '.tour-description-section', '.tour-places-section'],
+        ['RANGKAIAN PERJALANAN', '.tour-places-section', '.tour-itinerary-section'],
+        ['PENAWARAN', '.tour-itinerary-section', '#tour-pricing'],
+        ['PERTANYAAN UMUM', '.tour-details-grid', '.tour-faq-section'],
+        ['MULAI RENCANAKAN PERJALANAN', '.tour-faq-section', '.tour-final-cta'],
+        ['JELAJAHI LEBIH LANJUT', '.tour-final-cta', '.tour-related-section'],
+        ['Kartu terakhir ke batas footer', '.tour-related-section', '.bt-site-footer']
+      ];
+      return pairs.map(([label, previous, next]) => {
+        const a=document.querySelector(previous), b=document.querySelector(next);
+        return {label,gap:a&&b?Number((b.getBoundingClientRect().top-a.getBoundingClientRect().bottom).toFixed(2)):null};
+      });
+    });
+    for (const item of spacingAudit) assert.ok(Math.abs(item.gap-60)<=1, 'Bedugul section spacing must be 60px at '+width+'px: '+JSON.stringify(item));
+    console.log('PASS 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
+
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
     assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));
     for (const [label, audit] of [['Homepage', master], ['Bedugul', actual]]) {
