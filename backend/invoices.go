@@ -97,6 +97,15 @@ func (a *app) recordManualPayment(w http.ResponseWriter,r *http.Request){
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return};if err!=nil{writeError(w,400,"ID invoice tidak valid");return};if status!="issued"&&status!="partially_paid"&&status!="overdue"{writeError(w,409,"invoice tidak menerima pembayaran pada status ini");return}
  if in.Currency==""{in.Currency=strings.TrimSpace(currency)};if in.Currency!=strings.TrimSpace(currency){writeError(w,409,"mata uang pembayaran harus sama dengan invoice");return}
  var amount string;if err=tx.QueryRow(r.Context(),"SELECT $1::numeric(14,2)::text",strings.TrimSpace(in.Amount)).Scan(&amount);err!=nil{writeError(w,400,"amount harus nominal desimal valid");return}
+ var minimumDeposit string
+ if strings.TrimSpace(currency)=="IDR" {
+  if err=tx.QueryRow(r.Context(),"SELECT CEIL(CEIL($1::numeric*0.10/10000)*10000)::numeric(14,2)::text",total).Scan(&minimumDeposit);err!=nil{writeError(w,500,"gagal menghitung minimum DP");return}
+ } else {
+  if err=tx.QueryRow(r.Context(),"SELECT CEIL($1::numeric*0.10)::numeric(14,2)::text",total).Scan(&minimumDeposit);err!=nil{writeError(w,500,"gagal menghitung minimum DP");return}
+ }
+ var belowMinimumDeposit bool
+ if err=tx.QueryRow(r.Context(),"SELECT $1::numeric=0 AND $2::numeric<$3::numeric AND $2::numeric<$4::numeric",paid,amount,minimumDeposit,total).Scan(&belowMinimumDeposit);err!=nil{writeError(w,500,"gagal memvalidasi minimum DP");return}
+ if belowMinimumDeposit{writeError(w,409,"pembayaran pertama minimal DP 10% yang dibulatkan ke atas: "+minimumDeposit+" "+strings.TrimSpace(currency));return}
  var valid bool;if err=tx.QueryRow(r.Context(),"SELECT $1::numeric>0 AND $2::numeric+$1::numeric<=$3::numeric",amount,paid,total).Scan(&valid);err!=nil||!valid{writeError(w,409,"jumlah pembayaran harus positif dan tidak boleh melebihi sisa tagihan");return}
  reference:=mustJSON(map[string]any{"reference":in.Reference,"notes":in.Notes,"recorded_by_admin":true})
  var paymentID string
