@@ -291,3 +291,10 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Track judul dipadatkan 5px (55px ke 50px) dan minimum tinggi kartu/foto disesuaikan 5px (178px ke 173px) untuk mengurangi tinggi kartu secara terukur.
 - [x] Scope desktop saja; mobile/tablet, ukuran lebar foto, object-fit contain, dan kolom harga/aksi dipertahankan. Regression menambahkan pemeriksaan font judul 15px.
 - [ ] CI, deployment, dan live verification menunggu.
+
+## 1 Januari 2027 — Kompaksi jarak nama/tahun kendaraan ke spesifikasi (desktop dan tablet)
+
+- [x] Perubahan CSS terisolasi untuk viewport tablet dan desktop (min-width: 761px); ukuran judul desktop diturunkan menjadi 14px, line-height 16px, dan jarak tahun kendaraan dipadatkan.
+- [x] Pada desktop, posisi judul/tahun disetel ulang dan spesifikasi Seat/Luggage dimulai 15px setelah baris tahun; tinggi grid kartu dan kolom foto/aksi tidak diubah.
+- [x] Aturan mobile (maksimum 760px), gambar, harga, kalender ketersediaan, dan tombol tidak disentuh.
+- [ ] Menunggu regression browser desktop/tablet/mobile, GitHub Pages deployment, dan pemeriksaan URL publik.
