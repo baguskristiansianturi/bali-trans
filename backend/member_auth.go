@@ -97,7 +97,7 @@ func (a *app) memberMe(w http.ResponseWriter,r *http.Request) {
  }
  var out map[string]any
  var accountID,customerID,name,email,phone,country,language,created string
- err:=a.db.QueryRow(r.Context(),"SELECT a.id::text,c.id::text,c.full_name,a.email,COALESCE(c.phone,''),COALESCE(c.country_code,''),c.preferred_language,a.created_at::text FROM customer_accounts a JOIN customers c ON c.id=a.customer_id WHERE a.id=$1 AND a.status='active'",id).Scan(&accountID,&customerID,&name,&email,&phone,&country,&language,&created)
+ err:=a.db.QueryRow(r.Context(),"SELECT a.id::text,c.id::text,c.full_name,COALESCE(a.email,''),COALESCE(c.phone,''),COALESCE(c.country_code,''),c.preferred_language,a.created_at::text FROM customer_accounts a JOIN customers c ON c.id=a.customer_id WHERE a.id=$1 AND a.status='active'",id).Scan(&accountID,&customerID,&name,&email,&phone,&country,&language,&created)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,401,"akun member tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca profil member");return}
  out=map[string]any{"account_id":accountID,"customer_id":customerID,"full_name":name,"email":email,"phone":phone,"country_code":country,"preferred_language":language,"created_at":created}
  writeJSON(w,200,out)
