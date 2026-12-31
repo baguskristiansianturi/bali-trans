@@ -219,6 +219,7 @@ func run() error {
  mux.Handle("PUT /api/v1/admin/itinerary-items/{id}", a.requireAdmin(http.HandlerFunc(a.updateItineraryItem)))
  mux.Handle("POST /api/v1/admin/service-vouchers/{id}/redeem", a.requireAdmin(http.HandlerFunc(a.redeemServiceVoucher)))
  mux.HandleFunc("GET /api/v1/vouchers/{code}", a.verifyServiceVoucher)
+ mux.HandleFunc("GET /voucher/{code}", a.verifyServiceVoucher)
 	mux.Handle("POST /api/v1/admin/bookings/{id}/status", a.requireAdmin(http.HandlerFunc(a.changeBookingStatus)))
 	mux.Handle("GET /api/v1/admin/bookings/{id}/followups", a.requireAdmin(http.HandlerFunc(a.adminBookingFollowups)))
 	mux.Handle("POST /api/v1/admin/bookings/{id}/followups", a.requireAdmin(http.HandlerFunc(a.adminBookingFollowups)))
