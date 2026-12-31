@@ -90,3 +90,9 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Panel kanan tetap memuat fasilitas dan harga termasuk; sticky berada di bawah navbar dan parent sticky kini berakhir tepat di ujung daftar armada. CTA pemesanan dipindahkan setelah wrapper armada agar tidak memperpanjang batas sticky.
 - Pada viewport hingga 1024px, informasi tambahan panel kanan disembunyikan dan susunan mobile/tablet yang sudah ada dipertahankan; bagian yang diminta dihapus tetap tidak ditampilkan.
 - Regression rental diperbarui untuk memeriksa penghapusan section, lokasi informasi zona, visibilitas desktop-only, serta sticky boundary di akhir daftar mobil. Menunggu hasil workflow dan deployment Pages.
+
+
+## 31 Desember 2026 — Panel kanan desktop tanpa bingkai luar
+- Menghilangkan border, shadow, background, dan padding pembungkus `.bt-rental-benefits-sidebar` hanya pada desktop (min-width 1025px). Kartu fasilitas, zona penjemputan, dan ketentuan tetap mempertahankan border masing-masing.
+- Tablet/mobile tidak diubah; bingkai panel existing tetap dipertahankan.
+- Regression menambahkan pemeriksaan frame desktop tanpa border/shadow/padding dan memastikan bingkai tablet/mobile tetap ada. Deployment menunggu hasil workflow.
