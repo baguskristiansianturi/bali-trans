@@ -710,3 +710,6 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Memperbarui dokumen Master navbar, hero, footer, System Map, Design Lock, dan indeks komponen agar menunjuk satu kontrak implementasi.
 - [ ] Menunggu browser regression terbaru untuk memastikan alignment pada 320/390/768/1280px, lalu memeriksa deployment Pages dari commit terakhir.
 - [ ] Audit dan migrasikan halaman lain yang memiliki hero lokal/legacy ke selector Master Shell; daftar pengecualian harus dicatat, bukan ditambal per halaman.
+
+
+- [x] Audit lanjutan menemukan kelas kredit foto Bedugul salah sasaran: HTML `.bedugul-hero-photo-credit`, CSS `.dolphin-hero-photo-credit`. Selector diperbaiki agar kredit foto benar-benar absolute dan tidak menyusutkan flex container hero; regression memeriksa posisi tersebut.
