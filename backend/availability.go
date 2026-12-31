@@ -111,7 +111,7 @@ func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string
    ready:=true
    for _,x:=range chosen {
     var category string;var previousEnd *time.Time
-    err:=tx.QueryRow(ctx,`SELECT cat.slug,MAX(prev.ends_at)
+    err:=tx.QueryRow(ctx,`SELECT cat.slug,MAX(prev.ends_at - INTERVAL '1 microsecond')
      FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id
      JOIN fleet_vehicle_categories cat ON cat.id=m.category_id
      LEFT JOIN LATERAL (
