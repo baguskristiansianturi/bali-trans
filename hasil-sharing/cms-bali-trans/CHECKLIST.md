@@ -1163,3 +1163,12 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Go vet, API build, dan Docker production image build lulus pada Backend CI run `53038080931` SUCCESS.
 - [ ] Railway deployment `d4bfdf45-3007-4969-8073-7a50fe513e8e` masih BUILDING; verifikasi HTTP produksi menunggu deployment selesai.
 - [ ] Uji browser multi-sesi end-to-end dan pengukuran propagasi maksimal 30 detik masih wajib sebelum SLA dinyatakan terbukti.
+
+
+## 1 Januari 2027 — deployment perbaikan SQL kalender publik
+
+- [x] Backend CI run `53038080931` SUCCESS pada commit `bc616a2884004963ceac99305536a73b01dff203`.
+- [x] Railway production deployment `d4bfdf45-3007-4969-8073-7a50fe513e8e` SUCCESS dari commit yang sama.
+- [x] Railway runtime log mengonfirmasi replica baru lulus healthcheck pada 31 Desember 2026 21:06:46 UTC.
+- [ ] Verifikasi HTTP 2xx endpoint `/api/v1/fleet/availability` setelah deploy; belum ada request endpoint yang tercatat pada replica baru saat pemeriksaan.
+- [ ] Uji browser multi-sesi dengan stopwatch untuk memastikan website lain melihat booking admin maksimal 30 detik. Polling 20 detik website / 15 detik dashboard bukan pengganti bukti uji ini.
