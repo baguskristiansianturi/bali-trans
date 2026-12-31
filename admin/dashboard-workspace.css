@@ -89,11 +89,12 @@ body { background:#f2f6fb; color:#142d48; }
 .bt-fleet-name b,.bt-fleet-name small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .bt-fleet-name b { font-size:11px; }
 .bt-fleet-name small { font-size:9px; color:#73879a; margin-top:4px; }
-.bt-fleet-count { text-align:right; }
+.bt-fleet-count { text-align:right; min-width:0; }
 .bt-fleet-count b { font-size:12px; }
-.bt-fleet-count small { display:block; color:#718397; font-size:9px; }
+.bt-fleet-count small { display:block; color:#718397; font-size:9px; line-height:1.45; margin-top:2px; }
 .bt-fleet-count i { height:6px; border-radius:8px; background:#e8edf2; display:block; margin-top:5px; overflow:hidden; }
 .bt-fleet-count u { height:100%; display:block; background:#159b63; border-radius:8px; text-decoration:none; }
+.bt-fleet-register { margin-top:6px; padding:0; border:0; background:transparent; color:#245c88; font-size:9px; font-weight:750; cursor:pointer; }
 .bt-sales-total { font:800 13px Manrope; color:#0c3b67; }
 .bt-sales-chart { height:158px; padding:8px 4px 0; }
 .bt-bar-col { height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; min-width:0; }
@@ -145,7 +146,9 @@ body { background:#f2f6fb; color:#142d48; }
   .bt-today-row b { font-size:10px; }
   .bt-today-row small { font-size:8px; }
   .bt-today-row time { font-size:9px; }
-  .bt-fleet-row { grid-template-columns:42px minmax(0,1fr) 90px; gap:8px; padding:8px 0; }
+  .bt-fleet-row { grid-template-columns:36px minmax(0,1fr); gap:7px 9px; padding:9px 0; }
+  .bt-fleet-count { grid-column:2; text-align:left; }
+  .bt-fleet-count i { max-width:180px; }
   .bt-car-thumb { height:32px; font-size:19px; }
   .bt-fleet-name b { font-size:10px; }
   .bt-fleet-name small { font-size:8px; }
@@ -189,7 +192,8 @@ body { background:#f2f6fb; color:#142d48; }
   .bt-kpi-head { font-size:8px; }
   .bt-action-row { gap:6px; }
   .bt-tag { padding:4px 5px; }
-  .bt-fleet-row { grid-template-columns:36px minmax(0,1fr) 82px; gap:6px; }
+  .bt-fleet-row { grid-template-columns:32px minmax(0,1fr); gap:6px 8px; }
+  .bt-fleet-count { grid-column:2; text-align:left; }
 }
 .bt-icon { display:block; flex:0 0 auto; stroke:currentColor; }
 .bt-nav-icon { width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 20px; }
