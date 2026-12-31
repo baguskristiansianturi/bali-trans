@@ -25,6 +25,7 @@ const fleet=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatPrice=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
 const normalizeAvailability=item=>{const status=String(item?.availability_status||'').trim().toLowerCase(),raw=item?.available,blocked=['unavailable','booked','blocked','maintenance','external_booking','driver_unavailable','unit_unavailable','inactive','retired'];if(status==='booking_window_not_open'||status==='needs_partner_confirmation'||blocked.includes(status)||raw===false)return {available:false,status:status||'unavailable'};if(raw===true&&(!status||status==='available'))return {available:true,status:status||'available'};return {available:null,status:status||'unknown'};};
+const availabilityStatusLabel=item=>{if(item.availabilityStatus==='booking_window_not_open')return 'Belum memenuhi batas pemesanan';if(item.availabilityStatus==='needs_partner_confirmation')return 'Menunggu konfirmasi mitra';if(item.available===true&&item.availabilityStatus==='available')return 'Tersedia';if(item.available===false||['unavailable','booked','blocked','maintenance','external_booking','driver_unavailable','unit_unavailable','inactive','retired'].includes(item.availabilityStatus))return 'Tidak tersedia';return 'Ketersediaan belum dapat dipastikan';};
 const luggageLabel=s=>{const m=String(s).match(/^(\d+)(?:–(\d+))?/);return m?(m[2]?m[1]+'–'+m[2]:m[1])+(String(s).includes('medium')?' Medium Bags':' Bags'):/terbatas/i.test(s)?'Limited luggage':'Luggage space';};
 const list=$('vehicleList'),tabs=$('categoryTabs');
 let activeCategory='all',hasSearched=false,availabilityKnown=false,filtered=fleet.slice();
@@ -47,13 +48,7 @@ const cardMarkup=v=>{
  const labels=(badgeConfig.vehicleLabels[v.id]||[]).map(key=>({key,label:badgeConfig.labels[key]})).filter(item=>item.label&&item.label.text).map(item=>'<span class="bt-vehicle-ribbon bt-vehicle-ribbon--'+esc(item.key)+'">'+esc(item.label.text)+'</span>').join('');
  const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);
  const daily=v.dailyAvailability||[];
- const dateStatusLabel=item=>{
-  if(item.availabilityStatus==='booking_window_not_open')return 'Belum memenuhi batas pemesanan';
-  if(item.availabilityStatus==='needs_partner_confirmation')return 'Menunggu konfirmasi mitra';
-  if(item.available===true&&item.availabilityStatus==='available')return 'Tersedia';
-  if(item.available===false||['unavailable','booked','blocked','maintenance','external_booking','driver_unavailable','unit_unavailable','inactive','retired'].includes(item.availabilityStatus))return 'Tidak tersedia';
-  return 'Ketersediaan belum dapat dipastikan';
- };
+ const dateStatusLabel=availabilityStatusLabel;
  const desktopAvailabilityVisible=window.matchMedia('(min-width:1025px)').matches;
  const dateMarkup=!desktopAvailabilityVisible?'':availabilityPreview.state==='idle'||availabilityPreview.state==='loading'
   ?'<span class="bt-availability-loading">Memeriksa kalender armada…</span>'
@@ -62,7 +57,7 @@ const cardMarkup=v=>{
    :daily.length
     ?daily.map(item=>{
       const status=item.availabilityStatus==='booking_window_not_open'?'is-booking-window':item.availabilityStatus==='needs_partner_confirmation'?'is-partner-pending':item.available===true?'is-available':item.available===false?'is-unavailable':'is-unknown';
-      const label=dateStatusLabel(item),accessible=item.label+' · '+label;
+      const label=availabilityStatusLabel(item),accessible=item.label+' · '+label;
       return '<span class="bt-availability-date '+status+'" title="'+esc(accessible)+'" aria-label="'+esc(accessible)+'">'+esc(item.label)+'</span>';
      }).join('')
     :'<span class="bt-availability-loading">Tanggal belum dapat diperiksa</span>';
