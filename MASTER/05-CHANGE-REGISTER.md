@@ -1,3 +1,11 @@
+## 2026-12-31 — Persyaratan akun dan dokumen transaksi Member Area
+
+- Komponen: `backend/member_auth.go`, `member/index.html`, `member/member.js`.
+- Sebelumnya: pendaftaran menerima salah satu identitas (email atau WhatsApp), dan label dokumen Member Area selalu menyebut invoice.
+- Terbaru: email dan nomor WhatsApp keduanya wajib pada pendaftaran; backend menolak jika salah satunya kosong. Login tetap mendukung email atau WhatsApp. Label unduhan Member Area menjadi “Unduh kuitansi PDF” setelah pembayaran tercatat, selain “Unduh invoice PDF” sebelum pembayaran.
+- Fondasi dokumen transaksi yang sudah ada: Admin dapat menerbitkan invoice dan mencatat pembayaran; PDF berubah menjadi kuitansi pembayaran ketika ada pembayaran dan menyertakan riwayat pembayaran. Member Area membaca invoice terbit berdasarkan customer yang sama.
+- Batas verifikasi: menunggu CI/deployment/browser verifier dan uji transaksi akun terautentikasi. Pengiriman email/WhatsApp otomatis belum aktif. Google Sign-In dan relasi review multi-item masih belum diterapkan.
+
 
 ### 2026-12-31 — Normalisasi header server-rendered
 
