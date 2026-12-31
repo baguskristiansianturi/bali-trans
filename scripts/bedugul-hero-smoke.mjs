@@ -113,6 +113,7 @@ try {
     const master = await heroAudit(homepage, '.bt-home .bt-hero');
     const actual = await heroAudit(bedugul, '.bedugul-hero');
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
+    assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));
     for (const key of Object.keys(master).filter(key => !['actualHeight','diagnostics'].includes(key))) {
       assert.equal(actual[key], master[key],
         'Bedugul hero must use the exact homepage master computed style at ' + width + 'px (' + key + '): ' + JSON.stringify({ master, actual }));
