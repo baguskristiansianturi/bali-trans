@@ -460,3 +460,14 @@ Untuk setiap pembaruan Master, catat:
 - Bedugul memakai stylesheet global dan `global-shell.js` yang sama serta body state `bt-home-view`; Playwright membuktikan header, secondary navigation, menu mobile, dan scroll-search handoff sama dengan homepage.
 - Breadcrumb, label, judul, deskripsi, dua CTA/href, foto relevan, dan kredit foto dipertahankan. Tidak ada perubahan pada URL publik.
 - Deployment run `52928555728`: build, upload, dan deploy berhasil. Tes khusus hero/navbar lulus pada 320/390/768/1280px. Validasi penuh berhenti pada pemeriksaan global `about-us.html` terkait lebar search 40%, di luar halaman Bedugul.
+
+
+## 2026-12-31 — Master Shell dan akar masalah hero bergeser ke kiri
+
+- Dokumen kontrak baru: `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md`.
+- Sumber CSS canonical: `assets/css/global-shell.css`; markup dan perilaku navbar/footer: `assets/js/global-shell.js`.
+- Satu kontrak lebar container: maksimum 1180px, gutter desktop 26px, mobile 12px, digunakan oleh navbar, hero content, mega menu, dan footer.
+- Akar masalah pergeseran: selector `.bt-hero > .bt-hero-copy` menimpa `.bt-wrap` dengan `width:100%`, `max-width:none`, dan `margin:0`. Inner hero container kehilangan batas 1180px dan centering sehingga konten mulai dari tepi viewport. Aturan tersebut dihapus.
+- Bidang hero sekarang selebar parent (`width:100%`), sementara `.bt-hero-copy` tetap container master terpusat. Negative margin/100vw dihapus untuk menghindari pergeseran akibat containing block/scrollbar.
+- Browser regression ditambah pemeriksaan alignment kiri/kanan hero content dengan container navbar/footer untuk homepage dan Bedugul di 320/390/768/1280px.
+- Status validasi/deployment: menunggu workflow dari commit penerapan terakhir; jangan klaim lulus sebelum detail job dan output browser diperiksa.
