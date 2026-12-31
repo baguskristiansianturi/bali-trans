@@ -1331,3 +1331,11 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-main-column>.bt-rental-fleet{padding-bottom:0!important}
  .bt-rental-main-column{padding-bottom:0!important;margin-bottom:0!important}
 }
+
+
+/* Rental closing rhythm: sticky panel ends 50px before fleet divider; CTA follows it by 50px. */
+.bt-rental-page .bt-rental-fleet{padding-bottom:50px!important}
+.bt-rental-page .bt-booking-cta-wrap{margin-top:50px!important}
+@media(min-width:1025px){
+ .bt-rental-page .bt-rental-benefits-sidebar{margin-bottom:100px!important}
+}
