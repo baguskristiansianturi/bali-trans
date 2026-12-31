@@ -184,7 +184,7 @@ document.addEventListener('click',async e=>{
    $('bookingCreatePanel').classList.remove('hidden');
    const channel=$('bookingCreateForm').elements.source_channel;channel.value='whatsapp';
    const rental=productCache.find(p=>p.product_type==='car_rental'&&p.status==='published');
-   if(rental){$('bookingProduct').value=rental.id;await loadRates(rental.id);}
+   if(rental){$('bookingProduct').value=rental.id;await loadRates(rental.id);if(activeRates.length)$('bookingRate').value=activeRates[0].id;}
    $('bookingCreatePanel').scrollIntoView({behavior:'smooth',block:'start'});
    $('bookingCreateForm').elements.customer_name.focus();
   }catch(err){notify(err.message||'Form booking gagal dibuka.')}
