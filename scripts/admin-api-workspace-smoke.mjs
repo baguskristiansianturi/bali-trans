@@ -229,6 +229,7 @@ try{
   await page.locator('#fleetAvailabilitySearchForm [name=ends_on]').fill('2027-01-05');
   await page.locator('#fleetAvailabilitySearchForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Toyota Avanza')&&document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Tersedia'));
+  await page.locator('#fleetCalendarUnit').selectOption('unit-ci-1');
   await page.locator('#fleetQuickBlock').click();
   await page.locator('#fleetBlockForm [name=starts_on]').fill('2027-01-05');
   await page.locator('#fleetBlockForm [name=ends_on]').fill('2027-01-06');
