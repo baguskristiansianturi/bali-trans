@@ -383,3 +383,13 @@ Untuk setiap pembaruan Master, catat:
 - Pembuka konten ditulis ulang agar menjelaskan tiga jalur layanan yang tersedia tanpa menjanjikan layanan antar-jemput bandara universal.
 - Regression browser baru menguji viewport 320/390/768/1280px, rasio konten, ketiadaan search, CTA, tiga penanda layanan, intro, dan overflow.
 - Status: kode dan dokumentasi diperbarui; validasi dan deployment menunggu workflow.
+
+## 2026-12-31 — Jarak section dan alignment heading Private Tour Bali
+
+- Berkas terdampak: assets/css/pages/bali-private-day-tour.css, private-tour-bali.html, dan scripts/private-tour-hero-smoke.mjs.
+- Mengubah ritme konten menjadi 60px antarsection: 30px padding bawah section sebelumnya ditambah 30px padding atas section berikutnya; section pembuka memiliki jarak 60px dari hero.
+- Menyamakan aturan pada desktop, tablet, dan mobile; menghapus pengurangan padding section pada breakpoint 900px dan 640px.
+- Semua heading section diratakan ke kiri, termasuk heading section FAQ dan CTA penutup. Konten CTA “Perlu bantuan menentukan pilihan?” tetap berada di sisi kiri.
+- Mengubah cache key CSS agar browser mengambil stylesheet terbaru.
+- Browser regression diperluas untuk menguji padding section, jarak pembuka/penutup, alignment heading, dan overflow pada 320/390/768/1280px.
+- Status validasi dan deployment: menunggu workflow commit terbaru; belum ada klaim verifikasi live.
