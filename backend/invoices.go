@@ -187,9 +187,9 @@ func (a *app) memberReceiptPDF(w http.ResponseWriter,r *http.Request){a.receiptP
 func pdfText(v any)string{if v==nil{return "-"};if p,ok:=v.(*string);ok{if p==nil{return "-"};return strings.TrimSpace(*p)};if raw,ok:=v.(json.RawMessage);ok{var bill map[string]any;if json.Unmarshal(raw,&bill)==nil{parts:=[]string{};for _,key:=range []string{"name","full_name","email","phone","address"}{if value:=strings.TrimSpace(fmt.Sprint(bill[key]));value!=""&&value!="<nil>"{parts=append(parts,value)}};if len(parts)>0{return strings.Join(parts," | ")}};return "-"};return strings.TrimSpace(fmt.Sprint(v))}
 func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
 func buildInvoicePDF(lines []string)[]byte{
- title:="INVOICE";if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"KUITANSI"){title="KUITANSI PEMBAYARAN"}else if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"COMMERCIAL"){title="COMMERCIAL INVOICE"}
+ title:="INVOICE";if len(lines)>1{kind:=strings.ToUpper(lines[1]);switch{case strings.Contains(kind,"KUITANSI"):title="KUITANSI PEMBAYARAN";case strings.Contains(kind,"COMMERCIAL"):title="COMMERCIAL INVOICE";case strings.Contains(kind,"ITINERARY"):title="ITINERARY PERJALANAN";case strings.Contains(kind,"VOUCHER"):title="SERVICE VOUCHER"}}
  content:=[]string{};contentStart:=2
- if len(lines)>1&&(strings.HasPrefix(strings.ToUpper(lines[1]),"INVOICE:")||strings.HasPrefix(strings.ToUpper(lines[1]),"NOMOR KUITANSI:")){contentStart=1}
+ if len(lines)>1&&(strings.HasPrefix(strings.ToUpper(lines[1]),"INVOICE:")||strings.HasPrefix(strings.ToUpper(lines[1]),"NOMOR KUITANSI:")||strings.HasPrefix(strings.ToUpper(lines[1]),"ITINERARY:")||strings.HasPrefix(strings.ToUpper(lines[1]),"VOUCHER:")){contentStart=1}
  if contentStart<len(lines){content=append(content,lines[contentStart:]...)}
  pages:=[][]string{{}};y:=690
  for _,raw:=range content{
@@ -217,7 +217,7 @@ func buildInvoicePDF(lines []string)[]byte{
    if item==""{yy-=10;continue}
    upper:=strings.ToUpper(item)
    switch{
-   case strings.HasPrefix(upper,"INVOICE:")||strings.HasPrefix(upper,"NOMOR KUITANSI:"):
+   case strings.HasPrefix(upper,"INVOICE:")||strings.HasPrefix(upper,"NOMOR KUITANSI:")||strings.HasPrefix(upper,"ITINERARY:")||strings.HasPrefix(upper,"VOUCHER:"):
     c.WriteString(fmt.Sprintf("q 0.94 0.96 0.98 rg 36 %d 523 28 re f Q\n",yy-8))
     draw("/F2",11,48,yy,"0.055 0.16 0.29",item);yy-=34
    case strings.HasPrefix(upper,"DITAGIHKAN KEPADA:")||strings.HasPrefix(upper,"DITERIMA DARI:"):
