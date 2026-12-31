@@ -36,6 +36,10 @@ try {
         documentWidth: document.documentElement.scrollWidth,
         heroMinHeight: parseFloat(getComputedStyle(hero).minHeight),
         contentPaddingTop: parseFloat(getComputedStyle(content).paddingTop),
+        contentPaddingBottom: parseFloat(getComputedStyle(content).paddingBottom),
+        label: document.querySelector(".dolphin-hero-content .dolphin-eyebrow")?.textContent.trim(),
+        breadcrumbCount: document.querySelectorAll(".dolphin-hero .dolphin-breadcrumb a, .dolphin-hero .dolphin-breadcrumb [aria-current]").length,
+        subtitleCount: document.querySelectorAll(".dolphin-hero-subtitle, .dolphin-hero-facts").length,
         contentRatio: content.getBoundingClientRect().width / shellWidth,
         heading: document.querySelector('#bedugul-title')?.textContent.trim(),
         image: bg?.getAttribute('src'),
@@ -50,6 +54,7 @@ try {
     });
     if (audit.documentWidth > width + 2) throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(audit));
     if (!audit.heading?.includes('Bedugul Tour Bali')) throw new Error('Bedugul hero heading missing');
+    if (!audit.label?.includes("NORMAL TRIP") || audit.breadcrumbCount !== 3 || audit.subtitleCount !== 0) throw new Error("Hero must retain only the requested label, breadcrumb, title, description and CTAs: " + JSON.stringify(audit));
     if (!audit.image?.includes('images.pexels.com') || audit.imageFit !== 'cover') throw new Error('Relevant Bedugul background image missing or not covering the hero');
     if (!audit.credit?.includes('Lucas Tran / Pexels')) throw new Error('Photo credit missing');
     if (audit.buttonCount !== 2 || audit.bookingText !== 'Booking sekarang' || audit.itineraryText !== 'Tambahkan ke itinerary') throw new Error('Existing Bedugul hero buttons must remain unchanged');
@@ -57,7 +62,7 @@ try {
     if (width > 700 && Math.abs(audit.contentRatio - .70) > .035) throw new Error('Desktop hero content must follow the 70% master shell: ' + JSON.stringify(audit));
     if (width <= 700 && Math.abs(audit.contentRatio - 1) > .035) throw new Error('Mobile hero content must use the full master shell: ' + JSON.stringify(audit));
     if (audit.heroMinHeight !== (width <= 700 ? 350 : 315)) throw new Error('Hero minimum height does not match the master dimensions: ' + JSON.stringify(audit));
-    if (audit.contentPaddingTop !== (width <= 700 ? 65 : 70)) throw new Error('Hero content vertical spacing does not match homepage master: ' + JSON.stringify(audit));
+    if (audit.contentPaddingTop !== (width <= 700 ? 65 : 70) || audit.contentPaddingBottom !== (width <= 700 ? 20 : 69)) throw new Error('Hero vertical spacing does not match homepage master: ' + JSON.stringify(audit));
     console.log('PASS Bedugul hero ' + width + 'px — master sizing, image, attribution, both original CTAs and no overflow');
   }
 } finally {
