@@ -382,3 +382,10 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Hero background menggunakan lebar parent (`100%`); inner hero wrapper tetap memakai container terpusat. Jangan menggunakan negative margin/100vw pada hero dan jangan mengubah `.bt-hero-copy` menjadi full width tanpa max-width.
 - Halaman publik yang memuat global shell harus memakai navbar/footer bersama. Halaman yang memiliki hero wajib memakai selector hero master; isi khusus tetap berada di dalam komponen.
 - Checkout/focused flows yang sengaja dikecualikan tetap dicatat sebagai pengecualian. Halaman lama yang belum memenuhi kontrak masuk daftar migrasi, bukan dibuatkan sistem alternatif.
+
+
+## 9. Template One Day Tour
+
+- Halaman acuan saat ini: `bedugul-tour.html`.
+- Kontrak reuse dan pemisahan tanggung jawab: `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md`.
+- Navbar/footer dan hero tetap memakai Master Shell; CSS/JS halaman hanya menangani konten dan data CMS One Day Tour.
