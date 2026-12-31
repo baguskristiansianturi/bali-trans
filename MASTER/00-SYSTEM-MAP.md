@@ -1,3 +1,13 @@
+## 31 Desember 2026 — Siklus dokumen booking (implementasi kode; deploy menunggu)
+- Booking status `confirmed` memicu pembuatan/penerbitan commercial invoice otomatis dari booking dan seluruh booking_items dalam transaksi status yang sama. Existing draft akan diterbitkan idempotently.
+- `payment_receipts` tetap one-to-one terhadap payment sukses. Migration 030 melakukan backfill receipt untuk pembayaran historis yang belum memiliki dokumen, serta menyelaraskan sequence RCT.
+- `booking_itineraries` dan `booking_itinerary_items` menyimpan itinerary pesanan yang berasal dari booking_items. Admin melengkapi hanya detail operasional yang belum diketahui.
+- `service_vouchers` menyimpan satu voucher per booking_item. Kode verifikasi acak menjadi payload QR; QR dibuat secara lokal di browser Member Area, bukan dikirim ke layanan QR pihak ketiga. Status awal pending_payment, aktif setelah invoice lunas, lalu dapat ditebus dengan pencatatan kuantitas dan idempotency.
+- Admin dan Member memiliki API dokumen pesanan; Member API membatasi customer ownership. Admin dapat memperbaiki dokumen untuk booking confirmed/completed lama melalui satu tindakan.
+- PDF tersedia terpisah untuk invoice, receipt, itinerary, dan voucher. QR tampil pada kartu voucher Member; PDF voucher menampilkan kode serta URL verifikasi.
+- Migration baru: 029 booking documents, 030 historical receipt backfill, 031 voucher redemption idempotency. CI dan deploy Railway masih harus diverifikasi sebelum status production.
+- Email/WhatsApp belum dikirim otomatis karena kredensial/provider belum tersedia. Tidak ada identitas legal atau data pajak yang dibuat-buat.
+
 ## 2026-12-31 — Status aktual siklus dokumen pesanan
 
 Peta implementasi saat ini harus membedakan invoice, receipt, itinerary, dan service voucher. Status aktual:
