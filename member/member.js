@@ -61,6 +61,12 @@ async function loadBookings(){const box=$('bookingItems');if(!box)return;try{con
 let activeInvoiceId='';
 const invoiceStatusLabel={draft:'Draft',issued:'Menunggu pembayaran',partially_paid:'Dibayar sebagian',paid:'Lunas',overdue:'Terlambat',cancelled:'Dibatalkan',void:'Dibatalkan'};
 const invoiceMoney=(value,currency='IDR')=>new Intl.NumberFormat('id-ID',{style:'currency',currency,maximumFractionDigits:0}).format(Number(value||0));
+async function downloadReceiptPDF(receipt){
+ const response=await fetch(API+'/member/receipts/'+encodeURIComponent(receipt.id)+'/pdf',{credentials:'include'});
+ if(!response.ok)throw new Error('Kuitansi tidak dapat diunduh');
+ const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download=receipt.receipt_number+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 async function loadInvoices(){
  const box=$('invoiceItems');if(!box)return;
  try{
@@ -72,14 +78,22 @@ async function loadInvoices(){
    row.append(el('small','', 'Total: '+invoiceMoney(x.total_amount,x.currency)));
    row.append(el('small','', 'Dibayar: '+invoiceMoney(x.amount_paid,x.currency)+' · Sisa: '+invoiceMoney(Math.max(0,Number(x.total_amount||0)-Number(x.amount_paid||0)),x.currency)));
    if(x.due_date)row.append(el('small','', 'Jatuh tempo: '+x.due_date));
-   const actions=el('div','row-actions'),open=el('button','secondary','Lihat rincian'),download=el('button','secondary',Number(x.amount_paid||0)>0?'Unduh kuitansi PDF':'Unduh invoice PDF');
+   const actions=el('div','row-actions'),open=el('button','secondary','Lihat rincian'),download=el('button','secondary','Unduh invoice PDF');
    open.type='button';open.addEventListener('click',()=>showInvoice(x.id));
    download.type='button';download.addEventListener('click',async()=>{
     download.disabled=true;
     try{const response=await fetch(API+'/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'include'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
     catch(err){alert(err.message)}finally{download.disabled=false}
    });
-   actions.append(open,download);row.append(actions);box.append(row)
+   actions.append(open,download);row.append(actions);box.append(row);
+   const receiptBox=el('div','row-actions');row.append(receiptBox);
+   request('/member/invoices/'+encodeURIComponent(x.id)+'/receipts').then(receipts=>{
+    (receipts.items||[]).forEach(receipt=>{
+     const button=el('button','secondary','Kuitansi '+receipt.receipt_number+' · '+invoiceMoney(receipt.amount,receipt.currency));
+     button.type='button';button.addEventListener('click',async()=>{button.disabled=true;try{await downloadReceiptPDF(receipt)}catch(err){alert(err.message)}finally{button.disabled=false}});
+     receiptBox.append(button);
+    });
+   }).catch(()=>{});
   })
  }catch(e){box.replaceChildren(el('p','muted',e.message))}
 }
