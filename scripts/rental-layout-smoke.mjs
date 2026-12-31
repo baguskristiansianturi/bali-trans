@@ -31,6 +31,8 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const viewport of [{ width: 320, height: 740, label: 'mobile-320' }, { width: 360, height: 780, label: 'mobile-360' }, { width: 390, height: 844, label: 'mobile-390' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    page.on('dialog', async dialog => { console.log('BROWSER DIALOG '+dialog.message()); await dialog.dismiss(); });
+    page.on('pageerror', error => console.log('BROWSER PAGE ERROR '+error.message));
     let availabilityRequestCount=0,backendHasInventory=true;
     await page.route('**/fleet/availability*', async route => {
       availabilityRequestCount++;
@@ -333,6 +335,8 @@ try {
         return {prevented,pickup:pickup.value,returnDate:ret.value,guestCount:document.getElementById('guestCount').value,formExists:!!form};
       },{start:searchDates.start,end:searchDates.end});
       console.log('MOBILE FORM DISPATCH '+JSON.stringify(mobileFormState));
+      await page.waitForTimeout(500);
+      console.log('MOBILE FORM AFTER DISPATCH note='+await page.locator('#resultsNote').textContent()+' requests='+availabilityRequestCount);
       assert.equal(mobileFormState.prevented,true,'mobile: rental search form submit handler is attached and prevents native navigation');
       await page.waitForFunction(()=>{const note=document.querySelector('#resultsNote')?.textContent||'';return note.includes('Menampilkan')||note.includes('Status tanggal belum dapat dipastikan');},null,{timeout:15000});
       const initialSearchNote=await page.locator('#resultsNote').textContent();
