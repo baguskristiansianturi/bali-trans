@@ -5,7 +5,10 @@
 - Public rental availability tidak lagi menganggap katalog model sebagai inventaris. Harus ada unit fisik aktif yang tidak bentrok.
 - Lead time awal booking website dihitung per unit (H-2 non-bus, H-5 bus); setelah jadwal sebelumnya selesai, slot berikutnya dapat dijual mulai hari kalender berikutnya. Jadwal Admin dapat menjadi jadwal operasional pertama.
 - Migration 032/033 menambahkan alasan hold dan batas satu unit fisik non-pensiun per model.
-- Validasi CI, migrasi/deploy Railway, dan browser checks masih menunggu.
+- Backend CI pada commit `656f3bfbc3df3bf2e5160575689c67e20ed6ea59` lulus (Go tests, go vet, API build, production container build, JavaScript syntax).
+- Railway production deployment `05e88e16-8fff-41d4-bf9b-f8a0f686d7b8` SUCCESS; log replica menunjukkan healthcheck berhasil setelah startup/migrasi.
+- GitHub Pages deployment run `52988302735` SUCCESS.
+- Browser end-to-end Admin dan pengujian langsung availability endpoint belum dilakukan. Source validation masih gagal pada pemeriksaan navbar `about-us.html` yang tidak terkait perubahan kalender.
 
 
 
