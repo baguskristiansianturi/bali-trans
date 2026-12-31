@@ -36,7 +36,10 @@ async function heroAudit(page, selector) {
     const content = root.querySelector('.bt-hero-content');
     const heading = root.querySelector('h1');
     const paragraph = content.querySelector(':scope > p');
+    const headerShell = document.querySelector('.bt-site-header .bt-shell');
+    const footerShell = document.querySelector('.bt-site-footer .bt-footer-inner');
     const style = node => getComputedStyle(node);
+    const rect = node => { const box = node.getBoundingClientRect(); return { left: box.left, right: box.right, width: box.width }; };
     return {
       minHeight: style(root).minHeight,
       actualHeight: root.getBoundingClientRect().height,
@@ -48,6 +51,11 @@ async function heroAudit(page, selector) {
       overlay: getComputedStyle(root, '::after').backgroundImage,
       shellWidth: shell.getBoundingClientRect().width - parseFloat(style(shell).paddingLeft) - parseFloat(style(shell).paddingRight),
       shellLeft: shell.getBoundingClientRect().left + parseFloat(style(shell).paddingLeft),
+      shellRight: shell.getBoundingClientRect().right - parseFloat(style(shell).paddingRight),
+      contentLeft: content.getBoundingClientRect().left,
+      headerShell: rect(headerShell),
+      footerShell: rect(footerShell),
+      heroRect: rect(root),
       diagnostics: { innerWidth: window.innerWidth, clientWidth: document.documentElement.clientWidth, bodyWidth: document.body.getBoundingClientRect().width, mainWidth: document.querySelector('.bedugul-landing-page')?.getBoundingClientRect().width, heroWidth: root.getBoundingClientRect().width, heroLeft: root.getBoundingClientRect().left, heroPaddingLeft: style(root).paddingLeft, heroPaddingRight: style(root).paddingRight, shellOuterWidth: shell.getBoundingClientRect().width, shellComputedWidth: style(shell).width, shellMarginLeft: style(shell).marginLeft, shellMarginRight: style(shell).marginRight, gutter: getComputedStyle(document.documentElement).getPropertyValue('--bt-shell-gutter').trim(), shellGutter: style(shell).getPropertyValue('--bt-shell-gutter'), parentWidth: shell.parentElement.getBoundingClientRect().width, matchedRules: [...document.styleSheets].flatMap(sheet => { try { return [...sheet.cssRules].filter(rule => rule.selectorText && /bt-wrap|bt-hero-copy|bedugul-landing-page/.test(rule.selectorText)).map(rule => rule.selectorText + ' { ' + rule.style.cssText + ' }'); } catch { return []; } }) },
       shellPaddingTop: style(shell).paddingTop,
       shellPaddingBottom: style(shell).paddingBottom,
@@ -114,6 +122,14 @@ try {
     const actual = await heroAudit(bedugul, '.bedugul-hero');
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
     assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));
+    for (const [label, audit] of [['Homepage', master], ['Bedugul', actual]]) {
+      assert.ok(Math.abs(audit.shellLeft - audit.headerShell.left) <= 1, label + ' hero content container must align with navbar left edge at ' + width + 'px: ' + JSON.stringify(audit));
+      assert.ok(Math.abs(audit.shellRight - audit.headerShell.right) <= 1, label + ' hero content container must align with navbar right edge at ' + width + 'px: ' + JSON.stringify(audit));
+      assert.ok(Math.abs(audit.shellLeft - audit.footerShell.left) <= 1, label + ' hero content container must align with footer left edge at ' + width + 'px: ' + JSON.stringify(audit));
+      assert.ok(Math.abs(audit.shellRight - audit.footerShell.right) <= 1, label + ' hero content container must align with footer right edge at ' + width + 'px: ' + JSON.stringify(audit));
+      assert.ok(Math.abs(audit.contentLeft - audit.shellLeft) <= 1, label + ' hero content must start at the master container left edge at ' + width + 'px: ' + JSON.stringify(audit));
+      assert.ok(Math.abs(audit.heroRect.left) <= 1 && Math.abs(audit.heroRect.right - width) <= 1, label + ' hero background must remain full viewport width at ' + width + 'px');
+    }
     for (const key of Object.keys(master).filter(key => !['actualHeight','diagnostics'].includes(key))) {
       assert.equal(actual[key], master[key],
         'Bedugul hero must use the exact homepage master computed style at ' + width + 'px (' + key + '): ' + JSON.stringify({ master, actual }));
