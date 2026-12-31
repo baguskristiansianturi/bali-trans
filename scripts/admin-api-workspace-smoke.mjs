@@ -224,17 +224,19 @@ try{
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('DK 1234 CI')&&document.querySelector('#fleetUnitsList')?.textContent.includes('2022'));
   await openView('command');
   await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
-  const registeredUnits=units;units=[];
-  await page.locator('#btRefresh').click();
-  await page.waitForFunction(()=>document.querySelector('#btFleetRows')?.textContent.includes('Belum ada unit fisik terdaftar'));
-  assert.ok((await page.locator('#btFleetRows').textContent()).includes('Daftarkan unit / data mitra'),'dashboard clearly identifies catalog models without physical inventory');
-  units=registeredUnits;hideDashboardFleetRows=true;
-  await page.locator('#btRefresh').click();
-  await page.waitForFunction(()=>document.querySelector('#btFleetRows')?.textContent.includes('Snapshot ketersediaan belum termuat'));
-  assert.ok((await page.locator('#btFleetMeta').textContent()).includes('snapshot inventaris belum tersinkron'),'dashboard falls back to the fleet master without presenting false zero availability');
-  hideDashboardFleetRows=false;
-  await page.locator('#btRefresh').click();
-  await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
+  if(!process.argv.includes('--fleet-schedule-only')){
+   const registeredUnits=units;units=[];
+   await page.locator('#btRefresh').click();
+   await page.waitForFunction(()=>document.querySelector('#btFleetRows')?.textContent.includes('Belum ada unit fisik terdaftar'));
+   assert.ok((await page.locator('#btFleetRows').textContent()).includes('Daftarkan unit / data mitra'),'dashboard clearly identifies catalog models without physical inventory');
+   units=registeredUnits;hideDashboardFleetRows=true;
+   await page.locator('#btRefresh').click();
+   await page.waitForFunction(()=>document.querySelector('#btFleetRows')?.textContent.includes('Snapshot ketersediaan belum termuat'));
+   assert.ok((await page.locator('#btFleetMeta').textContent()).includes('snapshot inventaris belum tersinkron'),'dashboard falls back to the fleet master without presenting false zero availability');
+   hideDashboardFleetRows=false;
+   await page.locator('#btRefresh').click();
+   await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
+  }
   await openView('fleet');
   await page.locator('#fleetAvailabilitySearchForm [name=passenger_count]').fill('6');
   await page.locator('#fleetAvailabilitySearchForm [name=starts_on]').fill('2027-01-05');
