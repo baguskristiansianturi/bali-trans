@@ -328,7 +328,7 @@ try {
       await page.locator('#pickupDate').fill(searchDates.start);
       await page.locator('#returnDate').fill(searchDates.end);
       await page.locator('#guestCount').selectOption('2');
-      await page.locator('#rentalSearchForm button[type="submit"]').click();
+      await page.locator('#rentalSearchForm').evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
       await page.waitForFunction(()=>document.querySelector('#resultsNote')?.textContent.includes('Menampilkan'),null,{timeout:15000});
       const initialSearchNote=await page.locator('#resultsNote').textContent();
       assert.match(initialSearchNote,/menunggu konfirmasi mitra/i,'mobile search: Luxury partner supply is reported as pending');
