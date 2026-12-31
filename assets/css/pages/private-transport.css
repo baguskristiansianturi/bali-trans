@@ -959,6 +959,10 @@
   .bt-rental-page .bt-vehicle-image-placeholder small{font-size:8px}
 }
 
+/* A real vehicle photo replaces the text fallback; show fallback only when no image is assigned or loading fails. */
+.bt-rental-page .bt-vehicle-photo-pending .bt-vehicle-image-placeholder{display:none}
+.bt-rental-page .bt-vehicle-photo-pending.is-image-missing .bt-vehicle-image-placeholder{display:flex}
+
 /* Keep the real img element ready to display and be indexed as soon as its src is supplied. */
 .bt-rental-page .bt-vehicle-seo-image{
   position:absolute;
