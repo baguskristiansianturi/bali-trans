@@ -471,3 +471,11 @@ Untuk setiap pembaruan Master, catat:
 - Bidang hero sekarang selebar parent (`width:100%`), sementara `.bt-hero-copy` tetap container master terpusat. Negative margin/100vw dihapus untuk menghindari pergeseran akibat containing block/scrollbar.
 - Browser regression ditambah pemeriksaan alignment kiri/kanan hero content dengan container navbar/footer untuk homepage dan Bedugul di 320/390/768/1280px.
 - Status validasi/deployment: menunggu workflow dari commit penerapan terakhir; jangan klaim lulus sebelum detail job dan output browser diperiksa.
+
+
+### Koreksi lanjutan — flex item kredit foto Bedugul
+
+- Regression setelah penghapusan override lebar menemukan wrapper Bedugul masih menyusut pada 320px: lebar 285px dan posisi x=0, sementara homepage/container master 296px pada x=12.
+- Akar penyebab kedua: HTML memakai `.bedugul-hero-photo-credit`, tetapi CSS memakai selector `.dolphin-hero-photo-credit`. Karena tidak cocok, kredit foto tetap berada di alur flex hero dan mengambil lebar dari `.bt-hero-copy`.
+- Selector diperbaiki agar kredit foto menjadi absolute sesuai maksud desain. Regression menambahkan assertion `position:absolute` pada kredit foto dan menguji alignment ulang.
+- Validasi browser ulang menunggu workflow setelah perbaikan selector.
