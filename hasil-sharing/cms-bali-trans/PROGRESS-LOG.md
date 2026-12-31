@@ -1614,3 +1614,4 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Kalender meminta endpoint `/fleet/availability` dengan rentang satu hari untuk masing-masing tanggal selama tujuh hari ke depan. Permintaan dikirim paralel dengan `cache: no-store`; tiap tanggal diberi status tersedia/tidak tersedia/tidak diketahui berdasarkan respons API. Jika endpoint gagal, UI tidak mengarang status.
 - Regression browser diperluas dengan mock API untuk menguji 7 tanggal desktop, 4 tanggal tablet, tidak ada kalender mobile, harga kanan atas, dan lebar aksi detail.
 - Status CI/Pages menunggu hasil workflow commit terbaru.
+- Catatan regression: assertion penyelarasan hero dengan container navbar/footer kini hanya berlaku untuk tablet/desktop, sesuai aturan inset hero mobile yang memang berbeda; pada mobile test memeriksa copy tetap berada di dalam viewport. Tidak ada perubahan tampilan hero.
