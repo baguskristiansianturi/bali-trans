@@ -24,25 +24,54 @@ func parseFleetCalendarRange(r *http.Request) (time.Time,time.Time,bool) {
 	return start,end,true
 }
 
-// Public rental availability is model-based: every fixed catalogue model is
-// available by default and becomes unavailable only for Owner-blocked dates.
-// Physical unit assignment remains a separate operational step.
+// Public rental availability is derived from physical units and the shared
+// operational calendar. A catalogue model without a real active unit is unavailable.
 func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request) {
-	start,end,ok:=parseFleetCalendarRange(r)
-	if !ok { writeError(w,http.StatusBadRequest,"start_date dan end_date wajib berformat YYYY-MM-DD dan rentang maksimal satu tahun");return }
-	rows,err:=a.db.Query(r.Context(),`SELECT DISTINCT ON (m.id) p.slug,p.name,COALESCE(p.content->>'vehicle_code',''),m.id::text,COALESCE(m.passenger_capacity,0),
-		NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks b WHERE b.vehicle_model_id=m.id AND b.status='active' AND b.starts_on<=$2 AND b.ends_on>=$1) AS available
-		FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
-		WHERE p.status='published' AND p.product_type='car_rental' AND p.commercial_group IN ('rental_with_driver','rental_self_drive')
-		AND m.status='active' ORDER BY m.id,p.commercial_group`,start,end)
-	if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }
-	type item struct { Slug string `json:"slug"`; Name string `json:"name"`; VehicleCode string `json:"vehicle_code"`; ModelID string `json:"model_id"`; PassengerCapacity int `json:"passenger_capacity"`; Available bool `json:"available"` }
-	items:=make([]item,0)
-	for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};items=append(items,v)}
-	if err:=rows.Err();err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return};rows.Close()
-	writeJSON(w,http.StatusOK,map[string]any{"items":items,"total":len(items),"start_date":start.Format("2006-01-02"),"end_date":end.Format("2006-01-02")})
+ start,end,ok:=parseFleetCalendarRange(r)
+ if !ok { writeError(w,http.StatusBadRequest,"start_date dan end_date wajib berformat YYYY-MM-DD dan rentang maksimal satu tahun");return }
+ startAt:=time.Date(start.Year(),start.Month(),start.Day(),0,0,0,0,time.FixedZone("WITA",8*60*60))
+ endAt:=time.Date(end.Year(),end.Month(),end.Day()+1,0,0,0,0,time.FixedZone("WITA",8*60*60))
+ rows,err:=a.db.Query(r.Context(),`SELECT DISTINCT ON (m.id) p.slug,p.name,COALESCE(p.content->>'vehicle_code',''),m.id::text,COALESCE(m.passenger_capacity,0),
+ EXISTS(
+  SELECT 1 FROM fleet_units u
+  JOIN fleet_vehicle_categories cat ON cat.id=m.category_id
+  WHERE u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned'
+   AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.period && tstzrange($3,$4,'[)'))
+   AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
+    AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.period && tstzrange($3,$4,'[)'))
+   AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=$2 AND mb.ends_on>=$1)
+   AND (
+    COALESCE((
+     SELECT ($1::date >= ((MAX(prev.ends_at) AT TIME ZONE 'Asia/Makassar')::date + 1))
+     FROM (
+      SELECT bl.ends_at FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.ends_at<$3
+      UNION ALL
+      SELECT al.ends_at FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
+       AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.ends_at<$3
+     ) prev
+    ),FALSE)
+    OR (
+     NOT EXISTS(
+      SELECT 1 FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.ends_at<$3
+      UNION ALL
+      SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
+       AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.ends_at<$3
+     )
+     AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date +
+       CASE WHEN cat.slug IN ('bus','super-bus') THEN 5 ELSE 2 END)
+    )
+   )
+ ) AS available
+ FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
+ WHERE p.status='published' AND p.product_type='car_rental' AND p.commercial_group IN ('rental_with_driver','rental_self_drive')
+ AND m.status='active' ORDER BY m.id,p.commercial_group`,start.Format("2006-01-02"),end.Format("2006-01-02"),startAt,endAt)
+ if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }
+ type item struct { Slug string `json:"slug"`; Name string `json:"name"`; VehicleCode string `json:"vehicle_code"`; ModelID string `json:"model_id"`; PassengerCapacity int `json:"passenger_capacity"`; Available bool `json:"available"` }
+ items:=make([]item,0)
+ for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};items=append(items,v)}
+ if err:=rows.Err();err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return};rows.Close()
+ writeJSON(w,http.StatusOK,map[string]any{"items":items,"total":len(items),"start_date":start.Format("2006-01-02"),"end_date":end.Format("2006-01-02"),"inventory_source":"physical_units_and_shared_calendar"})
 }
-
 func (a *app) adminFleetModelAvailability(w http.ResponseWriter,r *http.Request) {
 	modelID:=r.PathValue("id")
 	var exists bool
