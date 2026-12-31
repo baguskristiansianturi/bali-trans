@@ -45,3 +45,8 @@ Audit menemukan `.bt-hero > .bt-hero-copy` pernah menimpa `.bt-wrap` dengan `wid
 ## Temuan lanjutan Bedugul — 31 Desember 2026
 
 Selain aturan lebar `.bt-hero-copy` yang pernah membatalkan container master, ditemukan ketidakcocokan kelas kredit foto: HTML menggunakan `.bedugul-hero-photo-credit`, sedangkan CSS mengatur `.dolphin-hero-photo-credit`. Kredit foto yang gagal diposisikan absolut tetap masuk ke alur flex hero dan mengambil lebar dari container. Selector CSS telah disamakan dengan kelas HTML; regression memastikan kredit foto benar-benar absolut dan tidak menyusutkan isi hero.
+
+## Penerapan halaman Sewa Mobil — 31 Desember 2026
+- `sewa-mobil-bali.html` sekarang menggunakan hero master homepage dengan struktur `.bt-hero > img.bt-hero-bg + .bt-wrap.bt-hero-copy > .bt-hero-content`.
+- Form pencarian tanggal dan jumlah penumpang tetap berada di dalam `.bt-hero-content`; stylesheet halaman hanya mengatur tampilan form tersebut, tidak mengatur geometri hero master.
+- Tidak ada overlay foto keluarga atau selector `.bt-home-hero` legacy pada halaman rental.
