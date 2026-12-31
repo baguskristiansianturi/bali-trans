@@ -1053,6 +1053,7 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Layer konten putih berada di atas gambar sehingga teks/harga/tombol tetap terbaca.
 - [x] Harga dan tombol detail berada dalam satu baris serta sejajar secara vertikal pada mobile.
 - [x] Regression test mengukur posisi frame, overlap gambar, lapisan konten, alignment tombol, dan batas kartu.
-- [ ] Jalankan dan pastikan rental browser smoke PASS pada 320/360/390/768/1280px.
-- [ ] Pastikan GitHub Pages deployment SUCCESS dan periksa URL publik setelah deploy.
-- [ ] Pemeriksaan visual langsung pada Android/Vivo masih diperlukan.
+- [x] Rental browser smoke PASS pada 320/360/390/768/1280px; pemeriksaan gambar overlap, frame, tombol, dan batas kartu lulus.
+- [x] GitHub Pages deployment run `53025246477` SUCCESS pada commit `1d397ccc5305ca721331a4a3dbcef31a44fa087e`; URL halaman: https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html.
+- [ ] Pemeriksaan visual langsung pada Android/Vivo masih diperlukan; URL publik belum dapat diperiksa secara visual melalui sesi ini.
+- [!] Source validation run `53025246435` gagal hanya pada assertion lama `about-us.html` tentang lebar kolom search secondary navbar. Rental layout smoke sudah lulus pada seluruh viewport yang diuji.
