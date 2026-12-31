@@ -43,7 +43,7 @@ try {
         copyWidth: copy.getBoundingClientRect().width,
         contentLeft: content.getBoundingClientRect().left,
         contentWidth: content.getBoundingClientRect().width,
-        headerLeft: header.querySelector('.bt-shell').getBoundingClientRect().left,
+        headerLeft: header.querySelector('.bt-brand').getBoundingClientRect().left,
         footerLeft: footer.querySelector('.bt-footer-inner').getBoundingClientRect().left,
         footerWidth: footer.querySelector('.bt-footer-inner').getBoundingClientRect().width,
         pageWidth: document.documentElement.clientWidth,
