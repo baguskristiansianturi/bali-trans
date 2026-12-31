@@ -1631,4 +1631,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - GitHub Pages deployment berhasil pada workflow run `53032062934`; SEO monitor juga sukses.
 - Railway production service `bali-trans-api` deployment `f1b362c9-1e9c-4cdb-85ea-613948a3bb87` sukses, commit `a2fe87083e450f15edaa4f0e3c27146c4656f39a`. Perubahan response `checked_at` backend sudah ikut ter-deploy.
 - Source validation menyelesaikan test rental, tetapi kemudian gagal pada assertion global `about-us.html`: lebar open-search secondary navbar. Tidak berkaitan dengan perubahan kartu rental; tidak disentuh agar scope tetap terjaga.
-- Pemeriksaan endpoint publik secara langsung dari browser web tool tidak tersedia, sehingga status backend deployment dapat dipastikan tetapi respons produksi per tanggal belum dikonfirmasi melalui request eksternal independen.
+- Pemeriksaan endpoint publik secara langsung dari browser web tool tidak tersedia, sehingga status backend deployment dapat dipastikan tetapi respons produksi per tanggal belum dikonfirmasi melalui request eksternal independen. 
+## 1 Januari 2027 — koreksi sumber status "Tidak tersedia dalam 7 hari"
+
+- Penyebab utama: endpoint publik hanya mengembalikan tersedia jika menemukan unit fisik aktif milik sendiri. Katalog kendaraan yang sudah dipublikasikan tetapi belum memiliki baris unit fisik aktif selalu dikembalikan tidak tersedia, meskipun bisnis telah membuka layanan dan menerima pemesanan.
+- Perbaikan backend: katalog aktif menjadi fallback tersedia setelah lead time jika belum ada unit fisik aktif yang terdaftar. Jika unit fisik aktif sudah ada, status tetap dihitung berdasarkan booking/alokasi, blokir unit, dan kalender bersama. Blokir kalender model selalu tetap berlaku.
+- Aturan lead time: semua kategori selain bus/super-bus H-2; bus/super-bus H-5. Dengan tanggal lokal Bali 1 Jan 2027, mobil mulai 3 Jan dan bus mulai 6 Jan.
+- [ ] Menunggu build/deploy Railway dan pemeriksaan respons endpoint live; jangan menganggap UI sudah benar sebelum API mengembalikan true untuk tanggal yang memenuhi lead time.
