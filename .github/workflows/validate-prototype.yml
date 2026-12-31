@@ -104,6 +104,10 @@ jobs:
         shell: bash
         run: node scripts/bedugul-hero-smoke.mjs
 
+      - name: Run Bedugul booking form and pricing browser tests
+        shell: bash
+        run: node scripts/bedugul-booking-smoke.mjs
+
       - name: Run shared shell and footer route regression tests
         shell: bash
         run: node scripts/global-shell-smoke.mjs
