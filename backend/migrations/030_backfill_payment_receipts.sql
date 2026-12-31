@@ -47,11 +47,11 @@ WHERE p.document_type='receipt'
 ON CONFLICT(payment_id) DO NOTHING;
 
 INSERT INTO document_sequences(document_type,period_key,next_number)
-SELECT 'receipt',ps.period_key,ps.start_number+ps.item_count
-FROM (
-  SELECT pc.period_key,pc.item_count,COALESCE(ds.next_number,1)::bigint AS start_number
-  FROM period_counts pc
-  LEFT JOIN document_sequences ds ON ds.document_type='receipt' AND ds.period_key=pc.period_key
-) ps
+SELECT 'receipt',substring(receipt_number from '^RCT-([0-9]{6})-'),
+       MAX(split_part(receipt_number,'-',3)::bigint)+1
+FROM payment_receipts
+WHERE receipt_number ~ '^RCT-[0-9]{6}-[0-9]{4,}
+
+GROUP BY substring(receipt_number from '^RCT-([0-9]{6})-')
 ON CONFLICT(document_type,period_key)
 DO UPDATE SET next_number=GREATEST(document_sequences.next_number,EXCLUDED.next_number),updated_at=NOW();
