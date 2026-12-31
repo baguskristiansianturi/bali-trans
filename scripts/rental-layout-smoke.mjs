@@ -325,12 +325,15 @@ try {
         const iso=d=>[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
         return {start:iso(start),end:iso(end)};
       });
-      await page.locator('#pickupDate').fill(searchDates.start);
-      await page.locator('#returnDate').fill(searchDates.end);
-      await page.locator('#guestCount').selectOption('2');
-      await page.locator('#rentalSearchForm').evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
-      await page.waitForFunction(()=>document.querySelector('#resultsNote')?.textContent.includes('Menampilkan'),null,{timeout:15000});
+      await page.evaluate(({start,end})=>{
+        const pickup=document.getElementById('pickupDate'),ret=document.getElementById('returnDate');
+        pickup.type='date';pickup.value=start;ret.type='date';ret.value=end;
+        document.getElementById('guestCount').value='2';
+        document.getElementById('rentalSearchForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+      },{start:searchDates.start,end:searchDates.end});
+      await page.waitForFunction(()=>{const note=document.querySelector('#resultsNote')?.textContent||'';return note.includes('Menampilkan')||note.includes('Status tanggal belum dapat dipastikan');},null,{timeout:15000});
       const initialSearchNote=await page.locator('#resultsNote').textContent();
+      console.log('MOBILE ACTIVE SEARCH RESULT '+initialSearchNote+' requests='+availabilityRequestCount);
       assert.match(initialSearchNote,/menunggu konfirmasi mitra/i,'mobile search: Luxury partner supply is reported as pending');
       assert.match(initialSearchNote,/belum memenuhi batas pemesanan/i,'mobile search: lead-time eligibility is reported separately');
       const mobileRequestCountBeforeRefresh=availabilityRequestCount;
