@@ -20,3 +20,8 @@ Arsitektur target:
 
 Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi belum dilakukan. Lihat acceptance criteria terbaru di ROADMAP.md.
 
+## Document lifecycle status — 2026-12-31
+- Separate receipt lifecycle is now implemented in code: each newly recorded successful manual payment creates one immutable `payment_receipts` row and a unique `RCT` number within the same transaction.
+- Admin and Member APIs expose receipt lists and separate receipt PDFs; Member access is scoped to the authenticated customer. Invoice PDF remains an invoice regardless of aggregate payment status.
+- UI now presents invoice download separately from per-payment receipt downloads.
+- Deployment/CI verification is pending. Historical payments are not backfilled. Automatic invoice generation at booking confirmation, itinerary, e-voucher issuance/redemption, and a complete visual redesign of the commercial invoice are not yet implemented.
