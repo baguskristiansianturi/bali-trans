@@ -60,3 +60,11 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Hero full-bleed dan ukuran/struktur master homepage diuji pada 390/768/1280px.
 - Empat kartu OUR TRANSPORT SERVICES kini satu baris pada desktop dan dua kolom pada tablet/mobile.
 - Rental regression lulus untuk sticky header (posisi top 0 setelah scroll), full-width hero, serta 4 kolom desktop. Full source validation tetap terhenti pada pemeriksaan unrelated `about-us.html`.
+
+
+## 31 Desember 2026 — Penyederhanaan konten sewa mobil dan sticky boundary armada
+- Menghapus blok Jam Operasional, FAQ, dan INFORMASI AREA LAYANAN dari sewa-mobil-bali.html.
+- Memindahkan Zona Reguler, Di Luar Zona Reguler, serta SEBELUM MELAKUKAN PEMESANAN ke panel kanan khusus desktop.
+- Memisahkan CTA pemesanan dari wrapper dua kolom sehingga batas sticky panel kanan mengikuti akhir daftar mobil, bukan akhir CTA pemesanan.
+- Menjaga susunan mobile/tablet; blok tambahan sidebar disembunyikan pada lebar hingga 1024px.
+- Menambahkan assertion regression untuk section yang dihapus, isi panel kanan, dan stop boundary sticky di ujung fleet list. Menunggu CI dan Pages deployment.
