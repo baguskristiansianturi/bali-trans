@@ -258,3 +258,10 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Area Available on/tanggal dan tombol Lihat Detail tidak lagi memakai padding bawah 20px yang menggeser konten ke atas; keduanya dipusatkan vertikal di ruang antara garis pemisah dan batas bawah kartu.
 - [x] Kolom foto, aturan object-fit/posisi gambar, grid tiga kolom, border kartu, serta seluruh aturan tablet/mobile tidak diubah.
 - [ ] Menunggu CI, deployment GitHub Pages, dan pemeriksaan URL publik. Perubahan belum dinyatakan terverifikasi secara visual sebelum pemeriksaan tersebut selesai.
+
+
+## 1 Januari 2027 — Penyamaan baseline harga dan spesifikasi kartu desktop
+- [x] Pada breakpoint min-width: 1025px, elemen harga dan spesifikasi (Seat/Luggage) menggunakan perataan bawah yang sama di dalam grid row tengah.
+- [x] Padding bawah kedua elemen ditetapkan 10px dari garis pembatas menuju area Available on dan tombol; padding atas tidak lagi menggeser titik visual masing-masing.
+- [x] Perubahan dibatasi pada aturan desktop untuk `.bt-vehicle-specs` dan `.bt-vehicle-price-top`; markup/JS, gambar mobil, dimensi kolom foto, border, serta aturan tablet/mobile tidak diubah.
+- [ ] Menunggu pemeriksaan browser regression dan deployment GitHub Pages untuk commit ini.
