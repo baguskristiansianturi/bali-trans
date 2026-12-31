@@ -92,6 +92,7 @@ try {
         bookingInsideMain: main.contains(booking),
         sidebarZoneTitle: aside.querySelector('.bt-rental-side-zones h2')?.textContent.trim() || null,
         desktopOnlyVisible: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).display !== 'none',
+        sidebarFrame: { borderWidth: getComputedStyle(aside).borderTopWidth, boxShadow: getComputedStyle(aside).boxShadow, padding: getComputedStyle(aside).padding },
         removedSections: ['.bt-driver-hours-section','#faq-sewa-mobil','.bt-service-area-section'].filter(selector => document.querySelector(selector)).length,
         inclusionTitle: aside.querySelector('h2')?.textContent.trim(),
         inclusionCards: aside.querySelectorAll('.bt-inclusion-grid-six article').length,
@@ -104,8 +105,12 @@ try {
     if (viewport.width >= 1025) {
       assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
       assert.equal(layout.desktopOnlyVisible, true, 'desktop: pickup zones and pre-booking guidance visible');
+      assert.equal(layout.sidebarFrame.borderWidth, '0px', 'desktop: outer sidebar frame border is removed');
+      assert.equal(layout.sidebarFrame.boxShadow, 'none', 'desktop: outer sidebar shadow is removed');
+      assert.equal(layout.sidebarFrame.padding, '0px', 'desktop: outer sidebar padding is removed');
     } else {
       assert.equal(layout.desktopOnlyVisible, false, viewport.label + ': desktop-only guidance does not alter smaller-screen layout');
+      assert.notEqual(layout.sidebarFrame.borderWidth, '0px', viewport.label + ': existing mobile/tablet sidebar frame is preserved');
     }
     assert.equal(layout.inclusionTitle, 'Fasilitas dan Harga Termasuk', viewport.label + ': right panel keeps the correct title');
     assert.equal(layout.inclusionCards, 6, viewport.label + ': all six included facilities remain visible');
