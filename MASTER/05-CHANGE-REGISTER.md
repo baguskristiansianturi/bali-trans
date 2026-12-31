@@ -153,3 +153,10 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Placeholder nama kendaraan sekarang hanya tampil ketika foto tidak ditetapkan atau gagal dimuat. Saat foto berhasil dimuat, teks fallback tidak lagi menumpuk di atas foto.
 - JavaScript menangani event `load` dan `error` pada setiap thumbnail; tidak mengubah hero, banner, struktur kartu, harga, maupun ketersediaan.
 - Verifikasi setelah deploy: cek URL aset GitHub Pages dan regression browser pada katalog rental.
+
+
+## 1 Januari 2027 — Pembersihan frame foto armada dan inset desktop
+- Kolom armada desktop diberi inset horizontal 10px agar isi tidak menempel pada tepi area konten; tablet dan mobile tidak diubah.
+- Markup kartu tidak lagi menampilkan ikon gambar atau teks SEO/nama file di atas foto. Foto gagal dimuat disembunyikan agar tidak memunculkan ikon broken-image atau teks alt di frame.
+- Menghapus seluruh aturan CSS khusus Toyota Calya yang bertumpuk/duplikat. Calya kini memakai markup, handler gambar, dan perlakuan frame yang sama dengan seluruh kendaraan.
+- Memperbarui cache-buster stylesheet. Harga, ketersediaan, tautan detail, dan struktur katalog tidak diubah.
