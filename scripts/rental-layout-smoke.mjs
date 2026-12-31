@@ -89,8 +89,12 @@ try {
         asideWidth: aside.getBoundingClientRect().width,
         columnGap: getComputedStyle(grid).columnGap,
         fleetEndBottom: fleetEnd?.getBoundingClientRect().bottom ?? null,
+        lastVehicleBottom: document.querySelector('#vehicleList .bt-vehicle-card:last-of-type')?.getBoundingClientRect().bottom ?? null,
         mainBottom: main.getBoundingClientRect().bottom,
+        asideBottom: aside.getBoundingClientRect().bottom,
         fleetBottomPadding: getComputedStyle(fleet).paddingBottom,
+        ctaTop: booking.getBoundingClientRect().top,
+        ctaMarginTop: getComputedStyle(booking).marginTop,
         inclusionIconSize: getComputedStyle(aside.querySelector('.bt-inclusion-grid-six article .bt-inclusion-title>i')).fontSize,
         inclusionCardColumns: getComputedStyle(aside.querySelector('.bt-inclusion-grid-six article')).gridTemplateColumns,
         asidePosition: getComputedStyle(aside).position,
@@ -112,8 +116,9 @@ try {
     if (viewport.width >= 1025) {
       assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
       assert.ok(layout.fleetEndBottom !== null, 'desktop: fleet list divider exists as the sticky boundary');
-      assert.ok(Math.abs(layout.mainBottom - layout.fleetEndBottom) <= 1, 'desktop: sticky sidebar parent ends exactly at the fleet-list divider');
-      assert.equal(layout.fleetBottomPadding, '0px', 'desktop: no extra space below the fleet-list divider');
+      assert.ok(Math.abs(layout.mainBottom - (layout.fleetEndBottom + 50)) <= 1, 'desktop: left column reserves exactly 50px after the fleet-list divider');
+      assert.equal(layout.fleetBottomPadding, '50px', 'desktop: fleet divider has 50px breathing room below it');
+      assert.equal(layout.ctaMarginTop, '50px', 'desktop: booking CTA starts 50px after the fleet section');
       assert.equal(layout.columnGap, '40px', 'desktop: left-right spacing remains consistent at 40px');
       assert.equal(layout.desktopOnlyVisible, true, 'desktop: pickup zones and pre-booking guidance visible');
       assert.equal(layout.sidebarFrame.borderWidth, '0px', 'desktop: outer sidebar frame border is removed');
@@ -147,10 +152,10 @@ try {
       await page.waitForTimeout(120);
       const stopBoundary = await page.evaluate(() => {
         const aside = document.querySelector('.bt-rental-benefits-sidebar').getBoundingClientRect();
-        const fleet = document.querySelector('#fleet').getBoundingClientRect();
-        return { asideBottom: aside.bottom, fleetBottom: fleet.bottom };
+        const divider = document.querySelector('#fleet .bt-fleet-list-end').getBoundingClientRect();
+        return { asideBottom: aside.bottom, dividerBottom: divider.bottom, difference: divider.bottom - aside.bottom };
       });
-      assert.ok(stopBoundary.asideBottom <= stopBoundary.fleetBottom + 1, 'desktop: sticky panel cannot pass the end of the vehicle list');
+      assert.ok(Math.abs(stopBoundary.difference - 50) <= 2, 'desktop: sticky panel ends exactly 50px above the fleet divider');
     } else {
       assert.equal(layout.asidePosition, 'static', viewport.label + ': sticky side panel is disabled outside desktop');
       assert.equal(await page.locator('.bt-rental-content-layout').evaluate(el => getComputedStyle(el).display), viewport.width <= 760 ? 'flex' : 'grid', viewport.label + ': content reflows without desktop sticky behavior');
