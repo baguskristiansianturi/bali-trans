@@ -673,3 +673,5 @@ Direct-to-main delivery only; no PR was opened.
 - Breadcrumb, label, judul, deskripsi, dua tombol dan tujuan tautannya, foto Bedugul, serta kredit foto tetap dipertahankan.
 - Memperbarui smoke test agar memeriksa wrapper master, posisi shell, rasio isi, breakpoint, tinggi minimum, padding, CTA, foto, dan overflow pada 320/390/768/1280px.
 - Status validasi browser dan deployment: menunggu workflow commit terbaru; belum mengklaim pemeriksaan visual live.
+
+- Urutan CI disesuaikan agar smoke test Bedugul berjalan sebelum regression shared-shell yang saat ini gagal pada halaman `about-us.html`; kegagalan global tidak lagi membuat tes Bedugul ter-skip.
