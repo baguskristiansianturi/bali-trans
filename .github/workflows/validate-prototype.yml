@@ -108,6 +108,10 @@ jobs:
         shell: bash
         run: node scripts/homepage-layout-smoke.mjs
 
+      - name: Run Private Tour hero and content responsive tests
+        shell: bash
+        run: node scripts/private-tour-hero-smoke.mjs
+
       - name: Run blog article title and cover alignment tests
         shell: bash
         run: node scripts/blog-article-layout-smoke.mjs
