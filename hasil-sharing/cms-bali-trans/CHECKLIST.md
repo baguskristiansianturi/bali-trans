@@ -1065,3 +1065,4 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Harga dan tombol detail disetel dalam satu baris dengan alignment tengah vertikal.
 - [x] Regression test membedakan mode 320px, 341–1024px, dan desktop.
 - [ ] Jalankan regression browser terbaru dan verifikasi deployment terbaru.
+- [x] Memperbaiki regression test agar breakpoint kartu diuji pada blok pengukuran kartu yang benar (bukan blok navbar/hero).
