@@ -108,13 +108,13 @@ jobs:
         shell: bash
         run: node scripts/bedugul-booking-smoke.mjs
 
-      - name: Run shared shell and footer route regression tests
-        shell: bash
-        run: node scripts/global-shell-smoke.mjs
-
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
+
+      - name: Run shared shell and footer route regression tests
+        shell: bash
+        run: node scripts/global-shell-smoke.mjs
 
       - name: Run homepage header and hero responsive layout tests
         shell: bash
