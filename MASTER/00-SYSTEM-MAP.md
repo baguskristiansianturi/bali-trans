@@ -58,4 +58,6 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Tablet/mobile tidak memakai sticky; layout satu kolom dipertahankan.
 - Regression `scripts/rental-layout-smoke.mjs` lulus pada 390/768/1280px, termasuk sticky behavior dan stop boundary di akhir CTA pemesanan.
 - GitHub Pages deploy run `52971840087` SUCCESS pada commit `48e1a44cb74941905992541977974ca17430e199`.
-- Full source validation masih berstatus failure karena pemeriksaan shared-shell `about-us.html` yang tidak terkait halaman rental (open-search width sekitar 40%). Rental-specific regression telah lulus.
+- Perbaikan lanjutan menghapus `inset:auto!important` yang sebelumnya mereset `top:0` dan membatalkan sticky header desktop. Browser regression membuktikan header tetap di top 0 setelah scroll 5.227px.
+- Hero full-bleed mengikuti master homepage pada 390/768/1280px; desktop 436px. OUR TRANSPORT SERVICES: empat kartu satu baris desktop, dua kolom tablet/mobile.
+- Rental-specific regression lulus pada semua tiga viewport. Full source validation tetap gagal pada pemeriksaan shared-shell `about-us.html` (open-search width sekitar 40%), tidak terkait rental.
