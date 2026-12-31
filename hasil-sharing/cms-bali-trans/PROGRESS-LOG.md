@@ -1743,3 +1743,14 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Lead time dihitung dari tanggal lokal saat pelanggan membuka/memuat kalender; tidak ditambahkan ke tanggal booking terakhir dan tidak menggeser tanggal yang diblokir pesanan.
 - Booking/alokasi hanya memblokir rentang tanggal yang benar-benar dipesan. Contoh: pada 1 Januari, pesanan Calya tanggal 1–2 tidak menghalangi tanggal 3; Reguler tanggal 3 memenuhi H-2 jika tidak ada booking/blokir lain.
 - Status booking_window_not_open tetap terpisah dari okupansi booking dan blokir operasional.
+
+
+## 1 Januari 2027 — sinkronisasi status kalender website dan pemesanan admin
+
+- Aturan lead time website: Reguler H-2, Premium H-3, Luxury H-4, Minivan/Minibus H-5, Bus/Super Bus H-6. Admin dari kanal offline/WhatsApp/telepon tidak dibatasi lead time website.
+- Kedua kanal memakai satu alokasi armada (`booking_vehicle_allocations`). `createBooking` menjalankan alokasi pada transaksi yang sama; source `website` menegakkan lead time, sedangkan source admin melewati batas website tetapi tetap wajib memperoleh unit yang bebas bentrok. Blokir operasional memakai `fleet_unit_blocks`, yang dibaca endpoint publik yang sama.
+- Integrasi backend menambahkan pemeriksaan Reguler: tanggal H-1 harus `booking_window_not_open` dan `available=false`; tanggal H-2 harus `available=true` jika tidak ada booking/blokir. Tes integrasi existing membuat booking melalui kanal admin lalu memanggil endpoint publik langsung setelah commit dan memastikan status berubah tersedia→tidak tersedia, tanpa menunggu polling.
+- Frontend diperkeras agar `booking_window_not_open` dan `needs_partner_confirmation` selalu mengalahkan flag fisik `available`; status H-kategori tidak boleh tampil hijau atau ikut hasil pencarian walaupun respons kontrak berisi flag yang bertentangan.
+- Browser regression rental diperbarui untuk mengirim fixture kontradiktif (`available=true` + `booking_window_not_open`) dan memastikan status kalender tetap dikecualikan pada layar 320/360/390/768/1280 px. Kalender memeriksa tujuh tanggal individual di semua ukuran layar.
+- Propagasi data: transaksi backend terlihat pada endpoint segera setelah commit (dibuktikan integration test). Website memeriksa ulang setiap 20 detik pada tab aktif; dashboard admin memperbarui workspace Booking/Armada setiap 15 detik. Jadi jeda tampilan normal dibatasi oleh polling sekitar 20 detik ditambah waktu request jaringan, bukan proses backend yang menunggu 20 detik. Tab tersembunyi berhenti polling dan refresh saat aktif kembali. Ini interval rancangan, bukan SLA p95 multi-browser terukur.
+- Backend CI dan browser regression baru harus lulus, kemudian Railway dan GitHub Pages perlu dipastikan live sebelum menyatakan selesai.
