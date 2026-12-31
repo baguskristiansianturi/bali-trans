@@ -11,6 +11,12 @@ const adminWorkspaceSource = fs.readFileSync(path.join(root, 'admin/workspaces.j
 assert.match(adminWorkspaceSource, /window\.setInterval\(refreshVisibleWorkspace,15000\)/, 'admin booking and fleet workspaces refresh within 15 seconds');
 assert.match(adminWorkspaceSource, /loadBookings\(\)\.catch\(\(\)=>\{\}\)/, 'admin booking list refreshes after shared booking changes');
 assert.match(adminWorkspaceSource, /loadFleetCalendar\(\)\.catch\(\(\)=>\{\}\)/, 'admin fleet calendar refreshes after shared booking changes');
+assert.match(adminWorkspaceSource, /id="fleetQuickBooking"/, 'fleet dashboard exposes a direct offline booking shortcut');
+assert.match(adminWorkspaceSource, /id="fleetQuickBlock"/, 'fleet dashboard exposes a direct schedule block shortcut');
+assert.match(adminWorkspaceSource, /name="starts_on" type="date" required/, 'fleet block uses simple inclusive date inputs');
+assert.match(adminWorkspaceSource, /productCache\.find\(p=>p\.product_type==='car_rental'/, 'offline shortcut preselects a published car-rental product');
+assert.match(adminWorkspaceSource, /await loadFleetCalendar\(\);window\.dispatchEvent\(new Event\('bali:dashboard-refresh'\)\)/, 'schedule changes refresh the dashboard immediately');
+assert.match(rentalSource, /if\(!window\.matchMedia\('\(min-width:761px\)'\)\.matches\)\{availabilityPreview\.state='idle';availabilityPreview\.days=\[\];return;\}/, 'mobile does not load desktop calendar previews');
 assert.match(rentalSource, /lastRefresh<20000/, 'availability preview refresh throttle is no more than 20 seconds');
 assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)\{loadAvailabilityPreview\(true\);refreshActiveSearch\(\);\}\},20000\);/, 'availability preview and active search refresh every 20 seconds on desktop and mobile');
 assert.doesNotMatch(rentalSource, /60000/, 'no 60-second availability refresh remains');
