@@ -87,3 +87,12 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - Section CTA dan rekomendasi mengikuti ritme 60px yang sama.
 - Pada halaman yang memakai shared footer, batas atas footer berjarak 60px dari bagian paling bawah kartu/section terakhir.
 - Browser regression harus mengukur jarak aktual antar pasangan section dan jarak section terakhir ke footer pada 320/390/768/1280px.
+
+
+## Booking flow Bedugul — implementasi awal
+
+- Hero CTA untuk Bedugul mengarah ke `bedugul-booking.html`; pertahankan alur ini sebagai acuan awal untuk halaman tour lain setelah kontrak booking backend disepakati.
+- Form mengumpulkan negara, kota, nama lengkap, WhatsApp, tanggal tour, pilihan Regular/Inclusive, dan jumlah kendaraan/orang sesuai unit harga.
+- Harga tidak ditulis statis di UI; baca rate katalog CMS dan hitung total berdasarkan unit `per_vehicle` atau `per_person`.
+- Tahap review menampilkan ringkasan dan hanya metode Bayar nanti di hari tour yang aktif. Metode online tetap terkunci sampai integrasi pembayaran siap.
+- Status konfirmasi UI tidak boleh dinyatakan sebagai reservasi berhasil sebelum backend menyimpan booking dan mengembalikan referensi/status.
