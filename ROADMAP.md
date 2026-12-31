@@ -82,3 +82,11 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - [x] Hero mengikuti geometri master homepage dan full-bleed dari tepi ke tepi pada mobile, tablet, dan desktop; tinggi desktop 436px sesuai master.
 - [x] Empat kartu **OUR TRANSPORT SERVICES** tampil satu baris pada desktop, dua kolom pada tablet/mobile.
 - [x] Rental-specific Playwright regression lulus pada 390px, 768px, dan 1280px. Full validation masih berhenti pada pemeriksaan shared-shell `about-us.html` (open-search width sekitar 40%), bukan pada halaman rental.
+
+
+## 31 Desember 2026 — Penyederhanaan halaman sewa mobil dan batas sticky armada
+- Menghapus section Jam Operasional, FAQ, dan INFORMASI AREA LAYANAN dari alur utama halaman sewa mobil.
+- Memindahkan ringkasan Zona Reguler, Di Luar Zona Reguler, dan SEBELUM MELAKUKAN PEMESANAN ke panel kanan khusus desktop.
+- Panel kanan tetap memuat fasilitas dan harga termasuk; sticky berada di bawah navbar dan parent sticky kini berakhir tepat di ujung daftar armada. CTA pemesanan dipindahkan setelah wrapper armada agar tidak memperpanjang batas sticky.
+- Pada viewport hingga 1024px, informasi tambahan panel kanan disembunyikan dan susunan mobile/tablet yang sudah ada dipertahankan; bagian yang diminta dihapus tetap tidak ditampilkan.
+- Regression rental diperbarui untuk memeriksa penghapusan section, lokasi informasi zona, visibilitas desktop-only, serta sticky boundary di akhir daftar mobil. Menunggu hasil workflow dan deployment Pages.
