@@ -36,10 +36,10 @@ func TestFleetAvailabilityAllocationAndCancellationRelease(t *testing.T){
  body:=fmt.Sprintf(`{"customer_name":"CI Availability Customer","customer_email":"ci-%s@example.test","source_channel":"admin","item":{"product_id":"%s","rate_id":"%s","starts_at":"%s","ends_at":"%s","passenger_count":3}}`,suffix,productID,rateID,start.Format(time.RFC3339),end.Format(time.RFC3339))
  req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings",strings.NewReader(body));req.Header.Set("Idempotency-Key","ci-availability-key-"+suffix);req=req.WithContext(context.WithValue(ctx,sessionUserKey,actorID));rec:=httptest.NewRecorder();a.createBooking(rec,req)
  if rec.Code!=http.StatusCreated{t.Fatalf("create booking=%d %s",rec.Code,rec.Body.String())}
+ var created struct{Booking struct{ID string `json:"id"`} `json:"booking"`};if err:=json.Unmarshal(rec.Body.Bytes(),&created);err!=nil{t.Fatal(err)};bookingID=created.Booking.ID
  // The public website's exact availability endpoint must reflect an admin-created
  // booking immediately after the booking transaction commits, without waiting for polling.
  checkPublicAvailability(false)
- var created struct{Booking struct{ID string `json:"id"`} `json:"booking"`};if err:=json.Unmarshal(rec.Body.Bytes(),&created);err!=nil{t.Fatal(err)};bookingID=created.Booking.ID
  if err:=db.QueryRow(ctx,"SELECT id::text FROM booking_items WHERE booking_id=$1",bookingID).Scan(&itemID);err!=nil{t.Fatal(err)}
  if err:=db.QueryRow(ctx,"SELECT customer_id::text FROM bookings WHERE id=$1",bookingID).Scan(&customerID);err!=nil{t.Fatal(err)}
  transition:=func(status,reason string){req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/status",strings.NewReader(fmt.Sprintf(`{"status":%q,"reason":%q}`,status,reason))).WithContext(context.WithValue(ctx,sessionUserKey,actorID));req.SetPathValue("id",bookingID);rr:=httptest.NewRecorder();a.changeBookingStatus(rr,req);if rr.Code!=http.StatusOK{t.Fatalf("transition to %s=%d %s",status,rr.Code,rr.Body.String())}}
