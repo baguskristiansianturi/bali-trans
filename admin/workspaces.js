@@ -224,8 +224,9 @@ document.addEventListener('click',async event=>{
   }
   if(target.dataset.voucherRedeem){
    const id=target.dataset.voucherRedeem,quantity=document.querySelector('[data-voucher-quantity="'+CSS.escape(id)+'"]')?.value||'1';
-   const result=await api('/admin/service-vouchers/'+encodeURIComponent(id)+'/redeem',{method:'POST',body:JSON.stringify({quantity,note:'Penukaran dicatat dari Dashboard Admin'})});
-   notify('Penukaran tersimpan · '+result.redeemed);if(target.dataset.bookingId)await showBookingDetail(target.dataset.bookingId);
+   const idempotencyKey=target.dataset.idempotencyKey||(target.dataset.idempotencyKey=crypto.randomUUID());
+   const result=await api('/admin/service-vouchers/'+encodeURIComponent(id)+'/redeem',{method:'POST',headers:{'Idempotency-Key':idempotencyKey},body:JSON.stringify({quantity,note:'Penukaran dicatat dari Dashboard Admin'})});
+   delete target.dataset.idempotencyKey;notify('Penukaran tersimpan · '+result.redeemed);if(target.dataset.bookingId)await showBookingDetail(target.dataset.bookingId);
   }
  }catch(error){notify(error.message||'Aksi gagal')}finally{target.disabled=false}
 });
