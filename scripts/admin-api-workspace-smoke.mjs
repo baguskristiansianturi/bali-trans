@@ -94,7 +94,7 @@ try{
   await page.locator('#apiUsername').fill('ci-admin');await page.locator('#apiPassword').fill('ci-password');
   await page.locator('#apiLoginForm button[type=submit]').click();
   await page.waitForFunction(()=>!document.body.classList.contains('api-locked'));
-  await page.waitForFunction(()=>document.querySelectorAll('#view-command').length===1&&document.querySelector('#btAvailable')?.textContent==='0 / 0');
+  await page.waitForFunction(()=>document.querySelectorAll('#view-command').length===1&&document.querySelector('#btAvailable')?.textContent==='1 / 1');
   // Exercise every primary workspace route on a phone-sized viewport. Switching
   // sections must never reload the document, lose the active navigation state, or
   // send an authenticated Owner back to the login gate.
