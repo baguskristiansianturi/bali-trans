@@ -115,3 +115,8 @@ Perubahan footer global wajib menjalankan validasi repository dan pengujian brow
 ## Shared horizontal grid
 
 Footer inner width uses the same global shell tokens as the navbar and homepage content: 1180px maximum width, 26px desktop gutter, and 12px mobile gutter. Do not add footer-specific horizontal offsets or widths.
+
+
+## Kontrak container master — 31 Desember 2026
+
+Footer menggunakan container yang sama dengan navbar dan isi hero: maksimum 1180px, gutter desktop 26px, gutter mobile 12px. Aturan lebar berasal dari satu deklarasi container di `assets/css/global-shell.css`; selector footer tidak boleh mendefinisikan ulang lebar atau margin horizontalnya. Lihat [Master Shell Contract](../02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md).
