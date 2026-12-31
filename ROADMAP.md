@@ -829,3 +829,16 @@ Direct-to-main delivery only; no PR was opened.
 - [ ] Full source suite masih gagal pada pemeriksaan lama lebar search navbar sekunder `about-us.html`; tahap setelahnya tidak dijalankan. Ini terpisah dari backend Go CI.
 - [ ] Belum ada uji transaksi dengan akun pelanggan nyata. Kolom kota pada profil, invoice/kuitansi DP dan lunas yang diterbitkan otomatis, serta pengiriman reminder WhatsApp otomatis masih perlu tahap lanjutan.
 - [ ] Batas pembayaran 15 menit belum diaktifkan karena semua metode selain Bayar Nanti masih terkunci; implementasikan bersama payment gateway sebelum metode online dibuka.
+
+
+## 31 Desember 2026 — pemesanan walk-in dan dokumen transaksi dari dashboard admin
+
+- [x] Form Booking Admin dapat dipakai untuk walk-in/lokasi, WhatsApp, telepon, Instagram, referral, dan kanal lain; server menghitung harga dari rate aktif dan menyimpan booking ke ledger.
+- [x] Kontak pelanggan pada booking baru divalidasi: minimal satu dari email atau nomor telepon/WhatsApp harus diisi agar admin punya jalur untuk mengirim dokumen.
+- [x] Setelah booking admin tersimpan, dashboard langsung membuka detail booking.
+- [x] Dari detail booking admin dapat membuat dan menerbitkan invoice komersial otomatis dengan nomor dokumen dari kebijakan nomor invoice.
+- [x] Admin dapat mencatat pembayaran tunai, transfer, EDC, atau metode lain; validasi DP minimum 10% dan pembulatan IDR tetap ditegakkan server.
+- [x] PDF invoice menampilkan total, jumlah dibayar, sisa tagihan, serta riwayat pembayaran; jika sudah ada pembayaran, judul dokumen berubah menjadi kuitansi pembayaran.
+- [x] Admin dapat mengunduh PDF, menyiapkan pesan WhatsApp, atau membuka email pelanggan dengan ringkasan dokumen. Admin harus melampirkan PDF yang telah diunduh dan menekan tombol kirim sendiri.
+- [ ] Pengiriman email otomatis dan WhatsApp API belum terhubung. WhatsApp menggunakan aplikasi penyusun pesan; email menggunakan mailto. Pengiriman otomatis memerlukan kredensial SMTP/email dan WhatsApp Business Cloud API serta pengujian deliverability.
+- [ ] Belum diuji transaksi walk-in nyata dan pengiriman lampiran ke pelanggan nyata.
