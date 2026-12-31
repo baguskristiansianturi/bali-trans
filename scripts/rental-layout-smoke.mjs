@@ -13,6 +13,8 @@ assert.match(adminWorkspaceSource, /loadBookings\(\)\.catch\(\(\)=>\{\}\)/, 'adm
 assert.match(adminWorkspaceSource, /loadFleetCalendar\(\)\.catch\(\(\)=>\{\}\)/, 'admin fleet calendar refreshes after shared booking changes');
 assert.match(adminWorkspaceSource, /id="fleetQuickBooking"/, 'fleet dashboard exposes a direct offline booking shortcut');
 assert.match(adminWorkspaceSource, /id="fleetQuickBlock"/, 'fleet dashboard exposes a direct schedule block shortcut');
+assert.match(adminWorkspaceSource, /<option value="">Semua kendaraan<\/option>/, 'fleet dashboard defaults to the shared all-unit schedule');
+assert.match(adminWorkspaceSource, /if\(unit\)q\.set\('unit_id',unit\)/, 'fleet calendar supports an all-unit schedule and optional per-unit filtering');
 assert.match(adminWorkspaceSource, /name="starts_on" type="date" required/, 'fleet block uses simple inclusive date inputs');
 assert.match(adminWorkspaceSource, /productCache\.find\(p=>p\.product_type==='car_rental'/, 'offline shortcut preselects a published car-rental product');
 assert.match(adminWorkspaceSource, /await loadFleetCalendar\(\);window\.dispatchEvent\(new Event\('bali:dashboard-refresh'\)\)/, 'schedule changes refresh the dashboard immediately');
