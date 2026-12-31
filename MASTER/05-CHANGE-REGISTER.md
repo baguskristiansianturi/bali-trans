@@ -506,3 +506,11 @@ Untuk setiap pembaruan Master, catat:
 - Menambah regression untuk ketiadaan CSS legacy dan pembaruan heading/ringkasan/gambar hero melalui fixture CMS.
 - Menetapkan kontrak reuse di `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md`.
 - Status validasi/deployment dicatat setelah workflow terbaru selesai.
+
+### 2026-12-31 — Verifikasi final Master Template One Day Tour
+
+- Browser smoke khusus Bedugul lulus pada 320, 390, 768, dan 1280px; ukuran hero dan container sejajar dengan homepage master.
+- Navbar desktop/mobile memiliki computed geometry yang sama dengan homepage; tes scroll nyata memastikan sticky header tetap di `top: 0`.
+- CMS fixture berhasil memperbarui H1, ringkasan langsung di dalam `.bt-hero-content`, dan gambar `.bt-hero-bg`.
+- Deployment GitHub Pages berhasil pada commit `1a9eda6d41fc567758e92c139c4d55b0b4c55e78`.
+- Validasi keseluruhan masih gagal di tes shared-shell `about-us.html` (assertion lebar search navbar); kegagalan tidak berasal dari Bedugul. Tes Bedugul selesai sukses sebelum suite tersebut berjalan.
