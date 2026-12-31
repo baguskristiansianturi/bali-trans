@@ -112,13 +112,16 @@ try {
       };
     });
     assert.equal(layout.bookingInsideMain, false, viewport.label + ': booking CTA is outside the fleet sticky boundary');
+    assert.equal(layout.fleetBottomPadding, '50px', viewport.label + ': fleet list keeps 50px after the divider');
+    assert.equal(layout.ctaMarginTop, '0px', viewport.label + ': CTA uses the fleet's 50px lower spacing without doubling it');
+    assert.ok(Math.abs(layout.ctaTop - layout.fleetEndBottom - 50) <= 1, viewport.label + ': CTA begins exactly 50px after the fleet divider');
     assert.equal(layout.removedSections, 0, viewport.label + ': operating hours, FAQ, and service-area sections are removed');
     if (viewport.width >= 1025) {
       assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
       assert.ok(layout.fleetEndBottom !== null, 'desktop: fleet list divider exists as the sticky boundary');
       assert.ok(Math.abs(layout.mainBottom - (layout.fleetEndBottom + 50)) <= 1, 'desktop: left column reserves exactly 50px after the fleet-list divider');
       assert.equal(layout.fleetBottomPadding, '50px', 'desktop: fleet divider has 50px breathing room below it');
-      assert.equal(layout.ctaMarginTop, '50px', 'desktop: booking CTA starts 50px after the fleet section');
+      assert.equal(layout.ctaMarginTop, '0px', 'desktop: CTA spacing is supplied by the 50px fleet bottom padding');
       assert.equal(layout.columnGap, '40px', 'desktop: left-right spacing remains consistent at 40px');
       assert.equal(layout.desktopOnlyVisible, true, 'desktop: pickup zones and pre-booking guidance visible');
       assert.equal(layout.sidebarFrame.borderWidth, '0px', 'desktop: outer sidebar frame border is removed');
