@@ -1,6 +1,6 @@
 # GLB-007 / GLB-008 — Pemetaan Breadcrumb dan Hero
 
-**Status penerapan:** KHUSUS HALAMAN / BELUM MENJADI SATU KOMPONEN GLOBAL  
+**Status penerapan:** HERO — MASTER GLOBAL DITETAPKAN; BREADCRUMB — KONTEN PER HALAMAN  
 **Status persetujuan:** BELUM DICATAT DI MASTER INI  
 **Sumber terkait:**
 - `assets/js/views/detail.js`
@@ -22,14 +22,21 @@ Kesimpulan saat ini:
 
 ## B. Hero / Bagian Pembuka Halaman
 
-Bagian hero diterapkan pada beberapa konteks khusus halaman, termasuk halaman utama SPA, detail Dolphin Tour, dan halaman layanan mandiri.
+Keputusan terbaru: hero visual utama menggunakan satu master yang mengikuti homepage Bali Trans. Sumber geometri dan responsive rules adalah `assets/css/global-shell.css` dengan selector `.bt-hero`, `.bt-hero-bg`, `.bt-hero-copy`, dan `.bt-hero-content`.
 
-Kesimpulan saat ini:
-- Belum ada satu komponen hero universal yang telah diverifikasi untuk semua kelompok halaman.
-- Kelompok halaman yang berbeda mungkin memerlukan susunan hero yang berbeda.
-- Jangan memaksakan satu tata letak hero ke halaman yang tidak berkaitan.
-- Urutan bagian, label, tombol ajakan, dan perilaku responsif yang tepat harus dicatat per pola halaman yang disetujui.
+- Background hero full-width pada parent; isi hero memakai container terpusat yang sama dengan navbar dan footer.
+- Lebar isi 70% desktop dan 100% mobile, selalu rata kiri pada garis container master.
+- Tinggi, padding, overlay, object-fit, object-position, dan breakpoint berasal dari stylesheet master; tidak boleh diulang di CSS halaman.
+- Breadcrumb, label, judul, deskripsi, CTA, dan kredit foto merupakan konten yang boleh berbeda per halaman, tetapi ditempatkan di dalam `.bt-hero-content`.
+- Tidak boleh ada selector lokal `.bt-hero*` atau class legacy hero yang menimpa geometri master.
+- Pengecualian hanya boleh dicatat bila ada alasan produk yang disetujui; bukan karena implementasi halaman lama.
+- Rincian normatif: [Master Shell Contract](../02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md).
 
 ## Kebutuhan Pemetaan Berikutnya
 
 Ketika pola halaman diperiksa dan disetujui, catat aturan hero/breadcrumb pada dokumen kelompok halaman tersebut dan hubungkan dari dokumen ini. Berkas ini merupakan peta penerapan saat ini, bukan instruksi desain baru.
+
+
+## Pembaruan implementasi — 31 Desember 2026
+
+Audit menemukan `.bt-hero > .bt-hero-copy` pernah menimpa `.bt-wrap` dengan `width:100%`, `max-width:none`, dan `margin:0`. Ini menghilangkan centering container dan menggeser konten ke tepi kiri viewport. Aturan tersebut dihapus; hero memakai `width:100%` dan inner wrapper tetap menggunakan container master. Regression sekarang mengukur alignment kiri/kanan terhadap navbar dan footer, bukan hanya membandingkan tinggi hero.
