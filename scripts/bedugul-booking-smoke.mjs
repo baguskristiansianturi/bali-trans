@@ -27,7 +27,7 @@ try{
   await page.locator('#customerName').fill('Test Pemesan');
   await page.locator('#whatsapp').fill('+6281234567890');
   await page.locator('#tourDate').fill('2027-01-10');
-  await page.locator('.package-option').filter({hasText:'Inclusive'}).locator('input').check();
+  await page.locator('.package-option').filter({hasText:'Inclusive'}).click();
   await page.locator('#quantity').selectOption('3');
   const total=await page.locator('#estimatedTotal').innerText();
   const unit=await page.locator('#unitPrice').innerText();
