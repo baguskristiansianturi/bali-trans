@@ -494,3 +494,15 @@ Untuk setiap pembaruan Master, catat:
 - [x] Mengganti root horizontal overflow menjadi `overflow-x:clip` agar clipping horizontal tetap terjaga tanpa membuat scroll container yang menghalangi sticky.
 - [x] Menambahkan browser regression yang menggulir homepage dan Bedugul sungguhan lalu memeriksa posisi header tetap di top viewport.
 - [ ] Menunggu hasil browser regression dan deployment commit perbaikan ini.
+
+
+### 2026-12-31 — Pembersihan Bedugul dan penetapan Master Template One Day Tour
+
+- Menghapus pemuatan `assets/css/styles.css` dari Bedugul karena entry point tersebut membawa aturan lama halaman Dolphin dan homepage yang tidak dibutuhkan. Halaman kini memuat fondasi dasar, aturan opsi locale yang memang dipakai navbar, CSS halaman One Day Tour, dan global shell secara eksplisit.
+- Menamai ulang class tur lama `dolphin-*` menjadi class generik `tour-*`; struktur hero dan CTA memakai nama `one-day-tour-*`.
+- Menghapus selector CSS yang tidak dipakai serta menggabungkan override rekomendasi yang sebelumnya ditambahkan sebagai blok susulan.
+- Menghapus aturan box-sizing global halaman yang ikut menyentuh header/footer; reset kini scoped hanya pada konten One Day Tour.
+- Memperbaiki CMS script agar memakai selector hero master yang benar (`.bt-hero-content > p`, `.bt-eyebrow`, `.bt-hero-bg`), bukan selector Dolphin yang tidak ada.
+- Menambah regression untuk ketiadaan CSS legacy dan pembaruan heading/ringkasan/gambar hero melalui fixture CMS.
+- Menetapkan kontrak reuse di `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md`.
+- Status validasi/deployment dicatat setelah workflow terbaru selesai.
