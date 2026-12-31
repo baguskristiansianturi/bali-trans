@@ -661,4 +661,5 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Mempertahankan breadcrumb, label NORMAL TRIP · BALI, judul, deskripsi, dua CTA beserta tujuan aslinya, dan kredit foto.
 - [x] Menghapus elemen tambahan subtitle dan tiga fakta agar hero hanya memuat elemen yang diminta.
 - [x] Memperbarui browser smoke test untuk memeriksa elemen yang dipertahankan, ukuran/padding master, gambar, dua CTA, dan overflow pada 320/390/768/1280px.
-- [ ] Menjalankan validasi browser dan memeriksa deployment GitHub Pages sebelum menyatakan selesai.
+- [x] Deployment GitHub Pages berhasil untuk commit `2ab4a8e434f49a521122e6b935d4377164b1a436` (workflow deploy `52924996594`).
+- [ ] Validasi penuh gagal sebelum tes hero Bedugul dijalankan: regression shared-shell berhenti pada assertion lebar search navbar di `about-us.html` (`scripts/global-shell-smoke.mjs:146`). Tes hero Bedugul belum terkonfirmasi; perlu dijalankan setelah kegagalan shared-shell ditangani.
