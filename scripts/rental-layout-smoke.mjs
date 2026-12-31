@@ -47,7 +47,7 @@ try {
       const vehicleCodes=['calya','avanza','ertiga','rush','xpander','reborn','zenix','fortuner','denza','alphard','lexus-lm','hiace-premio','hiace-commuter','long-elf','bus-25','bus-30','bus-35','bus-40'];
       const params=new URL(route.request().url()).searchParams;
       const startDate=params.get('start_date'),endDate=params.get('end_date');
-      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:backendHasInventory&&vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':vehicle_code==='avanza'?'booking_window_not_open':vehicle_code==='ertiga'?'blocked':backendHasInventory?'available':'unavailable'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:backendHasInventory&&vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':vehicle_code==='avanza'?'booking_window_not_open':vehicle_code==='ertiga'?'blocked':vehicle_code==='rush'?'':backendHasInventory?'available':'unavailable'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
     });
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
@@ -65,6 +65,8 @@ try {
       assert.ok(await avanzaDate.evaluate(el=>el.classList.contains('is-booking-window')), viewport.label + ': lead-time date is visually excluded, never green/available');
       const blockedDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Ertiga'}).locator('.bt-availability-date').first();
       assert.ok(await blockedDate.evaluate(el=>el.classList.contains('is-unavailable')),viewport.label+': backend blocked status overrides a contradictory available=true flag');
+      const unknownDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Rush'}).locator('.bt-availability-date').first();
+      assert.ok(await unknownDate.evaluate(el=>el.classList.contains('is-unknown')),viewport.label+': a missing backend status never becomes green from available=true alone');
       assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks run on desktop/tablet only');
     }else{
       await page.waitForTimeout(250);
