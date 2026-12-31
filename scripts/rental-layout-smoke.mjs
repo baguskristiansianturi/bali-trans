@@ -12,7 +12,7 @@ assert.match(adminWorkspaceSource, /window\.setInterval\(refreshVisibleWorkspace
 assert.match(adminWorkspaceSource, /loadBookings\(\)\.catch\(\(\)=>\{\}\)/, 'admin booking list refreshes after shared booking changes');
 assert.match(adminWorkspaceSource, /loadFleetCalendar\(\)\.catch\(\(\)=>\{\}\)/, 'admin fleet calendar refreshes after shared booking changes');
 assert.match(rentalSource, /lastRefresh<20000/, 'availability preview refresh throttle is no more than 20 seconds');
-assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)loadAvailabilityPreview\(true\);\},20000\);/, 'availability preview refreshes every 20 seconds on desktop and mobile');
+assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)\{loadAvailabilityPreview\(true\);refreshActiveSearch\(\);\}\},20000\);/, 'availability preview and active search refresh every 20 seconds on desktop and mobile');
 assert.doesNotMatch(rentalSource, /60000/, 'no 60-second availability refresh remains');
 const prefix = '/bali-trans';
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
