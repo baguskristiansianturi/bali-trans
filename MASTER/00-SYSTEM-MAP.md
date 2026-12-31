@@ -184,3 +184,9 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - JavaScript katalog tidak diubah karena hanya mengelola data, harga, filter, dan ketersediaan; urutan serta geometri sepenuhnya ditangani HTML/CSS. Tidak ditambahkan handler layout baru.
 - Regression Playwright diperluas ke viewport 320, 360, 390, 768, dan 1280px untuk memeriksa overflow, urutan panel, inset foto, dan hover tanpa zoom.
 - Status CI dan deployment Pages dicatat setelah workflow commit ini selesai.
+
+
+## 1 Januari 2027 — Koreksi lebar intrinsik kolom armada mobile
+- Regression pada 320–390px menemukan `.bt-rental-main-column` mewarisi `align-self:start` dari desktop; pada flex-column mobile hal ini membuat lebar kolom mengikuti intrinsic/max-content (hingga sekitar 456px) walaupun wrapper hanya 296px.
+- Aturan mobile sekarang mengembalikan kolom armada dan panel fasilitas ke `align-self:stretch;width:100%;min-width:0`, sehingga keduanya mengikuti lebar kontainer secara nyata, bukan sekadar menyembunyikan overflow dokumen.
+- Regression menambahkan assertion lebar kolom armada, panel fasilitas, dan kartu kendaraan terhadap lebar kontainer pada viewport 320, 360, dan 390px.

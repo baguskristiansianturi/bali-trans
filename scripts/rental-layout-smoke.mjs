@@ -121,6 +121,7 @@ try {
       const fleetEnd = fleet.querySelector('.bt-fleet-list-end');
       return {
         columns: getComputedStyle(grid).gridTemplateColumns,
+        gridWidth: grid.getBoundingClientRect().width,
         gridTop: grid.getBoundingClientRect().top,
         mainWidth: main.getBoundingClientRect().width,
         asideWidth: aside.getBoundingClientRect().width,
@@ -181,6 +182,9 @@ try {
     } else {
       assert.equal(layout.asideOrder, '0', viewport.label + ': price-inclusion panel follows the fleet in normal flow');
       assert.equal(layout.asideAfterFleet, true, viewport.label + ': fleet appears before price inclusions');
+      assert.ok(layout.mainWidth <= layout.gridWidth + 1, viewport.label + ': fleet column stretches to container width without intrinsic overflow');
+      assert.ok(layout.asideWidth <= layout.gridWidth + 1, viewport.label + ': inclusion panel stays within container width');
+      assert.ok(vehicleFrame.cardWidth <= layout.gridWidth + 1, viewport.label + ': vehicle card stays within the mobile content column');
       assert.equal(layout.desktopOnlyVisible, false, viewport.label + ': desktop-only guidance does not alter smaller-screen layout');
       assert.notEqual(layout.sidebarFrame.borderWidth, '0px', viewport.label + ': existing mobile/tablet sidebar frame is preserved');
     }

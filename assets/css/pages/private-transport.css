@@ -1198,7 +1198,8 @@
 @media(max-width:760px){
  .bt-rental-content-layout{display:flex;flex-direction:column;gap:0;width:calc(100% - 24px)}
  .bt-rental-content-layout .bt-rental-wrap{width:100%}
- .bt-rental-benefits-sidebar{position:static;order:0;margin:26px 0 0;padding:16px;border-radius:12px}
+ .bt-rental-main-column{align-self:stretch;width:100%;min-width:0}
+ .bt-rental-benefits-sidebar{position:static;align-self:stretch;width:100%;min-width:0;order:0;margin:26px 0 0;padding:16px;border-radius:12px}
  .bt-rental-benefits-sidebar .bt-inclusion-subheading{margin-bottom:13px;font-size:17px}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six article{padding:12px 10px}
