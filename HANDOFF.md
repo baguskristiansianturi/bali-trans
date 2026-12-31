@@ -169,3 +169,10 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Shared-shell route/layout regression passed for all 60 pages using the shared shell; JavaScript syntax and route/content reference checks passed.
 - The overall source-validation run `52758426901` remains failed only at the separate Admin CMS/Fleet browser test, `scripts/admin-api-workspace-smoke.mjs:213`, which timed out waiting for `#fleetCategorySelect` options. This is a known unrelated validation issue and was not modified as part of the navbar task.
 - Published URL: https://baguskristiansianturi.github.io/bali-trans/. Manual visual inspection of the live URL remains unverified because the current page-inspection route could not load the published page.
+
+
+## 1 Januari 2027 — Penyelarasan vertikal kartu armada desktop
+- [x] Pada breakpoint desktop (min-width: 1025px), jarak bagian bawah konten bagasi dan harga terhadap garis pemisah sebelum area aksi ditetapkan 10px.
+- [x] Area Available on/tanggal dan tombol Lihat Detail tidak lagi memakai padding bawah 20px yang menggeser konten ke atas; keduanya dipusatkan vertikal di ruang antara garis pemisah dan batas bawah kartu.
+- [x] Kolom foto, aturan object-fit/posisi gambar, grid tiga kolom, border kartu, serta seluruh aturan tablet/mobile tidak diubah.
+- [ ] Menunggu CI, deployment GitHub Pages, dan pemeriksaan URL publik. Perubahan belum dinyatakan terverifikasi secara visual sebelum pemeriksaan tersebut selesai.
