@@ -1,3 +1,12 @@
+## 31 Desember 2026 — Hero dan pembuka konten Private Tour Bali
+
+- [x] Menyamakan fondasi hero private-tour-bali.html dengan homepage: background full-width, overlay, container master, isi rata kiri, lebar konten 70% desktop dan 100% mobile.
+- [x] Menggunakan gambar hero yang sama dengan homepage agar struktur visual menjadi satu acuan.
+- [x] Tidak membawa search bar homepage ke hero halaman dalam; hero tetap memakai satu CTA menuju tiga pilihan layanan dan tiga penanda layanan.
+- [x] Memperjelas copy pembuka agar langsung menerangkan sewa mobil dengan supir, Full Day Tour, dan paket wisata beberapa hari.
+- [x] Menambahkan browser regression khusus pada viewport 320, 390, 768, dan 1280px untuk proporsi hero, ketiadaan search, CTA, penanda layanan, copy pembuka, dan overflow.
+- [ ] Menunggu validasi browser dan deployment GitHub Pages sebelum mengklaim hasil live terverifikasi.
+
 ## 31 Desember 2026 — Promo Transport Hiace Commuter
 
 - [x] Mengganti kartu promo transport dari Toyota Avanza menjadi Toyota Hiace Commuter.
