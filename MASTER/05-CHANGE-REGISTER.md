@@ -479,3 +479,11 @@ Untuk setiap pembaruan Master, catat:
 - Akar penyebab kedua: HTML memakai `.bedugul-hero-photo-credit`, tetapi CSS memakai selector `.dolphin-hero-photo-credit`. Karena tidak cocok, kredit foto tetap berada di alur flex hero dan mengambil lebar dari `.bt-hero-copy`.
 - Selector diperbaiki agar kredit foto menjadi absolute sesuai maksud desain. Regression menambahkan assertion `position:absolute` pada kredit foto dan menguji alignment ulang.
 - Validasi browser ulang menunggu workflow setelah perbaikan selector.
+
+
+### Hasil regression — 31 Desember 2026
+
+- Browser smoke khusus homepage dan Bedugul lulus pada viewport 320, 390, 768, dan 1280px.
+- Tinggi render homepage/Bedugul sama: 459px, 366px, 460px, dan 436px. Lebar content container sama: 296px, 366px? (390px content width 366px), 716px, dan 1180px. Garis kiri/kanan hero content sejajar dengan content area navbar dan footer. Kredit foto Bedugul terverifikasi absolute.
+- Navbar shared dan scroll-search handoff lulus pada homepage dan Bedugul.
+- Validasi keseluruhan kemudian berhenti pada assertion lama `about-us.html` untuk lebar search terbuka sekitar 40% shell secondary navbar. Kegagalan ini bukan pada hero atau navbar Bedugul dan tidak membatalkan hasil smoke khusus tersebut.
