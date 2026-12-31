@@ -652,3 +652,13 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Pada mobile, isi hero mengikuti perilaku master dengan posisi menempel ke bawah (align-items:flex-end).
 - [x] Tombol booking dan itinerary serta gambar latar tetap dipertahankan.
 - [ ] Menunggu regression browser dan deployment.
+
+
+## 31 Desember 2026 — penyamaan hero Bedugul dengan hero master homepage
+
+- [x] Menggunakan ukuran master homepage: minimum 315px desktop dan 350px mobile; padding isi 70px 0 69px desktop dan 65px 16px 20px mobile.
+- [x] Menyamakan alignment, lebar isi 70% desktop/100% mobile, tipografi judul, overlay, serta perilaku background cover dengan master homepage.
+- [x] Mempertahankan breadcrumb, label NORMAL TRIP · BALI, judul, deskripsi, dua CTA beserta tujuan aslinya, dan kredit foto.
+- [x] Menghapus elemen tambahan subtitle dan tiga fakta agar hero hanya memuat elemen yang diminta.
+- [x] Memperbarui browser smoke test untuk memeriksa elemen yang dipertahankan, ukuran/padding master, gambar, dua CTA, dan overflow pada 320/390/768/1280px.
+- [ ] Menjalankan validasi browser dan memeriksa deployment GitHub Pages sebelum menyatakan selesai.
