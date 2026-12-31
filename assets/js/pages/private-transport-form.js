@@ -45,23 +45,25 @@ const cardMarkup=v=>{
  const desktopPriceMarkup='<small class="bt-price-kicker">Mulai dari</small><div class="bt-price-line">'+(hasDiscount?'<del>'+formatPrice(v.price)+'</del>':'')+currentPriceMarkup+'</div>';
  const labels=(badgeConfig.vehicleLabels[v.id]||[]).map(key=>({key,label:badgeConfig.labels[key]})).filter(item=>item.label&&item.label.text).map(item=>'<span class="bt-vehicle-ribbon bt-vehicle-ribbon--'+esc(item.key)+'">'+esc(item.label.text)+'</span>').join('');
  const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);
- const daily=v.dailyAvailability||[],availableDates=daily.filter(item=>item.available===true);
- const hasUnknown=daily.some(item=>item.available===null);
- const hasPartnerPending=daily.some(item=>item.availabilityStatus==='needs_partner_confirmation');
- const hasLeadTimeNotMet=daily.some(item=>item.availabilityStatus==='booking_window_not_open');
+ const daily=v.dailyAvailability||[];
+ const dateStatusLabel=item=>{
+  if(item.available===true)return 'Tersedia';
+  if(item.availabilityStatus==='booking_window_not_open')return 'Belum memenuhi batas pemesanan';
+  if(item.availabilityStatus==='needs_partner_confirmation')return 'Menunggu konfirmasi mitra';
+  if(item.available===false)return 'Tidak tersedia';
+  return 'Ketersediaan belum dapat dipastikan';
+ };
  const dateMarkup=availabilityPreview.state==='idle'||availabilityPreview.state==='loading'
   ?'<span class="bt-availability-loading">Memeriksa kalender armada…</span>'
   :availabilityPreview.state==='error'
    ?'<span class="bt-availability-loading">Ketersediaan belum dapat dimuat</span>'
-   :availableDates.length
-    ?availableDates.map(item=>'<span class="bt-availability-date is-available" title="'+esc(item.label+' · Tersedia menurut kalender armada')+'" aria-label="'+esc(item.label+' · Tersedia')+'">'+esc(item.label)+'</span>').join('')
-    :hasLeadTimeNotMet
-     ?'<span class="bt-availability-loading">Belum memenuhi batas pemesanan</span>'
-     :hasPartnerPending
-      ?'<span class="bt-availability-loading">Menunggu konfirmasi mitra</span>'
-     :hasUnknown
-      ?'<span class="bt-availability-loading">Periksa kalender armada</span>'
-      :'<span class="bt-availability-loading">Tidak tersedia dalam 7 hari</span>';
+   :daily.length
+    ?daily.map(item=>{
+      const status=item.available===true?'is-available':item.availabilityStatus==='booking_window_not_open'?'is-booking-window':item.availabilityStatus==='needs_partner_confirmation'?'is-partner-pending':item.available===false?'is-unavailable':'is-unknown';
+      const label=dateStatusLabel(item),accessible=item.label+' · '+label;
+      return '<span class="bt-availability-date '+status+'" title="'+esc(accessible)+'" aria-label="'+esc(accessible)+'">'+esc(item.label)+'</span>';
+     }).join('')
+    :'<span class="bt-availability-loading">Tanggal belum dapat diperiksa</span>';
  const checkedAtLabel=availabilityPreview.checkedAt?new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}).format(new Date(availabilityPreview.checkedAt))+' WITA':'';
  const mobilePriceMarkup=priceMarkup;
  return '<article class="bt-vehicle-card" data-detail-url="'+detailUrl+'" tabindex="0" role="link" aria-label="Buka detail '+esc(v.name)+'"><div class="bt-vehicle-photo bt-vehicle-photo-pending'+(v.image?'':' is-image-missing')+'">'+(hasDiscount?'<span class="bt-vehicle-discount">-'+discountPercent+'%</span>':'')+(v.image?'<img class="bt-vehicle-seo-image" src="'+esc(v.image)+'" alt="'+esc(vehicleDisplayName(v)+' untuk layanan sewa mobil di Bali')+'" width="640" height="360" loading="lazy" decoding="async">':'')+'</div><div class="bt-vehicle-copy'+(labels?' has-ribbon':'')+'">'+labels+'<div class="bt-vehicle-top"><div><h3 class="bt-vehicle-name">'+esc(v.name)+'</h3><span class="bt-vehicle-make">'+esc(v.year||'')+'</span></div>'+(hasSearched?'<span class="bt-vehicle-status '+(v.available?'':'is-unavailable')+'">'+(availabilityKnown?(v.available?'Tersedia':v.availabilityStatus==='booking_window_not_open'?'Belum memenuhi batas pemesanan':v.availabilityStatus==='needs_partner_confirmation'?'Menunggu konfirmasi mitra':'Tidak tersedia'):'Perlu konfirmasi')+'</span>':'')+'</div><div class="bt-vehicle-specs-row"><div class="bt-vehicle-specs"><span class="bt-vehicle-spec"><i class="fa-solid fa-users"></i>'+v.seats+' Seats</span><span class="bt-vehicle-spec"><i class="fa-solid fa-suitcase"></i>'+luggageLabel(v.bags)+'</span></div><div class="bt-vehicle-price bt-vehicle-price-top">'+desktopPriceMarkup+'</div></div><div class="bt-vehicle-bottom"><div class="bt-vehicle-availability"><strong class="bt-availability-heading"'+(checkedAtLabel?' title="Diperiksa dari backend: '+esc(checkedAtLabel)+'"':'')+' >Available on</strong><div class="bt-availability-dates">'+dateMarkup+'</div></div><div class="bt-vehicle-price bt-vehicle-price-mobile">'+mobilePriceMarkup+'</div><div class="bt-vehicle-action"><a class="bt-vehicle-detail" href="'+detailUrl+'" aria-label="Lihat detail '+esc(v.name)+'">Lihat Detail</a></div></div></div></article>';
@@ -86,7 +88,6 @@ async function syncCanonicalRates(){
  }catch(error){console.warn('Bali Trans canonical vehicle prices could not be refreshed.',error)}
 }
 async function loadAvailabilityPreview(force=false){
- if(window.innerWidth<761)return;
  if(availabilityPreview.promise)return availabilityPreview.promise;
  if(availabilityPreview.state==='ready'&&!force&&Date.now()-availabilityPreview.lastRefresh<20000)return;
  availabilityPreview.state='loading';render();
