@@ -192,8 +192,7 @@ document.addEventListener('click',async e=>{
  }
  const blockShortcut=e.target.closest('#fleetQuickBlock');
  if(blockShortcut){
-  if(!$('fleetCalendarUnit').value&&fleetUnitsCache.length){$('fleetCalendarUnit').value=fleetUnitsCache[0].id;await loadFleetCalendar().catch(err=>notify(err.message));}
-  if(!$('fleetCalendarUnit').value){notify('Daftarkan unit fisik terlebih dahulu sebelum memblokir jadwal.');return;}
+  if(!$('fleetCalendarUnit').value){notify(fleetUnitsCache.length?'Pilih kendaraan pada filter Kalender Armada terlebih dahulu.':'Daftarkan unit fisik terlebih dahulu sebelum memblokir jadwal.');$('fleetCalendarUnit').focus();return;}
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   if(!$('fleetBlockForm').elements.starts_on.value)$('fleetBlockForm').elements.starts_on.value=today;
   if(!$('fleetBlockForm').elements.ends_on.value)$('fleetBlockForm').elements.ends_on.value=today;
