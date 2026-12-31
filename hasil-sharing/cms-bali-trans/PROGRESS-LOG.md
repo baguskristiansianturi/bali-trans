@@ -1814,3 +1814,6 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Regression admin dashboard diisolasi ke workflow `.github/workflows/admin-fleet-dashboard-smoke.yml` agar pengujian inventaris armada tidak tertahan oleh smoke test layout publik/navbar. Test mencakup unit fisik kosong, fallback snapshot, dan pemulihan data unit aktif.
 
 - QA run `53048213968`: browser telah melewati pemeriksaan inventaris kosong dan fallback snapshot; gagal kemudian pada alur booking yang sudah ada (`#bookingNextStatus` tidak muncul), sesudah assertion dashboard. Mode `--fleet-dashboard-only` ditambahkan agar verifikasi perubahan ini selesai terpisah dari alur booking lain.
+
+- Hasil akhir dashboard fleet: workflow terfokus `Verify Bali Trans admin fleet dashboard` run `53048395807` lulus (browser mock 360/390/430 px; kondisi tanpa unit fisik, fallback snapshot, dan pemulihan snapshot normal). Railway production deployment `5c7a6602-5a78-47a7-89f4-e73e3c7181b9` berstatus SUCCESS; log replica mengonfirmasi `/healthz` healthcheck succeeded. Perubahan dashboard sudah terpasang di service `bali-trans-api`.
+- Catatan operasional: dashboard tidak membuat unit fisik otomatis. Jumlah tersedia tetap nol sampai inventaris unit nyata atau suplai mitra yang terkonfirmasi dicatat; status tersebut kini dijelaskan, bukan disamarkan sebagai ketersediaan.
