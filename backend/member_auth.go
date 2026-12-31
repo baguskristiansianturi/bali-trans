@@ -52,7 +52,9 @@ func (a *app) memberRegister(w http.ResponseWriter,r *http.Request) {
 	if err=a.createMemberSession(w,r,accountID);err!=nil{writeError(w,500,"akun dibuat tetapi sesi gagal dibuat; silakan masuk");return}
 	_ = a.clearLoginFailures(r.Context(),keys)
 	writeJSON(w,201,map[string]any{"registered":true,"account_id":accountID,"email_verification_required":false})
-}func (a *app) memberLogin(w http.ResponseWriter,r *http.Request) {
+}
+
+func (a *app) memberLogin(w http.ResponseWriter,r *http.Request) {
 	var in struct{Identifier string `json:"identifier"`;Email string `json:"email"`;Password string `json:"password"`}
 	if !decodeJSON(w,r,&in,8<<10){return}
 	identifier:=strings.TrimSpace(in.Identifier);if identifier==""{identifier=strings.TrimSpace(in.Email)}
