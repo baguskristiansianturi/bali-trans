@@ -242,7 +242,7 @@ try{
   await page.locator('#fleetBlockForm [name=reason]').selectOption('maintenance');
   await page.locator('#fleetBlockForm [name=notes]').fill('CI maintenance block');
   await page.locator('#fleetBlockForm button[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#fleetCalendarEvents')?.textContent.includes('maintenance'));
+  await page.waitForFunction(()=>document.querySelector('#fleetCalendarEvents')?.textContent.includes('Perawatan kendaraan'));
   const blockRequest=requests.find(x=>x.path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&x.method==='POST');
   if(!blockRequest)throw new Error('Quick block did not create a physical-unit schedule block');
   const blockBody=JSON.parse(blockRequest.body);
