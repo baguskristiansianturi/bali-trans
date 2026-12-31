@@ -1581,4 +1581,4 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Baris harga dan tombol detail dipertahankan dalam satu baris dan disejajarkan pada pusat vertikal yang sama; ukuran layar sangat kecil mendapat skala tipografi/tombol yang lebih rapat.
 - Desktop mempertahankan offset foto 10px yang sudah ada; tablet tidak diubah.
 - Smoke test diperbarui untuk memeriksa batas frame, overlap gambar, lapisan konten, alignment harga/tombol, dan containment kartu.
-- Status: implementasi dan test source sudah di-commit; hasil browser CI, GitHub Pages deployment, dan pemeriksaan visual Android masih menunggu. Jangan klaim live selesai sebelum hasil tersebut terverifikasi.
+- Rental browser smoke pada 320/360/390/768/1280px PASS, termasuk pengukuran overlap foto dan alignment harga/tombol. GitHub Pages deployment run `53025246477` SUCCESS pada commit `1d397ccc5305ca721331a4a3dbcef31a44fa087e`. Source validation run `53025246435` tetap gagal pada assertion lama yang tidak terkait di `about-us.html` (lebar search secondary navbar). Pemeriksaan visual langsung pada Android/Vivo belum dilakukan.
