@@ -39,7 +39,7 @@ async function heroAudit(page, selector) {
     const headerShell = document.querySelector('.bt-site-header .bt-shell');
     const footerShell = document.querySelector('.bt-site-footer .bt-footer-inner');
     const style = node => getComputedStyle(node);
-    const rect = node => { const box = node.getBoundingClientRect(); return { left: box.left, right: box.right, width: box.width }; };
+    const rect = node => { const box = node.getBoundingClientRect(); const computed = getComputedStyle(node); const left = box.left + parseFloat(computed.paddingLeft); const right = box.right - parseFloat(computed.paddingRight); return { left, right, width: right - left }; };
     return {
       minHeight: style(root).minHeight,
       actualHeight: root.getBoundingClientRect().height,
