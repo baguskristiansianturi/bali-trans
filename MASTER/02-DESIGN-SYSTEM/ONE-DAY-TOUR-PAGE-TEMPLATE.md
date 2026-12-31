@@ -79,3 +79,11 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - `.tour-recommendation-row` dan `.tour-recommendation-card` harus memiliki styling eksplisit dalam stylesheet template; jangan bergantung pada stylesheet legacy yang tidak dimuat halaman Bedugul.
 - Desktop/tablet memakai grid tiga kolom; mobile memakai kartu horizontal dengan gambar dan konten berdampingan. Gambar harus memiliki tinggi/minimum tinggi terdefinisi dan body kartu memakai flex-column.
 - Hero background wajib selebar viewport; container copy tetap mengikuti `.bt-wrap` master.
+
+
+## Ritme vertikal One Day Tour
+
+- Antar-section konten menggunakan jarak vertikal 60px pada desktop, tablet, dan mobile; jangan menurunkan spacing melalui media query.
+- Section CTA dan rekomendasi mengikuti ritme 60px yang sama.
+- Pada halaman yang memakai shared footer, batas atas footer berjarak 60px dari bagian paling bawah kartu/section terakhir.
+- Browser regression harus mengukur jarak aktual antar pasangan section dan jarak section terakhir ke footer pada 320/390/768/1280px.
