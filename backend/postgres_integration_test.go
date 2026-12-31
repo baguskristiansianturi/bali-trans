@@ -41,6 +41,9 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if migrationCount != 31 {
 		t.Fatalf("expected thirty-one recorded migrations, got %d", migrationCount)
 	}
+	var orderDocumentTables int
+	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('booking_itineraries','booking_itinerary_items','service_vouchers','service_voucher_redemptions')").Scan(&orderDocumentTables); err != nil { t.Fatalf("check order document tables: %v", err) }
+	if orderDocumentTables != 4 { t.Fatalf("expected all four order document tables, got %d", orderDocumentTables) }
 	var memberTables, economicsColumns, watersportCategory int
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('customer_accounts','customer_sessions')").Scan(&memberTables); err != nil {
 		t.Fatalf("check member account tables: %v", err)
