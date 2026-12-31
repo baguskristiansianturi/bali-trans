@@ -1580,7 +1580,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
   padding:7px 16px 20px 8px;
   border-top:1px solid #edf1f4;
  }
- .bt-rental-page .bt-vehicle-detail{width:90px;min-height:28px;font-size:9px}
+ .bt-rental-page .bt-vehicle-detail{width:76px;min-height:26px;font-size:9px}
  .bt-rental-page .bt-vehicle-ribbon{position:absolute;z-index:3;top:0;right:0}
  .bt-rental-page .bt-vehicle-price-mobile{display:none!important}
  .bt-rental-page .bt-availability-dates.is-refreshing{opacity:.72}
