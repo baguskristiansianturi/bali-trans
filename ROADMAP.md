@@ -738,3 +738,6 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menambah browser regression untuk CMS fixture, CSS legacy, master hero, navbar, sticky, dan empat viewport.
 - [x] Membuat `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md` sebagai kontrak halaman acuan berikutnya.
 - [ ] Menunggu browser regression dan deployment commit terakhir; jangan menyatakan selesai sebelum kedua status diverifikasi.
+
+- [x] Mengoreksi margin default `body` yang terungkap setelah stylesheet gabungan dilepas; hero kembali full-bleed tanpa mengubah konteks sticky navbar.
+- [ ] Menjalankan ulang regression browser setelah koreksi margin dan memverifikasi deployment commit terbaru.
