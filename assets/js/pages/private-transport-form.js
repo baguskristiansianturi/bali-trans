@@ -41,7 +41,7 @@ const cardMarkup=v=>{
  const discountPercent=hasDiscount?Math.round((v.price-discountedPrice)/v.price*100):0,currentPrice=hasDiscount?discountedPrice:v.price;
  const currentPriceMarkup='<strong><span class="bt-price-currency">Rp</span> <span class="bt-price-amount">'+new Intl.NumberFormat('id-ID').format(currentPrice)+'</span> <em>/ hari</em></strong>';
  const priceMarkup=hasDiscount?'<del>'+formatPrice(v.price)+'</del>'+currentPriceMarkup:'<small>Mulai dari</small>'+currentPriceMarkup;
- const desktopPriceMarkup='<small class="bt-price-kicker">Mulai dari</small>'+(hasDiscount?'<del>'+formatPrice(v.price)+'</del>':'')+currentPriceMarkup;
+ const desktopPriceMarkup='<small class="bt-price-kicker">Mulai dari</small><div class="bt-price-line">'+(hasDiscount?'<del>'+formatPrice(v.price)+'</del>':'')+currentPriceMarkup+'</div>';
  const labels=(badgeConfig.vehicleLabels[v.id]||[]).map(key=>({key,label:badgeConfig.labels[key]})).filter(item=>item.label&&item.label.text).map(item=>'<span class="bt-vehicle-ribbon bt-vehicle-ribbon--'+esc(item.key)+'">'+esc(item.label.text)+'</span>').join('');
  const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);
  const dateMarkup=availabilityPreview.state==='idle'||availabilityPreview.state==='loading'
