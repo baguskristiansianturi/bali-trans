@@ -2,7 +2,7 @@
 - Halaman: `sewa-mobil-bali.html`; asset CSS page-scoped `assets/css/pages/private-transport.css`.
 - Blok aturan desktop tiga kolom dirapikan langsung (bukan menambah override baru): row grid dibuat eksplisit untuk nama/tahun, spesifikasi/harga, serta availability/tombol. Padding vertikal kolom tengah mengikuti brief 20px atas dan 20px bawah.
 - Kolom harga berada pada grid row yang sama dengan seat/bagasi; tombol detail berada pada row yang sama dengan tanggal availability.
-- Tidak ada perubahan JS, data armada, markup, breakpoint mobile/tablet, ukuran kolom foto, atau aturan `object-fit` gambar.
+- Tidak ada perubahan JS, data armada, markup, breakpoint mobile/tablet, lebar kolom foto, tinggi frame foto desktop 178px, atau aturan `object-fit` gambar.
 - Cache-busting CSS dinaikkan ke `desktop-three-column-spacing-22`.
 - Browser regression run `53051680872` menjalankan pengujian rental desktop/tablet/mobile. Pemeriksaan pertama gagal pada assertion tombol detail harus maksimum 27px; aturan tombol desktop dikoreksi menjadi 76×26px, lalu cache-busting CSS dinaikkan ke `desktop-three-column-spacing-23`.
 - Status saat pencatatan: pengulangan browser regression, GitHub Pages deploy, dan pemeriksaan live URL masih menunggu. Jangan klaim selesai sebelum bukti workflow dan URL live tersedia.
