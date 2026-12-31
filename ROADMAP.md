@@ -265,3 +265,10 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Padding bawah kedua elemen ditetapkan 10px dari garis pembatas menuju area Available on dan tombol; padding atas tidak lagi menggeser titik visual masing-masing.
 - [x] Perubahan dibatasi pada aturan desktop untuk `.bt-vehicle-specs` dan `.bt-vehicle-price-top`; markup/JS, gambar mobil, dimensi kolom foto, border, serta aturan tablet/mobile tidak diubah.
 - [ ] Menunggu pemeriksaan browser regression dan deployment GitHub Pages untuk commit ini.
+
+
+## 1 Januari 2027 — Lebar foto kartu armada desktop
+- [x] Kolom foto desktop ditambah sekitar 10px (`minmax(245px, calc(31% + 10px))`) sehingga konten tengah bergeser ke kanan secara proporsional dan kolom harga/aksi tetap terpisah.
+- [x] `object-fit: contain` dipertahankan agar seluruh mobil terlihat; tidak mengubah foto, crop, border, tinggi kartu, maupun markup.
+- [x] Perubahan dibatasi pada breakpoint `min-width:1025px`; tablet dan mobile tetap memakai aturan grid/foto sebelumnya. Regression ditambah untuk memeriksa lebar minimum track desktop.
+- [ ] Status CI, deployment, dan live-page verification menunggu hasil workflow.
