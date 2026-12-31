@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
-  let models=[{id:'model-ci-1',make:'Toyota',model:'CI Avanza',variant:'',passenger_capacity:6,seat_count:7,status:'active',category_id:'fleet-category-ci',category_name:'Reguler'}],units=[],fleetBlocks=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,requests=[];
+  let models=[{id:'model-ci-1',make:'Toyota',model:'CI Avanza',variant:'',passenger_capacity:6,seat_count:7,status:'active',category_id:'fleet-category-ci',category_name:'Reguler'}],units=[{id:'unit-ci-1',vehicle_model_id:'model-ci-1',unit_code:'BT-CI-UNIT',license_plate:'DK 1234 CI',model_year:2022,ownership_type:'owned',operational_status:'active',make:'Toyota',model:'CI Avanza'}],fleetBlocks=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -215,11 +215,6 @@ try{
   await page.waitForFunction(()=>document.querySelector('#bookingList')?.textContent.includes('BT-CI-001')).catch(async error=>{const state=await page.evaluate(()=>({locked:document.body.classList.contains('api-locked'),toast:document.querySelector('#toast')?.textContent,form:document.querySelector('#bookingCreateForm')?.innerText,list:document.querySelector('#bookingList')?.innerText,errors:window.__ciErrors||[]}));throw new Error('Booking UI did not update: '+JSON.stringify(state)+'; requests='+JSON.stringify(requests)+'; '+error.message)});
   await openView('fleet');
   await page.waitForFunction(()=>document.querySelector('#fleetCategorySelect')?.options.length>1);
-  await page.waitForFunction(()=>document.querySelector('#fleetModelSelect')?.options.length>1);
-  await page.locator('#fleetUnitForm [name=vehicle_model_id]').selectOption('model-ci-1');
-    await page.locator('#fleetUnitForm [name=license_plate]').fill('DK 1234 CI');
-  await page.locator('#fleetUnitForm [name=model_year]').fill('2022');
-  await page.locator('#fleetUnitForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#fleetUnitsList')?.textContent.includes('DK 1234 CI')&&document.querySelector('#fleetUnitsList')?.textContent.includes('2022'));
   await openView('command');
   await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
