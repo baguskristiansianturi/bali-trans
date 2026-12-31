@@ -59,11 +59,11 @@ func ensureBookingDocuments(ctx context.Context, tx pgx.Tx, bookingID string, ac
  if err!=nil{return fmt.Errorf("salin jadwal layanan ke itinerary: %w",err)}
  paid:=false
  if err=tx.QueryRow(ctx,"SELECT $1::numeric>0 AND $2::numeric>=$1::numeric",invoiceTotal,invoicePaid).Scan(&paid);err!=nil{return err}
- type voucherSource struct{id,title,productType,starts,ends,currency,quantity string; snapshot []byte}
- rows,err:=tx.Query(ctx,`SELECT bi.id::text,COALESCE(NULLIF(bi.title_snapshot,''),p.name),p.product_type,bi.starts_at::text,bi.ends_at::text,bi.currency::text,bi.quantity::text,bi.price_snapshot FROM booking_items bi JOIN catalog_products p ON p.id=bi.product_id WHERE bi.booking_id=$1 ORDER BY bi.created_at,bi.id`,bookingID)
+ type voucherSource struct{id,title,productType,starts,ends,currency,quantity string; terms []byte}
+ rows,err:=tx.Query(ctx,`SELECT bi.id::text,COALESCE(NULLIF(bi.title_snapshot,''),p.name),p.product_type,bi.starts_at::text,bi.ends_at::text,bi.currency::text,bi.quantity::text,COALESCE(p.content->'voucher_terms',p.content->'terms','{}'::jsonb) FROM booking_items bi JOIN catalog_products p ON p.id=bi.product_id WHERE bi.booking_id=$1 ORDER BY bi.created_at,bi.id`,bookingID)
  if err!=nil{return err}
  sources:=[]voucherSource{}
- for rows.Next(){var s voucherSource;if err=rows.Scan(&s.id,&s.title,&s.productType,&s.starts,&s.ends,&s.currency,&s.quantity,&s.snapshot);err!=nil{rows.Close();return err};sources=append(sources,s)}
+ for rows.Next(){var s voucherSource;if err=rows.Scan(&s.id,&s.title,&s.productType,&s.starts,&s.ends,&s.currency,&s.quantity,&s.terms);err!=nil{rows.Close();return err};sources=append(sources,s)}
  rows.Close();if rows.Err()!=nil{return rows.Err()}
  for _,s:=range sources{
   var exists bool
@@ -73,7 +73,7 @@ func ensureBookingDocuments(ctx context.Context, tx pgx.Tx, bookingID string, ac
   code:=strings.ToUpper(hex.EncodeToString(bytes[:]))
   voucherNumber:="VCH-"+time.Now().In(mustLocation("Asia/Makassar")).Format("200601")+"-"+code[:16]
   status:="pending_payment";if paid{status="issued"}
-  terms:=s.snapshot;if len(terms)==0{terms=[]byte("{}")}
+  terms:=s.terms;if len(terms)==0{terms=[]byte("{}")}
   _,err=tx.Exec(ctx,`INSERT INTO service_vouchers(booking_id,booking_item_id,customer_id,voucher_number,voucher_code,status,currency,quantity,valid_from,valid_until,service_snapshot,terms_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8::numeric,$9::timestamptz,$10::timestamptz,$11::jsonb,$12::jsonb)`,bookingID,s.id,customerID,voucherNumber,code,status,strings.TrimSpace(s.currency),s.quantity,s.starts,s.ends,mustJSON(map[string]any{"title":s.title,"product_type":s.productType}),string(terms))
   if err!=nil{return fmt.Errorf("buat voucher layanan %s: %w",s.title,err)}
  }
