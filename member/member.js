@@ -8,7 +8,8 @@ const showAccount=d=>{document.querySelector('.member-intro')?.classList.add('hi
 function activateMemberView(view,updateHash=true){
  const allowed=['overview','wishlist','cart','bookings','reviews','invoices','planner','profile'];
  if(!allowed.includes(view))view='overview';
- if(view==='invoices')loadInvoices();\n if(view==='bookings')loadBookings();
+ if(view==='invoices')loadInvoices();
+ if(view==='bookings')loadBookings();
  document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.toggle('hidden',panel.id!==view));
  document.querySelectorAll('.member-nav-item').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
  if(updateHash&&location.hash!=='#'+view)history.replaceState(null,'','#'+view);
