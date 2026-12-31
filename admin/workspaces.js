@@ -54,7 +54,30 @@ async function showBookingDetail(id){
  const followupRows=(followupData.items||[]).map(f=>'<article class="saved-item"><b>'+esc(({whatsapp:'WhatsApp',phone:'Telepon',email:'Email',other:'Lainnya'})[f.channel]||f.channel)+' · '+esc(f.direction==='outbound'?'Keluar':'Masuk')+' · '+esc(f.status==='completed'?'Selesai':'Terbuka')+'</b><small>'+date(f.created_at)+' · '+esc(f.created_by||'Admin')+(f.due_at?' · Pengingat: '+date(f.due_at):'')+'</small><p>'+esc(f.note)+'</p>'+(f.status==='open'?'<button class="mini-button" type="button" data-followup-complete="'+esc(f.id)+'" data-booking-id="'+esc(b.id)+'">Tandai selesai</button>':'')+'</article>').join('');
  $('bookingDetail').insertAdjacentHTML('beforeend','<section class="section-card"><div class="section-head"><div><p class="eyebrow">CUSTOMER SERVICE</p><h3>Riwayat follow-up</h3><p class="muted">Catat komunikasi dan jadwalkan pengingat manual. Sistem belum mengirim pesan WhatsApp otomatis.</p></div></div>'+(followupRows||'<p class="muted">Belum ada catatan follow-up.</p>')+'<form id="bookingFollowupForm" class="workspace-form" data-booking-id="'+esc(b.id)+'"><div class="field-grid"><label>Kanal<select name="channel"><option value="whatsapp">WhatsApp</option><option value="phone">Telepon</option><option value="email">Email</option><option value="other">Lainnya</option></select></label><label>Jadwalkan pengingat (opsional)<input type="datetime-local" name="due_at"></label><label class="wide">Catatan komunikasi<textarea name="note" rows="3" maxlength="4000" required placeholder="Contoh: Menghubungi pelanggan untuk memastikan tanggal tur dan jumlah peserta."></textarea></label></div><button class="mini-button" type="submit">Simpan follow-up</button></form></section>');
  await loadBookingInvoices(b);
+ await loadBookingOperationalDocuments(b);
  window.scrollTo(0,$('bookingDetail').offsetTop);
+}
+async function loadBookingOperationalDocuments(b){
+ const d=await api('/admin/bookings/'+encodeURIComponent(b.id)+'/documents');
+ const host=$('bookingDetail');let section=host.querySelector('#bookingOperationalDocuments');
+ if(!section){section=document.createElement('section');section.id='bookingOperationalDocuments';section.className='section-card';host.append(section)}
+ let html='<div class="section-head"><div><p class="eyebrow">DOKUMEN PERJALANAN</p><h3>Itinerary & e-voucher</h3><p class="muted">Jadwal disalin otomatis dari item booking. Lengkapi hanya detail operasional yang diperlukan.</p></div></div>';
+ if(d.itinerary){
+  html+='<article class="saved-item"><b>'+esc(d.itinerary.itinerary_number)+' · '+esc(d.itinerary.status)+'</b><button class="mini-button" type="button" data-itinerary-pdf="'+esc(d.itinerary.id)+'">Unduh itinerary PDF</button>';
+  (d.itinerary.items||[]).forEach(item=>{
+   html+='<form class="workspace-form" data-itinerary-form="'+esc(item.id)+'"><b>'+esc(item.title)+' · '+esc(item.product_type)+'</b><small>'+date(item.starts_at)+' – '+date(item.ends_at)+' · Qty '+esc(item.quantity)+'</small><div class="field-grid"><label>Lokasi<input name="location" maxlength="1000" value="'+esc(item.location)+'"></label><label>Penjemputan<input name="pickup_details" maxlength="1000" value="'+esc(item.pickup_details)+'"></label><label>Meeting point<input name="meeting_point" maxlength="1000" value="'+esc(item.meeting_point)+'"></label><label>Kendaraan<input name="vehicle_details" maxlength="1000" value="'+esc(item.vehicle_details)+'"></label><label>Pengemudi<input name="driver_details" maxlength="1000" value="'+esc(item.driver_details)+'"></label><label class="wide">Catatan operasional<textarea name="notes" maxlength="1000" rows="2">'+esc(item.notes)+'</textarea></label></div><button class="mini-button" type="button" data-itinerary-save="'+esc(item.id)+'">Simpan detail operasional</button></form>'
+  });
+  html+='</article>';
+ }else html+='<p class="muted">Itinerary akan diterbitkan otomatis saat booking dikonfirmasi.</p>';
+ html+='<h4>E-voucher per layanan</h4>';
+ if(!(d.vouchers||[]).length)html+='<p class="muted">Voucher dibuat saat konfirmasi booking dan baru aktif setelah invoice lunas.</p>';
+ (d.vouchers||[]).forEach(v=>{
+  html+='<article class="saved-item"><b>'+esc(v.voucher_number)+' · '+esc(v.status)+'</b><small>'+esc(v.service?.title||'Layanan')+' · '+esc(v.quantity)+' unit · digunakan '+esc(v.quantity_redeemed)+'</small><div class="form-actions"><button class="mini-button" type="button" data-voucher-pdf="'+esc(v.id)+'">Unduh e-voucher PDF</button><a class="mini-button" href="/api/v1/vouchers/'+encodeURIComponent(v.voucher_code||'')+'" target="_blank" rel="noopener">Verifikasi</a></div>';
+  if(v.status==='issued')html+='<div class="form-actions"><label>Jumlah ditukar<input type="number" min="0.001" step="0.001" max="'+Math.max(0,Number(v.quantity)-Number(v.quantity_redeemed))+'" value="1" data-voucher-quantity="'+esc(v.id)+'"></label><button class="mini-button" type="button" data-voucher-redeem="'+esc(v.id)+'">Catat penukaran</button></div>';
+  if(v.status==='pending_payment')html+='<small class="muted">Belum aktif — menunggu invoice lunas.</small>';
+  html+='</article>';
+ });
+ section.innerHTML=html;
 }
 async function loadBookingInvoices(b){
  const d=await api('/admin/invoices?booking_id='+encodeURIComponent(b.id)),items=d.items||[];
@@ -185,4 +208,24 @@ document.addEventListener('click',async e=>{
 document.addEventListener('submit',async e=>{const form=e.target;if(form.id!=='bookingFollowupForm')return;e.preventDefault();const f=new FormData(form),id=form.dataset.bookingId,button=e.submitter;button.disabled=true;try{await api('/admin/bookings/'+encodeURIComponent(id)+'/followups',{method:'POST',body:JSON.stringify({channel:f.get('channel'),direction:'outbound',note:f.get('note'),due_at:f.get('due_at')?new Date(f.get('due_at')).toISOString():''})});await showBookingDetail(id);notify('Follow-up berhasil disimpan.')}catch(err){notify(err.message)}finally{button.disabled=false}});
 document.addEventListener('click',async e=>{const button=e.target.closest('[data-followup-complete]');if(!button)return;button.disabled=true;try{await api('/admin/bookings/'+encodeURIComponent(button.dataset.bookingId)+'/followups/'+encodeURIComponent(button.dataset.followupComplete)+'/complete',{method:'POST',body:JSON.stringify({})});await showBookingDetail(button.dataset.bookingId);notify('Follow-up ditandai selesai.')}catch(err){notify(err.message);button.disabled=false}});
 
+
+document.addEventListener('click',async event=>{
+ const target=event.target.closest('[data-itinerary-pdf],[data-voucher-pdf],[data-itinerary-save],[data-voucher-redeem]');
+ if(!target)return;
+ const download=async(path,name)=>{const response=await fetch(path,{credentials:'same-origin'});if(!response.ok)throw new Error('Dokumen tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ try{
+  target.disabled=true;
+  if(target.dataset.itineraryPdf)await download('/api/v1/admin/booking-itineraries/'+encodeURIComponent(target.dataset.itineraryPdf)+'/pdf','itinerary.pdf');
+  if(target.dataset.voucherPdf)await download('/api/v1/admin/service-vouchers/'+encodeURIComponent(target.dataset.voucherPdf)+'/pdf','e-voucher.pdf');
+  if(target.dataset.itinerarySave){
+   const id=target.dataset.itinerarySave,form=target.closest('form'),data=Object.fromEntries(new FormData(form).entries());
+   await api('/admin/itinerary-items/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify(data)});notify('Detail operasional itinerary tersimpan.');
+  }
+  if(target.dataset.voucherRedeem){
+   const id=target.dataset.voucherRedeem,quantity=document.querySelector('[data-voucher-quantity="'+CSS.escape(id)+'"]')?.value||'1';
+   const result=await api('/admin/service-vouchers/'+encodeURIComponent(id)+'/redeem',{method:'POST',body:JSON.stringify({quantity,note:'Penukaran dicatat dari Dashboard Admin'})});
+   notify('Penukaran tersimpan · '+result.redeemed);const detail=document.querySelector('[data-booking-detail].active');if(detail)await showBookingDetail(detail.dataset.bookingDetail);
+  }
+ }catch(error){notify(error.message||'Aksi gagal')}finally{target.disabled=false}
+});
 })();
