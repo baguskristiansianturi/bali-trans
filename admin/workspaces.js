@@ -73,7 +73,7 @@ async function loadBookingOperationalDocuments(b){
  if(!(d.vouchers||[]).length)html+='<p class="muted">Voucher dibuat saat konfirmasi booking dan baru aktif setelah invoice lunas.</p>';
  (d.vouchers||[]).forEach(v=>{
   html+='<article class="saved-item"><b>'+esc(v.voucher_number)+' · '+esc(v.status)+'</b><small>'+esc(v.service?.title||'Layanan')+' · '+esc(v.quantity)+' unit · digunakan '+esc(v.quantity_redeemed)+'</small><div class="form-actions"><button class="mini-button" type="button" data-voucher-pdf="'+esc(v.id)+'">Unduh e-voucher PDF</button><a class="mini-button" href="/api/v1/vouchers/'+encodeURIComponent(v.voucher_code||'')+'" target="_blank" rel="noopener">Verifikasi</a></div>';
-  if(v.status==='issued')html+='<div class="form-actions"><label>Jumlah ditukar<input type="number" min="0.001" step="0.001" max="'+Math.max(0,Number(v.quantity)-Number(v.quantity_redeemed))+'" value="1" data-voucher-quantity="'+esc(v.id)+'"></label><button class="mini-button" type="button" data-voucher-redeem="'+esc(v.id)+'">Catat penukaran</button></div>';
+  if(v.status==='issued')html+='<div class="form-actions"><label>Jumlah ditukar<input type="number" min="0.001" step="0.001" max="'+Math.max(0,Number(v.quantity)-Number(v.quantity_redeemed))+'" value="1" data-voucher-quantity="'+esc(v.id)+'"></label><button class="mini-button" type="button" data-voucher-redeem="'+esc(v.id)+'" data-booking-id="'+esc(b.id)+'">Catat penukaran</button></div>';
   if(v.status==='pending_payment')html+='<small class="muted">Belum aktif — menunggu invoice lunas.</small>';
   html+='</article>';
  });
@@ -224,7 +224,7 @@ document.addEventListener('click',async event=>{
   if(target.dataset.voucherRedeem){
    const id=target.dataset.voucherRedeem,quantity=document.querySelector('[data-voucher-quantity="'+CSS.escape(id)+'"]')?.value||'1';
    const result=await api('/admin/service-vouchers/'+encodeURIComponent(id)+'/redeem',{method:'POST',body:JSON.stringify({quantity,note:'Penukaran dicatat dari Dashboard Admin'})});
-   notify('Penukaran tersimpan · '+result.redeemed);const detail=document.querySelector('[data-booking-detail].active');if(detail)await showBookingDetail(detail.dataset.bookingDetail);
+   notify('Penukaran tersimpan · '+result.redeemed);if(target.dataset.bookingId)await showBookingDetail(target.dataset.bookingId);
   }
  }catch(error){notify(error.message||'Aksi gagal')}finally{target.disabled=false}
 });
