@@ -1106,3 +1106,9 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Railway `bali-trans-api` deployment commit `a2fe87083e450f15edaa4f0e3c27146c4656f39a` berstatus SUCCESS.
 - [ ] Source validation keseluruhan masih gagal pada assertion navbar `about-us.html` (open search width pada secondary navbar); masalah terpisah dari kartu rental dan tidak diubah pada sesi ini.
 - [ ] Verifikasi respons HTTP live endpoint dari browser publik masih perlu dilakukan; deployment backend sukses, sedangkan tool pemeriksa halaman tidak dapat membuka endpoint/Pages secara langsung.
+## 1 Januari 2027 — koreksi default ketersediaan dan lead time katalog
+- [x] Katalog rental yang sudah dipublikasikan dianggap dapat dipesan setelah minimum lead time meskipun belum ada unit fisik aktif tercatat di inventory.
+- [x] Bila unit fisik aktif milik sendiri sudah tercatat, ketersediaan tetap mengikuti unit yang tidak terkena booking/alokasi atau blokir operasional.
+- [x] Lead time dihitung per kategori: reguler/premium/luxury/minivan H-2; bus/super-bus H-5.
+- [x] Blokir tingkat model tetap mengalahkan status default tersedia.
+- [ ] Validasi SQL/backend build, respons API produksi per tanggal, dan browser UI setelah deployment Railway.
