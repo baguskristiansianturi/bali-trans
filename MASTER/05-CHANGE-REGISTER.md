@@ -133,3 +133,6 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Jarak visual terukur antara kartu kendaraan terakhir (termasuk kartu Bus 40 Seat) dan garis `.bt-fleet-list-end` pada desktop ditetapkan tepat 50px. Karena ada 11px ruang bawaan di struktur daftar, nilai margin CSS desktop disetel 39px agar hasil geometrisnya tepat 50px.
 - Jarak 50px dari garis ke akhir kolom kiri tetap dipertahankan; posisi sticky kanan dan batas sticky 50px di atas garis tidak berubah. Tablet/mobile tetap menggunakan aturan responsif sebelumnya.
 - Regression rental kini mengukur jarak aktual kartu kendaraan terakhir ke garis dan mensyaratkan 50px.
+
+
+- 31 Desember 2026: Admin workspace Armada diperbarui dengan cache-buster baru `fleet-calendar-live-20261231-1` pada `admin/index.html`; deployment Railway production `911d3bf2-1e60-4bc8-bb04-ccef95bcda37` SUCCESS pada commit `46fe795fba7be6d8ab288b92b98ae65bb4da4c1c`. Penyebab dashboard tampak belum berubah: versi query `workspaces.js` sebelumnya tidak ikut dinaikkan sehingga browser dapat memakai JavaScript lama dari cache. Browser end-to-end masih perlu dikonfirmasi pada sesi pengguna.
