@@ -725,3 +725,16 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Mengganti root horizontal overflow menjadi `overflow-x:clip` agar clipping horizontal tetap terjaga tanpa membuat scroll container yang menghalangi sticky.
 - [x] Menambahkan browser regression yang menggulir homepage dan Bedugul sungguhan lalu memeriksa posisi header tetap di top viewport.
 - [ ] Menunggu hasil browser regression dan deployment commit perbaikan ini.
+
+
+## 31 Desember 2026 — audit bersih dan Master Template One Day Tour (Bedugul)
+
+- [x] Memastikan hero memakai struktur dan computed layout homepage master tanpa override CSS lokal untuk `.bt-hero*`.
+- [x] Memastikan navbar desktop/mobile berasal dari global shell yang sama; sticky diuji setelah scroll nyata pada homepage dan Bedugul.
+- [x] Menghapus `styles.css` gabungan dari Bedugul dan memuat hanya fondasi dasar, aturan locale yang diperlukan, global shell, serta CSS halaman One Day Tour.
+- [x] Mengganti seluruh class `dolphin-*` warisan menjadi class generik `tour-*` dan `one-day-tour-*`.
+- [x] Menghapus selector tak terpakai dan menyatukan aturan rekomendasi yang sebelumnya menjadi blok override susulan.
+- [x] Memperbaiki selector CMS untuk heading, ringkasan, dan gambar hero master.
+- [x] Menambah browser regression untuk CMS fixture, CSS legacy, master hero, navbar, sticky, dan empat viewport.
+- [x] Membuat `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md` sebagai kontrak halaman acuan berikutnya.
+- [ ] Menunggu browser regression dan deployment commit terakhir; jangan menyatakan selesai sebelum kedua status diverifikasi.
