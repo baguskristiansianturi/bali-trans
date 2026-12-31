@@ -38,7 +38,7 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger: %v", err)
 	}
-	if migrationCount != 32 {
+	if migrationCount != 34 {
 		t.Fatalf("expected thirty-four recorded migrations, got %d", migrationCount)
 	}
 	var orderDocumentTables int
@@ -632,7 +632,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
-	if migrationCount != 32 {
+	if migrationCount != 34 {
 		t.Fatalf("expected all thirty-four migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
@@ -641,7 +641,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 	if err := legacyDB.QueryRow(ctx, "SELECT COUNT(*) FROM schema_migrations").Scan(&migrationCount); err != nil {
 		t.Fatalf("read migration ledger after reapply: %v", err)
 	}
-	if migrationCount != 32 {
+	if migrationCount != 34 {
 		t.Fatalf("reapply must not duplicate thirty-two migration rows, got %d", migrationCount)
 	}
 }
