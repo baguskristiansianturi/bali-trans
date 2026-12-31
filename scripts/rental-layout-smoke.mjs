@@ -47,7 +47,7 @@ try {
       const vehicleCodes=['calya','avanza','ertiga','rush','xpander','reborn','zenix','fortuner','denza','alphard','lexus-lm','hiace-premio','hiace-commuter','long-elf','bus-25','bus-30','bus-35','bus-40'];
       const params=new URL(route.request().url()).searchParams;
       const startDate=params.get('start_date'),endDate=params.get('end_date');
-      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:backendHasInventory&&vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':vehicle_code==='avanza'?'booking_window_not_open':backendHasInventory?'available':'unavailable'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:backendHasInventory&&vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':vehicle_code==='avanza'?'booking_window_not_open':vehicle_code==='ertiga'?'blocked':backendHasInventory?'available':'unavailable'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
     });
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
@@ -63,6 +63,8 @@ try {
       const avanzaDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-date').first();
       assert.match(await avanzaDate.getAttribute('title'), /Belum memenuhi batas pemesanan/, viewport.label + ': lead-time status overrides a contradictory physical-availability flag');
       assert.ok(await avanzaDate.evaluate(el=>el.classList.contains('is-booking-window')), viewport.label + ': lead-time date is visually excluded, never green/available');
+      const blockedDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Ertiga'}).locator('.bt-availability-date').first();
+      assert.ok(await blockedDate.evaluate(el=>el.classList.contains('is-unavailable')),viewport.label+': backend blocked status overrides a contradictory available=true flag');
       assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks run on desktop/tablet only');
     }else{
       await page.waitForTimeout(250);
@@ -159,12 +161,14 @@ try {
         bottomRow: (() => { const row=card.querySelector('.bt-vehicle-bottom'), price=window.innerWidth<=760?card.querySelector('.bt-vehicle-price-mobile'):window.innerWidth>=1025?card.querySelector('.bt-vehicle-availability'):card.querySelector('.bt-vehicle-action'), action=card.querySelector('.bt-vehicle-action'); const a=price.getBoundingClientRect(), b=action.getBoundingClientRect(); return {alignItems:getComputedStyle(row).alignItems,flexWrap:getComputedStyle(row).flexWrap,priceCenter:(a.top+a.bottom)/2,actionCenter:(b.top+b.bottom)/2,actionLeft:b.left,actionRight:b.right,copyRight:copyRect.right}; })(),
          priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs-row'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize};})(),
          availability: (()=>{const el=card.querySelector('.bt-vehicle-availability');if(!el)return {display:'none',heading:'',dateCount:0,totalDates:0,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:[]};const dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
-        columns: getComputedStyle(card).gridTemplateColumns
+        columns: getComputedStyle(card).gridTemplateColumns,
+        copyColumns: getComputedStyle(copy).gridTemplateColumns.split(' ').length
       };
     });
     assert.ok(vehicleFrame, viewport.label + ': first vehicle photo frame exists');
     if (viewport.width >= 1025) {
-      assert.equal(vehicleFrame.priceTop.display, 'block', 'desktop: price is moved to the upper specification row');
+      assert.equal(vehicleFrame.priceTop.display, 'block', 'desktop: price occupies the dedicated third visual column');
+      assert.equal(vehicleFrame.copyColumns, 2, 'desktop: vehicle information copy splits into details and a fixed price/action column');
       assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'desktop: starting-price label appears above the amount');
       assert.ok(Math.abs(vehicleFrame.priceTop.center-vehicleFrame.priceTop.specCenter)<=8, 'desktop: price aligns vertically with passenger and luggage specifications');
       assert.equal(vehicleFrame.priceTop.amountColor, 'rgb(23, 52, 78)', 'desktop: price uses professional navy typography, not orange');
@@ -188,9 +192,9 @@ try {
     if (viewport.width >= 1025) {
       assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 11) <= 1, 'desktop: photo frame keeps 10px inset from the card left border');
       assert.ok(Math.abs(parseFloat(vehicleFrame.photoMarginLeft) - 10) <= 0.1, 'desktop: photo frame margin is exactly 10px');
-      const basePhotoTrack = (vehicleFrame.cardWidth - 2) * .32;
-      assert.ok(Math.abs(vehicleFrame.photoWidth - (basePhotoTrack + 10)) <= 2, 'desktop: photo frame right edge extends 20px while its left edge is inset 10px');
-      assert.ok(vehicleFrame.copyLeft - vehicleFrame.cardLeft >= basePhotoTrack + 20, 'desktop: vehicle information column shifts right with the wider photo track');
+      const basePhotoTrack = (vehicleFrame.cardWidth - 2) * .29;
+      assert.ok(Math.abs(vehicleFrame.photoWidth - (basePhotoTrack + 10)) <= 2, 'desktop: photo frame keeps the adjusted 29% image track and 10px inset');
+      assert.ok(vehicleFrame.copyLeft - vehicleFrame.cardLeft >= basePhotoTrack + 20, 'desktop: vehicle information column follows the adjusted photo track');
     } else if (viewport.width <= 340) {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': photo frame remains anchored to the card grid');
       assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': no extra inset border is added beside the card border');
@@ -366,9 +370,13 @@ try {
     }
     if (viewport.width >= 1280) {
       const desktopRequestCountBeforeRefresh=availabilityRequestCount;
+      const cardGeometryBeforeRefresh=await page.locator('#vehicleList .bt-vehicle-card').evaluateAll(cards=>cards.map(card=>({id:card.dataset.vehicleId,height:card.getBoundingClientRect().height})));
       backendHasInventory=false;
       await page.waitForTimeout(22000);
       assert.equal(availabilityRequestCount,desktopRequestCountBeforeRefresh+7,'desktop: seven calendar requests repeat within the 20-second polling window');
+      const cardGeometryAfterRefresh=await page.locator('#vehicleList .bt-vehicle-card').evaluateAll(cards=>cards.map(card=>({id:card.dataset.vehicleId,height:card.getBoundingClientRect().height})));
+      assert.deepEqual(cardGeometryAfterRefresh.map(card=>card.id),cardGeometryBeforeRefresh.map(card=>card.id),'desktop: live refresh never removes or rebuilds vehicle cards');
+      cardGeometryBeforeRefresh.forEach((card,index)=>assert.ok(Math.abs(card.height-cardGeometryAfterRefresh[index].height)<=1,'desktop: card '+card.id+' keeps a fixed height during live refresh'));
       const refreshedDates=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-availability-date.is-unavailable');
       assert.equal(await refreshedDates.count(),7,'desktop: a booking committed in the backend is reflected across all seven refreshed date indicators');
     }
