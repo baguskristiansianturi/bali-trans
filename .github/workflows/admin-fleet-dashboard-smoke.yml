@@ -1,0 +1,38 @@
+name: Verify Bali Trans admin fleet dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "admin/dashboard-workspace.js"
+      - "admin/dashboard-workspace.css"
+      - "admin/index.html"
+      - "admin/workspaces.js"
+      - "backend/dashboard_metrics.go"
+      - "backend/fleet.go"
+      - "scripts/admin-api-workspace-smoke.mjs"
+      - ".github/workflows/admin-fleet-dashboard-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  admin-fleet-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Chromium for authenticated admin browser tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Test dashboard fleet inventory, empty states, and snapshot fallback
+        run: node scripts/admin-api-workspace-smoke.mjs
