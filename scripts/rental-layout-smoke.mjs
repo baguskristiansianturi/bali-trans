@@ -388,3 +388,21 @@ try {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
 }
+
+
+// Read-only live backend audit: records the seven Bali dates and authoritative status groups.
+const baliDateParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
+const baliYear=Number(baliDateParts.year),baliMonth=Number(baliDateParts.month),baliDay=Number(baliDateParts.day);
+const liveAuditDates=Array.from({length:7},(_,index)=>{const d=new Date(Date.UTC(baliYear,baliMonth-1,baliDay+index));return [d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');});
+try{
+ const liveAudit=await Promise.all(liveAuditDates.map(async date=>{
+  const response=await fetch('https://bali-trans-api-production.up.railway.app/api/v1/fleet/availability?'+new URLSearchParams({start_date:date,end_date:date}),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000),cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status+' for '+date);
+  const data=await response.json();
+  if(data.start_date!==date||data.end_date!==date||data.inventory_source!=='physical_units_and_shared_calendar'||!Array.isArray(data.items))throw new Error('backend response contract mismatch for '+date);
+  const groups={available:[],unavailable:[],booking_window_not_open:[],needs_partner_confirmation:[],unknown:[]};
+  for(const item of data.items){const code=String(item.vehicle_code||'').trim();if(!code)continue;const status=String(item.availability_status||'').trim().toLowerCase();if(status==='booking_window_not_open')groups.booking_window_not_open.push(code);else if(status==='needs_partner_confirmation')groups.needs_partner_confirmation.push(code);else if(item.available===true&&status==='available')groups.available.push(code);else if(item.available===false||['unavailable','booked','blocked','maintenance','external_booking','driver_unavailable','unit_unavailable','inactive','retired'].includes(status))groups.unavailable.push(code);else groups.unknown.push(code);}
+  return {date,checked_at:data.checked_at,counts:Object.fromEntries(Object.entries(groups).map(([key,value])=>[key,value.length])),groups};
+ }));
+ console.log('LIVE BACKEND SEVEN-DAY AVAILABILITY AUDIT '+JSON.stringify(liveAudit));
+}catch(error){console.warn('LIVE BACKEND SEVEN-DAY AUDIT SKIPPED '+error.message);}
