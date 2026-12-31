@@ -56,4 +56,7 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Panel kanan sticky di bawah navbar dan dibatasi oleh wrapper sampai akhir section **PEMESANAN SEWA MOBIL**. Tablet/mobile kembali ke alur satu kolom tanpa sticky.
 - Browser regression khusus rental lulus pada 390px, 768px, dan 1280px; panel 40% terbukti sticky sampai batas section pemesanan dan non-sticky pada tablet/mobile.
 - GitHub Pages deploy run `52971840087` SUCCESS pada commit `48e1a44cb74941905992541977974ca17430e199`.
-- Full source validation masih gagal hanya pada regression navbar `about-us.html` yang sudah diketahui; bukan pada test rental yang lulus.
+- Memperbaiki sticky navbar: deklarasi shorthand `inset:auto!important` pada shared shell ternyata mereset `top:0`; deklarasi tersebut dihapus sehingga sticky benar-benar bertahan saat scroll.
+- Hero full-bleed dan ukuran/struktur master homepage diuji pada 390/768/1280px.
+- Empat kartu OUR TRANSPORT SERVICES kini satu baris pada desktop dan dua kolom pada tablet/mobile.
+- Rental regression lulus untuk sticky header (posisi top 0 setelah scroll), full-width hero, serta 4 kolom desktop. Full source validation tetap terhenti pada pemeriksaan unrelated `about-us.html`.
