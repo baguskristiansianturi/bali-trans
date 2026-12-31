@@ -169,7 +169,7 @@ try {
     assert.equal(content.bookingText, 'Booking sekarang');
     assert.ok(content.bookingHref?.startsWith('https://wa.me/'));
     assert.equal(content.itineraryText, 'Tambahkan ke itinerary');
-    assert.equal(content.itineraryHref, '#bedugul-itinerary-title');
+    assert.equal(content.itineraryHref, '#tour-itinerary-title');
 
     const masterNav = await navbarAudit(homepage);
     const pageNav = await navbarAudit(bedugul);
@@ -215,9 +215,9 @@ try {
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(cmsFixture) })
   );
   await bedugul.reload({ waitUntil: 'domcontentloaded' });
-  await bedugul.waitForFunction(() => document.querySelector('#bedugul-title')?.textContent.trim() === 'Bedugul CMS Regression');
+  await bedugul.waitForFunction(() => document.querySelector('#tour-title')?.textContent.trim() === 'Bedugul CMS Regression');
   const cmsHero = await bedugul.evaluate(() => ({
-    title: document.querySelector('#bedugul-title')?.textContent.trim(),
+    title: document.querySelector('#tour-title')?.textContent.trim(),
     summary: document.querySelector('.bt-hero-content > p')?.textContent.trim(),
     image: document.querySelector('.one-day-tour-hero-bg')?.getAttribute('src')
   }));
