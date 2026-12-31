@@ -150,7 +150,7 @@ try {
       const copyRect = copy.getBoundingClientRect();
       const vehicleName=card.querySelector('.bt-vehicle-name'),vehicleYear=card.querySelector('.bt-vehicle-make'),vehicleSpecs=card.querySelector('.bt-vehicle-specs');
       const vehicleYearBottom=vehicleYear?.getBoundingClientRect().bottom??null;
-      const vehicleSpecsTop=vehicleSpecs?.getBoundingClientRect().top??null;
+      const vehicleSpecsTop=card.querySelector('.bt-vehicle-spec')?.getBoundingClientRect().top??null;
       return {
         titleYearSpecGap: vehicleYearBottom===null||vehicleSpecsTop===null?null:vehicleSpecsTop-vehicleYearBottom,
         titleFontSize: vehicleName?getComputedStyle(vehicleName).fontSize:null,
