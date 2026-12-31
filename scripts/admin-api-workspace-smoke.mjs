@@ -238,7 +238,7 @@ try{
   await page.locator('#fleetQuickBooking').click();
   await page.waitForFunction(()=>document.querySelector('#bookingCreatePanel')&&!document.querySelector('#bookingCreatePanel').classList.contains('hidden'));
   if(await page.locator('#bookingCreateForm [name=source_channel]').inputValue()!=='whatsapp')throw new Error('Offline booking shortcut must default to WhatsApp but remain editable');
-  if(await page.locator('#bookingProduct').inputValue()!=='product-rental-ci')throw new Error('Offline booking shortcut must preselect a published car-rental product');
+  const shortcutState=await page.evaluate(()=>({product:document.querySelector('#bookingProduct')?.value,options:[...(document.querySelector('#bookingProduct')?.options||[])].map(x=>({value:x.value,text:x.textContent})),source:document.querySelector('#bookingCreateForm [name=source_channel]')?.value,panelHidden:document.querySelector('#bookingCreatePanel')?.classList.contains('hidden'),toast:document.querySelector('#toast')?.textContent}));if(shortcutState.product!=='product-rental-ci')throw new Error('Offline booking shortcut must preselect a published car-rental product: '+JSON.stringify(shortcutState)+' requests='+JSON.stringify(requests.filter(x=>x.path.includes('/catalog/products'))));
   if(await page.locator('#bookingRate').inputValue()!=='rate-rental-ci')throw new Error('Offline booking shortcut must load the selected rental rate');
   await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
