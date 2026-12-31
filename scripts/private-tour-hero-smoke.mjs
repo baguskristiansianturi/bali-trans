@@ -36,7 +36,14 @@ try {
         searchForms: document.querySelectorAll('.pt-hero form, .pt-hero input[type="search"]').length,
         cta: document.querySelector('.pt-hero .pt-primary')?.getAttribute('href'),
         metaCount: document.querySelectorAll('.pt-hero-meta span').length,
-        introText: document.querySelector('.pt-intro')?.innerText || ''
+        introText: document.querySelector('.pt-intro')?.innerText || '',
+        sectionSpacing: [...document.querySelectorAll('.pt-section')].map(section => {
+          const style = getComputedStyle(section);
+          return { top: parseFloat(style.paddingTop), bottom: parseFloat(style.paddingBottom) };
+        }),
+        introTop: parseFloat(getComputedStyle(document.querySelector('.pt-intro')).paddingTop),
+        finalTop: parseFloat(getComputedStyle(document.querySelector('.pt-final')).paddingTop),
+        headingAlignments: [...document.querySelectorAll('.pt-heading, .pt-copy h2, .pt-final-panel h2')].map(node => getComputedStyle(node).textAlign)
       };
     });
     if (audit.documentWidth > width + 2) throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(audit));
@@ -46,7 +53,9 @@ try {
     if (width > 760 && Math.abs(audit.contentRatio - .70) > .025) throw new Error('Desktop hero content must use 70% of the homepage shell: ' + JSON.stringify(audit));
     if (width <= 760 && Math.abs(audit.contentRatio - 1) > .025) throw new Error('Mobile hero content must use 100% of the homepage shell: ' + JSON.stringify(audit));
     if (!audit.introText.includes('sewa mobil dengan supir') || !audit.introText.includes('Full Day Tour') || !audit.introText.includes('paket wisata')) throw new Error('Intro must explain the three Private Tour service choices');
-    console.log('PASS private-tour hero ' + width + 'px — content ratio ' + audit.contentRatio.toFixed(3) + ', no search form, three service markers');
+    if (audit.sectionSpacing.some(item => item.top !== 30 || item.bottom !== 30) || audit.introTop !== 60 || audit.finalTop !== 30) throw new Error('Private Tour sections must maintain 60px content-to-content spacing, including the first and final sections: ' + JSON.stringify(audit));
+    if (audit.headingAlignments.some(alignment => alignment !== 'left')) throw new Error('All Private Tour section headings must be left-aligned: ' + JSON.stringify(audit.headingAlignments));
+    console.log('PASS private-tour hero ' + width + 'px — content ratio ' + audit.contentRatio.toFixed(3) + ', no search form, three service markers, 60px section rhythm, left-aligned headings');
   }
 } finally {
   await browser.close();
