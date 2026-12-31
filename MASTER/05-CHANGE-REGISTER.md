@@ -111,3 +111,9 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Pada panel kanan desktop halaman sewa mobil, garis pemisah di atas **Area Penjemputan** kini memiliki jarak 30px di atas (margin section) dan 30px di bawah (padding sebelum judul).
 - Perubahan dibatasi pada aturan desktop `.bt-rental-side-zones`; struktur panel, sticky boundary armada, CTA, dan layout tablet/mobile tidak diubah.
 - Regression rental memeriksa computed margin-top dan padding-top masing-masing 30px pada desktop.
+
+
+## 31 Desember 2026 — Jarak kartu armada terakhir ke garis batas
+- Jarak antara kartu kendaraan terakhir (termasuk kartu Bus 40 Seat) dan garis `.bt-fleet-list-end` pada desktop ditetapkan tepat 50px melalui aturan desktop, bukan lagi margin default 28px.
+- Jarak 50px dari garis ke akhir kolom kiri tetap dipertahankan; posisi sticky kanan dan batas sticky 50px di atas garis tidak berubah. Tablet/mobile tetap menggunakan aturan responsif sebelumnya.
+- Regression rental kini mengukur jarak aktual kartu kendaraan terakhir ke garis dan mensyaratkan 50px.
