@@ -130,3 +130,8 @@ Regression `scripts/bedugul-hero-smoke.mjs` memeriksa garis kiri/kanan hero cont
 ## 9. Perluasan penerapan
 
 Master ini adalah sumber dasar untuk halaman yang sudah ada maupun halaman baru. Penerapan ke seluruh halaman dilakukan melalui pemanggilan shared shell dan selector master, bukan dengan membuat CSS/JS baru per halaman. Daftar halaman yang dikecualikan atau belum dimigrasikan wajib dicatat di `MASTER/00-SYSTEM-MAP.md` dan diperbarui setelah audit.
+
+
+## 10. Koreksi konteks sticky Bedugul — 31 Desember 2026
+
+Audit setelah laporan bahwa navbar Bedugul tidak menempel saat scroll menemukan `overflow-x:hidden` pada `html, body.bt-bedugul-page` di stylesheet halaman. Aturan ini mengubah konteks overflow root dan mengganggu perilaku sticky header. Diganti menjadi `overflow-x:clip`, yang tetap memotong overflow horizontal tanpa membuat scroll container baru. Regression sekarang benar-benar menggulir homepage dan Bedugul, lalu memastikan header tetap berada di posisi atas viewport; pemeriksaan `position:sticky` saja tidak lagi dianggap cukup.
