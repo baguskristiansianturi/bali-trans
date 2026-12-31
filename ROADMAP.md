@@ -1,3 +1,14 @@
+## 31 Desember 2026 — Kalender operasional armada (implementasi; validasi/deploy menunggu)
+
+- Migration 032 menambah alasan blokir `external_booking` dan `driver_unavailable`. Baris blokir adalah availability hold non-transaksi dan tidak membuat booking atau catatan Finance.
+- Migration 033 menegakkan satu unit fisik non-pensiun per model kendaraan untuk tahap operasional awal.
+- Kalender unit fisik Admin menjadi kalender operasional utama; booking dan blokir ditampilkan bersama. Model calendar lama disembunyikan dari alur utama.
+- Public rental availability sekarang membaca unit fisik aktif, alokasi booking, dan blokir kalender. Model katalog tanpa unit fisik tidak otomatis dianggap tersedia.
+- Booking website pertama pada unit mengikuti H-2 (kendaraan non-bus) atau H-5 (Bus/Super Bus). Setelah jadwal terdahulu selesai, tanggal berikutnya mulai bisa dijual pada hari kalender setelah tanggal selesai. Booking yang dibuat Admin dapat menjadi jadwal awal tanpa cutoff website.
+- [ ] Menunggu hasil CI, deployment Railway/migrasi production, dan verifikasi endpoint serta workspace Admin. Tidak ada klaim production aktif sebelum terverifikasi.
+
+
+
 ## 31 Desember 2026 — Verifikasi production selesai
 
 Status release dokumen booking pada commit 5fd7631615b755762e5840d257c85ed953628bac:
