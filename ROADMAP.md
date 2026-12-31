@@ -639,7 +639,7 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menggunakan background image element full-width, object-fit cover, dan overlay gelap responsif agar teks putih tetap terbaca.
 - [x] Menyamakan lebar konten hero menjadi 70% shell desktop dan 100% shell mobile; alignment konten tetap kiri.
 - [x] Mempertahankan dua tombol asli: “Booking sekarang” dan “Tambahkan ke itinerary”, termasuk URL dan kelas styling yang sudah ada.
-- [x] Mengganti gambar hero dan metadata Open Graph/Twitter/JSON-LD dengan foto Pura Ulun Danu Beratan yang relevan; mencantumkan kredit foto dan lisensi CC BY-SA 4.0.
+- [x] Mengganti gambar hero dan metadata Open Graph/Twitter/JSON-LD dengan foto Pura Ulun Danu Beratan yang relevan; mencantumkan kredit foto Pexels.
 - [x] Menambahkan regression browser untuk ukuran 320/390/768/1280px, dimensi master, proporsi konten, foto/kredit, kedua CTA, dan horizontal overflow.
 - [ ] Menunggu hasil validasi CI dan deployment GitHub Pages sebelum menyatakan tampilan live terverifikasi.
 
