@@ -69,3 +69,9 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Wrapper dua kolom hanya mencakup daftar armada dan panel kanan. CTA pemesanan berada setelah wrapper; dengan demikian sticky berhenti pada akhir daftar mobil.
 - Tablet/mobile mempertahankan susunan sebelumnya dan tidak menampilkan blok tambahan khusus desktop.
 - Regression scripts/rental-layout-smoke.mjs memeriksa kondisi tersebut pada 390/768/1280px; hasil workflow/deploy dicatat setelah selesai.
+
+
+## 31 Desember 2026 — Panel kanan desktop tanpa bingkai luar
+- Menghilangkan border, shadow, background, dan padding pembungkus `.bt-rental-benefits-sidebar` hanya pada desktop (min-width 1025px). Kartu fasilitas, zona penjemputan, dan ketentuan tetap mempertahankan border masing-masing.
+- Tablet/mobile tidak diubah; bingkai panel existing tetap dipertahankan.
+- Regression menambahkan pemeriksaan frame desktop tanpa border/shadow/padding dan memastikan bingkai tablet/mobile tetap ada. Deployment menunggu hasil workflow.
