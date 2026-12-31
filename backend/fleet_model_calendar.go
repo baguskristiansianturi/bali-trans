@@ -41,8 +41,8 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
     AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.period && tstzrange($3,$4,'[)'))
    AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=$2 AND mb.ends_on>=$1)
    AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date + CASE cat.slug
-     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'minivan' THEN 4
-     WHEN 'luxury' THEN 5 WHEN 'bus' THEN 7 WHEN 'super-bus' THEN 7 ELSE 366 END)
+     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'luxury' THEN 4
+     WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 7 WHEN 'super-bus' THEN 7 ELSE 366 END)
    AND COALESCE((
      SELECT ($1::date >= ((MAX(prev.ends_at) AT TIME ZONE 'Asia/Makassar')::date + 1))
      FROM (
