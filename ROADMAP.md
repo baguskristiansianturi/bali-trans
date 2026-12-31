@@ -33,3 +33,10 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Added separate Admin and Member receipt-list and receipt-PDF endpoints. Member endpoints enforce customer ownership. Invoice PDFs are no longer relabeled as receipts.
 - Member Area and Admin booking detail now expose a separate download action for each receipt; invoice download remains an invoice.
 - This implementation is committed to `main`; validation and production deployment are still pending. Existing historical payments are not backfilled into receipt documents. Automatic invoice creation on booking confirmation, itinerary documents, e-vouchers, and the full redesigned invoice layout remain outstanding and must not be represented as completed.
+
+## 2026-12-31 — Invoice and receipt release verification
+- Redesigned the shared A4 PDF renderer with a branded navy masthead, document-number panel, customer detail card, clearer line-item columns, distinct totals/amount-received/balance treatments, and page footer. Invoice PDFs remain invoice documents; receipt PDFs use their own payment-specific heading and identifier.
+- Backend CI on commit `fc9a144cb5e4de2752b7cbdd561e4c2f3d7f9111` passed: Go tests (including two-payment receipt lifecycle and member ownership), `go vet`, API build, and production container build.
+- Railway production deployment `e994e044-b2a1-48e9-9342-d7990cd045ac` succeeded. `/readyz` returned HTTP 200 with `{"status":"ready"}`. Browser verifiers passed for `/admin/` CMS sign-in and `/member/` Member Area sign-in.
+- The authenticated receipt download controls are implemented in both portals; the live browser checks verified portal entry screens, while end-to-end document lifecycle is covered by backend integration tests. No live customer payment was created for verification.
+- Separate receipts are generated for newly recorded manual payments. Historical payments are not backfilled. Automatic invoice creation at booking confirmation, itinerary documents, e-vouchers, and complete automated customer delivery remain open work.
