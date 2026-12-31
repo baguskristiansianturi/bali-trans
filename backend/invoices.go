@@ -186,61 +186,78 @@ func (a *app) memberReceiptPDF(w http.ResponseWriter,r *http.Request){a.receiptP
 func pdfText(v any)string{if v==nil{return "-"};if p,ok:=v.(*string);ok{if p==nil{return "-"};return strings.TrimSpace(*p)};if raw,ok:=v.(json.RawMessage);ok{var bill map[string]any;if json.Unmarshal(raw,&bill)==nil{parts:=[]string{};for _,key:=range []string{"name","full_name","email","phone","address"}{if value:=strings.TrimSpace(fmt.Sprint(bill[key]));value!=""&&value!="<nil>"{parts=append(parts,value)}};if len(parts)>0{return strings.Join(parts," | ")}};return "-"};return strings.TrimSpace(fmt.Sprint(v))}
 func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
 func buildInvoicePDF(lines []string)[]byte{
- // Draw a clean A4 commercial invoice with a navy masthead, readable hierarchy,
- // wrapped content and automatic page breaks. No external PDF service is required.
- pages:=[][]string{{}}
- y:=704
- contentLines:=lines
- if len(contentLines)>0{contentLines=contentLines[1:]}
- for _,raw:=range contentLines{
+ title:="INVOICE";if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"KUITANSI"){title="KUITANSI PEMBAYARAN"}else if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"COMMERCIAL"){title="COMMERCIAL INVOICE"}
+ content:=[]string{};if len(lines)>2{content=append(content,lines[2:]...)}
+ pages:=[][]string{{}};y:=690
+ for _,raw:=range content{
   line:=strings.TrimSpace(raw)
-  if line==""{pages[len(pages)-1]=append(pages[len(pages)-1],"");y-=9;if y<58{pages=append(pages,[]string{});y=760};continue}
-  max:=86
-  for len(line)>max{cut:=max;for cut>max-16&&line[cut]!=' ' {cut--};if cut<=max-16{cut=max};pages[len(pages)-1]=append(pages[len(pages)-1],line[:cut]);line=strings.TrimSpace(line[cut:]);y-=15;if y<58{pages=append(pages,[]string{});y=760}}
-  pages[len(pages)-1]=append(pages[len(pages)-1],line);y-=17
-  if y<58{pages=append(pages,[]string{});y=760}
+  if line==""{pages[len(pages)-1]=append(pages[len(pages)-1],"");y-=12;if y<76{pages=append(pages,[]string{});y=690};continue}
+  max:=92
+  for len(line)>max{cut:=max;for cut>max-18&&line[cut]!=' '{cut--};if cut<=max-18{cut=max};pages[len(pages)-1]=append(pages[len(pages)-1],line[:cut]);line=strings.TrimSpace(line[cut:]);y-=16;if y<76{pages=append(pages,[]string{});y=690}}
+  pages[len(pages)-1]=append(pages[len(pages)-1],line);y-=20
+  if y<76{pages=append(pages,[]string{});y=690}
  }
  if len(pages)>1&&len(pages[len(pages)-1])==0{pages=pages[:len(pages)-1]}
  streams:=make([]string,len(pages))
  for pi,items:=range pages{
   var c strings.Builder
-  c.WriteString("q 0.055 0.16 0.29 rg 0 742 595 100 re f Q\n")
-  c.WriteString("BT /F2 19 Tf 42 803 Td (BALI TRANS) Tj ET\n")
+  c.WriteString("q 0.055 0.16 0.29 rg 0 724 595 118 re f Q\n")
+  c.WriteString("q 0.08 0.49 0.61 rg 0 718 595 6 re f Q\n")
+  c.WriteString("BT /F2 22 Tf 42 802 Td (BALI TRANS) Tj ET\n")
   c.WriteString("BT /F1 8 Tf 42 783 Td (TRAVEL AND TOUR SERVICES) Tj ET\n")
-  heading:="INVOICE";if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"KUITANSI"){heading="KUITANSI PEMBAYARAN"};c.WriteString(fmt.Sprintf("BT /F2 18 Tf 42 755 Td (%s) Tj ET\n",heading))
-  c.WriteString("q 0.90 0.94 0.97 rg 0 728 595 1 re f Q\n")
-  yy:=704
+  c.WriteString(fmt.Sprintf("BT /F2 18 Tf 42 750 Td (%s) Tj ET\n",pdfEscape(title)))
+  c.WriteString("BT /F1 8 Tf 42 732 Td (DOKUMEN PERJALANAN DAN LAYANAN) Tj ET\n")
+  c.WriteString("q 0.88 0.91 0.94 RG 0.6 w 36 708 m 559 708 l S Q\n")
+  draw:=func(font string,size,x,yy int,color,text string){c.WriteString(fmt.Sprintf("q %s rg BT %s %d Tf %d %d Td (%s) Tj ET Q\n",color,font,size,x,yy,pdfEscape(text)))}
+  yy:=690;row:=0
   for _,item:=range items{
-   if item==""{yy-=8;continue}
-   bold:=strings.HasPrefix(item,"TOTAL:")||strings.HasPrefix(item,"Sisa tagihan:")||strings.HasPrefix(item,"Ditagihkan kepada:")||strings.HasPrefix(item,"Riwayat pembayaran:")||strings.HasPrefix(item,"INVOICE:")
-   if strings.HasPrefix(item,"TOTAL:")||strings.HasPrefix(item,"Sisa tagihan:"){c.WriteString(fmt.Sprintf("q 0.94 0.96 0.98 rg 36 %d 523 20 re f Q\n",yy-5))}
-   font:="/F1";size:=10
-   if bold{font="/F2";size=10}
-   if strings.HasPrefix(item,"TOTAL:"){size=12}
-   c.WriteString(fmt.Sprintf("BT %s %d Tf 42 %d Td (%s) Tj ET\n",font,size,yy,pdfEscape(item)))
-   yy-=17
+   if item==""{yy-=10;continue}
+   upper:=strings.ToUpper(item)
+   switch{
+   case strings.HasPrefix(upper,"INVOICE:")||strings.HasPrefix(upper,"NOMOR KUITANSI:"):
+    c.WriteString(fmt.Sprintf("q 0.94 0.96 0.98 rg 36 %d 523 28 re f Q\n",yy-8))
+    parts:=strings.SplitN(item,":",2);draw("/F2",8,48,yy,"0.35 0.42 0.49",strings.TrimSpace(parts[0])+":")
+    if len(parts)>1{draw("/F2",11,210,yy-1,"0.055 0.16 0.29",strings.TrimSpace(parts[1]))};yy-=34
+   case strings.HasPrefix(upper,"DITAGIHKAN KEPADA:")||strings.HasPrefix(upper,"DITERIMA DARI:"):
+    c.WriteString(fmt.Sprintf("q 0.96 0.97 0.98 rg 36 %d 523 34 re f Q\n",yy-12))
+    parts:=strings.SplitN(item,":",2);draw("/F2",8,48,yy,"0.35 0.42 0.49",strings.TrimSpace(parts[0])+":")
+    if len(parts)>1{draw("/F2",9,48,yy-14,"0.055 0.16 0.29",strings.TrimSpace(parts[1]))};yy-=42
+   case strings.HasPrefix(upper,"TOTAL:")||strings.HasPrefix(upper,"JUMLAH DITERIMA:"):
+    c.WriteString(fmt.Sprintf("q 0.055 0.16 0.29 rg 36 %d 523 32 re f Q\n",yy-10))
+    parts:=strings.SplitN(item,":",2);draw("/F2",10,48,yy,"1 1 1",strings.TrimSpace(parts[0])+":")
+    if len(parts)>1{draw("/F2",13,330,yy-1,"1 1 1",strings.TrimSpace(parts[1]))};yy-=40
+   case strings.HasPrefix(upper,"SISA TAGIHAN:"):
+    c.WriteString(fmt.Sprintf("q 0.90 0.94 0.97 rg 36 %d 523 28 re f Q\n",yy-8))
+    parts:=strings.SplitN(item,":",2);draw("/F2",9,48,yy,"0.055 0.16 0.29",strings.TrimSpace(parts[0])+":")
+    if len(parts)>1{draw("/F2",11,330,yy-1,"0.055 0.16 0.29",strings.TrimSpace(parts[1]))};yy-=36
+   case strings.HasPrefix(upper,"SUBTOTAL:")||strings.HasPrefix(upper,"DISKON:")||strings.HasPrefix(upper,"PAJAK:")||strings.HasPrefix(upper,"DIBAYAR:")||strings.HasPrefix(upper,"TANGGAL TERBIT:")||strings.HasPrefix(upper,"JATUH TEMPO:")||strings.HasPrefix(upper,"STATUS:")||strings.HasPrefix(upper,"METODE PEMBAYARAN:")||strings.HasPrefix(upper,"TANGGAL PEMBAYARAN:")||strings.HasPrefix(upper,"TERKAIT INVOICE:")||strings.HasPrefix(upper,"KODE BOOKING:")||strings.HasPrefix(upper,"REFERENSI PEMBAYARAN:"):
+    parts:=strings.SplitN(item,":",2);label:=strings.TrimSpace(parts[0])+":";value:="";if len(parts)>1{value=strings.TrimSpace(parts[1])}
+    draw("/F1",9,48,yy,"0.35 0.42 0.49",label);draw("/F2",9,290,yy,"0.12 0.18 0.24",value);yy-=20
+   case strings.Contains(item," | ") && strings.Contains(item," x ") && strings.Contains(item," = "):
+    parts:=strings.SplitN(item," | ",2);desc:=parts[0];rest:=strings.SplitN(parts[1]," x ",2);qty,unit,total:="","",""
+    if len(rest)>1{qty=rest[0];price:=strings.SplitN(rest[1]," = ",2);unit=price[0];if len(price)>1{total=price[1]}}
+    if row%2==0{c.WriteString(fmt.Sprintf("q 0.97 0.98 0.99 rg 36 %d 523 20 re f Q\n",yy-6))}
+    draw("/F1",9,48,yy,"0.12 0.18 0.24",desc);draw("/F1",9,315,yy,"0.35 0.42 0.49",qty);draw("/F1",9,355,yy,"0.12 0.18 0.24",unit);draw("/F2",9,475,yy,"0.055 0.16 0.29",total);yy-=22;row++
+   case strings.HasPrefix(upper,"RIWAYAT PEMBAYARAN:"):
+    draw("/F2",9,48,yy,"0.055 0.16 0.29",item);yy-=22
+   default:
+    if strings.Contains(item," | "){draw("/F1",8,48,yy,"0.35 0.42 0.49",item);yy-=18
+    }else{draw("/F1",9,48,yy,"0.12 0.18 0.24",item);yy-=20}
+   }
+   if yy<72{yy=72}
   }
   c.WriteString("q 0.88 0.91 0.94 RG 0.5 w 36 42 m 559 42 l S Q\n")
   c.WriteString(fmt.Sprintf("BT /F1 8 Tf 42 27 Td (Bali Trans | Dokumen komersial | Halaman %d dari %d) Tj ET\n",pi+1,len(pages)))
   streams[pi]=c.String()
  }
- // PDF object graph: catalog, page tree, two standard fonts, then page/content pairs.
  objects:=[]string{"","", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"}
  kids:=make([]string,0,len(pages))
- for i,stream:=range streams{
-  pageID:=5+i*2;contentID:=pageID+1
-  kids=append(kids,fmt.Sprintf("%d 0 R",pageID))
-  objects=append(objects,fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>",contentID))
-  objects=append(objects,fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream",len(stream),stream))
- }
- objects[0]="<< /Type /Catalog /Pages 2 0 R >>"
- objects[1]=fmt.Sprintf("<< /Type /Pages /Kids [%s] /Count %d >>",strings.Join(kids," "),len(pages))
+ for i,stream:=range streams{pageID:=5+i*2;contentID:=pageID+1;kids=append(kids,fmt.Sprintf("%d 0 R",pageID));objects=append(objects,fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>",contentID));objects=append(objects,fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream",len(stream),stream))}
+ objects[0]="<< /Type /Catalog /Pages 2 0 R >>";objects[1]=fmt.Sprintf("<< /Type /Pages /Kids [%s] /Count %d >>",strings.Join(kids," "),len(pages))
  var out bytes.Buffer;out.WriteString("%PDF-1.4\n");offsets:=[]int{0}
  for i,obj:=range objects{offsets=append(offsets,out.Len());fmt.Fprintf(&out,"%d 0 obj\n%s\nendobj\n",i+1,obj)}
- xref:=out.Len();fmt.Fprintf(&out,"xref\n0 %d\n0000000000 65535 f \n",len(offsets))
- for _,off:=range offsets[1:]{fmt.Fprintf(&out,"%010d 00000 n \n",off)}
- fmt.Fprintf(&out,"trailer << /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF",len(offsets),xref)
- return out.Bytes()
+ xref:=out.Len();fmt.Fprintf(&out,"xref\n0 %d\n0000000000 65535 f \n",len(offsets));for _,off:=range offsets[1:]{fmt.Fprintf(&out,"%010d 00000 n \n",off)}
+ fmt.Fprintf(&out,"trailer << /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF",len(offsets),xref);return out.Bytes()
 }
 
 func (a *app) adminInvoicePDF(w http.ResponseWriter,r *http.Request){
