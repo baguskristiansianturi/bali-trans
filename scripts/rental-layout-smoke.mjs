@@ -113,7 +113,7 @@ try {
     });
     assert.equal(layout.bookingInsideMain, false, viewport.label + ': booking CTA is outside the fleet sticky boundary');
     assert.equal(layout.fleetBottomPadding, '50px', viewport.label + ': fleet list keeps 50px after the divider');
-    assert.equal(layout.ctaMarginTop, '0px', viewport.label + ': CTA uses the fleet's 50px lower spacing without doubling it');
+    assert.equal(layout.ctaMarginTop, '0px', viewport.label + ': CTA uses the fleet bottom spacing without doubling it');
     assert.ok(Math.abs(layout.ctaTop - layout.fleetEndBottom - 50) <= 1, viewport.label + ': CTA begins exactly 50px after the fleet divider');
     assert.equal(layout.removedSections, 0, viewport.label + ': operating hours, FAQ, and service-area sections are removed');
     if (viewport.width >= 1025) {
