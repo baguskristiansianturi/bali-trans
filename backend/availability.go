@@ -86,7 +86,7 @@ func fleetCategoryLeadTimeDays(category string)(int,bool){
  case "premium": return 3,true
  case "luxury": return 4,true
  case "minibus", "minivan": return 5,true // minivan is retained as a legacy category slug.
- case "bus", "super-bus": return 7,true
+ case "bus", "super-bus": return 6,true
  default: return 0,false
  }
 }
