@@ -160,7 +160,7 @@ func buildInvoicePDF(lines []string)[]byte{
   c.WriteString("q 0.055 0.16 0.29 rg 0 742 595 100 re f Q\n")
   c.WriteString("BT /F2 19 Tf 42 803 Td (BALI TRANS) Tj ET\n")
   c.WriteString("BT /F1 8 Tf 42 783 Td (TRAVEL AND TOUR SERVICES) Tj ET\n")
-  c.WriteString("BT /F2 18 Tf 42 755 Td (INVOICE) Tj ET\n")
+  heading:="INVOICE";if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"KUITANSI"){heading="KUITANSI PEMBAYARAN"};c.WriteString(fmt.Sprintf("BT /F2 18 Tf 42 755 Td (%s) Tj ET\n",heading))
   c.WriteString("q 0.90 0.94 0.97 rg 0 728 595 1 re f Q\n")
   yy:=704
   for _,item:=range items{
@@ -202,7 +202,7 @@ func (a *app) adminInvoicePDF(w http.ResponseWriter,r *http.Request){
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return}
  if err!=nil{writeError(w,500,"gagal membaca invoice");return}
  if fmt.Sprint(data["status"])=="draft"{writeError(w,409,"draft invoice belum dapat diunduh sebagai dokumen resmi");return}
- currency:=strings.TrimSpace(fmt.Sprint(data["currency"]));lines:=[]string{"BALI TRANS","COMMERCIAL INVOICE","INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+invoiceStatusLabel(data["status"]),"Tanggal terbit: "+pdfText(data["issue_date"]),"Jatuh tempo: "+pdfText(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
+ currency:=strings.TrimSpace(fmt.Sprint(data["currency"]));heading:="COMMERCIAL INVOICE";if paid,_:=strconv.ParseFloat(fmt.Sprint(data["amount_paid"]),64);paid>0{heading="KUITANSI PEMBAYARAN"};lines:=[]string{"BALI TRANS",heading,"INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+invoiceStatusLabel(data["status"]),"Tanggal terbit: "+pdfText(data["issue_date"]),"Jatuh tempo: "+pdfText(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
  if items,ok:=data["lines"].([]map[string]any);ok{for _,line:=range items{lines=append(lines,pdfText(line["description"])+" | "+pdfText(line["quantity"])+" x "+pdfText(line["unit_price"])+" = "+pdfText(line["line_total"]))}}
  lines=append(lines,"","Subtotal: "+invoiceCurrencyAmount(currency,data["subtotal_amount"]),"Diskon: "+invoiceCurrencyAmount(currency,data["discount_amount"]),"Pajak: "+invoiceCurrencyAmount(currency,data["tax_amount"]),"TOTAL: "+invoiceCurrencyAmount(currency,data["total_amount"]),"Dibayar: "+invoiceCurrencyAmount(currency,data["amount_paid"]),"Sisa tagihan: "+invoiceCurrencyAmount(currency,data["balance_due"]),"","Riwayat pembayaran:")
  if payments,ok:=data["payments"].([]map[string]any);ok{for _,p:=range payments{lines=append(lines,pdfText(p["paid_at"])+" | "+pdfText(p["payment_method"])+" | "+invoiceCurrencyAmount(currency,p["amount"])+" | "+pdfText(p["status"]))}}
