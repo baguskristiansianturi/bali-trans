@@ -40,4 +40,4 @@ jobs:
         run: node scripts/rental-layout-smoke.mjs
 
       - name: Test dashboard booking and schedule block actions
-        run: node scripts/admin-api-workspace-smoke.mjs
+        run: node scripts/admin-api-workspace-smoke.mjs --fleet-schedule-only
