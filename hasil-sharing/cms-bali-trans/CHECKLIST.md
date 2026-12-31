@@ -1300,4 +1300,7 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Turunkan blok teks nama mobil dan tahun kendaraan 5px; Seat dan Luggage tetap pada koordinat/layout semula, tidak dinaikkan.
 - [x] Harga tetap pada posisi semula; baris Seat/Luggage tetap sejajar dengan harga.
 - [x] Hanya breakpoint tablet 761–1024px dan desktop ≥1025px. Mobile ≤760px, gambar, ukuran kartu, kalender, dan tombol tidak disentuh.
-- [ ] Browser regression, GitHub Pages deployment, dan pemeriksaan halaman publik masih menunggu.
+- [x] Rental layout browser regression lulus pada desktop 1280px, tablet 768px, dan mobile 320/360/390px; pengukuran menggunakan posisi teks Seat/Luggage aktual.
+- [x] Uji aksi blokir jadwal armada lulus pada 360/390/430px.
+- [!] Full Admin workspace smoke masih gagal pada selector booking `#bookingNextStatus` setelah tes rental dan fleet schedule lulus; isu terpisah yang sudah tercatat.
+- [ ] GitHub Pages deployment run 6477 masih pending; URL publik belum dinyatakan terverifikasi.
