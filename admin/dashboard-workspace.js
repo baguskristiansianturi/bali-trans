@@ -92,7 +92,7 @@ async function refresh(){
   }
   const physicalUnits=fleetRows.reduce((sum,m)=>sum+Number(m.total_units||0),0);
   const availableUnits=fleetRows.reduce((sum,m)=>sum+Number(m.available_owned_now||0),0);
-  $('btFleetMeta').textContent=fleetRows.length?fleetRows.length+' model · '+physicalUnits+' unit fisik · '+availableUnits+' milik sendiri siap sekarang':'Inventaris kendaraan belum terdaftar';
+  $('btFleetMeta').textContent?$('btFleetMeta').textContent=(fleetSnapshotMissing?fleetRows.length+' model · snapshot inventaris belum tersinkron':fleetRows.length?fleetRows.length+' model · '+physicalUnits+' unit fisik · '+availableUnits+' milik sendiri siap sekarang':'Inventaris kendaraan belum terdaftar'):null;
   $('btFleetRows').innerHTML=fleetRows.length?fleetRows.map(m=>{
    const status=m.model_status==='active'?'Aktif':m.model_status==='draft'?'Draft':'Arsip';
    const capacity=m.passenger_capacity?m.passenger_capacity+' penumpang':'Kapasitas belum diatur';
