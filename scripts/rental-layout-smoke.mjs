@@ -43,7 +43,7 @@ try {
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
     if (viewport.width >= 761) await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
-    await page.waitForFunction(() => { const el=document.querySelector('#vehicleList .bt-vehicle-card .bt-availability-loading'); return el && el.textContent.trim() !== 'Memeriksa kalender armada…'; }, { timeout: 15000 });
+    await page.waitForFunction(() => { const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard')); const status=card?.querySelector('.bt-availability-loading'); return status && status.textContent.trim() === 'Menunggu konfirmasi mitra'; }, null, { timeout: 15000 });
     const pendingPartnerLabel = await page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-loading').textContent();
     assert.equal(pendingPartnerLabel?.trim(), 'Menunggu konfirmasi mitra', viewport.label + ': luxury partner supply is shown as awaiting confirmation, never as available');
     if (viewport.width >= 761) assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks come from the live backend calendar');
