@@ -111,12 +111,24 @@ func (a *app) recordManualPayment(w http.ResponseWriter,r *http.Request){
  var paymentID string
  err=tx.QueryRow(r.Context(),`INSERT INTO payments(payment_attempt_id,booking_id,invoice_id,provider,payment_method,amount,provider_fee,currency,status,paid_at,raw_reference,idempotency_key) SELECT NULL,i.booking_id,i.id,'manual',$1,$2::numeric,0,$3,'succeeded',$4,$5::jsonb,$6 FROM invoices i WHERE i.id=$7 RETURNING id::text`,in.Method,amount,in.Currency,paidAt,reference,key,r.PathValue("id")).Scan(&paymentID)
  if err!=nil{writeError(w,409,"pembayaran gagal disimpan atau idempotency key bentrok");return}
- var newPaid,newStatus string
- err=tx.QueryRow(r.Context(),`UPDATE invoices SET amount_paid=amount_paid+$1::numeric,status=CASE WHEN amount_paid+$1::numeric=total_amount THEN 'paid' ELSE 'partially_paid' END,updated_at=NOW() WHERE id=$2 RETURNING amount_paid::text,status`,amount,r.PathValue("id")).Scan(&newPaid,&newStatus)
+ var newPaid,newStatus,balanceAfter string
+ err=tx.QueryRow(r.Context(),`UPDATE invoices SET amount_paid=amount_paid+$1::numeric,status=CASE WHEN amount_paid+$1::numeric=total_amount THEN 'paid' ELSE 'partially_paid' END,updated_at=NOW() WHERE id=$2 RETURNING amount_paid::text,status,GREATEST(total_amount-amount_paid,0)::numeric(14,2)::text`,amount,r.PathValue("id")).Scan(&newPaid,&newStatus,&balanceAfter)
  if err!=nil{writeError(w,500,"gagal memperbarui saldo invoice");return}
+ location,locErr:=time.LoadLocation("Asia/Makassar");if locErr!=nil{location=time.FixedZone("WITA",8*60*60)}
+ periodKey:=paidAt.In(location).Format("200601")
+ var receiptPrefix string
+ if err=tx.QueryRow(r.Context(),"SELECT prefix FROM document_number_policies WHERE document_type='receipt' FOR UPDATE").Scan(&receiptPrefix);err!=nil{writeError(w,500,"kebijakan nomor kuitansi belum tersedia");return}
+ var receiptSequence int64
+ if err=tx.QueryRow(r.Context(),`INSERT INTO document_sequences(document_type,period_key,next_number) VALUES('receipt',$1,2) ON CONFLICT(document_type,period_key) DO UPDATE SET next_number=document_sequences.next_number+1,updated_at=NOW() RETURNING next_number-1`,periodKey).Scan(&receiptSequence);err!=nil{writeError(w,500,"gagal mengambil nomor kuitansi");return}
+ receiptNumber:=fmt.Sprintf("%s-%s-%04d",receiptPrefix,periodKey,receiptSequence)
+ var receiptID string
+ err=tx.QueryRow(r.Context(),`INSERT INTO payment_receipts(payment_id,invoice_id,invoice_number,booking_id,customer_id,receipt_number,currency,amount,payment_method,paid_at,balance_after,bill_to_snapshot,reference_snapshot)
+ SELECT p.id,i.id,i.invoice_number,i.booking_id,i.customer_id,$1,i.currency,p.amount,p.payment_method,p.paid_at,$2::numeric,i.bill_to_snapshot,p.raw_reference
+ FROM payments p JOIN invoices i ON i.id=p.invoice_id WHERE p.id=$3 RETURNING id::text`,receiptNumber,balanceAfter,paymentID).Scan(&receiptID)
+ if err!=nil{writeError(w,500,"pembayaran tercatat tetapi kuitansi gagal dibuat; transaksi dibatalkan");return}
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"record_manual_payment","payment",paymentID);err!=nil{writeError(w,500,"gagal mencatat audit pembayaran");return}
- if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan pembayaran");return}
- writeJSON(w,201,map[string]any{"payment_id":paymentID,"invoice_id":r.PathValue("id"),"amount":amount,"amount_paid":newPaid,"invoice_status":newStatus,"idempotent_replay":false})
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyimpan pembayaran dan kuitansi");return}
+ writeJSON(w,201,map[string]any{"payment_id":paymentID,"receipt_id":receiptID,"receipt_number":receiptNumber,"invoice_id":r.PathValue("id"),"amount":amount,"amount_paid":newPaid,"balance_after":balanceAfter,"invoice_status":newStatus,"idempotent_replay":false})
 }
 
 
@@ -130,12 +142,47 @@ func (a *app) memberInvoicePDF(w http.ResponseWriter,r *http.Request){
  if err:=a.db.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM invoices WHERE id=$1 AND customer_id=$2 AND status<>'draft')",id,customerID).Scan(&owns);err!=nil{writeError(w,500,"gagal memeriksa invoice");return}
  if !owns{writeError(w,404,"invoice tidak ditemukan");return}
  data,err:=invoiceDetail(r.Context(),a.db,id);if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca invoice");return}
- currency:=strings.TrimSpace(fmt.Sprint(data["currency"]));heading:="INVOICE";if paid,_:=strconv.ParseFloat(fmt.Sprint(data["amount_paid"]),64);paid>0{heading="KUITANSI PEMBAYARAN"};lines:=[]string{"BALI TRANS",heading,"INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+invoiceStatusLabel(data["status"]),"Tanggal terbit: "+pdfText(data["issue_date"]),"Jatuh tempo: "+pdfText(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
+ currency:=strings.TrimSpace(fmt.Sprint(data["currency"]));lines:=[]string{"BALI TRANS","INVOICE","INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+invoiceStatusLabel(data["status"]),"Tanggal terbit: "+pdfText(data["issue_date"]),"Jatuh tempo: "+pdfText(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
  if items,ok:=data["lines"].([]map[string]any);ok{for _,line:=range items{lines=append(lines,pdfText(line["description"])+" | "+pdfText(line["quantity"])+" x "+pdfText(line["unit_price"])+" = "+pdfText(line["line_total"]))}}
  lines=append(lines,"","Subtotal: "+invoiceCurrencyAmount(currency,data["subtotal_amount"]),"Diskon: "+invoiceCurrencyAmount(currency,data["discount_amount"]),"Pajak: "+invoiceCurrencyAmount(currency,data["tax_amount"]),"TOTAL: "+invoiceCurrencyAmount(currency,data["total_amount"]),"Dibayar: "+invoiceCurrencyAmount(currency,data["amount_paid"]),"Sisa tagihan: "+invoiceCurrencyAmount(currency,data["balance_due"]),"","Dokumen ini dibuat dari catatan invoice Bali Trans.")
  pdf:=buildInvoicePDF(lines)
  w.Header().Set("Content-Type","application/pdf");w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",fmt.Sprint(data["invoice_number"])+".pdf"));w.Header().Set("Content-Length",strconv.Itoa(len(pdf)));w.WriteHeader(http.StatusOK);_,_=w.Write(pdf)
 }
+
+// adminInvoiceReceipts and memberInvoiceReceipts expose immutable receipts separately from invoice PDFs.
+func (a *app) adminInvoiceReceipts(w http.ResponseWriter,r *http.Request){
+ invoiceID:=r.PathValue("id")
+ rows,err:=a.db.Query(r.Context(),`SELECT id::text,receipt_number,amount::text,currency::text,payment_method,paid_at::text,balance_after::text FROM payment_receipts WHERE invoice_id=$1 ORDER BY created_at,id`,invoiceID)
+ if err!=nil{writeError(w,500,"gagal membaca daftar kuitansi");return};defer rows.Close()
+ items:=[]map[string]any{}
+ for rows.Next(){var id,number,amount,currency,method,paidAt,balance string;if err:=rows.Scan(&id,&number,&amount,&currency,&method,&paidAt,&balance);err!=nil{writeError(w,500,"gagal membaca daftar kuitansi");return};items=append(items,map[string]any{"id":id,"receipt_number":number,"amount":amount,"currency":strings.TrimSpace(currency),"payment_method":method,"paid_at":paidAt,"balance_after":balance})}
+ if rows.Err()!=nil{writeError(w,500,"gagal membaca daftar kuitansi");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
+}
+func (a *app) memberInvoiceReceipts(w http.ResponseWriter,r *http.Request){
+ customerID,err:=a.memberCustomerID(r);if err!=nil{writeError(w,401,"akun member tidak ditemukan");return}
+ var owns bool;if err=a.db.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM invoices WHERE id=$1 AND customer_id=$2 AND status<>'draft')",r.PathValue("id"),customerID).Scan(&owns);err!=nil{writeError(w,500,"gagal memeriksa invoice");return};if !owns{writeError(w,404,"invoice tidak ditemukan");return}
+ rows,err:=a.db.Query(r.Context(),`SELECT id::text,receipt_number,amount::text,currency::text,payment_method,paid_at::text,balance_after::text FROM payment_receipts WHERE invoice_id=$1 AND customer_id=$2 ORDER BY created_at,id`,r.PathValue("id"),customerID)
+ if err!=nil{writeError(w,500,"gagal membaca daftar kuitansi");return};defer rows.Close()
+ items:=[]map[string]any{}
+ for rows.Next(){var id,number,amount,currency,method,paidAt,balance string;if err:=rows.Scan(&id,&number,&amount,&currency,&method,&paidAt,&balance);err!=nil{writeError(w,500,"gagal membaca daftar kuitansi");return};items=append(items,map[string]any{"id":id,"receipt_number":number,"amount":amount,"currency":strings.TrimSpace(currency),"payment_method":method,"paid_at":paidAt,"balance_after":balance})}
+ if rows.Err()!=nil{writeError(w,500,"gagal membaca daftar kuitansi");return};writeJSON(w,200,map[string]any{"items":items,"total":len(items)})
+}
+func (a *app) receiptPDF(w http.ResponseWriter,r *http.Request,member bool){
+ id:=r.PathValue("id")
+ var receiptID,number,invoiceNumber,bookingID,currency,amount,method,paidAt,balance string
+ var billTo,reference []byte
+ query:=`SELECT id::text,receipt_number,invoice_number,booking_id::text,currency::text,amount::text,payment_method,paid_at::text,balance_after::text,bill_to_snapshot,reference_snapshot FROM payment_receipts WHERE id=$1`
+ args:=[]any{id}
+ if member{customerID,err:=a.memberCustomerID(r);if err!=nil{writeError(w,401,"akun member tidak ditemukan");return};query+=` AND customer_id=$2`;args=append(args,customerID)}
+ err:=a.db.QueryRow(r.Context(),query,args...).Scan(&receiptID,&number,&invoiceNumber,&bookingID,&currency,&amount,&method,&paidAt,&balance,&billTo,&reference)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"kuitansi tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal membaca kuitansi");return}
+ lines:=[]string{"BALI TRANS","KUITANSI PEMBAYARAN","NOMOR KUITANSI: "+number,"TERKAIT INVOICE: "+invoiceNumber,"KODE BOOKING: "+bookingID,"Tanggal pembayaran: "+paidAt,"Metode pembayaran: "+method,"","Diterima dari: "+pdfText(json.RawMessage(billTo)),"","JUMLAH DITERIMA: "+invoiceCurrencyAmount(strings.TrimSpace(currency),amount),"Sisa tagihan setelah pembayaran: "+invoiceCurrencyAmount(strings.TrimSpace(currency),balance),"","Referensi pembayaran: "+pdfText(json.RawMessage(reference)),"","Kuitansi ini merupakan bukti satu transaksi pembayaran yang tercatat pada sistem Bali Trans."}
+ pdf:=buildInvoicePDF(lines)
+ w.Header().Set("Content-Type","application/pdf");w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",number+".pdf"));w.Header().Set("Content-Length",strconv.Itoa(len(pdf)));w.WriteHeader(http.StatusOK);_,_=w.Write(pdf)
+}
+func (a *app) adminReceiptPDF(w http.ResponseWriter,r *http.Request){a.receiptPDF(w,r,false)}
+func (a *app) memberReceiptPDF(w http.ResponseWriter,r *http.Request){a.receiptPDF(w,r,true)}
+
 func pdfText(v any)string{if v==nil{return "-"};if p,ok:=v.(*string);ok{if p==nil{return "-"};return strings.TrimSpace(*p)};if raw,ok:=v.(json.RawMessage);ok{var bill map[string]any;if json.Unmarshal(raw,&bill)==nil{parts:=[]string{};for _,key:=range []string{"name","full_name","email","phone","address"}{if value:=strings.TrimSpace(fmt.Sprint(bill[key]));value!=""&&value!="<nil>"{parts=append(parts,value)}};if len(parts)>0{return strings.Join(parts," | ")}};return "-"};return strings.TrimSpace(fmt.Sprint(v))}
 func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
 func buildInvoicePDF(lines []string)[]byte{
@@ -202,7 +249,7 @@ func (a *app) adminInvoicePDF(w http.ResponseWriter,r *http.Request){
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"invoice tidak ditemukan");return}
  if err!=nil{writeError(w,500,"gagal membaca invoice");return}
  if fmt.Sprint(data["status"])=="draft"{writeError(w,409,"draft invoice belum dapat diunduh sebagai dokumen resmi");return}
- currency:=strings.TrimSpace(fmt.Sprint(data["currency"]));heading:="COMMERCIAL INVOICE";if paid,_:=strconv.ParseFloat(fmt.Sprint(data["amount_paid"]),64);paid>0{heading="KUITANSI PEMBAYARAN"};lines:=[]string{"BALI TRANS",heading,"INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+invoiceStatusLabel(data["status"]),"Tanggal terbit: "+pdfText(data["issue_date"]),"Jatuh tempo: "+pdfText(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
+ currency:=strings.TrimSpace(fmt.Sprint(data["currency"]));lines:=[]string{"BALI TRANS","COMMERCIAL INVOICE","INVOICE: "+fmt.Sprint(data["invoice_number"]),"Status: "+invoiceStatusLabel(data["status"]),"Tanggal terbit: "+pdfText(data["issue_date"]),"Jatuh tempo: "+pdfText(data["due_date"]),"","Ditagihkan kepada: "+pdfText(data["bill_to"])}
  if items,ok:=data["lines"].([]map[string]any);ok{for _,line:=range items{lines=append(lines,pdfText(line["description"])+" | "+pdfText(line["quantity"])+" x "+pdfText(line["unit_price"])+" = "+pdfText(line["line_total"]))}}
  lines=append(lines,"","Subtotal: "+invoiceCurrencyAmount(currency,data["subtotal_amount"]),"Diskon: "+invoiceCurrencyAmount(currency,data["discount_amount"]),"Pajak: "+invoiceCurrencyAmount(currency,data["tax_amount"]),"TOTAL: "+invoiceCurrencyAmount(currency,data["total_amount"]),"Dibayar: "+invoiceCurrencyAmount(currency,data["amount_paid"]),"Sisa tagihan: "+invoiceCurrencyAmount(currency,data["balance_due"]),"","Riwayat pembayaran:")
  if payments,ok:=data["payments"].([]map[string]any);ok{for _,p:=range payments{lines=append(lines,pdfText(p["paid_at"])+" | "+pdfText(p["payment_method"])+" | "+invoiceCurrencyAmount(currency,p["amount"])+" | "+pdfText(p["status"]))}}
