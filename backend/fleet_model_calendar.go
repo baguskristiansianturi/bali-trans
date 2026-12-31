@@ -70,7 +70,7 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
  items:=make([]item,0)
  for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};items=append(items,v)}
  if err:=rows.Err();err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return};rows.Close()
- writeJSON(w,http.StatusOK,map[string]any{"items":items,"total":len(items),"start_date":start.Format("2006-01-02"),"end_date":end.Format("2006-01-02"),"inventory_source":"physical_units_and_shared_calendar"})
+ writeJSON(w,http.StatusOK,map[string]any{"items":items,"total":len(items),"start_date":start.Format("2006-01-02"),"end_date":end.Format("2006-01-02"),"inventory_source":"physical_units_and_shared_calendar","checked_at":time.Now().UTC()})
 }
 func (a *app) adminFleetModelAvailability(w http.ResponseWriter,r *http.Request) {
 	modelID:=r.PathValue("id")
