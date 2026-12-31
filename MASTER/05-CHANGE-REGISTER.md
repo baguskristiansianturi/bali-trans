@@ -435,3 +435,5 @@ Untuk setiap pembaruan Master, catat:
 - Breadcrumb, label, judul, deskripsi, foto relevan, dan kredit foto dipertahankan. Tidak mengubah homepage atau komponen global.
 - Smoke test memeriksa posisi/ukuran shell, rasio konten, padding, breakpoint, CTA, foto, dan overflow pada empat viewport.
 - Validasi browser dan deployment menunggu hasil workflow commit terbaru; pemeriksaan visual live belum diklaim.
+
+- Langkah browser smoke Bedugul dipindahkan sebelum regression shared-shell di workflow validasi, agar hasil tes halaman yang sedang dikerjakan tetap dapat diperoleh meskipun pemeriksaan navbar global pada `about-us.html` gagal.
