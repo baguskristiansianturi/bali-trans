@@ -698,3 +698,15 @@ Direct-to-main delivery only; no PR was opened.
 - Bedugul memakai `global-shell.css` dan `global-shell.js` yang sama dengan homepage serta body state `bt-home-view` agar header sticky/transparan mendapat aturan visual yang sama. Regression membuktikan secondary-nav, menu mobile, dan scroll-search handoff berfungsi pada homepage dan Bedugul.
 - Breadcrumb, label, judul, deskripsi, dua CTA beserta href, background Bedugul, dan kredit foto dipertahankan.
 - Deployment kode: berhasil pada run `52928555728`. Browser smoke hero/navbar: lulus untuk empat viewport. Validasi penuh masih gagal pada regression search bar `about-us.html` (40% lebar secondary navbar), bukan pada Bedugul. Pemeriksaan visual melalui browser publik tidak tersedia pada sesi ini; hasil yang diklaim adalah browser smoke Playwright lokal CI dan status deployment.
+
+
+## 31 Desember 2026 — fondasi Master Shell dan koreksi alignment hero
+
+- [x] Menetapkan satu kontrak Master Shell di `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md` untuk navbar, hero, footer, dan lebar container, dengan homepage Bali Trans sebagai acuan.
+- [x] Memusatkan aturan lebar container di `assets/css/global-shell.css`: maksimum 1180px, gutter desktop 26px, gutter mobile 12px; digunakan bersama oleh navbar, hero content, mega menu, dan footer.
+- [x] Menghapus aturan child hero yang memaksa `.bt-hero-copy` menjadi full-width dan menghilangkan centering `.bt-wrap`. Ini adalah penyebab isi hero bergeser ke tepi kiri viewport.
+- [x] Mengubah bidang hero menjadi `width:100%` tanpa negative margin `100vw`; isi tetap berada pada container master terpusat.
+- [x] Memperluas `scripts/bedugul-hero-smoke.mjs` agar menguji garis kiri/kanan hero content terhadap navbar dan footer pada homepage dan Bedugul, bukan hanya menyamakan tinggi hero.
+- [x] Memperbarui dokumen Master navbar, hero, footer, System Map, Design Lock, dan indeks komponen agar menunjuk satu kontrak implementasi.
+- [ ] Menunggu browser regression terbaru untuk memastikan alignment pada 320/390/768/1280px, lalu memeriksa deployment Pages dari commit terakhir.
+- [ ] Audit dan migrasikan halaman lain yang memiliki hero lokal/legacy ke selector Master Shell; daftar pengecualian harus dicatat, bukan ditambal per halaman.
