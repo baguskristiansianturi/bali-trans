@@ -82,14 +82,14 @@ async function loadAvailabilityPreview(force=false){
   const response=await fetch(API_ORIGIN+'/fleet/availability?'+q.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
   if(!response.ok)throw new Error('Availability API '+response.status);
   const data=await response.json();
-  if(data.start_date!==date.iso||data.end_date!==date.iso||data.inventory_source!=='physical_units_and_shared_calendar'||!Array.isArray(data.items))throw new Error('Kontrak data kalender armada tidak sesuai');
+  if(data.start_date!==date.iso||data.end_date!==date.iso||data.inventory_source!=='physical_units_and_shared_calendar'||!Array.isArray(data.items)||!data.checked_at||!Number.isFinite(Date.parse(data.checked_at)))throw new Error('Kontrak data kalender armada tidak sesuai');
   const map=new Map(data.items.map(item=>[String(item.vehicle_code||'').trim().toLowerCase(),item.available===true?true:item.available===false?false:null]).filter(entry=>entry[0]));
-  return {map,checkedAt:new Date().toISOString()};
+  return {map,checkedAt:data.checked_at};
  }));
  availabilityPreview.promise=request.then(results=>{
   availabilityPreview.days=results.map((result,index)=>result.status==='fulfilled'?{date:dates[index].iso,label:dates[index].label,map:result.value.map,checkedAt:result.value.checkedAt}:{date:dates[index].iso,label:dates[index].label,map:null,checkedAt:null});
   availabilityPreview.lastRefresh=Date.now();
-  availabilityPreview.checkedAt=new Date().toISOString();
+  availabilityPreview.checkedAt=results.filter(result=>result.status==='fulfilled').map(result=>result.value.checkedAt).sort().at(-1)||null;
   const successes=results.filter(result=>result.status==='fulfilled').length;
   availabilityPreview.state=successes===0?'error':'ready';
   fleet.forEach(vehicle=>{const code=vehicle.id.toLowerCase();vehicle.dailyAvailability=availabilityPreview.days.map(day=>({date:day.date,label:day.label,available:day.map&&day.map.has(code)?day.map.get(code):null}));});
