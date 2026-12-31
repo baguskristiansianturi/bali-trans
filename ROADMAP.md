@@ -316,3 +316,9 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Pemeriksaan kalender armada desktop dan pengujian aksi blokir jadwal dashboard lulus.
 - [!] Full Admin workspace smoke masih gagal pada selector booking `#bookingNextStatus` setelah tes rental dan fleet schedule lulus; ini kegagalan alur booking Admin yang sudah tercatat sebelumnya, bukan perubahan kartu rental.
 - [ ] GitHub Pages deployment run 6477 masih pending; URL publik belum dinyatakan terverifikasi.
+
+
+## 1 Januari 2027 — Penyelarasan Seat/Luggage dengan harga (desktop)
+- [x] Baris Seat/Luggage diturunkan ke garis visual harga pada kartu desktop; padding bawah spesifikasi disetel agar teks spesifikasi sejajar dengan nominal harga, bukan dengan label harga di atasnya.
+- [x] Posisi judul/tahun tetap mengikuti penurunan 5px yang sudah diminta. Aturan tablet dan mobile tidak disentuh oleh koreksi desktop ini.
+- [ ] Menunggu regression browser dan GitHub Pages deployment untuk commit `91b4a052d8846c380de7ffc6d6d18c800d47e2ed`; belum dinyatakan live sebelum run sukses.
