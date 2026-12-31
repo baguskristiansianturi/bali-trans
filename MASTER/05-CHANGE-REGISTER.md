@@ -373,3 +373,13 @@ Untuk setiap pembaruan Master, catat:
 - Gambar dan tautan diarahkan ke kendaraan/halaman sewa mobil yang sesuai; halaman Semua Promo memakai informasi harga yang sama.
 - Regression browser ditambah untuk memastikan nama, kedua harga, satuan, alt gambar, dan tujuan tautan pada empat viewport.
 - Status: kode dan dokumentasi diperbarui; validasi browser penuh serta deployment terbaru menunggu workflow.
+
+## 2026-12-31 — Hero dan konten pembuka Private Tour Bali
+
+- Berkas terdampak: private-tour-bali.html, assets/css/pages/bali-private-day-tour.css, scripts/private-tour-hero-smoke.mjs, dan .github/workflows/validate-prototype.yml.
+- Hero lama memiliki tinggi, lebar copy, overlay, tipografi, dan treatment mobile yang berbeda dari homepage.
+- Hero baru mengikuti geometri homepage: background full-width, image element, overlay, container shell, konten kiri 70% desktop/100% mobile, dan tipografi Manrope.
+- Search bar tidak dipakai pada halaman Private Tour; CTA dan tiga penanda layanan menggantikan fungsi pengarah konten.
+- Pembuka konten ditulis ulang agar menjelaskan tiga jalur layanan yang tersedia tanpa menjanjikan layanan antar-jemput bandara universal.
+- Regression browser baru menguji viewport 320/390/768/1280px, rasio konten, ketiadaan search, CTA, tiga penanda layanan, intro, dan overflow.
+- Status: kode dan dokumentasi diperbarui; validasi dan deployment menunggu workflow.
