@@ -53,7 +53,7 @@ const cardMarkup=v=>{
   if(item.available===false)return 'Tidak tersedia';
   return 'Ketersediaan belum dapat dipastikan';
  };
- const desktopAvailabilityVisible=window.matchMedia('(min-width:761px)').matches;
+ const desktopAvailabilityVisible=window.matchMedia('(min-width:1025px)').matches;
  const dateMarkup=!desktopAvailabilityVisible?'':availabilityPreview.state==='idle'||availabilityPreview.state==='loading'
   ?'<span class="bt-availability-loading">Memeriksa kalender armada…</span>'
   :availabilityPreview.state==='error'
@@ -89,7 +89,7 @@ async function syncCanonicalRates(){
  }catch(error){console.warn('Bali Trans canonical vehicle prices could not be refreshed.',error)}
 }
 async function loadAvailabilityPreview(force=false){
- if(!window.matchMedia('(min-width:761px)').matches){availabilityPreview.state='idle';availabilityPreview.days=[];return;}
+ if(!window.matchMedia('(min-width:1025px)').matches){availabilityPreview.state='idle';availabilityPreview.days=[];return;}
  if(availabilityPreview.promise)return availabilityPreview.promise;
  if(availabilityPreview.state==='ready'&&!force&&Date.now()-availabilityPreview.lastRefresh<20000)return;
  availabilityPreview.state='loading';render();
@@ -153,5 +153,5 @@ $('rentalSearchForm').addEventListener('submit',async e=>{
  finally{if(activeSearchPromise===request)activeSearchPromise=null;}
  activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
 });
-render();syncCanonicalRates();loadAvailabilityPreview();window.addEventListener('resize',()=>{render();if(window.innerWidth>=761&&availabilityPreview.state==='idle')loadAvailabilityPreview();},{passive:true});window.addEventListener('focus',()=>{loadAvailabilityPreview(true);refreshActiveSearch();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadAvailabilityPreview(true);refreshActiveSearch();}});window.setInterval(()=>{if(!document.hidden){loadAvailabilityPreview(true);refreshActiveSearch();}},20000);
+render();syncCanonicalRates();loadAvailabilityPreview();window.addEventListener('resize',()=>{render();if(window.innerWidth>=1025&&availabilityPreview.state==='idle')loadAvailabilityPreview();},{passive:true});window.addEventListener('focus',()=>{loadAvailabilityPreview(true);refreshActiveSearch();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadAvailabilityPreview(true);refreshActiveSearch();}});window.setInterval(()=>{if(!document.hidden){loadAvailabilityPreview(true);refreshActiveSearch();}},20000);
 })();
