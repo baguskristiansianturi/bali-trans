@@ -27,3 +27,9 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Voucher penukaran hanya aktif sesuai kebijakan konfirmasi/pembayaran dan kesiapan partner. Booking dengan metode Bayar Nanti tidak otomatis berarti tiket partner sudah dibayar atau dapat ditebus.
 - Pengiriman email/WhatsApp tetap handoff manual sampai provider dan kredensial resmi dikonfigurasi; penerbitan dokumen tidak boleh diklaim sebagai pengiriman otomatis.
 
+## 2026-12-31 — Payment receipt implementation (in progress)
+- Added migration `028_payment_receipts.sql`: immutable receipt records keyed one-to-one to successful payment rows, with unique `RCT-YYYYMM-####` numbering, customer/invoice/booking linkage, payment amount/method/time, balance-after, and immutable snapshots.
+- `recordManualPayment` now creates the payment and its separate receipt in the same database transaction. An idempotent payment replay does not create a duplicate receipt.
+- Added separate Admin and Member receipt-list and receipt-PDF endpoints. Member endpoints enforce customer ownership. Invoice PDFs are no longer relabeled as receipts.
+- Member Area and Admin booking detail now expose a separate download action for each receipt; invoice download remains an invoice.
+- This implementation is committed to `main`; validation and production deployment are still pending. Existing historical payments are not backfilled into receipt documents. Automatic invoice creation on booking confirmation, itinerary documents, e-vouchers, and the full redesigned invoice layout remain outstanding and must not be represented as completed.
