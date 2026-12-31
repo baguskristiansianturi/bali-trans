@@ -43,6 +43,7 @@ try {
         }),
         introTop: parseFloat(getComputedStyle(document.querySelector('.pt-intro')).paddingTop),
         finalTop: parseFloat(getComputedStyle(document.querySelector('.pt-final')).paddingTop),
+        helpPanelTop: parseFloat(getComputedStyle(document.querySelector('.pt-process-cta')).marginTop),
         headingAlignments: [...document.querySelectorAll('.pt-heading, .pt-copy h2, .pt-final-panel h2')].map(node => getComputedStyle(node).textAlign)
       };
     });
@@ -53,7 +54,7 @@ try {
     if (width > 760 && Math.abs(audit.contentRatio - .70) > .025) throw new Error('Desktop hero content must use 70% of the homepage shell: ' + JSON.stringify(audit));
     if (width <= 760 && Math.abs(audit.contentRatio - 1) > .025) throw new Error('Mobile hero content must use 100% of the homepage shell: ' + JSON.stringify(audit));
     if (!audit.introText.includes('sewa mobil dengan supir') || !audit.introText.includes('Full Day Tour') || !audit.introText.includes('paket wisata')) throw new Error('Intro must explain the three Private Tour service choices');
-    if (audit.sectionSpacing.some(item => item.top !== 30 || item.bottom !== 30) || audit.introTop !== 60 || audit.finalTop !== 30) throw new Error('Private Tour sections must maintain 60px content-to-content spacing, including the first and final sections: ' + JSON.stringify(audit));
+    if (audit.sectionSpacing.some(item => item.top !== 30 || item.bottom !== 30) || audit.introTop !== 60 || audit.finalTop !== 30 || audit.helpPanelTop !== 60) throw new Error('Private Tour sections must maintain 60px content-to-content spacing, including the first and final sections: ' + JSON.stringify(audit));
     if (audit.headingAlignments.some(alignment => alignment !== 'left')) throw new Error('All Private Tour section headings must be left-aligned: ' + JSON.stringify(audit.headingAlignments));
     console.log('PASS private-tour hero ' + width + 'px — content ratio ' + audit.contentRatio.toFixed(3) + ', no search form, three service markers, 60px section rhythm, left-aligned headings');
   }
