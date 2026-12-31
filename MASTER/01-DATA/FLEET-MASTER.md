@@ -1,3 +1,15 @@
+## 0. Aturan inventaris operasional — 31 Desember 2026
+
+- Pada tahap operasional awal, satu model kendaraan yang benar-benar diaktifkan memiliki maksimal **satu unit fisik non-pensiun**. Database menegakkan batas ini; unit berstatus pensiun dapat diganti.
+- Model katalog bukan unit fisik. Jangan membuat unit otomatis dari daftar harga/model. Owner/Admin hanya mendaftarkan kendaraan yang benar-benar tersedia.
+- Ketersediaan publik dihitung dari unit fisik aktif, alokasi booking, dan blokir kalender unit. Model tanpa unit fisik aktif tidak tersedia.
+- Jadwal booking dan blokir operasional menggunakan kalender unit yang sama.
+- Blokir dengan alasan pesanan luar website, kendala pengemudi/kesiapan, perawatan, pemakaian internal, atau alasan lain hanya membuat availability hold. Blokir tidak membuat booking, invoice, receipt, payment, atau catatan Finance.
+- Lead time booking online pertama per unit: Reguler/Premium/Luxury/Minivan H-2; Bus/Super Bus H-5. Setelah ada jadwal sebelumnya yang berakhir, tanggal mulai berikutnya baru dapat dijual pada hari kalender berikutnya. Jadwal yang dimasukkan Admin tidak dikenai cutoff awal dan menjadi riwayat operasional unit.
+- Aturan ini berlaku pada kalender Bali/WITA. Periode tetap menggunakan rentang waktu [mulai, selesai) dan benturan dicegah di database.
+
+
+
 # Master Armada — Bali Trans
 
 | Keterangan | Catatan |
