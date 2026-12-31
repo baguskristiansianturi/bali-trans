@@ -43,7 +43,7 @@
     }
   }
   function updateDescription(pkg) {
-    text(document.querySelector('#bedugul-title'), pkg.name);
+    text(document.querySelector('#tour-title'), pkg.name);
     text(document.querySelector('.tour-breadcrumb [aria-current="page"]'),pkg.name);
     text(document.querySelector('.bt-hero-content > p'), pkg.summary);
     const description = document.querySelector('.tour-description-copy');
@@ -83,7 +83,7 @@
       setText('.tour-details-grid .tour-info-panel:first-child h2',content.trip_info_title||'Informasi perjalanan');
       setText('.tour-related-section .tour-section-heading h2',content.related_title||'Pilihan perjalanan lainnya');
 
-      setText('#bedugul-rencana h2',content.pricing_title||('Harga Paket '+(product.name||'Tour')));
+      setText('#tour-pricing h2',content.pricing_title||('Harga Paket '+(product.name||'Tour')));
       setText('.tour-faq-section h2',content.faq_title||('Pertanyaan seputar '+(product.name||'tour')));
     }
 
@@ -95,9 +95,9 @@
     setText('.tour-itinerary-section .tour-eyebrow',content.itinerary_eyebrow);
     setText('.tour-itinerary-section .tour-section-heading h2',content.itinerary_title);
     setText('.tour-itinerary-section .tour-section-heading p',content.itinerary_description);
-    setText('#bedugul-rencana .tour-eyebrow',content.pricing_eyebrow);
-    setText('#bedugul-rencana h2',content.pricing_title);
-    setText('#bedugul-rencana .tour-section-intro p',content.pricing_description);
+    setText('#tour-pricing .tour-eyebrow',content.pricing_eyebrow);
+    setText('#tour-pricing h2',content.pricing_title);
+    setText('#tour-pricing .tour-section-intro p',content.pricing_description);
     setText('.tour-details-grid .tour-info-panel:first-child .tour-eyebrow',content.trip_info_eyebrow);
     setText('.tour-details-grid .tour-info-panel:first-child h2',content.trip_info_title);
     setText('.tour-details-grid .tour-info-panel:last-child .tour-eyebrow',content.service_eyebrow);
