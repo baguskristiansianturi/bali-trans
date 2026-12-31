@@ -61,3 +61,11 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Perbaikan lanjutan menghapus `inset:auto!important` yang sebelumnya mereset `top:0` dan membatalkan sticky header desktop. Browser regression membuktikan header tetap di top 0 setelah scroll 5.227px.
 - Hero full-bleed mengikuti master homepage pada 390/768/1280px; desktop 436px. OUR TRANSPORT SERVICES: empat kartu satu baris desktop, dua kolom tablet/mobile.
 - Rental-specific regression lulus pada semua tiga viewport. Full source validation tetap gagal pada pemeriksaan shared-shell `about-us.html` (open-search width sekitar 40%), tidak terkait rental.
+
+
+## Halaman Sewa Mobil — sticky desktop dibatasi daftar armada (31 Desember 2026)
+- Section Jam Operasional, FAQ, dan INFORMASI AREA LAYANAN dihapus dari konten utama.
+- Informasi Zona Reguler, Di Luar Zona Reguler, dan ketentuan sebelum pemesanan ditempatkan pada panel kanan desktop di bawah fasilitas/harga termasuk.
+- Wrapper dua kolom hanya mencakup daftar armada dan panel kanan. CTA pemesanan berada setelah wrapper; dengan demikian sticky berhenti pada akhir daftar mobil.
+- Tablet/mobile mempertahankan susunan sebelumnya dan tidak menampilkan blok tambahan khusus desktop.
+- Regression scripts/rental-layout-smoke.mjs memeriksa kondisi tersebut pada 390/768/1280px; hasil workflow/deploy dicatat setelah selesai.
