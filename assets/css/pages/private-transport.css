@@ -424,11 +424,7 @@
 .bt-rental-page .bt-rental-faq details p{font-size:12px}
 .bt-rental-page .bt-other-services .bt-service-card>a{font-size:11px}
 
-/* Restrained hover feedback for both vehicle and other-service cards. */
-.bt-rental-page .bt-vehicle-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.bt-rental-page .bt-vehicle-card:hover{transform:translateY(-3px);border-color:#b8d5e5;box-shadow:0 10px 25px rgba(16,47,80,.10)}
-.bt-rental-page .bt-vehicle-photo img{transition:transform .35s ease}
-.bt-rental-page .bt-vehicle-card:hover .bt-vehicle-photo img{transform:scale(1.035)}
+/* Vehicle-card hover is defined once in the final card treatment; photos never zoom. */
 .bt-rental-page .bt-vehicle-select{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .bt-rental-page .bt-vehicle-select:not(:disabled):hover{background:#066da7;box-shadow:0 5px 13px rgba(8,127,189,.2);transform:translateY(-1px)}
 .bt-rental-page .bt-other-services .bt-service-card{min-height:100%;border-color:#e2eaf0;box-shadow:0 3px 12px rgba(16,47,80,.035);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
@@ -690,10 +686,6 @@
 .bt-rental-page .bt-vehicle-card{
   border:1px solid #e1e4e7;
   border-radius:12px;
-}
-.bt-rental-page .bt-vehicle-card:hover{
-  border-color:#d5d9dd;
-  box-shadow:0 5px 15px rgba(25,35,45,.055);
 }
 .bt-rental-page .bt-vehicle-detail{
   min-height:28px;
@@ -979,12 +971,11 @@
 /* Final fleet card refinement: soft grey base, sea-blue accents, quiet outline action. */
 .bt-rental-page .bt-vehicle-card{
   cursor:pointer;
-  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+  transition:border-color .18s ease,box-shadow .18s ease;
 }
 .bt-rental-page .bt-vehicle-card:hover{
   border-color:#d7dde2;
-  background:#f8f9fa;
-  box-shadow:0 4px 13px rgba(25,35,45,.045);
+  box-shadow:0 3px 10px rgba(25,35,45,.04);
 }
 .bt-rental-page .bt-vehicle-card:active{
   background:#f0f2f4;
@@ -1125,7 +1116,7 @@
   .bt-rental-page .bt-category-tabs{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
   .bt-rental-page .bt-vehicle-list,
   .bt-rental-page .bt-vehicle-category-list{width:100%;max-width:100%;min-width:0}
-  .bt-rental-page .bt-vehicle-card{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+  .bt-rental-page .bt-vehicle-card{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,calc(36% + 8px)) minmax(0,1fr)}
   .bt-rental-page .bt-vehicle-photo,
   .bt-rental-page .bt-vehicle-copy,
   .bt-rental-page .bt-vehicle-top,
@@ -1151,12 +1142,15 @@
   .bt-rental-page .bt-service-image-grid>*{min-width:0;max-width:100%}
 }
 @media(max-width:380px){
-  .bt-rental-page .bt-vehicle-card{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+  .bt-rental-page .bt-vehicle-card{grid-template-columns:minmax(0,calc(34% + 8px)) minmax(0,1fr)}
   .bt-rental-page .bt-vehicle-copy{padding:8px}
   .bt-rental-page .bt-vehicle-top{gap:4px}
   .bt-rental-page .bt-vehicle-bottom{align-items:flex-start}
 }
 
+
+/* Mobile photo inset: preserve image width while moving the frame 8px inside the card border. */
+@media(max-width:760px){.bt-rental-page .bt-vehicle-photo{margin-left:8px}}
 
 /* Fleet thumbnails use one shared frame and image treatment for every vehicle. */
 .bt-rental-page .bt-vehicle-photo{position:relative;overflow:hidden;background:#f3f6f8}
@@ -1198,13 +1192,13 @@
 .bt-rental-benefits-sidebar .bt-inclusion-grid-six article>p{font-size:10px;line-height:1.55}
 @media(min-width:761px) and (max-width:1024px){
  .bt-rental-content-layout{grid-template-columns:minmax(0,1fr);gap:18px;width:calc(100% - 40px)}
- .bt-rental-benefits-sidebar{position:static;order:-1;margin:22px 0 0}
+ .bt-rental-benefits-sidebar{position:static;order:0;margin:22px 0 0}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
  .bt-rental-content-layout{display:flex;flex-direction:column;gap:0;width:calc(100% - 24px)}
  .bt-rental-content-layout .bt-rental-wrap{width:100%}
- .bt-rental-benefits-sidebar{position:static;order:-1;margin:20px 0 0;padding:16px;border-radius:12px}
+ .bt-rental-benefits-sidebar{position:static;order:0;margin:26px 0 0;padding:16px;border-radius:12px}
  .bt-rental-benefits-sidebar .bt-inclusion-subheading{margin-bottom:13px;font-size:17px}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six article{padding:12px 10px}

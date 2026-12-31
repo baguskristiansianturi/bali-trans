@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(4177, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const viewport of [{ width: 390, height: 844, label: 'mobile' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
+  for (const viewport of [{ width: 320, height: 740, label: 'mobile-320' }, { width: 360, height: 780, label: 'mobile-360' }, { width: 390, height: 844, label: 'mobile-390' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
@@ -91,6 +91,7 @@ try {
         photoWidth: photoRect.width,
         copyLeft: copyRect.left,
         photoMarginLeft: getComputedStyle(photo).marginLeft,
+        copyRight: copyRect.right,
         columns: getComputedStyle(card).gridTemplateColumns
       };
     });
@@ -101,9 +102,14 @@ try {
       const basePhotoTrack = (vehicleFrame.cardWidth - 2) * .32;
       assert.ok(Math.abs(vehicleFrame.photoWidth - (basePhotoTrack + 10)) <= 2, 'desktop: photo frame right edge extends 20px while its left edge is inset 10px');
       assert.ok(vehicleFrame.copyLeft - vehicleFrame.cardLeft >= basePhotoTrack + 20, 'desktop: vehicle information column shifts right with the wider photo track');
+    } else if (viewport.width <= 760) {
+      assert.equal(vehicleFrame.photoMarginLeft, '8px', viewport.label + ': mobile photo frame is inset from the left border');
+      assert.ok(vehicleFrame.photoLeft - vehicleFrame.cardLeft >= 8, viewport.label + ': photo frame stays inside the left card border');
+      assert.ok(vehicleFrame.photoRight <= vehicleFrame.copyLeft + 1, viewport.label + ': photo frame stays inside its own grid track');
+      assert.ok(vehicleFrame.copyRight <= vehicleFrame.cardLeft + vehicleFrame.cardWidth + 1, viewport.label + ': vehicle copy stays inside the card');
     } else {
-      assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': original photo frame alignment remains unchanged below desktop');
-      assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': original photo frame begins at the card border');
+      assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': tablet photo frame remains unchanged');
+      assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': tablet photo frame keeps its original alignment');
     }
 
     const layout = await page.evaluate(() => {
@@ -137,6 +143,7 @@ try {
         asidePosition: getComputedStyle(aside).position,
         asideTop: getComputedStyle(aside).top,
         asideAfterFleet: aside.compareDocumentPosition(fleet) & Node.DOCUMENT_POSITION_FOLLOWING ? false : true,
+        asideOrder: getComputedStyle(aside).order,
         bookingInsideMain: main.contains(booking),
         sidebarZoneTitle: aside.querySelector('.bt-rental-side-zones h2')?.textContent.trim() || null,
         pickupDividerMarginTop: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).marginTop,
@@ -172,6 +179,8 @@ try {
       assert.equal(layout.sidebarFrame.boxShadow, 'none', 'desktop: outer sidebar shadow is removed');
       assert.equal(layout.sidebarFrame.padding, '0px', 'desktop: outer sidebar padding is removed');
     } else {
+      assert.equal(layout.asideOrder, '0', viewport.label + ': price-inclusion panel follows the fleet in normal flow');
+      assert.equal(layout.asideAfterFleet, true, viewport.label + ': fleet appears before price inclusions');
       assert.equal(layout.desktopOnlyVisible, false, viewport.label + ': desktop-only guidance does not alter smaller-screen layout');
       assert.notEqual(layout.sidebarFrame.borderWidth, '0px', viewport.label + ': existing mobile/tablet sidebar frame is preserved');
     }
@@ -187,6 +196,10 @@ try {
       assert.ok(layout.asideWidth >= 300 && layout.asideWidth <= 340, 'desktop: right information panel is narrowed to 300–340px');
       assert.equal(layout.inclusionIconSize, '23px', 'desktop: inclusion icons are enlarged');
       assert.ok(layout.inclusionCardColumns.includes('34px'), 'desktop: inclusion icon sits beside title and description');
+      await page.locator('#vehicleList .bt-vehicle-card').first().hover();
+      const hoverMotion = await page.locator('#vehicleList .bt-vehicle-card').first().evaluate(card => ({cardTransform:getComputedStyle(card).transform,imageTransform:getComputedStyle(card.querySelector('img')).transform}));
+      assert.equal(hoverMotion.cardTransform, 'none', 'desktop: vehicle card does not lift on hover');
+      assert.equal(hoverMotion.imageTransform, 'none', 'desktop: vehicle photo does not zoom on hover');
       const fleetBox = await page.locator('#fleet').boundingBox();
       await page.evaluate(y => window.scrollTo(0, y + 500), fleetBox.y);
       await page.waitForTimeout(120);

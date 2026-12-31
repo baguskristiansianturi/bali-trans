@@ -193,3 +193,12 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Aturan mobile dan tablet tidak diubah: margin foto tetap 0, grid card dan object-position tetap memakai desain responsif yang sudah ada. Tablet tetap memakai foto penuh sesuai lebar track aslinya.
 - Cache-buster stylesheet diperbarui dan `scripts/rental-layout-smoke.mjs` diberi pemeriksaan geometri frame desktop serta pemeriksaan bahwa mobile/tablet tetap tanpa inset tambahan.
 - Tidak mengubah foto, crop, harga, isi kartu, navigasi, atau logika ketersediaan.
+
+
+## 1 Januari 2027 — Urutan mobile rental, inset foto, dan hover kartu armada
+- Mobile/tablet menampilkan katalog armada tepat setelah hero; panel **Fasilitas dan Harga Termasuk** mengikuti daftar mobil, bukan dipindahkan ke atasnya oleh `order:-1`.
+- Pada mobile, frame foto diberi inset kiri 8px dengan penyesuaian track grid agar lebar gambar tetap proporsional dan isi kartu tidak keluar layar. Tablet dan desktop tidak menerima inset mobile.
+- Hover kartu kendaraan desktop dibuat tenang: tidak ada gerakan naik atau zoom gambar; hanya perubahan border dan shadow yang sangat ringan. Aturan hover kendaraan lama yang bertumpuk dihapus.
+- JavaScript katalog tidak diubah karena hanya mengelola data, harga, filter, dan ketersediaan; urutan serta geometri sepenuhnya ditangani HTML/CSS. Tidak ditambahkan handler layout baru.
+- Regression Playwright diperluas ke viewport 320, 360, 390, 768, dan 1280px untuk memeriksa overflow, urutan panel, inset foto, dan hover tanpa zoom.
+- Status CI dan deployment Pages dicatat setelah workflow commit ini selesai.
