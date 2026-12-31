@@ -1057,3 +1057,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] GitHub Pages deployment run `53025246477` SUCCESS pada commit `1d397ccc5305ca721331a4a3dbcef31a44fa087e`; URL halaman: https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html.
 - [ ] Pemeriksaan visual langsung pada Android/Vivo masih diperlukan; URL publik belum dapat diperiksa secara visual melalui sesi ini.
 - [!] Source validation run `53025246435` gagal hanya pada assertion lama `about-us.html` tentang lebar kolom search secondary navbar. Rental layout smoke sudah lulus pada seluruh viewport yang diuji.
+
+
+## 1 Januari 2027 — revisi lanjutan foto dan harga kartu armada
+- [x] Overlap gambar dibatasi hanya untuk viewport 320–340px (mobile terkecil); frame tetap tepat di garis dalam border kartu tanpa inset/batas tambahan.
+- [x] Pada layar 341–1024px, termasuk mobile lebih lebar dan tablet, seluruh gambar kendaraan ditampilkan dengan `object-fit: contain` tanpa overlap.
+- [x] Harga dan tombol detail disetel dalam satu baris dengan alignment tengah vertikal.
+- [x] Regression test membedakan mode 320px, 341–1024px, dan desktop.
+- [ ] Jalankan regression browser terbaru dan verifikasi deployment terbaru.
