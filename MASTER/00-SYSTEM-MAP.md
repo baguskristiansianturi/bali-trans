@@ -61,7 +61,7 @@ Perbarui daftar pengecualian ketika ada halaman baru yang sengaja tidak mengguna
 | Footer | global-shell.js dan global-shell.css | Sudah diterapkan |
 | Navigasi bawah seluler | index.html dan interaksi SPA | Khusus SPA; bukan komponen universal halaman mandiri |
 | Breadcrumb | Pembentuk detail Dolphin dan metadata SEO | Khusus/sebagian halaman; belum ada komponen visual universal |
-| Hero | Pembentuk tampilan khusus halaman | Beberapa penerapan; belum ada satu komponen universal |
+| Hero | `assets/css/global-shell.css` + konten markup per halaman | Satu master visual mengikuti homepage; isi per halaman tetap berbeda |
 
 ## 5. Batas Sumber Acuan Utama
 
@@ -91,9 +91,9 @@ Setiap sumber memiliki pengguna berbeda. Jangan menggabungkan, menggandakan, ata
 - Area tautan pada baris kedua setinggi 30px. Pada mobile, rail dapat digeser horizontal dan tidak boleh menambah lebar dokumen.
 - Sumber markup: `assets/js/global-shell.js`; sumber gaya: `assets/css/global-shell.css`.
 
-## 8. Struktur hero homepage — keputusan 31 Desember 2026
+## 8. Struktur hero master homepage — keputusan 31 Desember 2026
 
-- Sumber penerapan hero homepage: `assets/js/views/home.js`.
+- Sumber markup hero homepage: `assets/js/views/home.js`; sumber seluruh geometri hero: `assets/css/global-shell.css`.
 - `.bt-hero` dan gambar latar tetap full-width.
 - `.bt-hero-copy` adalah container luar `.bt-wrap`; lebar, gutter, dan posisi horizontalnya wajib mengikuti master shell yang sama dengan navbar, section homepage, dan footer.
 - `.bt-hero-content` adalah pembungkus isi di dalam shell: lebar 70% pada desktop, 100% pada mobile, dan selalu rata kiri. Jangan memberi `margin-inline:auto`, transform, atau offset horizontal pada blok isi.
@@ -372,3 +372,13 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Bedugul tidak boleh memakai class legacy `.dolphin-hero` atau `.dolphin-hero-content` pada hero karena keduanya mewarisi padding, overflow, dan ukuran dari stylesheet legacy. Class spesifik Bedugul hanya untuk breadcrumb, kredit foto, dan CTA.
 - Header/footer, secondary navigation, mobile menu, dan perilaku pencarian saat scroll berasal dari `assets/js/global-shell.js` dan `assets/css/global-shell.css`. Body Bedugul memakai state `bt-home-view` agar aturan tampilan header homepage ikut aktif. `assets/js/navigation.js` tetap khusus router SPA homepage dan tidak dimuat ke halaman standalone.
 - `scripts/bedugul-hero-smoke.mjs` membandingkan computed style dan tinggi render hero homepage vs Bedugul, serta geometri header, mobile menu, dan scroll-search pada 320/390/768/1280px.
+
+
+## 10. Master Shell — keputusan 31 Desember 2026
+
+- Kontrak kanonis navbar, hero, footer, dan lebar container: `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md`.
+- CSS master: `assets/css/global-shell.css`; markup dan perilaku navbar/footer: `assets/js/global-shell.js`.
+- Semua container bersama memakai lebar maksimum 1180px, gutter desktop 26px, dan gutter mobile 12px.
+- Hero background menggunakan lebar parent (`100%`); inner hero wrapper tetap memakai container terpusat. Jangan menggunakan negative margin/100vw pada hero dan jangan mengubah `.bt-hero-copy` menjadi full width tanpa max-width.
+- Halaman publik yang memuat global shell harus memakai navbar/footer bersama. Halaman yang memiliki hero wajib memakai selector hero master; isi khusus tetap berada di dalam komponen.
+- Checkout/focused flows yang sengaja dikecualikan tetap dicatat sebagai pengecualian. Halaman lama yang belum memenuhi kontrak masuk daftar migrasi, bukan dibuatkan sistem alternatif.
