@@ -103,3 +103,9 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Enam fasilitas disusun sebagai baris horizontal: ikon lebih besar di sisi kiri, judul dan deskripsi di sisi kanan. Kartu tetap memiliki border individual; wrapper kanan tetap tanpa bingkai luar.
 - Perubahan hanya berlaku pada desktop mulai 1025px. Layout tablet/mobile tetap memakai aturan sebelumnya.
 - Regression rental memeriksa gap 40px, lebar panel kanan 300–340px, ukuran ikon 23px, serta struktur horizontal ikon dan teks.
+
+
+## 31 Desember 2026 — Batas bawah sticky mengikuti garis akhir armada
+- Pada desktop, padding bawah section armada dan kolom kiri dihilangkan agar batas parent sticky berhenti tepat pada garis tipis setelah kendaraan terakhir, bukan melewati garis tersebut.
+- Jarak horizontal antarkolom dipertahankan konsisten 40px. Pada mobile/tablet tidak ada sticky kanan; susunan bertumpuk dan jarak vertikal yang sudah ada tetap dipertahankan.
+- Regression test mengukur posisi garis akhir daftar armada terhadap batas bawah kolom kiri dan memeriksa gap desktop 40px.
