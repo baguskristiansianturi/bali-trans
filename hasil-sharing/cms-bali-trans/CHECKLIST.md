@@ -1254,3 +1254,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - Browser workflow `53046994667` SUCCESS: rental layout desktop-only pada 320/360/390/768/1280 px dan dashboard schedule/quick booking pada 360/390/430 px. Tes dashboard memverifikasi full-day WITA block, identitas unit, pilihan produk/rate sewa, dan kanal WhatsApp.
 - Validasi struktur global masih memiliki satu kegagalan di pemeriksaan navbar About Us/open-search pada breakpoint sekunder. Pemeriksaan Bedugul dan rental shell lulus; kegagalan About Us ini di luar perubahan kalender armada.
 - Deployment Pages dan Railway untuk revisi dashboard terakhir harus diverifikasi setelah commit dokumentasi ini; jangan tandai live sebelum kedua deployment selesai.
+
+
+## 1 Januari 2027 — kejelasan inventaris armada pada Command Center
+
+- Pemeriksaan menemukan pemisahan yang disengaja antara `fleet_vehicle_models` (master model/katalog) dan `fleet_units` (unit fisik). Migrasi katalog 023 membuat model serta produk jual, tetapi secara eksplisit tidak membuat unit fisik; ketersediaan harus tetap dihitung dari unit nyata, alokasi booking, dan blokir operasional.
+- Panel Ketersediaan Armada kini menampilkan jumlah model, jumlah unit fisik, dan jumlah unit milik sendiri yang siap saat ini. Model tanpa unit fisik diberi status eksplisit `Belum ada unit fisik terdaftar` dan tautan ke pengelolaan unit/data mitra; tidak ditampilkan sebagai tersedia.
+- Jika snapshot `fleet_by_model` belum dikirim tetapi master model tersedia, dashboard mengambil daftar master model sebagai fallback dan menandainya `Snapshot ketersediaan belum termuat`, tanpa mengarang angka ketersediaan.
+- Layout panel pada mobile diubah menjadi dua baris agar keterangan status tidak terpotong di kolom sempit. Aset dashboard di-cache-bust melalui `admin/index.html`.
+- Regression browser `scripts/admin-api-workspace-smoke.mjs` kini menguji keadaan tanpa unit fisik dan fallback snapshot kosong, lalu memulihkan skenario unit aktif. Hasil CI/deploy menunggu.
+- Batas data: tidak dibuat otomatis unit milik sendiri maupun unit mitra. Avanza, Innova Reborn, dan Hiace diketahui berasal dari mitra, tetapi jumlah unit dan konfirmasi ketersediaan per tanggal belum tersedia untuk dimasukkan sebagai inventaris nyata.
