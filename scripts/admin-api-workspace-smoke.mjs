@@ -12,7 +12,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
-  let models=[],units=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,requests=[];
+  let models=[],units=[],fleetBlocks=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -44,7 +44,7 @@ try{
    if(path==='/api/v1/admin/bookings/booking-ci-1/allocate'&&method==='POST'){allocated=true;allocationStatus='held';return json(201,{booking_id:'booking-ci-1',status:'held',allocations:[{id:'allocation-ci-1',status:'held'}]})}
    if(path==='/api/v1/admin/bookings/booking-ci-1/allocations/allocation-ci-1/release'&&method==='POST'){allocated=true;allocationStatus='released';return json(200,{allocation_id:'allocation-ci-1',status:'released'})}
    if(path==='/api/v1/admin/catalog/categories'&&method==='GET')return json(200,{items:[{id:'category-activity',parent_id:'',name:'Activity',slug:'activity',status:'active'},{id:'category-watersport',parent_id:'category-activity',name:'Watersport',slug:'watersport',status:'active'}],total:2});
-   if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'},{id:'legacy-ci',product_type:'private_tour',commercial_group:legacyClassified?'day_tour':'',name:'Legacy Private Tour',slug:'legacy-private-tour',status:'published'},...(catalogCreated?[{id:'catalog-new-ci',product_type:'ticket',commercial_group:'experience_ticket',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}]:[]),...(tourCreated?[{id:'catalog-tour-ci',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul CMS',slug:'ci-bedugul-cms',status:tourPublished?'published':'draft'}]:[])],total:catalogCreated?3:2,limit:100,offset:0});
+   if(path==='/api/v1/admin/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-ci-1',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul Tour',slug:'ci-bedugul-tour',status:'published'},{id:'product-rental-ci',product_type:'car_rental',commercial_group:'rental_with_driver',name:'CI Rental Car',slug:'ci-rental-car',status:'published'},{id:'legacy-ci',product_type:'private_tour',commercial_group:legacyClassified?'day_tour':'',name:'Legacy Private Tour',slug:'legacy-private-tour',status:'published'},...(catalogCreated?[{id:'catalog-new-ci',product_type:'ticket',commercial_group:'experience_ticket',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}]:[]),...(tourCreated?[{id:'catalog-tour-ci',product_type:'one_day_tour',commercial_group:'day_tour',name:'CI Bedugul CMS',slug:'ci-bedugul-cms',status:tourPublished?'published':'draft'}]:[])],total:catalogCreated?3:2,limit:100,offset:0});
    if(path==='/api/v1/admin/catalog/products'&&method==='POST'){const body=req.postDataJSON();if(body.slug==='ci-bedugul-cms'){tourCreated=true;return json(201,{product:{id:'catalog-tour-ci',name:'CI Bedugul CMS',slug:'ci-bedugul-cms',status:'draft'}})}catalogCreated=true;return json(201,{product:{id:'catalog-new-ci',name:'CI Banana Boat',slug:'ci-banana-boat',status:'draft'}})}
    if(path==='/api/v1/admin/catalog/products/legacy-ci'&&method==='GET')return json(200,{product:{id:'legacy-ci',name:'Legacy Private Tour',slug:'legacy-private-tour',status:'published',product_type:'private_tour',commercial_group:legacyClassified?'day_tour':''},rates:[]});
    if((path==='/api/v1/admin/catalog/products/product-ci-1'||path==='/api/v1/admin/catalog/products/catalog-new-ci')&&method==='GET'){const isNew=path.endsWith('catalog-new-ci');return json(200,{product:{id:isNew?'catalog-new-ci':'product-ci-1',name:isNew?'CI Banana Boat':'CI Bedugul Tour',slug:isNew?'ci-banana-boat':'ci-bedugul-tour',status:isNew?'draft':'published',product_type:isNew?'ticket':'one_day_tour',commercial_group:isNew?'experience_ticket':'day_tour'},rates:[{id:isNew?'rate-new-ci':'rate-ci-1',label:'Harga reguler',status:isNew?'draft':'active',amount:isNew?'100000.00':'125000.00',cost_amount:isNew?'80000.00':'90000.00',operational_cost_amount:isNew?'5000.00':'0.00',compare_at_amount:isNew?'120000.00':'150000.00',currency:'IDR',rate_unit:'per_person'}],categories:isNew?[{id:'category-watersport',name:'Watersport',slug:'watersport'}]:[]})}
@@ -57,6 +57,8 @@ try{
    if(path==='/api/v1/admin/catalog/products/legacy-ci/classification'&&method==='PUT'){legacyClassified=true;return json(200,{product_id:'legacy-ci',commercial_group:req.postDataJSON().commercial_group,changed:true})}
    if(path==='/api/v1/admin/catalog/products/catalog-new-ci/publish'&&method==='POST')return json(200,{id:'catalog-new-ci',status:'published'});
    if(path==='/api/v1/admin/catalog/products/product-ci-1')return json(200,{product:{id:'product-ci-1',name:'CI Bedugul Tour',status:'published'},rates:[{id:'rate-ci-1',label:'Per person',amount:'125000.00',currency:'IDR',rate_unit:'per_person',status:'active'}]});
+   if(path==='/api/v1/admin/catalog/products/product-rental-ci'&&method==='GET')return json(200,{product:{id:'product-rental-ci',name:'CI Rental Car',status:'published',product_type:'car_rental'},rates:[{id:'rate-rental-ci',label:'Sewa harian',amount:'700000.00',currency:'IDR',rate_unit:'per_day',status:'active'}]});
+   if(path==='/api/v1/catalog/products'&&method==='GET')return json(200,{items:[{id:'product-rental-ci',name:'CI Rental Car',fleet_vehicle_model_id:'model-ci-1',rates:[]}],total:1});
    if(path==='/api/v1/admin/pricing/quote')return json(200,{pricing:{unit_price:'125000.00',quantity:'3.000',subtotal:'375000.00',discount:'37500.00',total:'337500.00',currency:'IDR',promotion_code:'CI10'},tax_note:'Tax not configured'});
    if(path==='/api/v1/admin/promotions'&&method==='GET')return json(200,{items:promotions,total:promotions.length,limit:100});
    if(path==='/api/v1/admin/invoices'&&method==='GET')return json(200,{items:invoiceCreated?[{id:'invoice-ci-1',invoice_number:invoiceIssued?'INV-CI-001':'DRAFT-CI-001',document_type:'commercial_invoice',status:invoicePaid?'paid':invoiceIssued?'issued':'draft',currency:'IDR',total_amount:'375000.00',amount_paid:invoicePaid?'375000.00':'0.00',customer_name:'CI Customer',issue_date:invoiceIssued?'2026-12-26':'',due_date:'2027-01-10'}]:[],total:invoiceCreated?1:0,limit:100});
@@ -66,7 +68,7 @@ try{
    if(path==='/api/v1/admin/invoices/invoice-ci-1/payments'&&method==='POST'){invoicePaid=true;return json(201,{payment_id:'payment-ci-1',invoice_status:'paid'})}
    if(path==='/api/v1/admin/promotions'&&method==='POST'){const b=req.postDataJSON();const item={id:'promotion-ci-1',name:b.name,code:b.code,discount_type:b.discount_type,discount_value:b.discount_value,currency:b.currency,starts_at:b.starts_at,ends_at:b.ends_at,status:b.status,usage_count:0,usage_limit:b.usage_limit};promotions=[item];return json(201,item)}
    if(path==='/api/v1/admin/promotions/promotion-ci-1/status'&&method==='POST'){promotions[0].status=req.postDataJSON().status;return json(200,{id:'promotion-ci-1',status:promotions[0].status})}
-   if(path==='/api/v1/admin/fleet/availability-search'&&method==='GET')return json(200,{status:'available',passenger_count:6,starts_at:'2027-01-05T08:00:00Z',ends_at:'2027-01-05T16:00:00Z',duration_hours:8,categories:[{category_id:'fleet-category-ci',category_name:'Reguler',options:[{model_id:'model-ci-1',model_name:'Toyota Avanza',passenger_capacity:6,availability_status:'available',available_units:[{id:'unit-ci-1',unit_code:'CI-UNIT-1',ownership_type:'owned',passenger_capacity:6}],partner_units:[]}]}],summary:{available_owned_units:1,partner_units_need_confirmation:0}});
+   if(path==='/api/v1/fleet/availability'&&method==='GET')return json(200,{start_date:url.searchParams.get('start_date'),end_date:url.searchParams.get('end_date'),inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString(),items:[{name:'Toyota Avanza',vehicle_code:'avanza',passenger_capacity:6,available:true,availability_status:'available'}]});
    if(path==='/api/v1/admin/fleet/categories'&&method==='GET')return json(200,{items:fleetCategories,total:fleetCategories.length});
    if(path==='/api/v1/admin/fleet/categories'&&method==='POST'){const b=req.postDataJSON(),item={id:'fleet-category-new-ci',...b,status:'active'};fleetCategories.push(item);return json(201,item)}
    if(path==='/api/v1/admin/fleet/models'&&method==='GET')return json(200,{items:models,total:models.length});
@@ -75,6 +77,8 @@ try{
    if(path==='/api/v1/admin/fleet/units'&&method==='GET')return json(200,{items:units,total:units.length});
    if(path==='/api/v1/admin/fleet/units'&&method==='POST'){const b=req.postDataJSON();const item={id:'unit-ci-1',vehicle_model_id:b.vehicle_model_id,unit_code:b.unit_code,license_plate:b.license_plate||'',model_year:b.model_year,ownership_type:b.ownership_type,operational_status:b.operational_status,make:'Toyota',model:'Avanza'};units=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/status')return json(200,{id:'unit-ci-1',operational_status:req.postDataJSON().status});
+   if(path==='/api/v1/admin/fleet/calendar'&&method==='GET')return json(200,{events:fleetBlocks});
+   if(path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&method==='POST'){const b=req.postDataJSON(),item={id:'block-ci-'+(fleetBlocks.length+1),type:'block',unit_id:'unit-ci-1',starts_at:b.starts_at,ends_at:b.ends_at,status:'active',reference:b.reason,notes:b.notes||''};fleetBlocks.push(item);return json(201,item)}
    if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]});
    return json(404,{error:'Unmocked '+method+' '+path});
   });
@@ -228,10 +232,26 @@ try{
   await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
   await openView('fleet');
   await page.locator('#fleetAvailabilitySearchForm [name=passenger_count]').fill('6');
-  await page.locator('#fleetAvailabilitySearchForm [name=starts_at]').fill('2027-01-05T08:00');
-  await page.locator('#fleetAvailabilitySearchForm [name=duration_hours]').fill('8');
+  await page.locator('#fleetAvailabilitySearchForm [name=starts_on]').fill('2027-01-05');
+  await page.locator('#fleetAvailabilitySearchForm [name=ends_on]').fill('2027-01-05');
   await page.locator('#fleetAvailabilitySearchForm button[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Toyota Avanza')&&document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Reguler'));
+  await page.waitForFunction(()=>document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Toyota Avanza')&&document.querySelector('#fleetAvailabilityResults')?.textContent.includes('Tersedia'));
+  await page.locator('#fleetQuickBlock').click();
+  await page.locator('#fleetBlockForm [name=starts_on]').fill('2027-01-05');
+  await page.locator('#fleetBlockForm [name=ends_on]').fill('2027-01-06');
+  await page.locator('#fleetBlockForm [name=reason]').selectOption('maintenance');
+  await page.locator('#fleetBlockForm [name=notes]').fill('CI maintenance block');
+  await page.locator('#fleetBlockForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#fleetCalendarEvents')?.textContent.includes('maintenance'));
+  const blockRequest=requests.find(x=>x.path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&x.method==='POST');
+  if(!blockRequest)throw new Error('Quick block did not create a physical-unit schedule block');
+  const blockBody=JSON.parse(blockRequest.body);
+  if(blockBody.starts_at!=='2027-01-04T16:00:00.000Z'||blockBody.ends_at!=='2027-01-06T16:00:00.000Z')throw new Error('Full-day WITA block boundaries are incorrect: '+JSON.stringify(blockBody));
+  await page.locator('#fleetQuickBooking').click();
+  await page.waitForFunction(()=>document.querySelector('#bookingCreatePanel')&&!document.querySelector('#bookingCreatePanel').classList.contains('hidden'));
+  if(await page.locator('#bookingCreateForm [name=source_channel]').inputValue()!=='whatsapp')throw new Error('Offline booking shortcut must default to WhatsApp but remain editable');
+  if(await page.locator('#bookingProduct').inputValue()!=='product-rental-ci')throw new Error('Offline booking shortcut must preselect a published car-rental product');
+  if(await page.locator('#bookingRate').inputValue()!=='rate-rental-ci')throw new Error('Offline booking shortcut must load the selected rental rate');
   await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
