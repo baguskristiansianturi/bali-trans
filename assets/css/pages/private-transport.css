@@ -1167,11 +1167,31 @@
 .bt-vehicle-photo--calya .bt-vehicle-image-placeholder{display:none!important}
 
 
-/* Desktop rental layout: fleet and supporting information on the left, sticky inclusions on the right. */
-.bt-rental-content-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:stretch;gap:24px;width:min(1180px,calc(100% - 52px));max-width:1180px;margin:0 auto}
-.bt-rental-main-column{display:flex;flex-direction:column;min-width:0}
+/* Rental content layout: one shared fleet/sidebar grid with responsive reflow. */
+.bt-rental-content-layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(300px,340px);
+ align-items:start;
+ column-gap:40px;
+ width:min(1180px,calc(100% - 52px));
+ max-width:1180px;
+ margin:0 auto;
+}
+.bt-rental-main-column{display:flex;flex-direction:column;align-self:start;min-width:0}
 .bt-rental-content-layout .bt-rental-wrap{width:100%;max-width:none;margin-inline:0}
-.bt-rental-benefits-sidebar{position:sticky;top:115px;align-self:start;min-width:0;margin-top:var(--r-section-space);padding:23px;border:1px solid #e3e9ed;border-radius:15px;background:#fff;box-shadow:0 8px 28px rgba(16,47,80,.055)}
+.bt-rental-benefits-sidebar{
+ position:sticky;
+ top:115px;
+ align-self:start;
+ min-width:0;
+ margin-top:var(--r-section-space);
+ margin-bottom:100px;
+ padding:23px;
+ border:1px solid #e3e9ed;
+ border-radius:15px;
+ background:#fff;
+ box-shadow:0 8px 28px rgba(16,47,80,.055);
+}
 .bt-rental-benefits-sidebar .bt-inclusion-subheading{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:#102f50;font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.025em}
 .bt-rental-benefits-sidebar .bt-inclusion-subheading>i{flex:none;color:#6babc2;font-size:18px}
 .bt-rental-benefits-sidebar .bt-inclusion-grid-six{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1182,7 +1202,7 @@
 .bt-rental-benefits-sidebar .bt-inclusion-grid-six article>p{font-size:10px;line-height:1.55}
 @media(min-width:761px) and (max-width:1024px){
  .bt-rental-content-layout{grid-template-columns:minmax(0,1fr);gap:18px;width:calc(100% - 40px)}
- .bt-rental-benefits-sidebar{position:static;order:-1;margin-top:22px}
+ .bt-rental-benefits-sidebar{position:static;order:-1;margin:22px 0 0}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
@@ -1201,7 +1221,6 @@
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six{gap:7px}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six article{padding:10px 8px}
 }
-
 
 /* Rental page shell corrections: viewport-wide master hero and genuinely persistent shared header. */
 html:has(body.bt-rental-page-shell),body.bt-rental-page-shell{margin:0!important;padding:0!important;min-width:320px}
@@ -1240,44 +1259,36 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-other-services .bt-service-image-card{aspect-ratio:1.08/1}
 }
 
-/* Desktop rental sidebar follows the fleet list only; operational guidance lives beside it. */
+/* Desktop fleet/sidebar alignment: one full-width divider and a shared 50px rhythm. */
 @media(min-width:1025px){
- .bt-rental-main-column{align-self:start}
- .bt-rental-benefits-sidebar{align-self:start;position:sticky;top:115px}
- .bt-rental-side-zones{margin-top:22px;padding-top:19px;border-top:1px solid #e7edf2}
- .bt-rental-side-zones>h2{margin:0 0 12px;color:#102f50;font-size:16px;line-height:1.3;font-weight:850}
- .bt-rental-zone-item{padding:12px 13px;border:1px solid #e4edf2;border-radius:10px;background:#fff}
- .bt-rental-zone-item+.bt-rental-zone-item{margin-top:8px}
- .bt-rental-zone-label{display:flex;align-items:center;gap:8px;color:#244760;font-size:11px;font-weight:850}
- .bt-rental-zone-label .bt-zone-status-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#25966b}
- .bt-rental-zone-item-outside .bt-zone-status-dot{background:#d17a62}
- .bt-rental-zone-item p{margin:7px 0 0;color:#647b8d;font-size:10px;line-height:1.6}
- .bt-rental-side-terms{width:100%;max-width:none;margin:12px 0 0;padding:15px;border:1px solid #e4edf2;border-radius:11px;background:#f8fbfd}
- .bt-rental-side-terms .bt-rental-eyebrow{margin:0 0 7px;color:#6c8799;font-size:9px}
- .bt-rental-side-terms h2{margin:0;color:#102f50;font-size:14px;line-height:1.35;font-weight:850}
- .bt-rental-side-terms p{margin:6px 0 10px;color:#647b8d;font-size:10px;line-height:1.55}
- .bt-rental-side-terms>a{display:inline-flex;align-items:center;gap:7px;color:#087fbd;font-size:10px;font-weight:800;text-decoration:none}
-}
-@media(max-width:1024px){.bt-rental-desktop-only{display:none!important}}
-
-
-/* Desktop only: remove the extra frame around already-bordered sidebar cards. */
-@media(min-width:1025px){
+ .bt-rental-content-layout{
+  position:relative;
+  grid-template-columns:minmax(0,1fr) minmax(300px,340px);
+  column-gap:40px;
+ }
+ .bt-rental-content-layout::after{
+  position:absolute;
+  right:0;
+  bottom:50px;
+  left:0;
+  height:1px;
+  background:#dfe8ee;
+  content:"";
+  pointer-events:none;
+ }
+ .bt-rental-main-column{align-self:start;margin:0;padding:0}
+ .bt-rental-main-column>.bt-rental-fleet{padding-bottom:50px}
+ .bt-rental-page #fleet .bt-fleet-list-end{background:transparent}
  .bt-rental-benefits-sidebar{
+  position:sticky;
+  top:115px;
+  align-self:start;
+  margin-bottom:100px;
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
   box-shadow:none;
- }
-}
-
-
-/* Desktop refinement: balanced column spacing and compact, readable inclusion rows. */
-@media(min-width:1025px){
- .bt-rental-content-layout{
-  grid-template-columns:minmax(0,1fr) minmax(300px,340px);
-  column-gap:40px;
  }
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six{
   display:grid;
@@ -1292,9 +1303,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
   row-gap:3px;
   padding:13px 14px;
  }
- .bt-rental-benefits-sidebar .bt-inclusion-grid-six .bt-inclusion-title{
-  display:contents;
- }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six .bt-inclusion-title{display:contents}
  .bt-rental-benefits-sidebar .bt-inclusion-grid-six .bt-inclusion-title>i{
   grid-column:1;
   grid-row:1 / span 2;
@@ -1323,19 +1332,19 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
   line-height:1.55;
  }
  .bt-rental-benefits-sidebar .bt-inclusion-subheading>i{font-size:22px}
+ .bt-rental-page .bt-booking-cta-wrap{padding-top:0}
+ .bt-rental-side-zones{margin-top:22px;padding-top:19px;border-top:1px solid #e7edf2}
+ .bt-rental-side-zones>h2{margin:0 0 12px;color:#102f50;font-size:16px;line-height:1.3;font-weight:850}
+ .bt-rental-zone-item{padding:12px 13px;border:1px solid #e4edf2;border-radius:10px;background:#fff}
+ .bt-rental-zone-item+.bt-rental-zone-item{margin-top:8px}
+ .bt-rental-zone-label{display:flex;align-items:center;gap:8px;color:#244760;font-size:11px;font-weight:850}
+ .bt-rental-zone-label .bt-zone-status-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#25966b}
+ .bt-rental-zone-item-outside .bt-zone-status-dot{background:#d17a62}
+ .bt-rental-zone-item p{margin:7px 0 0;color:#647b8d;font-size:10px;line-height:1.6}
+ .bt-rental-side-terms{width:100%;max-width:none;margin:12px 0 0;padding:15px;border:1px solid #e4edf2;border-radius:11px;background:#f8fbfd}
+ .bt-rental-side-terms .bt-rental-eyebrow{margin:0 0 7px;color:#6c8799;font-size:9px}
+ .bt-rental-side-terms h2{margin:0;color:#102f50;font-size:14px;line-height:1.35;font-weight:850}
+ .bt-rental-side-terms p{margin:6px 0 10px;color:#647b8d;font-size:10px;line-height:1.55}
+ .bt-rental-side-terms>a{display:inline-flex;align-items:center;gap:7px;color:#087fbd;font-size:10px;font-weight:800;text-decoration:none}
 }
-
-
-/* The desktop sticky sidebar's containing block ends exactly at the fleet-list divider. */
-@media(min-width:1025px){
- .bt-rental-main-column>.bt-rental-fleet{padding-bottom:0!important}
- .bt-rental-main-column{padding-bottom:0!important;margin-bottom:0!important}
-}
-
-
-/* Rental closing rhythm: sticky panel ends 50px before fleet divider; CTA follows it by 50px. */
-.bt-rental-page .bt-rental-fleet{padding-bottom:50px!important}
-.bt-rental-page .bt-booking-cta-wrap{margin-top:0!important}
-@media(min-width:1025px){
- .bt-rental-page .bt-rental-benefits-sidebar{margin-bottom:100px!important}
-}
+@media(max-width:1024px){.bt-rental-desktop-only{display:none!important}}
