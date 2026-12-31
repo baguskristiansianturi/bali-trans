@@ -100,14 +100,16 @@ try {
   await homepage.waitForSelector('.bt-home .bt-hero', { timeout: 20000 });
   await waitForSharedShell(homepage, 'Homepage master');
   await bedugul.goto('http://127.0.0.1:4175/bedugul-tour.html', { waitUntil: 'domcontentloaded' });
-  await bedugul.waitForSelector('.bedugul-hero .bt-hero-bg');
+  await bedugul.waitForSelector('.one-day-tour-hero .bt-hero-bg');
   await waitForSharedShell(bedugul, 'Bedugul');
 
   const pageCss = await readFile(path.join(root, 'assets/css/pages/bedugul-tour.css'), 'utf8');
   const homeJs = await readFile(path.join(root, 'assets/js/views/home.js'), 'utf8');
   const sharedCss = await readFile(path.join(root, 'assets/css/global-shell.css'), 'utf8');
   assert.doesNotMatch(pageCss, /\.bt-hero(?:-bg|-copy|-content)?\s*\{/,
-    'Bedugul stylesheet must not define or override homepage hero component rules');
+    'One Day Tour stylesheet must not define or override homepage master hero rules');
+  assert.doesNotMatch(pageCss, /dolphin-/i, 'One Day Tour stylesheet must not retain legacy Dolphin Tour selectors');
+  assert.doesNotMatch(await readFile(path.join(root, 'bedugul-tour.html'), 'utf8'), /assets\/css\/styles\.css/, 'Bedugul must not load the legacy combined stylesheet');
   assert.doesNotMatch(homeJs, /\.bt-home \.bt-hero(?:-bg|-copy|-content)?\s*\{/,
     'Homepage must not keep a second inline hero implementation');
   assert.match(sharedCss, /Homepage master hero — full-bleed background with centered master-width content/,
@@ -119,7 +121,7 @@ try {
     await homepage.waitForTimeout(80);
     await bedugul.waitForTimeout(80);
     const master = await heroAudit(homepage, '.bt-home .bt-hero');
-    const actual = await heroAudit(bedugul, '.bedugul-hero');
+    const actual = await heroAudit(bedugul, '.one-day-tour-hero');
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
     assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));
     for (const [label, audit] of [['Homepage', master], ['Bedugul', actual]]) {
@@ -136,22 +138,22 @@ try {
     }
 
     const content = await bedugul.evaluate(() => {
-      const hero = document.querySelector('.bedugul-hero');
+      const hero = document.querySelector('.one-day-tour-hero');
       const bg = hero.querySelector('.bt-hero-bg');
       return {
         documentWidth: document.documentElement.scrollWidth,
         label: hero.querySelector('.bt-eyebrow')?.textContent.trim(),
-        breadcrumbCount: hero.querySelectorAll('.dolphin-breadcrumb a, .dolphin-breadcrumb [aria-current]').length,
+        breadcrumbCount: hero.querySelectorAll('.tour-breadcrumb a, .tour-breadcrumb [aria-current]').length,
         heading: hero.querySelector('h1')?.textContent.trim(),
         description: hero.querySelector('.bt-hero-content > p')?.textContent.trim(),
         image: bg?.getAttribute('src'),
-        credit: hero.querySelector('.bedugul-hero-photo-credit')?.textContent.trim(),
-        creditPosition: hero.querySelector('.bedugul-hero-photo-credit') ? getComputedStyle(hero.querySelector('.bedugul-hero-photo-credit')).position : null,
-        bookingText: hero.querySelector('.bedugul-booking-cta')?.innerText.trim(),
-        bookingHref: hero.querySelector('.bedugul-booking-cta')?.getAttribute('href'),
-        itineraryText: hero.querySelector('.bedugul-itinerary-cta')?.innerText.trim(),
-        itineraryHref: hero.querySelector('.bedugul-itinerary-cta')?.getAttribute('href'),
-        buttonCount: hero.querySelectorAll('.bedugul-hero-actions .dolphin-primary-cta').length
+        credit: hero.querySelector('.one-day-tour-hero-photo-credit')?.textContent.trim(),
+        creditPosition: hero.querySelector('.one-day-tour-hero-photo-credit') ? getComputedStyle(hero.querySelector('.one-day-tour-hero-photo-credit')).position : null,
+        bookingText: hero.querySelector('.one-day-tour-booking-cta')?.innerText.trim(),
+        bookingHref: hero.querySelector('.one-day-tour-booking-cta')?.getAttribute('href'),
+        itineraryText: hero.querySelector('.one-day-tour-itinerary-cta')?.innerText.trim(),
+        itineraryHref: hero.querySelector('.one-day-tour-itinerary-cta')?.getAttribute('href'),
+        buttonCount: hero.querySelectorAll('.one-day-tour-hero-actions .tour-primary-cta').length
       };
     });
     assert.ok(content.documentWidth <= width + 2, 'Horizontal overflow at ' + width + 'px');
