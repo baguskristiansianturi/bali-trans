@@ -183,3 +183,10 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - [x] Padding bawah kedua elemen ditetapkan 10px dari garis pembatas menuju area Available on dan tombol; padding atas tidak lagi menggeser titik visual masing-masing.
 - [x] Perubahan dibatasi pada aturan desktop untuk `.bt-vehicle-specs` dan `.bt-vehicle-price-top`; markup/JS, gambar mobil, dimensi kolom foto, border, serta aturan tablet/mobile tidak diubah.
 - [ ] Menunggu pemeriksaan browser regression dan deployment GitHub Pages untuk commit ini.
+
+
+## 1 Januari 2027 — Penambahan lebar kolom foto armada desktop (+10px)
+- [x] Track foto pada kartu armada desktop diperlebar sekitar 10px melalui grid track (minimum 245px dan preferred width `31% + 10px`); kolom informasi di tengah bergeser ke kanan mengikuti pembagian grid, sementara kolom harga/aksi tetap pada track tersendiri.
+- [x] Gambar tetap memakai `object-fit: contain`, jadi seluruh kendaraan tetap terlihat tanpa crop. Tidak ada perubahan pada sumber gambar, tinggi kartu, border, atau struktur markup.
+- [x] Tablet dan mobile tidak disentuh; breakpoint desktop saja yang berubah. Cache-buster stylesheet diperbarui dan regression rental memeriksa lebar minimum track foto desktop serta aturan frame responsif yang sudah ada.
+- [ ] Menunggu regression, CI, deployment GitHub Pages, dan verifikasi halaman publik pada commit perubahan ini.
