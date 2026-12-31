@@ -1573,3 +1573,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Judul “Jelajahi cerita lain dari Bali” menjadi 22px desktop/19px mobile; judul “Jelajahi kategori lain” menjadi 18px desktop/16px mobile.
 - Ditambahkan browser assertion untuk lebar kolom 50:50 dan ukuran heading. Markup/isi dan komponen di luar blok discovery tidak diubah.
 - Status workflow/deployment menunggu hasil.
+
+## 1 Januari 2027 — Koreksi kartu armada mobile
+
+- Mempertahankan batas luar kartu dan grid foto pada posisi semula; inset 8px diterapkan pada elemen gambar, bukan dengan menggeser frame foto.
+- Pada mobile, gambar diperlebar ke arah kolom informasi dan berada di lapisan belakang konten putih. Frame foto tidak lagi mendorong garis kiri kartu.
+- Baris harga dan tombol detail dipertahankan dalam satu baris dan disejajarkan pada pusat vertikal yang sama; ukuran layar sangat kecil mendapat skala tipografi/tombol yang lebih rapat.
+- Desktop mempertahankan offset foto 10px yang sudah ada; tablet tidak diubah.
+- Smoke test diperbarui untuk memeriksa batas frame, overlap gambar, lapisan konten, alignment harga/tombol, dan containment kartu.
+- Status: implementasi dan test source sudah di-commit; hasil browser CI, GitHub Pages deployment, dan pemeriksaan visual Android masih menunggu. Jangan klaim live selesai sebelum hasil tersebut terverifikasi.
