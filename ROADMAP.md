@@ -4,6 +4,7 @@
 - [x] Mengimplementasikan ritme 30px padding bawah section sebelumnya + 30px padding atas section berikutnya; section pertama mendapat 60px dari hero.
 - [x] Menyamakan jarak desktop, tablet, dan mobile tanpa mengecilkan spacing pada breakpoint kecil.
 - [x] Meratakan judul seluruh section ke kiri, termasuk heading pada section FAQ dan CTA penutup.
+- [x] Menetapkan jarak 60px sebelum container bantuan “Perlu bantuan menentukan pilihan?” dari langkah pemesanan.
 - [x] Memperluas browser regression Private Tour untuk mengukur padding section, jarak pembuka/penutup, alignment heading, dan overflow pada viewport 320/390/768/1280px.
 - [ ] Menunggu hasil validasi browser dan deployment GitHub Pages; belum mengklaim tampilan live terverifikasi.
 
