@@ -191,7 +191,7 @@ try {
     assert.deepEqual(content.buttonIcons, ['0 0 24 24','0 0 24 24'], 'Both hero CTAs must contain self-hosted inline SVG icons');
     assert.equal(content.creditLink, 'https://www.pexels.com/', 'Photo credit must expose a working Pexels link');
     assert.equal(content.bookingText, 'Booking sekarang');
-    assert.equal(content.bookingHref, './bedugul-booking.html', 'Hero booking CTA must open the dedicated Bedugul booking form');
+    assert.equal(content.bookingHref, 'https://bali-trans-api-production.up.railway.app/member/?product=bedugul-tour-bali#bookings', 'Hero booking CTA must route through the authenticated member portal');
     assert.equal(content.itineraryText, 'Tambahkan ke itinerary');
     assert.equal(content.itineraryHref, '#tour-itinerary-title');
 
