@@ -1132,3 +1132,17 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Uji dua sesi admin produksi untuk mengukur propagasi lintas perangkat secara end-to-end.
 - [ ] Tambahkan workflow backend konfirmasi suplai mitra Luxury per tanggal. Sampai fitur ini tersedia, suplai mitra harus tetap berstatus pending dan tidak boleh dipublikasikan tersedia.
 - [ ] Catatan source validation umum: rental smoke test lulus, tetapi workflow sumber keseluruhan gagal pada pemeriksaan lama halaman about-us.html (lebar area search navbar). Itu isu terpisah dari perubahan rental dan belum disentuh.
+
+
+## 1 Januari 2027 — uji propagasi booking admin ke kalender publik
+
+- [x] Konfirmasi aturan lead time website: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7.
+- [x] Audit alur: booking admin dari kanal website/WhatsApp/Instagram/telepon/frontdesk dan booking website masuk ke transaksi backend yang sama; rental membuat alokasi unit berstatus held sebelum transaksi commit.
+- [x] Audit pengamanan benturan: penguncian baris unit dengan `FOR UPDATE SKIP LOCKED` dan exclusion constraint pada periode alokasi; booking bersamaan tidak boleh mengambil unit yang sama.
+- [x] Konfirmasi interval refresh: kalender website 20 detik; dashboard ringkasan dan workspace aktif 15 detik. Tab yang tidak aktif menunda polling dan refresh saat kembali aktif.
+- [x] Backend CI sebelumnya menjalankan PostgreSQL 17 integration suite; run `53035683379` SUCCESS, termasuk `TestConcurrentRentalBookingsCannotDoubleAllocateOneUnit`.
+- [x] Ukur performa HTTP produksi endpoint `/api/v1/fleet/availability` pada 31 Desember 2026 UTC: 539 request, p95 55,34 ms, maksimum 114 ms. Ini waktu respons endpoint, bukan ukuran jeda propagasi antar-browser.
+- [x] Tambahkan integration test yang memanggil endpoint publik yang sama sebelum dan segera setelah admin membuat booking; tes mengharapkan unit berubah dari tersedia menjadi tidak tersedia tepat setelah transaksi commit, tanpa menunggu polling.
+- [ ] Tunggu dan periksa hasil Backend CI untuk commit `4d8ef5450b0bd17f07d822773490d3098bec09cc`.
+- [ ] Jalankan uji browser multi-sesi: admin membuat booking dari kanal eksternal, sesi website lain mendeteksi status berubah maksimal 30 detik; ukur p50/p95/p99 dan kasus request gagal.
+- [ ] Jangan menyatakan SLA propagasi 30 detik lulus sebelum uji multi-sesi di atas berhasil. Interval polling 20 detik adalah desain target, bukan bukti end-to-end.
