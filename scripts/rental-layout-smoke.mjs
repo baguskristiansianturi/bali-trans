@@ -90,13 +90,23 @@ try {
         asideTop: getComputedStyle(aside).top,
         asideAfterFleet: aside.compareDocumentPosition(fleet) & Node.DOCUMENT_POSITION_FOLLOWING ? false : true,
         bookingInsideMain: main.contains(booking),
+        sidebarZoneTitle: aside.querySelector('.bt-rental-side-zones h2')?.textContent.trim() || null,
+        desktopOnlyVisible: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).display !== 'none',
+        removedSections: ['.bt-driver-hours-section','#faq-sewa-mobil','.bt-service-area-section'].filter(selector => document.querySelector(selector)).length,
         inclusionTitle: aside.querySelector('h2')?.textContent.trim(),
         inclusionCards: aside.querySelectorAll('article').length,
         servicesColumns: getComputedStyle(document.querySelector('.bt-service-image-grid')).gridTemplateColumns,
         serviceCardCount: document.querySelectorAll('.bt-service-image-grid .bt-service-image-card').length
       };
     });
-    assert.equal(layout.bookingInsideMain, true, viewport.label + ': booking CTA is inside the sticky parent boundary');
+    assert.equal(layout.bookingInsideMain, false, viewport.label + ': booking CTA is outside the fleet sticky boundary');
+    assert.equal(layout.removedSections, 0, viewport.label + ': operating hours, FAQ, and service-area sections are removed');
+    if (viewport.width >= 1025) {
+      assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
+      assert.equal(layout.desktopOnlyVisible, true, 'desktop: pickup zones and pre-booking guidance visible');
+    } else {
+      assert.equal(layout.desktopOnlyVisible, false, viewport.label + ': desktop-only guidance does not alter smaller-screen layout');
+    }
     assert.equal(layout.inclusionTitle, 'Fasilitas dan Harga Termasuk', viewport.label + ': right panel keeps the correct title');
     assert.equal(layout.inclusionCards, 6, viewport.label + ': all six included facilities remain visible');
     if (viewport.width >= 1280) assert.equal(layout.servicesColumns.split(' ').length, 4, 'desktop: all four transport service cards fit in one row');
@@ -106,22 +116,22 @@ try {
       assert.equal(layout.asidePosition, 'sticky', 'desktop: inclusion panel is sticky');
       assert.equal(layout.asideTop, '115px', 'desktop: inclusion panel clears the 95px master navbar');
       assert.ok(Math.abs(layout.asideWidth / (layout.mainWidth + layout.asideWidth) - .4) < .015, 'desktop: inclusion panel occupies approximately 40% of the two-column content');
-      await page.locator('#faq-sewa-mobil').evaluate(el => el.scrollIntoView({ block: 'start' }));
-      await page.evaluate(() => window.scrollBy(0, -125));
+      const fleetBox = await page.locator('#fleet').boundingBox();
+      await page.evaluate(y => window.scrollTo(0, y + 500), fleetBox.y);
       await page.waitForTimeout(120);
       const stickyMid = await page.locator('.bt-rental-benefits-sidebar').evaluate(el => el.getBoundingClientRect().top);
-      assert.ok(Math.abs(stickyMid - 115) <= 2, 'desktop: inclusion panel stays pinned while scrolling through the booking information');
+      assert.ok(Math.abs(stickyMid - 115) <= 2, 'desktop: inclusion panel stays pinned while scrolling through the fleet list');
       const headerMetrics = await page.locator('.bt-site-header').evaluate(el => ({top:el.getBoundingClientRect().top,position:getComputedStyle(el).position,transform:getComputedStyle(el).transform,parent:getComputedStyle(el.parentElement).overflowY,bodyHeight:document.body.getBoundingClientRect().height,scrollY:window.scrollY}));
       console.log('RENTAL STICKY HEADER METRICS '+JSON.stringify(headerMetrics));
       assert.ok(Math.abs(headerMetrics.top) <= 1, 'desktop: shared navbar remains pinned at the top while scrolling');
-      await page.locator('#rental-booking-cta').evaluate(el => el.scrollIntoView({ block: 'end' }));
+      await page.locator('#fleet').evaluate(el => el.scrollIntoView({ block: 'end' }));
       await page.waitForTimeout(120);
       const stopBoundary = await page.evaluate(() => {
         const aside = document.querySelector('.bt-rental-benefits-sidebar').getBoundingClientRect();
-        const grid = document.querySelector('.bt-rental-content-layout').getBoundingClientRect();
-        return { asideBottom: aside.bottom, gridBottom: grid.bottom };
+        const fleet = document.querySelector('#fleet').getBoundingClientRect();
+        return { asideBottom: aside.bottom, fleetBottom: fleet.bottom };
       });
-      assert.ok(stopBoundary.asideBottom <= stopBoundary.gridBottom + 1, 'desktop: sticky panel cannot pass the end of the PEMESANAN SEWA MOBIL section');
+      assert.ok(stopBoundary.asideBottom <= stopBoundary.fleetBottom + 1, 'desktop: sticky panel cannot pass the end of the vehicle list');
     } else {
       assert.equal(layout.asidePosition, 'static', viewport.label + ': sticky side panel is disabled outside desktop');
       assert.equal(await page.locator('.bt-rental-content-layout').evaluate(el => getComputedStyle(el).display), viewport.width <= 760 ? 'flex' : 'grid', viewport.label + ': content reflows without desktop sticky behavior');
