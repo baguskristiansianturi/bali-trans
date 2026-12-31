@@ -109,6 +109,7 @@ try {
   assert.doesNotMatch(pageCss, /\.bt-hero(?:-bg|-copy|-content)?\s*\{/,
     'One Day Tour stylesheet must not define or override homepage master hero rules');
   assert.doesNotMatch(pageCss, /dolphin-/i, 'One Day Tour stylesheet must not retain legacy Dolphin Tour selectors');
+  assert.doesNotMatch(await readFile(path.join(root, 'assets/js/pages/bedugul-live.js'), 'utf8'), /dolphin-|tour-hero-content|tour-hero-subtitle|tour-hero-facts/, 'One Day Tour CMS script must not retain stale Dolphin hero selectors');
   assert.doesNotMatch(await readFile(path.join(root, 'bedugul-tour.html'), 'utf8'), /assets\/css\/styles\.css/, 'Bedugul must not load the legacy combined stylesheet');
   assert.doesNotMatch(homeJs, /\.bt-home \.bt-hero(?:-bg|-copy|-content)?\s*\{/,
     'Homepage must not keep a second inline hero implementation');
@@ -195,6 +196,35 @@ try {
     await page.waitForFunction(() => !document.querySelector('.bt-secondary-nav')?.classList.contains('bt-discovery-search-open'), { timeout: 3000 });
   }
   console.log('PASS shared navbar scroll-search handoff on homepage and Bedugul');
+
+  const cmsFixture = {
+    slug: 'bedugul-tour-bali',
+    name: 'Bedugul CMS Regression',
+    summary: 'Ringkasan hero yang dikirim dari CMS untuk menguji integrasi template One Day Tour.',
+    content: {
+      image_url: 'https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&cs=tinysrgb&w=1920',
+      image_alt: 'Foto uji hero Bedugul',
+      description: 'Deskripsi uji CMS.'
+    },
+    rates: [],
+    itinerary_days: [],
+    faqs: [],
+    seo: {}
+  };
+  await bedugul.route('https://bali-trans-api-production.up.railway.app/api/v1/catalog/products/**', route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(cmsFixture) })
+  );
+  await bedugul.reload({ waitUntil: 'domcontentloaded' });
+  await bedugul.waitForFunction(() => document.querySelector('#bedugul-title')?.textContent.trim() === 'Bedugul CMS Regression');
+  const cmsHero = await bedugul.evaluate(() => ({
+    title: document.querySelector('#bedugul-title')?.textContent.trim(),
+    summary: document.querySelector('.bt-hero-content > p')?.textContent.trim(),
+    image: document.querySelector('.one-day-tour-hero-bg')?.getAttribute('src')
+  }));
+  assert.equal(cmsHero.title, cmsFixture.name, 'CMS must update the master hero heading');
+  assert.equal(cmsHero.summary, cmsFixture.summary, 'CMS must update the direct master hero paragraph');
+  assert.ok(cmsHero.image?.includes('27375301'), 'CMS image must update the master hero background image');
+  console.log('PASS CMS content updates One Day Tour master hero ' + JSON.stringify(cmsHero));
 
   for (const [page, label] of [[homepage, 'Homepage'], [bedugul, 'Bedugul']]) {
     await page.setViewportSize({ width: 1280, height: 900 });
