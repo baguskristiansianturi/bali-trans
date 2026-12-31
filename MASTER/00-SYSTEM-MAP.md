@@ -25,3 +25,9 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Admin and Member APIs expose receipt lists and separate receipt PDFs; Member access is scoped to the authenticated customer. Invoice PDF remains an invoice regardless of aggregate payment status.
 - UI now presents invoice download separately from per-payment receipt downloads.
 - Deployment/CI verification is pending. Historical payments are not backfilled. Automatic invoice generation at booking confirmation, itinerary, e-voucher issuance/redemption, and a complete visual redesign of the commercial invoice are not yet implemented.
+
+## Invoice and receipt production state — 2026-12-31
+- The commercial invoice PDF renderer now has a structured branded A4 layout; a receipt is a distinct PDF tied to one payment, not an invoice with a changed title.
+- Every newly recorded manual payment atomically creates one receipt row and unique RCT number. Admin and Member portals have separate receipt-list/download controls; Member API enforces customer ownership.
+- Production deployment `e994e044-b2a1-48e9-9342-d7990cd045ac` succeeded. `/readyz` returned 200; Admin and Member portal entry screens passed Railway browser verifiers. Backend tests, Go vet, API build, and container build passed.
+- Historical payments are not backfilled. Automatic invoice issuance at booking confirmation, itinerary, e-voucher issue/redemption, and automated email/WhatsApp delivery remain unimplemented.
