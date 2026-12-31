@@ -78,7 +78,7 @@ try{
    if(path==='/api/v1/admin/fleet/units'&&method==='POST'){const b=req.postDataJSON();const item={id:'unit-ci-1',vehicle_model_id:b.vehicle_model_id,unit_code:b.unit_code,license_plate:b.license_plate||'',model_year:b.model_year,ownership_type:b.ownership_type,operational_status:b.operational_status,make:'Toyota',model:'Avanza'};units=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/status')return json(200,{id:'unit-ci-1',operational_status:req.postDataJSON().status});
    if(path==='/api/v1/admin/fleet/calendar'&&method==='GET')return json(200,{events:fleetBlocks});
-   if(path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&method==='POST'){const b=req.postDataJSON(),item={id:'block-ci-'+(fleetBlocks.length+1),type:'block',unit_id:'unit-ci-1',starts_at:b.starts_at,ends_at:b.ends_at,status:'active',reference:b.reason,notes:b.notes||''};fleetBlocks.push(item);return json(201,item)}
+   if(path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&method==='POST'){const b=req.postDataJSON(),item={id:'block-ci-'+(fleetBlocks.length+1),type:'block',unit_id:'unit-ci-1',vehicle:'Toyota Avanza',unit_label:'DK 1234 CI',starts_at:b.starts_at,ends_at:b.ends_at,status:'active',reference:b.reason,notes:b.notes||''};fleetBlocks.push(item);return json(201,item)}
    if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]});
    return json(404,{error:'Unmocked '+method+' '+path});
   });
@@ -235,7 +235,7 @@ try{
   await page.locator('#fleetBlockForm [name=reason]').selectOption('maintenance');
   await page.locator('#fleetBlockForm [name=notes]').fill('CI maintenance block');
   await page.locator('#fleetBlockForm button[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#fleetCalendarEvents')?.textContent.includes('Perawatan kendaraan'));
+  await page.waitForFunction(()=>document.querySelector('#fleetCalendarEvents')?.textContent.includes('Perawatan kendaraan')&&document.querySelector('#fleetCalendarEvents')?.textContent.includes('Toyota Avanza')&&document.querySelector('#fleetCalendarEvents')?.textContent.includes('DK 1234 CI'));
   const blockRequest=requests.find(x=>x.path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&x.method==='POST');
   if(!blockRequest)throw new Error('Quick block did not create a physical-unit schedule block');
   const blockBody=JSON.parse(blockRequest.body);
