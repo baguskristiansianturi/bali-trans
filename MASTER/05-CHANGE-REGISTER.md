@@ -87,3 +87,10 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Pada desktop, padding bawah section armada dan kolom kiri dihilangkan agar batas parent sticky berhenti tepat pada garis tipis setelah kendaraan terakhir, bukan melewati garis tersebut.
 - Jarak horizontal antarkolom dipertahankan konsisten 40px. Pada mobile/tablet tidak ada sticky kanan; susunan bertumpuk dan jarak vertikal yang sudah ada tetap dipertahankan.
 - Regression test mengukur posisi garis akhir daftar armada terhadap batas bawah kolom kiri dan memeriksa gap desktop 40px.
+
+
+## 31 Desember 2026 — Jarak akhir armada, batas sticky, dan CTA
+- Garis tipis akhir daftar mobil menjadi acuan jarak: panel sticky desktop berhenti 50px sebelum garis.
+- Daftar armada menyisakan 50px setelah garis, lalu CTA pemesanan dimulai 50px setelah section armada.
+- Jarak bawah daftar dan CTA 50px berlaku pada seluruh ukuran layar; sticky clearance 50px hanya berlaku pada desktop. Tablet/mobile tetap tanpa sticky.
+- Regression mengukur posisi panel terhadap divider, padding daftar 50px, serta jarak CTA 50px pada desktop/tablet/mobile.
