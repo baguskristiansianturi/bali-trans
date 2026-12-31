@@ -116,3 +116,12 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Daftar armada memiliki ruang 50px setelah garis; CTA dimulai tepat 50px setelah garis yang sama (bukan 100px akibat margin ganda).
 - Ruang 50px antara garis dan CTA berlaku pada seluruh ukuran layar; sticky clearance 50px hanya berlaku pada desktop. Tablet/mobile tetap tanpa sticky.
 - Regression mengukur posisi panel terhadap divider, jarak garis-ke-CTA 50px, serta responsif desktop/tablet/mobile.
+
+
+## 31 Desember 2026 — Refactor layout armada dan garis batas sticky desktop
+- CSS layout sewa mobil dirapikan: aturan grid/sidebar, ukuran kolom 300–340px, gap 40px, ikon 23px, dan zona/ketentuan desktop dikonsolidasikan dalam satu blok responsif; override layout duplikat di ujung stylesheet dihapus. Tidak ada JavaScript baru untuk mengatur geometri.
+- Desktop menggunakan satu divider visual lintas kedua kolom yang sejajar dengan garis akhir daftar kendaraan. Garis lokal armada disenyapkan pada desktop agar tidak bertumpuk.
+- Panel sticky berhenti 50px di atas divider bersama. Grid berakhir 50px di bawah divider, dan CTA dimulai tepat 50px setelah divider. Sticky tetap terikat pada tinggi daftar armada, bukan konten lain.
+- Mobile/tablet tetap memakai urutan dan styling existing tanpa pseudo-divider lintas kolom dan tanpa sticky.
+- Regression browser mengukur lebar divider bersama, keselarasan terhadap garis akhir fleet, jarak panel dan CTA 50px, serta viewport 390/768/1280px.
+- Perubahan hanya CSS/HTML cache dan regression test; tidak menambah JavaScript runtime, request jaringan, font, gambar, atau metadata SEO.
