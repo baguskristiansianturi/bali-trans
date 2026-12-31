@@ -780,5 +780,7 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menampilkan pilihan Regular (per kendaraan) dan Inclusive (per orang); harga satuan dan total dibaca dari rate katalog CMS Bedugul dan dihitung otomatis sesuai kuantitas.
 - [x] Mengaktifkan hanya Bayar nanti di hari tour; transfer bank dan pembayaran online ditampilkan terkunci.
 - [x] Menyediakan ringkasan konfirmasi tanpa mengklaim reservasi tersimpan atau terkonfirmasi karena endpoint create-booking/invoice/payment belum tersedia untuk integrasi frontend.
-- [ ] Uji alur browser pada desktop/mobile dan verifikasi data rate live dari API katalog.
+- [x] Uji alur browser pada viewport 390px dan 1280px; kedua paket berhasil dimuat dari API katalog dan total terhitung otomatis. Inclusive teruji Rp490.000/orang × 3 = Rp1.470.000; Regular diuji terhadap rate live per kendaraan × 2.
 - [ ] Tahap berikutnya: sambungkan submit pemesanan ke backend, validasi server-side, nomor booking, dan status reservasi sebelum mengaktifkan konfirmasi final.
+- [x] Deployment GitHub Pages berhasil pada commit `80d69de889d5f80d0185345e65291edd502a9571`.
+- [ ] Validasi keseluruhan masih terhenti pada regression lama shared-shell `about-us.html` (lebar search navbar); Bedugul hero dan booking browser smoke berhasil.

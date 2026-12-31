@@ -96,3 +96,5 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - Harga tidak ditulis statis di UI; baca rate katalog CMS dan hitung total berdasarkan unit `per_vehicle` atau `per_person`.
 - Tahap review menampilkan ringkasan dan hanya metode Bayar nanti di hari tour yang aktif. Metode online tetap terkunci sampai integrasi pembayaran siap.
 - Status konfirmasi UI tidak boleh dinyatakan sebagai reservasi berhasil sebelum backend menyimpan booking dan mengembalikan referensi/status.
+
+- Browser smoke awal form Bedugul lulus pada 390px dan 1280px, termasuk kedua jenis tarif, total otomatis, review, opsi bayar nanti, metode terkunci, dan layar ringkasan konfirmasi. Full repository validation memiliki kegagalan terpisah pada regression navbar `about-us.html`.

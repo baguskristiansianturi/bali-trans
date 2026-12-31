@@ -404,3 +404,5 @@ Template One Day Tour kini menetapkan hero full-bleed viewport dengan isi mengik
 - Rate dibaca dari `GET /api/v1/catalog/products/bedugul-tour-bali`; Regular dikenali sebagai tarif per kendaraan dan Inclusive sebagai tarif per orang. Kuantitas menentukan total.
 - Tahap 2 hanya mengizinkan Bayar nanti di hari tour. Metode transfer dan online payment bersifat disabled/terkunci.
 - Tahap 3 adalah konfirmasi antarmuka, bukan bukti reservasi tersimpan. Belum ada integrasi create-booking, invoice, pembayaran, atau penyimpanan server pada alur ini.
+
+- Pengujian browser booking: berhasil pada lebar 390px dan 1280px; pengambilan dua rate katalog, kalkulasi Regular dan Inclusive, navigasi review/konfirmasi UI, metode pembayaran terkunci, serta validasi consent teruji. Ini belum menguji penyimpanan booking backend.
