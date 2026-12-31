@@ -54,4 +54,6 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Mengganti hero tiruan `.bt-home-hero` dengan struktur `.bt-hero` master dan mempertahankan form tanggal, tanggal kembali, jumlah penumpang, serta tombol pencarian sebagai konten khusus.
 - Mengubah susunan konten desktop menjadi 60/40: armada dan konten lanjutan hingga CTA pemesanan di kiri, panel fasilitas/harga termasuk di kanan.
 - Panel kanan sticky di bawah navbar dan dibatasi oleh wrapper sampai akhir section **PEMESANAN SEWA MOBIL**. Tablet/mobile kembali ke alur satu kolom tanpa sticky.
-- Menambahkan browser regression untuk master header/footer, hero alignment, proporsi kolom, sticky scroll, stop boundary, dan responsive reflow. CI/deploy production menunggu verifikasi.
+- Browser regression khusus rental lulus pada 390px, 768px, dan 1280px; panel 40% terbukti sticky sampai batas section pemesanan dan non-sticky pada tablet/mobile.
+- GitHub Pages deploy run `52971840087` SUCCESS pada commit `48e1a44cb74941905992541977974ca17430e199`.
+- Full source validation masih gagal hanya pada regression navbar `about-us.html` yang sudah diketahui; bukan pada test rental yang lulus.
