@@ -643,3 +643,12 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Menambahkan regression browser untuk ukuran 320/390/768/1280px, dimensi master, proporsi konten, foto/kredit, kedua CTA, dan horizontal overflow.
 - [ ] Menunggu hasil validasi CI dan deployment GitHub Pages sebelum menyatakan tampilan live terverifikasi.
 
+
+
+## 31 Desember 2026 — Koreksi tinggi dan ruang vertikal hero Bedugul
+
+- [x] Menyamakan tinggi minimum hero dengan master homepage: 315px desktop dan 350px mobile.
+- [x] Menyamakan padding isi hero: 70px atas/69px bawah desktop; 65px atas/20px bawah mobile.
+- [x] Pada mobile, isi hero mengikuti perilaku master dengan posisi menempel ke bawah (align-items:flex-end).
+- [x] Tombol booking dan itinerary serta gambar latar tetap dipertahankan.
+- [ ] Menunggu regression browser dan deployment.
