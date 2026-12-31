@@ -84,9 +84,9 @@ func fleetCategoryLeadTimeDays(category string)(int,bool){
  switch strings.ToLower(strings.TrimSpace(category)) {
  case "reguler": return 2,true
  case "premium": return 3,true
- case "minivan": return 4,true
- case "luxury": return 5,true
- case "bus","super-bus": return 7,true
+ case "luxury": return 4,true
+ case "minibus", "minivan": return 5,true // minivan is retained as a legacy category slug.
+ case "bus", "super-bus": return 7,true
  default: return 0,false
  }
 }
