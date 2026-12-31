@@ -317,6 +317,7 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Delapan bagian konten mengikuti jarak 60px antararea konten pada desktop, tablet, dan mobile.
 - Implementasi memakai padding bawah 30px pada section sebelumnya dan padding atas 30px pada section berikutnya; section pertama memiliki padding atas 60px setelah hero.
 - Section CTA terakhir memakai padding atas 30px sehingga tetap berjarak 60px dari konten FAQ sebelumnya.
+- Panel bantuan “Perlu bantuan menentukan pilihan?” berada 60px setelah langkah pemesanan, termasuk pada mobile.
 - Heading section menggunakan alignment kiri; termasuk heading FAQ dan heading CTA penutup.
 - Aturan berlaku khusus selector .pt-section, .pt-intro, .pt-final, dan .pt-heading pada assets/css/pages/bali-private-day-tour.css; tidak mengubah ritme homepage atau halaman lain.
 - Regression browser pada scripts/private-tour-hero-smoke.mjs memeriksa spacing, heading alignment, dan overflow pada viewport 320/390/768/1280px.
