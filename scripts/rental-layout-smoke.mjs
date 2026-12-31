@@ -162,7 +162,7 @@ try {
          priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs-row'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize};})(),
          availability: (()=>{const el=card.querySelector('.bt-vehicle-availability');if(!el)return {display:'none',heading:'',dateCount:0,totalDates:0,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:[]};const dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
         columns: getComputedStyle(card).gridTemplateColumns,
-        copyColumns: getComputedStyle(copy).gridTemplateColumns.split(' ').length
+        copyColumns: (getComputedStyle(copy).gridTemplateColumns.match(/minmax\(/g)||[]).length
       };
     });
     assert.ok(vehicleFrame, viewport.label + ': first vehicle photo frame exists');
