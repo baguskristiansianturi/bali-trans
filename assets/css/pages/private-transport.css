@@ -1497,8 +1497,17 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 }
 @media(max-width:760px){
  .bt-rental-page .bt-vehicle-specs-row{display:block;margin:0}
- .bt-rental-page .bt-vehicle-price-top,.bt-rental-page .bt-vehicle-availability{display:none}
+ .bt-rental-page .bt-vehicle-price-top{display:none}
  .bt-rental-page .bt-vehicle-price-mobile{display:block;flex:1 1 auto;min-width:0}
- .bt-rental-page .bt-vehicle-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:7px;margin:0;padding-top:8px;border-top:1px solid #edf1f4}
- .bt-rental-page .bt-vehicle-action{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;width:auto;margin:0}
+ .bt-rental-page .bt-vehicle-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 7px;margin:0;padding-top:9px;border-top:1px solid #edf1f4;min-width:0}
+ .bt-rental-page .bt-vehicle-availability{display:block;grid-column:1/-1;min-width:0}
+ .bt-rental-page .bt-availability-heading{display:block;margin:0 0 6px;color:#6d7f8d;font-size:9px;line-height:1.2;font-weight:700;letter-spacing:.015em}
+ .bt-rental-page .bt-availability-dates{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;overflow:visible}
+ .bt-rental-page .bt-availability-date{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:39px;padding:5px 5px;border:1px solid #e1e7eb;border-radius:5px;background:#fff;color:#526d7e;font-size:9px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .bt-rental-page .bt-availability-date.is-available{border-color:#dce8e1;background:#fbfdfb;color:#397257}
+ .bt-rental-page .bt-availability-date.is-booking-window,.bt-rental-page .bt-availability-date.is-partner-pending{border-color:#e5e9ed;background:#fafbfc;color:#7c8992}
+ .bt-rental-page .bt-availability-date.is-unavailable{border-color:#e8e9ea;background:#f8f9fa;color:#9aa2a8;text-decoration:line-through;text-decoration-thickness:1px}
+ .bt-rental-page .bt-availability-date.is-unknown{border-color:#e5e9ed;background:#fafbfc;color:#929da5}
+ .bt-rental-page .bt-availability-loading{display:block;color:#8795a0;font-size:9px;line-height:1.4}
+ .bt-rental-page .bt-vehicle-action{display:flex;grid-column:2;grid-row:2;flex:0 0 auto;align-items:center;justify-content:flex-end;width:auto;margin:0}
 }
