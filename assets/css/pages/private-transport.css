@@ -1519,7 +1519,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-card{
   position:relative;
   display:grid;
-  grid-template-columns:minmax(235px,31%) minmax(0,1fr) minmax(175px,205px);
+  grid-template-columns:minmax(245px,calc(31% + 10px)) minmax(0,1fr) minmax(175px,205px);
   grid-template-rows:55px minmax(60px,1fr) 63px;
   align-items:stretch;
   min-height:178px;
