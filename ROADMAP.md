@@ -216,3 +216,8 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - [x] GitHub Pages deployment run `53022149322` SUCCESS pada commit `d7997d598b1e1c19dbf1288746915b2022ba9d9e`; URL publik: `https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html`.
 - [x] Bali Trans SEO Monitor run `53022149679` SUCCESS.
 - [ ] Workflow validasi sumber keseluruhan run `53022149365` masih gagal pada regression shared shell yang sudah ada: `about-us.html` open search tidak memenuhi proporsi sekitar 40% secondary navbar. Langkah regression rental pada workflow yang sama telah lulus; kegagalan tersebut bukan berasal dari halaman sewa mobil.
+
+
+## 1 Januari 2027 — Kalender ketersediaan armada pada kartu rental
+
+Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan baris spesifikasi (kapasitas penumpang dan bagasi) untuk desktop dan tablet. Area bawah menampilkan label Available dan tanggal ketersediaan aktual dari endpoint `/fleet/availability` untuk tujuh hari berjalan ke depan; setiap tanggal diperiksa sebagai rentang satu hari dengan cache dinonaktifkan. Desktop menampilkan tujuh tanggal, tablet empat tanggal, dan mobile menyembunyikan kalender serta mempertahankan tata letak harga ringkas. Tombol Lihat Detail memiliki kolom aksi khusus 90px desktop / 80px tablet. Status yang tidak berhasil diperoleh dari API ditampilkan sebagai belum diketahui, bukan diasumsikan tersedia. Browser regression mencakup ketiga breakpoint.
