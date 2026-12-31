@@ -161,7 +161,7 @@ try {
         photoMarginLeft: getComputedStyle(photo).marginLeft,
         copyRight: copyRect.right,
         bottomRow: (() => { const row=card.querySelector('.bt-vehicle-bottom'), price=window.innerWidth<=760?card.querySelector('.bt-vehicle-price-mobile'):window.innerWidth>=1025?card.querySelector('.bt-vehicle-availability'):card.querySelector('.bt-vehicle-action'), action=card.querySelector('.bt-vehicle-action'); const a=price.getBoundingClientRect(), b=action.getBoundingClientRect(); return {alignItems:getComputedStyle(row).alignItems,flexWrap:getComputedStyle(row).flexWrap,priceCenter:(a.top+a.bottom)/2,actionCenter:(b.top+b.bottom)/2,actionLeft:b.left,actionRight:b.right,copyRight:copyRect.right}; })(),
-         priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs-row'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize};})(),
+         priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,hasStrikethrough:!!el.querySelector('del'),amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize,objectFit:getComputedStyle(card.querySelector('.bt-vehicle-seo-image')).objectFit};})(),
          availability: (()=>{const el=card.querySelector('.bt-vehicle-availability');if(!el)return {display:'none',heading:'',dateCount:0,totalDates:0,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:[]};const dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
         columns: getComputedStyle(card).gridTemplateColumns,
         copyColumns: getComputedStyle(copy).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length
@@ -169,9 +169,12 @@ try {
     });
     assert.ok(vehicleFrame, viewport.label + ': first vehicle photo frame exists');
     if (viewport.width >= 1025) {
-      assert.equal(vehicleFrame.priceTop.display, 'block', 'desktop: price occupies the dedicated third visual column');
-      assert.equal(vehicleFrame.copyColumns, 2, 'desktop: vehicle information copy splits into details and a fixed price/action column');
-      assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'desktop: starting-price label appears above the amount');
+      assert.equal(vehicleFrame.cardColumns, 3, 'desktop: vehicle card has separate photo, information, and price/action columns');
+      assert.ok(vehicleFrame.photoTouchesLeftBorder, 'desktop: vehicle photo reaches the full card left border');
+      assert.equal(vehicleFrame.priceTop.display, 'flex', 'desktop: price occupies the dedicated third column');
+      assert.equal(vehicleFrame.priceTop.hasStrikethrough, true, 'desktop: discounted price replaces the starting-price label with a strikethrough original price');
+      assert.equal(vehicleFrame.priceTop.kicker, undefined, 'desktop: discounted price does not repeat the starting-price label');
+      assert.equal(vehicleFrame.priceTop.objectFit, 'contain', 'desktop: full vehicle image is visible without cropping');
       assert.ok(Math.abs(vehicleFrame.priceTop.center-vehicleFrame.priceTop.specCenter)<=8, 'desktop: price aligns vertically with passenger and luggage specifications');
       assert.equal(vehicleFrame.priceTop.amountColor, 'rgb(23, 52, 78)', 'desktop: price uses professional navy typography, not orange');
       assert.ok(vehicleFrame.priceTop.amountFont.toLowerCase().includes('inter'), 'desktop: price uses Inter numeric typography');
