@@ -83,7 +83,7 @@ func hasAvailableRentalFleet(ctx context.Context,db *pgxpool.Pool,productID stri
  err:=db.QueryRow(ctx,`SELECT EXISTS(SELECT 1 FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN LATERAL (SELECT COUNT(*) unit_count,COALESCE(SUM(COALESCE(u.passenger_capacity,0)),0) capacity FROM fleet_units u WHERE u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)'))) units ON TRUE WHERE c.product_id=$1 AND units.unit_count>=c.minimum_units AND units.capacity>=$4)`,productID,start,end,passengers).Scan(&available)
  return available,err
 }
-func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string,start,end time.Time,passengers int)error{
+func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string,start,end time.Time,passengers int,enforceInitialLeadTime bool)error{
  type candidate struct{model string;minimum int;unit string;capacity int;plate string}
  rows,err:=tx.Query(ctx,`SELECT m.id::text,c.minimum_units,u.id::text,COALESCE(m.passenger_capacity,0),COALESCE(u.license_plate,'') FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' WHERE c.product_id=$1 AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)')) ORDER BY c.is_default DESC,m.make,m.model,u.license_plate,u.id FOR UPDATE OF u SKIP LOCKED`,productID,start,end)
  if err!=nil{return err};candidates:=[]candidate{}
@@ -94,6 +94,33 @@ func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string
  for _,model:=range order{list:=byModel[model];if len(list)==0{continue};need:=list[0].minimum;chosen:=[]candidate{};capacity:=0
   for _,x:=range list{chosen=append(chosen,x);capacity+=x.capacity;if len(chosen)>=need&&capacity>=passengers{break}}
   if len(chosen)<need||capacity<passengers{continue}
+  if enforceInitialLeadTime {
+   ready:=true
+   for _,x:=range chosen {
+    var category string;var previousEnd *time.Time
+    err:=tx.QueryRow(ctx,`SELECT cat.slug,MAX(prev.ends_at)
+     FROM fleet_units u JOIN fleet_vehicle_models m ON m.id=u.vehicle_model_id
+     JOIN fleet_vehicle_categories cat ON cat.id=m.category_id
+     LEFT JOIN LATERAL (
+      SELECT b.ends_at FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.ends_at<$2
+      UNION ALL
+      SELECT a.ends_at FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed')
+       AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.ends_at<$2
+     ) prev ON TRUE WHERE u.id=$1 GROUP BY cat.slug`,x.unit,start).Scan(&category,&previousEnd)
+    if err!=nil{return err}
+    loc,locErr:=time.LoadLocation("Asia/Makassar");if locErr!=nil{return locErr}
+    requestedDate:=start.In(loc).Format("2006-01-02")
+    if previousEnd!=nil {
+     earliest:=previousEnd.In(loc).AddDate(0,0,1).Format("2006-01-02")
+     if requestedDate<earliest {ready=false;break}
+    } else {
+     lead:=2;if category=="bus"||category=="super-bus"{lead=5}
+     earliest:=time.Now().In(loc).AddDate(0,0,lead).Format("2006-01-02")
+     if requestedDate<earliest {ready=false;break}
+    }
+   }
+   if !ready {continue}
+  }
   for _,x:=range chosen{if _,err:=tx.Exec(ctx,`INSERT INTO booking_vehicle_allocations(booking_item_id,fleet_unit_id,starts_at,ends_at,status,hold_expires_at) VALUES($1,$2,$3,$4,'held',NULL)`,itemID,x.unit,start,end);err!=nil{return err}}
   return nil
  }
