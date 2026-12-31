@@ -154,10 +154,10 @@ try {
         bookingHref: hero.querySelector('.one-day-tour-booking-cta')?.getAttribute('href'),
         itineraryText: hero.querySelector('.one-day-tour-itinerary-cta')?.innerText.trim(),
         itineraryHref: hero.querySelector('.one-day-tour-itinerary-cta')?.getAttribute('href'),
-        buttonCount: hero.querySelectorAll('.one-day-tour-hero-actions .tour-primary-cta').length
+        buttonCount: hero.querySelectorAll('.one-day-tour-hero-actions .tour-primary-cta').length,\n        buttonIcons: [...hero.querySelectorAll('.one-day-tour-hero-actions .tour-primary-cta')].map(button => button.querySelector('svg.one-day-tour-button-icon')?.getAttribute('viewBox') || null),\n        creditLink: hero.querySelector('.one-day-tour-hero-photo-credit a')?.getAttribute('href')
       };
     });
-    assert.ok(content.documentWidth <= width + 2, 'Horizontal overflow at ' + width + 'px');
+    assert.ok(content.documentWidth <= width + 2, 'Horizontal overflow at ' + width + 'px');\n    assert.ok(Math.abs(actual.heroRect.left) <= 1 && Math.abs(actual.heroRect.right - width) <= 1, 'Bedugul hero must span the complete viewport width at ' + width + 'px');
     assert.match(content.label || '', /NORMAL TRIP/);
     assert.equal(content.breadcrumbCount, 3);
     assert.match(content.heading || '', /Bedugul Tour Bali/);
@@ -165,7 +165,7 @@ try {
     assert.ok(content.image?.includes('images.pexels.com'));
     assert.match(content.credit || '', /Lucas Tran \/ Pexels/);
     assert.equal(content.creditPosition, 'absolute', 'Bedugul photo credit must be removed from the hero flex content flow');
-    assert.equal(content.buttonCount, 2);
+    assert.equal(content.buttonCount, 2);\n    assert.deepEqual(content.buttonIcons, ['0 0 24 24','0 0 24 24'], 'Both hero CTAs must contain self-hosted inline SVG icons');\n    assert.equal(content.creditLink, 'https://www.pexels.com/', 'Photo credit must expose a working Pexels link');
     assert.equal(content.bookingText, 'Booking sekarang');
     assert.ok(content.bookingHref?.startsWith('https://wa.me/'));
     assert.equal(content.itineraryText, 'Tambahkan ke itinerary');
@@ -182,7 +182,7 @@ try {
     } else {
       assert.notEqual(pageNav.secondaryDisplay, 'none');
     }
-    console.log('PASS homepage master hero + shared navbar ' + width + 'px');
+    const cardAudit = await bedugul.evaluate(() => {\n      const row = document.querySelector('.tour-recommendation-row');\n      const cards = [...document.querySelectorAll('.tour-recommendation-card')];\n      return { display: getComputedStyle(row).display, columns: getComputedStyle(row).gridTemplateColumns, count: cards.length, cards: cards.map(card => ({display:getComputedStyle(card).display, imageHeight:card.querySelector('img')?.getBoundingClientRect().height, bodyDisplay:getComputedStyle(card.querySelector('.tour-recommendation-body')).display, title:card.querySelector('strong')?.textContent.trim()})) };\n    });\n    assert.equal(cardAudit.display, 'grid', 'Recommendation cards must render in a grid at ' + width + 'px');\n    assert.equal(cardAudit.count, 6, 'Bedugul page must render three destination cards and three related tour cards');\n    assert.ok(cardAudit.cards.every(card => card.imageHeight > 100 && card.bodyDisplay === 'flex' && card.title), 'Every recommendation card must have a visible image and structured body: ' + JSON.stringify(cardAudit));\n    if (width <= 700) assert.ok(cardAudit.cards.every(card => card.display === 'grid'), 'Mobile recommendation cards must use the horizontal image/content layout');\n    console.log('PASS homepage master hero + cards + shared navbar ' + width + 'px ' + JSON.stringify(cardAudit));
   }
 
   for (const page of [homepage, bedugul]) {
