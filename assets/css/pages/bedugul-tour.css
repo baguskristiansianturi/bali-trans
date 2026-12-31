@@ -1,187 +1,155 @@
 /* Bedugul Tour — one clean, mobile-first stylesheet. */
-html,body.bt-bedugul-page{width:100%;max-width:100%;margin:0;padding:0;overflow-x:clip}
 body.bt-bedugul-page{background:#fff}
-body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::after{box-sizing:border-box}
-.bedugul-landing-page{--ink:#172b4d;--body:#52657a;--muted:#718096;--line:#e5eaf0;--pale:#f6f8fb;width:100%;max-width:100%;min-width:0;margin:0;padding:0;overflow:hidden;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
-.bedugul-landing-page img{display:block;max-width:100%}
-.bedugul-landing-page h1,.bedugul-landing-page h2,.bedugul-landing-page h3,.bedugul-landing-page p{overflow-wrap:anywhere}
+.one-day-tour-page{--ink:#172b4d;--body:#52657a;--muted:#718096;--line:#e5eaf0;--pale:#f6f8fb;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.one-day-tour-page *,.one-day-tour-page *::before,.one-day-tour-page *::after{box-sizing:border-box}
+.one-day-tour-page img{display:block;max-width:100%}
+.one-day-tour-page h1,.one-day-tour-page h2,.one-day-tour-page h3,.one-day-tour-page p{overflow-wrap:anywhere}
 
+.one-day-tour-page .one-day-tour-hero-photo-credit{position:absolute;right:max(20px,calc((100vw - 1180px)/2));bottom:9px;z-index:1;color:rgba(255,255,255,.78);font-size:9px;line-height:1.4;text-decoration:none}
+.one-day-tour-page .one-day-tour-hero-photo-credit:hover{color:#fff;text-decoration:underline}
+.one-day-tour-page .tour-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;color:rgba(255,255,255,.82);font-size:11px;line-height:1.5}
+.one-day-tour-page .tour-breadcrumb a{color:inherit;text-decoration:none}
+.one-day-tour-page .tour-breadcrumb [aria-current]{color:#fff;font-weight:600}
+.one-day-tour-page .tour-eyebrow{display:block;margin:0 0 11px;color:#c5e8ff;font-size:10px;font-weight:600;letter-spacing:.15em;line-height:1.5}
 
-
-
-
-.bedugul-landing-page .bedugul-hero-photo-credit{position:absolute;right:max(20px,calc((100vw - 1180px)/2));bottom:9px;z-index:1;color:rgba(255,255,255,.78);font-size:9px;line-height:1.4;text-decoration:none}
-.bedugul-landing-page .bedugul-hero-photo-credit:hover{color:#fff;text-decoration:underline}
-.bedugul-landing-page .dolphin-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;color:rgba(255,255,255,.82);font-size:11px;line-height:1.5}
-.bedugul-landing-page .dolphin-breadcrumb a{color:inherit;text-decoration:none}
-.bedugul-landing-page .dolphin-breadcrumb [aria-current]{color:#fff;font-weight:600}
-.bedugul-landing-page .dolphin-eyebrow{display:block;margin:0 0 11px;color:#c5e8ff;font-size:10px;font-weight:600;letter-spacing:.15em;line-height:1.5}
-
-
-
-
-
-
-.bedugul-landing-page .dolphin-primary-cta{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border:0;border-radius:6px;background:#172b4d;color:#fff!important;font-size:12px;font-weight:600;text-decoration:none}
-.bedugul-landing-page .dolphin-primary-cta:hover{background:#263e61}
-.bedugul-landing-page .dolphin-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(1180px,calc(100% - 48px));margin:18px auto 0;padding:18px 20px;background:#f7f9fb;border:1px solid #edf0f3;border-radius:10px}
-.bedugul-landing-page .dolphin-benefit{display:flex;min-width:0;align-items:flex-start;gap:11px;padding:5px}
-.bedugul-landing-page .dolphin-benefit>span{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#edf1f4;color:#6f8798;font-size:15px}
-.bedugul-landing-page .dolphin-benefit strong{display:block;margin:1px 0 4px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.4}
-.bedugul-landing-page .dolphin-benefit p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
-.bedugul-landing-page .dolphin-landing-section,.bedugul-landing-page .dolphin-related-section{width:min(1180px,calc(100% - 48px));min-width:0;margin:38px auto 0}
-.bedugul-landing-page .dolphin-description-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
-.bedugul-landing-page .dolphin-description-copy,.bedugul-landing-page .dolphin-description-media{min-width:0}
-.bedugul-landing-page .dolphin-description-copy h2,.bedugul-landing-page .dolphin-section-heading h2,.bedugul-landing-page .dolphin-section-intro h2,.bedugul-landing-page .dolphin-info-panel h2{margin:0 0 12px;color:var(--ink);font-size:clamp(23px,2.6vw,30px);font-weight:550;letter-spacing:-.03em;line-height:1.22}
-.bedugul-landing-page .dolphin-description-copy p{margin:19px 0 0;color:var(--body);font-size:14px;line-height:1.9}
-.bedugul-landing-page .dolphin-section-heading p,.bedugul-landing-page .dolphin-section-intro p,.bedugul-landing-page .dolphin-info-panel>p{margin:0 0 12px;color:var(--body);font-size:13px;line-height:1.75}
-.bedugul-landing-page .dolphin-description-media{overflow:hidden;border-radius:10px;background:#eef2f5}
-.bedugul-landing-page .dolphin-description-media img{width:100%;height:340px;object-fit:cover}
-.bedugul-landing-page .dolphin-section-heading{margin:0 0 18px}
-.bedugul-landing-page .dolphin-itinerary-layout{display:block}
-.bedugul-landing-page .dolphin-timeline{max-width:850px;margin:0 auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.bedugul-landing-page .dolphin-timeline-item{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:11px;align-items:start;padding:14px 0;border-bottom:1px solid #edf0f3}
-.bedugul-landing-page .dolphin-timeline-item:last-of-type{border-bottom:0}
-.bedugul-landing-page .dolphin-timeline-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eef2f5;color:#526b7f;font-size:10px;font-weight:600}
-.bedugul-landing-page .dolphin-timeline-time{padding-top:5px;color:var(--muted);font-size:11px;font-weight:550}
-.bedugul-landing-page .dolphin-timeline-copy h3{margin:2px 0 4px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.45}
-.bedugul-landing-page .dolphin-timeline-copy p{margin:0;color:var(--body);font-size:12px;line-height:1.65}
-.bedugul-landing-page .dolphin-itinerary-note{margin:12px 0 0;padding:12px;border-radius:7px;background:#f7f9fb;color:var(--muted);font-size:11px;line-height:1.6}
-.bedugul-landing-page .dolphin-section-intro{margin:0 0 20px;padding:0;background:transparent;border:0;border-radius:0}
-.bedugul-landing-page .dolphin-package-principle{display:flex;flex-wrap:wrap;gap:18px;margin-top:17px}
-.bedugul-landing-page .dolphin-package-principle span{display:flex;align-items:center;gap:8px;color:#53687b;font-size:12px;font-weight:500}
-.bedugul-landing-page .dolphin-package-principle i{color:#6f8798}
-.bedugul-landing-page .bedugul-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch}
-.bedugul-landing-page .dolphin-package-card{display:flex;min-width:0;overflow:hidden;border:1px solid #dfe6ed;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(23,43,77,.045)}
-.bedugul-landing-page .dolphin-package-card-body{display:flex;flex:1;flex-direction:column;padding:24px}
-.bedugul-landing-page .bedugul-package-heading{padding-bottom:17px;border-bottom:1px solid #edf0f3}
-.bedugul-landing-page .dolphin-package-tag{display:block;margin:0 0 10px;padding:0;background:none;color:#8291a1;font-size:10px;font-weight:650;letter-spacing:.13em}
-.bedugul-landing-page .dolphin-package-card h3{margin:0 0 6px;color:var(--ink);font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.3}
-.bedugul-landing-page .bedugul-package-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-.bedugul-landing-page .bedugul-package-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0;padding:20px 0 18px;border-bottom:1px solid #edf0f3;background:none}
-.bedugul-landing-page .bedugul-package-price small{flex-basis:100%;color:var(--muted);font-size:11px;line-height:1.3}
-.bedugul-landing-page .bedugul-package-price strong{color:var(--ink);font-size:30px;font-weight:700;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
-.bedugul-landing-page .bedugul-package-price span{color:var(--body);font-size:13px;font-weight:500}
-.bedugul-landing-page .bedugul-package-inclusions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:19px 0 20px;flex:1}
-.bedugul-landing-page .bedugul-inclusion-group{min-width:0;margin:0}
-.bedugul-landing-page .bedugul-inclusion-group h4{margin:0 0 12px;color:var(--ink);font-size:12px;font-weight:650}
-.bedugul-landing-page .bedugul-inclusion-group .dolphin-inclusion-list{margin:0}
-.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
-.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li{position:relative;padding-left:23px;color:var(--body);font-size:11px;line-height:1.55}
-.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li::before{position:absolute;left:0;top:0;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:10px;font-weight:800}
-.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li.is-included::before{content:"✓";background:#e8f3ec;color:#24734d}
-.bedugul-landing-page .dolphin-package-card .dolphin-inclusion-list li.is-excluded::before{content:"×";background:#fcebec;color:#b42318}
-.bedugul-landing-page .bedugul-package-cta{width:100%;min-height:46px;margin-top:auto;border-radius:7px;text-align:center}
-.bedugul-landing-page .dolphin-package-card ul{display:grid;gap:8px;margin:0 0 16px;padding-left:18px;color:var(--body);font-size:12px;line-height:1.5}
-.bedugul-landing-page .dolphin-package-card li::marker{color:#70899b}
-.bedugul-landing-page .dolphin-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.bedugul-landing-page .dolphin-info-panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:10px;background:#f8fafb}
-.bedugul-landing-page .dolphin-info-panel h2{font-size:21px}
-.bedugul-landing-page .dolphin-info-row{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #e9edf0}
-.bedugul-landing-page .dolphin-info-row:last-child{border-bottom:0}
-.bedugul-landing-page .dolphin-info-row>i{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#edf1f4;color:#6f8798}
-.bedugul-landing-page .dolphin-info-row>span{min-width:0}
-.bedugul-landing-page .dolphin-info-row strong,.bedugul-landing-page .dolphin-info-row small{display:block}
-.bedugul-landing-page .dolphin-info-row strong{color:var(--ink);font-size:12px;font-weight:600}
-.bedugul-landing-page .dolphin-info-row small{margin-top:3px;color:var(--muted);font-size:11px;line-height:1.6}
-.bedugul-landing-page .dolphin-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.bedugul-landing-page .dolphin-faq-grid details{min-width:0;padding:16px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.bedugul-landing-page .dolphin-faq-grid summary{color:var(--ink);font-size:12px;font-weight:600;line-height:1.5;cursor:pointer}
-.bedugul-landing-page .dolphin-faq-grid p{margin:10px 0 0;color:var(--body);font-size:12px;line-height:1.65}
-.bedugul-landing-page .dolphin-final-cta{--dolphin-cta-image:url("https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1800&q=85");display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;margin:38px 0 0;padding:34px max(24px,calc((100vw - 1180px)/2));background-image:linear-gradient(90deg,rgba(15,32,52,.84),rgba(15,32,52,.55)),var(--dolphin-cta-image);background-position:center;background-size:cover;color:#fff}
-.bedugul-landing-page .dolphin-final-cta>div{max-width:700px;min-width:0}
-.bedugul-landing-page .dolphin-final-cta .dolphin-eyebrow{color:#c6d3dd}
-.bedugul-landing-page .dolphin-final-cta h2{margin:0 0 9px;color:#fff;font-size:clamp(23px,3vw,30px);font-weight:600;line-height:1.2}
-.bedugul-landing-page .dolphin-final-cta p{margin:0;color:rgba(255,255,255,.9);font-size:13px;line-height:1.65}
-.bedugul-landing-page .dolphin-final-cta .dolphin-primary-cta{flex:none;background:#fff;color:var(--ink)!important}
-.bedugul-landing-page .bedugul-back-link{margin:18px 0 0;text-align:center;font-size:12px}
-.bedugul-landing-page .bedugul-back-link a{color:#536e83;text-decoration:none}
+.one-day-tour-page .tour-primary-cta{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border:0;border-radius:6px;background:#172b4d;color:#fff!important;font-size:12px;font-weight:600;text-decoration:none}
+.one-day-tour-page .tour-primary-cta:hover{background:#263e61}
+.one-day-tour-page .tour-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(1180px,calc(100% - 48px));margin:18px auto 0;padding:18px 20px;background:#f7f9fb;border:1px solid #edf0f3;border-radius:10px}
+.one-day-tour-page .tour-benefit{display:flex;min-width:0;align-items:flex-start;gap:11px;padding:5px}
+.one-day-tour-page .tour-benefit>span{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#edf1f4;color:#6f8798;font-size:15px}
+.one-day-tour-page .tour-benefit strong{display:block;margin:1px 0 4px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.4}
+.one-day-tour-page .tour-benefit p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.one-day-tour-page .tour-landing-section{width:min(1180px,calc(100% - 48px));min-width:0;margin:38px auto 0}
+.one-day-tour-page .tour-related-section{width:min(1180px,calc(100% - 48px));min-width:0;margin:clamp(32px,4vw,48px) auto 0;padding-bottom:4px}
+.one-day-tour-page .tour-recommendation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.one-day-tour-page .tour-recommendation-card{min-width:0}
+.one-day-tour-page .tour-recommendation-body{padding:18px;gap:10px}
+.one-day-tour-page .tour-recommendation-body small{line-height:1.45}
+.one-day-tour-page .tour-description-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.one-day-tour-page .tour-description-copy,.one-day-tour-page .tour-description-media{min-width:0}
+.one-day-tour-page .tour-description-copy h2,.one-day-tour-page .tour-section-heading h2,.one-day-tour-page .tour-section-intro h2,.one-day-tour-page .tour-info-panel h2{margin:0 0 12px;color:var(--ink);font-size:clamp(23px,2.6vw,30px);font-weight:550;letter-spacing:-.03em;line-height:1.22}
+.one-day-tour-page .tour-description-copy p{margin:19px 0 0;color:var(--body);font-size:14px;line-height:1.9}
+.one-day-tour-page .tour-section-heading p,.one-day-tour-page .tour-section-intro p,.one-day-tour-page .tour-info-panel>p{margin:0 0 12px;color:var(--body);font-size:13px;line-height:1.75}
+.one-day-tour-page .tour-description-media{overflow:hidden;border-radius:10px;background:#eef2f5}
+.one-day-tour-page .tour-description-media img{width:100%;height:340px;object-fit:cover}
+.one-day-tour-page .tour-section-heading{margin:0 0 18px}
+.one-day-tour-page .tour-itinerary-layout{display:block}
+.one-day-tour-page .tour-timeline{max-width:850px;margin:0 auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.one-day-tour-page .tour-timeline-item{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:11px;align-items:start;padding:14px 0;border-bottom:1px solid #edf0f3}
+.one-day-tour-page .tour-timeline-item:last-of-type{border-bottom:0}
+.one-day-tour-page .tour-timeline-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eef2f5;color:#526b7f;font-size:10px;font-weight:600}
+.one-day-tour-page .tour-timeline-time{padding-top:5px;color:var(--muted);font-size:11px;font-weight:550}
+.one-day-tour-page .tour-timeline-copy h3{margin:2px 0 4px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.45}
+.one-day-tour-page .tour-timeline-copy p{margin:0;color:var(--body);font-size:12px;line-height:1.65}
+.one-day-tour-page .tour-itinerary-note{margin:12px 0 0;padding:12px;border-radius:7px;background:#f7f9fb;color:var(--muted);font-size:11px;line-height:1.6}
+.one-day-tour-page .tour-section-intro{margin:0 0 20px;padding:0;background:transparent;border:0;border-radius:0}
+.one-day-tour-page .one-day-tour-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch}
+.one-day-tour-page .tour-package-card{display:flex;min-width:0;overflow:hidden;border:1px solid #dfe6ed;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(23,43,77,.045)}
+.one-day-tour-page .tour-package-card-body{display:flex;flex:1;flex-direction:column;padding:24px}
+.one-day-tour-page .one-day-tour-package-heading{padding-bottom:17px;border-bottom:1px solid #edf0f3}
+.one-day-tour-page .tour-package-tag{display:block;margin:0 0 10px;padding:0;background:none;color:#8291a1;font-size:10px;font-weight:650;letter-spacing:.13em}
+.one-day-tour-page .tour-package-card h3{margin:0 0 6px;color:var(--ink);font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.3}
+.one-day-tour-page .one-day-tour-package-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.one-day-tour-page .one-day-tour-package-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0;padding:20px 0 18px;border-bottom:1px solid #edf0f3;background:none}
+.one-day-tour-page .one-day-tour-package-price small{flex-basis:100%;color:var(--muted);font-size:11px;line-height:1.3}
+.one-day-tour-page .one-day-tour-package-price strong{color:var(--ink);font-size:30px;font-weight:700;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
+.one-day-tour-page .one-day-tour-package-price span{color:var(--body);font-size:13px;font-weight:500}
+.one-day-tour-page .one-day-tour-package-inclusions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:19px 0 20px;flex:1}
+.one-day-tour-page .one-day-tour-inclusion-group{min-width:0;margin:0}
+.one-day-tour-page .one-day-tour-inclusion-group h4{margin:0 0 12px;color:var(--ink);font-size:12px;font-weight:650}
+.one-day-tour-page .one-day-tour-inclusion-group .tour-inclusion-list{margin:0}
+.one-day-tour-page .tour-package-card .tour-inclusion-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.one-day-tour-page .tour-package-card .tour-inclusion-list li{position:relative;padding-left:23px;color:var(--body);font-size:11px;line-height:1.55}
+.one-day-tour-page .tour-package-card .tour-inclusion-list li::before{position:absolute;left:0;top:0;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:10px;font-weight:800}
+.one-day-tour-page .tour-package-card .tour-inclusion-list li.is-included::before{content:"✓";background:#e8f3ec;color:#24734d}
+.one-day-tour-page .tour-package-card .tour-inclusion-list li.is-excluded::before{content:"×";background:#fcebec;color:#b42318}
+.one-day-tour-page .one-day-tour-package-cta{width:100%;min-height:46px;margin-top:auto;border-radius:7px;text-align:center}
+.one-day-tour-page .tour-package-card ul{display:grid;gap:8px;margin:0 0 16px;padding-left:18px;color:var(--body);font-size:12px;line-height:1.5}
+.one-day-tour-page .tour-package-card li::marker{color:#70899b}
+.one-day-tour-page .tour-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.one-day-tour-page .tour-info-panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:10px;background:#f8fafb}
+.one-day-tour-page .tour-info-panel h2{font-size:21px}
+.one-day-tour-page .tour-info-row{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #e9edf0}
+.one-day-tour-page .tour-info-row:last-child{border-bottom:0}
+.one-day-tour-page .tour-info-row>i{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#edf1f4;color:#6f8798}
+.one-day-tour-page .tour-info-row>span{min-width:0}
+.one-day-tour-page .tour-info-row strong,.one-day-tour-page .tour-info-row small{display:block}
+.one-day-tour-page .tour-info-row strong{color:var(--ink);font-size:12px;font-weight:600}
+.one-day-tour-page .tour-info-row small{margin-top:3px;color:var(--muted);font-size:11px;line-height:1.6}
+.one-day-tour-page .tour-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.one-day-tour-page .tour-faq-grid details{min-width:0;padding:16px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.one-day-tour-page .tour-faq-grid summary{color:var(--ink);font-size:12px;font-weight:600;line-height:1.5;cursor:pointer}
+.one-day-tour-page .tour-faq-grid p{margin:10px 0 0;color:var(--body);font-size:12px;line-height:1.65}
+.one-day-tour-page .tour-final-cta{--tour-cta-image:url("https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1800&q=85");display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;margin:38px 0 0;padding:34px max(24px,calc((100vw - 1180px)/2));background-image:linear-gradient(90deg,rgba(15,32,52,.84),rgba(15,32,52,.55)),var(--tour-cta-image);background-position:center;background-size:cover;color:#fff}
+.one-day-tour-page .tour-final-cta>div{max-width:700px;min-width:0}
+.one-day-tour-page .tour-final-cta .tour-eyebrow{color:#c6d3dd}
+.one-day-tour-page .tour-final-cta h2{margin:0 0 9px;color:#fff;font-size:clamp(23px,3vw,30px);font-weight:600;line-height:1.2}
+.one-day-tour-page .tour-final-cta p{margin:0;color:rgba(255,255,255,.9);font-size:13px;line-height:1.65}
+.one-day-tour-page .tour-final-cta .tour-primary-cta{flex:none;background:#fff;color:var(--ink)!important}
 @media(max-width:900px){
- .bedugul-landing-page .dolphin-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
+ .one-day-tour-page .tour-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .one-day-tour-page .tour-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
 }
 @media(max-width:700px){
- .bedugul-landing-page .dolphin-breadcrumb{margin-bottom:18px;font-size:10px}
- .bedugul-landing-page .dolphin-eyebrow{font-size:10px}
- .bedugul-landing-page .dolphin-primary-cta{min-height:42px;padding:11px 15px;font-size:11px}
- .bedugul-landing-page .dolphin-benefits{width:calc(100% - 32px);gap:12px 8px;margin-top:12px;padding:13px 10px}
- .bedugul-landing-page .dolphin-benefit{gap:8px;padding:1px}
- .bedugul-landing-page .dolphin-benefit>span{flex-basis:30px;width:30px;height:30px;font-size:13px}
- .bedugul-landing-page .dolphin-benefit strong{font-size:12px}
- .bedugul-landing-page .dolphin-benefit p{font-size:11px;line-height:1.5}
- .bedugul-landing-page .dolphin-landing-section,.bedugul-landing-page .dolphin-related-section{width:calc(100% - 32px);margin-top:29px}
- .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr);gap:15px}
- .bedugul-landing-page .dolphin-description-copy h2,.bedugul-landing-page .dolphin-section-heading h2,.bedugul-landing-page .dolphin-section-intro h2{font-size:22px}
- .bedugul-landing-page .dolphin-description-copy p{font-size:14px;line-height:1.9}
- .bedugul-landing-page .dolphin-section-heading p,.bedugul-landing-page .dolphin-section-intro p{font-size:12px;line-height:1.7}
- .bedugul-landing-page .dolphin-description-media img{height:220px}
- .bedugul-landing-page .dolphin-section-heading{margin-bottom:14px}
- .bedugul-landing-page .dolphin-timeline{padding:12px}
- .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:24px 48px minmax(0,1fr);gap:7px;padding:12px 0}
- .bedugul-landing-page .dolphin-timeline-number{width:23px;height:23px}
- .bedugul-landing-page .dolphin-timeline-time{font-size:10px}
- .bedugul-landing-page .dolphin-timeline-copy h3{font-size:12px}
- .bedugul-landing-page .dolphin-timeline-copy p{font-size:11px}
- .bedugul-landing-page .dolphin-section-intro{margin-bottom:16px;padding:0}
- .bedugul-landing-page .dolphin-package-principle{gap:10px 14px}
- .bedugul-landing-page .dolphin-package-principle span{font-size:10px}
- .bedugul-landing-page .bedugul-plan-grid{grid-template-columns:minmax(0,1fr);gap:13px}
- .bedugul-landing-page .dolphin-package-card-body{padding:20px}
- .bedugul-landing-page .bedugul-package-price{padding:17px 0}
- .bedugul-landing-page .bedugul-package-price strong{font-size:28px}
- .bedugul-landing-page .bedugul-package-inclusions{gap:12px;padding:17px 0}
- .bedugul-landing-page .bedugul-package-cta{min-height:45px}
- .bedugul-landing-page .dolphin-package-card h3{font-size:18px}
- .bedugul-landing-page .dolphin-details-grid,.bedugul-landing-page .dolphin-faq-grid{grid-template-columns:minmax(0,1fr);gap:10px}
- .bedugul-landing-page .dolphin-info-panel{padding:17px}
- .bedugul-landing-page .dolphin-info-panel h2{font-size:20px}
- .bedugul-landing-page .dolphin-info-row{gap:9px;padding:10px 0}
- .bedugul-landing-page .dolphin-faq-grid details{padding:14px}
- .bedugul-landing-page .dolphin-final-cta{align-items:flex-start;flex-direction:column;gap:14px;margin-top:29px;padding:25px 16px}
- .bedugul-landing-page .dolphin-final-cta h2{font-size:24px}
+ .one-day-tour-page .tour-breadcrumb{margin-bottom:18px;font-size:10px}
+ .one-day-tour-page .tour-eyebrow{font-size:10px}
+ .one-day-tour-page .tour-primary-cta{min-height:42px;padding:11px 15px;font-size:11px}
+ .one-day-tour-page .tour-benefits{width:calc(100% - 32px);gap:12px 8px;margin-top:12px;padding:13px 10px}
+ .one-day-tour-page .tour-benefit{gap:8px;padding:1px}
+ .one-day-tour-page .tour-benefit>span{flex-basis:30px;width:30px;height:30px;font-size:13px}
+ .one-day-tour-page .tour-benefit strong{font-size:12px}
+ .one-day-tour-page .tour-benefit p{font-size:11px;line-height:1.5}
+ .one-day-tour-page .tour-landing-section,.one-day-tour-page .tour-related-section{width:calc(100% - 32px);margin-top:29px}
+ .one-day-tour-page .tour-description-layout{grid-template-columns:minmax(0,1fr);gap:15px}
+ .one-day-tour-page .tour-description-copy h2,.one-day-tour-page .tour-section-heading h2,.one-day-tour-page .tour-section-intro h2{font-size:22px}
+ .one-day-tour-page .tour-description-copy p{font-size:14px;line-height:1.9}
+ .one-day-tour-page .tour-section-heading p,.one-day-tour-page .tour-section-intro p{font-size:12px;line-height:1.7}
+ .one-day-tour-page .tour-description-media img{height:220px}
+ .one-day-tour-page .tour-section-heading{margin-bottom:14px}
+ .one-day-tour-page .tour-timeline{padding:12px}
+ .one-day-tour-page .tour-timeline-item{grid-template-columns:24px 48px minmax(0,1fr);gap:7px;padding:12px 0}
+ .one-day-tour-page .tour-timeline-number{width:23px;height:23px}
+ .one-day-tour-page .tour-timeline-time{font-size:10px}
+ .one-day-tour-page .tour-timeline-copy h3{font-size:12px}
+ .one-day-tour-page .tour-timeline-copy p{font-size:11px}
+ .one-day-tour-page .tour-section-intro{margin-bottom:16px;padding:0}
+ .one-day-tour-page .one-day-tour-plan-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .one-day-tour-page .tour-package-card-body{padding:20px}
+ .one-day-tour-page .one-day-tour-package-price{padding:17px 0}
+ .one-day-tour-page .one-day-tour-package-price strong{font-size:28px}
+ .one-day-tour-page .one-day-tour-package-inclusions{gap:12px;padding:17px 0}
+ .one-day-tour-page .one-day-tour-package-cta{min-height:45px}
+ .one-day-tour-page .tour-package-card h3{font-size:18px}
+ .one-day-tour-page .tour-details-grid,.one-day-tour-page .tour-faq-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .one-day-tour-page .tour-info-panel{padding:17px}
+ .one-day-tour-page .tour-info-panel h2{font-size:20px}
+ .one-day-tour-page .tour-info-row{gap:9px;padding:10px 0}
+ .one-day-tour-page .tour-faq-grid details{padding:14px}
+ .one-day-tour-page .tour-final-cta{align-items:flex-start;flex-direction:column;gap:14px;margin-top:29px;padding:25px 16px}
+ .one-day-tour-page .tour-final-cta h2{font-size:24px}
 }
 @media(max-width:360px){
- .bedugul-landing-page .dolphin-benefits{grid-template-columns:minmax(0,1fr)}
- .bedugul-landing-page .dolphin-timeline{padding:9px}
- .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
-}
-
-/* Restore the original One Day Tour recommendation section presentation. */
-.bedugul-landing-page .dolphin-related-section{margin-top:clamp(32px,4vw,48px);padding-bottom:4px}
-.bedugul-landing-page .dolphin-recommendation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.bedugul-landing-page .dolphin-recommendation-card{min-width:0}
-.bedugul-landing-page .dolphin-recommendation-body{padding:18px;gap:10px}
-.bedugul-landing-page .dolphin-recommendation-body small{line-height:1.45}
-@media(max-width:900px){
- .bedugul-landing-page .dolphin-recommendation-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px){
- .bedugul-landing-page .dolphin-related-section{margin-top:26px}
- .bedugul-landing-page .dolphin-recommendation-row{display:flex;overflow-x:auto;gap:12px;margin-right:-12px;padding:2px 12px 10px 0;scroll-snap-type:x mandatory;scrollbar-width:thin}
- .bedugul-landing-page .dolphin-recommendation-card{flex:0 0 86%;scroll-snap-align:start}
- .bedugul-landing-page .dolphin-recommendation-card img{height:170px}
- .bedugul-landing-page .dolphin-recommendation-body{padding:16px}
- .bedugul-landing-page .dolphin-recommendation-body strong{font-size:17px}
+ .one-day-tour-page .tour-benefits{grid-template-columns:minmax(0,1fr)}
+ .one-day-tour-page .tour-timeline{padding:9px}
+ .one-day-tour-page .tour-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
 }
 
 
- .dolphin-image-placeholder{display:grid;place-content:center;justify-items:center;gap:10px;min-height:260px;padding:24px;background:#f1f5f7;color:#718795;text-align:center}
-.dolphin-image-placeholder i{font-size:34px;color:#7d9aa8}
-.dolphin-image-placeholder span{max-width:300px;font-size:12px;line-height:1.55}
-/* Bedugul hero actions: two compact, side-by-side calls to action. */
-.bedugul-landing-page .bedugul-hero-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;width:100%;max-width:470px;margin-top:20px}
-.bedugul-landing-page .bedugul-hero-actions .dolphin-primary-cta{flex:1 1 0;min-width:0;white-space:nowrap}
-.bedugul-landing-page .bedugul-hero-actions .bedugul-booking-cta{background:#fff;color:#172b4d!important}
-.bedugul-landing-page .bedugul-hero-actions .bedugul-booking-cta:hover{background:#edf2f6}
-.bedugul-landing-page .bedugul-hero-actions .bedugul-itinerary-cta{border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.12);color:#fff!important}
-.bedugul-landing-page .bedugul-hero-actions .bedugul-itinerary-cta:hover{background:rgba(255,255,255,.22)}
+.one-day-tour-preview-banner{position:sticky;top:0;z-index:9999;padding:10px 16px;background:#102d4d;color:#fff;text-align:center;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em}
+
+/* One Day Tour hero actions: retain the page-specific CTA treatment inside the master hero. */
+.one-day-tour-page .one-day-tour-hero-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;width:100%;max-width:470px;margin-top:20px}
+.one-day-tour-page .one-day-tour-hero-actions .tour-primary-cta{flex:1 1 0;min-width:0;white-space:nowrap}
+.one-day-tour-page .one-day-tour-hero-actions .one-day-tour-booking-cta{background:#fff;color:#172b4d!important}
+.one-day-tour-page .one-day-tour-hero-actions .one-day-tour-booking-cta:hover{background:#edf2f6}
+.one-day-tour-page .one-day-tour-hero-actions .one-day-tour-itinerary-cta{border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.12);color:#fff!important}
+.one-day-tour-page .one-day-tour-hero-actions .one-day-tour-itinerary-cta:hover{background:rgba(255,255,255,.22)}
 @media(max-width:700px){
- .bedugul-landing-page .bedugul-hero-actions{gap:8px;max-width:100%}
- .bedugul-landing-page .bedugul-hero-actions .dolphin-primary-cta{min-height:44px;padding:10px 5px;gap:7px;font-size:12px}
- .bedugul-landing-page .bedugul-hero-actions .dolphin-primary-cta i{font-size:15px}
+ .one-day-tour-page .one-day-tour-hero-actions{gap:8px;max-width:100%}
+ .one-day-tour-page .one-day-tour-hero-actions .tour-primary-cta{min-height:44px;padding:10px 5px;gap:7px;font-size:12px}
+ .one-day-tour-page .one-day-tour-hero-actions .tour-primary-cta i{font-size:15px}
 }
 @media(max-width:360px){
- .bedugul-landing-page .bedugul-hero-actions{gap:6px}
- .bedugul-landing-page .bedugul-hero-actions .dolphin-primary-cta{padding-inline:4px;font-size:11px}
+ .one-day-tour-page .one-day-tour-hero-actions{gap:6px}
+ .one-day-tour-page .one-day-tour-hero-actions .tour-primary-cta{padding-inline:4px;font-size:11px}
 }
-
