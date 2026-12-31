@@ -1585,3 +1585,14 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-price-mobile{display:none!important}
  .bt-rental-page .bt-availability-dates.is-refreshing{opacity:.72}
 }
+
+/* Compact vehicle name/year-to-spec spacing on tablet and desktop only. */
+@media(min-width:761px){
+ .bt-rental-page .bt-vehicle-top{align-items:flex-start}
+ .bt-rental-page .bt-vehicle-name{font-size:14px;line-height:16px}
+ .bt-rental-page .bt-vehicle-make{margin-top:2px;line-height:11px}
+}
+@media(min-width:1025px){
+ .bt-rental-page .bt-vehicle-top{padding-top:21px}
+ .bt-rental-page .bt-vehicle-specs{align-items:flex-start;padding-top:15px;padding-bottom:0}
+}
