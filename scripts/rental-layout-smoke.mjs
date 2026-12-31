@@ -36,9 +36,12 @@ try {
         headers: document.querySelectorAll('.bt-site-header').length,
         footers: document.querySelectorAll('.bt-site-footer').length,
         headerHeight: header.getBoundingClientRect().height,
+        headerPosition: getComputedStyle(header).position,
+        headerTransform: getComputedStyle(header).transform,
         footerHasMasterIdentity: !!footer.querySelector('.bt-footer-identity'),
         heroHeight: hero.getBoundingClientRect().height,
         heroWidth: hero.getBoundingClientRect().width,
+        heroLeft: hero.getBoundingClientRect().left,
         copyLeft: copy.getBoundingClientRect().left,
         copyWidth: copy.getBoundingClientRect().width,
         contentLeft: content.getBoundingClientRect().left,
@@ -56,16 +59,21 @@ try {
     assert.equal(shell.footers, 1, viewport.label + ': one shared master footer');
     assert.equal(shell.footerHasMasterIdentity, true, viewport.label + ': footer comes from the shared shell');
     assert.equal(shell.oldHeroCount, 0, viewport.label + ': legacy rental hero is removed');
+    assert.equal(shell.headerPosition, 'sticky', viewport.label + ': shared header uses sticky positioning');
+    assert.equal(shell.heroLeft, 0, viewport.label + ': master hero begins at the viewport edge');
+    assert.equal(shell.heroWidth, viewport.width, viewport.label + ': master hero is full viewport width');
     assert.ok(Math.abs(shell.copyLeft - shell.headerLeft) <= 1, viewport.label + ': master hero aligns with navbar container');
     assert.ok(Math.abs(shell.copyLeft - shell.footerLeft) <= 1, viewport.label + ': master hero aligns with footer container');
     assert.equal(shell.scrollWidth, shell.pageWidth, viewport.label + ': page has no horizontal overflow');
     if (viewport.width >= 1280) {
       assert.equal(shell.headerHeight, 95, 'desktop: shared navbar remains 95px');
+      assert.equal(layout.servicesColumns.split(' ').length, 4, 'desktop: all four transport service cards fit in one row');
       assert.equal(Math.round(shell.copyWidth), 1180, 'desktop: hero copy uses the 1180px master container');
       assert.ok(Math.abs(shell.contentWidth - shell.copyWidth * .7) <= 2, 'desktop: hero content uses the master 70% width');
       assert.equal(Math.round(shell.footerWidth), 1180, 'desktop: footer uses the same 1180px master container');
     } else if (viewport.width <= 760) {
       assert.equal(shell.headerHeight, 55, 'mobile: shared navbar remains 55px');
+      assert.equal(layout.servicesColumns.split(' ').length, 2, 'mobile: transport service cards remain in two columns');
       assert.ok(Math.abs(shell.contentWidth - shell.copyWidth) <= 1, 'mobile: hero content uses the full master container');
     }
 
@@ -85,12 +93,15 @@ try {
         asideAfterFleet: aside.compareDocumentPosition(fleet) & Node.DOCUMENT_POSITION_FOLLOWING ? false : true,
         bookingInsideMain: main.contains(booking),
         inclusionTitle: aside.querySelector('h2')?.textContent.trim(),
-        inclusionCards: aside.querySelectorAll('article').length
+        inclusionCards: aside.querySelectorAll('article').length,
+        servicesColumns: getComputedStyle(document.querySelector('.bt-service-image-grid')).gridTemplateColumns,
+        serviceCardCount: document.querySelectorAll('.bt-service-image-grid .bt-service-image-card').length
       };
     });
     assert.equal(layout.bookingInsideMain, true, viewport.label + ': booking CTA is inside the sticky parent boundary');
     assert.equal(layout.inclusionTitle, 'Fasilitas dan Harga Termasuk', viewport.label + ': right panel keeps the correct title');
     assert.equal(layout.inclusionCards, 6, viewport.label + ': all six included facilities remain visible');
+    assert.equal(layout.serviceCardCount, 4, viewport.label + ': all four transport service cards remain present');
     if (viewport.width >= 1025) {
       assert.equal(layout.asidePosition, 'sticky', 'desktop: inclusion panel is sticky');
       assert.equal(layout.asideTop, '115px', 'desktop: inclusion panel clears the 95px master navbar');
@@ -100,6 +111,8 @@ try {
       await page.waitForTimeout(120);
       const stickyMid = await page.locator('.bt-rental-benefits-sidebar').evaluate(el => el.getBoundingClientRect().top);
       assert.ok(Math.abs(stickyMid - 115) <= 2, 'desktop: inclusion panel stays pinned while scrolling through the booking information');
+      const headerTop = await page.locator('.bt-site-header').evaluate(el => el.getBoundingClientRect().top);
+      assert.ok(Math.abs(headerTop) <= 1, 'desktop: shared navbar remains pinned at the top while scrolling');
       await page.locator('#rental-booking-cta').evaluate(el => el.scrollIntoView({ block: 'end' }));
       await page.waitForTimeout(120);
       const stopBoundary = await page.evaluate(() => {
