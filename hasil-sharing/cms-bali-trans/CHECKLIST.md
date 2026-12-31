@@ -1100,3 +1100,9 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Memperbaiki scope state kalender yang sebelumnya berada di dalam `render()` sehingga loader tidak dapat membaca state yang sama.
 - [x] Perubahan UI hanya pada breakpoint min-width 761px; layout harga dan tombol mobile tetap menggunakan markup dan aturan mobile sebelumnya.
 - [ ] Selesaikan browser regression dan verifikasi deployment Pages serta Railway API.
+## Verifikasi hasil — 1 Januari 2027
+- [x] Browser rental layout regression lulus pada 320, 360, 390, 768, dan 1280 px; seluruh assertion kartu desktop/tablet (label harga, tipografi, jumlah tanggal, visibility, dan ukuran tombol) terlewati.
+- [x] GitHub Pages workflow deploy commit dokumentasi terbaru berhasil: run `53032062934`.
+- [x] Railway `bali-trans-api` deployment commit `a2fe87083e450f15edaa4f0e3c27146c4656f39a` berstatus SUCCESS.
+- [ ] Source validation keseluruhan masih gagal pada assertion navbar `about-us.html` (open search width pada secondary navbar); masalah terpisah dari kartu rental dan tidak diubah pada sesi ini.
+- [ ] Verifikasi respons HTTP live endpoint dari browser publik masih perlu dilakukan; deployment backend sukses, sedangkan tool pemeriksa halaman tidak dapat membuka endpoint/Pages secara langsung.
