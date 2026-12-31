@@ -327,6 +327,6 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Halaman: bedugul-tour.html; stylesheet khusus: assets/css/pages/bedugul-tour.css.
 - Hero mengikuti geometri master homepage/landing hero: full-width image element, overlay, alignment kiri, minimum height 315px desktop dan 350px mobile.
 - Konten memakai 70% lebar shell desktop dan 100% pada mobile; ukuran heading desktop maksimum 48px dan mobile 32–40px.
-- Gambar latar menampilkan Pura Ulun Danu Beratan di Danau Beratan, Bedugul. Kredit terlihat pada hero: Ananta Chandra Priambodo, CC BY-SA 4.0, dengan tautan sumber/lisensi Wikimedia Commons.
+- Foto latar menampilkan Pura Ulun Danu Beratan di Danau Beratan, Bedugul, karya Lucas Tran dari Pexels (Pexels Free License); kredit foto ditampilkan pada hero tanpa tautan navigasi keluar.
 - Dua CTA asli dipertahankan tanpa mengubah label, href, atau kelasnya: Booking sekarang dan Tambahkan ke itinerary.
 - Regression scripts/bedugul-hero-smoke.mjs memeriksa empat viewport, proporsi, tinggi minimum, gambar/kredit, tombol, dan overflow; dijalankan oleh validate-prototype workflow.
