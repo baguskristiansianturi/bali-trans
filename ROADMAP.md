@@ -745,3 +745,13 @@ Direct-to-main delivery only; no PR was opened.
 - [ ] Menjalankan ulang regression browser setelah koreksi margin dan memverifikasi deployment commit terbaru.
 
 - [x] Menyeragamkan ID section menjadi generik (`tour-title`, `tour-itinerary-title`, `tour-pricing`, dan seterusnya) agar struktur dapat diduplikasi untuk One Day Tour lain.
+
+
+## 31 Desember 2026 — Perbaikan hero, CTA, atribusi foto, dan kartu One Day Tour Bedugul
+
+- Memastikan hero Bedugul benar-benar full-bleed selebar viewport, bukan hanya selebar container konten; isi hero tetap memakai `.bt-wrap` dari master.
+- Mengganti ikon Font Awesome eksternal pada dua CTA hero dengan SVG inline agar ikon selalu tampil tanpa bergantung pada pemuatan font pihak ketiga.
+- Menampilkan atribusi `Foto: Lucas Tran / Pexels` pada foto hero dan menjadikan Pexels tautan yang dapat dibuka.
+- Mengembalikan struktur visual mandiri untuk kartu destinasi Bedugul dan rekomendasi One Day Tour: grid desktop/tablet, kartu horizontal mobile, gambar terukur, isi fleksibel, tipografi dan CTA konsisten. Tidak mengubah isi/rute kartu.
+- Memperluas browser smoke test untuk memeriksa lebar hero viewport, dua ikon SVG, tautan atribusi, jumlah/struktur kartu, dan layout pada 320/390/768/1280px.
+- Status: implementasi dan validasi/deployment menunggu workflow; belum mengklaim live sampai hasil workflow diperiksa.
