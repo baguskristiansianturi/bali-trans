@@ -75,5 +75,6 @@ func TestBookingInvoiceIssueAndManualPaymentLifecycle(t *testing.T){
  if detail.Status!="paid"||detail.Paid!="500000.00"||detail.Balance!="0.00"||len(detail.Payments)!=2{t.Fatalf("final invoice ledger incorrect: %+v",detail)}
  finalMemberReq:=memberReq(http.MethodGet,"/api/v1/member/invoices/"+invoiceID,memberAccountA);finalMemberReq.SetPathValue("id",invoiceID);finalMemberRec:=httptest.NewRecorder();a.memberInvoices(finalMemberRec,finalMemberReq)
  if finalMemberRec.Code!=http.StatusOK||!strings.Contains(finalMemberRec.Body.String(),"\"status\":\"paid\"")||!strings.Contains(finalMemberRec.Body.String(),"\"balance_due\":\"0.00\""){t.Fatalf("member final invoice state not synchronized: %d %s",finalMemberRec.Code,finalMemberRec.Body.String())}
+ finalPDFReq:=memberReq(http.MethodGet,"/api/v1/member/invoices/"+invoiceID+"/pdf",memberAccountA);finalPDFReq.SetPathValue("id",invoiceID);finalPDFRec:=httptest.NewRecorder();a.memberInvoicePDF(finalPDFRec,finalPDFReq);if finalPDFRec.Code!=http.StatusOK||!bytes.Contains(finalPDFRec.Body.Bytes(),[]byte("KUITANSI PEMBAYARAN")){t.Fatalf("member payment PDF must render a receipt heading: %d",finalPDFRec.Code)}
 
 }
