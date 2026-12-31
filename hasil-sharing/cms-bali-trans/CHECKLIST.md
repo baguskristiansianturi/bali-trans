@@ -1,3 +1,9 @@
+## 1 Januari 2027 — penyelarasan vertikal kartu armada desktop
+- [x] Desktop mulai 1025px: kolom tengah memakai ruang atas 20px dan ruang bawah 20px; garis pemisah, label Available on, serta strip tanggal memiliki jarak yang konsisten.
+- [x] Kolom harga tetap sejajar vertikal dengan kapasitas seat/bagasi; tombol Lihat Detail sejajar dengan strip tanggal.
+- [x] Perubahan dibatasi pada blok CSS desktop; aturan tablet/mobile, susunan mobile, lebar kolom foto, dan object-fit gambar tidak disentuh.
+- [ ] Menunggu browser regression, GitHub Pages deployment, dan pemeriksaan URL production.
+
 # Checklist
 
 ## Blog — rekomendasi artikel
