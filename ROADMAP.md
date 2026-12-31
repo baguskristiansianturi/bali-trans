@@ -272,3 +272,10 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] `object-fit: contain` dipertahankan agar seluruh mobil terlihat; tidak mengubah foto, crop, border, tinggi kartu, maupun markup.
 - [x] Perubahan dibatasi pada breakpoint `min-width:1025px`; tablet dan mobile tetap memakai aturan grid/foto sebelumnya. Regression ditambah untuk memeriksa lebar minimum track desktop.
 - [ ] Status CI, deployment, dan live-page verification menunggu hasil workflow.
+
+
+## 1 Januari 2027 — Kompaksi judul kartu armada desktop
+- [x] Font judul kendaraan desktop diturunkan ke 15px dengan line-height 17px.
+- [x] Track judul dipadatkan 5px (55px ke 50px) dan minimum tinggi kartu/foto disesuaikan 5px (178px ke 173px) untuk mengurangi tinggi kartu secara terukur.
+- [x] Scope desktop saja; mobile/tablet, ukuran lebar foto, object-fit contain, dan kolom harga/aksi dipertahankan. Regression menambahkan pemeriksaan font judul 15px.
+- [ ] CI, deployment, dan live verification menunggu.
