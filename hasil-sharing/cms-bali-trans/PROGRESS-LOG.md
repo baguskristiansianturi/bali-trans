@@ -1690,3 +1690,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Menambahkan tes integrasi pada `backend/availability_integration_test.go`: endpoint publik diperiksa tersedia sebelum admin booking, lalu harus mengembalikan tidak tersedia segera setelah transaksi booking admin commit. Dengan demikian tes menutup jalur backend→endpoint publik, terpisah dari interval polling browser.
 - Commit tes: `9030f50037dc4512327ebf0c767e680cda4712ff`; perbaikan urutan cleanup tes: `4d8ef5450b0bd17f07d822773490d3098bec09cc`.
 - Status saat pencatatan: menunggu Backend CI untuk commit terakhir; uji multi-browser end-to-end dengan stopwatch dan hasil p95/p99 belum dijalankan. Jangan mengklaim SLA 30 detik sudah terbukti sampai pengujian tersebut lulus.
+
+
+## 1 Januari 2027 — hasil tes awal mengungkap SQL kalender publik gagal
+
+- Backend CI run `53037829492` untuk commit `4d8ef5450b0bd17f07d822773490d3098bec09cc` gagal pada integration tests. Log PostgreSQL menunjukkan syntax error pada query `publicFleetModelAvailability` tepat sebelum alias `AS available`; karena query tidak dapat dieksekusi, endpoint kalender publik mengembalikan HTTP 500.
+- Railway HTTP events periode 31 Desember 2026 UTC menunjukkan 574 request ke `/api/v1/fleet/availability`, 322 di antaranya berstatus 5xx. Pengukuran latency endpoint pada periode yang sama p95 55,34 ms dan maksimum 114 ms; response cepat ini tidak berarti sukses karena mayoritas error.
+- Akar masalah: pembukaan ekspresi `(EXISTS(` memiliki satu tanda kurung pembungkus berlebih setelah fallback katalog dihapus. Perbaikan dilakukan dengan mengubahnya menjadi `EXISTS(`.
+- Commit perbaikan SQL: `1381f48537aecc23f25764ad66f845ee7dddaa26`. Backend CI baru sedang berjalan; deployment produksi belum diperbarui pada saat catatan ini dibuat.
+- Jangan klaim kalender publik live atau SLA 30 detik tercapai sebelum CI baru lulus, Railway deploy sukses, endpoint HTTP kembali 2xx, dan tes multi-sesi browser selesai.
