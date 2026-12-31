@@ -1601,3 +1601,7 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Aturan booking form mobile yang berulang dikonsolidasikan pada satu blok; tidak menambahkan override bertumpuk.
 - Cache stylesheet diperbarui; browser regression ditambah pengukuran tinggi hero, ukuran teks, tinggi form, dan containment tombol pada mobile.
 - Status browser test/deployment menunggu workflow terbaru.
+## 1 Januari 2027 — keseimbangan vertikal hero sewa mobil mobile
+- Koreksi sesuai klarifikasi: tinggi hero pada screenshot sudah benar dan tidak boleh dipendekkan. Masalahnya adalah seluruh isi hero (eyebrow, judul, deskripsi, filter) terlalu rendah dengan ruang kosong berlebihan di atas judul.
+- Menggeser grup konten mobile ke atas secara utuh menggunakan transform responsif 48–76px; ukuran hero, ukuran teks, background, dan jarak internal antarkomponen tidak diubah. Pergeseran ini sekaligus menambah ruang setelah filter sebelum batas bawah hero.
+- Status browser/Pages untuk revisi ini menunggu workflow terbaru.
