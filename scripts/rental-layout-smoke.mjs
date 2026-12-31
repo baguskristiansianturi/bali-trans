@@ -84,7 +84,7 @@ try {
       assert.ok(Number.parseFloat(shell.heroDescriptionFont) <= 14.5, viewport.label + ': rental hero description remains compact');
       assert.ok(shell.booking.height >= 80 && shell.booking.height <= 125, viewport.label + ': booking form stays compact in two rows');
       assert.ok(shell.booking.buttonHeight >= 34, viewport.label + ': booking CTA remains comfortably tappable');
-      assert.ok(shell.booking.buttonLeft >= shell.booking.top - 1 && shell.booking.buttonRight <= viewport.width + 1, viewport.label + ': booking CTA stays inside the viewport');
+      assert.ok(shell.booking.buttonLeft >= 0 && shell.booking.buttonRight <= viewport.width + 1, viewport.label + ': booking CTA stays inside the viewport');
       assert.ok(shell.booking.bottom <= shell.heroHeight + 1, viewport.label + ': booking form remains inside the hero');
     }
 
