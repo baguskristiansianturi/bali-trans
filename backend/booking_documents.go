@@ -193,11 +193,14 @@ func (a *app) memberItineraryPDF(w http.ResponseWriter,r *http.Request){a.itiner
 func (a *app) voucherPDF(w http.ResponseWriter,r *http.Request,member bool){
  _,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE id=$1 AND status IN ('issued','pending_payment') AND valid_until<NOW()",r.PathValue("id"))
  var id,number,code,status,title,from,to,qty,redeemed,instructions,customerID string
- err:=a.db.QueryRow(r.Context(),`SELECT v.id::text,v.voucher_number,v.voucher_code,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text,v.redemption_instructions,v.customer_id::text FROM service_vouchers v WHERE v.id=$1`,r.PathValue("id")).Scan(&id,&number,&code,&status,&title,&from,&to,&qty,&redeemed,&instructions,&customerID)
+ var termsSnapshot []byte
+ err:=a.db.QueryRow(r.Context(),`SELECT v.id::text,v.voucher_number,v.voucher_code,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text,v.redemption_instructions,v.customer_id::text,v.terms_snapshot FROM service_vouchers v WHERE v.id=$1`,r.PathValue("id")).Scan(&id,&number,&code,&status,&title,&from,&to,&qty,&redeemed,&instructions,&customerID,&termsSnapshot)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,400,"voucher tidak valid");return}
  if member{owner,e:=a.memberCustomerID(r);if e!=nil||owner!=customerID{writeError(w,404,"voucher tidak ditemukan");return}}
  verifyURL:="https://bali-trans-api-production.up.railway.app/voucher/"+code
- lines:=[]string{"BALI TRANS","SERVICE VOUCHER","VOUCHER: "+number,"Layanan: "+title,"Status: "+status,"Kode verifikasi: "+code,"Verifikasi: "+verifyURL,"Berlaku: "+from+" - "+to,"Kuantitas: "+qty,"Telah digunakan: "+redeemed,"","Petunjuk: "+instructions,"","Tunjukkan kode verifikasi ini kepada petugas Bali Trans."}
+ lines:=[]string{"BALI TRANS","SERVICE VOUCHER","VOUCHER: "+number,"Layanan: "+title,"Status: "+status,"Kode verifikasi: "+code,"Verifikasi: "+verifyURL,"Berlaku: "+from+" - "+to,"Kuantitas: "+qty,"Telah digunakan: "+redeemed,"","Petunjuk: "+instructions}
+ if len(termsSnapshot)>0&&string(termsSnapshot)!="{}"&&string(termsSnapshot)!="null"{lines=append(lines,"Syarat & ketentuan: "+string(termsSnapshot))}
+ lines=append(lines,"","Tunjukkan kode verifikasi ini kepada petugas Bali Trans.")
  pdf:=buildInvoicePDF(lines);w.Header().Set("Content-Type","application/pdf");w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",number+".pdf"));w.WriteHeader(200);_,_=w.Write(pdf)
 }
 func (a *app) adminVoucherPDF(w http.ResponseWriter,r *http.Request){a.voucherPDF(w,r,false)}
