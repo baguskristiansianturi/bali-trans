@@ -1219,7 +1219,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content{width:70%;min-height:297px}
 .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content>p{max-width:100%}
 @media(min-width:761px) and (max-width:1024px){
- .bt-rental-page .bt-hero.bt-rental-hero-master>.bt-wrap.bt-hero-copy{width:calc(100% - 40px)}
+ .bt-rental-page .bt-hero.bt-rental-hero-master>.bt-wrap.bt-hero-copy{width:calc(100% - 52px)}
  .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content{min-height:321px}
 }
 @media(max-width:760px){
