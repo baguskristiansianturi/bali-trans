@@ -107,9 +107,10 @@
     setText('.tour-related-section .tour-eyebrow',content.related_eyebrow);
     setText('.tour-related-section .tour-section-heading p',content.related_description);
     const book=hero?.querySelector('.one-day-tour-booking-cta'),itineraryLink=hero?.querySelector('.one-day-tour-itinerary-cta');
-    if(content.hero_booking_label&&book)book.textContent=content.hero_booking_label;
+    const updateCtaLabel=(link,label)=>{if(!link||!label)return;const textNode=[...link.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());if(textNode)textNode.textContent=' '+label;else link.append(document.createTextNode(label))};
+    updateCtaLabel(book,content.hero_booking_label);
     if(content.hero_booking_url&&book)book.href=content.hero_booking_url;
-    if(content.hero_itinerary_label&&itineraryLink)itineraryLink.textContent=content.hero_itinerary_label;
+    updateCtaLabel(itineraryLink,content.hero_itinerary_label);
 
     const intro=document.querySelector('.tour-description-section');
     const introEyebrow=intro?.querySelector('.tour-description-copy .tour-eyebrow');
