@@ -92,7 +92,7 @@ func (a *app) adminBookings(w http.ResponseWriter,r *http.Request) {
  var total int
  err:=a.db.QueryRow(r.Context(),`SELECT COUNT(*) FROM bookings WHERE ($1='' OR status=$1) AND ($2='' OR booking_code ILIKE '%'||$2||'%' OR COALESCE(customer_name,'') ILIKE '%'||$2||'%' OR COALESCE(customer_phone,'') ILIKE '%'||$2||'%')`,status,q).Scan(&total)
  if err!=nil{writeError(w,500,"gagal menghitung booking");return}
- rows,err:=a.db.Query(r.Context(),`SELECT id::text,booking_code,status,COALESCE(customer_id::text,''),COALESCE(customer_name,''),COALESCE(customer_email,''),COALESCE(customer_phone,''),source_channel,currency::text,subtotal_amount::text,discount_amount::text,tax_amount::text,total_amount::text,created_at::text,updated_at::text FROM bookings WHERE ($1='' OR status=$1) AND ($2='' OR booking_code ILIKE '%'||$2||'%' OR COALESCE(customer_name,'') ILIKE '%'||$2||'%' OR COALESCE(customer_phone,'') ILIKE '%'||$2||'%') ORDER BY created_at DESC,id LIMIT $3 OFFSET $4`,status,q,limit,offset)
+ rows,err:=a.db.Query(r.Context(),`SELECT id::text,booking_code,status,COALESCE(customer_id::text,''),COALESCE(customer_name,''),COALESCE(customer_email,''),COALESCE(customer_phone,''),source_channel,COALESCE(payment_method,''),payment_status,currency::text,subtotal_amount::text,discount_amount::text,tax_amount::text,total_amount::text,created_at::text,updated_at::text FROM bookings WHERE ($1='' OR status=$1) AND ($2='' OR booking_code ILIKE '%'||$2||'%' OR COALESCE(customer_name,'') ILIKE '%'||$2||'%' OR COALESCE(customer_phone,'') ILIKE '%'||$2||'%') ORDER BY created_at DESC,id LIMIT $3 OFFSET $4`,status,q,limit,offset)
  if err!=nil{writeError(w,500,"gagal membaca booking");return};defer rows.Close()
  items:=make([]bookingRecord,0,limit)
  for rows.Next(){var x bookingRecord;if err:=rows.Scan(&x.ID,&x.Code,&x.Status,&x.CustomerID,&x.CustomerName,&x.CustomerEmail,&x.CustomerPhone,&x.SourceChannel,&x.PaymentMethod,&x.PaymentStatus,&x.Currency,&x.Subtotal,&x.Discount,&x.Tax,&x.Total,&x.CreatedAt,&x.UpdatedAt);err!=nil{writeError(w,500,"gagal membaca booking");return};items=append(items,x)}
@@ -124,6 +124,7 @@ func (a *app) createBooking(w http.ResponseWriter,r *http.Request) {
  err=tx.QueryRow(r.Context(),"SELECT id::text,COALESCE(idempotency_fingerprint,'') FROM bookings WHERE idempotency_key=$1",key).Scan(&existingID,&existingFingerprint)
  if err==nil {if existingFingerprint!=fingerprint{writeError(w,409,"Idempotency-Key sudah digunakan untuk data booking yang berbeda");return};if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyelesaikan pengulangan booking");return};item,readErr:=readBooking(r.Context(),a,existingID);if readErr!=nil{writeError(w,500,"gagal membaca booking terdahulu");return};writeJSON(w,200,item);return}
  if !errors.Is(err,pgx.ErrNoRows){writeError(w,500,"gagal memeriksa idempotency booking");return}
+ if err:=validateTourBookingLeadTime(r.Context(),tx,in.Item.ProductID,start,time.Now().UTC());err!=nil{writeError(w,409,err.Error());return}
  chauffeurTermsSnapshot,termsErr:=validateChauffeurRentalBooking(r.Context(),tx,in.Item.ProductID,start,end,in.ServiceTimezone,time.Now().UTC());if termsErr!=nil{writeError(w,409,termsErr.Error());return}
  customerID:=in.CustomerID
  if customerID!="" {var active bool;err=tx.QueryRow(r.Context(),"SELECT status='active' FROM customers WHERE id=$1",customerID).Scan(&active);if errors.Is(err,pgx.ErrNoRows)||err==nil&&!active{writeError(w,400,"pelanggan tidak ditemukan atau tidak aktif");return};if err!=nil{writeError(w,400,"customer_id tidak valid");return}
@@ -173,6 +174,19 @@ func (a *app) changeBookingStatus(w http.ResponseWriter,r *http.Request) {
  if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"status_change","booking",r.PathValue("id"));err!=nil{writeError(w,500,"gagal mencatat audit status");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"perubahan status gagal disimpan");return}
  result,err:=readBooking(r.Context(),a,r.PathValue("id"));if err!=nil{writeError(w,500,"gagal membaca booking");return};writeJSON(w,200,result)
+}
+
+func validateTourBookingLeadTime(ctx context.Context, q interface{ QueryRow(context.Context,string,...any) pgx.Row }, productID string, startsAt, now time.Time) error {
+ var productType string
+ if err:=q.QueryRow(ctx,"SELECT product_type FROM catalog_products WHERE id=$1",productID).Scan(&productType);err!=nil{return errors.New("produk tidak ditemukan")}
+ if productType!="one_day_tour"&&productType!="multi_day_tour"{return nil}
+ bali:=mustLocation("Asia/Makassar")
+ today:=now.In(bali)
+ earliest:=time.Date(today.Year(),today.Month(),today.Day(),0,0,0,0,bali).AddDate(0,0,2)
+ serviceDay:=startsAt.In(bali)
+ serviceDate:=time.Date(serviceDay.Year(),serviceDay.Month(),serviceDay.Day(),0,0,0,0,bali)
+ if serviceDate.Before(earliest){return fmt.Errorf("paket tur hanya dapat dipesan minimal H-2. Tanggal paling awal yang tersedia: %s",earliest.Format("02-01-2006"))}
+ return nil
 }
 func validBookingStatus(s string)bool{switch s{case "inquiry","pending_confirmation","pending_payment","confirmed","cancelled","completed":return true};return false}
 func mustLocation(name string)*time.Location{loc,err:=time.LoadLocation(name);if err!=nil{return time.UTC};return loc}
