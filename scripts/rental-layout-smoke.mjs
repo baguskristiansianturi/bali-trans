@@ -107,6 +107,8 @@ try {
         asideAfterFleet: aside.compareDocumentPosition(fleet) & Node.DOCUMENT_POSITION_FOLLOWING ? false : true,
         bookingInsideMain: main.contains(booking),
         sidebarZoneTitle: aside.querySelector('.bt-rental-side-zones h2')?.textContent.trim() || null,
+        pickupDividerMarginTop: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).marginTop,
+        pickupDividerPaddingTop: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).paddingTop,
         desktopOnlyVisible: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).display !== 'none',
         sidebarFrame: { borderWidth: getComputedStyle(aside).borderTopWidth, boxShadow: getComputedStyle(aside).boxShadow, padding: getComputedStyle(aside).padding },
         removedSections: ['.bt-driver-hours-section','#faq-sewa-mobil','.bt-service-area-section'].filter(selector => document.querySelector(selector)).length,
@@ -122,6 +124,8 @@ try {
     assert.equal(layout.removedSections, 0, viewport.label + ': operating hours, FAQ, and service-area sections are removed');
     if (viewport.width >= 1025) {
       assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
+      assert.equal(layout.pickupDividerMarginTop, '30px', 'desktop: pickup divider has 30px spacing above');
+      assert.equal(layout.pickupDividerPaddingTop, '30px', 'desktop: pickup divider has 30px spacing below');
       assert.ok(layout.fleetEndBottom !== null, 'desktop: fleet list divider exists as the sticky boundary');
       assert.ok(Math.abs(layout.mainBottom - (layout.fleetEndBottom + 50)) <= 1, 'desktop: left column reserves exactly 50px after the fleet-list divider');
       assert.ok(Math.abs(layout.fleetEndRight - layout.gridRight) <= 1, 'desktop: the fleet divider extends across both columns to the sidebar edge');
