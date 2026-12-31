@@ -1224,3 +1224,33 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - GitHub Pages deployment run `53043226241` SUCCESS. Halaman rental: https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html
 - Propagasi: perubahan booking/block tersimpan langsung di database dan endpoint publik membacanya segera setelah commit (integration test); website tab aktif refresh maksimal setiap 20 detik, dashboard admin setiap 15 detik, ditambah waktu request jaringan. Tab tersembunyi refresh saat kembali aktif. Bukan WebSocket dan bukan SLA p95 multi-browser terukur.
 - Source validation tetap gagal hanya pada regression global `about-us.html` terkait lebar open-search sekitar 40% di navbar sekunder; tes rental yang relevan lulus. Jangan memperluas scope ke navbar About Us tanpa permintaan terpisah.
+
+
+## 1 Januari 2027 — sinkronisasi kalender armada website dan dashboard
+
+### Aturan lead time final
+- Reguler H-2; Premium H-3; Luxury H-4; Minivan/Minibus H-5; Bus/Super Bus H-6.
+- Lead time hanya berlaku untuk checkout langsung di website. Admin dapat mencatat booking WhatsApp, Instagram, telepon, walk-in, atau kanal lain lebih dekat ke tanggal perjalanan selama unit fisik benar-benar kosong.
+- Lead time bukan blokir booking. Tanggal yang tidak memenuhi lead time website diberi status `booking_window_not_open`; booking/alokasi dan blokir operasional tetap memakai status kalender tersendiri.
+
+### Website publik
+- Deretan tujuh tanggal ketersediaan sekarang desktop-only (min-width 1025 px). Tablet dan mobile tidak merender strip tanggal dan tidak menjalankan tujuh request preview; pencarian tanggal pilihan pelanggan tetap memeriksa backend.
+- Cache-buster halaman rental diperbarui untuk CSS/JS `20270101-desktop-only-calendar-9`.
+- Browser regression lulus pada 320, 360, 390, 768, dan 1280 px. Uji mobile juga memastikan hanya request pencarian tanggal aktif yang di-refresh, bukan tujuh request kalender tambahan.
+
+### Dashboard admin
+- Kalender operasional unit dipindahkan ke bagian atas workspace dan default menampilkan semua kendaraan. Admin dapat memfilter satu kendaraan; setiap event menampilkan model kendaraan dan identitas plat/unit.
+- Aksi **Buat pesanan dari kanal offline** membuka form booking, default sumber WhatsApp, memilih produk sewa mobil published dan rate aktif pertama. Admin dapat mengubah sumber kanal/rate. Booking sewa mobil menggunakan alokasi unit fisik yang sama dengan website dan otomatis menahan jadwal setelah transaksi booking berhasil dibuat.
+- Aksi **Blokir jadwal** memakai pemilihan unit eksplisit dan rentang tanggal penuh inklusif menurut WITA. Ini untuk perawatan/penahanan sementara, bukan pengganti pencatatan booking pelanggan. Blokir seluruh tipe/model diberi label terpisah dari blokir satu unit.
+- Setelah booking/blokir dibuat atau dibatalkan, dashboard memuat ulang kalender langsung. Tab dashboard lain memeriksa perubahan setiap 15 detik; website publik memeriksa ulang setiap 20 detik. Database/backend menjadi sumber status bersama dan berubah segera setelah transaksi commit.
+- Cache-buster dashboard `workspaces.js?v=20270101-shared-fleet-schedule-12`.
+
+### Perbaikan dan verifikasi backend
+- Memperbaiki kesalahan kurung penutup SQL pada pemeriksaan benturan booking di endpoint blokir unit admin.
+- Integration test membuat blokir unit melalui handler admin, memastikan tanggal yang sama menjadi tidak tersedia di endpoint publik, membatalkan blokir, lalu memastikan tanggal kembali tersedia.
+- Integration test juga memverifikasi website ditolak pada Reguler H-1, sedangkan admin/offline dapat menahan unit pada H-1 bila unit kosong; alokasi booking admin tetap mengubah kalender publik.
+- Batas akhir alokasi eksklusif pukul 00.00 tetap diuji: tanggal berikutnya tidak ikut terblokir dan dapat dipesan bila memenuhi lead time.
+- Backend CI run `53046994676` SUCCESS: Go tests/integration tests, Go vet, API build, dan production Docker build.
+- Browser workflow `53046994667` SUCCESS: rental layout desktop-only pada 320/360/390/768/1280 px dan dashboard schedule/quick booking pada 360/390/430 px. Tes dashboard memverifikasi full-day WITA block, identitas unit, pilihan produk/rate sewa, dan kanal WhatsApp.
+- Validasi struktur global masih memiliki satu kegagalan di pemeriksaan navbar About Us/open-search pada breakpoint sekunder. Pemeriksaan Bedugul dan rental shell lulus; kegagalan About Us ini di luar perubahan kalender armada.
+- Deployment Pages dan Railway untuk revisi dashboard terakhir harus diverifikasi setelah commit dokumentasi ini; jangan tandai live sebelum kedua deployment selesai.
