@@ -53,8 +53,10 @@ Khusus halaman utama SPA, terdapat tindakan menu tambahan:
 
 ## Catatan Desktop dan Perangkat Seluler
 
+**Kontrak aktif 31 Desember 2026:** navbar utama desktop 55px + secondary navigation 40px (total 95px); pada mobile hanya navbar utama 55px. Semua inner shell menggunakan container master maksimum 1180px, gutter desktop 26px dan mobile 12px. Sumber aturan final berada di `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md`.
+
 - Header menggunakan `.bt-site-header` dan `position: sticky; top: 0` dengan z-index 1000 di `global-shell.css`, pada desktop dan mobile.
-- Tinggi minimum baris header secara bawaan 68px dan menjadi 78px mulai lebar tampilan 768px.
+- Catatan ukuran historis 68px/78px di bawah ini sudah tidak berlaku; gunakan spesifikasi aktif 55px + 40px desktop dan 55px mobile.
 - Tombol hamburger hanya tampil hingga lebar 767px; desktop menggunakan baris utilitas tanpa hamburger.
 - Navigasi utilitas desktop aktif melalui `.bt-desktop-utilities`; tidak ada menu kategori desktop paralel.
 - Menu perangkat seluler mempertahankan panel hamburger tersendiri, kisi kategori/shortcut, dan area akun.
@@ -125,3 +127,10 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - Warna ikon SVG pada Recently viewed, Wishlist, Blog, Help, dan Log in dibuat lebih lembut (`#a7b2bd`) agar perhatian visual lebih tertuju pada label teks.
 - Saat hover, ikon bergeser sedikit ke abu-biru (`#93a3b2`); warna teks, ukuran ikon, ketebalan garis, jarak, urutan, dan perilaku tautan tidak diubah.
 - Perubahan hanya berlaku pada ikon utilitas desktop. Struktur dan tampilan menu hamburger mobile tidak disentuh.
+
+
+## Penyatuan dengan Master Shell — 31 Desember 2026
+
+- Container navbar memakai rumus yang sama dengan isi hero, mega menu, dan footer: maksimum 1180px dengan gutter desktop 26px/mobile 12px.
+- Navbar dan perilakunya tetap satu implementasi melalui `global-shell.js`; jangan membuat varian halaman baru untuk meniru homepage.
+- Regression wajib membandingkan garis kiri/kanan navbar terhadap hero dan footer pada setiap halaman yang memakai master.
