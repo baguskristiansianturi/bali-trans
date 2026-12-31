@@ -755,3 +755,5 @@ Direct-to-main delivery only; no PR was opened.
 - Mengembalikan struktur visual mandiri untuk kartu destinasi Bedugul dan rekomendasi One Day Tour: grid desktop/tablet, kartu horizontal mobile, gambar terukur, isi fleksibel, tipografi dan CTA konsisten. Tidak mengubah isi/rute kartu.
 - Memperluas browser smoke test untuk memeriksa lebar hero viewport, dua ikon SVG, tautan atribusi, jumlah/struktur kartu, dan layout pada 320/390/768/1280px.
 - Status: implementasi dan validasi/deployment menunggu workflow; belum mengklaim live sampai hasil workflow diperiksa.
+
+- Audit CMS tambahan menemukan label CTA yang dikirim dari CMS sebelumnya ditulis memakai `textContent`, sehingga ikon SVG di dalam tombol ikut terhapus. Pembaruan label kini hanya mengganti text node dan mempertahankan elemen SVG; cache key script diperbarui.
