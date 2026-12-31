@@ -812,3 +812,20 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Browser smoke Bedugul hero dan pemeriksaan redirect URL booking lama ke Member Portal lulus.
 - [ ] Validasi seluruh source suite masih memiliki kegagalan lama pada audit lebar search navbar sekunder `about-us.html`; tidak berasal dari perubahan booking/member.
 - [ ] Belum dilakukan transaksi uji memakai akun pelanggan nyata. OTP WhatsApp, DP minimum + pembulatan, expiry pembayaran 15 menit, booking follow-up, dan reminder otomatis tetap menjadi tahap implementasi berikutnya; jangan menganggap fitur tersebut sudah aktif.
+
+
+## Booking & Member Area — verifikasi produksi 31 Desember 2026
+
+- [x] Pendaftaran menerima salah satu identitas: email ATAU nomor WhatsApp. Keduanya tidak diwajibkan bersamaan; password tetap wajib. Login menerima email maupun nomor WhatsApp. OTP WhatsApp belum diaktifkan.
+- [x] Member Area, Admin Dashboard, tautan akun, dan CTA Booking Bedugul diarahkan ke origin Go API agar sesi dan API berjalan same-origin.
+- [x] Booking Bedugul otomatis memilih produk Bedugul di Member Area; pelanggan harus login/daftar sebelum checkout.
+- [x] Paket `one_day_tour` dan `multi_day_tour` divalidasi server-side minimal H-2 menurut kalender Bali; Member Area juga memberi batas tanggal minimum dan mengirim waktu sebagai WITA.
+- [x] Booking baru ditampilkan sebagai **Baru Masuk** di admin dan member. Admin dapat mencatat follow-up manual per booking, menjadwalkan tanggal pengingat, dan menandai follow-up selesai. Tidak ada pesan otomatis yang dikirim.
+- [x] Pembayaran pertama parsial ditolak jika kurang dari 10% total invoice; IDR dibulatkan ke atas ke kelipatan Rp10.000. Pembayaran penuh langsung diperbolehkan dan admin dapat menetapkan nominal DP lebih tinggi.
+- [x] Go CI run `52951210507` sukses (backend tests, go vet, API build, production container build).
+- [x] Railway production deployment `f5927f53-5e87-4231-9526-584c792683a0` sukses; service online, satu replica berjalan, tanpa warning/critical issue.
+- [x] GitHub Pages deployment run `52951210422` sukses.
+- [x] Browser smoke Bedugul hero dan redirect URL booking lama ke Member Portal lulus.
+- [ ] Full source suite masih gagal pada pemeriksaan lama lebar search navbar sekunder `about-us.html`; tahap setelahnya tidak dijalankan. Ini terpisah dari backend Go CI.
+- [ ] Belum ada uji transaksi dengan akun pelanggan nyata. Kolom kota pada profil, invoice/kuitansi DP dan lunas yang diterbitkan otomatis, serta pengiriman reminder WhatsApp otomatis masih perlu tahap lanjutan.
+- [ ] Batas pembayaran 15 menit belum diaktifkan karena semua metode selain Bayar Nanti masih terkunci; implementasikan bersama payment gateway sebelum metode online dibuka.
