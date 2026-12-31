@@ -423,4 +423,5 @@ Untuk setiap pembaruan Master, catat:
 - Mempertahankan breadcrumb, label, judul, deskripsi, dua tombol beserta URL, dan kredit foto relevan. Menghapus subtitle dan baris fakta dari hero karena bukan bagian elemen yang diminta.
 - Tidak mengubah hero master homepage maupun komponen global.
 - Smoke test diperluas untuk memeriksa ukuran dan padding, struktur konten, kedua CTA, gambar, dan overflow pada empat viewport.
-- Status validasi/deployment: menunggu workflow.
+- Deployment: berhasil pada commit `2ab4a8e434f49a521122e6b935d4377164b1a436` (workflow `52924996594`).
+- Validasi: gagal pada regression shared-shell `about-us.html` di assertion lebar search navbar; fail-fast menghentikan rangkaian sebelum tes Bedugul. Tes khusus hero Bedugul belum berjalan.
