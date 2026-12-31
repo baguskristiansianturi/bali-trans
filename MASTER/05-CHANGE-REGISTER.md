@@ -439,3 +439,14 @@ Untuk setiap pembaruan Master, catat:
 - Langkah browser smoke Bedugul dipindahkan sebelum regression shared-shell di workflow validasi, agar hasil tes halaman yang sedang dikerjakan tetap dapat diperoleh meskipun pemeriksaan navbar global pada `about-us.html` gagal.
 
 - Temuan browser pada 320px: wrapper shell terhitung 244px dan menempel di kiri, bukan lebar master 296px dengan gutter 12px. Ekspresi lebar diperjelas menjadi `calc(100% - var(--bt-shell-gutter) - var(--bt-shell-gutter))`; hasil regression ulang menunggu workflow terbaru.
+
+
+## 2026-12-31 — Hentikan duplikasi hero dan gunakan master bersama untuk Bedugul
+
+- Akar masalah: hero homepage sebelumnya ditata melalui CSS inline yang dibentuk `assets/js/views/home.js`, sementara Bedugul meniru sebagian aturan dalam `assets/css/pages/bedugul-tour.css`. Kesamaan class/angka tidak menjamin kesamaan cascade, typography, shell sizing, atau breakpoint.
+- Pindahkan seluruh aturan hero master dan shell `.bt-wrap` ke `assets/css/global-shell.css`; homepage dan Bedugul memuat file yang sama.
+- Hapus aturan hero dari string CSS `home.js` dan hapus seluruh deklarasi geometri/typography hero dari stylesheet Bedugul. Tidak menambah override halaman untuk mengganti ukuran master.
+- Bedugul menggunakan class master `.bt-hero`, `.bt-hero-bg`, `.bt-wrap.bt-hero-copy`, dan `.bt-hero-content`. Breadcrumb, label, judul, deskripsi, kredit foto, serta dua CTA dipertahankan.
+- Samakan link stylesheet global dan font Manrope di homepage dan Bedugul. Shared header, secondary nav, mobile menu, footer, serta scroll-search behavior tetap berasal dari `global-shell.js` dan `global-shell.css`.
+- Browser smoke membandingkan computed style dan actual hero height langsung dengan homepage, serta shared navbar dan interaksi scroll/mobile pada 320/390/768/1280px.
+- Status: menunggu CI dan deployment terbaru; belum ada klaim verifikasi live.
