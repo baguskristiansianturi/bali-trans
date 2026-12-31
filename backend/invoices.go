@@ -114,6 +114,7 @@ func (a *app) recordManualPayment(w http.ResponseWriter,r *http.Request){
  var newPaid,newStatus,balanceAfter string
  err=tx.QueryRow(r.Context(),`UPDATE invoices SET amount_paid=amount_paid+$1::numeric,status=CASE WHEN amount_paid+$1::numeric=total_amount THEN 'paid' ELSE 'partially_paid' END,updated_at=NOW() WHERE id=$2 RETURNING amount_paid::text,status,GREATEST(total_amount-amount_paid,0)::numeric(14,2)::text`,amount,r.PathValue("id")).Scan(&newPaid,&newStatus,&balanceAfter)
  if err!=nil{writeError(w,500,"gagal memperbarui saldo invoice");return}
+ if newStatus=="paid"{if _,err=tx.Exec(r.Context(),"UPDATE service_vouchers SET status='issued',updated_at=NOW() WHERE booking_id=(SELECT booking_id FROM invoices WHERE id=$1) AND status='pending_payment'",r.PathValue("id"));err!=nil{writeError(w,500,"gagal mengaktifkan voucher setelah pelunasan");return}}
  location,locErr:=time.LoadLocation("Asia/Makassar");if locErr!=nil{location=time.FixedZone("WITA",8*60*60)}
  periodKey:=paidAt.In(location).Format("200601")
  var receiptPrefix string
