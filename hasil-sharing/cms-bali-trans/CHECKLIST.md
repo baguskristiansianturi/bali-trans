@@ -1076,3 +1076,7 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Aturan booking form mobile yang bertumpuk dikonsolidasikan menjadi satu aturan responsif.
 - [x] Regression test mengukur tinggi hero, skala tipografi, tinggi form, dan batas tombol pada 320/360/390px.
 - [ ] Jalankan browser regression terbaru dan verifikasi deployment GitHub Pages.
+## 1 Januari 2027 — keseimbangan vertikal hero sewa mobil mobile
+- [x] Tinggi hero dipertahankan; tidak mengubah min-height/height/background sizing.
+- [x] Seluruh grup eyebrow, judul, deskripsi, dan form pencarian dinaikkan bersama agar ruang kosong di atas judul berkurang dan ruang setelah form lebih seimbang.
+- [ ] Verifikasi browser pada 320/360/390/760px dan deployment Pages terbaru.
