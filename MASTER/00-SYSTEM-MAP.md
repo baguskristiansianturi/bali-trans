@@ -321,3 +321,12 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Heading section menggunakan alignment kiri; termasuk heading FAQ dan heading CTA penutup.
 - Aturan berlaku khusus selector .pt-section, .pt-intro, .pt-final, dan .pt-heading pada assets/css/pages/bali-private-day-tour.css; tidak mengubah ritme homepage atau halaman lain.
 - Regression browser pada scripts/private-tour-hero-smoke.mjs memeriksa spacing, heading alignment, dan overflow pada viewport 320/390/768/1280px.
+
+## 11. Hero halaman Bedugul Tour — 31 Desember 2026
+
+- Halaman: bedugul-tour.html; stylesheet khusus: assets/css/pages/bedugul-tour.css.
+- Hero mengikuti geometri master homepage/landing hero: full-width image element, overlay, alignment kiri, minimum height 315px desktop dan 350px mobile.
+- Konten memakai 70% lebar shell desktop dan 100% pada mobile; ukuran heading desktop maksimum 48px dan mobile 32–40px.
+- Gambar latar menampilkan Pura Ulun Danu Beratan di Danau Beratan, Bedugul. Kredit terlihat pada hero: Ananta Chandra Priambodo, CC BY-SA 4.0, dengan tautan sumber/lisensi Wikimedia Commons.
+- Dua CTA asli dipertahankan tanpa mengubah label, href, atau kelasnya: Booking sekarang dan Tambahkan ke itinerary.
+- Regression scripts/bedugul-hero-smoke.mjs memeriksa empat viewport, proporsi, tinggi minimum, gambar/kredit, tombol, dan overflow; dijalankan oleh validate-prototype workflow.
