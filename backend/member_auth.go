@@ -31,40 +31,42 @@ func (a *app) memberRegister(w http.ResponseWriter,r *http.Request) {
 	var in struct { FullName string `json:"full_name"`; Email string `json:"email"`; Phone string `json:"phone"`; CountryCode string `json:"country_code"`; PreferredLanguage string `json:"preferred_language"`; Password string `json:"password"` }
 	if !decodeJSON(w,r,&in,16<<10){return}
 	in.FullName=strings.TrimSpace(in.FullName);in.Email=strings.ToLower(strings.TrimSpace(in.Email));in.Phone=strings.TrimSpace(in.Phone);in.CountryCode=strings.ToUpper(strings.TrimSpace(in.CountryCode));in.PreferredLanguage=strings.ToLower(strings.TrimSpace(in.PreferredLanguage))
-	if in.FullName==""||len(in.FullName)>200||len(in.Email)>254||!strings.Contains(in.Email,"@")||len(in.Password)<12||len(in.Password)>72 {writeError(w,400,"nama, email, atau password tidak valid; password minimal 12 karakter");return}
+	phoneKey:=normalizedPhone(in.Phone)
+	if in.FullName==""||len(in.FullName)>200||len(in.Email)>254||(in.Email!=""&&!strings.Contains(in.Email,"@"))||len(in.Phone)>40||phoneKey==""||len(in.Password)<12||len(in.Password)>72 {writeError(w,400,"nama dan nomor WhatsApp wajib diisi; email opsional; password minimal 12 karakter");return}
 	if in.CountryCode!=""&&!countryCodePattern.MatchString(in.CountryCode){writeError(w,400,"kode negara harus dua huruf");return}
-	if in.PreferredLanguage==""{in.PreferredLanguage="id"};if len(in.PreferredLanguage)>12||len(in.Phone)>40{writeError(w,400,"data profil melebihi batas");return}
-	keys:=loginRateLimitKeys(r,in.Email,a.trustProxyHeaders);limited,err:=a.loginRateLimited(r.Context(),keys);if err!=nil{writeError(w,503,"pendaftaran sementara tidak tersedia");return};if limited{writeError(w,429,"terlalu banyak percobaan; coba lagi nanti");return}
+	if in.PreferredLanguage==""{in.PreferredLanguage="id"};if len(in.PreferredLanguage)>12{writeError(w,400,"data profil melebihi batas");return}
+	rateKey:=in.Email;if rateKey==""{rateKey=phoneKey}
+	keys:=loginRateLimitKeys(r,rateKey,a.trustProxyHeaders);limited,err:=a.loginRateLimited(r.Context(),keys);if err!=nil{writeError(w,503,"pendaftaran sementara tidak tersedia");return};if limited{writeError(w,429,"terlalu banyak percobaan; coba lagi nanti");return}
 	hash,err:=bcrypt.GenerateFromPassword([]byte(in.Password),bcrypt.DefaultCost);if err!=nil{writeError(w,500,"gagal mengamankan password");return}
 	tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai pendaftaran");return};defer tx.Rollback(r.Context())
 	var customerID string
-	err=tx.QueryRow(r.Context(),"SELECT id::text FROM customers WHERE lower(email)=lower($1) AND status='active' ORDER BY created_at LIMIT 1",in.Email).Scan(&customerID)
-	if errors.Is(err,pgx.ErrNoRows){err=tx.QueryRow(r.Context(),"INSERT INTO customers(full_name,email,phone,phone_normalized,country_code,preferred_language) VALUES($1,$2,NULLIF($3,''),NULLIF($4,''),NULLIF($5,''),$6) RETURNING id::text",in.FullName,in.Email,in.Phone,normalizedPhone(in.Phone),in.CountryCode,in.PreferredLanguage).Scan(&customerID)} else if err==nil {
-		_,err=tx.Exec(r.Context(),"UPDATE customers SET full_name=$2,phone=COALESCE(NULLIF($3,''),phone),phone_normalized=COALESCE(NULLIF($4,''),phone_normalized),country_code=COALESCE(NULLIF($5,''),country_code),preferred_language=$6,updated_at=NOW() WHERE id=$1",customerID,in.FullName,in.Phone,normalizedPhone(in.Phone),in.CountryCode,in.PreferredLanguage)
+	err=tx.QueryRow(r.Context(),`SELECT id::text FROM customers WHERE status='active' AND (phone_normalized=$1 OR ($2<>'' AND lower(email)=lower($2))) ORDER BY CASE WHEN phone_normalized=$1 THEN 0 ELSE 1 END,created_at LIMIT 1`,phoneKey,in.Email).Scan(&customerID)
+	if errors.Is(err,pgx.ErrNoRows){err=tx.QueryRow(r.Context(),"INSERT INTO customers(full_name,email,phone,phone_normalized,country_code,preferred_language) VALUES($1,NULLIF($2,''),$3,$4,NULLIF($5,''),$6) RETURNING id::text",in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage).Scan(&customerID)} else if err==nil {
+		_,err=tx.Exec(r.Context(),"UPDATE customers SET full_name=$2,email=COALESCE(NULLIF($3,''),email),phone=$4,phone_normalized=$5,country_code=COALESCE(NULLIF($6,''),country_code),preferred_language=$7,updated_at=NOW() WHERE id=$1",customerID,in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage)
 	}
 	if err!=nil{writeError(w,500,"gagal membuat profil pelanggan");return}
 	var accountID string
-	err=tx.QueryRow(r.Context(),"INSERT INTO customer_accounts(customer_id,email,password_hash) VALUES($1,$2,$3) RETURNING id::text",customerID,in.Email,string(hash)).Scan(&accountID)
-	if err!=nil{writeError(w,409,"email sudah memiliki akun atau tidak dapat didaftarkan");return}
+	err=tx.QueryRow(r.Context(),"INSERT INTO customer_accounts(customer_id,email,phone_normalized,password_hash) VALUES($1,NULLIF($2,''),$3,$4) RETURNING id::text",customerID,in.Email,phoneKey,string(hash)).Scan(&accountID)
+	if err!=nil{writeError(w,409,"nomor WhatsApp atau email sudah terhubung ke akun lain");return}
 	if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyelesaikan pendaftaran");return}
 	if err=a.createMemberSession(w,r,accountID);err!=nil{writeError(w,500,"akun dibuat tetapi sesi gagal dibuat; silakan masuk");return}
 	_ = a.clearLoginFailures(r.Context(),keys)
 	writeJSON(w,201,map[string]any{"registered":true,"account_id":accountID,"email_verification_required":false})
-}
-
-func (a *app) memberLogin(w http.ResponseWriter,r *http.Request) {
-	var in struct{Email string `json:"email"`;Password string `json:"password"`}
-	if !decodeJSON(w,r,&in,8<<10){return};in.Email=strings.ToLower(strings.TrimSpace(in.Email))
-	keys:=loginRateLimitKeys(r,in.Email,a.trustProxyHeaders);limited,err:=a.loginRateLimited(r.Context(),keys);if err!=nil{writeError(w,503,"login sementara tidak tersedia");return};if limited{writeError(w,429,"terlalu banyak percobaan login; coba lagi nanti");return}
+}func (a *app) memberLogin(w http.ResponseWriter,r *http.Request) {
+	var in struct{Identifier string `json:"identifier"`;Email string `json:"email"`;Password string `json:"password"`}
+	if !decodeJSON(w,r,&in,8<<10){return}
+	identifier:=strings.TrimSpace(in.Identifier);if identifier==""{identifier=strings.TrimSpace(in.Email)}
+	email:=strings.ToLower(identifier);phone:=normalizedPhone(identifier)
+	if identifier==""||len(identifier)>254{writeError(w,400,"masukkan email atau nomor WhatsApp");return}
+	keys:=loginRateLimitKeys(r,identifier,a.trustProxyHeaders);limited,err:=a.loginRateLimited(r.Context(),keys);if err!=nil{writeError(w,503,"login sementara tidak tersedia");return};if limited{writeError(w,429,"terlalu banyak percobaan login; coba lagi nanti");return}
 	var id,hash,status string
-	err=a.db.QueryRow(r.Context(),"SELECT id::text,password_hash,status FROM customer_accounts WHERE email=$1",in.Email).Scan(&id,&hash,&status)
-	if err!=nil||status!="active"||bcrypt.CompareHashAndPassword([]byte(hash),[]byte(in.Password))!=nil{_ = a.recordLoginFailure(r.Context(),keys);writeError(w,401,"email atau password tidak valid");return}
+	err=a.db.QueryRow(r.Context(),"SELECT id::text,password_hash,status FROM customer_accounts WHERE (email=$1 OR phone_normalized=$2) ORDER BY CASE WHEN email=$1 THEN 0 ELSE 1 END LIMIT 1",email,phone).Scan(&id,&hash,&status)
+	if err!=nil||status!="active"||bcrypt.CompareHashAndPassword([]byte(hash),[]byte(in.Password))!=nil{_ = a.recordLoginFailure(r.Context(),keys);writeError(w,401,"email/nomor WhatsApp atau password tidak valid");return}
 	if err=a.clearLoginFailures(r.Context(),keys);err!=nil{writeError(w,503,"login sementara tidak tersedia");return}
 	if _,err=a.db.Exec(r.Context(),"UPDATE customer_accounts SET last_login_at=NOW(),updated_at=NOW() WHERE id=$1",id);err!=nil{writeError(w,500,"gagal memperbarui sesi akun");return}
 	if err=a.createMemberSession(w,r,id);err!=nil{writeError(w,500,"gagal membuat sesi akun");return}
 	writeJSON(w,200,map[string]any{"authenticated":true,"account_id":id})
 }
-
 func (a *app) requireMember(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
 		cookie,err:=r.Cookie("bt_member_session");if err!=nil||cookie.Value==""{writeError(w,401,"login member diperlukan");return}
@@ -89,6 +91,7 @@ func (a *app) memberMe(w http.ResponseWriter,r *http.Request) {
   if in.FullName==""||len(in.FullName)>200||len(in.Phone)>40||len(in.Country)>2||in.Country!=""&&len(in.Country)!=2||in.Language!="id"&&in.Language!="en"{writeError(w,400,"data profil tidak valid");return}
   tag,err:=a.db.Exec(r.Context(),`UPDATE customers c SET full_name=$1,phone=NULLIF($2,''),phone_normalized=NULLIF($3,''),country_code=NULLIF($4,''),preferred_language=$5,updated_at=NOW() FROM customer_accounts a WHERE a.customer_id=c.id AND a.id=$6 AND a.status='active'`,in.FullName,in.Phone,normalizedPhone(in.Phone),in.Country,in.Language,id)
   if err!=nil{writeError(w,500,"gagal memperbarui profil");return};if tag.RowsAffected()==0{writeError(w,401,"akun member tidak ditemukan");return}
+  if _,err=a.db.Exec(r.Context(),"UPDATE customer_accounts SET phone_normalized=NULLIF($1,''),updated_at=NOW() WHERE id=$2",normalizedPhone(in.Phone),id);err!=nil{writeError(w,409,"nomor WhatsApp sudah digunakan akun lain");return}
  }
  var out map[string]any
  var accountID,customerID,name,email,phone,country,language,created string

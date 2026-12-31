@@ -1,3 +1,12 @@
+
+## 31 Desember 2026 — akun pelanggan dengan WhatsApp sebagai identitas login
+
+- [x] Email akun dibuat opsional; nomor WhatsApp wajib dan unik untuk pendaftaran baru.
+- [x] Login member menerima email atau nomor WhatsApp pada satu kolom identitas.
+- [x] Nomor WhatsApp ternormalisasi disimpan pada akun dan profil pelanggan; perubahan profil memperbarui keduanya.
+- [x] Form member area menampilkan email sebagai opsional dan WhatsApp sebagai wajib.
+- [ ] Menjalankan Go unit/integration tests, browser smoke member area, lalu memverifikasi migrasi dan deployment backend sebelum mengaktifkan pemesanan member secara publik.
+
 ## 31 Desember 2026 — Ritme section halaman Private Tour Bali
 
 - [x] Menetapkan jarak 60px antararea konten dari delapan bagian yang diminta: Pilihan Liburan di Bali, Pilih Layanan Perjalanan, Kenali Setiap Pilihan, Alasan Memilih Bali Trans, Langkah Pemesanan, bantuan menentukan pilihan, Informasi Layanan, dan CTA penutup.

@@ -551,3 +551,11 @@ Untuk setiap pembaruan Master, catat:
 
 - Browser smoke booking lulus pada 390px dan 1280px; rate Inclusive live terverifikasi Rp490.000/orang dan kalkulasi 3 peserta menjadi Rp1.470.000. Regular diuji memakai perhitungan terhadap rate per kendaraan yang dibaca langsung dari API.
 - Deployment GitHub Pages sukses pada commit `80d69de889d5f80d0185345e65291edd502a9571`. Full CI tetap terhenti pada assertion lama navbar search `about-us.html`, bukan pada tes Bedugul.
+
+## 31 Desember 2026 — akun pelanggan dengan WhatsApp sebagai identitas login
+
+- [x] Email akun dibuat opsional; nomor WhatsApp wajib dan unik untuk pendaftaran baru.
+- [x] Login member menerima email atau nomor WhatsApp pada satu kolom identitas.
+- [x] Nomor WhatsApp ternormalisasi disimpan pada akun dan profil pelanggan; perubahan profil memperbarui keduanya.
+- [x] Form member area menampilkan email sebagai opsional dan WhatsApp sebagai wajib.
+- [ ] Menjalankan Go unit/integration tests, browser smoke member area, lalu memverifikasi migrasi dan deployment backend sebelum mengaktifkan pemesanan member secara publik.

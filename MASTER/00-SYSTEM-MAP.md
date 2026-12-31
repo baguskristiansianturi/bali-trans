@@ -406,3 +406,11 @@ Template One Day Tour kini menetapkan hero full-bleed viewport dengan isi mengik
 - Tahap 3 adalah konfirmasi antarmuka, bukan bukti reservasi tersimpan. Belum ada integrasi create-booking, invoice, pembayaran, atau penyimpanan server pada alur ini.
 
 - Pengujian browser booking: berhasil pada lebar 390px dan 1280px; pengambilan dua rate katalog, kalkulasi Regular dan Inclusive, navigasi review/konfirmasi UI, metode pembayaran terkunci, serta validasi consent teruji. Ini belum menguji penyimpanan booking backend.
+
+## 31 Desember 2026 — akun pelanggan dengan WhatsApp sebagai identitas login
+
+- [x] Email akun dibuat opsional; nomor WhatsApp wajib dan unik untuk pendaftaran baru.
+- [x] Login member menerima email atau nomor WhatsApp pada satu kolom identitas.
+- [x] Nomor WhatsApp ternormalisasi disimpan pada akun dan profil pelanggan; perubahan profil memperbarui keduanya.
+- [x] Form member area menampilkan email sebagai opsional dan WhatsApp sebagai wajib.
+- [ ] Menjalankan Go unit/integration tests, browser smoke member area, lalu memverifikasi migrasi dan deployment backend sebelum mengaktifkan pemesanan member secara publik.

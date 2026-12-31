@@ -104,3 +104,8 @@ Authenticated `GET /api/v1/admin/dashboard/structure` returns the canonical 15-w
 - `planned`: domain query/service is not yet implemented.
 
 The registry is descriptive metadata, not a permissions system and not a claim that every module is operational. Business timezone defaults to `Asia/Makassar`. Staff RBAC and approval workflows remain deferred. The admin frontend has not been changed by this backend contract.
+
+
+## Member login dengan nomor WhatsApp
+
+Migration 026 menjadikan email akun opsional dan menambahkan nomor WhatsApp ternormalisasi sebagai identitas login alternatif. Pendaftaran member wajib menyertakan nama, nomor WhatsApp unik, dan password; email boleh dikosongkan. Login menerima email atau nomor WhatsApp pada satu kolom identitas. Nomor WhatsApp disimpan pada profil pelanggan dan akun login dengan indeks unik parsial. Perubahan nomor profil memperbarui kedua record. Login tetap memakai password, sesi server-side, CSRF, dan pembatasan percobaan; verifikasi OTP WhatsApp belum diaktifkan dan tidak boleh dianggap sudah tersedia.
