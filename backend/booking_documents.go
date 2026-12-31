@@ -136,9 +136,14 @@ func (a *app) updateItineraryItem(w http.ResponseWriter,r *http.Request){
 }
 
 func (a *app) redeemServiceVoucher(w http.ResponseWriter,r *http.Request){
+ key:=strings.TrimSpace(r.Header.Get("Idempotency-Key"));if key==""||len(key)>128{writeError(w,400,"Idempotency-Key wajib dan maksimal 128 karakter");return}
  var in struct{Quantity string `json:"quantity"`;Note string `json:"note"`}
  if !decodeJSON(w,r,&in,4<<10){return};if in.Quantity==""{in.Quantity="1"};if len(in.Note)>500{writeError(w,400,"catatan terlalu panjang");return}
  tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai penukaran");return};defer tx.Rollback(r.Context())
+ var existingVoucher string
+ err=tx.QueryRow(r.Context(),"SELECT voucher_id::text FROM service_voucher_redemptions WHERE idempotency_key=$1",key).Scan(&existingVoucher)
+ if err==nil{var redeemed,status string;if err=tx.QueryRow(r.Context(),"SELECT quantity_redeemed::text,status FROM service_vouchers WHERE id=$1",existingVoucher).Scan(&redeemed,&status);err!=nil{writeError(w,500,"gagal membaca penukaran sebelumnya");return};if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal membaca penukaran sebelumnya");return};writeJSON(w,200,map[string]any{"redeemed":redeemed,"status":status,"idempotent_replay":true});return}
+ if !errors.Is(err,pgx.ErrNoRows){writeError(w,500,"gagal memeriksa idempotensi penukaran");return}
  var status,quantity,redeemed,from,to string
  err=tx.QueryRow(r.Context(),`SELECT status,quantity::text,quantity_redeemed::text,valid_from::text,valid_until::text FROM service_vouchers WHERE id=$1 FOR UPDATE`,r.PathValue("id")).Scan(&status,&quantity,&redeemed,&from,&to)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,400,"voucher tidak valid");return}
@@ -148,10 +153,10 @@ func (a *app) redeemServiceVoucher(w http.ResponseWriter,r *http.Request){
  var newRedeemed,newStatus string
  err=tx.QueryRow(r.Context(),`UPDATE service_vouchers SET quantity_redeemed=quantity_redeemed+$1::numeric,status=CASE WHEN quantity_redeemed+$1::numeric=quantity THEN 'redeemed' ELSE 'issued' END,redeemed_at=CASE WHEN quantity_redeemed+$1::numeric=quantity THEN NOW() ELSE redeemed_at END,updated_at=NOW() WHERE id=$2 RETURNING quantity_redeemed::text,status`,in.Quantity,r.PathValue("id")).Scan(&newRedeemed,&newStatus)
  if err!=nil{writeError(w,500,"gagal mencatat penukaran voucher");return}
- _,err=tx.Exec(r.Context(),`INSERT INTO service_voucher_redemptions(voucher_id,quantity,note,redeemed_by_admin_id) VALUES($1,$2::numeric,$3,$4)`,r.PathValue("id"),in.Quantity,strings.TrimSpace(in.Note),r.Context().Value(sessionUserKey))
+ _,err=tx.Exec(r.Context(),`INSERT INTO service_voucher_redemptions(voucher_id,quantity,note,redeemed_by_admin_id,idempotency_key) VALUES($1,$2::numeric,$3,$4,$5)`,r.PathValue("id"),in.Quantity,strings.TrimSpace(in.Note),r.Context().Value(sessionUserKey),key)
  if err!=nil{writeError(w,500,"gagal menyimpan audit penukaran");return}
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"penukaran voucher gagal disimpan");return}
- writeJSON(w,200,map[string]any{"redeemed":newRedeemed,"status":newStatus})
+ writeJSON(w,200,map[string]any{"redeemed":newRedeemed,"status":newStatus,"idempotent_replay":false})
 }
 
 func (a *app) verifyServiceVoucher(w http.ResponseWriter,r *http.Request){
