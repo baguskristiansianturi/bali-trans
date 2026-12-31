@@ -1,3 +1,16 @@
+## 31 Desember 2026 — Verifikasi production selesai
+
+Status release dokumen booking pada commit 5fd7631615b755762e5840d257c85ed953628bac:
+- [x] Backend CI lulus: go test -race -cover ./..., go vet, API build, dan production container build.
+- [x] Migrasi PostgreSQL 029–031 berhasil dijalankan pada deployment production.
+- [x] Railway deployment 36a05ecd-de4a-4ef7-9987-27f991f361d6 berstatus SUCCESS.
+- [x] /readyz memberi HTTP 200; browser checks untuk Admin dan Member Area lulus.
+- [x] Asset QR lokal /member/qrcode.min.js memberi HTTP 200; route verifikasi voucher publik merespons 404 yang benar untuk kode tidak dikenal.
+- [x] Integration test memverifikasi invoice, itinerary, voucher pending-payment saat booking dikonfirmasi, penerbitan dokumen idempotent, dan pembatalan dokumen saat booking dibatalkan. Fixture test dibersihkan setelah tes.
+- [ ] Satu pemeriksaan UI proyek yang tidak terkait fitur ini masih gagal: shared-shell/navbar about-us.html (ukuran area search di secondary navbar). Tidak menghalangi build/deploy Pages atau release backend, tetapi tetap perlu ditangani terpisah.
+
+Catatan verifikasi: browser production memeriksa layar masuk Admin/Member, belum melakukan unduhan dokumen melalui sesi pelanggan nyata. Tidak ada booking atau pembayaran pelanggan nyata yang dibuat untuk pengujian. Email/WhatsApp tetap handoff manual sampai provider resmi dikonfigurasi.
+
 ## 31 Desember 2026 — Implementasi siklus dokumen booking (validasi/deploy menunggu)
 
 Perubahan kode sudah dibuat di `main` untuk menutup gap audit sebelumnya. Status berikut menggantikan catatan audit awal yang menyebut fitur ini belum diimplementasikan:
