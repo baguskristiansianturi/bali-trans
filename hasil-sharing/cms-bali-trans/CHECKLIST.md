@@ -1046,3 +1046,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Perbesar judul kedua bagian untuk hierarki visual yang lebih jelas; tetap responsif di mobile.
 - [x] Tambahkan regression test untuk lebar kolom dan ukuran judul desktop/mobile.
 - [ ] Konfirmasi workflow validasi dan deployment.
+
+
+## 1 Januari 2027 — kartu armada mobile: foto dan aksi detail
+- [x] Garis border kartu dan frame foto tetap pada grid semula; gambar yang digeser ke kanan dan diperlebar agar overlap ke belakang kolom konten.
+- [x] Layer konten putih berada di atas gambar sehingga teks/harga/tombol tetap terbaca.
+- [x] Harga dan tombol detail berada dalam satu baris serta sejajar secara vertikal pada mobile.
+- [x] Regression test mengukur posisi frame, overlap gambar, lapisan konten, alignment tombol, dan batas kartu.
+- [ ] Jalankan dan pastikan rental browser smoke PASS pada 320/360/390/768/1280px.
+- [ ] Pastikan GitHub Pages deployment SUCCESS dan periksa URL publik setelah deploy.
+- [ ] Pemeriksaan visual langsung pada Android/Vivo masih diperlukan.
