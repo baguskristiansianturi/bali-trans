@@ -40,3 +40,8 @@ Ketika pola halaman diperiksa dan disetujui, catat aturan hero/breadcrumb pada d
 ## Pembaruan implementasi — 31 Desember 2026
 
 Audit menemukan `.bt-hero > .bt-hero-copy` pernah menimpa `.bt-wrap` dengan `width:100%`, `max-width:none`, dan `margin:0`. Ini menghilangkan centering container dan menggeser konten ke tepi kiri viewport. Aturan tersebut dihapus; hero memakai `width:100%` dan inner wrapper tetap menggunakan container master. Regression sekarang mengukur alignment kiri/kanan terhadap navbar dan footer, bukan hanya membandingkan tinggi hero.
+
+
+## Temuan lanjutan Bedugul — 31 Desember 2026
+
+Selain aturan lebar `.bt-hero-copy` yang pernah membatalkan container master, ditemukan ketidakcocokan kelas kredit foto: HTML menggunakan `.bedugul-hero-photo-credit`, sedangkan CSS mengatur `.dolphin-hero-photo-credit`. Kredit foto yang gagal diposisikan absolut tetap masuk ke alur flex hero dan mengambil lebar dari container. Selector CSS telah disamakan dengan kelas HTML; regression memastikan kredit foto benar-benar absolut dan tidak menyusutkan isi hero.
