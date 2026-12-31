@@ -31,13 +31,13 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const viewport of [{ width: 320, height: 740, label: 'mobile-320' }, { width: 360, height: 780, label: 'mobile-360' }, { width: 390, height: 844, label: 'mobile-390' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    let availabilityRequestCount=0;
+    let availabilityRequestCount=0,backendHasInventory=true;
     await page.route('**/fleet/availability*', async route => {
       availabilityRequestCount++;
       const vehicleCodes=['calya','avanza','ertiga','rush','xpander','reborn','zenix','fortuner','denza','alphard','lexus-lm','hiace-premio','hiace-commuter','long-elf','bus-25','bus-30','bus-35','bus-40'];
       const params=new URL(route.request().url()).searchParams;
       const startDate=params.get('start_date'),endDate=params.get('end_date');
-      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':'available'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:backendHasInventory&&vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':backendHasInventory?'available':'unavailable'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
     });
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
@@ -311,6 +311,13 @@ try {
     } else {
       assert.equal(layout.asidePosition, 'static', viewport.label + ': sticky side panel is disabled outside desktop');
       assert.equal(await page.locator('.bt-rental-content-layout').evaluate(el => getComputedStyle(el).display), viewport.width <= 760 ? 'flex' : 'grid', viewport.label + ': content reflows without desktop sticky behavior');
+    }
+    if (viewport.width >= 1280) {
+      backendHasInventory=false;
+      await page.waitForTimeout(22000);
+      assert.equal(availabilityRequestCount,14,'desktop: seven calendar requests repeat within the 20-second polling window');
+      const refreshedAvailability=await page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-availability-loading').textContent();
+      assert.equal(refreshedAvailability?.trim(),'Tidak tersedia dalam 7 hari','desktop: a booking committed in the backend is reflected by the next automatic availability refresh');
     }
     console.log('PASS rental layout ' + viewport.label + ': ' + JSON.stringify({ shell, layout }));
     await page.close();
