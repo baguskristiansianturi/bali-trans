@@ -1,7 +1,7 @@
 /* Shared site shell — homepage-aligned navigation and footer. Page content styles must not target these components. */
 :root{--bt-blue:#4267A9;--bt-navy:#172B4D;--bt-ink:#0f172a;--bt-line:#e2e8f0;--bt-muted:#64748b;--bt-header-height:55px;--bt-shell-max-width:1180px;--bt-shell-gutter:26px;--bt-shell-gutter-desktop:26px}
 .bt-site-header{position:sticky;top:0;display:block;flex:0 0 auto;box-sizing:border-box;width:100%;height:95px;min-height:95px;overflow:visible;align-self:flex-start;isolation:isolate;z-index:1000;transition:transform .22s ease;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,229,236,.78);box-shadow:none;font-family:Inter,system-ui,sans-serif;color:var(--bt-ink)}
-.bt-shell{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
+.bt-shell{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - var(--bt-shell-gutter) - var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
 
 /* Homepage master hero — shared unchanged by the homepage and standalone landing pages. */
 .bt-wrap{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
