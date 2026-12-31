@@ -1,3 +1,17 @@
+## 31 Desember 2026 — Implementasi siklus dokumen booking (validasi/deploy menunggu)
+
+Perubahan kode sudah dibuat di `main` untuk menutup gap audit sebelumnya. Status berikut menggantikan catatan audit awal yang menyebut fitur ini belum diimplementasikan:
+- [x] Perubahan booking ke `confirmed` membuat dan menerbitkan commercial invoice otomatis dalam transaksi status yang sama, menyalin customer snapshot serta seluruh booking_items. Invoice draft yang sudah ada akan diterbitkan, bukan dibuat ganda.
+- [x] Setiap payment sukses baru tetap membuat kuitansi terpisah. Migration `030_backfill_payment_receipts.sql` menerbitkan receipt bernomor RCT untuk pembayaran sukses historis yang belum memiliki receipt, dengan saldo setelah setiap transaksi dan rekonsiliasi sequence.
+- [x] Booking terkonfirmasi menghasilkan satu itinerary order-level dan item itinerary dari semua booking_items. Admin hanya melengkapi lokasi, pickup, meeting point, kendaraan, pengemudi, dan catatan operasional.
+- [x] Setiap booking_item menghasilkan service voucher dengan kode verifikasi acak berentropi tinggi dan QR yang dirender lokal pada Member Area. Voucher berstatus menunggu pelunasan sampai invoice lunas; dapat diverifikasi publik tanpa membocorkan data pribadi, ditukar sebagian/seluruh kuantitas oleh Admin, kedaluwarsa, atau dibatalkan.
+- [x] Redemption voucher memakai idempotency key dan menyimpan audit event per penukaran.
+- [x] Member Area menampilkan satu kumpulan Dokumen Pesanan per booking: invoice, semua kuitansi, itinerary, dan voucher. API membatasi akses berdasarkan customer pemilik.
+- [x] Admin booking detail menampilkan dokumen, unduhan PDF, pengisian detail operasional itinerary, dan pencatatan penukaran voucher. Ada tindakan satu klik untuk melengkapi dokumen booking confirmed/completed lama tanpa mengisi ulang data.
+- [ ] Menjalankan CI final, migrasi PostgreSQL production, deploy Railway, lalu verifikasi endpoint dan browser end-to-end. Jangan tandai release selesai sebelum semua langkah ini lulus.
+
+Batasan: QR ditampilkan di Member Area menggunakan library lokal; PDF e-voucher memuat kode dan URL verifikasi. Pengiriman email/WhatsApp tetap handoff manual sampai provider resmi dikonfigurasi. Voucher hanya dapat ditebus setelah invoice lunas dan dalam rentang layanan. Invoice adalah dokumen komersial, bukan faktur pajak.
+
 ## 31 Desember 2026 — audit lanjutan siklus dokumen pesanan (belum diimplementasikan)
 
 Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, payment ledger, penomoran dokumen, dan PDF sudah tersedia, tetapi siklus dokumen terpadu belum selesai.
