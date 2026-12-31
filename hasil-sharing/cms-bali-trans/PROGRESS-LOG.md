@@ -1716,3 +1716,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Runtime log Railway: replica baru mulai listen di port 8080 dan healthcheck `/healthz` succeeded pada 31 Desember 2026 21:06:46 UTC.
 - Endpoint `/api/v1/fleet/availability` belum menerima request tercatat setelah deployment saat verifikasi, sehingga respons HTTP endpoint publik belum dikonfirmasi secara langsung. Tes integrasi PostgreSQL yang sama menjalankan handler publik dan lulus setelah booking admin commit.
 - Belum ada browser multi-session live test untuk mengukur jeda dari submit admin ke perubahan tampilan pengunjung. Website polling 20 detik dan dashboard 15 detik; ini dirancang di bawah target 30 detik untuk tab aktif, tetapi belum menjadi SLA terukur.
+
+
+## 1 Januari 2027 — tanggal kalender armada ditampilkan pada kartu mobile
+
+- Perbaikan sesuai feedback: label tunggal "Belum memenuhi batas pemesanan" sebelumnya menggantikan seluruh tanggal ketika tidak ada tanggal yang available. Kini semua tujuh tanggal tetap ditampilkan satu per satu; status per tanggal mengikuti respons backend: tersedia, belum memenuhi lead time, menunggu konfirmasi mitra, tidak tersedia, atau belum dapat dipastikan.
+- Kalender kini dimuat pada mobile juga (sebelumnya request preview dihentikan di bawah 761px dan area kalender disembunyikan CSS). Pada layar kecil tanggal membungkus rapi ke baris berikutnya; harga dan tombol detail tetap pada baris aksi terpisah.
+- Status lead time dan suplai mitra memakai tampilan netral, bukan indikator tersedia. Status hijau hanya untuk tanggal yang backend nyatakan tersedia; unavailable tetap dicoret; unknown tetap netral.
+- Regression browser scripts/rental-layout-smoke.mjs diperbarui untuk memeriksa tujuh request kalender pada mobile/tablet/desktop serta status tanggal Avanza dan Alphard per kartu. Hasil workflow dan deployment menunggu.
