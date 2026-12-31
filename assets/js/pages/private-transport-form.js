@@ -47,9 +47,9 @@ const cardMarkup=v=>{
  const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);
  const daily=v.dailyAvailability||[];
  const dateStatusLabel=item=>{
-  if(item.available===true)return 'Tersedia';
   if(item.availabilityStatus==='booking_window_not_open')return 'Belum memenuhi batas pemesanan';
   if(item.availabilityStatus==='needs_partner_confirmation')return 'Menunggu konfirmasi mitra';
+  if(item.available===true)return 'Tersedia';
   if(item.available===false)return 'Tidak tersedia';
   return 'Ketersediaan belum dapat dipastikan';
  };
@@ -59,7 +59,7 @@ const cardMarkup=v=>{
    ?'<span class="bt-availability-loading">Ketersediaan belum dapat dimuat</span>'
    :daily.length
     ?daily.map(item=>{
-      const status=item.available===true?'is-available':item.availabilityStatus==='booking_window_not_open'?'is-booking-window':item.availabilityStatus==='needs_partner_confirmation'?'is-partner-pending':item.available===false?'is-unavailable':'is-unknown';
+      const status=item.availabilityStatus==='booking_window_not_open'?'is-booking-window':item.availabilityStatus==='needs_partner_confirmation'?'is-partner-pending':item.available===true?'is-available':item.available===false?'is-unavailable':'is-unknown';
       const label=dateStatusLabel(item),accessible=item.label+' · '+label;
       return '<span class="bt-availability-date '+status+'" title="'+esc(accessible)+'" aria-label="'+esc(accessible)+'">'+esc(item.label)+'</span>';
      }).join('')
@@ -119,7 +119,7 @@ async function loadAvailability(startDate,endDate,passengers){
  const q=new URLSearchParams({start_date:startDate,end_date:endDate}),response=await fetch(API_ORIGIN+'/fleet/availability?'+q.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
  if(!response.ok)throw new Error('Ketersediaan armada gagal dimuat ('+response.status+').');
  const data=await response.json(),items=data.items||[],map=new Map(items.map(x=>[x.vehicle_code,x]));
- fleet.forEach(v=>{const result=map.get(v.id);v.availabilityKnown=true;v.available=result?.available===true;v.availabilityStatus=result?.availability_status||'unavailable';});
+ fleet.forEach(v=>{const result=map.get(v.id);v.availabilityKnown=true;v.availabilityStatus=result?.availability_status||'unavailable';v.available=result?.available===true&&v.availabilityStatus!=='booking_window_not_open'&&v.availabilityStatus!=='needs_partner_confirmation';});
  availabilityKnown=true;
  filtered=fleet.filter(v=>v.seats>=passengers&&v.available);
  return {pendingPartnerCount:items.filter(x=>x.availability_status==='needs_partner_confirmation').length,leadTimeCount:items.filter(x=>x.availability_status==='booking_window_not_open').length};
