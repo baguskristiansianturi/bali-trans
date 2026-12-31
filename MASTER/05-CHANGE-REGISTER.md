@@ -484,6 +484,6 @@ Untuk setiap pembaruan Master, catat:
 ### Hasil regression — 31 Desember 2026
 
 - Browser smoke khusus homepage dan Bedugul lulus pada viewport 320, 390, 768, dan 1280px.
-- Tinggi render homepage/Bedugul sama: 459px, 366px, 460px, dan 436px. Lebar content container sama: 296px, 366px? (390px content width 366px), 716px, dan 1180px. Garis kiri/kanan hero content sejajar dengan content area navbar dan footer. Kredit foto Bedugul terverifikasi absolute.
+- Tinggi render homepage/Bedugul sama: 459px, 366px, 460px, dan 436px. Lebar content container sama: 296px, 366px, 716px, dan 1180px. Garis kiri/kanan hero content sejajar dengan content area navbar dan footer. Kredit foto Bedugul terverifikasi absolute.
 - Navbar shared dan scroll-search handoff lulus pada homepage dan Bedugul.
 - Validasi keseluruhan kemudian berhenti pada assertion lama `about-us.html` untuk lebar search terbuka sekitar 40% shell secondary navbar. Kegagalan ini bukan pada hero atau navbar Bedugul dan tidak membatalkan hasil smoke khusus tersebut.
