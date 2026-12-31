@@ -1513,50 +1513,47 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 }
 
 
-/* Desktop fleet card: true three-column grid; image reaches the card border and keeps the full vehicle visible. */
+/* Desktop fleet card: fixed three-column alignment with deliberate vertical rhythm.
+   Photo column geometry and contain-fit behavior are preserved; tablet/mobile rules remain separate. */
 @media(min-width:1025px){
  .bt-rental-page .bt-vehicle-card{
   position:relative;
   display:grid;
   grid-template-columns:minmax(235px,31%) minmax(0,1fr) minmax(175px,205px);
-  grid-template-rows:44px minmax(70px,1fr) 44px;
+  grid-template-rows:55px minmax(70px,1fr) 63px;
   align-items:stretch;
-  min-height:178px;
+  min-height:188px;
   overflow:hidden;
  }
  .bt-rental-page .bt-vehicle-photo{
   grid-column:1;grid-row:1/-1;
-  width:100%;height:100%;min-height:178px;
+  width:100%;height:100%;min-height:188px;
   margin:0;padding:0;overflow:hidden;
-  border-radius:0;
-  background:#fff;
+  border-radius:0;background:#fff;
  }
  .bt-rental-page .bt-vehicle-photo .bt-vehicle-seo-image{
-  position:absolute;inset:0;
-  width:100%;height:100%;max-width:100%;
+  position:absolute;inset:0;width:100%;height:100%;max-width:100%;
   object-fit:contain;object-position:center;
  }
  .bt-rental-page .bt-vehicle-copy{display:contents}
  .bt-rental-page .bt-vehicle-top{
   grid-column:2;grid-row:1;
-  display:flex;align-items:center;
-  align-self:stretch;min-width:0;
-  padding:7px 12px 0 15px;
+  display:flex;align-items:flex-start;align-self:stretch;min-width:0;
+  padding:20px 12px 0 15px;
  }
+ .bt-rental-page .bt-vehicle-name{line-height:19px}
+ .bt-rental-page .bt-vehicle-make{margin-top:4px;line-height:12px}
  .bt-rental-page .bt-vehicle-specs-row{display:contents}
  .bt-rental-page .bt-vehicle-specs{
   grid-column:2;grid-row:2;
-  display:flex;align-items:center;align-self:stretch;
-  flex-wrap:wrap;gap:8px 15px;
-  min-width:0;margin:0;padding:8px 12px 8px 15px;
+  display:flex;align-items:center;align-self:stretch;flex-wrap:wrap;
+  gap:8px 15px;min-width:0;margin:0;padding:8px 12px 8px 15px;
  }
  .bt-rental-page .bt-vehicle-spec{white-space:nowrap}
  .bt-rental-page .bt-vehicle-price-top{
   grid-column:3;grid-row:2;
-  display:flex;align-items:center;justify-content:flex-end;
-  align-self:stretch;min-width:0;
-  margin:0;padding:8px 16px 8px 8px;
-  text-align:right;white-space:nowrap;
+  display:flex;align-items:center;justify-content:flex-end;align-self:stretch;
+  min-width:0;margin:0;padding:8px 16px 8px 8px;text-align:right;white-space:nowrap;
  }
  .bt-rental-page .bt-vehicle-price-top .bt-price-line{
   display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;
@@ -1567,9 +1564,9 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-bottom{display:contents}
  .bt-rental-page .bt-vehicle-availability{
   grid-column:2;grid-row:3;
-  display:flex;flex-direction:column;justify-content:center;
-  align-self:stretch;min-width:0;min-height:0;
-  margin:0;padding:4px 12px 5px 15px;
+  display:flex;flex-direction:column;justify-content:center;align-self:stretch;
+  min-width:0;min-height:0;margin:0;
+  padding:7px 12px 20px 15px;
   border-top:1px solid #edf1f4;
  }
  .bt-rental-page .bt-availability-heading{margin:0 0 4px;font-size:9px;line-height:1.15}
@@ -1578,9 +1575,9 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-availability-loading{display:flex;align-items:center;min-height:20px;height:20px}
  .bt-rental-page .bt-vehicle-action{
   grid-column:3;grid-row:3;
-  display:flex;align-items:center;justify-content:flex-end;
-  align-self:stretch;width:auto;min-width:0;min-height:0;
-  margin:0;padding:4px 16px 5px 8px;
+  display:flex;align-items:center;justify-content:flex-end;align-self:stretch;
+  width:auto;min-width:0;min-height:0;margin:0;
+  padding:7px 16px 20px 8px;
   border-top:1px solid #edf1f4;
  }
  .bt-rental-page .bt-vehicle-detail{width:90px;min-height:28px;font-size:9px}
