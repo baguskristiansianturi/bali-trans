@@ -345,3 +345,12 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Struktur konten halaman mempertahankan breadcrumb, label, H1, deskripsi, dan dua CTA. Subtitle dan daftar fakta tambahan tidak digunakan pada hero ini.
 - Foto latar tetap menggunakan foto relevan kawasan Pura Ulun Danu Beratan/Bedugul dengan cover dan overlay kontras.
 - Penerapan dilakukan pada stylesheet halaman Bedugul tanpa mengubah master homepage atau menambah override pada CSS global.
+
+
+### Penerapan hero homepage master pada halaman Bedugul — 31 Desember 2026
+
+- Acuan tunggal geometri hero adalah `assets/js/views/home.js`: `.bt-hero` full-width, min-height 315px desktop/350px mobile, `.bt-wrap.bt-hero-copy` sebagai shell dengan token lebar/gutter global, padding 70px 0 69px desktop dan 65px 0 20px mobile, serta `.bt-hero-content` 70% desktop/100% mobile.
+- Breakpoint hero mobile adalah 760px, sama dengan homepage; 768px tetap memakai aturan desktop.
+- `bedugul-tour.html` wajib mempertahankan shell luar dan blok isi terpisah. Jangan mengganti geometri master dengan margin kiri atau lebar hard-coded pada wrapper konten.
+- Konten spesifik Bedugul yang dipertahankan di dalam blok master: breadcrumb, label, H1, deskripsi, dan dua CTA; background memakai foto Bedugul yang relevan.
+- Regression: `scripts/bedugul-hero-smoke.mjs` memeriksa struktur shell, geometri, proporsi, padding, breakpoint, CTA, foto, dan overflow.
