@@ -61,7 +61,7 @@ async function loadBookingOperationalDocuments(b){
  const d=await api('/admin/bookings/'+encodeURIComponent(b.id)+'/documents');
  const host=$('bookingDetail');let section=host.querySelector('#bookingOperationalDocuments');
  if(!section){section=document.createElement('section');section.id='bookingOperationalDocuments';section.className='section-card';host.append(section)}
- let html='<div class="section-head"><div><p class="eyebrow">DOKUMEN PERJALANAN</p><h3>Itinerary & e-voucher</h3><p class="muted">Jadwal disalin otomatis dari item booking. Lengkapi hanya detail operasional yang diperlukan.</p></div></div>';
+ let html='<div class="section-head"><div><p class="eyebrow">DOKUMEN PERJALANAN</p><h3>Itinerary & e-voucher</h3><p class="muted">Jadwal disalin otomatis dari item booking. Lengkapi hanya detail operasional yang diperlukan.</p></div></div>';if(!d.itinerary||!(d.vouchers||[]).length)html+='<button class="mini-button" type="button" data-booking-docs-issue="'+esc(b.id)+'">Lengkapi dokumen booking dari data tersimpan</button>';
  if(d.itinerary){
   html+='<article class="saved-item"><b>'+esc(d.itinerary.itinerary_number)+' · '+esc(d.itinerary.status)+'</b><button class="mini-button" type="button" data-itinerary-pdf="'+esc(d.itinerary.id)+'">Unduh itinerary PDF</button>';
   (d.itinerary.items||[]).forEach(item=>{
@@ -210,11 +210,12 @@ document.addEventListener('click',async e=>{const button=e.target.closest('[data
 
 
 document.addEventListener('click',async event=>{
- const target=event.target.closest('[data-itinerary-pdf],[data-voucher-pdf],[data-itinerary-save],[data-voucher-redeem]');
+ const target=event.target.closest('[data-booking-docs-issue],[data-itinerary-pdf],[data-voucher-pdf],[data-itinerary-save],[data-voucher-redeem]');
  if(!target)return;
  const download=async(path,name)=>{const response=await fetch(path,{credentials:'same-origin'});if(!response.ok)throw new Error('Dokumen tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  try{
   target.disabled=true;
+  if(target.dataset.bookingDocsIssue){await api('/admin/bookings/'+encodeURIComponent(target.dataset.bookingDocsIssue)+'/documents/issue',{method:'POST',body:JSON.stringify({})});notify('Dokumen pesanan berhasil dilengkapi.');await showBookingDetail(target.dataset.bookingDocsIssue)}
   if(target.dataset.itineraryPdf)await download('/api/v1/admin/booking-itineraries/'+encodeURIComponent(target.dataset.itineraryPdf)+'/pdf','itinerary.pdf');
   if(target.dataset.voucherPdf)await download('/api/v1/admin/service-vouchers/'+encodeURIComponent(target.dataset.voucherPdf)+'/pdf','e-voucher.pdf');
   if(target.dataset.itinerarySave){
