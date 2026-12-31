@@ -1,3 +1,14 @@
+## 31 Desember 2026 — Kalender operasional armada (implementasi; deploy menunggu)
+
+- Kalender operasional menggunakan unit fisik, `booking_vehicle_allocations`, dan `fleet_unit_blocks` sebagai sumber data bersama.
+- `external_booking` dan `driver_unavailable` adalah alasan availability hold non-transaksi; tidak membuat booking atau entri Finance.
+- Public rental availability tidak lagi menganggap katalog model sebagai inventaris. Harus ada unit fisik aktif yang tidak bentrok.
+- Lead time awal booking website dihitung per unit (H-2 non-bus, H-5 bus); setelah jadwal sebelumnya selesai, slot berikutnya dapat dijual mulai hari kalender berikutnya. Jadwal Admin dapat menjadi jadwal operasional pertama.
+- Migration 032/033 menambahkan alasan hold dan batas satu unit fisik non-pensiun per model.
+- Validasi CI, migrasi/deploy Railway, dan browser checks masih menunggu.
+
+
+
 ## Production status — order documents — 31 Desember 2026
 - Release deployed to Railway: 36a05ecd-de4a-4ef7-9987-27f991f361d6 (commit 5fd7631615b755762e5840d257c85ed953628bac). Deployment SUCCESS.
 - PostgreSQL migrations 029 (order itinerary/vouchers), 030 (historical payment receipt backfill), and 031 (voucher redemption idempotency) applied on startup.
