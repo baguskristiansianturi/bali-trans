@@ -143,6 +143,9 @@ async function loadFleetModelCalendar(){
 }
 
 async function activate(){if(document.body.classList.contains('api-locked'))return;try{await Promise.all([loadBookings(),loadProducts()]);await loadFleet()}catch(e){if(e.status!==401)notify(e.message)}}
+window.addEventListener('bali:dashboard-refresh',()=>{if(!$('view-fleet').classList.contains('hidden'))loadFleetCalendar().catch(e=>notify(e.message))});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('view-fleet').classList.contains('hidden'))loadFleetCalendar().catch(e=>notify(e.message))});
+window.setInterval(()=>{if(!document.hidden&&!$('view-fleet').classList.contains('hidden'))loadFleetCalendar().catch(()=>{})},30000);
 window.addEventListener('bali:admin-ready',activate);
 window.addEventListener('bali:admin-logout',()=>{productCache=[];activeRates=[]});
 document.addEventListener('click',e=>{const link=e.target.closest('[data-whatsapp-url]');if(link)link.href=link.dataset.whatsappUrl});
