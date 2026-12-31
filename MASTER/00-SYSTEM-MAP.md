@@ -92,6 +92,6 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 
 ## 31 Desember 2026 — Jarak akhir armada, batas sticky, dan CTA
 - Garis tipis akhir daftar mobil menjadi acuan jarak: panel sticky desktop berhenti 50px sebelum garis.
-- Daftar armada menyisakan 50px setelah garis, lalu CTA pemesanan dimulai 50px setelah section armada.
-- Jarak bawah daftar dan CTA 50px berlaku pada seluruh ukuran layar; sticky clearance 50px hanya berlaku pada desktop. Tablet/mobile tetap tanpa sticky.
-- Regression mengukur posisi panel terhadap divider, padding daftar 50px, serta jarak CTA 50px pada desktop/tablet/mobile.
+- Daftar armada memiliki ruang 50px setelah garis; CTA dimulai tepat 50px setelah garis yang sama (bukan 100px akibat margin ganda).
+- Ruang 50px antara garis dan CTA berlaku pada seluruh ukuran layar; sticky clearance 50px hanya berlaku pada desktop. Tablet/mobile tetap tanpa sticky.
+- Regression mengukur posisi panel terhadap divider, jarak garis-ke-CTA 50px, serta responsif desktop/tablet/mobile.
