@@ -404,3 +404,12 @@ Untuk setiap pembaruan Master, catat:
 - Tombol “Booking sekarang” dan “Tambahkan ke itinerary” beserta tujuan tautan dan kelas styling aslinya dipertahankan.
 - Browser regression baru memeriksa 320/390/768/1280px, tinggi minimum master, lebar konten, gambar/kredit, kedua CTA, dan overflow; workflow validasi menjalankannya.
 - Status validasi dan deployment: menunggu workflow commit terbaru; belum ada klaim pemeriksaan visual live.
+
+
+## 2026-12-31 — Koreksi dimensi vertikal hero Bedugul
+
+- Hero Bedugul sebelumnya memiliki tinggi minimum yang benar, tetapi ruang vertikal kontennya tidak mengikuti master homepage: desktop hanya 18px padding, mobile 24px/28px dan konten tidak menempel ke bawah.
+- Disamakan menjadi padding desktop 70px atas/69px bawah; mobile 65px atas/20px bawah dengan align-items:flex-end.
+- Tinggi minimum tetap 315px desktop dan 350px mobile sesuai master homepage.
+- Regression test menambahkan assertion padding atas isi hero.
+- Deployment dan browser validation menunggu workflow.
