@@ -39,12 +39,13 @@ async function heroAudit(page, selector) {
     const style = node => getComputedStyle(node);
     return {
       minHeight: style(root).minHeight,
+      actualHeight: root.getBoundingClientRect().height,
       alignItems: style(root).alignItems,
       display: style(root).display,
       overflow: style(root).overflow,
       imageFit: style(image).objectFit,
       imagePosition: style(image).objectPosition,
-      overlay: style(root, '::after').backgroundImage,
+      overlay: getComputedStyle(root, '::after').backgroundImage,
       shellWidth: shell.getBoundingClientRect().width,
       shellLeft: shell.getBoundingClientRect().left,
       shellPaddingTop: style(shell).paddingTop,
