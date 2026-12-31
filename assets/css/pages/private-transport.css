@@ -1271,3 +1271,56 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
   box-shadow:none;
  }
 }
+
+
+/* Desktop refinement: balanced column spacing and compact, readable inclusion rows. */
+@media(min-width:1025px){
+ .bt-rental-content-layout{
+  grid-template-columns:minmax(0,1fr) minmax(300px,340px);
+  column-gap:40px;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six article{
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr);
+  align-items:start;
+  column-gap:12px;
+  row-gap:3px;
+  padding:13px 14px;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six .bt-inclusion-title{
+  display:contents;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six .bt-inclusion-title>i{
+  grid-column:1;
+  grid-row:1 / span 2;
+  align-self:start;
+  justify-self:center;
+  margin:1px 0 0;
+  color:#4b91ad;
+  font-size:23px;
+  line-height:1.2;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six .bt-inclusion-title h3{
+  grid-column:2;
+  grid-row:1;
+  margin:0;
+  color:#173a55;
+  font-size:13px;
+  line-height:1.35;
+  font-weight:750;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-grid-six article>p{
+  grid-column:2;
+  grid-row:2;
+  margin:0;
+  color:#647b8d;
+  font-size:11px;
+  line-height:1.55;
+ }
+ .bt-rental-benefits-sidebar .bt-inclusion-subheading>i{font-size:22px}
+}
