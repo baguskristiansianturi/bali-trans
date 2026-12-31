@@ -195,6 +195,7 @@ try {
       assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'tablet: starting-price label appears above the amount');
       assert.equal(vehicleFrame.availability.display, 'none', 'tablet: live date availability is desktop-only');
       assert.equal(vehicleFrame.availability.dateCount, 0, 'tablet: no date strip consumes card space');
+      assert.ok(vehicleFrame.titleYearSpecGap >= 0 && vehicleFrame.titleYearSpecGap <= 15.5, 'tablet: Seat/Luggage begins no more than 15px below the vehicle year');
     } else {
       assert.equal(vehicleFrame.priceTop.display, 'none', viewport.label+': upper price is hidden on mobile');
       assert.equal(vehicleFrame.availability.display, 'none', viewport.label+': mobile cards hide desktop-only availability details');
