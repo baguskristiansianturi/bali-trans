@@ -761,3 +761,12 @@ Direct-to-main delivery only; no PR was opened.
 - Hasil validasi commit kode `111dd55f06decbc45d2d61a84032d4f8b9aa1fb8`: Bedugul responsive browser smoke **lulus** pada 320/390/768/1280px; hero sama tinggi dengan master, full-width, CTA SVG tetap ada setelah CMS memperbarui label, atribusi Pexels tampil, keenam kartu terstruktur dan responsif, navbar sticky serta integrasi CMS lulus.
 - Deployment GitHub Pages untuk commit kode tersebut **berhasil**; SEO Monitor juga berhasil. URL publik: `https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html`.
 - Validasi repository penuh masih berhenti pada regression shared-shell yang tidak terkait: `about-us.html` gagal pada pemeriksaan lebar search navbar kedua sekitar 40% shell. Bedugul smoke sudah lulus sebelum pemeriksaan itu; pengujian lain setelahnya dilewati oleh workflow.
+
+
+## 31 Desember 2026 — ritme section Bedugul 60px
+
+- Menetapkan jarak vertikal 60px secara konsisten di antara delapan titik yang diminta: pembuka Menjelajahi Bedugul, 3 Destinasi Utama, Rangkaian Perjalanan, Penawaran, Pertanyaan Umum (setelah panel informasi perjalanan), CTA Mulai Rencanakan Perjalanan, Jelajahi Lebih Lanjut, dan batas atas footer.
+- Jarak tetap 60px pada desktop, tablet, dan mobile; override mobile 29px dihapus agar tidak mengecilkan ritme.
+- Menghilangkan padding bawah tambahan pada section rekomendasi sehingga jarak dari kartu terakhir ke garis/batas footer tepat 60px.
+- Browser smoke mengukur delapan jarak aktual menggunakan bounding box pada 320, 390, 768, dan 1280px, dengan toleransi 1px.
+- Status validasi dan deployment dicatat setelah workflow selesai.
