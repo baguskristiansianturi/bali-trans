@@ -41,6 +41,12 @@ try {
         footerHasMasterIdentity: !!footer.querySelector('.bt-footer-identity'),
         heroHeight: hero.getBoundingClientRect().height,
         heroWidth: hero.getBoundingClientRect().width,
+        heroH1Font: getComputedStyle(content.querySelector('h1')).fontSize,
+        heroH1LineHeight: getComputedStyle(content.querySelector('h1')).lineHeight,
+        heroDescriptionFont: getComputedStyle(content.querySelector('p')).fontSize,
+        heroCopyPaddingTop: getComputedStyle(copy).paddingTop,
+        heroCopyPaddingBottom: getComputedStyle(copy).paddingBottom,
+        booking: (() => { const form=hero.querySelector('.bt-home-booking'), r=form.getBoundingClientRect(), button=form.querySelector('button').getBoundingClientRect(); return {top:r.top,bottom:r.bottom,height:r.height,width:r.width,columns:getComputedStyle(form).gridTemplateColumns,buttonLeft:button.left,buttonRight:button.right,buttonHeight:button.height,formBottom:r.bottom}; })(),
         heroLeft: hero.getBoundingClientRect().left,
         copyLeft: copy.getBoundingClientRect().left,
         copyWidth: copy.getBoundingClientRect().width,
@@ -73,6 +79,13 @@ try {
     } else if (viewport.width <= 760) {
       assert.equal(shell.headerHeight, 55, 'mobile: shared navbar remains 55px');
       assert.ok(Math.abs(shell.contentWidth - shell.copyWidth) <= 1, 'mobile: hero content uses the full master container');
+      assert.ok(shell.heroHeight >= 260 && shell.heroHeight <= 410, viewport.label + ': rental hero stays content-led and compact');
+      assert.ok(Number.parseFloat(shell.heroH1Font) <= 35, viewport.label + ': rental hero title uses a mobile-specific scale');
+      assert.ok(Number.parseFloat(shell.heroDescriptionFont) <= 14.5, viewport.label + ': rental hero description remains compact');
+      assert.ok(shell.booking.height >= 80 && shell.booking.height <= 125, viewport.label + ': booking form stays compact in two rows');
+      assert.ok(shell.booking.buttonHeight >= 34, viewport.label + ': booking CTA remains comfortably tappable');
+      assert.ok(shell.booking.buttonLeft >= shell.booking.top - 1 && shell.booking.buttonRight <= viewport.width + 1, viewport.label + ': booking CTA stays inside the viewport');
+      assert.ok(shell.booking.bottom <= shell.heroHeight + 1, viewport.label + ': booking form remains inside the hero');
     }
 
     const vehicleFrame = await page.evaluate(() => {
