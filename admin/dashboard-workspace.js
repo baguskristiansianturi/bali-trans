@@ -25,7 +25,7 @@ view.innerHTML=`
 <section class="bt-card bt-actions"><header><div><h2>Perlu Tindakan</h2><small>Antrean yang perlu ditangani</small></div><button data-jump="bookings">Lihat Semua →</button></header><div id="btActionList" class="bt-action-list"><div class="bt-loading">Memuat antrean…</div></div></section>
 <section class="bt-card bt-today"><header><div><h2>Booking Hari Ini</h2><small id="btBookingDate">Jadwal layanan</small></div><button data-jump="bookings">Lihat Semua →</button></header><div id="btTodayList" class="bt-today-list"><div class="bt-loading">Memuat jadwal…</div></div></section>
 <section class="bt-card bt-members"><header><div><h2>Member Terbaru</h2><small>Pendaftaran akun pelanggan</small></div><button data-jump="crm">Lihat Semua →</button></header><div id="btMemberList" class="bt-member-list"><div class="bt-loading">Memuat member…</div></div></section>
-<section class="bt-card bt-fleet-card"><header><div><h2>Ketersediaan Armada</h2><small>Per tipe kendaraan</small></div><button data-jump="fleet">Lihat Detail →</button></header><div id="btFleetRows" class="bt-fleet-rows"><div class="bt-loading">Memuat armada…</div></div></section>
+<section class="bt-card bt-fleet-card"><header><div><h2>Ketersediaan Armada</h2><small id="btFleetMeta">Inventaris fisik dan kalender operasional</small></div><button data-jump="fleet">Lihat Detail →</button></header><div id="btFleetRows" class="bt-fleet-rows"><div class="bt-loading">Memuat armada…</div></div></section>
 <section class="bt-card bt-sales"><header><div><h2>Ringkasan Penjualan</h2><small id="btRevenuePeriod">Bulan berjalan</small></div><span class="bt-sales-total" id="btRevenue">—</span></header><div class="bt-sales-chart" id="btSalesChart"><div class="bt-loading">Memuat ringkasan…</div></div><div class="bt-sales-legend"><span><i></i>Booking</span><span><i></i>Pendapatan</span></div></section>
 </div>
 <nav class="bt-mobile-nav" aria-label="Navigasi utama"><button type="button" class="active" data-jump="command"><span>${icon('home',19)}</span>Beranda</button><button type="button" data-jump="bookings"><span>${icon('calendar',19)}</span>Booking</button><button type="button" data-jump="fleet"><span>${icon('car',19)}</span>Armada</button><button type="button" data-menu-toggle aria-expanded="false"><span>${icon('menu',19)}</span>Menu</button></nav>`;
@@ -81,14 +81,31 @@ async function refresh(){
    $('btTodayList').innerHTML=todays.length?todays.slice(0,5).map(x=>'<button class="bt-today-row" data-booking-open="'+esc(x.base.id)+'"><i class="bt-time-dot"></i><time>'+fmt(x.item.starts_at,{hour:'2-digit',minute:'2-digit'})+'</time><span><b>'+esc(x.base.customer_name||'Pelanggan')+'</b><small>'+esc(x.item.product_name)+' · '+esc(x.item.passenger_count||'—')+' orang</small></span><em class="bt-tag '+(x.base.status==='confirmed'?'green':'yellow')+'">'+esc(x.base.status==='confirmed'?'Confirmed':'Pending')+'</em></button>').join(''):(Number(summary.bookings_today||0)>0?empty('Ada '+summary.bookings_today+' booking hari ini, tetapi rincian jadwal belum termuat dari daftar booking terbaru.'):empty('Belum ada jadwal layanan untuk hari ini.'));
   }else $('btTodayList').innerHTML=empty('Daftar booking gagal dimuat. KPI tetap menggunakan ringkasan server.');
   $('btMemberList').innerHTML=customerResult.status!=='fulfilled'?empty('Data pelanggan gagal dimuat.'):memberAccounts.length?memberAccounts.slice(0,5).map(c=>'<button type="button" class="bt-member-row" data-jump="crm"><span class="bt-member-avatar">'+esc((c.full_name||c.name||c.customer_name||'M').trim().slice(0,1).toUpperCase())+'</span><span><b>'+esc(c.full_name||c.name||c.customer_name||'Member Bali Trans')+'</b><small>'+esc(c.email||c.phone||'Akun member terdaftar')+'</small></span><em>'+esc(String(c.member_account_status).replaceAll('_',' '))+'</em></button>').join(''):empty('Belum ada akun member terdaftar.');
-  const fleetRows=Array.isArray(summary.fleet_by_model)?summary.fleet_by_model:[];
+  let fleetRows=Array.isArray(summary.fleet_by_model)?summary.fleet_by_model:[];
+  let fleetSnapshotMissing=false;
+  if(!fleetRows.length&&Number(summary.fleet_models||0)>0){
+   try{
+    const modelFallback=await api('/admin/fleet/models');
+    fleetRows=(modelFallback.items||[]).filter(m=>m.status==='active').map(m=>({model_id:m.id,category:m.category_name||'Tanpa kategori',make:m.make,model:m.model,model_status:m.status,passenger_capacity:m.passenger_capacity,total_units:0,active_units:0,maintenance_units:0,inactive_units:0,available_owned_now:0,partner_need_confirmation_now:0,on_demand_need_confirmation_now:0,snapshot_missing:true}));
+    fleetSnapshotMissing=fleetRows.length>0;
+   }catch{}
+  }
+  const physicalUnits=fleetRows.reduce((sum,m)=>sum+Number(m.total_units||0),0);
+  const availableUnits=fleetRows.reduce((sum,m)=>sum+Number(m.available_owned_now||0),0);
+  $('btFleetMeta').textContent=fleetRows.length?fleetRows.length+' model · '+physicalUnits+' unit fisik · '+availableUnits+' milik sendiri siap sekarang':'Inventaris kendaraan belum terdaftar';
   $('btFleetRows').innerHTML=fleetRows.length?fleetRows.map(m=>{
    const status=m.model_status==='active'?'Aktif':m.model_status==='draft'?'Draft':'Arsip';
    const capacity=m.passenger_capacity?m.passenger_capacity+' penumpang':'Kapasitas belum diatur';
    const units=Number(m.total_units||0),active=Number(m.active_units||0),ready=Number(m.available_owned_now||0);
+   const maintenance=Number(m.maintenance_units||0),inactive=Number(m.inactive_units||0);
    const partner=Number(m.partner_need_confirmation_now||0)+Number(m.on_demand_need_confirmation_now||0);
-   return '<div class="bt-fleet-row"><span class="bt-car-thumb">'+icon('car',21)+'</span><span class="bt-fleet-name"><b>'+esc(m.make+' '+m.model)+'</b><small>'+esc(m.category)+' · '+status+' · '+capacity+'</small></span><span class="bt-fleet-count"><b>'+ready+' / '+units+'</b><small>'+ (units?'Siap / unit fisik':'Belum ada unit')+'</small><i><u style="width:'+(units?100*ready/units:0)+'%"></u></i>'+(partner?'<small>'+partner+' mitra/on-demand perlu konfirmasi</small>':'')+'</span></div>';
-  }).join(''):empty('Belum ada model kendaraan pada master armada.');
+   const supplyLabel=m.snapshot_missing?'Snapshot ketersediaan belum termuat':units?'Unit fisik terdaftar':'Belum ada unit fisik terdaftar';
+   const availabilityLabel=m.snapshot_missing?'Periksa sinkronisasi inventaris':units?ready+' siap milik sendiri · '+active+' aktif':'Belum dihitung tersedia';
+   const partnerLabel=partner?'<small>'+partner+' unit mitra/on-demand menunggu konfirmasi sebelum dijanjikan</small>':'';
+   const unitBreakdown=units?'<small>'+maintenance+' perawatan · '+inactive+' nonaktif</small>':'';
+   const progress=units&&!m.snapshot_missing?100*ready/units:0;
+   return '<div class="bt-fleet-row"><span class="bt-car-thumb">'+icon('car',21)+'</span><span class="bt-fleet-name"><b>'+esc(m.make+' '+m.model)+'</b><small>'+esc(m.category)+' · '+status+' · '+capacity+'</small></span><span class="bt-fleet-count"><b>'+(m.snapshot_missing?'—':units?ready+' / '+units:'0 unit')+'</b><small>'+supplyLabel+'</small><i><u style="width:'+progress+'%"></u></i><small>'+availabilityLabel+'</small>'+unitBreakdown+partnerLabel+(!units&&!m.snapshot_missing?'<button type="button" class="bt-fleet-register" data-jump="fleet">Daftarkan unit / data mitra →</button>':'')+'</span></div>';
+  }).join(''):empty('Master model kendaraan belum tersedia. Periksa modul Armada.');
   $('btRevenue').textContent=money(summary.revenue_month);
   $('btRevenuePeriod').textContent='Pembayaran berhasil · bulan ini';
   const series=Array.isArray(summary.sales_series)?summary.sales_series:[];
