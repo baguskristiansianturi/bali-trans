@@ -1080,3 +1080,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Tinggi hero dipertahankan; tidak mengubah min-height/height/background sizing.
 - [x] Seluruh grup eyebrow, judul, deskripsi, dan form pencarian dinaikkan bersama agar ruang kosong di atas judul berkurang dan ruang setelah form lebih seimbang.
 - [ ] Verifikasi browser pada 320/360/390/760px dan deployment Pages terbaru.
+
+
+## 1 Januari 2027 — harga dan kalender ketersediaan kartu armada desktop/tablet
+- [x] Desktop: harga dipindahkan ke kanan pada baris spesifikasi, sejajar dengan kapasitas penumpang dan bagasi.
+- [x] Area harga lama diganti label Available dan kalender ketersediaan harian 7 hari ke depan dari API armada (satu pemeriksaan per tanggal, cache no-store).
+- [x] Tombol Lihat Detail memiliki kolom aksi khusus selebar 90px desktop.
+- [x] Tablet: kalender tetap tampil dengan 4 tanggal agar kartu tidak padat; kolom tombol 80px.
+- [x] Mobile: kalender dan harga posisi atas disembunyikan; komposisi harga/tombol mobile tetap dipertahankan.
+- [x] Regression test ditambah untuk jumlah tanggal, visibility per breakpoint, alignment harga, dan ruang tombol.
+- [ ] Konfirmasi browser smoke, validasi sumber, dan deployment GitHub Pages setelah commit terbaru.
