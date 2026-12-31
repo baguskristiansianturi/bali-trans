@@ -46,3 +46,5 @@
 #invoiceItems .saved-item>b,#invoiceDetail .saved-item>b{font-size:14px;line-height:1.45}
 #invoiceItems .saved-item small,#invoiceDetail .saved-item small{overflow-wrap:anywhere}
 @media(max-width:420px){.row-actions{display:grid;grid-template-columns:1fr 1fr}.row-actions button{width:100%;font-size:11px}}
+
+.voucher-qr{display:inline-flex;align-items:center;justify-content:center;width:164px;min-height:164px;padding:7px;margin:8px 0;background:#fff;border:1px solid #e5eaf0;border-radius:10px}.voucher-qr img,.voucher-qr canvas{display:block;max-width:150px;height:auto}
