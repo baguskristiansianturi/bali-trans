@@ -1158,18 +1158,10 @@
 }
 
 
-/* Toyota Calya supplied image: preserve its full silhouette without cropping. */
-.bt-vehicle-photo--calya img{object-fit:contain!important;background:#f3f6f8}
-
-/* Supplied Calya photo replaces the placeholder and stays fully visible. */
-.bt-vehicle-photo--calya .bt-vehicle-image-placeholder{display:none!important}
-.bt-vehicle-photo--calya img{object-fit:contain!important;background:#f3f6f8}
-
-/* Calya: keep the supplied vehicle image visible above its placeholder layer. */
-.bt-vehicle-photo--calya{padding:0!important;overflow:hidden;background:#f6f8fa!important}
-.bt-vehicle-photo--calya .bt-vehicle-seo-image{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;clip:auto!important;clip-path:none!important;z-index:2}
-.bt-vehicle-photo--calya .bt-vehicle-image-placeholder{display:none!important}
-
+/* Fleet thumbnails use one shared frame and image treatment for every vehicle. */
+.bt-rental-page .bt-vehicle-photo{position:relative;overflow:hidden;background:#f3f6f8}
+.bt-rental-page .bt-vehicle-photo .bt-vehicle-seo-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;clip:auto;clip-path:none}
+.bt-rental-page .bt-vehicle-photo.is-image-missing .bt-vehicle-seo-image{display:none}
 
 /* Rental content layout: one shared fleet/sidebar grid with responsive reflow. */
 .bt-rental-content-layout{
@@ -1262,6 +1254,12 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-other-services .bt-service-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .bt-rental-page .bt-other-services .bt-service-image-card{aspect-ratio:1.08/1}
 }
+
+/* Keep the desktop fleet column comfortably inset from the outer content edge. */
+@media(min-width:1025px){.bt-rental-main-column{padding-inline:10px}}
+
+/* No filename/icon placeholder overlays: failed images leave a clean neutral frame. */
+.bt-rental-page .bt-vehicle-image-placeholder{display:none!important}
 
 /* Desktop fleet/sidebar alignment: one full-width divider and a shared 50px rhythm. */
 @media(min-width:1025px){
