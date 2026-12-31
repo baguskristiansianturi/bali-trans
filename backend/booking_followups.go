@@ -62,9 +62,11 @@ func (a *app) adminBookingFollowups(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *app) completeBookingFollowup(w http.ResponseWriter,r *http.Request) {
-	tag,err:=a.db.Exec(r.Context(),`UPDATE booking_followups SET status='completed',completed_at=NOW(),updated_at=NOW() WHERE id=$1 AND booking_id=$2 AND status='open'`,r.PathValue("followup_id"),r.PathValue("id"))
+	tx,err:=a.db.Begin(r.Context());if err!=nil { writeError(w,500,"gagal memulai transaksi");return };defer tx.Rollback(r.Context())
+	tag,err:=tx.Exec(r.Context(),`UPDATE booking_followups SET status='completed',completed_at=NOW(),updated_at=NOW() WHERE id=$1 AND booking_id=$2 AND status='open'`,r.PathValue("followup_id"),r.PathValue("id"))
 	if err!=nil { writeError(w,400,"follow-up tidak valid");return }
 	if tag.RowsAffected()==0 { writeError(w,404,"follow-up tidak ditemukan atau sudah selesai");return }
-	if _,err=a.db.Exec(r.Context(),"INSERT INTO audit_events(actor_id,action,resource_type,resource_id) VALUES($1,'complete','booking_followup',$2)",r.Context().Value(sessionUserKey),r.PathValue("followup_id"));err!=nil { writeError(w,500,"gagal mencatat penyelesaian follow-up");return }
+	if err=insertDomainAuditEvent(r.Context(),tx,r.Context().Value(sessionUserKey),"complete","booking_followup",r.PathValue("followup_id"));err!=nil { writeError(w,500,"gagal mencatat penyelesaian follow-up");return }
+	if err=tx.Commit(r.Context());err!=nil { writeError(w,500,"gagal menyelesaikan follow-up");return }
 	writeJSON(w,200,map[string]any{"completed":true,"id":r.PathValue("followup_id")})
 }
