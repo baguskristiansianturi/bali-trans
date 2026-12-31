@@ -237,6 +237,12 @@ try{
    await page.locator('#btRefresh').click();
    await page.waitForFunction(()=>document.querySelector('#btAvailable')?.textContent==='1 / 1'&&document.querySelector('#btFleetRows')?.textContent.includes('Toyota CI Avanza'));
   }
+  if(process.argv.includes('--fleet-dashboard-only')){
+   if(errors.length)throw new Error('Dashboard fleet browser errors at '+width+'px: '+errors.join(' | '));
+   console.log('PASS dashboard fleet inventory empty state and snapshot fallback at '+width+'px');
+   await page.close();
+   continue;
+  }
   await openView('fleet');
   await page.locator('#fleetAvailabilitySearchForm [name=passenger_count]').fill('6');
   await page.locator('#fleetAvailabilitySearchForm [name=starts_on]').fill('2027-01-05');
