@@ -363,3 +363,12 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - `index.html` dan `bedugul-tour.html` wajib memuat `assets/css/global-shell.css` versi yang sama. Keduanya memakai `assets/js/global-shell.js` sebagai satu-satunya sumber header, secondary navigation, menu mobile, footer, dan perilaku search saat scroll.
 - Hero Bedugul mempertahankan breadcrumb, label, judul, deskripsi, dua CTA, dan foto Bedugul di dalam markup master yang sama.
 - Regression `scripts/bedugul-hero-smoke.mjs` membandingkan computed styles dan tinggi render homepage vs Bedugul pada empat viewport, serta memeriksa shared navbar, mobile menu, dan scroll-search handoff.
+
+
+## Master hero dan header untuk homepage serta Bedugul — 31 Desember 2026
+
+- `assets/css/global-shell.css` adalah satu-satunya sumber geometri dan tipografi hero: `.bt-hero`, `.bt-hero-bg`, `.bt-hero-copy`, dan `.bt-hero-content`. Homepage tidak lagi menyimpan salinan hero di CSS inline `assets/js/views/home.js`; halaman Bedugul tidak lagi menyimpan override hero di `assets/css/pages/bedugul-tour.css`.
+- Wrapper `.bt-hero > .bt-hero-copy` memakai lebar penuh dan flex basis penuh, lalu mengatur proporsi konten master 70% desktop/100% mobile. Baseline min-height konten responsif mengikuti tinggi render homepage agar halaman dengan isi yang lebih ringkas tetap memiliki tinggi hero yang konsisten.
+- Bedugul tidak boleh memakai class legacy `.dolphin-hero` atau `.dolphin-hero-content` pada hero karena keduanya mewarisi padding, overflow, dan ukuran dari stylesheet legacy. Class spesifik Bedugul hanya untuk breadcrumb, kredit foto, dan CTA.
+- Header/footer, secondary navigation, mobile menu, dan perilaku pencarian saat scroll berasal dari `assets/js/global-shell.js` dan `assets/css/global-shell.css`. Body Bedugul memakai state `bt-home-view` agar aturan tampilan header homepage ikut aktif. `assets/js/navigation.js` tetap khusus router SPA homepage dan tidak dimuat ke halaman standalone.
+- `scripts/bedugul-hero-smoke.mjs` membandingkan computed style dan tinggi render hero homepage vs Bedugul, serta geometri header, mobile menu, dan scroll-search pada 320/390/768/1280px.
