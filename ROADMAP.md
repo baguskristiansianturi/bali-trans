@@ -322,3 +322,9 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Baris Seat/Luggage diturunkan ke garis visual harga pada kartu desktop; padding bawah spesifikasi disetel agar teks spesifikasi sejajar dengan nominal harga, bukan dengan label harga di atasnya.
 - [x] Posisi judul/tahun tetap mengikuti penurunan 5px yang sudah diminta. Aturan tablet dan mobile tidak disentuh oleh koreksi desktop ini.
 - [ ] Menunggu regression browser dan GitHub Pages deployment untuk commit `91b4a052d8846c380de7ffc6d6d18c800d47e2ed`; belum dinyatakan live sebelum run sukses.
+
+
+## 1 Januari 2027 — Judul/tahun ikut turun bersama spesifikasi kartu armada
+- [x] Koreksi lanjutan: blok nama dan tahun kendaraan diturunkan lagi 5px pada desktop dan tablet agar mengikuti penurunan baris Seat/Luggage; desktop padding atas judul 26px menjadi 31px, tablet offset blok judul 5px menjadi 10px.
+- [x] Posisi harga tidak digeser. Baris Seat/Luggage tetap pada alignment bawah yang sama dengan nominal harga di desktop; aturan mobile ≤760px tidak disentuh.
+- [ ] Regression browser dan deployment GitHub Pages untuk commit `c678a671a08df32c4323d083e6c8c39b7a944dec` masih menunggu.
