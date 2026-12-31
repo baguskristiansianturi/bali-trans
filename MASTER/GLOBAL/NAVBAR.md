@@ -134,3 +134,8 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - Container navbar memakai rumus yang sama dengan isi hero, mega menu, dan footer: maksimum 1180px dengan gutter desktop 26px/mobile 12px.
 - Navbar dan perilakunya tetap satu implementasi melalui `global-shell.js`; jangan membuat varian halaman baru untuk meniru homepage.
 - Regression wajib membandingkan garis kiri/kanan navbar terhadap hero dan footer pada setiap halaman yang memakai master.
+
+## Migrasi halaman Sewa Mobil — 31 Desember 2026
+- `sewa-mobil-bali.html` tidak lagi menyimpan markup navbar lama di HTML. Karena tidak ada `.bt-site-header` lokal, `global-shell.js` memasang header master lengkap termasuk utilitas desktop, secondary navigation, mega menu, dan panel mobile.
+- Footer juga tetap disisipkan oleh shared shell; halaman rental tidak membuat header/footer sendiri.
+- Regresi shared shell mencakup halaman rental untuk memastikan tepat satu header/footer, alignment container, dan perilaku desktop/mobile.
