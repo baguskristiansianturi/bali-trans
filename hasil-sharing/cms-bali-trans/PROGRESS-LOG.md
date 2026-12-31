@@ -1707,3 +1707,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Backend CI run `53038080931` completed **SUCCESS**: admin/member JavaScript syntax, OpenAPI YAML, PostgreSQL-backed Go tests (termasuk test public endpoint immediately after admin booking commit dan concurrent booking conflict), Go vet, API build, dan Docker production image build semuanya lulus.
 - Deployment Railway production `d4bfdf45-3007-4969-8073-7a50fe513e8e` telah dimulai dari commit tes final dan masih berstatus BUILDING saat pencatatan. Endpoint produksi belum diverifikasi pulih; deployment lama masih menjadi referensi live.
 - Interval polling yang dikonfirmasi tetap website 20 detik dan dashboard 15 detik. Endpoint response p95 produksi sebelumnya 55,34 ms pada periode ukur, tetapi itu bukan pengukuran end-to-end propagasi. SLA 30 detik tetap belum terbukti sampai deploy sukses dan uji browser multi-sesi selesai.
+
+
+## 1 Januari 2027 — backend calendar SQL fix deployed
+
+- Backend CI run `53038080931` completed **SUCCESS** pada commit `bc616a2884004963ceac99305536a73b01dff203`: PostgreSQL integration tests, Go vet, API build, dan Docker image build lulus.
+- Railway production deployment `d4bfdf45-3007-4969-8073-7a50fe513e8e` completed **SUCCESS** dari commit tersebut.
+- Runtime log Railway: replica baru mulai listen di port 8080 dan healthcheck `/healthz` succeeded pada 31 Desember 2026 21:06:46 UTC.
+- Endpoint `/api/v1/fleet/availability` belum menerima request tercatat setelah deployment saat verifikasi, sehingga respons HTTP endpoint publik belum dikonfirmasi secara langsung. Tes integrasi PostgreSQL yang sama menjalankan handler publik dan lulus setelah booking admin commit.
+- Belum ada browser multi-session live test untuk mengukur jeda dari submit admin ke perubahan tampilan pengunjung. Website polling 20 detik dan dashboard 15 detik; ini dirancang di bawah target 30 detik untuk tab aktif, tetapi belum menjadi SLA terukur.
