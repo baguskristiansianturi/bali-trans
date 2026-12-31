@@ -312,4 +312,7 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Nama mobil dan tahun kendaraan diturunkan 5px pada desktop dan tablet; yang bergerak hanya blok teks nama/tahun.
 - [x] Seat dan Luggage tidak digeser atau dinaikkan; baseline keduanya tetap pada posisi semula dan tetap sejajar dengan harga pada layout desktop.
 - [x] Perubahan desktop memakai penyesuaian padding baris judul; tablet memakai pergeseran blok teks judul saja. Tidak mengubah grid kartu, tinggi kartu, foto, harga, kalender, tombol, atau layout mobile (maksimum 760px).
-- [ ] Regression browser desktop/tablet/mobile, GitHub Pages deployment, dan verifikasi URL publik menunggu hasil.
+- [x] Rental layout browser regression lulus pada desktop 1280px, tablet 768px, dan mobile 320/360/390px. Pemeriksaan mengukur jarak sampai teks Seat/Luggage yang sebenarnya; posisi nama/tahun turun tanpa menggeser spesifikasi.
+- [x] Pemeriksaan kalender armada desktop dan pengujian aksi blokir jadwal dashboard lulus.
+- [!] Full Admin workspace smoke masih gagal pada selector booking `#bookingNextStatus` setelah tes rental dan fleet schedule lulus; ini kegagalan alur booking Admin yang sudah tercatat sebelumnya, bukan perubahan kartu rental.
+- [ ] GitHub Pages deployment run 6477 masih pending; URL publik belum dinyatakan terverifikasi.
