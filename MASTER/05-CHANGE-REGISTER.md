@@ -160,3 +160,5 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Markup kartu tidak lagi menampilkan ikon gambar atau teks SEO/nama file di atas foto. Foto gagal dimuat disembunyikan agar tidak memunculkan ikon broken-image atau teks alt di frame.
 - Menghapus seluruh aturan CSS khusus Toyota Calya yang bertumpuk/duplikat. Calya kini memakai markup, handler gambar, dan perlakuan frame yang sama dengan seluruh kendaraan.
 - Memperbarui cache-buster stylesheet. Harga, ketersediaan, tautan detail, dan struktur katalog tidak diubah.
+
+- Pemeriksaan CI awal menangkap satu kesalahan konkatenasi kelas setelah penghapusan penanda khusus Calya; sintaks telah dikoreksi sebelum deployment final.
