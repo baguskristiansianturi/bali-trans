@@ -1264,3 +1264,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - Layout panel pada mobile diubah menjadi dua baris agar keterangan status tidak terpotong di kolom sempit. Aset dashboard di-cache-bust melalui `admin/index.html`.
 - Regression browser `scripts/admin-api-workspace-smoke.mjs` kini menguji keadaan tanpa unit fisik dan fallback snapshot kosong, lalu memulihkan skenario unit aktif. Hasil CI/deploy menunggu.
 - Batas data: tidak dibuat otomatis unit milik sendiri maupun unit mitra. Avanza, Innova Reborn, dan Hiace diketahui berasal dari mitra, tetapi jumlah unit dan konfirmasi ketersediaan per tanggal belum tersedia untuk dimasukkan sebagai inventaris nyata.
+
+- QA hasil run `53047607591`: pemeriksaan sintaks dan route/content lulus, rental layout browser lulus pada 320/360/390 px, tablet, dan desktop. Workflow berhenti pada regression `global-shell-smoke.mjs` karena assertion lama tentang lebar open search navbar sekunder pada `about-us.html`; tahap admin smoke belum sempat dijalankan. Karena itu dibuat pemicu workflow terpisah untuk regresi dashboard armada agar tidak tertahan oleh kegagalan navbar yang tidak terkait.
