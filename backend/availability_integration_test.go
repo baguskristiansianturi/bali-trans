@@ -49,7 +49,20 @@ func TestFleetAvailabilityAllocationAndCancellationRelease(t *testing.T){
  var confirmedStatus string
  if err:=db.QueryRow(ctx,"SELECT status FROM booking_vehicle_allocations WHERE id=$1",allocationID).Scan(&confirmedStatus);err!=nil{t.Fatal(err)}
  if confirmedStatus!="confirmed"{t.Fatalf("confirmed booking should confirm vehicle allocation, got %s",confirmedStatus)}
+ var invoiceCount,itineraryCount,voucherCount int
+ if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM invoices WHERE booking_id=$1 AND document_type='commercial_invoice' AND status='issued'",bookingID).Scan(&invoiceCount);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM booking_itineraries WHERE booking_id=$1",bookingID).Scan(&itineraryCount);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM service_vouchers WHERE booking_id=$1 AND status='pending_payment'",bookingID).Scan(&voucherCount);err!=nil{t.Fatal(err)}
+ if invoiceCount!=1||itineraryCount!=1||voucherCount!=1{t.Fatalf("confirmation documents: invoice=%d itinerary=%d pending vouchers=%d; want 1 each",invoiceCount,itineraryCount,voucherCount)}
+ repairReq:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/documents/issue",strings.NewReader("{}")).WithContext(context.WithValue(ctx,sessionUserKey,actorID));repairReq.SetPathValue("id",bookingID);repairRec:=httptest.NewRecorder();a.issueBookingDocuments(repairRec,repairReq)
+ if repairRec.Code!=http.StatusOK{t.Fatalf("idempotent document repair=%d %s",repairRec.Code,repairRec.Body.String())}
+ if err:=db.QueryRow(ctx,"SELECT COUNT(*) FROM invoices WHERE booking_id=$1 AND document_type='commercial_invoice' AND status='issued'",bookingID).Scan(&invoiceCount);err!=nil{t.Fatal(err)}
+ if invoiceCount!=1{t.Fatalf("document repair must not duplicate invoice, got %d",invoiceCount)}
  transition("cancelled","Customer cancelled")
  var allocationStatus string;if err:=db.QueryRow(ctx,"SELECT status FROM booking_vehicle_allocations WHERE id=$1",allocationID).Scan(&allocationStatus);err!=nil{t.Fatal(err)};if allocationStatus!="released"{t.Fatalf("cancelled booking must release confirmed fleet allocation, got %s",allocationStatus)}
+ var voucherStatus,itineraryStatus string
+ if err:=db.QueryRow(ctx,"SELECT status FROM service_vouchers WHERE booking_id=$1",bookingID).Scan(&voucherStatus);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"SELECT status FROM booking_itineraries WHERE booking_id=$1",bookingID).Scan(&itineraryStatus);err!=nil{t.Fatal(err)}
+ if voucherStatus!="void"||itineraryStatus!="void"{t.Fatalf("cancellation should void order documents: voucher=%s itinerary=%s",voucherStatus,itineraryStatus)}
  checkAvailability("available")
 }
