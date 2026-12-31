@@ -1,6 +1,18 @@
 # Bali Trans — Handoff
 
-Updated: 2026-10-25
+## Verified work — 1 January 2027: rental cards and fleet availability
+
+- GitHub Pages deployment succeeded on commit `b69a699de31dd40e2cacd199b3cbb79be7fa5a7e` (run: https://github.com/baguskristiansianturi/bali-trans/actions/runs/53056468280). Public page: https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html
+- Railway production API deployment succeeded on the same commit (deployment `977b4c93-4676-4549-8ef8-71b94d3f3a44`). Service domain: `bali-trans-api-production.up.railway.app`.
+- Desktop rental card: vehicle title is 15px; desktop minimum card height is 173px. Changes are desktop-only; image dimensions, image fit/proportions, tablet and mobile layout are preserved. Desktop browser regression passed.
+- Admin fleet workspace: the **Atur ketersediaan** action now opens the model-level availability calendar. Admins can block and cancel date ranges for an entire model; the unit calendar remains available for individual vehicles. Both async forms retain their form reference across API calls so a successful save refreshes the calendar correctly.
+- Availability and checkout lead times are aligned: Reguler H-2, Premium H-2, Luxury H-5, Minivan H-5 (existing rule retained), Bus H-7, Super Bus H-7. Backend Go tests, vet, API build and production container build passed (run: https://github.com/baguskristiansianturi/bali-trans/actions/runs/53056468313).
+- Admin fleet dashboard smoke passed (run: https://github.com/baguskristiansianturi/bali-trans/actions/runs/53056468319). Focused desktop rental-card and fleet schedule/model-block browser tests passed at desktop and 360/390/430px.
+- Two broader validation suites still have separate failures: source validation stops at the existing `about-us.html` open-search-width assertion in `scripts/global-shell-smoke.mjs`; the full Admin workspace smoke stops later at missing `#bookingNextStatus`. These are not the focused fleet-availability tests and remain open.
+- Production database currently has 18 active vehicle models but **0 physical fleet units**, 0 active calendar blocks and 0 active booking allocations. The live availability API is reachable and returns the 18 models, but correctly reports no available units. Do not invent units, ownership, plates or model years. Rental inventory is not ready to accept a vehicle booking until real fleet units are registered.
+- Automated deployment status is confirmed; a separate visual inspection of the live page in a normal desktop browser remains outstanding. If an already-open tab still shows the old CSS, reload it without cache (Ctrl+Shift+R).
+
+Updated: 2027-01-01
 Default branch: `main`
 Repository: https://github.com/baguskristiansianturi/bali-trans
 Live preview: https://baguskristiansianturi.github.io/bali-trans/

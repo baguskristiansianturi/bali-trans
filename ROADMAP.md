@@ -1,4 +1,16 @@
-## 31 Desember 2026 — Kalender operasional armada (implementasi; validasi/deploy menunggu)
+## 1 Januari 2027 — Rilis kartu rental dan integrasi ketersediaan armada
+
+- [x] Judul kartu kendaraan desktop menjadi 15px; tinggi minimum kartu desktop 173px. Gambar dan layout tablet/mobile dipertahankan.
+- [x] GitHub Pages deploy SUCCESS pada commit `b69a699de31dd40e2cacd199b3cbb79be7fa5a7e`; target publik `/sewa-mobil-bali.html`.
+- [x] Railway API production deploy SUCCESS pada commit yang sama; Go tests, vet, API build dan production container build lulus.
+- [x] Dashboard menampilkan panel kalender ketersediaan model melalui aksi **Atur ketersediaan**. Form blokir/batalkan model dan blokir unit memakai endpoint backend yang sesuai dan sudah diuji.
+- [x] Aturan lead time backend dan kalender publik disamakan: Reguler H-2, Premium H-2, Luxury H-5, Minivan H-5 (aturan yang ada dipertahankan), Bus H-7, Super Bus H-7.
+- [x] Admin fleet dashboard smoke lulus. Focused desktop rental-card test dan focused model/unit schedule-block tests lulus.
+- [!] Full Admin workspace smoke masih berhenti pada selector booking `#bookingNextStatus` setelah tes fleet schedule lulus. Source validation masih berhenti pada assertion lebar open-search `about-us.html` di `scripts/global-shell-smoke.mjs`. Keduanya harus ditangani terpisah.
+- [!] Inventaris produksi: 18 model aktif, 0 unit fisik. Live API merespons dan menerapkan lead time, tetapi tidak ada kendaraan yang boleh ditampilkan tersedia sampai unit nyata didaftarkan. Jangan membuat data unit contoh di database produksi.
+- [ ] Owner mengonfirmasi kendaraan nyata yang siap disewakan beserta kategori/kepemilikan; setelah itu daftarkan unit aktual satu kali. Perubahan ketersediaan berikutnya dapat dilakukan dari dashboard tanpa mengubah kode.
+
+## 31 Desember 2026 — Kalender operasional armada (riwayat implementasi; status terbaru 1 Januari 2027 di atas)
 
 - Migration 032 menambah alasan blokir `external_booking` dan `driver_unavailable`. Baris blokir adalah availability hold non-transaksi dan tidak membuat booking atau catatan Finance.
 - Migration 033 menegakkan satu unit fisik non-pensiun per model kendaraan untuk tahap operasional awal.

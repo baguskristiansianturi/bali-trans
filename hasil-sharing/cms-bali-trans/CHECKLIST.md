@@ -1,3 +1,17 @@
+## 1 Januari 2027 — rilis kartu rental dan pengaturan ketersediaan
+
+- [x] Judul nama kendaraan desktop 15px dan tinggi minimum kartu 173px; hanya aturan desktop yang berubah.
+- [x] Proporsi, frame, dan object-fit gambar tidak diubah; tablet/mobile tidak disentuh.
+- [x] GitHub Pages deployment SUCCESS: commit `b69a699de31dd40e2cacd199b3cbb79be7fa5a7e`, run `53056468280`.
+- [x] Railway production API deployment SUCCESS: `977b4c93-4676-4549-8ef8-71b94d3f3a44`, commit sama.
+- [x] Backend CI: Go tests, vet, API build, Docker build PASS, run `53056468313`.
+- [x] Admin fleet dashboard smoke PASS, run `53056468319`.
+- [x] Focused desktop rental-card and model/unit availability-block tests PASS; schedule tests PASS at 360px, 390px, and 430px.
+- [!] Full Admin workspace smoke berhenti pada selector booking `#bookingNextStatus` setelah tes schedule fleet lulus.
+- [!] Source validation berhenti pada assertion open-search `about-us.html` di `scripts/global-shell-smoke.mjs`.
+- [!] Database produksi memiliki 18 model aktif dan 0 unit fisik. Ketersediaan publik harus tetap kosong sampai kendaraan aktual didaftarkan; jangan membuat unit fiktif.
+- [ ] Konfirmasi dan daftarkan unit armada aktual. Setelah inventaris nyata tersedia, admin cukup mengubah status dan rentang ketersediaan melalui dashboard.
+
 ## 1 Januari 2027 — penyelarasan vertikal kartu armada desktop
 - [x] Desktop mulai 1025px: kolom tengah memakai ruang atas 20px dan ruang bawah 20px; garis pemisah, label Available on, serta strip tanggal memiliki jarak yang konsisten.
 - [x] Kolom harga tetap sejajar vertikal dengan kapasitas seat/bagasi; tombol Lihat Detail sejajar dengan strip tanggal.
