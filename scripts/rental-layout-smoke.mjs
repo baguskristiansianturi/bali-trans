@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const prefix = '/bali-trans';
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+  const relative = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname;
+  let requested = path.resolve(root, '.' + (relative || '/'));
+  if (!requested.startsWith(root)) return res.writeHead(403).end('Forbidden');
+  if (fs.existsSync(requested) && fs.statSync(requested).isDirectory()) requested = path.join(requested, 'index.html');
+  if (!fs.existsSync(requested) || !fs.statSync(requested).isFile()) return res.writeHead(404).end('Not found');
+  res.writeHead(200, { 'Content-Type': mime[path.extname(requested).toLowerCase()] || 'application/octet-stream' });
+  fs.createReadStream(requested).pipe(res);
+});
+await new Promise(resolve => server.listen(4177, '127.0.0.1', resolve));
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const viewport of [{ width: 390, height: 844, label: 'mobile' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
+    await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
+    const shell = await page.evaluate(() => {
+      const hero = document.querySelector('.bt-hero');
+      const copy = hero.querySelector('.bt-wrap.bt-hero-copy');
+      const content = copy.querySelector('.bt-hero-content');
+      const header = document.querySelector('.bt-site-header');
+      const footer = document.querySelector('.bt-site-footer');
+      return {
+        headers: document.querySelectorAll('.bt-site-header').length,
+        footers: document.querySelectorAll('.bt-site-footer').length,
+        headerHeight: header.getBoundingClientRect().height,
+        footerHasMasterIdentity: !!footer.querySelector('.bt-footer-identity'),
+        heroHeight: hero.getBoundingClientRect().height,
+        heroWidth: hero.getBoundingClientRect().width,
+        copyLeft: copy.getBoundingClientRect().left,
+        copyWidth: copy.getBoundingClientRect().width,
+        contentLeft: content.getBoundingClientRect().left,
+        contentWidth: content.getBoundingClientRect().width,
+        headerLeft: header.querySelector('.bt-shell').getBoundingClientRect().left,
+        footerLeft: footer.querySelector('.bt-footer-inner').getBoundingClientRect().left,
+        footerWidth: footer.querySelector('.bt-footer-inner').getBoundingClientRect().width,
+        pageWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        heroClass: hero.className,
+        oldHeroCount: document.querySelectorAll('.bt-home-hero').length
+      };
+    });
+    assert.equal(shell.headers, 1, viewport.label + ': one shared master navbar');
+    assert.equal(shell.footers, 1, viewport.label + ': one shared master footer');
+    assert.equal(shell.footerHasMasterIdentity, true, viewport.label + ': footer comes from the shared shell');
+    assert.equal(shell.oldHeroCount, 0, viewport.label + ': legacy rental hero is removed');
+    assert.ok(Math.abs(shell.copyLeft - shell.headerLeft) <= 1, viewport.label + ': master hero aligns with navbar container');
+    assert.ok(Math.abs(shell.copyLeft - shell.footerLeft) <= 1, viewport.label + ': master hero aligns with footer container');
+    assert.equal(shell.scrollWidth, shell.pageWidth, viewport.label + ': page has no horizontal overflow');
+    if (viewport.width >= 1280) {
+      assert.equal(shell.headerHeight, 95, 'desktop: shared navbar remains 95px');
+      assert.equal(Math.round(shell.copyWidth), 1180, 'desktop: hero copy uses the 1180px master container');
+      assert.ok(Math.abs(shell.contentWidth - shell.copyWidth * .7) <= 2, 'desktop: hero content uses the master 70% width');
+      assert.equal(Math.round(shell.footerWidth), 1180, 'desktop: footer uses the same 1180px master container');
+    } else if (viewport.width <= 760) {
+      assert.equal(shell.headerHeight, 55, 'mobile: shared navbar remains 55px');
+      assert.ok(Math.abs(shell.contentWidth - shell.copyWidth) <= 1, 'mobile: hero content uses the full master container');
+    }
+
+    const layout = await page.evaluate(() => {
+      const grid = document.querySelector('.bt-rental-content-layout');
+      const main = document.querySelector('.bt-rental-main-column');
+      const aside = document.querySelector('.bt-rental-benefits-sidebar');
+      const fleet = document.querySelector('#fleet');
+      const booking = document.querySelector('#rental-booking-cta');
+      return {
+        columns: getComputedStyle(grid).gridTemplateColumns,
+        gridTop: grid.getBoundingClientRect().top,
+        mainWidth: main.getBoundingClientRect().width,
+        asideWidth: aside.getBoundingClientRect().width,
+        asidePosition: getComputedStyle(aside).position,
+        asideTop: getComputedStyle(aside).top,
+        asideAfterFleet: aside.compareDocumentPosition(fleet) & Node.DOCUMENT_POSITION_FOLLOWING ? false : true,
+        bookingInsideMain: main.contains(booking),
+        inclusionTitle: aside.querySelector('h2')?.textContent.trim(),
+        inclusionCards: aside.querySelectorAll('article').length
+      };
+    });
+    assert.equal(layout.bookingInsideMain, true, viewport.label + ': booking CTA is inside the sticky parent boundary');
+    assert.equal(layout.inclusionTitle, 'Fasilitas dan Harga Termasuk', viewport.label + ': right panel keeps the correct title');
+    assert.equal(layout.inclusionCards, 6, viewport.label + ': all six included facilities remain visible');
+    if (viewport.width >= 1025) {
+      assert.equal(layout.asidePosition, 'sticky', 'desktop: inclusion panel is sticky');
+      assert.equal(layout.asideTop, '115px', 'desktop: inclusion panel clears the 95px master navbar');
+      assert.ok(Math.abs(layout.asideWidth / (layout.mainWidth + layout.asideWidth) - .4) < .015, 'desktop: inclusion panel occupies approximately 40% of the two-column content');
+      await page.locator('#faq-sewa-mobil').evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await page.evaluate(() => window.scrollBy(0, -125));
+      await page.waitForTimeout(120);
+      const stickyMid = await page.locator('.bt-rental-benefits-sidebar').evaluate(el => el.getBoundingClientRect().top);
+      assert.ok(Math.abs(stickyMid - 115) <= 2, 'desktop: inclusion panel stays pinned while scrolling through the booking information');
+      await page.locator('#rental-booking-cta').evaluate(el => el.scrollIntoView({ block: 'end' }));
+      await page.waitForTimeout(120);
+      const stopBoundary = await page.evaluate(() => {
+        const aside = document.querySelector('.bt-rental-benefits-sidebar').getBoundingClientRect();
+        const grid = document.querySelector('.bt-rental-content-layout').getBoundingClientRect();
+        return { asideBottom: aside.bottom, gridBottom: grid.bottom };
+      });
+      assert.ok(stopBoundary.asideBottom <= stopBoundary.gridBottom + 1, 'desktop: sticky panel cannot pass the end of the PEMESANAN SEWA MOBIL section');
+    } else {
+      assert.equal(layout.asidePosition, 'static', viewport.label + ': sticky side panel is disabled outside desktop');
+      assert.equal(await page.locator('.bt-rental-content-layout').evaluate(el => getComputedStyle(el).display), viewport.width <= 760 ? 'flex' : 'grid', viewport.label + ': content reflows without desktop sticky behavior');
+    }
+    console.log('PASS rental layout ' + viewport.label + ': ' + JSON.stringify({ shell, layout }));
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
