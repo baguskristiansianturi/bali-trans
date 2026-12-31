@@ -20,3 +20,9 @@ Keputusan arsitektur untuk implementasi berikutnya:
 
 Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifecycle ini pada commit audit. Jangan menandai acceptance criteria selesai sebelum tes, deploy, dan transaksi produksi terverifikasi.
 
+## 2026-12-31 — Separate payment receipts
+- Implemented migration `028_payment_receipts.sql` and an immutable `payment_receipts` ledger, one receipt per payment, with a unique receipt number using the existing `receipt` document-number policy (`RCT-YYYYMM-####`).
+- Manual payment persistence and receipt creation are atomic. The existing payment idempotency key prevents duplicate receipt issuance on retries.
+- Added distinct Admin/Member receipt-list and receipt-PDF routes, including member ownership checks. Updated Admin booking documents and Member Area to distinguish invoice PDF from receipt PDFs.
+- The invoice PDF handler no longer changes an invoice into a receipt based on aggregate amount paid.
+- Status: code committed; CI and Railway deployment verification pending. Historical payments are not backfilled. Full invoice visual redesign and automatic invoice issuance, itinerary, and e-voucher workflows remain open.
