@@ -394,3 +394,13 @@ Untuk setiap pembaruan Master, catat:
 - Mengubah cache key CSS agar browser mengambil stylesheet terbaru.
 - Browser regression diperluas untuk menguji padding section, jarak pembuka/penutup, alignment heading, dan overflow pada 320/390/768/1280px.
 - Status validasi dan deployment: menunggu workflow commit terbaru; belum ada klaim verifikasi live.
+
+## 2026-12-31 — Hero Bedugul Tour mengikuti master homepage
+
+- Berkas terdampak: bedugul-tour.html, assets/css/pages/bedugul-tour.css, scripts/bedugul-hero-smoke.mjs, dan .github/workflows/validate-prototype.yml.
+- Mengganti geometri hero lama (510px desktop/470px mobile) menjadi minimum 315px desktop dan 350px mobile sesuai master.
+- Hero memakai image element full-width dengan object-fit cover, overlay, shell konten kiri 70% desktop/100% mobile, dan tipografi putih.
+- Background diganti menjadi foto Pura Ulun Danu Beratan di Danau Beratan, Bedugul. Kredit foto dan lisensi CC BY-SA 4.0 ditampilkan melalui tautan sumber Wikimedia Commons; metadata OG, Twitter, dan TouristTrip image diselaraskan.
+- Tombol “Booking sekarang” dan “Tambahkan ke itinerary” beserta tujuan tautan dan kelas styling aslinya dipertahankan.
+- Browser regression baru memeriksa 320/390/768/1280px, tinggi minimum master, lebar konten, gambar/kredit, kedua CTA, dan overflow; workflow validasi menjalankannya.
+- Status validasi dan deployment: menunggu workflow commit terbaru; belum ada klaim pemeriksaan visual live.
