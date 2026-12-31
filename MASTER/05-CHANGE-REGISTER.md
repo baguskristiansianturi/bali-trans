@@ -7,7 +7,10 @@
 - [x] Lead time awal booking website dihitung per unit: H-2 untuk kendaraan non-bus dan H-5 untuk kategori Bus/Super Bus. Setelah jadwal sebelumnya selesai, tanggal berikutnya dapat dijual mulai hari kalender setelah selesai.
 - [x] Booking yang dimasukkan Admin melewati cutoff awal sehingga Admin dapat membuat jadwal operasional pertama.
 - [x] Migration 032 menambah alasan blokir; migration 033 menegakkan satu unit fisik non-pensiun per model untuk tahap operasional awal.
-- [ ] CI, migrasi production, deploy Railway, dan verifikasi browser/API masih menunggu hasil workflow. Jangan klaim release aktif sebelum langkah ini lulus.
+- [x] Backend CI lulus pada commit `656f3bfbc3df3bf2e5160575689c67e20ed6ea59`: Go tests, go vet, API build, production container build, dan JavaScript syntax.
+- [x] Railway deployment production `05e88e16-8fff-41d4-bf9b-f8a0f686d7b8` SUCCESS; replica healthcheck berhasil. Migrasi 032/033 berjalan pada startup sebelum server aktif.
+- [x] GitHub Pages deployment run `52988302735` SUCCESS.
+- [ ] Browser end-to-end Admin dan pengujian langsung endpoint availability masih perlu dilakukan. Source validation masih gagal pada navbar `about-us.html` (isu lama di luar perubahan kalender).
 
 
 
