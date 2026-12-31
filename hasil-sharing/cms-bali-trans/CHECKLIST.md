@@ -1107,11 +1107,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Source validation keseluruhan masih gagal pada assertion navbar `about-us.html` (open search width pada secondary navbar); masalah terpisah dari kartu rental dan tidak diubah pada sesi ini.
 - [ ] Verifikasi respons HTTP live endpoint dari browser publik masih perlu dilakukan; deployment backend sukses, sedangkan tool pemeriksa halaman tidak dapat membuka endpoint/Pages secara langsung.
 ## 1 Januari 2027 — koreksi default ketersediaan dan lead time katalog
-- [x] Katalog rental yang sudah dipublikasikan dianggap dapat dipesan setelah minimum lead time meskipun belum ada unit fisik aktif tercatat di inventory.
+- [~] SUPERSEDED: katalog rental pernah dianggap dapat dipesan setelah lead time meskipun tanpa unit fisik aktif. Fallback berbahaya tersebut sudah dihapus; model katalog tanpa suplai fisik tidak tersedia.
 - [x] Bila unit fisik aktif milik sendiri sudah tercatat, ketersediaan tetap mengikuti unit yang tidak terkena booking/alokasi atau blokir operasional.
-- [x] Lead time dihitung per kategori: reguler/premium/luxury/minivan H-2; bus/super-bus H-5.
-- [x] Blokir tingkat model tetap mengalahkan status default tersedia.
-- [ ] Validasi SQL/backend build, respons API produksi per tanggal, dan browser UI setelah deployment Railway.
+- [~] SUPERSEDED: aturan lama H-2/H-5 sudah diganti dengan Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus/Super Bus H-7.
+- [x] Blokir tingkat model/unit, booking, dan alokasi mengalahkan ketersediaan; tanpa unit fisik aktif status tidak tersedia.
+- [x] Go tests + PostgreSQL integration tests + Go vet + API/container build berhasil pada run 53035683379. Respons HTTP live endpoint tetap perlu diverifikasi langsung.
 
 
 ## 1 Januari 2027 — kebijakan lead time dan sinkronisasi booking armada
@@ -1129,3 +1129,7 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Uji browser multi-session dua admin untuk memastikan perubahan booking pada satu sesi muncul di sesi lain <=30 detik.
 
 - [~] Endpoint publik membedakan status Luxury yang memiliki unit mitra aktif tetapi belum ada bukti suplai terkonfirmasi: needs_partner_confirmation; website menampilkan 'Menunggu konfirmasi mitra', bukan 'Tersedia'.
+
+- [~] Endpoint publik kini memisahkan `booking_window_not_open`, `needs_partner_confirmation`, `available`, dan `unavailable`; website menampilkan batas pemesanan dan status mitra sebagai informasi berbeda.
+- [ ] Tambahkan workflow backend untuk konfirmasi suplai mitra Luxury per tanggal; unit partner aktif saja tetap pending.
+- [ ] Ukur latensi produksi p95/p99; interval UI 15–20 detik sudah ditetapkan dan diuji otomatis, tetapi belum dianggap hasil ukur real network.

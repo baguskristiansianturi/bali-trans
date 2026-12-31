@@ -1653,3 +1653,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Jalur alokasi manual kini juga memeriksa blokir kalender model, bukan hanya blokir unit dan booking allocation.
 
 - Endpoint kalender publik menambahkan availability_status. Luxury tanpa unit owned yang tersedia tetapi memiliki unit mitra aktif diberi needs_partner_confirmation; UI menampilkan label menunggu konfirmasi, tidak pernah mengubahnya menjadi available. Ini tetap status pending karena skema konfirmasi suplai mitra per tanggal belum tersedia.
+
+
+## 1 Januari 2027 — pemisahan status lead time, suplai, dan okupansi
+
+- Endpoint publik mengembalikan `lead_time_days` dan `availability_status` terpisah: `booking_window_not_open` jika tanggal belum memenuhi batas kategori; `needs_partner_confirmation` untuk Luxury dengan unit mitra aktif tetapi tanpa suplai terkonfirmasi; `available` hanya bila unit owned aktif lolos kalender; selain itu `unavailable`.
+- UI rental menampilkan status lead time dan konfirmasi mitra secara berbeda. Smoke test browser menyiapkan fixture untuk kedua kondisi dan menguji polling otomatis 20 detik.
+- Status partner tetap pending karena belum ada workflow pencatatan konfirmasi suplai mitra per tanggal. Jangan menyatakan Luxury tersedia sampai alur konfirmasi backend tersebut tersedia.
+- Catatan historis checklist mengenai katalog otomatis tersedia dan lead time H-2/H-5 telah ditandai superseded; aturan aktif adalah Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus/Super Bus H-7.
