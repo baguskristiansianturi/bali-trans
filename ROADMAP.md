@@ -251,3 +251,10 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - Jika tidak ada promo, harga menampilkan label “Mulai dari”. Jika ada promo, label tersebut digantikan harga asli tercoret di atas harga promo.
 - Harga promo, posisi foto, tiga kolom, dan batas kiri foto ditambahkan ke regression browser desktop. Tablet/mobile tidak diubah oleh aturan desktop baru.
 - Asset halaman diperbarui ke `desktop-three-column-photo-price-16`. Deployment dan smoke test commit terbaru harus diverifikasi sebelum menyatakan rilis selesai.
+
+
+## 1 Januari 2027 — Penyelarasan vertikal kartu armada desktop
+- [x] Pada breakpoint desktop (min-width: 1025px), jarak bagian bawah konten bagasi dan harga terhadap garis pemisah sebelum area aksi ditetapkan 10px.
+- [x] Area Available on/tanggal dan tombol Lihat Detail tidak lagi memakai padding bawah 20px yang menggeser konten ke atas; keduanya dipusatkan vertikal di ruang antara garis pemisah dan batas bawah kartu.
+- [x] Kolom foto, aturan object-fit/posisi gambar, grid tiga kolom, border kartu, serta seluruh aturan tablet/mobile tidak diubah.
+- [ ] Menunggu CI, deployment GitHub Pages, dan pemeriksaan URL publik. Perubahan belum dinyatakan terverifikasi secara visual sebelum pemeriksaan tersebut selesai.
