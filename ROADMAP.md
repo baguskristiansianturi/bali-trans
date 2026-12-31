@@ -687,3 +687,14 @@ Direct-to-main delivery only; no PR was opened.
 - Memastikan Bedugul memuat stylesheet global yang sama, `global-shell.js` yang sama, serta font Manrope yang juga digunakan homepage. Header, secondary navigation, mobile menu, footer, dan perilaku search saat scroll dikelola shared shell, bukan implementasi halaman.
 - Browser regression diperbarui untuk membandingkan computed style hero dan geometri navbar langsung antara homepage dan Bedugul pada 320/390/768/1280px, termasuk actual rendered hero height, serta menguji scroll-search dan mobile menu.
 - Validasi browser/deployment menunggu workflow commit terbaru; tidak ada klaim visual live sebelum hasil tes selesai.
+
+
+## 31 Desember 2026 — Finalisasi hero master dan navbar halaman Bedugul
+
+- Hero homepage dan Bedugul sekarang memakai satu sumber CSS di `assets/css/global-shell.css`. Duplikasi CSS hero dari `assets/js/views/home.js` dan `assets/css/pages/bedugul-tour.css` telah dihapus.
+- Wrapper hero menggunakan aturan full-width master yang sama; class warisan `dolphin-hero` dan `dolphin-hero-content` dilepas agar padding/overflow legacy dari `styles.css` tidak lagi mengubah geometri hero.
+- Aturan konten master menetapkan lebar 70% desktop dan 100% mobile, tipografi Manrope, overlay, object-fit/position gambar, padding, dan breakpoint 760px. Baseline tinggi konten master menjaga tinggi render Bedugul tetap sama dengan homepage tanpa menambahkan search field palsu.
+- Tinggi render yang terverifikasi pada viewport 320/390/768/1280px: homepage dan Bedugul masing-masing 434/366/460/436px (selisih maksimum 1px).
+- Bedugul memakai `global-shell.css` dan `global-shell.js` yang sama dengan homepage serta body state `bt-home-view` agar header sticky/transparan mendapat aturan visual yang sama. Regression membuktikan secondary-nav, menu mobile, dan scroll-search handoff berfungsi pada homepage dan Bedugul.
+- Breadcrumb, label, judul, deskripsi, dua CTA beserta href, background Bedugul, dan kredit foto dipertahankan.
+- Deployment kode: berhasil pada run `52928555728`. Browser smoke hero/navbar: lulus untuk empat viewport. Validasi penuh masih gagal pada regression search bar `about-us.html` (40% lebar secondary navbar), bukan pada Bedugul. Pemeriksaan visual melalui browser publik tidak tersedia pada sesi ini; hasil yang diklaim adalah browser smoke Playwright lokal CI dan status deployment.
