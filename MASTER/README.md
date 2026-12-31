@@ -34,6 +34,8 @@ Dokumen berikut menjadi sumber konteks bisnis untuk keputusan halaman, konten, a
 
 ## Cetak Biru Teknis
 
+Untuk aturan tampilan global yang wajib dipakai lintas halaman, gunakan [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md). Dokumen ini mengunci navbar, hero, footer, dan lebar container berdasarkan homepage Bali Trans serta menunjuk sumber kode runtime bersama.
+
 Folder ini juga menjadi peta yang dapat dibaca manusia untuk website Bali Trans yang sudah ada. Isinya mencatat:
 - komponen dan modul halaman yang sudah tersedia;
 - tanggung jawab setiap komponen;
