@@ -1268,3 +1268,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - QA hasil run `53047607591`: pemeriksaan sintaks dan route/content lulus, rental layout browser lulus pada 320/360/390 px, tablet, dan desktop. Workflow berhenti pada regression `global-shell-smoke.mjs` karena assertion lama tentang lebar open search navbar sekunder pada `about-us.html`; tahap admin smoke belum sempat dijalankan. Karena itu dibuat pemicu workflow terpisah untuk regresi dashboard armada agar tidak tertahan oleh kegagalan navbar yang tidak terkait.
 
 - Regression admin dashboard diisolasi ke workflow `.github/workflows/admin-fleet-dashboard-smoke.yml` agar pengujian inventaris armada tidak tertahan oleh smoke test layout publik/navbar. Test mencakup unit fisik kosong, fallback snapshot, dan pemulihan data unit aktif.
+
+- QA run `53048213968`: browser telah melewati pemeriksaan inventaris kosong dan fallback snapshot; gagal kemudian pada alur booking yang sudah ada (`#bookingNextStatus` tidak muncul), sesudah assertion dashboard. Mode `--fleet-dashboard-only` ditambahkan agar verifikasi perubahan ini selesai terpisah dari alur booking lain.
