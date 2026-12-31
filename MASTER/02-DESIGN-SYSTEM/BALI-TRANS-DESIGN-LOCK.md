@@ -56,7 +56,8 @@ These files are the current implementation sources and must be inspected before 
 | Header markup and interactions | `assets/js/global-shell.js` |
 | Header and footer styles | `assets/css/global-shell.css` |
 | Footer markup | `assets/js/global-shell.js` |
-| Homepage hero, search/filter markup and styles | `assets/js/views/home.js` |
+| Homepage hero markup | `assets/js/views/home.js` |
+| Hero geometry and shared container rules | `assets/css/global-shell.css` |
 | Homepage entry point / script loading | `index.html` |
 
 The homepage-specific hero CSS is scoped under `.bt-home`. Preserve that scope; do not broaden selectors in a way that leaks into other pages.
@@ -101,3 +102,8 @@ This document locks the design contract; it does not authorize a visual redesign
 - Jarak yang dipertahankan: deskripsi ke search 40px; search ke hashtag 15px; hero ke kartu kategori 15px.
 
 - Pertahankan teks hashtag sebagai label branded lintas bahasa (`data-no-translate`); jangan diterjemahkan menjadi frasa yang mengandung spasi.
+
+
+## Revisi sumber kebenaran komponen global — 31 Desember 2026
+
+Master shell kini ditetapkan pada `MASTER-SHELL-CONTRACT.md`. Homepage tetap menjadi acuan visual; hero tidak lagi diperlakukan sebagai implementasi khusus homepage. Geometri hero, container, navbar, dan footer wajib dipanggil dari `assets/css/global-shell.css`; markup/perilaku navbar/footer tetap di `assets/js/global-shell.js`. Konten hero dan search homepage tetap dirakit oleh `home.js`, tetapi halaman lain tidak boleh menyalin CSS/JS tersebut.
