@@ -30,7 +30,7 @@ try {
       const hero = document.querySelector('.bedugul-hero');
       const content = document.querySelector('.dolphin-hero-content');
       const bg = document.querySelector('.bedugul-hero-bg');
-      const shellWidth = Math.min(1180, Math.max(0, window.innerWidth - 40));
+      const shellWidth = window.innerWidth <= 700 ? window.innerWidth : Math.min(1180, Math.max(0, window.innerWidth - 40));
       return {
         viewport: window.innerWidth,
         documentWidth: document.documentElement.scrollWidth,
