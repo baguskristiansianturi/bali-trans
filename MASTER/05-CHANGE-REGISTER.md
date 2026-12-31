@@ -1,3 +1,11 @@
+## 2026-12-31 — Automatic invoice, itinerary, voucher, and historical receipt backfill
+- Added automatic invoice creation/issue in the booking confirmation transaction. It reuses an existing draft and avoids creating duplicate commercial invoices for a booking.
+- Added migration 030 to create one RCT receipt for each historical succeeded payment that lacks one, calculate balance-after in payment order, and reconcile receipt numbering sequences.
+- Added order-level itinerary and per-booking-item service vouchers. Itinerary derives from booking_items; operational fields are admin-editable. Vouchers are pending payment until the invoice is fully paid, then become redeemable within their service window. Partial quantity redemption is audited and idempotent.
+- Added member booking document collection with ownership checks, itinerary/voucher PDF endpoints, public minimal voucher verification, local QR rendering in Member Area, and Admin controls for operational itinerary details and voucher redemption.
+- Added one-click repair for existing confirmed/completed bookings that predate automatic document issuance.
+- Migrations: `029_booking_documents.sql`, `030_backfill_payment_receipts.sql`, `031_voucher_redemption_idempotency.sql`. CI, production migration, Railway deployment, and live document-flow verification remain pending; do not describe this release as deployed yet.
+
 ## 31 Desember 2026 — audit gap dokumen booking, pembayaran, itinerary, dan e-voucher
 
 Audit kode pada `main` commit `7f7bd243a838eb0bbc9ef21e7397c9f48bafdbdd`:
