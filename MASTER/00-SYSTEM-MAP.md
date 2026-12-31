@@ -56,4 +56,6 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Hero halaman menggunakan selector/struktur master homepage; form pencarian sewa tetap berupa konten halaman di dalam `.bt-hero-content`.
 - Layout desktop memakai kolom kiri untuk armada dan informasi sampai CTA pemesanan, serta panel fasilitas 40% di kanan. Panel sticky pada top 115px dan berhenti di batas wrapper setelah section **PEMESANAN SEWA MOBIL**.
 - Tablet/mobile tidak memakai sticky; layout satu kolom dipertahankan.
-- Regression baru: `scripts/rental-layout-smoke.mjs`, dipanggil dari `.github/workflows/validate-prototype.yml`. Status CI dan Pages deploy untuk commit implementasi harus dicatat setelah workflow selesai.
+- Regression `scripts/rental-layout-smoke.mjs` lulus pada 390/768/1280px, termasuk sticky behavior dan stop boundary di akhir CTA pemesanan.
+- GitHub Pages deploy run `52971840087` SUCCESS pada commit `48e1a44cb74941905992541977974ca17430e199`.
+- Full source validation masih berstatus failure karena pemeriksaan shared-shell `about-us.html` yang tidak terkait halaman rental (open-search width sekitar 40%). Rental-specific regression telah lulus.
