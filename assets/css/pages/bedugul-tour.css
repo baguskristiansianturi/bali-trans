@@ -1,5 +1,5 @@
 /* Bedugul Tour — one clean, mobile-first stylesheet. */
-body.bt-bedugul-page{background:#fff}
+body.bt-bedugul-page{margin:0;padding:0;background:#fff}
 .one-day-tour-page{--ink:#172b4d;--body:#52657a;--muted:#718096;--line:#e5eaf0;--pale:#f6f8fb;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .one-day-tour-page *,.one-day-tour-page *::before,.one-day-tour-page *::after{box-sizing:border-box}
 .one-day-tour-page img{display:block;max-width:100%}
