@@ -187,7 +187,9 @@ func pdfText(v any)string{if v==nil{return "-"};if p,ok:=v.(*string);ok{if p==ni
 func pdfEscape(s string)string{var b strings.Builder;for _,r:=range s{if r<32||r>126{if r=='–'||r=='—'{b.WriteByte('-')}else{b.WriteByte('?')};continue};if r=='('||r==')'||r=='\\'{b.WriteByte('\\')};b.WriteRune(r)};return b.String()}
 func buildInvoicePDF(lines []string)[]byte{
  title:="INVOICE";if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"KUITANSI"){title="KUITANSI PEMBAYARAN"}else if len(lines)>1&&strings.Contains(strings.ToUpper(lines[1]),"COMMERCIAL"){title="COMMERCIAL INVOICE"}
- content:=[]string{};if len(lines)>2{content=append(content,lines[2:]...)}
+ content:=[]string{};contentStart:=2
+ if len(lines)>1&&(strings.HasPrefix(strings.ToUpper(lines[1]),"INVOICE:")||strings.HasPrefix(strings.ToUpper(lines[1]),"NOMOR KUITANSI:")){contentStart=1}
+ if contentStart<len(lines){content=append(content,lines[contentStart:]...)}
  pages:=[][]string{{}};y:=690
  for _,raw:=range content{
   line:=strings.TrimSpace(raw)
@@ -216,8 +218,7 @@ func buildInvoicePDF(lines []string)[]byte{
    switch{
    case strings.HasPrefix(upper,"INVOICE:")||strings.HasPrefix(upper,"NOMOR KUITANSI:"):
     c.WriteString(fmt.Sprintf("q 0.94 0.96 0.98 rg 36 %d 523 28 re f Q\n",yy-8))
-    parts:=strings.SplitN(item,":",2);draw("/F2",8,48,yy,"0.35 0.42 0.49",strings.TrimSpace(parts[0])+":")
-    if len(parts)>1{draw("/F2",11,210,yy-1,"0.055 0.16 0.29",strings.TrimSpace(parts[1]))};yy-=34
+    draw("/F2",11,48,yy,"0.055 0.16 0.29",item);yy-=34
    case strings.HasPrefix(upper,"DITAGIHKAN KEPADA:")||strings.HasPrefix(upper,"DITERIMA DARI:"):
     c.WriteString(fmt.Sprintf("q 0.96 0.97 0.98 rg 36 %d 523 34 re f Q\n",yy-12))
     parts:=strings.SplitN(item,":",2);draw("/F2",8,48,yy,"0.35 0.42 0.49",strings.TrimSpace(parts[0])+":")
