@@ -12,7 +12,7 @@ sidebar.append(add('div',{class:'side-label'},'OPERASIONAL'));
 sidebar.append(add('button',{class:'side-link',type:'button','data-view':'bookings'},'<span>▣</span> Reservasi & booking'));
 sidebar.append(add('button',{class:'side-link',type:'button','data-view':'fleet'},'<span>▤</span> Armada & kendaraan'));
 const bookings=add('section',{id:'view-bookings',class:'view hidden'},`
-<div class="heading"><div><p class="eyebrow">PENJUALAN & OPERASIONAL</p><h1>Reservasi & booking</h1><p class="muted">Satu ledger untuk permintaan dari seluruh kanal. Booking baru berstatus Baru Masuk; armada belum otomatis dialokasikan.</p></div><button class="button button-primary" id="bookingNew">＋ Buat booking</button></div>
+<div class="heading"><div><p class="eyebrow">PENJUALAN & OPERASIONAL</p><h1>Reservasi & booking</h1><p class="muted">Satu ledger untuk permintaan dari seluruh kanal. Booking baru langsung menahan unit milik perusahaan yang cocok pada tanggal perjalanan.</p></div><button class="button button-primary" id="bookingNew">＋ Buat booking</button></div>
 <div class="toolbar"><input id="bookingSearch" type="search" placeholder="Cari kode, pelanggan, telepon…"><select id="bookingFilter"><option value="">Semua status</option><option value="inquiry">Baru Masuk</option><option value="pending_confirmation">Menunggu konfirmasi</option><option value="pending_payment">Menunggu pembayaran</option><option value="confirmed">Dikonfirmasi</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select></div>
 <div id="bookingCreatePanel" class="section-card hidden"><div class="section-head"><div><p class="eyebrow">BOOKING BARU</p><h2>Buat permintaan perjalanan</h2></div><button class="mini-button" id="bookingClose">Tutup</button></div>
 <form id="bookingCreateForm" class="workspace-form">
@@ -20,7 +20,7 @@ const bookings=add('section',{id:'view-bookings',class:'view hidden'},`
 <label class="wide">Produk wisata / layanan<select name="product_id" id="bookingProduct" required><option value="">Memuat produk published…</option></select></label>
 <label class="wide">Pilihan harga aktif<select name="rate_id" id="bookingRate" required><option value="">Pilih produk terlebih dahulu</option></select></label><label>Kode promo (opsional)<input name="promotion_code" maxlength="40" placeholder="Kode promo"></label>
 <label>Mulai perjalanan<input name="starts_at" type="datetime-local" required></label><label>Selesai perjalanan<input name="ends_at" type="datetime-local" required></label><label>Jumlah penumpang<input name="passenger_count" type="number" min="1" max="1000" value="1" required></label><label>Zona waktu<select name="service_timezone"><option value="Asia/Makassar">Bali / WITA</option><option value="Asia/Jakarta">WIB</option><option value="Asia/Jayapura">WIT</option></select></label><label class="wide">Catatan pelanggan<textarea name="customer_notes" rows="2" maxlength="4000"></textarea></label></div>
-<p class="muted">Harga dihitung server berdasarkan rate aktif. Booking baru berstatus Baru Masuk; unit kendaraan dialokasikan setelah proses konfirmasi.</p><div class="form-actions"><button class="mini-button" type="button" id="bookingQuote">Hitung harga</button><button class="button button-primary" type="submit">Simpan booking</button><span class="save-status" id="bookingCreateStatus"></span></div><div id="bookingQuoteResult" class="price-breakdown hidden"></div></form></div>
+<p class="muted">Harga dihitung server berdasarkan rate aktif. Booking baru berstatus Baru Masuk; unit milik perusahaan langsung ditahan agar tidak bisa dipesan ganda.</p><div class="form-actions"><button class="mini-button" type="button" id="bookingQuote">Hitung harga</button><button class="button button-primary" type="submit">Simpan booking</button><span class="save-status" id="bookingCreateStatus"></span></div><div id="bookingQuoteResult" class="price-breakdown hidden"></div></form></div>
 <div id="bookingList" class="section-card"><div class="empty">Memuat ledger booking…</div></div>
 <div id="bookingDetail" class="section-card hidden"></div>`);
 const fleet=add('section',{id:'view-fleet',class:'view hidden'},`
@@ -143,9 +143,18 @@ async function loadFleetModelCalendar(){
 }
 
 async function activate(){if(document.body.classList.contains('api-locked'))return;try{await Promise.all([loadBookings(),loadProducts()]);await loadFleet()}catch(e){if(e.status!==401)notify(e.message)}}
-window.addEventListener('bali:dashboard-refresh',()=>{if(!$('view-fleet').classList.contains('hidden'))loadFleetCalendar().catch(e=>notify(e.message))});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('view-fleet').classList.contains('hidden'))loadFleetCalendar().catch(e=>notify(e.message))});
-window.setInterval(()=>{if(!document.hidden&&!$('view-fleet').classList.contains('hidden'))loadFleetCalendar().catch(()=>{})},30000);
+function refreshVisibleWorkspace(){
+ if(document.hidden)return;
+ if(!$('view-bookings').classList.contains('hidden'))loadBookings().catch(()=>{});
+ if(!$('view-fleet').classList.contains('hidden')){
+  loadFleetCalendar().catch(()=>{});
+  if($('fleetAvailabilitySearchForm').dataset.searched==='true')$('fleetAvailabilitySearchForm').requestSubmit();
+ }
+}
+window.addEventListener('bali:dashboard-refresh',refreshVisibleWorkspace);
+document.addEventListener('visibilitychange',refreshVisibleWorkspace);
+window.addEventListener('focus',refreshVisibleWorkspace);
+window.setInterval(refreshVisibleWorkspace,15000);
 window.addEventListener('bali:admin-ready',activate);
 window.addEventListener('bali:admin-logout',()=>{productCache=[];activeRates=[]});
 document.addEventListener('click',e=>{const link=e.target.closest('[data-whatsapp-url]');if(link)link.href=link.dataset.whatsappUrl});
@@ -192,7 +201,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-canc
 $('fleetModelForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form),body={make:f.get('make'),model:f.get('model'),variant:f.get('variant'),model_year:f.get('model_year')?Number(f.get('model_year')):null,passenger_capacity:f.get('passenger_capacity')?Number(f.get('passenger_capacity')):null,seat_count:f.get('seat_count')?Number(f.get('seat_count')):null,status:f.get('status')};const categoryId=f.get('category_id');const button=e.submitter;button.disabled=true;try{const editId=form.dataset.editId;const saved=editId?await api('/admin/fleet/models/'+encodeURIComponent(editId),{method:'PUT',body:JSON.stringify(body)}):await api('/admin/fleet/models',{method:'POST',body:JSON.stringify(body)});if(categoryId)await api('/admin/fleet/models/'+encodeURIComponent(saved.id)+'/category',{method:'POST',body:JSON.stringify({category_id:categoryId})});form.reset();delete form.dataset.editId;button.textContent='Simpan model';await loadFleet();notify(editId?'Master model diperbarui.':'Master model tersimpan.')}catch(err){notify(err.message)}finally{button.disabled=false}});
 $('fleetCategoryForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),b=e.submitter;b.disabled=true;try{await api('/admin/fleet/categories',{method:'POST',body:JSON.stringify({name:f.get('name'),slug:f.get('slug'),description:f.get('description'),sort_order:Number(f.get('sort_order'))})});e.currentTarget.reset();await loadFleet();notify('Kategori armada ditambahkan.')}catch(err){notify(err.message)}finally{b.disabled=false}});
 $('fleetAvailabilitySearchForm').addEventListener('submit',async e=>{
- e.preventDefault();const f=new FormData(e.currentTarget),pax=Number(f.get('passenger_count')),start=String(f.get('starts_on')),end=String(f.get('ends_on')),target=$('fleetAvailabilityResults');
+ e.preventDefault();e.currentTarget.dataset.searched='true';const f=new FormData(e.currentTarget),pax=Number(f.get('passenger_count')),start=String(f.get('starts_on')),end=String(f.get('ends_on')),target=$('fleetAvailabilityResults');
  if(!start||!end||end<start||pax<1){notify('Pilih jumlah penumpang dan rentang tanggal yang valid.');return}
  target.innerHTML='<div class="empty">Memeriksa kalender semua model…</div>';
  try{const q=new URLSearchParams({start_date:start,end_date:end}),d=await api('/fleet/availability?'+q),items=(d.items||[]).filter(x=>Number(x.passenger_capacity)>=pax);

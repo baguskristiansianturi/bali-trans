@@ -7,6 +7,10 @@ import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rentalSource = fs.readFileSync(path.join(root, 'assets/js/pages/private-transport-form.js'), 'utf8');
+const adminWorkspaceSource = fs.readFileSync(path.join(root, 'admin/workspaces.js'), 'utf8');
+assert.match(adminWorkspaceSource, /window\.setInterval\(refreshVisibleWorkspace,15000\)/, 'admin booking and fleet workspaces refresh within 15 seconds');
+assert.match(adminWorkspaceSource, /loadBookings\(\)\.catch\(\(\)=>\{\}\)/, 'admin booking list refreshes after shared booking changes');
+assert.match(adminWorkspaceSource, /loadFleetCalendar\(\)\.catch\(\(\)=>\{\}\)/, 'admin fleet calendar refreshes after shared booking changes');
 assert.match(rentalSource, /lastRefresh<20000/, 'availability preview refresh throttle is no more than 20 seconds');
 assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)loadAvailabilityPreview\(true\);\},20000\);/, 'availability preview refreshes every 20 seconds on desktop and mobile');
 assert.doesNotMatch(rentalSource, /60000/, 'no 60-second availability refresh remains');

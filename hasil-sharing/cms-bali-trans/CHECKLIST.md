@@ -1124,3 +1124,6 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Uji integrasi PostgreSQL seluruh kategori, booking serentak dua kanal, blokir model/unit, dan hanya satu booking memperoleh unit.
 - [ ] Uji beban dan ukur p95/p99 propagasi pada deployment aktif; target UI <=30 detik belum boleh diklaim lulus sebelum diukur.
 - [ ] Verifikasi status pending konfirmasi mitra Luxury; partner unit aktif saja belum merupakan suplai yang dikonfirmasi untuk tanggal tertentu.
+
+- [~] Dashboard utama sudah polling 15 detik; workspace Booking dan Armada diselaraskan ke refresh 15 detik untuk daftar booking, pencarian ketersediaan aktif, dan kalender unit. Mutasi dari kanal lain memicu refresh workspace yang sedang terbuka.
+- [ ] Uji browser multi-session dua admin untuk memastikan perubahan booking pada satu sesi muncul di sesi lain <=30 detik.

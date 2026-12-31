@@ -1648,3 +1648,6 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - assets/js/pages/private-transport-form.js: kalender publik dijadwalkan refresh setiap 20 detik pada desktop/mobile. Ini batas polling sisi UI, bukan hasil ukur latensi produksi.
 - PostgreSQL exclusion constraint pada booking_vehicle_allocations dan row locking FOR UPDATE SKIP LOCKED menjadi mekanisme dasar pencegah double allocation; uji concurrency eksplisit, seluruh integration test, deployment dan pengukuran propagasi <=30 detik masih harus dijalankan.
 - Partner inventory: ownership_type=partner tersedia pada master unit, tetapi belum ada bukti konfirmasi suplai mitra per tanggal. Luxury tidak boleh dipublikasikan tersedia dari partner unit aktif semata.
+
+- Workspace admin Booking/Armada kini direncanakan refresh 15 detik saat tab aktif; dashboard utama sudah refresh 15 detik. Perubahan booking yang disimpan dari satu sesi memicu event refresh pada workspace lokal, sedangkan sesi admin lain mengambil perubahan pada polling berikutnya. Pengukuran multi-session produksi masih pending.
+- Jalur alokasi manual kini juga memeriksa blokir kalender model, bukan hanya blokir unit dan booking allocation.

@@ -57,10 +57,11 @@ func (a *app) allocateBookingItem(w http.ResponseWriter,r *http.Request){
   if errors.Is(err,pgx.ErrNoRows){writeError(w,409,"unit tidak aktif atau tidak kompatibel dengan produk");return};if err!=nil{writeError(w,500,"gagal memvalidasi unit armada");return}
   if ownership!="owned"{writeError(w,409,"unit mitra/on-demand perlu konfirmasi manual sebelum alokasi");return}
   if modelID!=""&&modelID!=currentModel{writeError(w,409,"satu alokasi harus memakai unit dari model kendaraan yang sama");return};modelID=currentModel;minimum=minUnits;capacityTotal+=capacity
-  var blocked,allocated bool
+  var blocked,allocated,modelBlocked bool
+  if err=tx.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM fleet_model_availability_blocks WHERE vehicle_model_id=$1 AND status='active' AND starts_on<=(($2::timestamptz AT TIME ZONE 'Asia/Makassar')::date) AND ends_on>=(($3::timestamptz AT TIME ZONE 'Asia/Makassar')::date))",currentModel,starts,ends).Scan(&modelBlocked);err!=nil{writeError(w,500,"gagal memeriksa blokir model");return}
   if err=tx.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM fleet_unit_blocks WHERE fleet_unit_id=$1 AND status='active' AND period && tstzrange($2,$3,'[)'))",id,starts,ends).Scan(&blocked);err!=nil{writeError(w,500,"gagal memeriksa blokir unit");return}
   if err=tx.QueryRow(r.Context(),"SELECT EXISTS(SELECT 1 FROM booking_vehicle_allocations WHERE fleet_unit_id=$1 AND status IN ('held','confirmed') AND period && tstzrange($2,$3,'[)') AND (status<>'held' OR hold_expires_at IS NULL OR hold_expires_at>NOW()))",id,starts,ends).Scan(&allocated);err!=nil{writeError(w,500,"gagal memeriksa alokasi unit");return}
-  if blocked||allocated{writeError(w,409,"unit tidak tersedia pada periode booking");return}
+  if modelBlocked||blocked||allocated{writeError(w,409,"unit atau model kendaraan tidak tersedia pada periode booking");return}
   units=append(units,map[string]any{"id":id,"unit_code":unitCode,"license_plate":plate,"passenger_capacity":capacity})
  }
  if len(ids)<minimum||capacityTotal<passengers{writeError(w,409,"jumlah unit atau kapasitas penumpang belum mencukupi");return}
