@@ -94,7 +94,7 @@ try {
         desktopOnlyVisible: getComputedStyle(aside.querySelector('.bt-rental-side-zones')).display !== 'none',
         removedSections: ['.bt-driver-hours-section','#faq-sewa-mobil','.bt-service-area-section'].filter(selector => document.querySelector(selector)).length,
         inclusionTitle: aside.querySelector('h2')?.textContent.trim(),
-        inclusionCards: aside.querySelectorAll('article').length,
+        inclusionCards: aside.querySelectorAll('.bt-inclusion-grid-six article').length,
         servicesColumns: getComputedStyle(document.querySelector('.bt-service-image-grid')).gridTemplateColumns,
         serviceCardCount: document.querySelectorAll('.bt-service-image-grid .bt-service-image-card').length
       };
