@@ -35,4 +35,4 @@ jobs:
           npx playwright install chromium
 
       - name: Test dashboard fleet inventory, empty states, and snapshot fallback
-        run: node scripts/admin-api-workspace-smoke.mjs
+        run: node scripts/admin-api-workspace-smoke.mjs --fleet-dashboard-only
