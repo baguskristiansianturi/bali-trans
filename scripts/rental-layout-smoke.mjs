@@ -86,6 +86,9 @@ try {
         gridTop: grid.getBoundingClientRect().top,
         mainWidth: main.getBoundingClientRect().width,
         asideWidth: aside.getBoundingClientRect().width,
+        columnGap: getComputedStyle(grid).columnGap,
+        inclusionIconSize: getComputedStyle(aside.querySelector('.bt-inclusion-grid-six article .bt-inclusion-title>i')).fontSize,
+        inclusionCardColumns: getComputedStyle(aside.querySelector('.bt-inclusion-grid-six article')).gridTemplateColumns,
         asidePosition: getComputedStyle(aside).position,
         asideTop: getComputedStyle(aside).top,
         asideAfterFleet: aside.compareDocumentPosition(fleet) & Node.DOCUMENT_POSITION_FOLLOWING ? false : true,
@@ -120,7 +123,10 @@ try {
     if (viewport.width >= 1025) {
       assert.equal(layout.asidePosition, 'sticky', 'desktop: inclusion panel is sticky');
       assert.equal(layout.asideTop, '115px', 'desktop: inclusion panel clears the 95px master navbar');
-      assert.ok(Math.abs(layout.asideWidth / (layout.mainWidth + layout.asideWidth) - .4) < .015, 'desktop: inclusion panel occupies approximately 40% of the two-column content');
+      assert.equal(layout.columnGap, '40px', 'desktop: content columns have a 40px gap');
+      assert.ok(layout.asideWidth >= 300 && layout.asideWidth <= 340, 'desktop: right information panel is narrowed to 300–340px');
+      assert.equal(layout.inclusionIconSize, '23px', 'desktop: inclusion icons are enlarged');
+      assert.ok(layout.inclusionCardColumns.includes('34px'), 'desktop: inclusion icon sits beside title and description');
       const fleetBox = await page.locator('#fleet').boundingBox();
       await page.evaluate(y => window.scrollTo(0, y + 500), fleetBox.y);
       await page.waitForTimeout(120);
