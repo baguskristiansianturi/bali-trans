@@ -1,3 +1,13 @@
+## 31 Desember 2026 — penyelesaian alur Admin, Member Area, invoice, dan kuitansi
+
+- [x] Pendaftaran akun Member Area mewajibkan nama lengkap, email, nomor WhatsApp, dan password; validasi diterapkan pada UI dan backend. Login tetap menerima email atau nomor WhatsApp.
+- [x] Admin dapat membuat booking, menerbitkan invoice, mencatat pembayaran, lalu mengunduh PDF dokumen terbaru. PDF menampilkan kuitansi pembayaran ketika pembayaran telah tercatat.
+- [x] Member Area menampilkan invoice terbit milik customer dan menyediakan unduhan PDF; label unduhan berubah menjadi kuitansi ketika sudah ada pembayaran.
+- [ ] Verifikasi CI, deploy Railway, dan browser verifier untuk perubahan ini.
+- [ ] Uji transaksi terautentikasi end-to-end dengan data uji: booking admin → invoice → pembayaran/DP → PDF kuitansi → invoice terlihat pada akun Member Area yang sama.
+- [ ] Integrasi email otomatis belum aktif; WhatsApp masih berupa handoff manual. Jangan mengklaim invoice telah terkirim otomatis.
+- [ ] Integrasi Google Sign-In untuk review dan relasi satu review ke beberapa item/produk dalam satu pesanan masih menjadi pekerjaan lanjutan; review saat ini masih terikat ke satu booking item.
+
 
 ## 31 Desember 2026 — jalur akun dan checkout melalui Member Portal
 
