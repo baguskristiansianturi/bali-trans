@@ -1598,5 +1598,5 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 }
 @media(min-width:1025px){
  .bt-rental-page .bt-vehicle-top{padding-top:26px}
- .bt-rental-page .bt-vehicle-specs{align-items:flex-start;padding-top:15px;padding-bottom:0}
+ .bt-rental-page .bt-vehicle-specs{align-items:flex-end;padding:0 12px 13px 15px}
 }
