@@ -1530,7 +1530,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-availability-date{min-width:34px;padding:5px 4px;font-size:8.5px;}
  .bt-rental-page .bt-availability-loading{display:flex;align-items:center;min-height:22px;height:22px;}
  .bt-rental-page .bt-vehicle-action{display:flex;align-items:center;justify-content:flex-end;width:100%;min-width:0;min-height:34px;margin:0;}
- .bt-rental-page .bt-vehicle-detail{width:90px;min-height:28px;font-size:9px;}
+ .bt-rental-page .bt-vehicle-detail{width:90px;min-height:26px;font-size:9px;}
  .bt-rental-page .bt-vehicle-ribbon{top:0;right:0;}
  .bt-rental-page .bt-vehicle-copy.has-ribbon{position:relative;}
  .bt-rental-page .bt-availability-dates.is-refreshing{opacity:.72;}
