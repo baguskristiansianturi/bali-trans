@@ -28,6 +28,7 @@ const luggageLabel=s=>{const m=String(s).match(/^(\d+)(?:–(\d+))?/);return m?(
 const list=$('vehicleList'),tabs=$('categoryTabs');
 let activeCategory='all',hasSearched=false,availabilityKnown=false,filtered=fleet.slice();
 const availabilityPreview={state:'idle',days:[],checkedAt:null,promise:null,lastRefresh:0};
+let lastAvailabilitySearch=null,activeSearchPromise=null;
 function render(){
 const rows=filtered.filter(v=>activeCategory==='all'||v.category===activeCategory);
 $('fleetCount').textContent=rows.length+' pilihan kendaraan';
@@ -116,20 +117,38 @@ async function loadAvailabilityPreview(force=false){
 async function loadAvailability(startDate,endDate,passengers){
  const q=new URLSearchParams({start_date:startDate,end_date:endDate}),response=await fetch(API_ORIGIN+'/fleet/availability?'+q.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
  if(!response.ok)throw new Error('Ketersediaan armada gagal dimuat ('+response.status+').');
- const data=await response.json(),map=new Map((data.items||[]).map(x=>[x.vehicle_code,x]));
+ const data=await response.json(),items=data.items||[],map=new Map(items.map(x=>[x.vehicle_code,x]));
  fleet.forEach(v=>{const result=map.get(v.id);v.availabilityKnown=true;v.available=result?.available===true;v.availabilityStatus=result?.availability_status||'unavailable';});
  availabilityKnown=true;
  filtered=fleet.filter(v=>v.seats>=passengers&&v.available);
+ return {pendingPartnerCount:items.filter(x=>x.availability_status==='needs_partner_confirmation').length,leadTimeCount:items.filter(x=>x.availability_status==='booking_window_not_open').length};
+}
+function searchStatusSummary(result){
+ const parts=[];
+ if(result?.pendingPartnerCount)parts.push(result.pendingPartnerCount+' armada Luxury menunggu konfirmasi mitra');
+ if(result?.leadTimeCount)parts.push(result.leadTimeCount+' armada belum memenuhi batas pemesanan');
+ return parts.length?' '+parts.join('; ')+'.':'';
+}
+function refreshActiveSearch(){
+ if(!lastAvailabilitySearch||activeSearchPromise||document.hidden)return;
+ const {startDate,endDate,passengers}=lastAvailabilitySearch;
+ availabilityKnown=false;$('resultsNote').textContent='Memperbarui kalender ketersediaan armada…';render();
+ const request=loadAvailability(startDate,endDate,passengers);activeSearchPromise=request;
+ request.then(result=>{$('resultsNote').textContent='Ketersediaan diperbarui otomatis dari backend.'+searchStatusSummary(result);})
+ .catch(error=>{availabilityKnown=false;filtered=fleet.filter(v=>v.seats>=passengers);$('resultsNote').textContent='Status tanggal belum dapat dipastikan. '+error.message+' Tim Bali Trans perlu mengonfirmasi ketersediaan.';})
+ .finally(()=>{if(activeSearchPromise===request)activeSearchPromise=null;render();});
 }
 $('rentalSearchForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!pickup.value||!ret.value){alert('Silakan pilih tanggal penggunaan dan tanggal selesai.');return;}if(ret.value<=pickup.value){alert('Tanggal selesai harus setelah tanggal penggunaan.');return;}
- const guests=Number($('guestCount').value);hasSearched=true;availabilityKnown=false;
+ const guests=Number($('guestCount').value);hasSearched=true;availabilityKnown=false;lastAvailabilitySearch={startDate:pickup.value,endDate:ret.value,passengers:guests};
  $('fleetHeading').textContent='Rekomendasi Mobil untuk Perjalanan Anda';
  $('fleetDescription').textContent='Pilihan mobil untuk '+guests+' penumpang pada tanggal '+pickup.value+' hingga '+ret.value+'.';
  $('resultsNote').textContent='Memeriksa kalender ketersediaan mobil…';filtered=fleet.filter(v=>v.seats>=guests);render();
- try{await loadAvailability(pickup.value,ret.value,guests);$('resultsNote').textContent='Menampilkan '+filtered.length+' mobil yang tersedia untuk tanggal pilihan Anda.';}
+ const request=loadAvailability(pickup.value,ret.value,guests);activeSearchPromise=request;
+ try{const result=await request;$('resultsNote').textContent='Menampilkan '+filtered.length+' mobil yang tersedia untuk tanggal pilihan Anda.'+searchStatusSummary(result);}
  catch(error){availabilityKnown=false;$('resultsNote').textContent='Status tanggal belum dapat dipastikan. '+error.message+' Tim Bali Trans perlu mengonfirmasi ketersediaan.';filtered=fleet.filter(v=>v.seats>=guests);}
+ finally{if(activeSearchPromise===request)activeSearchPromise=null;}
  activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
 });
-render();syncCanonicalRates();loadAvailabilityPreview();window.addEventListener('resize',()=>{if(window.innerWidth>=761&&availabilityPreview.state==='idle')loadAvailabilityPreview();},{passive:true});window.addEventListener('focus',()=>{loadAvailabilityPreview(true);});document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAvailabilityPreview(true);});window.setInterval(()=>{if(!document.hidden)loadAvailabilityPreview(true);},20000);
+render();syncCanonicalRates();loadAvailabilityPreview();window.addEventListener('resize',()=>{if(window.innerWidth>=761&&availabilityPreview.state==='idle')loadAvailabilityPreview();},{passive:true});window.addEventListener('focus',()=>{loadAvailabilityPreview(true);refreshActiveSearch();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadAvailabilityPreview(true);refreshActiveSearch();}});window.setInterval(()=>{if(!document.hidden){loadAvailabilityPreview(true);refreshActiveSearch();}},20000);
 })();

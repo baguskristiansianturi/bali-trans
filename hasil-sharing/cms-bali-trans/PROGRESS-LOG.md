@@ -1661,3 +1661,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - UI rental menampilkan status lead time dan konfirmasi mitra secara berbeda. Smoke test browser menyiapkan fixture untuk kedua kondisi dan menguji polling otomatis 20 detik.
 - Status partner tetap pending karena belum ada workflow pencatatan konfirmasi suplai mitra per tanggal. Jangan menyatakan Luxury tersedia sampai alur konfirmasi backend tersebut tersedia.
 - Catatan historis checklist mengenai katalog otomatis tersedia dan lead time H-2/H-5 telah ditandai superseded; aturan aktif adalah Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus/Super Bus H-7.
+
+- Pencarian armada yang sedang aktif di mobile kini ikut polling setiap 20 detik; jika backend gagal, hasil lama tidak dipertahankan sebagai status tersedia. Ringkasan hasil juga memisahkan jumlah Luxury menunggu konfirmasi mitra dan kategori yang belum memenuhi lead time.

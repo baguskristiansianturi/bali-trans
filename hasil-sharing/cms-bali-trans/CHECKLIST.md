@@ -1133,3 +1133,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [~] Endpoint publik kini memisahkan `booking_window_not_open`, `needs_partner_confirmation`, `available`, dan `unavailable`; website menampilkan batas pemesanan dan status mitra sebagai informasi berbeda.
 - [ ] Tambahkan workflow backend untuk konfirmasi suplai mitra Luxury per tanggal; unit partner aktif saja tetap pending.
 - [ ] Ukur latensi produksi p95/p99; interval UI 15–20 detik sudah ditetapkan dan diuji otomatis, tetapi belum dianggap hasil ukur real network.
+
+- [~] Pencarian armada aktif pada mobile dan desktop ikut diperbarui setiap 20 detik; status pending Luxury dan lead time ditampilkan terpisah pada ringkasan hasil pencarian.

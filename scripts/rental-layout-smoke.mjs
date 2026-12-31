@@ -42,13 +42,15 @@ try {
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
-    if (viewport.width >= 761) await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
-    await page.waitForFunction(() => { const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard')); const status=card?.querySelector('.bt-availability-loading'); return status && status.textContent.trim() === 'Menunggu konfirmasi mitra'; }, null, { timeout: 15000 });
-    const pendingPartnerLabel = await page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-loading').textContent();
-    assert.equal(pendingPartnerLabel?.trim(), 'Menunggu konfirmasi mitra', viewport.label + ': luxury partner supply is shown as awaiting confirmation, never as available');
-    const leadTimeLabel = await page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-loading').textContent();
-    assert.equal(leadTimeLabel?.trim(), 'Belum memenuhi batas pemesanan', viewport.label + ': lead-time eligibility is distinct from supply and occupancy');
-    if (viewport.width >= 761) assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks come from the live backend calendar');
+    if (viewport.width >= 761) {
+      await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
+      await page.waitForFunction(() => { const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard')); const status=card?.querySelector('.bt-availability-loading'); return status && status.textContent.trim() === 'Menunggu konfirmasi mitra'; }, null, { timeout: 15000 });
+      const pendingPartnerLabel = await page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-loading').textContent();
+      assert.equal(pendingPartnerLabel?.trim(), 'Menunggu konfirmasi mitra', viewport.label + ': luxury partner supply is shown as awaiting confirmation, never as available');
+      const leadTimeLabel = await page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-loading').textContent();
+      assert.equal(leadTimeLabel?.trim(), 'Belum memenuhi batas pemesanan', viewport.label + ': lead-time eligibility is distinct from supply and occupancy');
+      assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks come from the live backend calendar');
+    }
     const shell = await page.evaluate(() => {
       const hero = document.querySelector('.bt-hero');
       const copy = hero.querySelector('.bt-wrap.bt-hero-copy');
@@ -315,10 +317,34 @@ try {
       assert.equal(layout.asidePosition, 'static', viewport.label + ': sticky side panel is disabled outside desktop');
       assert.equal(await page.locator('.bt-rental-content-layout').evaluate(el => getComputedStyle(el).display), viewport.width <= 760 ? 'flex' : 'grid', viewport.label + ': content reflows without desktop sticky behavior');
     }
-    if (viewport.width >= 1280) {
+    if (viewport.width === 320) {
+      const searchDates=await page.evaluate(()=>{
+        const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+        const start=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+10));
+        const end=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+11));
+        const iso=d=>[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
+        return {start:iso(start),end:iso(end)};
+      });
+      await page.locator('#pickupDate').fill(searchDates.start);
+      await page.locator('#returnDate').fill(searchDates.end);
+      await page.locator('#guestCount').selectOption('2');
+      await page.locator('#rentalSearchForm button[type="submit"]').click();
+      await page.waitForFunction(()=>document.querySelector('#resultsNote')?.textContent.includes('Menampilkan'),null,{timeout:15000});
+      const initialSearchNote=await page.locator('#resultsNote').textContent();
+      assert.match(initialSearchNote,/menunggu konfirmasi mitra/i,'mobile search: Luxury partner supply is reported as pending');
+      assert.match(initialSearchNote,/belum memenuhi batas pemesanan/i,'mobile search: lead-time eligibility is reported separately');
+      const mobileRequestCountBeforeRefresh=availabilityRequestCount;
       backendHasInventory=false;
       await page.waitForTimeout(22000);
-      assert.equal(availabilityRequestCount,14,'desktop: seven calendar requests repeat within the 20-second polling window');
+      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+1,'mobile: active search refreshes again within the 20-second polling window');
+      const emptyState=await page.locator('#vehicleList .bt-vehicle-empty').textContent();
+      assert.match(emptyState,/Tidak ada kendaraan/i,'mobile: a vehicle booked through another channel disappears from the active search after refresh');
+    }
+    if (viewport.width >= 1280) {
+      const desktopRequestCountBeforeRefresh=availabilityRequestCount;
+      backendHasInventory=false;
+      await page.waitForTimeout(22000);
+      assert.equal(availabilityRequestCount,desktopRequestCountBeforeRefresh+7,'desktop: seven calendar requests repeat within the 20-second polling window');
       const refreshedAvailability=await page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-availability-loading').textContent();
       assert.equal(refreshedAvailability?.trim(),'Tidak tersedia dalam 7 hari','desktop: a booking committed in the backend is reflected by the next automatic availability refresh');
     }
