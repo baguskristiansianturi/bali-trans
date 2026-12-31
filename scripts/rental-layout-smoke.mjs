@@ -201,6 +201,7 @@ try {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', 'desktop: photo frame has no artificial left margin');
       assert.equal(vehicleFrame.imageRect.objectFit, 'contain', 'desktop: full vehicle photo is never cropped');
       assert.ok(vehicleFrame.photoWidth >= (vehicleFrame.cardWidth - 2) * .29, 'desktop: image receives its own proportional first column');
+      assert.ok(vehicleFrame.photoWidth >= 245, 'desktop: widened photo track keeps a 245px minimum');
     } else if (viewport.width <= 340) {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': photo frame remains anchored to the card grid');
       assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': no extra inset border is added beside the card border');
