@@ -357,8 +357,8 @@ try {
       backendHasInventory=false;
       await page.waitForTimeout(22000);
       assert.equal(availabilityRequestCount,desktopRequestCountBeforeRefresh+7,'desktop: seven calendar requests repeat within the 20-second polling window');
-      const refreshedAvailability=await page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-availability-loading').textContent();
-      assert.equal(refreshedAvailability?.trim(),'Tidak tersedia dalam 7 hari','desktop: a booking committed in the backend is reflected by the next automatic availability refresh');
+      const refreshedDates=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-availability-date.is-unavailable');
+      assert.equal(await refreshedDates.count(),7,'desktop: a booking committed in the backend is reflected across all seven refreshed date indicators');
     }
     console.log('PASS rental layout ' + viewport.label + ': ' + JSON.stringify({ shell, layout }));
     await page.close();
