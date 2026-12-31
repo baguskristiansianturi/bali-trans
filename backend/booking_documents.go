@@ -71,7 +71,7 @@ func ensureBookingDocuments(ctx context.Context, tx pgx.Tx, bookingID string, ac
   if exists{continue}
   var bytes [20]byte;if _,err=rand.Read(bytes[:]);err!=nil{return err}
   code:=strings.ToUpper(hex.EncodeToString(bytes[:]))
-  voucherNumber:="VCH-"+time.Now().In(mustLocation("Asia/Makassar")).Format("200601")+"-"+code[:8]
+  voucherNumber:="VCH-"+time.Now().In(mustLocation("Asia/Makassar")).Format("200601")+"-"+code[:16]
   status:="pending_payment";if paid{status="issued"}
   terms:=s.snapshot;if len(terms)==0{terms=[]byte("{}")}
   _,err=tx.Exec(ctx,`INSERT INTO service_vouchers(booking_id,booking_item_id,customer_id,voucher_number,voucher_code,status,currency,quantity,valid_from,valid_until,service_snapshot,terms_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8::numeric,$9::timestamptz,$10::timestamptz,$11::jsonb,$12::jsonb)`,bookingID,s.id,customerID,voucherNumber,code,status,strings.TrimSpace(s.currency),s.quantity,s.starts,s.ends,mustJSON(map[string]any{"title":s.title,"product_type":s.productType}),string(terms))
