@@ -559,3 +559,12 @@ Untuk setiap pembaruan Master, catat:
 - [x] Nomor WhatsApp ternormalisasi disimpan pada akun dan profil pelanggan; perubahan profil memperbarui keduanya.
 - [x] Form member area menampilkan email sebagai opsional dan WhatsApp sebagai wajib.
 - [ ] Menjalankan Go unit/integration tests, browser smoke member area, lalu memverifikasi migrasi dan deployment backend sebelum mengaktifkan pemesanan member secara publik.
+
+
+## 31 Desember 2026 — jalur akun dan checkout melalui Member Portal
+
+- [x] Tautan akun pada shared shell diarahkan ke Member Portal yang disajikan bersama Go API agar cookie sesi dan API same-origin.
+- [x] URL lama `member-area.html` diarahkan ke Member Portal.
+- [x] CTA Booking Bedugul dan URL lama `bedugul-booking.html` diarahkan ke Member Portal dengan produk Bedugul terpilih.
+- [x] Member Portal membaca parameter produk dan membuka tab pemesanan setelah login/registrasi.
+- [ ] Menunggu validasi browser dan deployment backend Railway untuk perubahan terbaru; setelah itu uji pendaftaran WhatsApp, login, dan checkout end-to-end pada origin produksi.
