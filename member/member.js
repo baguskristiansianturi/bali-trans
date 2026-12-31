@@ -72,7 +72,7 @@ async function loadInvoices(){
    row.append(el('small','', 'Total: '+invoiceMoney(x.total_amount,x.currency)));
    row.append(el('small','', 'Dibayar: '+invoiceMoney(x.amount_paid,x.currency)+' · Sisa: '+invoiceMoney(Math.max(0,Number(x.total_amount||0)-Number(x.amount_paid||0)),x.currency)));
    if(x.due_date)row.append(el('small','', 'Jatuh tempo: '+x.due_date));
-   const actions=el('div','row-actions'),open=el('button','secondary','Lihat rincian'),download=el('button','secondary','Unduh invoice PDF');
+   const actions=el('div','row-actions'),open=el('button','secondary','Lihat rincian'),download=el('button','secondary',Number(x.amount_paid||0)>0?'Unduh kuitansi PDF':'Unduh invoice PDF');
    open.type='button';open.addEventListener('click',()=>showInvoice(x.id));
    download.type='button';download.addEventListener('click',async()=>{
     download.disabled=true;
@@ -96,7 +96,7 @@ async function showInvoice(id){
   card.append(el('b','', 'Total: '+invoiceMoney(x.total_amount,x.currency)));
   card.append(el('small','', 'Sudah dibayar: '+invoiceMoney(x.amount_paid,x.currency)+' · Sisa: '+invoiceMoney(x.balance_due,x.currency)));
   (x.payments||[]).forEach(p=>card.append(el('small','', 'Pembayaran: '+(p.payment_method||p.provider)+' · '+p.status+' · '+invoiceMoney(p.amount,p.currency||x.currency)+' · '+(p.paid_at||''))));
-  const download=el('button','secondary','Unduh invoice PDF');download.type='button';download.addEventListener('click',async()=>{try{const response=await fetch(API+'/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'include'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(err){alert(err.message)}});
+  const download=el('button','secondary',Number(x.amount_paid||0)>0?'Unduh kuitansi PDF':'Unduh invoice PDF');download.type='button';download.addEventListener('click',async()=>{try{const response=await fetch(API+'/member/invoices/'+encodeURIComponent(x.id)+'/pdf',{credentials:'include'});if(!response.ok)throw new Error('PDF invoice tidak dapat diunduh');const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.invoice_number+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(err){alert(err.message)}});
   card.append(download);box.append(card)
  }catch(e){activeInvoiceId='';box.replaceChildren(el('p','muted',e.message))}
 }
