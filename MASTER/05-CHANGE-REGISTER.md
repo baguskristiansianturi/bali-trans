@@ -425,3 +425,13 @@ Untuk setiap pembaruan Master, catat:
 - Smoke test diperluas untuk memeriksa ukuran dan padding, struktur konten, kedua CTA, gambar, dan overflow pada empat viewport.
 - Deployment: berhasil pada commit `2ab4a8e434f49a521122e6b935d4377164b1a436` (workflow `52924996594`).
 - Validasi: gagal pada regression shared-shell `about-us.html` di assertion lebar search navbar; fail-fast menghentikan rangkaian sebelum tes Bedugul. Tes khusus hero Bedugul belum berjalan.
+
+
+### 2026-12-31 — Struktur dan geometri hero Bedugul disamakan dengan homepage master
+
+- Sebelumnya, halaman Bedugul hanya menyalin beberapa nilai visual homepage, tetapi memakai wrapper konten dengan margin kiri dan lebar viewport tersendiri. Struktur `.bt-wrap` dan `.bt-hero-copy` milik homepage belum digunakan.
+- Terbaru, hero Bedugul memakai `.bt-hero` dan `.bt-hero-bg`, wrapper `.bt-wrap.bt-hero-copy`, serta blok isi `.bt-hero-content`. Lebar shell mengikuti token global, isi 70% desktop/100% mobile, rata kiri, dan breakpoint mobile 760px.
+- Min-height dan padding shell mengikuti homepage: 315px desktop/350px mobile; 70px 0 69px desktop dan 65px 0 20px mobile. Tipografi heading dan deskripsi disamakan dengan master; dua tombol tetap menggunakan treatment dan URL Bedugul yang sudah ada.
+- Breadcrumb, label, judul, deskripsi, foto relevan, dan kredit foto dipertahankan. Tidak mengubah homepage atau komponen global.
+- Smoke test memeriksa posisi/ukuran shell, rasio konten, padding, breakpoint, CTA, foto, dan overflow pada empat viewport.
+- Validasi browser dan deployment menunggu hasil workflow commit terbaru; pemeriksaan visual live belum diklaim.
