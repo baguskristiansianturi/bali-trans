@@ -145,3 +145,10 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Foto bus dan Toyota Rush belum tersedia dari unggahan ini; keduanya tetap memakai placeholder kartu yang sudah ada.
 - Gambar asli dipertahankan tanpa kompresi atau penggantian konten. Alt text kartu tetap dihasilkan dari nama kendaraan dan konteks layanan sewa mobil di Bali.
 - Perlu verifikasi deployment GitHub Pages dan tampilan kartu setelah commit.
+
+
+## 1 Januari 2027 — Perbaikan foto kartu armada
+- Memperbaiki cache-buster script rental agar browser mengambil `private-transport-form.js` versi terbaru; sebelumnya HTML masih menunjuk versi query lama sehingga browser dapat terus memakai mapping gambar yang tersimpan di cache.
+- Placeholder nama kendaraan sekarang hanya tampil ketika foto tidak ditetapkan atau gagal dimuat. Saat foto berhasil dimuat, teks fallback tidak lagi menumpuk di atas foto.
+- JavaScript menangani event `load` dan `error` pada setiap thumbnail; tidak mengubah hero, banner, struktur kartu, harga, maupun ketersediaan.
+- Verifikasi setelah deploy: cek URL aset GitHub Pages dan regression browser pada katalog rental.
