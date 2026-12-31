@@ -39,7 +39,7 @@ try {
         heading: document.querySelector('#bedugul-title')?.textContent.trim(),
         image: bg?.getAttribute('src'),
         imageFit: getComputedStyle(bg).objectFit,
-        credit: document.querySelector('.bedugul-hero-photo-credit')?.getAttribute('href'),
+        credit: document.querySelector('.bedugul-hero-photo-credit')?.textContent.trim(),
         bookingText: document.querySelector('.bedugul-booking-cta')?.innerText.trim(),
         bookingHref: document.querySelector('.bedugul-booking-cta')?.getAttribute('href'),
         itineraryText: document.querySelector('.bedugul-itinerary-cta')?.innerText.trim(),
@@ -49,8 +49,8 @@ try {
     });
     if (audit.documentWidth > width + 2) throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(audit));
     if (!audit.heading?.includes('Bedugul Tour Bali')) throw new Error('Bedugul hero heading missing');
-    if (!audit.image?.includes('upload.wikimedia.org') || audit.imageFit !== 'cover') throw new Error('Relevant Bedugul background image missing or not covering the hero');
-    if (!audit.credit?.includes('commons.wikimedia.org')) throw new Error('Image attribution link missing');
+    if (!audit.image?.includes('images.pexels.com') || audit.imageFit !== 'cover') throw new Error('Relevant Bedugul background image missing or not covering the hero');
+    if (!audit.credit?.includes('Lucas Tran / Pexels')) throw new Error('Photo credit missing');
     if (audit.buttonCount !== 2 || audit.bookingText !== 'Booking sekarang' || audit.itineraryText !== 'Tambahkan ke itinerary') throw new Error('Existing Bedugul hero buttons must remain unchanged');
     if (!audit.bookingHref?.startsWith('https://wa.me/') || audit.itineraryHref !== '#bedugul-itinerary-title') throw new Error('Existing Bedugul hero button destinations changed');
     if (width > 700 && Math.abs(audit.contentRatio - .70) > .035) throw new Error('Desktop hero content must follow the 70% master shell: ' + JSON.stringify(audit));
