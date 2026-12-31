@@ -1,6 +1,6 @@
 # Master Template — One Day Tour
 
-**Status:** Template dasar diterapkan pada halaman Bedugul; menunggu validasi browser dan deployment terakhir.  
+**Status:** Template dasar diterapkan, browser smoke Bedugul lulus, dan GitHub Pages deployment berhasil. Validasi suite penuh masih memiliki kegagalan shared-shell terpisah pada `about-us.html`.  
 **Halaman acuan:** `bedugul-tour.html`  
 **Template shell:** [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md)
 
@@ -62,3 +62,11 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - Tidak ada CSS inline untuk layout halaman; preview banner memakai class CSS.
 - Tidak ada class CSS yang tak terpakai kecuali kelas yang dibuat dinamis oleh CMS/JS atau state/pseudo-class.
 - Browser test membuktikan ukuran/alignment hero sama dengan homepage, geometri navbar sama, sticky header tetap di top viewport setelah scroll, mobile menu berfungsi, dan CMS benar-benar mengubah heading/ringkasan/gambar hero.
+
+## 6. Status verifikasi penerapan awal
+
+- Browser smoke khusus halaman acuan lulus pada 320, 390, 768, dan 1280px.
+- Geometri navbar dan hero sama dengan homepage; sticky diuji setelah scroll nyata.
+- Fixture CMS berhasil mengubah H1, ringkasan, dan gambar hero.
+- Deployment Pages berhasil pada commit `1a9eda6d41fc567758e92c139c4d55b0b4c55e78`.
+- Kegagalan suite penuh yang tersisa berada pada regression shared-shell `about-us.html`, bukan tes halaman acuan ini.
