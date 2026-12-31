@@ -713,3 +713,8 @@ Direct-to-main delivery only; no PR was opened.
 
 
 - [x] Audit lanjutan menemukan kelas kredit foto Bedugul salah sasaran: HTML `.bedugul-hero-photo-credit`, CSS `.dolphin-hero-photo-credit`. Selector diperbaiki agar kredit foto benar-benar absolute dan tidak menyusutkan flex container hero; regression memeriksa posisi tersebut.
+
+
+- [x] Browser smoke hero Bedugul vs homepage berhasil pada 320/390/768/1280px: tinggi render masing-masing 459/366/460/436px; lebar container isi 296/366? /716/1180px; posisi kiri/kanan hero content sejajar dengan navbar dan footer. Kredit foto terverifikasi `position:absolute` dan tidak menyusutkan flex container.
+- [x] Perilaku navbar bersama dan scroll-search handoff homepage/Bedugul lulus dalam smoke test.
+- [ ] Validasi penuh masih berhenti pada regression existing `about-us.html`: field search saat terbuka tidak memenuhi assertion lebar sekitar 40% secondary navbar shell. Ini terpisah dari hero/navbar Bedugul.
