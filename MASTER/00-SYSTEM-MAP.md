@@ -389,3 +389,8 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Halaman acuan saat ini: `bedugul-tour.html`.
 - Kontrak reuse dan pemisahan tanggung jawab: `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md`.
 - Navbar/footer dan hero tetap memakai Master Shell; CSS/JS halaman hanya menangani konten dan data CMS One Day Tour.
+
+
+### Pembaruan 31 Desember 2026 — Bedugul One Day Tour
+
+Template One Day Tour kini menetapkan hero full-bleed viewport dengan isi mengikuti `.bt-wrap` master, CTA memakai ikon SVG inline, atribusi foto memiliki tautan Pexels, dan kartu rekomendasi destinasi/tur memiliki aturan layout mandiri yang responsif. Pemeriksaan browser khusus mengukur hero, ikon, atribusi, dan struktur kartu pada empat viewport. Status akhir deployment dicatat pada Roadmap dan Change Register setelah workflow selesai.
