@@ -675,3 +675,5 @@ Direct-to-main delivery only; no PR was opened.
 - Status validasi browser dan deployment: menunggu workflow commit terbaru; belum mengklaim pemeriksaan visual live.
 
 - Urutan CI disesuaikan agar smoke test Bedugul berjalan sebelum regression shared-shell yang saat ini gagal pada halaman `about-us.html`; kegagalan global tidak lagi membuat tes Bedugul ter-skip.
+
+- Koreksi lanjutan hasil browser 320px: shell sempat menyusut menjadi 244px karena ekspresi lebar CSS tidak menghasilkan lebar shell yang diharapkan. Perhitungan gutter diganti menjadi pengurangan eksplisit dua token gutter; pengujian ulang menunggu workflow terbaru.
