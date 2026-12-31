@@ -1625,3 +1625,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Backend menambahkan `checked_at` UTC ke respons endpoint publik. Endpoint yang sama sudah menghitung unit fisik aktif, booking/alokasi aktif, blokir unit, blokir model, dan lead time persiapan armada.
 - Perubahan CSS baru dibatasi `min-width:761px`; aturan mobile tidak ditambah/diubah dalam revisi desain desktop/tablet ini.
 - Railway API deployment terbaru sedang dibangun. Browser regression dan GitHub Pages deployment menunggu hasil workflow.
+## Verifikasi hasil — 1 Januari 2027
+
+- Browser regression untuk halaman rental lulus pada 320/360/390/768/1280 px. Ini mencakup kartu harga desktop/tablet, teks "Mulai dari", warna/jenis huruf harga, tanggal live fixture 7 desktop/4 tablet, tombol ringkas, serta kalender tersembunyi di mobile.
+- GitHub Pages deployment berhasil pada workflow run `53032062934`; SEO monitor juga sukses.
+- Railway production service `bali-trans-api` deployment `f1b362c9-1e9c-4cdb-85ea-613948a3bb87` sukses, commit `a2fe87083e450f15edaa4f0e3c27146c4656f39a`. Perubahan response `checked_at` backend sudah ikut ter-deploy.
+- Source validation menyelesaikan test rental, tetapi kemudian gagal pada assertion global `about-us.html`: lebar open-search secondary navbar. Tidak berkaitan dengan perubahan kartu rental; tidak disentuh agar scope tetap terjaga.
+- Pemeriksaan endpoint publik secara langsung dari browser web tool tidak tersedia, sehingga status backend deployment dapat dipastikan tetapi respons produksi per tanggal belum dikonfirmasi melalui request eksternal independen.
