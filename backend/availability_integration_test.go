@@ -25,7 +25,7 @@ func TestFleetAvailabilityAllocationAndCancellationRelease(t *testing.T){
  if err:=db.QueryRow(ctx,"INSERT INTO catalog_products(product_type,slug,name,status) VALUES('car_rental',$1,'CI Rental Availability','published') RETURNING id::text","ci-availability-"+suffix).Scan(&productID);err!=nil{t.Fatal(err)}
  if err:=db.QueryRow(ctx,"INSERT INTO fleet_vehicle_models(make,model,passenger_capacity,status) VALUES('Toyota','CI Availability Vehicle',6,'active') RETURNING id::text").Scan(&modelID);err!=nil{t.Fatal(err)}
  if _,err:=db.Exec(ctx,"UPDATE fleet_vehicle_models SET category_id=(SELECT id FROM fleet_vehicle_categories WHERE slug='reguler') WHERE id=$1",modelID);err!=nil{t.Fatal(err)}
- if _,err:=db.Exec(ctx,"UPDATE catalog_products SET fleet_vehicle_model_id=$1,commercial_group='rental_with_driver' WHERE id=$2",modelID,productID);err!=nil{t.Fatal(err)}
+ if _,err:=db.Exec(ctx,"UPDATE catalog_products SET fleet_vehicle_model_id=$1,commercial_group='rental_self_drive' WHERE id=$2",modelID,productID);err!=nil{t.Fatal(err)}
  if _,err:=db.Exec(ctx,"INSERT INTO catalog_product_vehicle_models(product_id,vehicle_model_id,minimum_units,is_default) VALUES($1,$2,1,true)",productID,modelID);err!=nil{t.Fatal(err)}
  if err:=db.QueryRow(ctx,"INSERT INTO fleet_units(vehicle_model_id,unit_code,ownership_type,operational_status) VALUES($1,$2,'owned','active') RETURNING id::text",modelID,"CI-AVAIL-"+suffix).Scan(&unitID);err!=nil{t.Fatal(err)}
  if err:=db.QueryRow(ctx,"INSERT INTO pricing_rates(product_id,label,amount,currency,rate_unit,status) VALUES($1,'Per vehicle',700000,'IDR','per_vehicle','active') RETURNING id::text",productID).Scan(&rateID);err!=nil{t.Fatal(err)}
