@@ -1,3 +1,12 @@
+## Production status — order documents — 31 Desember 2026
+- Release deployed to Railway: 36a05ecd-de4a-4ef7-9987-27f991f361d6 (commit 5fd7631615b755762e5840d257c85ed953628bac). Deployment SUCCESS.
+- PostgreSQL migrations 029 (order itinerary/vouchers), 030 (historical payment receipt backfill), and 031 (voucher redemption idempotency) applied on startup.
+- Backend CI passed Go tests with race detector and coverage, go vet, API build, and production container build.
+- Railway proofs: /readyz HTTP 200; Admin and Member sign-in screens verified; local QR asset HTTP 200; public voucher verification route correctly returns 404 for unknown code.
+- Backend integration coverage confirms invoice/itinerary/voucher generation on booking confirmation, idempotent repair, and cancellation state propagation. No live customer booking or payment was created during tests.
+- Remaining unrelated repository check: shared navbar layout test on about-us.html fails because the open-search area is not approximately 40% of the secondary navbar shell. It is outside this document-release change and should be handled separately.
+- Email/WhatsApp delivery remains manual handoff pending provider credentials. Browser verification covered portal entry screens; authenticated member document download was not exercised with a real customer session.
+
 ## 31 Desember 2026 — Siklus dokumen booking (implementasi kode; deploy menunggu)
 - Booking status `confirmed` memicu pembuatan/penerbitan commercial invoice otomatis dari booking dan seluruh booking_items dalam transaksi status yang sama. Existing draft akan diterbitkan idempotently.
 - `payment_receipts` tetap one-to-one terhadap payment sukses. Migration 030 melakukan backfill receipt untuk pembayaran historis yang belum memiliki dokumen, serta menyelaraskan sequence RCT.
