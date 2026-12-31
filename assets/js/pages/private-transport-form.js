@@ -89,7 +89,7 @@ async function loadAvailabilityPreview(force=false){
  availabilityPreview.promise=request.then(results=>{
   availabilityPreview.days=results.map((result,index)=>result.status==='fulfilled'?{date:dates[index].iso,label:dates[index].label,map:result.value.map,checkedAt:result.value.checkedAt}:{date:dates[index].iso,label:dates[index].label,map:null,checkedAt:null});
   availabilityPreview.lastRefresh=Date.now();
-  availabilityPreview.checkedAt=results.filter(result=>result.status==='fulfilled').map(result=>result.value.checkedAt).sort().at(-1)||null;
+  const checkTimes=results.filter(result=>result.status==='fulfilled').map(result=>result.value.checkedAt).sort();availabilityPreview.checkedAt=checkTimes.length?checkTimes[checkTimes.length-1]:null;
   const successes=results.filter(result=>result.status==='fulfilled').length;
   availabilityPreview.state=successes===0?'error':'ready';
   fleet.forEach(vehicle=>{const code=vehicle.id.toLowerCase();vehicle.dailyAvailability=availabilityPreview.days.map(day=>({date:day.date,label:day.label,available:day.map&&day.map.has(code)?day.map.get(code):null}));});
