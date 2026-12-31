@@ -1172,3 +1172,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Railway runtime log mengonfirmasi replica baru lulus healthcheck pada 31 Desember 2026 21:06:46 UTC.
 - [ ] Verifikasi HTTP 2xx endpoint `/api/v1/fleet/availability` setelah deploy; belum ada request endpoint yang tercatat pada replica baru saat pemeriksaan.
 - [ ] Uji browser multi-sesi dengan stopwatch untuk memastikan website lain melihat booking admin maksimal 30 detik. Polling 20 detik website / 15 detik dashboard bukan pengganti bukti uji ini.
+
+
+## 1 Januari 2027 — tanggal kalender armada ditampilkan pada kartu mobile
+
+- Perbaikan sesuai feedback: label tunggal "Belum memenuhi batas pemesanan" sebelumnya menggantikan seluruh tanggal ketika tidak ada tanggal yang available. Kini semua tujuh tanggal tetap ditampilkan satu per satu; status per tanggal mengikuti respons backend: tersedia, belum memenuhi lead time, menunggu konfirmasi mitra, tidak tersedia, atau belum dapat dipastikan.
+- Kalender kini dimuat pada mobile juga (sebelumnya request preview dihentikan di bawah 761px dan area kalender disembunyikan CSS). Pada layar kecil tanggal membungkus rapi ke baris berikutnya; harga dan tombol detail tetap pada baris aksi terpisah.
+- Status lead time dan suplai mitra memakai tampilan netral, bukan indikator tersedia. Status hijau hanya untuk tanggal yang backend nyatakan tersedia; unavailable tetap dicoret; unknown tetap netral.
+- Regression browser scripts/rental-layout-smoke.mjs diperbarui untuk memeriksa tujuh request kalender pada mobile/tablet/desktop serta status tanggal Avanza dan Alphard per kartu. Hasil workflow dan deployment menunggu.
