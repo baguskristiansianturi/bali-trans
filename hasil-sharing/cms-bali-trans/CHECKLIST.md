@@ -1155,3 +1155,11 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Perbaiki pembukaan ekspresi `EXISTS` yang memiliki satu tanda kurung berlebih pada `backend/fleet_model_calendar.go`.
 - [ ] Backend CI ulang pada commit `1381f48537aecc23f25764ad66f845ee7dddaa26` harus lulus sebelum deployment backend dinyatakan aman.
 - [ ] Verifikasi endpoint produksi setelah deployment; selama deployment lama masih aktif, status live tidak dianggap pulih.
+
+
+## 1 Januari 2027 — hasil Backend CI setelah koreksi query kalender
+
+- [x] Integration tests PostgreSQL lulus pada commit `bc616a2884004963ceac99305536a73b01dff203`, termasuk tes endpoint publik sebelum/sesudah booking admin dan tes dua booking bersamaan untuk satu unit.
+- [x] Go vet, API build, dan Docker production image build lulus pada Backend CI run `53038080931` SUCCESS.
+- [ ] Railway deployment `d4bfdf45-3007-4969-8073-7a50fe513e8e` masih BUILDING; verifikasi HTTP produksi menunggu deployment selesai.
+- [ ] Uji browser multi-sesi end-to-end dan pengukuran propagasi maksimal 30 detik masih wajib sebelum SLA dinyatakan terbukti.
