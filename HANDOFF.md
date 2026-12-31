@@ -190,3 +190,10 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - [x] Gambar tetap memakai `object-fit: contain`, jadi seluruh kendaraan tetap terlihat tanpa crop. Tidak ada perubahan pada sumber gambar, tinggi kartu, border, atau struktur markup.
 - [x] Tablet dan mobile tidak disentuh; breakpoint desktop saja yang berubah. Cache-buster stylesheet diperbarui dan regression rental memeriksa lebar minimum track foto desktop serta aturan frame responsif yang sudah ada.
 - [ ] Menunggu regression, CI, deployment GitHub Pages, dan verifikasi halaman publik pada commit perubahan ini.
+
+
+## 1 Januari 2027 — Kompaksi judul kartu armada desktop
+- [x] Judul/nama kendaraan pada desktop ditetapkan 15px (sebelumnya 17px) dengan line-height 17px agar area judul lebih ringkas.
+- [x] Baris judul kartu dikurangi dari 55px menjadi 50px dan tinggi minimum kartu/foto disesuaikan dari 178px menjadi 173px; pengurangan total 5px tanpa mengubah proporsi gambar atau kolom foto.
+- [x] Perubahan hanya pada breakpoint desktop min-width:1025px. Tablet dan mobile tidak diubah. Regression memeriksa ukuran font judul desktop.
+- [ ] Menunggu hasil CI, browser regression, deployment GitHub Pages, dan verifikasi halaman publik.
