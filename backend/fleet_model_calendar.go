@@ -32,7 +32,7 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
  startAt:=time.Date(start.Year(),start.Month(),start.Day(),0,0,0,0,time.FixedZone("WITA",8*60*60))
  endAt:=time.Date(end.Year(),end.Month(),end.Day()+1,0,0,0,0,time.FixedZone("WITA",8*60*60))
  rows,err:=a.db.Query(r.Context(),`SELECT DISTINCT ON (m.id) p.slug,p.name,COALESCE(p.content->>'vehicle_code',''),m.id::text,COALESCE(m.passenger_capacity,0),
- (EXISTS(
+ EXISTS(
   SELECT 1 FROM fleet_units u
   JOIN fleet_vehicle_categories cat ON cat.id=m.category_id
   WHERE u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned'
