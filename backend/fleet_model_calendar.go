@@ -41,7 +41,7 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
     AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.period && tstzrange($3,$4,'[)'))
    AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=$2 AND mb.ends_on>=$1)
    AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date + CASE cat.slug
-     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'luxury' THEN 4
+     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 2 WHEN 'luxury' THEN 5
      WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 6 WHEN 'super-bus' THEN 6 ELSE 366 END)
    AND COALESCE((
      SELECT ($1::date >= ((MAX(prev.ends_at) AT TIME ZONE 'Asia/Makassar')::date + 1))
@@ -59,7 +59,7 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
    ))
  ) AS available,
  COALESCE(public_cat.slug,'') AS category_slug,
- CASE public_cat.slug WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'luxury' THEN 4 WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 6 WHEN 'super-bus' THEN 6 ELSE 366 END AS lead_time_days,
+ CASE public_cat.slug WHEN 'reguler' THEN 2 WHEN 'premium' THEN 2 WHEN 'luxury' THEN 5 WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 7 WHEN 'super-bus' THEN 7 ELSE 366 END AS lead_time_days,
  EXISTS(SELECT 1 FROM fleet_units partner_unit WHERE partner_unit.vehicle_model_id=m.id AND partner_unit.operational_status='active' AND partner_unit.ownership_type IN ('partner','on_demand')) AS partner_supply_present
  FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
  LEFT JOIN fleet_vehicle_categories public_cat ON public_cat.id=m.category_id
