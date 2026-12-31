@@ -1259,3 +1259,15 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-side-terms>a{display:inline-flex;align-items:center;gap:7px;color:#087fbd;font-size:10px;font-weight:800;text-decoration:none}
 }
 @media(max-width:1024px){.bt-rental-desktop-only{display:none!important}}
+
+
+/* Desktop only: remove the extra frame around already-bordered sidebar cards. */
+@media(min-width:1025px){
+ .bt-rental-benefits-sidebar{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+ }
+}
