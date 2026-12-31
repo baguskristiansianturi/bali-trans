@@ -302,3 +302,12 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Harga mengikuti nilai armada pada `assets/js/pages/private-transport-form.js`: Rp1.100.000/hari sebagai harga normal dan Rp900.000/hari sebagai harga diskon.
 - Harga ditampilkan dengan harga normal tercoret dan harga diskon sebagai fokus utama, baik di carousel homepage maupun halaman Semua Promo.
 - Kartu mengarah ke halaman kanonis `sewa-mobil-bali.html` dan memakai foto Toyota Hiace Commuter.
+
+## 9. Hero halaman Private Tour Bali — 31 Desember 2026
+
+- Halaman: private-tour-bali.html.
+- Hero menggunakan aturan struktur homepage: latar full-width dengan image element dan overlay, isi di dalam container master btpt-wrap, alignment kiri, proporsi isi 70% desktop dan 100% mobile.
+- Ukuran desktop mengikuti hero homepage: minimum height 315px, heading Manrope 48px/700, deskripsi 16px; mobile menggunakan hero 350px minimum, isi 100%, heading responsif 34–44px, dan overlay dari bawah.
+- Tidak menggunakan search bar homepage karena halaman ini adalah landing page layanan; CTA mengarah ke #private-tour-options, diikuti tiga penanda layanan.
+- Copy hero dan pembuka memperkenalkan tepat tiga layanan: sewa mobil dengan supir, Full Day Tour, dan paket wisata beberapa hari.
+- Navbar dan footer tetap menggunakan shared global shell. Perubahan tidak membuat varian header/footer baru.
