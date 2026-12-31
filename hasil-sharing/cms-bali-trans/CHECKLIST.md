@@ -2,7 +2,7 @@
 - [x] Desktop mulai 1025px: kolom tengah memakai ruang atas 20px dan ruang bawah 20px; garis pemisah, label Available on, serta strip tanggal memiliki jarak yang konsisten.
 - [x] Kolom harga tetap sejajar vertikal dengan kapasitas seat/bagasi; tombol Lihat Detail sejajar dengan strip tanggal.
 - [x] Perubahan dibatasi pada blok CSS desktop; aturan tablet/mobile, susunan mobile, lebar kolom foto, dan object-fit gambar tidak disentuh.
-- [x] Browser regression `rental-layout-smoke` pada desktop/tablet/mobile menemukan dan memverifikasi batas tinggi tombol detail maksimum 27px; tombol desktop disetel 76×26px agar ringkas dan tetap sejajar dengan tanggal.
+- [~] Pengujian pertama `rental-layout-smoke` pada desktop/tablet/mobile menemukan assertion tombol detail maksimum 27px belum terpenuhi; tombol desktop sudah dikoreksi menjadi 76×26px dan menunggu hasil pengulangan.
 - [ ] Menunggu pengulangan browser regression setelah koreksi tombol, GitHub Pages deployment, dan pemeriksaan URL production.
 
 # Checklist
