@@ -68,3 +68,9 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Memisahkan CTA pemesanan dari wrapper dua kolom sehingga batas sticky panel kanan mengikuti akhir daftar mobil, bukan akhir CTA pemesanan.
 - Menjaga susunan mobile/tablet; blok tambahan sidebar disembunyikan pada lebar hingga 1024px.
 - Menambahkan assertion regression untuk section yang dihapus, isi panel kanan, dan stop boundary sticky di ujung fleet list. Menunggu CI dan Pages deployment.
+
+
+## 31 Desember 2026 — Panel kanan desktop tanpa bingkai luar
+- Menghilangkan border, shadow, background, dan padding pembungkus `.bt-rental-benefits-sidebar` hanya pada desktop (min-width 1025px). Kartu fasilitas, zona penjemputan, dan ketentuan tetap mempertahankan border masing-masing.
+- Tablet/mobile tidak diubah; bingkai panel existing tetap dipertahankan.
+- Regression menambahkan pemeriksaan frame desktop tanpa border/shadow/padding dan memastikan bingkai tablet/mobile tetap ada. Deployment menunggu hasil workflow.
