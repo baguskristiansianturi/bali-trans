@@ -67,3 +67,13 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Railway production deployment `e994e044-b2a1-48e9-9342-d7990cd045ac` succeeded. `/readyz` returned HTTP 200 with `{"status":"ready"}`. Browser verifiers passed for `/admin/` CMS sign-in and `/member/` Member Area sign-in.
 - The authenticated receipt download controls are implemented in both portals; the live browser checks verified portal entry screens, while end-to-end document lifecycle is covered by backend integration tests. No live customer payment was created for verification.
 - Separate receipts are generated for newly recorded manual payments. Historical payments are not backfilled. Automatic invoice creation at booking confirmation, itinerary documents, e-vouchers, and complete automated customer delivery remain open work.
+
+## 31 Desember 2026 — Halaman Sewa Mobil memakai master shell dan sticky desktop layout
+- [x] Hapus markup navbar halaman lama; header kini sepenuhnya dibuat oleh `assets/js/global-shell.js`.
+- [x] Hero rental memakai struktur dan selector homepage master: `.bt-hero`, `.bt-hero-bg`, `.bt-wrap.bt-hero-copy`, dan `.bt-hero-content`. Form tanggal/penumpang tetap menjadi konten khusus halaman, bukan pengganti geometri hero master.
+- [x] Footer tetap berasal dari shared shell; tidak ada markup footer lokal.
+- [x] Desktop: daftar armada dan informasi area/jam/FAQ/ketentuan/pemesanan berada di kolom kiri; panel **Fasilitas dan Harga Termasuk** berada di kolom kanan (sekitar 40%) dan sticky pada top 115px, tepat di bawah navbar master.
+- [x] Batas sticky mengikuti akhir wrapper konten yang mencakup section **PEMESANAN SEWA MOBIL**; setelah wrapper tersebut panel tidak lagi menempel.
+- [x] Tablet/mobile: layout kembali menjadi satu kolom dan panel fasilitas tidak sticky.
+- [x] Tambah `scripts/rental-layout-smoke.mjs` dan masukkan ke workflow source validation untuk menguji shell, alignment hero, rasio kolom, sticky behavior, batas akhir sticky, dan responsive reflow.
+- [ ] CI source validation, GitHub Pages deployment, dan verifier browser production untuk URL `/sewa-mobil-bali.html` harus lulus sebelum perubahan dinyatakan selesai.
