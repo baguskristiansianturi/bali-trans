@@ -1104,22 +1104,17 @@
 @media(max-width:760px){
   html,body.bt-rental-page-shell{width:100%;max-width:100%;overflow-x:clip}
   body.bt-rental-page-shell{margin:0}
-  body.bt-rental-page-shell .bt-home-site-header,
-  body.bt-rental-page-shell .bt-home-site-header .bt-shell,
+  body.bt-rental-page-shell .bt-home-site-header{width:100%;max-width:100%;min-width:0}
   body.bt-rental-page-shell .bt-home-site-header .bt-header-row{width:100%;max-width:100%;min-width:0}
   .bt-rental-page{width:100%;max-width:100%;min-width:0;overflow-x:clip}
   .bt-rental-page *{min-width:0}
   .bt-rental-page img{max-width:100%}
   .bt-rental-page .bt-rental-wrap{width:calc(100% - 24px);max-width:100%;min-width:0}
-  .bt-rental-page .bt-home-hero{width:100%;max-width:100%;min-width:0}
-  .bt-rental-page .bt-home-hero-copy{width:100%;max-width:100%;min-width:0}
-  .bt-rental-page .bt-home-hero h1,
-  .bt-rental-page .bt-home-hero-copy>p{max-width:100%;overflow-wrap:anywhere}
-  .bt-rental-page .bt-home-booking{width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-rental-page .bt-hero .bt-home-booking{width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
   .bt-rental-page .bt-home-booking label,
   .bt-rental-page .bt-home-booking input,
   .bt-rental-page .bt-home-booking select{width:100%;max-width:100%;min-width:0}
-  .bt-rental-page .bt-home-booking button{max-width:100%;min-width:0;white-space:normal;line-height:1.2}
+  .bt-rental-page .bt-hero .bt-home-booking button{max-width:100%;min-width:0;white-space:normal;line-height:1.2}
   .bt-rental-page .bt-rental-heading{min-width:0;flex-wrap:wrap}
   .bt-rental-page .bt-rental-heading>div{min-width:0;max-width:100%}
   .bt-rental-page .bt-fleet-count{max-width:100%;white-space:normal}
