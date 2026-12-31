@@ -245,6 +245,16 @@ try{
   if(await page.locator('#bookingCreateForm [name=source_channel]').inputValue()!=='whatsapp')throw new Error('Offline booking shortcut must default to WhatsApp but remain editable');
   const shortcutState=await page.evaluate(()=>({product:document.querySelector('#bookingProduct')?.value,options:[...(document.querySelector('#bookingProduct')?.options||[])].map(x=>({value:x.value,text:x.textContent})),source:document.querySelector('#bookingCreateForm [name=source_channel]')?.value,panelHidden:document.querySelector('#bookingCreatePanel')?.classList.contains('hidden'),toast:document.querySelector('#toast')?.textContent}));if(shortcutState.product!=='product-rental-ci')throw new Error('Offline booking shortcut must preselect a published car-rental product: '+JSON.stringify(shortcutState)+' requests='+JSON.stringify(requests.filter(x=>x.path.includes('/catalog/products'))));
   if(await page.locator('#bookingRate').inputValue()!=='rate-rental-ci')throw new Error('Offline booking shortcut must load the selected rental rate');
+  if(process.argv.includes('--fleet-schedule-only')){
+   const result=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,quickBookingVisible:!!document.querySelector('#bookingCreatePanel')&&!document.querySelector('#bookingCreatePanel').classList.contains('hidden'),product:document.querySelector('#bookingProduct')?.value,rate:document.querySelector('#bookingRate')?.value,channel:document.querySelector('#bookingCreateForm [name=source_channel]')?.value,fleetEvents:document.querySelector('#fleetCalendarEvents')?.textContent||''}));
+   if(result.width>result.viewport+2)throw new Error('Fleet schedule workspace overflows at '+width+'px: '+JSON.stringify(result));
+   if(!result.quickBookingVisible||result.product!=='product-rental-ci'||result.rate!=='rate-rental-ci'||result.channel!=='whatsapp')throw new Error('Quick offline booking form is incomplete at '+width+'px: '+JSON.stringify(result));
+   if(!result.fleetEvents.includes('Perawatan kendaraan')||!result.fleetEvents.includes('Toyota Avanza')||!result.fleetEvents.includes('DK 1234 CI'))throw new Error('Shared fleet schedule does not identify the blocked unit at '+width+'px: '+JSON.stringify(result));
+   if(errors.length)throw new Error('Fleet schedule browser errors at '+width+'px: '+errors.join(' | '));
+   console.log('PASS fleet schedule full-day block and WhatsApp booking shortcut at '+width+'px');
+   await page.close();
+   continue;
+  }
   await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
