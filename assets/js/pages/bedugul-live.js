@@ -109,7 +109,7 @@
     const book=hero?.querySelector('.one-day-tour-booking-cta'),itineraryLink=hero?.querySelector('.one-day-tour-itinerary-cta');
     const updateCtaLabel=(link,label)=>{if(!link||!label)return;const textNode=[...link.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());if(textNode)textNode.textContent=' '+label;else link.append(document.createTextNode(label))};
     updateCtaLabel(book,content.hero_booking_label);
-    if(content.hero_booking_url&&book)book.href=content.hero_booking_url;
+    if(book)book.href=isBedugul?'./bedugul-booking.html':(content.hero_booking_url||book.href);
     updateCtaLabel(itineraryLink,content.hero_itinerary_label);
 
     const intro=document.querySelector('.tour-description-section');
