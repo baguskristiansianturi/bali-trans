@@ -1,7 +1,7 @@
 ## 1 Januari 2027 — penyelarasan vertikal kartu armada desktop
 - [x] Desktop mulai 1025px: kolom tengah memakai ruang atas 20px dan ruang bawah 20px; garis pemisah, label Available on, serta strip tanggal memiliki jarak yang konsisten.
 - [x] Kolom harga tetap sejajar vertikal dengan kapasitas seat/bagasi; tombol Lihat Detail sejajar dengan strip tanggal.
-- [x] Perubahan dibatasi pada blok CSS desktop; aturan tablet/mobile, susunan mobile, lebar kolom foto, dan object-fit gambar tidak disentuh.
+- [x] Perubahan dibatasi pada blok CSS desktop; aturan tablet/mobile, susunan mobile, lebar kolom foto, tinggi frame foto 178px, dan object-fit gambar dipertahankan.
 - [~] Pengujian pertama `rental-layout-smoke` pada desktop/tablet/mobile menemukan assertion tombol detail maksimum 27px belum terpenuhi; tombol desktop sudah dikoreksi menjadi 76×26px dan menunggu hasil pengulangan.
 - [ ] Menunggu pengulangan browser regression setelah koreksi tombol, GitHub Pages deployment, dan pemeriksaan URL production.
 
