@@ -127,3 +127,9 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Implementation detail: the divider remains the existing `.bt-fleet-list-end` element rendered with the vehicle list; on desktop its width spans the 40px gutter and 340px sidebar. No extra pseudo-element or JavaScript geometry handler is introduced.
 
 - Perubahan hanya CSS/HTML cache dan regression test; tidak menambah JavaScript runtime, request jaringan, font, gambar, atau metadata SEO.
+
+
+## 31 Desember 2026 — Ruang garis Area Penjemputan
+- Pada panel kanan desktop halaman sewa mobil, garis pemisah di atas **Area Penjemputan** kini memiliki jarak 30px di atas (margin section) dan 30px di bawah (padding sebelum judul).
+- Perubahan dibatasi pada aturan desktop `.bt-rental-side-zones`; struktur panel, sticky boundary armada, CTA, dan layout tablet/mobile tidak diubah.
+- Regression rental memeriksa computed margin-top dan padding-top masing-masing 30px pada desktop.
