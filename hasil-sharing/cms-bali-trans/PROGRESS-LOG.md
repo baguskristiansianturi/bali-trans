@@ -1582,3 +1582,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Desktop mempertahankan offset foto 10px yang sudah ada; tablet tidak diubah.
 - Smoke test diperbarui untuk memeriksa batas frame, overlap gambar, lapisan konten, alignment harga/tombol, dan containment kartu.
 - Rental browser smoke pada 320/360/390/768/1280px PASS, termasuk pengukuran overlap foto dan alignment harga/tombol. GitHub Pages deployment run `53025246477` SUCCESS pada commit `1d397ccc5305ca721331a4a3dbcef31a44fa087e`. Source validation run `53025246435` tetap gagal pada assertion lama yang tidak terkait di `about-us.html` (lebar search secondary navbar). Pemeriksaan visual langsung pada Android/Vivo belum dilakukan.
+
+ 
+## 1 Januari 2027 — revisi lanjutan foto dan harga kartu armada
+
+- Feedback terbaru: gambar sebelumnya terlalu ke kanan, muncul batas/inset kedua di sisi kiri, tombol/harga belum presisi, dan overlap tidak boleh berlaku di semua ukuran mobile/tablet.
+- Perubahan: overlap dibatasi pada 320–340px; gambar dimulai flush dari frame kartu (tanpa inset kiri); pada 341–1024px gambar memakai contain agar kendaraan terlihat utuh; harga dan tombol tetap satu baris dan center-aligned.
+- Regression test diperbarui untuk memeriksa mode khusus 320px, mode gambar utuh pada mobile/tablet, dan alignment aksi harga.
+- Status deployment/test terbaru menunggu workflow commit ini.
