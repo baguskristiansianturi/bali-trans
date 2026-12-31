@@ -437,3 +437,5 @@ Untuk setiap pembaruan Master, catat:
 - Validasi browser dan deployment menunggu hasil workflow commit terbaru; pemeriksaan visual live belum diklaim.
 
 - Langkah browser smoke Bedugul dipindahkan sebelum regression shared-shell di workflow validasi, agar hasil tes halaman yang sedang dikerjakan tetap dapat diperoleh meskipun pemeriksaan navbar global pada `about-us.html` gagal.
+
+- Temuan browser pada 320px: wrapper shell terhitung 244px dan menempel di kiri, bukan lebar master 296px dengan gutter 12px. Ekspresi lebar diperjelas menjadi `calc(100% - var(--bt-shell-gutter) - var(--bt-shell-gutter))`; hasil regression ulang menunggu workflow terbaru.
