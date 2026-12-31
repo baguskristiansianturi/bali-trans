@@ -44,6 +44,8 @@ func TestFleetAvailabilityAllocationAndCancellationRelease(t *testing.T){
  // The public website's exact availability endpoint must reflect an admin-created
  // booking immediately after the booking transaction commits, without waiting for polling.
  checkPublicAvailability(false)
+ if err:=db.QueryRow(ctx,"SELECT id::text FROM booking_items WHERE booking_id=$1",bookingID).Scan(&itemID);err!=nil{t.Fatal(err)}
+ if err:=db.QueryRow(ctx,"SELECT customer_id::text FROM bookings WHERE id=$1",bookingID).Scan(&customerID);err!=nil{t.Fatal(err)}
  // An allocation ending exactly at midnight is exclusive: the following date
  // is free in the public calendar and must also be reservable by the website.
  checkDateAvailability(end,true)
@@ -51,8 +53,7 @@ func TestFleetAvailabilityAllocationAndCancellationRelease(t *testing.T){
  nextDayTx,txErr:=db.Begin(ctx);if txErr!=nil{t.Fatal(txErr)}
  if err:=reserveCarRentalFleet(ctx,nextDayTx,productID,itemID,nextDayStart,nextDayEnd,3,true);err!=nil{nextDayTx.Rollback(ctx);t.Fatalf("website booking on the date immediately after an exclusive midnight end should be allowed: %v",err)}
  if err:=nextDayTx.Rollback(ctx);err!=nil{t.Fatal(err)}
- if err:=db.QueryRow(ctx,"SELECT id::text FROM booking_items WHERE booking_id=$1",bookingID).Scan(&itemID);err!=nil{t.Fatal(err)}
- if err:=db.QueryRow(ctx,"SELECT customer_id::text FROM bookings WHERE id=$1",bookingID).Scan(&customerID);err!=nil{t.Fatal(err)}
+
  transition:=func(status,reason string){req:=httptest.NewRequest(http.MethodPost,"/api/v1/admin/bookings/"+bookingID+"/status",strings.NewReader(fmt.Sprintf(`{"status":%q,"reason":%q}`,status,reason))).WithContext(context.WithValue(ctx,sessionUserKey,actorID));req.SetPathValue("id",bookingID);rr:=httptest.NewRecorder();a.changeBookingStatus(rr,req);if rr.Code!=http.StatusOK{t.Fatalf("transition to %s=%d %s",status,rr.Code,rr.Body.String())}}
  checkAvailability:=func(want string){q:=url.Values{"product_id":[]string{productID},"starts_at":[]string{start.Format(time.RFC3339)},"ends_at":[]string{end.Format(time.RFC3339)},"passenger_count":[]string{"3"}};req:=httptest.NewRequest(http.MethodGet,"/api/v1/admin/availability?"+q.Encode(),nil).WithContext(ctx);rr:=httptest.NewRecorder();a.adminAvailability(rr,req);if rr.Code!=http.StatusOK{t.Fatalf("availability=%d %s",rr.Code,rr.Body.String())};var out struct{Status string `json:"status"`};if err:=json.Unmarshal(rr.Body.Bytes(),&out);err!=nil{t.Fatal(err)};if out.Status!=want{t.Fatalf("availability want %s got %s body=%s",want,out.Status,rr.Body.String())}}
 
