@@ -802,3 +802,13 @@ Direct-to-main delivery only; no PR was opened.
 - [ ] Tahap berikutnya: sambungkan submit pemesanan ke backend, validasi server-side, nomor booking, dan status reservasi sebelum mengaktifkan konfirmasi final.
 - [x] Deployment GitHub Pages berhasil pada commit `80d69de889d5f80d0185345e65291edd502a9571`.
 - [ ] Validasi keseluruhan masih terhenti pada regression lama shared-shell `about-us.html` (lebar search navbar); Bedugul hero dan booking browser smoke berhasil.
+
+
+## Verifikasi produksi — 31 Desember 2026
+
+- [x] Go backend CI commit `c62a42b6e12cd8d76f286287f1d23078cceeb85f`: unit/integration tests, `go vet`, API build, dan production container build berhasil.
+- [x] Railway production deployment `a773bc40-f682-4f77-9db9-2dad85621a42` untuk service `bali-trans-api` berstatus SUCCESS; environment online, 1 replica berjalan, tanpa warning/critical issue.
+- [x] GitHub Pages deployment run `52949646377` berhasil untuk portal routing dan perubahan halaman publik.
+- [x] Browser smoke Bedugul hero dan pemeriksaan redirect URL booking lama ke Member Portal lulus.
+- [ ] Validasi seluruh source suite masih memiliki kegagalan lama pada audit lebar search navbar sekunder `about-us.html`; tidak berasal dari perubahan booking/member.
+- [ ] Belum dilakukan transaksi uji memakai akun pelanggan nyata. OTP WhatsApp, DP minimum + pembulatan, expiry pembayaran 15 menit, booking follow-up, dan reminder otomatis tetap menjadi tahap implementasi berikutnya; jangan menganggap fitur tersebut sudah aktif.
