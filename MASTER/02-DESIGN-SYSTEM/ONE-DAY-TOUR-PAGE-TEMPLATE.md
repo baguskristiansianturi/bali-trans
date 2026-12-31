@@ -70,3 +70,12 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - Fixture CMS berhasil mengubah H1, ringkasan, dan gambar hero.
 - Deployment Pages berhasil pada commit `1a9eda6d41fc567758e92c139c4d55b0b4c55e78`.
 - Kegagalan suite penuh yang tersisa berada pada regression shared-shell `about-us.html`, bukan tes halaman acuan ini.
+
+
+## Komponen visual tambahan — CTA, atribusi, dan kartu rekomendasi
+
+- CTA hero memakai ikon SVG inline (bukan icon font eksternal) dan harus memiliki satu ikon yang terlihat pada masing-masing tombol.
+- Atribusi foto hero diletakkan absolut di dalam hero agar tidak mengubah aliran/flex isi hero. Jika sumber menyediakan tautan, nama penyedia ditautkan.
+- `.tour-recommendation-row` dan `.tour-recommendation-card` harus memiliki styling eksplisit dalam stylesheet template; jangan bergantung pada stylesheet legacy yang tidak dimuat halaman Bedugul.
+- Desktop/tablet memakai grid tiga kolom; mobile memakai kartu horizontal dengan gambar dan konten berdampingan. Gambar harus memiliki tinggi/minimum tinggi terdefinisi dan body kartu memakai flex-column.
+- Hero background wajib selebar viewport; container copy tetap mengikuti `.bt-wrap` master.
