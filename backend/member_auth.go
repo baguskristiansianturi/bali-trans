@@ -42,7 +42,7 @@ func (a *app) memberRegister(w http.ResponseWriter,r *http.Request) {
 	var customerID string
 	err=tx.QueryRow(r.Context(),`SELECT id::text FROM customers WHERE status='active' AND (($1<>'' AND phone_normalized=$1) OR ($2<>'' AND lower(email)=lower($2))) ORDER BY CASE WHEN $1<>'' AND phone_normalized=$1 THEN 0 ELSE 1 END,created_at LIMIT 1`,phoneKey,in.Email).Scan(&customerID)
 	if errors.Is(err,pgx.ErrNoRows){err=tx.QueryRow(r.Context(),"INSERT INTO customers(full_name,email,phone,phone_normalized,country_code,preferred_language) VALUES($1,NULLIF($2,''),NULLIF($3,''),NULLIF($4,''),NULLIF($5,''),$6) RETURNING id::text",in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage).Scan(&customerID)} else if err==nil {
-		_,err=tx.Exec(r.Context(),"UPDATE customers SET full_name=$2,email=COALESCE(NULLIF($3,''),email),phone=NULLIF($4,''),phone_normalized=NULLIF($5,''),country_code=COALESCE(NULLIF($6,''),country_code),preferred_language=$7,updated_at=NOW() WHERE id=$1",customerID,in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage)
+		_,err=tx.Exec(r.Context(),"UPDATE customers SET full_name=$2,email=COALESCE(NULLIF($3,''),email),phone=COALESCE(NULLIF($4,''),phone),phone_normalized=COALESCE(NULLIF($5,''),phone_normalized),country_code=COALESCE(NULLIF($6,''),country_code),preferred_language=$7,updated_at=NOW() WHERE id=$1",customerID,in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage)
 	}
 	if err!=nil{writeError(w,500,"gagal membuat profil pelanggan");return}
 	var accountID string
