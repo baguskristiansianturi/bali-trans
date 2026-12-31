@@ -737,7 +737,11 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Memperbaiki selector CMS untuk heading, ringkasan, dan gambar hero master.
 - [x] Menambah browser regression untuk CMS fixture, CSS legacy, master hero, navbar, sticky, dan empat viewport.
 - [x] Membuat `MASTER/02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md` sebagai kontrak halaman acuan berikutnya.
-- [ ] Menunggu browser regression dan deployment commit terakhir; jangan menyatakan selesai sebelum kedua status diverifikasi.
+- [x] Browser regression Bedugul lulus: hero/navbar master pada 320/390/768/1280px, sticky setelah scroll, dan CMS fixture mengubah H1/ringkasan/gambar hero.
+- [x] Deployment GitHub Pages berhasil pada commit `1a9eda6d41fc567758e92c139c4d55b0b4c55e78`.
+- [ ] Validasi keseluruhan masih berhenti pada assertion shared-shell lama `about-us.html` (lebar search navbar ~40%); Bedugul hero smoke sudah lulus sebelum tes shared-shell tersebut.
 
 - [x] Mengoreksi margin default `body` yang terungkap setelah stylesheet gabungan dilepas; hero kembali full-bleed tanpa mengubah konteks sticky navbar.
 - [ ] Menjalankan ulang regression browser setelah koreksi margin dan memverifikasi deployment commit terbaru.
+
+- [x] Menyeragamkan ID section menjadi generik (`tour-title`, `tour-itinerary-title`, `tour-pricing`, dan seterusnya) agar struktur dapat diduplikasi untuk One Day Tour lain.
