@@ -61,7 +61,7 @@ async function loadBookingOperationalDocuments(b){
  const d=await api('/admin/bookings/'+encodeURIComponent(b.id)+'/documents');
  const host=$('bookingDetail');let section=host.querySelector('#bookingOperationalDocuments');
  if(!section){section=document.createElement('section');section.id='bookingOperationalDocuments';section.className='section-card';host.append(section)}
- let html='<div class="section-head"><div><p class="eyebrow">DOKUMEN PERJALANAN</p><h3>Itinerary & e-voucher</h3><p class="muted">Jadwal disalin otomatis dari item booking. Lengkapi hanya detail operasional yang diperlukan.</p></div></div>';if(!d.itinerary||!(d.vouchers||[]).length)html+='<button class="mini-button" type="button" data-booking-docs-issue="'+esc(b.id)+'">Lengkapi dokumen booking dari data tersimpan</button>';
+ let html='<div class="section-head"><div><p class="eyebrow">DOKUMEN PERJALANAN</p><h3>Itinerary & e-voucher</h3><p class="muted">Jadwal disalin otomatis dari item booking. Lengkapi hanya detail operasional yang diperlukan.</p></div></div>';if((b.status==='confirmed'||b.status==='completed')&&(!d.itinerary||!(d.vouchers||[]).length))html+='<button class="mini-button" type="button" data-booking-docs-issue="'+esc(b.id)+'">Lengkapi dokumen booking dari data tersimpan</button>';
  if(d.itinerary){
   html+='<article class="saved-item"><b>'+esc(d.itinerary.itinerary_number)+' · '+esc(d.itinerary.status)+'</b><button class="mini-button" type="button" data-itinerary-pdf="'+esc(d.itinerary.id)+'">Unduh itinerary PDF</button>';
   (d.itinerary.items||[]).forEach(item=>{
