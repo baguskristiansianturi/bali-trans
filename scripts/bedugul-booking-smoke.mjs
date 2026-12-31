@@ -28,7 +28,9 @@ try{
   await page.locator('#whatsapp').fill('+6281234567890');
   await page.locator('#tourDate').fill('2027-01-10');
   await page.locator('#quantity').selectOption('2');
-  assert.match(await page.locator('#estimatedTotal').innerText(),/1\.400\.000/,'Regular total multiplies the per-vehicle rate');
+  const regularUnit=await page.locator('#unitPrice').innerText();
+  const regularTotal=await page.locator('#estimatedTotal').innerText();
+  assert.equal(Number(regularTotal.replace(/[^0-9]/g,'')),Number(regularUnit.replace(/[^0-9]/g,''))*2,'Regular total multiplies the live per-vehicle rate');
   await page.locator('.package-option').filter({hasText:'Inclusive'}).click();
   await page.locator('#quantity').selectOption('3');
   const total=await page.locator('#estimatedTotal').innerText();
