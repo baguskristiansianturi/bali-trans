@@ -1146,3 +1146,12 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [ ] Tunggu dan periksa hasil Backend CI untuk commit `4d8ef5450b0bd17f07d822773490d3098bec09cc`.
 - [ ] Jalankan uji browser multi-sesi: admin membuat booking dari kanal eksternal, sesi website lain mendeteksi status berubah maksimal 30 detik; ukur p50/p95/p99 dan kasus request gagal.
 - [ ] Jangan menyatakan SLA propagasi 30 detik lulus sebelum uji multi-sesi di atas berhasil. Interval polling 20 detik adalah desain target, bukan bukti end-to-end.
+
+
+## 1 Januari 2027 — temuan SQL kalender publik dan perbaikan
+
+- [x] Tes integrasi baru memanggil endpoint publik kalender sebelum dan sesudah booking admin.
+- [x] Tes pertama mengungkap query SQL kalender publik gagal dengan syntax error tepat sebelum alias `available`.
+- [x] Perbaiki pembukaan ekspresi `EXISTS` yang memiliki satu tanda kurung berlebih pada `backend/fleet_model_calendar.go`.
+- [ ] Backend CI ulang pada commit `1381f48537aecc23f25764ad66f845ee7dddaa26` harus lulus sebelum deployment backend dinyatakan aman.
+- [ ] Verifikasi endpoint produksi setelah deployment; selama deployment lama masih aktif, status live tidak dianggap pulih.
