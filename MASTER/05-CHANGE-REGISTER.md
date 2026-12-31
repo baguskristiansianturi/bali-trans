@@ -114,6 +114,6 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 
 
 ## 31 Desember 2026 — Jarak kartu armada terakhir ke garis batas
-- Jarak antara kartu kendaraan terakhir (termasuk kartu Bus 40 Seat) dan garis `.bt-fleet-list-end` pada desktop ditetapkan tepat 50px melalui aturan desktop, bukan lagi margin default 28px.
+- Jarak visual terukur antara kartu kendaraan terakhir (termasuk kartu Bus 40 Seat) dan garis `.bt-fleet-list-end` pada desktop ditetapkan tepat 50px. Karena ada 11px ruang bawaan di struktur daftar, nilai margin CSS desktop disetel 39px agar hasil geometrisnya tepat 50px.
 - Jarak 50px dari garis ke akhir kolom kiri tetap dipertahankan; posisi sticky kanan dan batas sticky 50px di atas garis tidak berubah. Tablet/mobile tetap menggunakan aturan responsif sebelumnya.
 - Regression rental kini mengukur jarak aktual kartu kendaraan terakhir ke garis dan mensyaratkan 50px.
