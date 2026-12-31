@@ -44,17 +44,23 @@ try {
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
-    await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
-    await page.waitForFunction(() => {
-      const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
-      return card?.querySelector('.bt-availability-date.is-partner-pending');
-    }, null, { timeout: 15000 });
-    const alphardDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-date').first();
-    assert.match(await alphardDate.getAttribute('title'), /Menunggu konfirmasi mitra/, viewport.label + ': partner-pending status is attached to its actual date');
-    const avanzaDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-date').first();
-    assert.match(await avanzaDate.getAttribute('title'), /Belum memenuhi batas pemesanan/, viewport.label + ': lead-time status overrides a contradictory physical-availability flag');
-    assert.ok(await avanzaDate.evaluate(el=>el.classList.contains('is-booking-window')), viewport.label + ': lead-time date is visually excluded, never green/available');
-    assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks run on every screen size');
+    if(viewport.width>=761){
+      await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
+      await page.waitForFunction(() => {
+        const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
+        return card?.querySelector('.bt-availability-date.is-partner-pending');
+      }, null, { timeout: 15000 });
+      const alphardDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-date').first();
+      assert.match(await alphardDate.getAttribute('title'), /Menunggu konfirmasi mitra/, viewport.label + ': partner-pending status is attached to its actual date');
+      const avanzaDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-date').first();
+      assert.match(await avanzaDate.getAttribute('title'), /Belum memenuhi batas pemesanan/, viewport.label + ': lead-time status overrides a contradictory physical-availability flag');
+      assert.ok(await avanzaDate.evaluate(el=>el.classList.contains('is-booking-window')), viewport.label + ': lead-time date is visually excluded, never green/available');
+      assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks run on desktop/tablet only');
+    }else{
+      await page.waitForTimeout(250);
+      assert.equal(await page.locator('.bt-vehicle-availability').count(),0,viewport.label+': mobile cards do not render the seven-day availability strip');
+      assert.equal(availabilityRequestCount,0,viewport.label+': mobile does not make seven preview requests');
+    }
     const shell = await page.evaluate(() => {
       const hero = document.querySelector('.bt-hero');
       const copy = hero.querySelector('.bt-wrap.bt-hero-copy');
@@ -144,7 +150,7 @@ try {
         copyRight: copyRect.right,
         bottomRow: (() => { const row=card.querySelector('.bt-vehicle-bottom'), price=window.innerWidth<=760?card.querySelector('.bt-vehicle-price-mobile'):card.querySelector('.bt-vehicle-availability'), action=card.querySelector('.bt-vehicle-action'); const a=price.getBoundingClientRect(), b=action.getBoundingClientRect(); return {alignItems:getComputedStyle(row).alignItems,flexWrap:getComputedStyle(row).flexWrap,priceCenter:(a.top+a.bottom)/2,actionCenter:(b.top+b.bottom)/2,actionLeft:b.left,actionRight:b.right,copyRight:copyRect.right}; })(),
          priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs-row'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize};})(),
-         availability: (()=>{const el=card.querySelector('.bt-vehicle-availability'),dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
+         availability: (()=>{const el=card.querySelector('.bt-vehicle-availability');if(!el)return {display:'none',heading:'',dateCount:0,totalDates:0,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:[]};const dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
         columns: getComputedStyle(card).gridTemplateColumns
       };
     });
@@ -170,8 +176,8 @@ try {
       assert.ok(vehicleFrame.availability.actionHeight<=26, 'tablet: detail action remains compact');
     } else {
       assert.equal(vehicleFrame.priceTop.display, 'none', viewport.label+': upper price is hidden on mobile');
-      assert.equal(vehicleFrame.availability.display, 'block', viewport.label+': availability calendar is visible on mobile');
-      assert.equal(vehicleFrame.availability.dateCount, 7, viewport.label+': all seven per-date statuses are visible on mobile');
+      assert.equal(vehicleFrame.availability.display, 'none', viewport.label+': mobile cards hide desktop-only availability details');
+      assert.equal(vehicleFrame.availability.dateCount, 0, viewport.label+': no date strip consumes mobile card space');
     }
 
     if (viewport.width >= 1025) {
@@ -349,7 +355,7 @@ try {
       const mobileRequestCountBeforeRefresh=availabilityRequestCount;
       backendHasInventory=false;
       await page.waitForTimeout(22000);
-      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+8,'mobile: seven calendar dates and the active search refresh within the 20-second polling window');
+      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+1,'mobile: only the active selected-date search refreshes; no seven-day preview requests run');
       const emptyState=await page.locator('#vehicleList .bt-vehicle-empty').textContent();
       assert.match(emptyState,/Tidak ada kendaraan/i,'mobile: a vehicle booked through another channel disappears from the active search after refresh');
     }
