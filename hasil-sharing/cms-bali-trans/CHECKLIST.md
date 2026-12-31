@@ -1294,3 +1294,10 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 
 - Hasil akhir dashboard fleet: workflow terfokus `Verify Bali Trans admin fleet dashboard` run `53048395807` lulus (browser mock 360/390/430 px; kondisi tanpa unit fisik, fallback snapshot, dan pemulihan snapshot normal). Railway production deployment `5c7a6602-5a78-47a7-89f4-e73e3c7181b9` berstatus SUCCESS; log replica mengonfirmasi `/healthz` healthcheck succeeded. Perubahan dashboard sudah terpasang di service `bali-trans-api`.
 - Catatan operasional: dashboard tidak membuat unit fisik otomatis. Jumlah tersedia tetap nol sampai inventaris unit nyata atau suplai mitra yang terkonfirmasi dicatat; status tersebut kini dijelaskan, bukan disamarkan sebagai ketersediaan.
+
+
+## 1 Januari 2027 — koreksi posisi nama/tahun kendaraan desktop dan tablet
+- [x] Turunkan blok teks nama mobil dan tahun kendaraan 5px; Seat dan Luggage tetap pada koordinat/layout semula, tidak dinaikkan.
+- [x] Harga tetap pada posisi semula; baris Seat/Luggage tetap sejajar dengan harga.
+- [x] Hanya breakpoint tablet 761–1024px dan desktop ≥1025px. Mobile ≤760px, gambar, ukuran kartu, kalender, dan tombol tidak disentuh.
+- [ ] Browser regression, GitHub Pages deployment, dan pemeriksaan halaman publik masih menunggu.
