@@ -1242,7 +1242,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-hero.bt-rental-hero-master{min-height:0;align-items:flex-end}
  .bt-rental-page .bt-hero.bt-rental-hero-master>.bt-hero-bg{object-position:61% center}
  .bt-rental-page .bt-hero.bt-rental-hero-master>.bt-wrap.bt-hero-copy{width:calc(100% - 32px);padding:38px 0 17px}
- .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content{display:flex;width:100%;min-height:0;justify-content:flex-end}
+ .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content{display:flex;width:100%;min-height:0;justify-content:flex-end;transform:translateY(-clamp(48px,9vh,76px))}
  .bt-rental-page .bt-hero.bt-rental-hero-master .bt-eyebrow{margin-bottom:7px;font-size:10px;letter-spacing:.09em}
  .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content h1{max-width:360px;margin:0 0 8px;font-size:clamp(30px,8.2vw,34px);line-height:1.08;letter-spacing:-.04em}
  .bt-rental-page .bt-hero.bt-rental-hero-master .bt-hero-content>p{max-width:360px;font-size:14px;line-height:1.48}
