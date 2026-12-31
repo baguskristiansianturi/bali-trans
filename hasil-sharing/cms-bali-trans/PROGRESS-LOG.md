@@ -1663,3 +1663,18 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Catatan historis checklist mengenai katalog otomatis tersedia dan lead time H-2/H-5 telah ditandai superseded; aturan aktif adalah Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus/Super Bus H-7.
 
 - Pencarian armada yang sedang aktif di mobile kini ikut polling setiap 20 detik; jika backend gagal, hasil lama tidak dipertahankan sebagai status tersedia. Ringkasan hasil juga memisahkan jumlah Luxury menunggu konfirmasi mitra dan kategori yang belum memenuhi lead time.
+
+
+## 1 Januari 2027 — verifikasi implementasi lead time dan sinkronisasi
+
+- Aturan aktif: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7. Kelayakan tanggal, suplai kendaraan, dan okupansi dipisahkan di API.
+- Backend fleet_model_calendar.go mengembalikan lead_time_days dan status: booking_window_not_open, needs_partner_confirmation, available, atau unavailable. Katalog tanpa unit fisik tidak pernah menjadi tersedia hanya karena tanggal lolos lead time.
+- availability.go menerapkan aturan lead time pada booking website; booking manual admin dari kanal lain dapat melewati batas website tetapi tetap wajib memperoleh alokasi unit yang aman. Model-level block diperiksa pada alokasi otomatis dan manual.
+- Booking rental dari kanal admin menyimpan alokasi/hold pada transaksi yang sama dengan booking. PostgreSQL row locking dan exclusion constraint mencegah dua transaksi mengalokasikan unit yang sama pada periode bertumpuk.
+- Test TestFleetCategoryLeadTimeDays dan TestConcurrentRentalBookingsCannotDoubleAllocateOneUnit lulus pada backend CI run 53036250701; Go vet, API build, dan container build juga lulus.
+- UI rental: refresh kalender desktop/tablet dan pencarian aktif mobile setiap 20 detik; dashboard utama dan workspace Booking/Armada setiap 15 detik. Browser smoke test mobile 320/360/390, tablet, desktop lulus untuk rental layout dan simulasi perubahan availability setelah polling. Cache-buster script diperbarui; elemen #resultsNote ditambahkan karena sebelumnya handler pencarian merujuk elemen yang belum ada.
+- Pages deploy run 53037374738 success untuk commit cb5e4fd3404a0f1527b2f429e6304249f9245bad. URL publik: https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html
+- Railway deployment 9191efcb-6043-4f17-a75d-0ea88feb6978 success untuk commit db7b9967f905acf0dcc20ef78838ce10fe8862b3.
+- Source validation run 53037374777 gagal hanya pada pemeriksaan lama global-shell-smoke untuk lebar area pencarian navbar di about-us.html; seluruh rental layout/browser smoke test sudah lulus pada run yang sama.
+- Batas verifikasi: endpoint HTTP produksi tidak dapat diambil langsung dari pemeriksa eksternal sesi ini. Deployment success tidak boleh disamakan dengan pengukuran latensi end-to-end. Target <=30 detik masih harus diukur pada jaringan produksi.
+- Blocker tersisa: belum ada workflow penyimpanan konfirmasi suplai mitra Luxury per tanggal. Selama belum ada konfirmasi eksplisit di backend, status Luxury harus tetap pending.

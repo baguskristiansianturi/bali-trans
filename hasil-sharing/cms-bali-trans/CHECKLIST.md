@@ -1116,22 +1116,19 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 
 ## 1 Januari 2027 — kebijakan lead time dan sinkronisasi booking armada
 
-- [x] Tetapkan lead time booking website: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7.
-- [~] Terapkan aturan eksplisit per kategori pada backend; kategori yang tidak dikenal ditolak aman.
-- [~] Hapus fallback katalog yang pernah menganggap model tanpa unit fisik tersedia. Kalender publik hanya boleh menyatakan tersedia bila unit fisik aktif lolos pemeriksaan blokir/alokasi dan lead time.
-- [~] Booking admin dari kanal website/WhatsApp/Instagram/telepon/frontdesk menggunakan transaksi dan alokasi database yang sama. PostgreSQL exclusion constraint dan row lock SKIP LOCKED menjadi pengaman benturan.
-- [~] Refresh kalender publik setiap 20 detik pada desktop dan mobile; commit backend tercatat langsung, tampilan lintas sesi diperbarui melalui polling saat tab aktif.
-- [ ] Uji integrasi PostgreSQL seluruh kategori, booking serentak dua kanal, blokir model/unit, dan hanya satu booking memperoleh unit.
-- [ ] Uji beban dan ukur p95/p99 propagasi pada deployment aktif; target UI <=30 detik belum boleh diklaim lulus sebelum diukur.
-- [ ] Verifikasi status pending konfirmasi mitra Luxury; partner unit aktif saja belum merupakan suplai yang dikonfirmasi untuk tanggal tertentu.
-
-- [~] Dashboard utama sudah polling 15 detik; workspace Booking dan Armada diselaraskan ke refresh 15 detik untuk daftar booking, pencarian ketersediaan aktif, dan kalender unit. Mutasi dari kanal lain memicu refresh workspace yang sedang terbuka.
-- [ ] Uji browser multi-session dua admin untuk memastikan perubahan booking pada satu sesi muncul di sesi lain <=30 detik.
-
-- [~] Endpoint publik membedakan status Luxury yang memiliki unit mitra aktif tetapi belum ada bukti suplai terkonfirmasi: needs_partner_confirmation; website menampilkan 'Menunggu konfirmasi mitra', bukan 'Tersedia'.
-
-- [~] Endpoint publik kini memisahkan `booking_window_not_open`, `needs_partner_confirmation`, `available`, dan `unavailable`; website menampilkan batas pemesanan dan status mitra sebagai informasi berbeda.
-- [ ] Tambahkan workflow backend untuk konfirmasi suplai mitra Luxury per tanggal; unit partner aktif saja tetap pending.
-- [ ] Ukur latensi produksi p95/p99; interval UI 15–20 detik sudah ditetapkan dan diuji otomatis, tetapi belum dianggap hasil ukur real network.
-
-- [~] Pencarian armada aktif pada mobile dan desktop ikut diperbarui setiap 20 detik; status pending Luxury dan lead time ditampilkan terpisah pada ringkasan hasil pencarian.
+- [x] Lead time booking website: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7.
+- [x] Backend menolak kategori yang belum memiliki aturan lead time; lead time diperiksa terpisah dari suplai dan okupansi.
+- [x] Fallback katalog tanpa unit fisik yang sebelumnya dapat menghasilkan available=true sudah dihapus. Kalender publik hanya menganggap tersedia jika unit fisik owned aktif lolos pemeriksaan lead time, blokir, dan alokasi.
+- [x] Booking kanal admin untuk produk sewa mobil (WhatsApp/Instagram/telepon/frontdesk) menahan unit melalui transaksi dan alokasi database yang sama. Admin dapat melewati lead time website untuk pemesanan manual; produk tur non-rental tetap mengikuti alur alokasi manual yang tersedia di dashboard.
+- [x] Pencegahan double-booking: row lock SKIP LOCKED dan exclusion constraint PostgreSQL; integration test simultan dua booking memperebutkan satu unit membuktikan hanya satu yang berhasil.
+- [x] Status API membedakan booking_window_not_open, needs_partner_confirmation, available, dan unavailable. Luxury dengan unit mitra aktif tetapi belum ada suplai terkonfirmasi ditampilkan menunggu konfirmasi mitra, bukan tersedia.
+- [x] Website: kalender desktop/tablet dan pencarian aktif mobile refresh setiap 20 detik; saat tab kembali aktif, refresh dipicu segera. Dashboard utama dan workspace Booking/Armada refresh setiap 15 detik.
+- [x] Browser smoke test rental berhasil pada mobile 320/360/390, tablet, dan desktop; termasuk pengujian polling 20 detik, status Luxury pending, dan status lead time.
+- [x] Go unit tests, PostgreSQL integration tests (termasuk concurrency), Go vet, API build, dan container build berhasil pada backend CI run 53036250701.
+- [x] Backend Railway deployment berhasil: 9191efcb-6043-4f17-a75d-0ea88feb6978, commit db7b9967f905acf0dcc20ef78838ce10fe8862b3.
+- [x] GitHub Pages deployment berhasil: run 53037374738, commit cb5e4fd3404a0f1527b2f429e6304249f9245bad.
+- [ ] Verifikasi HTTP endpoint produksi secara langsung belum dapat dilakukan dari pemeriksa eksternal pada sesi ini; deployment success bukan bukti request API live berhasil.
+- [ ] Uji beban dan ukur p95/p99 waktu propagasi di jaringan produksi; interval polling 15–20 detik telah diuji otomatis, tetapi belum menjadi hasil ukur latensi produksi.
+- [ ] Uji dua sesi admin produksi untuk mengukur propagasi lintas perangkat secara end-to-end.
+- [ ] Tambahkan workflow backend konfirmasi suplai mitra Luxury per tanggal. Sampai fitur ini tersedia, suplai mitra harus tetap berstatus pending dan tidak boleh dipublikasikan tersedia.
+- [ ] Catatan source validation umum: rental smoke test lulus, tetapi workflow sumber keseluruhan gagal pada pemeriksaan lama halaman about-us.html (lebar area search navbar). Itu isu terpisah dari perubahan rental dan belum disentuh.
