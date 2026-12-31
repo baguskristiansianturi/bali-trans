@@ -77,6 +77,8 @@ async function loadMemberBookingDocuments(bookingId,host){
   (d.vouchers||[]).forEach(v=>{
    const item=el('div','saved-item');item.append(el('b','',v.voucher_number+' · '+v.status));item.append(el('small','',String(v.service?.title||'Layanan')+' · '+v.quantity+' unit · digunakan '+v.quantity_redeemed));
    const code=el('b','',v.voucher_code||'');item.append(code);
+   const termsText=typeof v.terms==='string'?v.terms:(v.terms&&typeof v.terms==='object'&&Object.keys(v.terms).length?JSON.stringify(v.terms):'');if(termsText)item.append(el('small','', 'Syarat & ketentuan: '+termsText));
+   if(v.redemption_instructions)item.append(el('small','', 'Petunjuk penukaran: '+v.redemption_instructions));
    const verify=el('a','secondary','Verifikasi voucher');verify.href='/voucher/'+encodeURIComponent(v.voucher_code||'');verify.target='_blank';verify.rel='noopener';item.append(verify);
    if(window.QRCode&&v.voucher_code){const qr=el('div','voucher-qr');item.append(qr);new QRCode(qr,{text:location.origin+'/voucher/'+v.voucher_code,width:150,height:150,colorDark:'#102d4d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
    item.append(el('small','', 'Berlaku: '+new Date(v.valid_from).toLocaleString('id-ID',{timeZone:'Asia/Makassar'})+' – '+new Date(v.valid_until).toLocaleString('id-ID',{timeZone:'Asia/Makassar'})));
