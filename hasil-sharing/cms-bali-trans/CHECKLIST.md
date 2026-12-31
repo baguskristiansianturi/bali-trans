@@ -1090,3 +1090,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Mobile: kalender dan harga posisi atas disembunyikan; komposisi harga/tombol mobile tetap dipertahankan.
 - [x] Regression test ditambah untuk jumlah tanggal, visibility per breakpoint, alignment harga, dan ruang tombol.
 - [ ] Konfirmasi browser smoke, validasi sumber, dan deployment GitHub Pages setelah commit terbaru.
+## 1 Januari 2027 — koreksi desain harga dan sinkronisasi kalender armada desktop/tablet
+- [x] Label harga desktop/tablet menggunakan "Mulai dari" di atas nominal, bukan "Available".
+- [x] Tipografi harga memakai Inter, angka tabular, bobot tegas, dan navy; harga tidak memakai aksen oranye.
+- [x] Tombol Lihat Detail diperkecil: desktop 76×26 px, tablet 70×25 px.
+- [x] Label kalender menjadi "Available on"; hanya tanggal yang dikonfirmasi tersedia oleh backend yang ditampilkan.
+- [x] Kalender memakai tanggal Asia/Makassar, memeriksa 7 hari satu per satu melalui endpoint publik, tanpa cache, dan refresh setiap 60 detik/ketika tab aktif kembali.
+- [x] Backend menyertakan `checked_at` dari server; frontend memvalidasi `start_date`, `end_date`, `inventory_source`, `items`, dan timestamp sebelum menampilkan status.
+- [x] Memperbaiki scope state kalender yang sebelumnya berada di dalam `render()` sehingga loader tidak dapat membaca state yang sama.
+- [x] Perubahan UI hanya pada breakpoint min-width 761px; layout harga dan tombol mobile tetap menggunakan markup dan aturan mobile sebelumnya.
+- [ ] Selesaikan browser regression dan verifikasi deployment Pages serta Railway API.
