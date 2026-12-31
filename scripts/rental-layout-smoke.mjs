@@ -81,12 +81,16 @@ try {
       const aside = document.querySelector('.bt-rental-benefits-sidebar');
       const fleet = document.querySelector('#fleet');
       const booking = document.querySelector('#rental-booking-cta');
+      const fleetEnd = fleet.querySelector('.bt-fleet-list-end');
       return {
         columns: getComputedStyle(grid).gridTemplateColumns,
         gridTop: grid.getBoundingClientRect().top,
         mainWidth: main.getBoundingClientRect().width,
         asideWidth: aside.getBoundingClientRect().width,
         columnGap: getComputedStyle(grid).columnGap,
+        fleetEndBottom: fleetEnd?.getBoundingClientRect().bottom ?? null,
+        mainBottom: main.getBoundingClientRect().bottom,
+        fleetBottomPadding: getComputedStyle(fleet).paddingBottom,
         inclusionIconSize: getComputedStyle(aside.querySelector('.bt-inclusion-grid-six article .bt-inclusion-title>i')).fontSize,
         inclusionCardColumns: getComputedStyle(aside.querySelector('.bt-inclusion-grid-six article')).gridTemplateColumns,
         asidePosition: getComputedStyle(aside).position,
@@ -107,6 +111,10 @@ try {
     assert.equal(layout.removedSections, 0, viewport.label + ': operating hours, FAQ, and service-area sections are removed');
     if (viewport.width >= 1025) {
       assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
+      assert.ok(layout.fleetEndBottom !== null, 'desktop: fleet list divider exists as the sticky boundary');
+      assert.ok(Math.abs(layout.mainBottom - layout.fleetEndBottom) <= 1, 'desktop: sticky sidebar parent ends exactly at the fleet-list divider');
+      assert.equal(layout.fleetBottomPadding, '0px', 'desktop: no extra space below the fleet-list divider');
+      assert.equal(layout.columnGap, '40px', 'desktop: left-right spacing remains consistent at 40px');
       assert.equal(layout.desktopOnlyVisible, true, 'desktop: pickup zones and pre-booking guidance visible');
       assert.equal(layout.sidebarFrame.borderWidth, '0px', 'desktop: outer sidebar frame border is removed');
       assert.equal(layout.sidebarFrame.boxShadow, 'none', 'desktop: outer sidebar shadow is removed');
