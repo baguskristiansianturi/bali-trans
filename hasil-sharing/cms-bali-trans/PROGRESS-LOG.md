@@ -1615,3 +1615,13 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Regression browser diperluas dengan mock API untuk menguji 7 tanggal desktop, 4 tanggal tablet, tidak ada kalender mobile, harga kanan atas, dan lebar aksi detail.
 - Status CI/Pages menunggu hasil workflow commit terbaru.
 - Catatan regression: assertion penyelarasan hero dengan container navbar/footer kini hanya berlaku untuk tablet/desktop, sesuai aturan inset hero mobile yang memang berbeda; pada mobile test memeriksa copy tetap berada di dalam viewport. Tidak ada perubahan tampilan hero.
+## 1 Januari 2027 — koreksi harga dan kalender live armada desktop/tablet
+
+- Koreksi permintaan: label di atas harga adalah "Mulai dari", bukan "Available". Harga dipoles dengan Inter, angka tabular, warna navy, dan hirarki label/nominal yang lebih profesional. Harga diskon tetap menunjukkan harga pembanding dan harga aktif.
+- Tombol Lihat Detail diperkecil menjadi 76×26 px desktop dan 70×25 px tablet.
+- Area informasi bawah menggunakan label "Available on" dan hanya menampilkan tanggal yang backend nyatakan tersedia. Tidak ada status hijau atau tanggal yang dibuat statis.
+- Audit integrasi menemukan state kalender sebelumnya dideklarasikan di dalam `render()`, sehingga loader eksternal tidak berbagi state tersebut. State dipindahkan ke lingkup modul.
+- Frontend kini memvalidasi kontrak endpoint publik `GET /api/v1/fleet/availability?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`, termasuk sumber `physical_units_and_shared_calendar` dan `checked_at` dari server. Tanggal dibuat berdasarkan zona waktu Asia/Makassar, tujuh hari diperiksa terpisah, `cache: no-store`, refresh 60 detik dan saat tab kembali aktif.
+- Backend menambahkan `checked_at` UTC ke respons endpoint publik. Endpoint yang sama sudah menghitung unit fisik aktif, booking/alokasi aktif, blokir unit, blokir model, dan lead time persiapan armada.
+- Perubahan CSS baru dibatasi `min-width:761px`; aturan mobile tidak ditambah/diubah dalam revisi desain desktop/tablet ini.
+- Railway API deployment terbaru sedang dibangun. Browser regression dan GitHub Pages deployment menunggu hasil workflow.
