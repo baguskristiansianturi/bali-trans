@@ -539,3 +539,12 @@ Untuk setiap pembaruan Master, catat:
 - Menghilangkan padding bawah tambahan pada section rekomendasi sehingga jarak dari kartu terakhir ke garis/batas footer tepat 60px.
 - Browser smoke mengukur delapan jarak aktual menggunakan bounding box pada 320, 390, 768, dan 1280px, dengan toleransi 1px.
 - Status validasi dan deployment dicatat setelah workflow selesai.
+
+
+## 31 Desember 2026 — Booking form Bedugul
+
+- Menambahkan `bedugul-booking.html`, CSS dan JS terpisah agar halaman detail tour tidak menampung logika checkout.
+- Mengarahkan CTA hero ke form pemesanan dan mengunci override CMS agar tidak mengembalikan CTA Bedugul ke WhatsApp.
+- Form mengumpulkan negara, kota, nama, WhatsApp, tanggal tour, paket, dan kuantitas; rate aktual dibaca dari katalog API dan total dihitung otomatis.
+- Regular menggunakan satuan per kendaraan; Inclusive menggunakan satuan per orang. Pilihan pembayaran aktif hanya Bayar nanti di hari tour.
+- Konfirmasi saat ini hanya ringkasan UI. Tidak menyimpan booking atau mengirim pembayaran sampai endpoint backend tersedia.
