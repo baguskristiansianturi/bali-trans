@@ -1324,3 +1324,10 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  }
  .bt-rental-benefits-sidebar .bt-inclusion-subheading>i{font-size:22px}
 }
+
+
+/* The desktop sticky sidebar's containing block ends exactly at the fleet-list divider. */
+@media(min-width:1025px){
+ .bt-rental-main-column>.bt-rental-fleet{padding-bottom:0!important}
+ .bt-rental-main-column{padding-bottom:0!important;margin-bottom:0!important}
+}
