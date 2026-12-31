@@ -148,3 +148,8 @@ Mas Bagus menyepakati bahwa sesi berikutnya dapat berupa sharing dan diskusi bis
 - SOP produksi artikel diarahkan menjadi empat tahap. Lihat [Rencana Restrukturisasi](./03-GUIDELINES/PRODUKSI-ARTIKEL/00-RENCANA-RESTRUKTURISASI.md).
 
 Website runtime, desain, konten publik, dan kode tidak diubah dalam fase diskusi Master ini.
+
+
+## Template halaman One Day Tour
+
+Gunakan [Master Template One Day Tour](./02-DESIGN-SYSTEM/ONE-DAY-TOUR-PAGE-TEMPLATE.md) dengan Bedugul sebagai halaman acuan. Dokumen ini menetapkan markup hero, pemisahan navbar/footer global, daftar asset yang boleh dimuat, integrasi CMS, dan regression wajib sebelum membuat halaman tur harian berikutnya.
