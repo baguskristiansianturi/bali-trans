@@ -89,9 +89,13 @@ try {
         photoLeft: photoRect.left,
         photoRight: photoRect.right,
         photoWidth: photoRect.width,
+        imageRect: (() => { const r = photo.querySelector('img').getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; })(),
         copyLeft: copyRect.left,
+        copyZIndex: getComputedStyle(copy).zIndex,
+        photoOverflow: getComputedStyle(photo).overflow,
         photoMarginLeft: getComputedStyle(photo).marginLeft,
         copyRight: copyRect.right,
+        bottomRow: (() => { const row=card.querySelector('.bt-vehicle-bottom'), price=row.querySelector('.bt-vehicle-price'), action=row.querySelector('.bt-vehicle-action'); const a=price.getBoundingClientRect(), b=action.getBoundingClientRect(); return {alignItems:getComputedStyle(row).alignItems,flexWrap:getComputedStyle(row).flexWrap,priceCenter:(a.top+a.bottom)/2,actionCenter:(b.top+b.bottom)/2,actionLeft:b.left,actionRight:b.right,copyRight:copyRect.right}; })(),
         columns: getComputedStyle(card).gridTemplateColumns
       };
     });
@@ -103,9 +107,16 @@ try {
       assert.ok(Math.abs(vehicleFrame.photoWidth - (basePhotoTrack + 10)) <= 2, 'desktop: photo frame right edge extends 20px while its left edge is inset 10px');
       assert.ok(vehicleFrame.copyLeft - vehicleFrame.cardLeft >= basePhotoTrack + 20, 'desktop: vehicle information column shifts right with the wider photo track');
     } else if (viewport.width <= 760) {
-      assert.equal(vehicleFrame.photoMarginLeft, '8px', viewport.label + ': mobile photo frame is inset from the left border');
-      assert.ok(vehicleFrame.photoLeft - vehicleFrame.cardLeft >= 8, viewport.label + ': photo frame stays inside the left card border');
-      assert.ok(vehicleFrame.photoRight <= vehicleFrame.copyLeft + 1, viewport.label + ': photo frame stays inside its own grid track');
+      assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': photo frame remains anchored to the card grid, not shifted');
+      assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': photo frame starts at the card inner border');
+      assert.ok(vehicleFrame.imageRect.left > vehicleFrame.cardLeft, viewport.label + ': vehicle image itself is inset from the card border');
+      assert.ok(vehicleFrame.imageRect.right > vehicleFrame.photoRight + 20, viewport.label + ': vehicle image extends beneath the content column');
+      assert.equal(vehicleFrame.photoOverflow, 'visible', viewport.label + ': photo frame allows the image to overlap the copy area');
+      assert.equal(vehicleFrame.copyZIndex, '1', viewport.label + ': opaque content layer sits above the extended image');
+      assert.equal(vehicleFrame.bottomRow.alignItems, 'center', viewport.label + ': price and detail action share vertical center alignment');
+      assert.equal(vehicleFrame.bottomRow.flexWrap, 'nowrap', viewport.label + ': price and detail action remain on one row');
+      assert.ok(Math.abs(vehicleFrame.bottomRow.priceCenter - vehicleFrame.bottomRow.actionCenter) <= 1, viewport.label + ': detail action is vertically centered with price');
+      assert.ok(vehicleFrame.bottomRow.actionRight <= vehicleFrame.bottomRow.copyRight + 1, viewport.label + ': detail action stays inside the card content');
       assert.ok(vehicleFrame.copyRight <= vehicleFrame.cardLeft + vehicleFrame.cardWidth + 1, viewport.label + ': vehicle copy stays inside the card');
     } else {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': tablet photo frame remains unchanged');
