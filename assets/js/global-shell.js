@@ -4,7 +4,7 @@
 
   // Single source of truth for the shared site identity. Keep brand changes here first.
   // Things to Do is the broad discovery hub; Activities & Experiences has its own focused catalogue.
-  const siteConfig = Object.freeze({ brandName: 'Bali Trans', shortName: 'Bali', whatsappNumber: '628218187917' });
+  const siteConfig = Object.freeze({ brandName: 'Bali Trans', shortName: 'Bali', whatsappNumber: '628218187917', memberPortalUrl: 'https://bali-trans-api-production.up.railway.app/member/' });
   window.BALI_TRANS_WHATSAPP_NUMBER = siteConfig.whatsappNumber;
   const brandName = siteConfig.brandName;
   const shellScript = document.querySelector('script[src*="global-shell.js"]');
@@ -31,7 +31,7 @@
     faq: home + '?page=help-topic&item=faq',
     terms: home + '?page=terms',
     privacy: home + '?page=privacy',
-    account: page('member/'),
+    account: siteConfig.memberPortalUrl,
     partners: home + '?page=partners'
   };
   const isHomePage = !!document.querySelector('#appContainer');
