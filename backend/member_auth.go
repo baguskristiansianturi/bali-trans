@@ -32,10 +32,10 @@ func (a *app) memberRegister(w http.ResponseWriter,r *http.Request) {
 	if !decodeJSON(w,r,&in,16<<10){return}
 	in.FullName=strings.TrimSpace(in.FullName);in.Email=strings.ToLower(strings.TrimSpace(in.Email));in.Phone=strings.TrimSpace(in.Phone);in.CountryCode=strings.ToUpper(strings.TrimSpace(in.CountryCode));in.PreferredLanguage=strings.ToLower(strings.TrimSpace(in.PreferredLanguage))
 	phoneKey:=normalizedPhone(in.Phone)
-	if in.FullName==""||len(in.FullName)>200||len(in.Email)>254||(in.Email!=""&&!strings.Contains(in.Email,"@"))||len(in.Phone)>40||(in.Email==""&&phoneKey=="")||len(in.Password)<12||len(in.Password)>72 {writeError(w,400,"nama dan salah satu identitas (email atau nomor WhatsApp) wajib diisi; password minimal 12 karakter");return}
+	if in.FullName==""||len(in.FullName)>200||in.Email==""||len(in.Email)>254||!strings.Contains(in.Email,"@")||len(in.Phone)>40||phoneKey==""||len(in.Password)<12||len(in.Password)>72 {writeError(w,400,"nama, email, dan nomor WhatsApp wajib diisi; password minimal 12 karakter");return}
 	if in.CountryCode!=""&&!countryCodePattern.MatchString(in.CountryCode){writeError(w,400,"kode negara harus dua huruf");return}
 	if in.PreferredLanguage==""{in.PreferredLanguage="id"};if len(in.PreferredLanguage)>12{writeError(w,400,"data profil melebihi batas");return}
-	rateKey:=in.Email;if rateKey==""{rateKey=phoneKey}
+	rateKey:=in.Email+"|"+phoneKey
 	keys:=loginRateLimitKeys(r,rateKey,a.trustProxyHeaders);limited,err:=a.loginRateLimited(r.Context(),keys);if err!=nil{writeError(w,503,"pendaftaran sementara tidak tersedia");return};if limited{writeError(w,429,"terlalu banyak percobaan; coba lagi nanti");return}
 	hash,err:=bcrypt.GenerateFromPassword([]byte(in.Password),bcrypt.DefaultCost);if err!=nil{writeError(w,500,"gagal mengamankan password");return}
 	tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai pendaftaran");return};defer tx.Rollback(r.Context())
