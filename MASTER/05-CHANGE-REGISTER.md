@@ -1,3 +1,11 @@
+## 2026-12-31 — Production release verification
+- Railway deployment 36a05ecd-de4a-4ef7-9987-27f991f361d6 is SUCCESS for commit 5fd7631615b755762e5840d257c85ed953628bac.
+- Backend CI passed race-enabled tests, Go vet, API build, and production container build. PostgreSQL migrations 029–031 applied successfully.
+- Verified /readyz HTTP 200; Admin and Member entry pages; locally bundled QR asset HTTP 200; public voucher verification route's not-found behavior for unknown codes.
+- Integration tests cover automatic invoice/itinerary/voucher creation on confirmation, one-click idempotent document repair, and cancellation handling. Test fixtures and issued invoices are cleaned up after tests.
+- Authenticated live document download was not browser-tested with a real customer account; no real booking/payment was created. Email/WhatsApp delivery remains manual until providers are configured.
+- An unrelated pre-existing shared navbar layout test for about-us.html remains failing; Pages deploy itself succeeded.
+
 ## 2026-12-31 — Automatic invoice, itinerary, voucher, and historical receipt backfill
 - Added automatic invoice creation/issue in the booking confirmation transaction. It reuses an existing draft and avoids creating duplicate commercial invoices for a booking.
 - Added migration 030 to create one RCT receipt for each historical succeeded payment that lacks one, calculate balance-after in payment order, and reconcile receipt numbering sequences.
