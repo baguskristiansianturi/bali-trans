@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const root = process.cwd();
@@ -19,63 +20,152 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(resolve => server.listen(4175, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const homepage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const bedugul = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+
+async function waitForSharedShell(page, label) {
+  await page.waitForSelector('.bt-site-header', { timeout: 20000 });
+  await page.waitForSelector('.bt-secondary-nav', { timeout: 20000 });
+  if (!await page.locator('.bt-site-footer').count()) throw new Error(label + ': shared footer was not mounted');
+}
+async function heroAudit(page, selector) {
+  return page.evaluate((rootSelector) => {
+    const root = document.querySelector(rootSelector);
+    const image = root.querySelector('.bt-hero-bg');
+    const shell = root.querySelector('.bt-hero-copy');
+    const content = root.querySelector('.bt-hero-content');
+    const heading = root.querySelector('h1');
+    const paragraph = content.querySelector(':scope > p');
+    const style = node => getComputedStyle(node);
+    return {
+      minHeight: style(root).minHeight,
+      alignItems: style(root).alignItems,
+      display: style(root).display,
+      overflow: style(root).overflow,
+      imageFit: style(image).objectFit,
+      imagePosition: style(image).objectPosition,
+      overlay: style(root, '::after').backgroundImage,
+      shellWidth: shell.getBoundingClientRect().width,
+      shellLeft: shell.getBoundingClientRect().left,
+      shellPaddingTop: style(shell).paddingTop,
+      shellPaddingBottom: style(shell).paddingBottom,
+      contentRatio: content.getBoundingClientRect().width / shell.getBoundingClientRect().width,
+      headingFamily: style(heading).fontFamily,
+      headingSize: style(heading).fontSize,
+      headingWeight: style(heading).fontWeight,
+      headingLineHeight: style(heading).lineHeight,
+      headingMarginTop: style(heading).marginTop,
+      headingMarginBottom: style(heading).marginBottom,
+      paragraphSize: style(paragraph).fontSize,
+      paragraphLineHeight: style(paragraph).lineHeight,
+      paragraphMargin: style(paragraph).margin
+    };
+  }, selector);
+}
+async function navbarAudit(page) {
+  return page.evaluate(() => {
+    const header = document.querySelector('.bt-site-header');
+    const secondary = document.querySelector('.bt-secondary-nav');
+    const menu = document.querySelector('#mobileMenuPanel');
+    return {
+      headerPosition: getComputedStyle(header).position,
+      headerHeight: getComputedStyle(header).height,
+      headerMinHeight: getComputedStyle(header).minHeight,
+      headerZIndex: getComputedStyle(header).zIndex,
+      secondaryDisplay: getComputedStyle(secondary).display,
+      secondaryHeight: getComputedStyle(secondary).height,
+      hasSearchToggle: !!document.querySelector('.bt-discovery-search-toggle'),
+      hasMobileMenu: !!document.querySelector('#mobileMenuButton'),
+      hasMobilePanel: !!menu
+    };
+  });
+}
 try {
-  await page.goto('http://127.0.0.1:4175/bedugul-tour.html', { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.bedugul-hero-bg');
+  await homepage.goto('http://127.0.0.1:4175/index.html', { waitUntil: 'domcontentloaded' });
+  await homepage.waitForSelector('.bt-home .bt-hero', { timeout: 20000 });
+  await waitForSharedShell(homepage, 'Homepage master');
+  await bedugul.goto('http://127.0.0.1:4175/bedugul-tour.html', { waitUntil: 'domcontentloaded' });
+  await bedugul.waitForSelector('.bedugul-hero .bt-hero-bg');
+  await waitForSharedShell(bedugul, 'Bedugul');
+
+  const pageCss = await readFile(path.join(root, 'assets/css/pages/bedugul-tour.css'), 'utf8');
+  const homeJs = await readFile(path.join(root, 'assets/js/views/home.js'), 'utf8');
+  const sharedCss = await readFile(path.join(root, 'assets/css/global-shell.css'), 'utf8');
+  assert.doesNotMatch(pageCss, /\.bt-hero(?:-bg|-copy|-content)?\s*\{/,
+    'Bedugul stylesheet must not define or override homepage hero component rules');
+  assert.doesNotMatch(homeJs, /\.bt-home \.bt-hero(?:-bg|-copy|-content)?\s*\{/,
+    'Homepage must not keep a second inline hero implementation');
+  assert.match(sharedCss, /Homepage master hero — shared unchanged/,
+    'Shared global stylesheet must own the homepage master hero');
+
   for (const width of [320, 390, 768, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.waitForTimeout(80);
-    const audit = await page.evaluate(() => {
+    await homepage.setViewportSize({ width, height: 900 });
+    await bedugul.setViewportSize({ width, height: 900 });
+    await homepage.waitForTimeout(80);
+    await bedugul.waitForTimeout(80);
+    const master = await heroAudit(homepage, '.bt-home .bt-hero');
+    const actual = await heroAudit(bedugul, '.bedugul-hero');
+    for (const key of Object.keys(master)) {
+      assert.equal(actual[key], master[key],
+        'Bedugul hero must use the exact homepage master computed style at ' + width + 'px (' + key + '): ' + JSON.stringify({ master, actual }));
+    }
+
+    const content = await bedugul.evaluate(() => {
       const hero = document.querySelector('.bedugul-hero');
-      const shell = document.querySelector('.bt-hero-copy');
-      const content = document.querySelector('.dolphin-hero-content');
-      const bg = document.querySelector('.bedugul-hero-bg');
-      const shellWidth = shell.getBoundingClientRect().width;
+      const bg = hero.querySelector('.bt-hero-bg');
       return {
-        viewport: window.innerWidth,
         documentWidth: document.documentElement.scrollWidth,
-        heroMinHeight: parseFloat(getComputedStyle(hero).minHeight),
-        heroWidth: hero.getBoundingClientRect().width,
-        mainWidth: document.querySelector('.bedugul-landing-page').getBoundingClientRect().width,
-        mainPaddingLeft: getComputedStyle(document.querySelector('.bedugul-landing-page')).paddingLeft,
-        shellMarginLeft: getComputedStyle(shell).marginLeft,
-        shellMarginRight: getComputedStyle(shell).marginRight,
-        shellCssWidth: getComputedStyle(shell).width,
-        shellGutter: getComputedStyle(document.documentElement).getPropertyValue('--bt-shell-gutter').trim(),
-        shellLeft: shell.getBoundingClientRect().left,
-        shellWidth: shell.getBoundingClientRect().width,
-        shellPaddingTop: parseFloat(getComputedStyle(shell).paddingTop),
-        shellPaddingBottom: parseFloat(getComputedStyle(shell).paddingBottom),
-        label: document.querySelector(".dolphin-hero-content .dolphin-eyebrow")?.textContent.trim(),
-        breadcrumbCount: document.querySelectorAll(".dolphin-hero .dolphin-breadcrumb a, .dolphin-hero .dolphin-breadcrumb [aria-current]").length,
-        subtitleCount: document.querySelectorAll(".dolphin-hero-subtitle, .dolphin-hero-facts").length,
-        contentRatio: content.getBoundingClientRect().width / shellWidth,
-        heading: document.querySelector('#bedugul-title')?.textContent.trim(),
+        label: hero.querySelector('.bt-eyebrow')?.textContent.trim(),
+        breadcrumbCount: hero.querySelectorAll('.dolphin-breadcrumb a, .dolphin-breadcrumb [aria-current]').length,
+        heading: hero.querySelector('h1')?.textContent.trim(),
+        description: hero.querySelector('.bt-hero-content > p')?.textContent.trim(),
         image: bg?.getAttribute('src'),
-        imageFit: getComputedStyle(bg).objectFit,
-        credit: document.querySelector('.bedugul-hero-photo-credit')?.textContent.trim(),
-        bookingText: document.querySelector('.bedugul-booking-cta')?.innerText.trim(),
-        bookingHref: document.querySelector('.bedugul-booking-cta')?.getAttribute('href'),
-        itineraryText: document.querySelector('.bedugul-itinerary-cta')?.innerText.trim(),
-        itineraryHref: document.querySelector('.bedugul-itinerary-cta')?.getAttribute('href'),
-        buttonCount: document.querySelectorAll('.bedugul-hero-actions .dolphin-primary-cta').length
+        credit: hero.querySelector('.bedugul-hero-photo-credit')?.textContent.trim(),
+        bookingText: hero.querySelector('.bedugul-booking-cta')?.innerText.trim(),
+        bookingHref: hero.querySelector('.bedugul-booking-cta')?.getAttribute('href'),
+        itineraryText: hero.querySelector('.bedugul-itinerary-cta')?.innerText.trim(),
+        itineraryHref: hero.querySelector('.bedugul-itinerary-cta')?.getAttribute('href'),
+        buttonCount: hero.querySelectorAll('.bedugul-hero-actions .dolphin-primary-cta').length
       };
     });
-    if (audit.documentWidth > width + 2) throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(audit));
-    if (!audit.heading?.includes('Bedugul Tour Bali')) throw new Error('Bedugul hero heading missing');
-    if (!audit.label?.includes("NORMAL TRIP") || audit.breadcrumbCount !== 3 || audit.subtitleCount !== 0) throw new Error("Hero must retain only the requested label, breadcrumb, title, description and CTAs: " + JSON.stringify(audit));
-    if (!audit.image?.includes('images.pexels.com') || audit.imageFit !== 'cover') throw new Error('Relevant Bedugul background image missing or not covering the hero');
-    if (!audit.credit?.includes('Lucas Tran / Pexels')) throw new Error('Photo credit missing');
-    if (audit.buttonCount !== 2 || audit.bookingText !== 'Booking sekarang' || audit.itineraryText !== 'Tambahkan ke itinerary') throw new Error('Existing Bedugul hero buttons must remain unchanged');
-    if (!audit.bookingHref?.startsWith('https://wa.me/') || audit.itineraryHref !== '#bedugul-itinerary-title') throw new Error('Existing Bedugul hero button destinations changed');
-    if (width > 760 && Math.abs(audit.contentRatio - .70) > .035) throw new Error('Desktop hero content must follow the 70% master shell: ' + JSON.stringify(audit));
-    if (width <= 760 && Math.abs(audit.contentRatio - 1) > .035) throw new Error('Mobile hero content must use the full master shell: ' + JSON.stringify(audit));
-    if (audit.heroMinHeight !== (width <= 760 ? 350 : 315)) throw new Error('Hero minimum height does not match the master dimensions: ' + JSON.stringify(audit));
-    if (audit.shellPaddingTop !== (width <= 760 ? 65 : 70) || audit.shellPaddingBottom !== (width <= 760 ? 20 : 69)) throw new Error('Hero vertical spacing does not match homepage master: ' + JSON.stringify(audit));
-    if (Math.abs(audit.shellLeft - (width - audit.shellWidth) / 2) > 1) throw new Error('Hero content shell must be centered on the homepage master grid: ' + JSON.stringify(audit));
-    console.log('PASS Bedugul hero ' + width + 'px — homepage shell geometry, master sizing, image, attribution, both original CTAs and no overflow');
+    assert.ok(content.documentWidth <= width + 2, 'Horizontal overflow at ' + width + 'px');
+    assert.match(content.label || '', /NORMAL TRIP/);
+    assert.equal(content.breadcrumbCount, 3);
+    assert.match(content.heading || '', /Bedugul Tour Bali/);
+    assert.ok(content.description?.length > 20);
+    assert.ok(content.image?.includes('images.pexels.com'));
+    assert.match(content.credit || '', /Lucas Tran \/ Pexels/);
+    assert.equal(content.buttonCount, 2);
+    assert.equal(content.bookingText, 'Booking sekarang');
+    assert.ok(content.bookingHref?.startsWith('https://wa.me/'));
+    assert.equal(content.itineraryText, 'Tambahkan ke itinerary');
+    assert.equal(content.itineraryHref, '#bedugul-itinerary-title');
+
+    const masterNav = await navbarAudit(homepage);
+    const pageNav = await navbarAudit(bedugul);
+    assert.deepEqual(pageNav, masterNav, 'Bedugul must use the exact shared homepage navbar geometry at ' + width + 'px');
+    if (width <= 767) {
+      assert.equal(pageNav.secondaryDisplay, 'none');
+      await bedugul.locator('#mobileMenuButton').click();
+      await bedugul.waitForFunction(() => !document.querySelector('#mobileMenuPanel').classList.contains('hidden'));
+      await bedugul.locator('#mobileMenuButton').click();
+    } else {
+      assert.notEqual(pageNav.secondaryDisplay, 'none');
+    }
+    console.log('PASS homepage master hero + shared navbar ' + width + 'px');
   }
+
+  for (const page of [homepage, bedugul]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.evaluate(() => {
+      const hero = document.querySelector('.bt-hero');
+      window.scrollTo(0, hero.getBoundingClientRect().bottom + window.scrollY + 30);
+    });
+    await page.waitForFunction(() => document.querySelector('.bt-secondary-nav')?.classList.contains('bt-discovery-search-open'), { timeout: 3000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => !document.querySelector('.bt-secondary-nav')?.classList.contains('bt-discovery-search-open'), { timeout: 3000 });
+  }
+  console.log('PASS shared navbar scroll-search handoff on homepage and Bedugul');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
