@@ -8,6 +8,9 @@ on:
       - "assets/css/pages/private-transport.css"
       - "sewa-mobil-bali.html"
       - "admin/workspaces.js"
+      - "admin/dashboard-workspace.js"
+      - "admin/dashboard-workspace.css"
+      - "admin/index.html"
       - "admin/index.html"
       - "scripts/rental-layout-smoke.mjs"
       - "scripts/admin-api-workspace-smoke.mjs"
@@ -41,3 +44,6 @@ jobs:
 
       - name: Test dashboard booking and schedule block actions
         run: node scripts/admin-api-workspace-smoke.mjs --fleet-schedule-only
+
+      - name: Test dashboard fleet inventory visibility and snapshot fallback
+        run: node scripts/admin-api-workspace-smoke.mjs
