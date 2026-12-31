@@ -39,7 +39,7 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 		t.Fatalf("read migration ledger: %v", err)
 	}
 	if migrationCount != 26 {
-		t.Fatalf("expected twenty-six recorded migrations, got %d", migrationCount)
+		t.Fatalf("expected twenty-seven recorded migrations, got %d", migrationCount)
 	}
 	var memberTables, economicsColumns, watersportCategory int
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('customer_accounts','customer_sessions')").Scan(&memberTables); err != nil {
@@ -629,7 +629,7 @@ func TestLegacySchemaWithoutMigrationLedgerUpgradesSafely(t *testing.T) {
 		t.Fatalf("read upgraded migration ledger: %v", err)
 	}
 	if migrationCount != 26 {
-		t.Fatalf("expected all twenty-six migrations recorded after legacy upgrade, got %d", migrationCount)
+		t.Fatalf("expected all twenty-seven migrations recorded after legacy upgrade, got %d", migrationCount)
 	}
 	if err := migrate(ctx, legacyDB); err != nil {
 		t.Fatalf("reapply legacy upgrade idempotently: %v", err)
