@@ -1,3 +1,11 @@
+## 2026-12-31 — Akun Member, invoice, dan kuitansi
+
+- Registrasi Member Area mensyaratkan nama lengkap, email, nomor WhatsApp, dan password. Login dapat menggunakan email atau nomor WhatsApp.
+- Admin workspace menyediakan pembuatan booking, penerbitan invoice, pencatatan pembayaran, dan unduhan dokumen PDF.
+- Member Area membaca invoice terbit berdasarkan `customer_id` dan menyediakan detail serta unduhan PDF. Setelah pembayaran dicatat, PDF yang sama menampilkan judul kuitansi pembayaran dan riwayat pembayaran.
+- WhatsApp/email pada workspace saat ini adalah penyusun pesan/handoff manual, bukan pengiriman otomatis. Email provider belum dinyatakan aktif.
+- Batas yang masih terbuka: pengujian transaksi akun nyata end-to-end; email otomatis; Google Sign-In; ulasan multi-item satu pesanan.
+
 # 00 — Peta Sistem Bali Trans
 
 **Versi penerapan yang dipetakan:** a8d4282293d98923ecf160f52d95fe6168dd905d  
