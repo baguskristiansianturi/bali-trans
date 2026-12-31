@@ -61,8 +61,16 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
        CASE WHEN cat.slug IN ('bus','super-bus') THEN 5 ELSE 2 END)
     )
    )
+ )
+ OR (
+  NOT EXISTS(SELECT 1 FROM fleet_units u0
+   WHERE u0.vehicle_model_id=m.id AND u0.operational_status='active' AND u0.ownership_type='owned')
+  AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date +
+   CASE WHEN public_cat.slug IN ('bus','super-bus') THEN 5 ELSE 2 END)
+ )
  ) AS available
  FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
+ JOIN fleet_vehicle_categories public_cat ON public_cat.id=m.category_id
  WHERE p.status='published' AND p.product_type='car_rental' AND p.commercial_group IN ('rental_with_driver','rental_self_drive')
  AND m.status='active' ORDER BY m.id,p.commercial_group`,start.Format("2006-01-02"),end.Format("2006-01-02"),startAt,endAt)
  if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }
