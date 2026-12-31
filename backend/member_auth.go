@@ -32,7 +32,7 @@ func (a *app) memberRegister(w http.ResponseWriter,r *http.Request) {
 	if !decodeJSON(w,r,&in,16<<10){return}
 	in.FullName=strings.TrimSpace(in.FullName);in.Email=strings.ToLower(strings.TrimSpace(in.Email));in.Phone=strings.TrimSpace(in.Phone);in.CountryCode=strings.ToUpper(strings.TrimSpace(in.CountryCode));in.PreferredLanguage=strings.ToLower(strings.TrimSpace(in.PreferredLanguage))
 	phoneKey:=normalizedPhone(in.Phone)
-	if in.FullName==""||len(in.FullName)>200||len(in.Email)>254||(in.Email!=""&&!strings.Contains(in.Email,"@"))||len(in.Phone)>40||phoneKey==""||len(in.Password)<12||len(in.Password)>72 {writeError(w,400,"nama dan nomor WhatsApp wajib diisi; email opsional; password minimal 12 karakter");return}
+	if in.FullName==""||len(in.FullName)>200||len(in.Email)>254||(in.Email!=""&&!strings.Contains(in.Email,"@"))||len(in.Phone)>40||(in.Email==""&&phoneKey=="")||len(in.Password)<12||len(in.Password)>72 {writeError(w,400,"nama dan salah satu identitas (email atau nomor WhatsApp) wajib diisi; password minimal 12 karakter");return}
 	if in.CountryCode!=""&&!countryCodePattern.MatchString(in.CountryCode){writeError(w,400,"kode negara harus dua huruf");return}
 	if in.PreferredLanguage==""{in.PreferredLanguage="id"};if len(in.PreferredLanguage)>12{writeError(w,400,"data profil melebihi batas");return}
 	rateKey:=in.Email;if rateKey==""{rateKey=phoneKey}
@@ -40,13 +40,13 @@ func (a *app) memberRegister(w http.ResponseWriter,r *http.Request) {
 	hash,err:=bcrypt.GenerateFromPassword([]byte(in.Password),bcrypt.DefaultCost);if err!=nil{writeError(w,500,"gagal mengamankan password");return}
 	tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai pendaftaran");return};defer tx.Rollback(r.Context())
 	var customerID string
-	err=tx.QueryRow(r.Context(),`SELECT id::text FROM customers WHERE status='active' AND (phone_normalized=$1 OR ($2<>'' AND lower(email)=lower($2))) ORDER BY CASE WHEN phone_normalized=$1 THEN 0 ELSE 1 END,created_at LIMIT 1`,phoneKey,in.Email).Scan(&customerID)
-	if errors.Is(err,pgx.ErrNoRows){err=tx.QueryRow(r.Context(),"INSERT INTO customers(full_name,email,phone,phone_normalized,country_code,preferred_language) VALUES($1,NULLIF($2,''),$3,$4,NULLIF($5,''),$6) RETURNING id::text",in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage).Scan(&customerID)} else if err==nil {
-		_,err=tx.Exec(r.Context(),"UPDATE customers SET full_name=$2,email=COALESCE(NULLIF($3,''),email),phone=$4,phone_normalized=$5,country_code=COALESCE(NULLIF($6,''),country_code),preferred_language=$7,updated_at=NOW() WHERE id=$1",customerID,in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage)
+	err=tx.QueryRow(r.Context(),`SELECT id::text FROM customers WHERE status='active' AND (($1<>'' AND phone_normalized=$1) OR ($2<>'' AND lower(email)=lower($2))) ORDER BY CASE WHEN $1<>'' AND phone_normalized=$1 THEN 0 ELSE 1 END,created_at LIMIT 1`,phoneKey,in.Email).Scan(&customerID)
+	if errors.Is(err,pgx.ErrNoRows){err=tx.QueryRow(r.Context(),"INSERT INTO customers(full_name,email,phone,phone_normalized,country_code,preferred_language) VALUES($1,NULLIF($2,''),NULLIF($3,''),NULLIF($4,''),NULLIF($5,''),$6) RETURNING id::text",in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage).Scan(&customerID)} else if err==nil {
+		_,err=tx.Exec(r.Context(),"UPDATE customers SET full_name=$2,email=COALESCE(NULLIF($3,''),email),phone=NULLIF($4,''),phone_normalized=NULLIF($5,''),country_code=COALESCE(NULLIF($6,''),country_code),preferred_language=$7,updated_at=NOW() WHERE id=$1",customerID,in.FullName,in.Email,in.Phone,phoneKey,in.CountryCode,in.PreferredLanguage)
 	}
 	if err!=nil{writeError(w,500,"gagal membuat profil pelanggan");return}
 	var accountID string
-	err=tx.QueryRow(r.Context(),"INSERT INTO customer_accounts(customer_id,email,phone_normalized,password_hash) VALUES($1,NULLIF($2,''),$3,$4) RETURNING id::text",customerID,in.Email,phoneKey,string(hash)).Scan(&accountID)
+	err=tx.QueryRow(r.Context(),"INSERT INTO customer_accounts(customer_id,email,phone_normalized,password_hash) VALUES($1,NULLIF($2,''),NULLIF($3,''),$4) RETURNING id::text",customerID,in.Email,phoneKey,string(hash)).Scan(&accountID)
 	if err!=nil{writeError(w,409,"nomor WhatsApp atau email sudah terhubung ke akun lain");return}
 	if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal menyelesaikan pendaftaran");return}
 	if err=a.createMemberSession(w,r,accountID);err!=nil{writeError(w,500,"akun dibuat tetapi sesi gagal dibuat; silakan masuk");return}
