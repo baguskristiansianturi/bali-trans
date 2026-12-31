@@ -325,12 +325,15 @@ try {
         const iso=d=>[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
         return {start:iso(start),end:iso(end)};
       });
-      await page.evaluate(({start,end})=>{
-        const pickup=document.getElementById('pickupDate'),ret=document.getElementById('returnDate');
+      const mobileFormState=await page.evaluate(({start,end})=>{
+        const pickup=document.getElementById('pickupDate'),ret=document.getElementById('returnDate'),form=document.getElementById('rentalSearchForm');
         pickup.type='date';pickup.value=start;ret.type='date';ret.value=end;
         document.getElementById('guestCount').value='2';
-        document.getElementById('rentalSearchForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+        const prevented=!form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+        return {prevented,pickup:pickup.value,returnDate:ret.value,guestCount:document.getElementById('guestCount').value,formExists:!!form};
       },{start:searchDates.start,end:searchDates.end});
+      console.log('MOBILE FORM DISPATCH '+JSON.stringify(mobileFormState));
+      assert.equal(mobileFormState.prevented,true,'mobile: rental search form submit handler is attached and prevents native navigation');
       await page.waitForFunction(()=>{const note=document.querySelector('#resultsNote')?.textContent||'';return note.includes('Menampilkan')||note.includes('Status tanggal belum dapat dipastikan');},null,{timeout:15000});
       const initialSearchNote=await page.locator('#resultsNote').textContent();
       console.log('MOBILE ACTIVE SEARCH RESULT '+initialSearchNote+' requests='+availabilityRequestCount);
