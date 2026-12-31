@@ -58,7 +58,7 @@
 .pt-step-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:50%;background:#edf6fc;color:#0879bf;font-size:18px;margin-bottom:17px}
 .pt-steps h3{font-size:16px;line-height:1.35;color:#1d456d;font-weight:700;margin:0 0 8px}
 .pt-steps p{font-size:15px;line-height:1.7;color:#637b91;margin:0}
-.pt-process-cta{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:23px 26px;margin-top:35px;border-radius:7px;background:#f1f7fb;border:1px solid #e5eef5}
+.pt-process-cta{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:23px 26px;margin-top:60px;border-radius:7px;background:#f1f7fb;border:1px solid #e5eef5}
 .pt-process-cta strong,.pt-process-cta span{display:block}
 .pt-process-cta strong{font-size:16px;color:#21476e;margin-bottom:5px}
 .pt-process-cta span{font-size:15px;color:#687f94}
@@ -112,7 +112,7 @@
  .pt-step-icon{grid-column:1;grid-row:1/3;width:42px;height:42px;margin:0}
  .pt-steps h3{grid-column:2;grid-row:1;margin:1px 0 5px;font-size:16px}
  .pt-steps p{grid-column:2;grid-row:2;font-size:14px}
- .pt-process-cta{display:grid;gap:15px;padding:18px;margin-top:23px}
+ .pt-process-cta{display:grid;gap:15px;padding:18px}
  .pt-process-cta .pt-primary{width:100%}
  .pt-terms-inner{display:grid;gap:18px;padding:22px 18px}
  .pt-terms h2{font-size:27px}
