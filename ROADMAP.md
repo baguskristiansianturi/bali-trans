@@ -1,3 +1,12 @@
+## 31 Desember 2026 — Ritme section halaman Private Tour Bali
+
+- [x] Menetapkan jarak 60px antararea konten dari delapan bagian yang diminta: Pilihan Liburan di Bali, Pilih Layanan Perjalanan, Kenali Setiap Pilihan, Alasan Memilih Bali Trans, Langkah Pemesanan, bantuan menentukan pilihan, Informasi Layanan, dan CTA penutup.
+- [x] Mengimplementasikan ritme 30px padding bawah section sebelumnya + 30px padding atas section berikutnya; section pertama mendapat 60px dari hero.
+- [x] Menyamakan jarak desktop, tablet, dan mobile tanpa mengecilkan spacing pada breakpoint kecil.
+- [x] Meratakan judul seluruh section ke kiri, termasuk heading pada section FAQ dan CTA penutup.
+- [x] Memperluas browser regression Private Tour untuk mengukur padding section, jarak pembuka/penutup, alignment heading, dan overflow pada viewport 320/390/768/1280px.
+- [ ] Menunggu hasil validasi browser dan deployment GitHub Pages; belum mengklaim tampilan live terverifikasi.
+
 ## 31 Desember 2026 — Hero dan pembuka konten Private Tour Bali
 
 - [x] Menyamakan fondasi hero private-tour-bali.html dengan homepage: background full-width, overlay, container master, isi rata kiri, lebar konten 70% desktop dan 100% mobile.
