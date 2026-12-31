@@ -337,3 +337,11 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - Tinggi minimum mengikuti master homepage: 315px desktop, 350px mobile.
 - Ruang isi: padding 70px/69px desktop dan 65px/20px mobile; mobile align ke bawah seperti master.
 - Uji browser Bedugul memeriksa tinggi dan padding isi pada 320, 390, 768, dan 1280px.
+
+
+## 31 Desember 2026 — Hero halaman Bedugul mengikuti master homepage
+
+- Hero Bedugul menggunakan geometri dan aturan visual hero homepage: minimum-height 315px desktop/350px mobile, desktop padding isi 70px 0 69px, mobile 65px 16px 20px, alignment mobile ke bawah, lebar konten 70% desktop dan penuh pada mobile, serta tipografi H1 Manrope.
+- Struktur konten halaman mempertahankan breadcrumb, label, H1, deskripsi, dan dua CTA. Subtitle dan daftar fakta tambahan tidak digunakan pada hero ini.
+- Foto latar tetap menggunakan foto relevan kawasan Pura Ulun Danu Beratan/Bedugul dengan cover dan overlay kontras.
+- Penerapan dilakukan pada stylesheet halaman Bedugul tanpa mengubah master homepage atau menambah override pada CSS global.
