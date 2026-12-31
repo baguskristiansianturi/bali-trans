@@ -49,7 +49,6 @@ const cardMarkup=v=>{
  const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);
  const daily=v.dailyAvailability||[];
  const dateStatusLabel=availabilityStatusLabel;
- const desktopAvailabilityVisible=window.matchMedia('(min-width:1025px)').matches;
  const dateMarkup=!desktopAvailabilityVisible?'':availabilityPreview.state==='idle'||availabilityPreview.state==='loading'
   ?'<span class="bt-availability-loading">Memeriksa kalender armada…</span>'
   :availabilityPreview.state==='error'
@@ -62,6 +61,7 @@ const cardMarkup=v=>{
      }).join('')
     :'<span class="bt-availability-loading">Tanggal belum dapat diperiksa</span>';
  const checkedAtLabel=availabilityPreview.checkedAt?new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}).format(new Date(availabilityPreview.checkedAt))+' WITA':'';
+ const desktopAvailabilityVisible=window.matchMedia('(min-width:1025px)').matches;
  const mobilePriceMarkup=priceMarkup;
  return '<article class="bt-vehicle-card" data-vehicle-id="'+esc(v.id)+'" data-detail-url="'+detailUrl+'" tabindex="0" role="link" aria-label="Buka detail '+esc(v.name)+'"><div class="bt-vehicle-photo bt-vehicle-photo-pending'+(v.image?'':' is-image-missing')+'">'+(hasDiscount?'<span class="bt-vehicle-discount">-'+discountPercent+'%</span>':'')+(v.image?'<img class="bt-vehicle-seo-image" src="'+esc(v.image)+'" alt="'+esc(vehicleDisplayName(v)+' untuk layanan sewa mobil di Bali')+'" width="640" height="360" loading="lazy" decoding="async">':'')+'</div><div class="bt-vehicle-copy'+(labels?' has-ribbon':'')+'">'+labels+'<div class="bt-vehicle-top"><div><h3 class="bt-vehicle-name">'+esc(v.name)+'</h3><span class="bt-vehicle-make">'+esc(v.year||'')+'</span></div>'+(hasSearched?'<span class="bt-vehicle-status '+(v.available?'':'is-unavailable')+'">'+(availabilityKnown?(v.available?'Tersedia':v.availabilityStatus==='booking_window_not_open'?'Belum memenuhi batas pemesanan':v.availabilityStatus==='needs_partner_confirmation'?'Menunggu konfirmasi mitra':'Tidak tersedia'):'Perlu konfirmasi')+'</span>':'')+'</div><div class="bt-vehicle-specs-row"><div class="bt-vehicle-specs"><span class="bt-vehicle-spec"><i class="fa-solid fa-users"></i>'+v.seats+' Seats</span><span class="bt-vehicle-spec"><i class="fa-solid fa-suitcase"></i>'+luggageLabel(v.bags)+'</span></div><div class="bt-vehicle-price bt-vehicle-price-top">'+desktopPriceMarkup+'</div></div><div class="bt-vehicle-bottom">'+(desktopAvailabilityVisible?'<div class="bt-vehicle-availability"><strong class="bt-availability-heading"'+(checkedAtLabel?' title="Diperiksa dari backend: '+esc(checkedAtLabel)+'"':'')+' >Available on</strong><div class="bt-availability-dates">'+dateMarkup+'</div></div>':'')+'<div class="bt-vehicle-price bt-vehicle-price-mobile">'+mobilePriceMarkup+'</div><div class="bt-vehicle-action"><a class="bt-vehicle-detail" href="'+detailUrl+'" aria-label="Lihat detail '+esc(v.name)+'">Lihat Detail</a></div></div></div></article>';
 };
