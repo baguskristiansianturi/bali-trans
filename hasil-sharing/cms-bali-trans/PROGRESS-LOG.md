@@ -1651,3 +1651,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 
 - Workspace admin Booking/Armada kini direncanakan refresh 15 detik saat tab aktif; dashboard utama sudah refresh 15 detik. Perubahan booking yang disimpan dari satu sesi memicu event refresh pada workspace lokal, sedangkan sesi admin lain mengambil perubahan pada polling berikutnya. Pengukuran multi-session produksi masih pending.
 - Jalur alokasi manual kini juga memeriksa blokir kalender model, bukan hanya blokir unit dan booking allocation.
+
+- Endpoint kalender publik menambahkan availability_status. Luxury tanpa unit owned yang tersedia tetapi memiliki unit mitra aktif diberi needs_partner_confirmation; UI menampilkan label menunggu konfirmasi, tidak pernah mengubahnya menjadi available. Ini tetap status pending karena skema konfirmasi suplai mitra per tanggal belum tersedia.

@@ -37,12 +37,14 @@ try {
       const vehicleCodes=['calya','avanza','ertiga','rush','xpander','reborn','zenix','fortuner','denza','alphard','lexus-lm','hiace-premio','hiace-commuter','long-elf','bus-25','bus-30','bus-35','bus-40'];
       const params=new URL(route.request().url()).searchParams;
       const startDate=params.get('start_date'),endDate=params.get('end_date');
-      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:true})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:vehicle_code!=='alphard',availability_status:vehicle_code==='alphard'?'needs_partner_confirmation':'available'})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
     });
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
     if (viewport.width >= 761) await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
+    const pendingPartnerLabel = await page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-loading').textContent();
+    assert.equal(pendingPartnerLabel?.trim(), 'Menunggu konfirmasi mitra', viewport.label + ': luxury partner supply is shown as awaiting confirmation, never as available');
     if (viewport.width >= 761) assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks come from the live backend calendar');
     const shell = await page.evaluate(() => {
       const hero = document.querySelector('.bt-hero');

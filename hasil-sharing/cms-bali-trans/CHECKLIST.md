@@ -1127,3 +1127,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 
 - [~] Dashboard utama sudah polling 15 detik; workspace Booking dan Armada diselaraskan ke refresh 15 detik untuk daftar booking, pencarian ketersediaan aktif, dan kalender unit. Mutasi dari kanal lain memicu refresh workspace yang sedang terbuka.
 - [ ] Uji browser multi-session dua admin untuk memastikan perubahan booking pada satu sesi muncul di sesi lain <=30 detik.
+
+- [~] Endpoint publik membedakan status Luxury yang memiliki unit mitra aktif tetapi belum ada bukti suplai terkonfirmasi: needs_partner_confirmation; website menampilkan 'Menunggu konfirmasi mitra', bukan 'Tersedia'.

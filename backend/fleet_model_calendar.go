@@ -57,14 +57,17 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
      SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
       AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.ends_at<$3
    ))
- ) AS available
+ ) AS available,
+ COALESCE(public_cat.slug,'') AS category_slug,
+ EXISTS(SELECT 1 FROM fleet_units partner_unit WHERE partner_unit.vehicle_model_id=m.id AND partner_unit.operational_status='active' AND partner_unit.ownership_type IN ('partner','on_demand')) AS partner_supply_present
  FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
+ LEFT JOIN fleet_vehicle_categories public_cat ON public_cat.id=m.category_id
  WHERE p.status='published' AND p.product_type='car_rental' AND p.commercial_group IN ('rental_with_driver','rental_self_drive')
  AND m.status='active' ORDER BY m.id,p.commercial_group`,start.Format("2006-01-02"),end.Format("2006-01-02"),startAt,endAt)
  if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }
- type item struct { Slug string `json:"slug"`; Name string `json:"name"`; VehicleCode string `json:"vehicle_code"`; ModelID string `json:"model_id"`; PassengerCapacity int `json:"passenger_capacity"`; Available bool `json:"available"` }
+ type item struct { Slug string `json:"slug"`; Name string `json:"name"`; VehicleCode string `json:"vehicle_code"`; ModelID string `json:"model_id"`; PassengerCapacity int `json:"passenger_capacity"`; Available bool `json:"available"`; CategorySlug string `json:"-"`; PartnerSupplyPresent bool `json:"-"`; AvailabilityStatus string `json:"availability_status"` }
  items:=make([]item,0)
- for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};items=append(items,v)}
+ for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available,&v.CategorySlug,&v.PartnerSupplyPresent);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};if v.Available {v.AvailabilityStatus="available"} else if v.CategorySlug=="luxury" && v.PartnerSupplyPresent {v.AvailabilityStatus="needs_partner_confirmation"} else {v.AvailabilityStatus="unavailable"};items=append(items,v)}
  if err:=rows.Err();err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return};rows.Close()
  writeJSON(w,http.StatusOK,map[string]any{"items":items,"total":len(items),"start_date":start.Format("2006-01-02"),"end_date":end.Format("2006-01-02"),"inventory_source":"physical_units_and_shared_calendar","checked_at":time.Now().UTC()})
 }

@@ -46,18 +46,21 @@ const cardMarkup=v=>{
  const detailUrl=v.id==='calya'?'./sewa-mobil-calya-bali.html':'./detail-mobil-bali.html?vehicle='+encodeURIComponent(v.id);
  const daily=v.dailyAvailability||[],availableDates=daily.filter(item=>item.available===true);
  const hasUnknown=daily.some(item=>item.available===null);
+ const hasPartnerPending=daily.some(item=>item.availabilityStatus==='needs_partner_confirmation');
  const dateMarkup=availabilityPreview.state==='idle'||availabilityPreview.state==='loading'
   ?'<span class="bt-availability-loading">Memeriksa kalender armada…</span>'
   :availabilityPreview.state==='error'
    ?'<span class="bt-availability-loading">Ketersediaan belum dapat dimuat</span>'
    :availableDates.length
     ?availableDates.map(item=>'<span class="bt-availability-date is-available" title="'+esc(item.label+' · Tersedia menurut kalender armada')+'" aria-label="'+esc(item.label+' · Tersedia')+'">'+esc(item.label)+'</span>').join('')
-    :hasUnknown
-     ?'<span class="bt-availability-loading">Periksa kalender armada</span>'
-     :'<span class="bt-availability-loading">Tidak tersedia dalam 7 hari</span>';
+    :hasPartnerPending
+     ?'<span class="bt-availability-loading">Menunggu konfirmasi mitra</span>'
+     :hasUnknown
+      ?'<span class="bt-availability-loading">Periksa kalender armada</span>'
+      :'<span class="bt-availability-loading">Tidak tersedia dalam 7 hari</span>';
  const checkedAtLabel=availabilityPreview.checkedAt?new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}).format(new Date(availabilityPreview.checkedAt))+' WITA':'';
  const mobilePriceMarkup=priceMarkup;
- return '<article class="bt-vehicle-card" data-detail-url="'+detailUrl+'" tabindex="0" role="link" aria-label="Buka detail '+esc(v.name)+'"><div class="bt-vehicle-photo bt-vehicle-photo-pending'+(v.image?'':' is-image-missing')+'">'+(hasDiscount?'<span class="bt-vehicle-discount">-'+discountPercent+'%</span>':'')+(v.image?'<img class="bt-vehicle-seo-image" src="'+esc(v.image)+'" alt="'+esc(vehicleDisplayName(v)+' untuk layanan sewa mobil di Bali')+'" width="640" height="360" loading="lazy" decoding="async">':'')+'</div><div class="bt-vehicle-copy'+(labels?' has-ribbon':'')+'">'+labels+'<div class="bt-vehicle-top"><div><h3 class="bt-vehicle-name">'+esc(v.name)+'</h3><span class="bt-vehicle-make">'+esc(v.year||'')+'</span></div>'+(hasSearched?'<span class="bt-vehicle-status '+(v.available?'':'is-unavailable')+'">'+(availabilityKnown?(v.available?'Tersedia':'Tidak tersedia'):'Perlu konfirmasi')+'</span>':'')+'</div><div class="bt-vehicle-specs-row"><div class="bt-vehicle-specs"><span class="bt-vehicle-spec"><i class="fa-solid fa-users"></i>'+v.seats+' Seats</span><span class="bt-vehicle-spec"><i class="fa-solid fa-suitcase"></i>'+luggageLabel(v.bags)+'</span></div><div class="bt-vehicle-price bt-vehicle-price-top">'+desktopPriceMarkup+'</div></div><div class="bt-vehicle-bottom"><div class="bt-vehicle-availability"><strong class="bt-availability-heading"'+(checkedAtLabel?' title="Diperiksa dari backend: '+esc(checkedAtLabel)+'"':'')+' >Available on</strong><div class="bt-availability-dates">'+dateMarkup+'</div></div><div class="bt-vehicle-price bt-vehicle-price-mobile">'+mobilePriceMarkup+'</div><div class="bt-vehicle-action"><a class="bt-vehicle-detail" href="'+detailUrl+'" aria-label="Lihat detail '+esc(v.name)+'">Lihat Detail</a></div></div></div></article>';
+ return '<article class="bt-vehicle-card" data-detail-url="'+detailUrl+'" tabindex="0" role="link" aria-label="Buka detail '+esc(v.name)+'"><div class="bt-vehicle-photo bt-vehicle-photo-pending'+(v.image?'':' is-image-missing')+'">'+(hasDiscount?'<span class="bt-vehicle-discount">-'+discountPercent+'%</span>':'')+(v.image?'<img class="bt-vehicle-seo-image" src="'+esc(v.image)+'" alt="'+esc(vehicleDisplayName(v)+' untuk layanan sewa mobil di Bali')+'" width="640" height="360" loading="lazy" decoding="async">':'')+'</div><div class="bt-vehicle-copy'+(labels?' has-ribbon':'')+'">'+labels+'<div class="bt-vehicle-top"><div><h3 class="bt-vehicle-name">'+esc(v.name)+'</h3><span class="bt-vehicle-make">'+esc(v.year||'')+'</span></div>'+(hasSearched?'<span class="bt-vehicle-status '+(v.available?'':'is-unavailable')+'">'+(availabilityKnown?(v.available?'Tersedia':v.availabilityStatus==='needs_partner_confirmation'?'Menunggu konfirmasi mitra':'Tidak tersedia'):'Perlu konfirmasi')+'</span>':'')+'</div><div class="bt-vehicle-specs-row"><div class="bt-vehicle-specs"><span class="bt-vehicle-spec"><i class="fa-solid fa-users"></i>'+v.seats+' Seats</span><span class="bt-vehicle-spec"><i class="fa-solid fa-suitcase"></i>'+luggageLabel(v.bags)+'</span></div><div class="bt-vehicle-price bt-vehicle-price-top">'+desktopPriceMarkup+'</div></div><div class="bt-vehicle-bottom"><div class="bt-vehicle-availability"><strong class="bt-availability-heading"'+(checkedAtLabel?' title="Diperiksa dari backend: '+esc(checkedAtLabel)+'"':'')+' >Available on</strong><div class="bt-availability-dates">'+dateMarkup+'</div></div><div class="bt-vehicle-price bt-vehicle-price-mobile">'+mobilePriceMarkup+'</div><div class="bt-vehicle-action"><a class="bt-vehicle-detail" href="'+detailUrl+'" aria-label="Lihat detail '+esc(v.name)+'">Lihat Detail</a></div></div></div></article>';
 };
 const groups=activeCategory==='all'?categoryOrder:categoryOrder.filter(key=>key===activeCategory);
 list.innerHTML=groups.map(key=>{const groupRows=rows.filter(v=>v.category===key);if(!groupRows.length)return '';return '<section class="bt-fleet-category-group" aria-label="Kategori '+categoryNames[key]+'"><div class="bt-fleet-category-heading"><span>'+categoryNames[key]+'</span><i></i></div><div class="bt-vehicle-category-list">'+groupRows.map(cardMarkup).join('')+'</div></section>';}).join('')+'<div class="bt-fleet-list-end" aria-hidden="true"></div>';
@@ -92,7 +95,7 @@ async function loadAvailabilityPreview(force=false){
   if(!response.ok)throw new Error('Availability API '+response.status);
   const data=await response.json();
   if(data.start_date!==date.iso||data.end_date!==date.iso||data.inventory_source!=='physical_units_and_shared_calendar'||!Array.isArray(data.items)||!data.checked_at||!Number.isFinite(Date.parse(data.checked_at)))throw new Error('Kontrak data kalender armada tidak sesuai');
-  const map=new Map(data.items.map(item=>[String(item.vehicle_code||'').trim().toLowerCase(),item.available===true?true:item.available===false?false:null]).filter(entry=>entry[0]));
+  const map=new Map(data.items.map(item=>[String(item.vehicle_code||'').trim().toLowerCase(),{available:item.available===true?true:item.available===false?false:null,status:item.availability_status||'unavailable'}]).filter(entry=>entry[0]));
   return {map,checkedAt:data.checked_at};
  }));
  availabilityPreview.promise=request.then(results=>{
@@ -101,7 +104,7 @@ async function loadAvailabilityPreview(force=false){
   const checkTimes=results.filter(result=>result.status==='fulfilled').map(result=>result.value.checkedAt).sort();availabilityPreview.checkedAt=checkTimes.length?checkTimes[checkTimes.length-1]:null;
   const successes=results.filter(result=>result.status==='fulfilled').length;
   availabilityPreview.state=successes===0?'error':'ready';
-  fleet.forEach(vehicle=>{const code=vehicle.id.toLowerCase();vehicle.dailyAvailability=availabilityPreview.days.map(day=>({date:day.date,label:day.label,available:day.map&&day.map.has(code)?day.map.get(code):null}));});
+  fleet.forEach(vehicle=>{const code=vehicle.id.toLowerCase();vehicle.dailyAvailability=availabilityPreview.days.map(day=>({date:day.date,label:day.label,available:day.map&&day.map.has(code)?day.map.get(code).available:null,availabilityStatus:day.map&&day.map.has(code)?day.map.get(code).status:null}));});
   render();
  }).catch(error=>{availabilityPreview.state='error';availabilityPreview.days=[];console.warn('Live fleet availability could not be loaded from the shared backend calendar.',error);render();}).finally(()=>{availabilityPreview.promise=null;});
  return availabilityPreview.promise;
@@ -110,8 +113,8 @@ async function loadAvailabilityPreview(force=false){
 async function loadAvailability(startDate,endDate,passengers){
  const q=new URLSearchParams({start_date:startDate,end_date:endDate}),response=await fetch(API_ORIGIN+'/fleet/availability?'+q.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
  if(!response.ok)throw new Error('Ketersediaan armada gagal dimuat ('+response.status+').');
- const data=await response.json(),map=new Map((data.items||[]).map(x=>[x.vehicle_code,!!x.available]));
- fleet.forEach(v=>{v.availabilityKnown=true;v.available=map.get(v.id)===true;});
+ const data=await response.json(),map=new Map((data.items||[]).map(x=>[x.vehicle_code,x]));
+ fleet.forEach(v=>{const result=map.get(v.id);v.availabilityKnown=true;v.available=result?.available===true;v.availabilityStatus=result?.availability_status||'unavailable';});
  availabilityKnown=true;
  filtered=fleet.filter(v=>v.seats>=passengers&&v.available);
 }
