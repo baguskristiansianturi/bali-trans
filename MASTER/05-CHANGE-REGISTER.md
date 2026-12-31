@@ -48,3 +48,10 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - `payment_receipts` migration, atomic one-per-payment receipt creation, idempotent replay protection, Admin/Member list and PDF endpoints, ownership guard, and portal download controls are now implemented.
 - Verification: backend CI for `fc9a144cb5e4de2752b7cbdd561e4c2f3d7f9111` passed Go tests, `go vet`, API build, and production container build. Railway deployment `e994e044-b2a1-48e9-9342-d7990cd045ac` is SUCCESS; `/readyz` HTTP 200; browser verifiers passed Admin and Member sign-in entry pages.
 - Remaining: no backfill for old payments; automatic invoice creation, itinerary, e-vouchers, and customer delivery automation are not part of this release.
+
+## 31 Desember 2026 — Migrasi halaman Sewa Mobil ke master shell
+- Menghapus header HTML legacy dari `sewa-mobil-bali.html`; navbar dan footer kini sepenuhnya mengikuti shared shell.
+- Mengganti hero tiruan `.bt-home-hero` dengan struktur `.bt-hero` master dan mempertahankan form tanggal, tanggal kembali, jumlah penumpang, serta tombol pencarian sebagai konten khusus.
+- Mengubah susunan konten desktop menjadi 60/40: armada dan konten lanjutan hingga CTA pemesanan di kiri, panel fasilitas/harga termasuk di kanan.
+- Panel kanan sticky di bawah navbar dan dibatasi oleh wrapper sampai akhir section **PEMESANAN SEWA MOBIL**. Tablet/mobile kembali ke alur satu kolom tanpa sticky.
+- Menambahkan browser regression untuk master header/footer, hero alignment, proporsi kolom, sticky scroll, stop boundary, dan responsive reflow. CI/deploy production menunggu verifikasi.
