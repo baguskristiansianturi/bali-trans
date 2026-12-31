@@ -92,6 +92,7 @@ try {
         fleetEndLeft: fleetEnd?.getBoundingClientRect().left ?? null,
         fleetEndRight: fleetEnd?.getBoundingClientRect().right ?? null,
         lastVehicleBottom: document.querySelector('#vehicleList .bt-vehicle-card:last-of-type')?.getBoundingClientRect().bottom ?? null,
+        fleetCardDividerGap: fleetEnd && document.querySelector('#vehicleList .bt-vehicle-card:last-of-type') ? fleetEnd.getBoundingClientRect().top - document.querySelector('#vehicleList .bt-vehicle-card:last-of-type').getBoundingClientRect().bottom : null,
         mainBottom: main.getBoundingClientRect().bottom,
         gridBottom: grid.getBoundingClientRect().bottom,
         gridRight: grid.getBoundingClientRect().right,
@@ -127,6 +128,7 @@ try {
       assert.equal(layout.pickupDividerMarginTop, '30px', 'desktop: pickup divider has 30px spacing above');
       assert.equal(layout.pickupDividerPaddingTop, '30px', 'desktop: pickup divider has 30px spacing below');
       assert.ok(layout.fleetEndBottom !== null, 'desktop: fleet list divider exists as the sticky boundary');
+      assert.ok(Math.abs(layout.fleetCardDividerGap - 50) <= 1, 'desktop: final vehicle card has exactly 50px space before the divider');
       assert.ok(Math.abs(layout.mainBottom - (layout.fleetEndBottom + 50)) <= 1, 'desktop: left column reserves exactly 50px after the fleet-list divider');
       assert.ok(Math.abs(layout.fleetEndRight - layout.gridRight) <= 1, 'desktop: the fleet divider extends across both columns to the sidebar edge');
       assert.ok(Math.abs(layout.fleetDividerWidth - (layout.mainWidth + 40 + layout.asideWidth)) <= 1, 'desktop: the original fleet divider is extended across the exact grid width');
