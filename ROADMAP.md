@@ -96,3 +96,10 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - Menghilangkan border, shadow, background, dan padding pembungkus `.bt-rental-benefits-sidebar` hanya pada desktop (min-width 1025px). Kartu fasilitas, zona penjemputan, dan ketentuan tetap mempertahankan border masing-masing.
 - Tablet/mobile tidak diubah; bingkai panel existing tetap dipertahankan.
 - Regression menambahkan pemeriksaan frame desktop tanpa border/shadow/padding dan memastikan bingkai tablet/mobile tetap ada. Deployment menunggu hasil workflow.
+
+
+## 31 Desember 2026 — Penyempurnaan proporsi kolom dan fasilitas desktop
+- Kolom kanan halaman sewa mobil dipersempit menjadi 300–340px dengan jarak 40px dari kolom armada; kolom kiri memakai sisa ruang konten.
+- Enam fasilitas disusun sebagai baris horizontal: ikon lebih besar di sisi kiri, judul dan deskripsi di sisi kanan. Kartu tetap memiliki border individual; wrapper kanan tetap tanpa bingkai luar.
+- Perubahan hanya berlaku pada desktop mulai 1025px. Layout tablet/mobile tetap memakai aturan sebelumnya.
+- Regression rental memeriksa gap 40px, lebar panel kanan 300–340px, ukuran ikon 23px, serta struktur horizontal ikon dan teks.
