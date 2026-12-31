@@ -143,13 +143,12 @@ func (a *app) redeemServiceVoucher(w http.ResponseWriter,r *http.Request){
 
 func (a *app) verifyServiceVoucher(w http.ResponseWriter,r *http.Request){
  var code,num,status,title,from,to,quantity,redeemed string
- var snapshot []byte
- err:=a.db.QueryRow(r.Context(),`SELECT v.voucher_code,v.voucher_number,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text FROM service_vouchers v WHERE v.voucher_code=$1`,strings.ToUpper(strings.TrimSpace(r.PathValue("code")))).Scan(&code,&num,&status,&title,&from,&to,&quantity,&redeemed)
+ voucherCode:=strings.ToUpper(strings.TrimSpace(r.PathValue("code")))
+ _,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE voucher_code=$1 AND status='issued' AND valid_until<NOW()",voucherCode)
+ err:=a.db.QueryRow(r.Context(),`SELECT v.voucher_code,v.voucher_number,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text FROM service_vouchers v WHERE v.voucher_code=$1`,voucherCode).Scan(&code,&num,&status,&title,&from,&to,&quantity,&redeemed)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal memverifikasi voucher");return}
- if status=="issued"&&time.Now().After(mustParseTime(to)){_,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE voucher_code=$1 AND status='issued'",code);status="expired"}
  writeJSON(w,200,map[string]any{"voucher_number":num,"status":status,"service":title,"valid_from":from,"valid_until":to,"quantity":quantity,"quantity_redeemed":redeemed})
 }
-func mustParseTime(v string)time.Time{t,_:=time.Parse(time.RFC3339Nano,v);return t}
 
 func (a *app) itineraryPDF(w http.ResponseWriter,r *http.Request,member bool){
  var id,number,bookingCode,title,status,customerID string
