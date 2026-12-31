@@ -514,3 +514,13 @@ Untuk setiap pembaruan Master, catat:
 - CMS fixture berhasil memperbarui H1, ringkasan langsung di dalam `.bt-hero-content`, dan gambar `.bt-hero-bg`.
 - Deployment GitHub Pages berhasil pada commit `1a9eda6d41fc567758e92c139c4d55b0b4c55e78`.
 - Validasi keseluruhan masih gagal di tes shared-shell `about-us.html` (assertion lebar search navbar); kegagalan tidak berasal dari Bedugul. Tes Bedugul selesai sukses sebelum suite tersebut berjalan.
+
+
+## 31 Desember 2026 — Perbaikan hero, CTA, atribusi foto, dan kartu One Day Tour Bedugul
+
+- Memastikan hero Bedugul benar-benar full-bleed selebar viewport, bukan hanya selebar container konten; isi hero tetap memakai `.bt-wrap` dari master.
+- Mengganti ikon Font Awesome eksternal pada dua CTA hero dengan SVG inline agar ikon selalu tampil tanpa bergantung pada pemuatan font pihak ketiga.
+- Menampilkan atribusi `Foto: Lucas Tran / Pexels` pada foto hero dan menjadikan Pexels tautan yang dapat dibuka.
+- Mengembalikan struktur visual mandiri untuk kartu destinasi Bedugul dan rekomendasi One Day Tour: grid desktop/tablet, kartu horizontal mobile, gambar terukur, isi fleksibel, tipografi dan CTA konsisten. Tidak mengubah isi/rute kartu.
+- Memperluas browser smoke test untuk memeriksa lebar hero viewport, dua ikon SVG, tautan atribusi, jumlah/struktur kartu, dan layout pada 320/390/768/1280px.
+- Status: implementasi dan validasi/deployment menunggu workflow; belum mengklaim live sampai hasil workflow diperiksa.
