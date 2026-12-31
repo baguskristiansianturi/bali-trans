@@ -5,20 +5,20 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 .bedugul-landing-page{--ink:#172b4d;--body:#52657a;--muted:#718096;--line:#e5eaf0;--pale:#f6f8fb;width:100%;max-width:100%;min-width:0;margin:0;padding:0;overflow:hidden;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .bedugul-landing-page img{display:block;max-width:100%}
 .bedugul-landing-page h1,.bedugul-landing-page h2,.bedugul-landing-page h3,.bedugul-landing-page p{overflow-wrap:anywhere}
-.bedugul-landing-page .dolphin-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:315px;margin:0;padding:0;overflow:hidden;background:#17385f}
+.bedugul-landing-page .bt-hero{position:relative;isolation:isolate;display:flex;align-items:center;width:100%;min-height:315px;margin:0;padding:0;overflow:hidden;background:#17385f}
 .bedugul-landing-page .dolphin-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,25,43,.84),rgba(5,25,43,.70) 48%,rgba(5,25,43,.20) 100%);pointer-events:none}
-.bedugul-landing-page .bedugul-hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 48%}
+.bedugul-landing-page .bt-hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 48%}
 
-.bedugul-landing-page .dolphin-hero-content{position:relative;z-index:1;width:min(826px,calc(70vw - 33.6px));max-width:826px;min-width:0;margin-left:max(24px,calc((100vw - 1180px)/2));padding:70px 0 69px;color:#fff}
+.bedugul-landing-page .bt-hero-copy{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding:70px 0 69px}.bedugul-landing-page .dolphin-hero-content{position:relative;z-index:1;width:70%;max-width:none;min-width:0;margin:0;padding:0;color:#fff}
 .bedugul-landing-page .dolphin-hero-photo-credit{position:absolute;right:max(20px,calc((100vw - 1180px)/2));bottom:9px;z-index:1;color:rgba(255,255,255,.78);font-size:9px;line-height:1.4;text-decoration:none}
 .bedugul-landing-page .dolphin-hero-photo-credit:hover{color:#fff;text-decoration:underline}
 .bedugul-landing-page .dolphin-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;color:rgba(255,255,255,.82);font-size:11px;line-height:1.5}
 .bedugul-landing-page .dolphin-breadcrumb a{color:inherit;text-decoration:none}
 .bedugul-landing-page .dolphin-breadcrumb [aria-current]{color:#fff;font-weight:600}
 .bedugul-landing-page .dolphin-eyebrow{display:block;margin:0 0 11px;color:#c5e8ff;font-size:10px;font-weight:600;letter-spacing:.15em;line-height:1.5}
-.bedugul-landing-page .dolphin-hero h1{max-width:650px;margin:10px 0 8px;color:#fff;font-family:Manrope,Inter,system-ui,sans-serif;font-size:48px;font-weight:700;letter-spacing:-.035em;line-height:1.16}
+.bedugul-landing-page .dolphin-hero h1{max-width:100%;margin:10px 0 8px;color:#fff;font-family:Manrope,Inter,system-ui,sans-serif;font-size:48px;font-weight:700;letter-spacing:-.035em;line-height:1.16}
 .bedugul-landing-page .dolphin-hero .dolphin-hero-subtitle{margin:0 0 12px;color:#e2eaf0;font-size:clamp(17px,2vw,22px);font-weight:500;line-height:1.35}
-.bedugul-landing-page .dolphin-hero p{max-width:620px;margin:0 0 15px;color:rgba(255,255,255,.94);font-size:16px;line-height:1.55}
+.bedugul-landing-page .dolphin-hero p{max-width:100%;margin:0 0 15px;color:#fff;font-size:16px;line-height:1.55}
 .bedugul-landing-page .dolphin-hero-facts{display:flex;flex-wrap:wrap;gap:10px 20px;margin:17px 0 20px}
 .bedugul-landing-page .dolphin-hero-facts span{color:#f1f5f8;font-size:12px;font-weight:500}
 .bedugul-landing-page .dolphin-hero-facts i{margin-right:5px;color:#b7c8d4}
@@ -101,10 +101,10 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
 }
 @media(max-width:700px){
- .bedugul-landing-page .dolphin-hero{min-height:350px;align-items:flex-end;padding:0;background:#17385f}
- .bedugul-landing-page .bedugul-hero-bg{object-position:58% center}
+ .bedugul-landing-page .bt-hero{min-height:350px;align-items:flex-end;padding:0;background:#17385f}
+ .bedugul-landing-page .bt-hero-bg{object-position:61% center}
  .bedugul-landing-page .dolphin-hero::after{background:linear-gradient(0deg,rgba(5,25,43,.88),rgba(5,25,43,.60) 58%,rgba(5,25,43,.22))}
- .bedugul-landing-page .dolphin-hero-content{width:100%;max-width:none;margin:0;padding:65px 16px 20px}
+ .bedugul-landing-page .bt-hero-copy{width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));padding:65px 0 20px}.bedugul-landing-page .dolphin-hero-content{width:100%;max-width:none;margin:0;padding:0}
  .bedugul-landing-page .dolphin-hero-photo-credit{right:12px;bottom:5px;font-size:8px}
  .bedugul-landing-page .dolphin-breadcrumb{margin-bottom:18px;font-size:10px}
  .bedugul-landing-page .dolphin-eyebrow{font-size:9px}
@@ -149,7 +149,6 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 }
 @media(max-width:360px){
  .bedugul-landing-page .dolphin-benefits{grid-template-columns:minmax(0,1fr)}
- .bedugul-landing-page .dolphin-hero{padding-inline:14px}
  .bedugul-landing-page .dolphin-timeline{padding:9px}
  .bedugul-landing-page .dolphin-timeline-item{grid-template-columns:22px 42px minmax(0,1fr);gap:6px}
 }
@@ -192,3 +191,6 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .bedugul-hero-actions{gap:6px}
  .bedugul-landing-page .bedugul-hero-actions .dolphin-primary-cta{padding-inline:4px;font-size:11px}
 }
+
+/* Match the homepage hero breakpoint and shell geometry, including the 701–760px range. */
+@media(max-width:760px){.bedugul-landing-page .bt-hero{min-height:350px;align-items:flex-end}.bedugul-landing-page .bt-hero-bg{object-position:61% center}.bedugul-landing-page .bt-hero-copy{width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));padding:65px 0 20px}.bedugul-landing-page .dolphin-hero-content{width:100%}}
