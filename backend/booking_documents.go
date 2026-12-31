@@ -79,6 +79,18 @@ func ensureBookingDocuments(ctx context.Context, tx pgx.Tx, bookingID string, ac
  return nil
 }
 
+func (a *app) issueBookingDocuments(w http.ResponseWriter,r *http.Request){
+ tx,err:=a.db.Begin(r.Context());if err!=nil{writeError(w,500,"gagal memulai penerbitan dokumen");return};defer tx.Rollback(r.Context())
+ var status string
+ err=tx.QueryRow(r.Context(),"SELECT status FROM bookings WHERE id=$1 FOR UPDATE",r.PathValue("id")).Scan(&status)
+ if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"booking tidak ditemukan");return};if err!=nil{writeError(w,400,"booking tidak valid");return}
+ if status!="confirmed"&&status!="completed"{writeError(w,409,"dokumen pesanan hanya dapat diterbitkan untuk booking terkonfirmasi atau selesai");return}
+ if err=ensureBookingDocuments(r.Context(),tx,r.PathValue("id"),r.Context().Value(sessionUserKey));err!=nil{writeError(w,500,"gagal melengkapi dokumen pesanan: "+err.Error());return}
+ if status=="completed"{if _,err=tx.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE booking_id=$1 AND status IN ('pending_payment','issued')",r.PathValue("id"));err!=nil{writeError(w,500,"gagal menutup voucher booking selesai");return}}
+ if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"dokumen pesanan gagal disimpan");return}
+ writeJSON(w,200,map[string]any{"issued":true,"booking_id":r.PathValue("id")})
+}
+
 func (a *app) bookingDocuments(w http.ResponseWriter,r *http.Request,member bool){
  id:=r.PathValue("id")
  var bookingCode,customerID,status string
