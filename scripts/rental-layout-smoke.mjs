@@ -348,7 +348,7 @@ try {
       const mobileRequestCountBeforeRefresh=availabilityRequestCount;
       backendHasInventory=false;
       await page.waitForTimeout(22000);
-      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+1,'mobile: active search refreshes again within the 20-second polling window');
+      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+8,'mobile: seven calendar dates and the active search refresh within the 20-second polling window');
       const emptyState=await page.locator('#vehicleList .bt-vehicle-empty').textContent();
       assert.match(emptyState,/Tidak ada kendaraan/i,'mobile: a vehicle booked through another channel disappears from the active search after refresh');
     }
