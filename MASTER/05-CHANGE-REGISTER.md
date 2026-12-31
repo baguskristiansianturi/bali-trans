@@ -191,3 +191,11 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Regression pada 320–390px menemukan `.bt-rental-main-column` mewarisi `align-self:start` dari desktop; pada flex-column mobile hal ini membuat lebar kolom mengikuti intrinsic/max-content (hingga sekitar 456px) walaupun wrapper hanya 296px.
 - Aturan mobile sekarang mengembalikan kolom armada dan panel fasilitas ke `align-self:stretch;width:100%;min-width:0`, sehingga keduanya mengikuti lebar kontainer secara nyata, bukan sekadar menyembunyikan overflow dokumen.
 - Regression menambahkan assertion lebar kolom armada, panel fasilitas, dan kartu kendaraan terhadap lebar kontainer pada viewport 320, 360, dan 390px.
+
+
+## 1 Januari 2027 — Status verifikasi dan deployment layout rental mobile
+- [x] Regression Playwright halaman rental lulus pada viewport 320, 360, 390, 768, dan 1280px. Pemeriksaan mencakup lebar kolom utama/panel/kartu terhadap kontainer, tidak ada horizontal overflow, urutan fleet sebelum fasilitas, inset foto mobile, dan hover desktop tanpa transform/zoom.
+- [x] JavaScript syntax dan route/content reference checks lulus.
+- [x] GitHub Pages deployment run `53022149322` SUCCESS pada commit `d7997d598b1e1c19dbf1288746915b2022ba9d9e`; URL publik: `https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html`.
+- [x] Bali Trans SEO Monitor run `53022149679` SUCCESS.
+- [ ] Workflow validasi sumber keseluruhan run `53022149365` masih gagal pada regression shared shell yang sudah ada: `about-us.html` open search tidak memenuhi proporsi sekitar 40% secondary navbar. Langkah regression rental pada workflow yang sama telah lulus; kegagalan tersebut bukan berasal dari halaman sewa mobil.
