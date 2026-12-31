@@ -41,7 +41,8 @@ Peta ini menjelaskan pembagian tanggung jawab, bukan menyatakan bahwa setiap bag
 Kerangka global tidak digunakan pada setiap halaman.
 
 Pengecualian yang diketahui:
-- booking-form.html merupakan formulir pemesanan khusus dan acuan utama desain formulir bersama.
+- booking-form.html merupakan formulir pemesanan khusus untuk alur layanan lama.
+- bedugul-booking.html merupakan alur pemesanan Bedugul tiga tahap (detail, review/pembayaran, konfirmasi UI); harga dibaca dari katalog API, tetapi submit belum terhubung ke endpoint create-booking.
 - bali-airport-transfer-checkout.html merupakan halaman checkout khusus.
 - watersport-checkout.html merupakan halaman checkout khusus olahraga air.
 - Mode checkout SPA menggunakan checkout-mode; kerangka global dan navigasi bawah seluler sengaja disembunyikan.
@@ -394,3 +395,12 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 ### Pembaruan 31 Desember 2026 — Bedugul One Day Tour
 
 Template One Day Tour kini menetapkan hero full-bleed viewport dengan isi mengikuti `.bt-wrap` master, CTA memakai ikon SVG inline, atribusi foto memiliki tautan Pexels, dan kartu rekomendasi destinasi/tur memiliki aturan layout mandiri yang responsif. Pemeriksaan browser khusus mengukur hero, ikon, atribusi, dan struktur kartu pada empat viewport. Status akhir deployment dicatat pada Roadmap dan Change Register setelah workflow selesai.
+
+
+## Alur pemesanan Bedugul — 31 Desember 2026
+
+- Halaman: `bedugul-booking.html`; gaya: `assets/css/pages/bedugul-booking.css`; perilaku: `assets/js/pages/bedugul-booking.js`.
+- CTA hero Bedugul menuju halaman tersebut. Penyesuaian CTA di `bedugul-live.js` menjaga tujuan booking Bedugul tetap kanonis walau CMS mengirim URL CTA lama.
+- Rate dibaca dari `GET /api/v1/catalog/products/bedugul-tour-bali`; Regular dikenali sebagai tarif per kendaraan dan Inclusive sebagai tarif per orang. Kuantitas menentukan total.
+- Tahap 2 hanya mengizinkan Bayar nanti di hari tour. Metode transfer dan online payment bersifat disabled/terkunci.
+- Tahap 3 adalah konfirmasi antarmuka, bukan bukti reservasi tersimpan. Belum ada integrasi create-booking, invoice, pembayaran, atau penyimpanan server pada alur ini.
