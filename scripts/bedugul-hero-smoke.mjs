@@ -146,6 +146,7 @@ try {
         description: hero.querySelector('.bt-hero-content > p')?.textContent.trim(),
         image: bg?.getAttribute('src'),
         credit: hero.querySelector('.bedugul-hero-photo-credit')?.textContent.trim(),
+        creditPosition: hero.querySelector('.bedugul-hero-photo-credit') ? getComputedStyle(hero.querySelector('.bedugul-hero-photo-credit')).position : null,
         bookingText: hero.querySelector('.bedugul-booking-cta')?.innerText.trim(),
         bookingHref: hero.querySelector('.bedugul-booking-cta')?.getAttribute('href'),
         itineraryText: hero.querySelector('.bedugul-itinerary-cta')?.innerText.trim(),
@@ -160,6 +161,7 @@ try {
     assert.ok(content.description?.length > 20);
     assert.ok(content.image?.includes('images.pexels.com'));
     assert.match(content.credit || '', /Lucas Tran \/ Pexels/);
+    assert.equal(content.creditPosition, 'absolute', 'Bedugul photo credit must be removed from the hero flex content flow');
     assert.equal(content.buttonCount, 2);
     assert.equal(content.bookingText, 'Booking sekarang');
     assert.ok(content.bookingHref?.startsWith('https://wa.me/'));
