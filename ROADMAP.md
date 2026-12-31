@@ -718,3 +718,10 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Browser smoke hero Bedugul vs homepage berhasil pada 320/390/768/1280px: tinggi render masing-masing 459/366/460/436px; lebar container isi 296/366? /716/1180px; posisi kiri/kanan hero content sejajar dengan navbar dan footer. Kredit foto terverifikasi `position:absolute` dan tidak menyusutkan flex container.
 - [x] Perilaku navbar bersama dan scroll-search handoff homepage/Bedugul lulus dalam smoke test.
 - [ ] Validasi penuh masih berhenti pada regression existing `about-us.html`: field search saat terbuka tidak memenuhi assertion lebar sekitar 40% secondary navbar shell. Ini terpisah dari hero/navbar Bedugul.
+
+
+## 31 Desember 2026 — Perbaikan sticky navbar Bedugul
+- [x] Menemukan konflik `overflow-x:hidden` pada elemen root halaman Bedugul yang mengganggu perilaku sticky navbar bersama.
+- [x] Mengganti root horizontal overflow menjadi `overflow-x:clip` agar clipping horizontal tetap terjaga tanpa membuat scroll container yang menghalangi sticky.
+- [x] Menambahkan browser regression yang menggulir homepage dan Bedugul sungguhan lalu memeriksa posisi header tetap di top viewport.
+- [ ] Menunggu hasil browser regression dan deployment commit perbaikan ini.
