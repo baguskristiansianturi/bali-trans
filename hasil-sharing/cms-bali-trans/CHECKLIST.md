@@ -1066,3 +1066,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Regression test membedakan mode 320px, 341–1024px, dan desktop.
 - [ ] Jalankan regression browser terbaru dan verifikasi deployment terbaru.
 - [x] Memperbaiki regression test agar breakpoint kartu diuji pada blok pengukuran kartu yang benar (bukan blok navbar/hero).
+
+
+## 1 Januari 2027 — penyempurnaan hero sewa mobil pada mobile
+- [x] Menghapus penyebab tinggi berlebih pada layar kecil: min-height konten hero 374px di breakpoint <=380px.
+- [x] Hero mobile sekarang mengikuti tinggi konten aktual; padding atas/bawah diringkas.
+- [x] Skala judul dan deskripsi mobile diturunkan agar hierarki lebih seimbang.
+- [x] Form pencarian dipertahankan dalam grid dua kolom dengan CTA yang mudah disentuh dan tidak keluar viewport.
+- [x] Aturan booking form mobile yang bertumpuk dikonsolidasikan menjadi satu aturan responsif.
+- [x] Regression test mengukur tinggi hero, skala tipografi, tinggi form, dan batas tombol pada 320/360/390px.
+- [ ] Jalankan browser regression terbaru dan verifikasi deployment GitHub Pages.
