@@ -25,7 +25,9 @@ try {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     await page.route('**/fleet/availability*', async route => {
       const vehicleCodes=['calya','avanza','ertiga','rush','xpander','reborn','zenix','fortuner','denza','alphard','lexus-lm','hiace-premio','hiace-commuter','long-elf','bus-25','bus-30','bus-35','bus-40'];
-      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:true}))})});
+      const params=new URL(route.request().url()).searchParams;
+      const startDate=params.get('start_date'),endDate=params.get('end_date');
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:vehicleCodes.map(vehicle_code=>({vehicle_code,available:true})),total:vehicleCodes.length,start_date:startDate,end_date:endDate,inventory_source:'physical_units_and_shared_calendar',checked_at:new Date().toISOString()})});
     });
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
