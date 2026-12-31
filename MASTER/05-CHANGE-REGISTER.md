@@ -390,6 +390,7 @@ Untuk setiap pembaruan Master, catat:
 - Mengubah ritme konten menjadi 60px antarsection: 30px padding bawah section sebelumnya ditambah 30px padding atas section berikutnya; section pembuka memiliki jarak 60px dari hero.
 - Menyamakan aturan pada desktop, tablet, dan mobile; menghapus pengurangan padding section pada breakpoint 900px dan 640px.
 - Semua heading section diratakan ke kiri, termasuk heading section FAQ dan CTA penutup. Konten CTA “Perlu bantuan menentukan pilihan?” tetap berada di sisi kiri.
+- Panel bantuan “Perlu bantuan menentukan pilihan?” diperlakukan sebagai container tersendiri dengan jarak atas 60px dari langkah pemesanan; override mobile yang sebelumnya 23px dihapus.
 - Mengubah cache key CSS agar browser mengambil stylesheet terbaru.
 - Browser regression diperluas untuk menguji padding section, jarak pembuka/penutup, alignment heading, dan overflow pada 320/390/768/1280px.
 - Status validasi dan deployment: menunggu workflow commit terbaru; belum ada klaim verifikasi live.
