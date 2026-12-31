@@ -73,7 +73,7 @@ list.addEventListener('click',e=>{const card=e.target.closest('.bt-vehicle-card'
 list.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const card=e.target.closest('.bt-vehicle-card');if(!card||e.target.closest('a,button'))return;e.preventDefault();const url=card.dataset.detailUrl;if(url)window.location.href=url;});
 function centerCategoryTab(button){if(!button||!window.matchMedia('(max-width:760px)').matches)return;const target=button.offsetLeft-(tabs.clientWidth-button.offsetWidth)/2;const max=Math.max(0,tabs.scrollWidth-tabs.clientWidth);tabs.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:'smooth'});}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;activeCategory=b.dataset.category;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));centerCategoryTab(b);render();});
-const pickup=$('pickupDate'),ret=$('returnDate'),todayDate=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
+const pickup=$('pickupDate'),ret=$('returnDate'),todayDate=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
 const today=todayDate();
 [pickup,ret].forEach(input=>{input.min=today;input.addEventListener('blur',()=>{if(!input.value)input.type='text';});});
 pickup.addEventListener('change',()=>{ret.min=pickup.value||today;if(ret.value&&ret.value<=pickup.value){ret.value='';ret.type='text';}});
@@ -89,8 +89,8 @@ async function loadAvailabilityPreview(force=false){
  if(availabilityPreview.promise)return availabilityPreview.promise;
  if(availabilityPreview.state==='ready'&&!force&&Date.now()-availabilityPreview.lastRefresh<20000)return;
  const hadUsableSnapshot=availabilityPreview.state==='ready'&&availabilityPreview.days.length>0;availabilityPreview.state='loading';updateAvailabilityPreviewNodes(hadUsableSnapshot);
- const baliToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const [year,month,day]=baliToday.split('-').map(Number);
+ const baliParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
+ const year=Number(baliParts.year),month=Number(baliParts.month),day=Number(baliParts.day);
  const dates=Array.from({length:7},(_,index)=>{const d=new Date(Date.UTC(year,month-1,day+index));const iso=[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');return {iso,label:new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'}).format(d)};});
  const request=Promise.allSettled(dates.map(async date=>{
   const q=new URLSearchParams({start_date:date.iso,end_date:date.iso});
@@ -116,7 +116,7 @@ async function loadAvailabilityPreview(force=false){
 async function loadAvailability(startDate,endDate,passengers){
  const q=new URLSearchParams({start_date:startDate,end_date:endDate}),response=await fetch(API_ORIGIN+'/fleet/availability?'+q.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
  if(!response.ok)throw new Error('Ketersediaan armada gagal dimuat ('+response.status+').');
- const data=await response.json(),items=data.items||[],map=new Map(items.map(x=>[String(x.vehicle_code||'').trim().toLowerCase(),normalizeAvailability(x)]));
+ const data=await response.json();if(data.start_date!==startDate||data.end_date!==endDate||data.inventory_source!=='physical_units_and_shared_calendar'||!Array.isArray(data.items))throw new Error('Respons kalender armada tidak sesuai tanggal atau sumber inventaris backend.');const items=data.items,map=new Map(items.map(x=>[String(x.vehicle_code||'').trim().toLowerCase(),normalizeAvailability(x)]));
  fleet.forEach(v=>{const result=map.get(v.id.toLowerCase())||{available:false,status:'unavailable'};v.availabilityKnown=true;v.availabilityStatus=result.status;v.available=result.available===true;});
  availabilityKnown=true;
  return {pendingPartnerCount:items.filter(x=>x.availability_status==='needs_partner_confirmation').length,leadTimeCount:items.filter(x=>x.availability_status==='booking_window_not_open').length};
