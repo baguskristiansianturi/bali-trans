@@ -103,4 +103,6 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Panel sticky berhenti 50px di atas divider bersama. Grid berakhir 50px di bawah divider, dan CTA dimulai tepat 50px setelah divider. Sticky tetap terikat pada tinggi daftar armada, bukan konten lain.
 - Mobile/tablet tetap memakai urutan dan styling existing tanpa pseudo-divider lintas kolom dan tanpa sticky.
 - Regression browser mengukur lebar divider bersama, keselarasan terhadap garis akhir fleet, jarak panel dan CTA 50px, serta viewport 390/768/1280px.
+- Implementation detail: the divider remains the existing `.bt-fleet-list-end` element rendered with the vehicle list; on desktop its width spans the 40px gutter and 340px sidebar. No extra pseudo-element or JavaScript geometry handler is introduced.
+
 - Perubahan hanya CSS/HTML cache dan regression test; tidak menambah JavaScript runtime, request jaringan, font, gambar, atau metadata SEO.
