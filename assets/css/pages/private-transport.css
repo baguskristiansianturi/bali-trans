@@ -1269,7 +1269,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-main-column{align-self:start;margin:0;padding:0}
  .bt-rental-main-column>.bt-rental-fleet{padding-bottom:50px}
  .bt-rental-page #fleet .bt-fleet-list-end{
-  margin-top:50px;
+  margin-top:39px;
   width:calc(100% + 380px);
   background:#dfe8ee;
  }
