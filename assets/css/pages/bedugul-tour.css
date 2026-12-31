@@ -9,7 +9,7 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
 .bedugul-landing-page .dolphin-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,25,43,.84),rgba(5,25,43,.70) 48%,rgba(5,25,43,.20) 100%);pointer-events:none}
 .bedugul-landing-page .bedugul-hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 48%}
 
-.bedugul-landing-page .dolphin-hero-content{position:relative;z-index:1;width:min(826px,calc(70vw - 28px));max-width:826px;min-width:0;margin-left:max(20px,calc((100vw - 1180px)/2));padding:18px 0;color:#fff}
+.bedugul-landing-page .dolphin-hero-content{position:relative;z-index:1;width:min(826px,calc(70vw - 28px));max-width:826px;min-width:0;margin-left:max(20px,calc((100vw - 1180px)/2));padding:70px 0 69px;color:#fff}
 .bedugul-landing-page .dolphin-hero-photo-credit{position:absolute;right:max(20px,calc((100vw - 1180px)/2));bottom:9px;z-index:1;color:rgba(255,255,255,.78);font-size:9px;line-height:1.4;text-decoration:none}
 .bedugul-landing-page .dolphin-hero-photo-credit:hover{color:#fff;text-decoration:underline}
 .bedugul-landing-page .dolphin-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;color:rgba(255,255,255,.82);font-size:11px;line-height:1.5}
@@ -101,10 +101,10 @@ body.bt-bedugul-page * ,body.bt-bedugul-page *::before,body.bt-bedugul-page *::a
  .bedugul-landing-page .dolphin-description-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
 }
 @media(max-width:700px){
- .bedugul-landing-page .dolphin-hero{min-height:350px;padding:0;background:#17385f}
+ .bedugul-landing-page .dolphin-hero{min-height:350px;align-items:flex-end;padding:0;background:#17385f}
  .bedugul-landing-page .bedugul-hero-bg{object-position:58% center}
  .bedugul-landing-page .dolphin-hero::after{background:linear-gradient(0deg,rgba(5,25,43,.88),rgba(5,25,43,.60) 58%,rgba(5,25,43,.22))}
- .bedugul-landing-page .dolphin-hero-content{width:100%;max-width:none;margin:0;padding:24px 16px 28px}
+ .bedugul-landing-page .dolphin-hero-content{width:100%;max-width:none;margin:0;padding:65px 16px 20px}
  .bedugul-landing-page .dolphin-hero-photo-credit{right:12px;bottom:5px;font-size:8px}
  .bedugul-landing-page .dolphin-breadcrumb{margin-bottom:18px;font-size:10px}
  .bedugul-landing-page .dolphin-eyebrow{font-size:9px}
