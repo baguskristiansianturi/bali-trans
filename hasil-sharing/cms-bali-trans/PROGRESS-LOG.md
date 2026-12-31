@@ -1605,3 +1605,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Koreksi sesuai klarifikasi: tinggi hero pada screenshot sudah benar dan tidak boleh dipendekkan. Masalahnya adalah seluruh isi hero (eyebrow, judul, deskripsi, filter) terlalu rendah dengan ruang kosong berlebihan di atas judul.
 - Menggeser grup konten mobile ke atas secara utuh menggunakan transform responsif 48–76px; ukuran hero, ukuran teks, background, dan jarak internal antarkomponen tidak diubah. Pergeseran ini sekaligus menambah ruang setelah filter sebelum batas bawah hero.
 - Status browser/Pages untuk revisi ini menunggu workflow terbaru.
+
+
+## 1 Januari 2027 — harga dan kalender ketersediaan kartu armada desktop/tablet
+
+- Permintaan: desktop menempatkan harga di kanan atas sejajar dengan kapasitas penumpang/bagasi. Posisi harga lama menampilkan "Available" dan tanggal availability aktual sekitar 7 hari ke depan. Tombol Lihat Detail memiliki ruang aksi khusus sekitar 70px. Tablet menampilkan tanggal lebih sedikit sesuai lebar. Mobile tidak menampilkan kalender.
+- Implementasi: markup kartu kini memisahkan baris spesifikasi/harga, area kalender, harga khusus mobile, dan aksi detail. Desktop menampilkan 7 tanggal, tablet menampilkan 4 tanggal, mobile menyembunyikan kalender dan tetap memakai harga pada posisi ringkas.
+- Kalender meminta endpoint `/fleet/availability` dengan rentang satu hari untuk masing-masing tanggal selama tujuh hari ke depan. Permintaan dikirim paralel dengan `cache: no-store`; tiap tanggal diberi status tersedia/tidak tersedia/tidak diketahui berdasarkan respons API. Jika endpoint gagal, UI tidak mengarang status.
+- Regression browser diperluas dengan mock API untuk menguji 7 tanggal desktop, 4 tanggal tablet, tidak ada kalender mobile, harga kanan atas, dan lebar aksi detail.
+- Status CI/Pages menunggu hasil workflow commit terbaru.
