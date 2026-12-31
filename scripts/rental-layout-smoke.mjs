@@ -75,6 +75,37 @@ try {
       assert.ok(Math.abs(shell.contentWidth - shell.copyWidth) <= 1, 'mobile: hero content uses the full master container');
     }
 
+    const vehicleFrame = await page.evaluate(() => {
+      const card = document.querySelector('#vehicleList .bt-vehicle-card');
+      const photo = card?.querySelector('.bt-vehicle-photo');
+      const copy = card?.querySelector('.bt-vehicle-copy');
+      if (!card || !photo || !copy) return null;
+      const cardRect = card.getBoundingClientRect();
+      const photoRect = photo.getBoundingClientRect();
+      const copyRect = copy.getBoundingClientRect();
+      return {
+        cardLeft: cardRect.left,
+        cardWidth: cardRect.width,
+        photoLeft: photoRect.left,
+        photoRight: photoRect.right,
+        photoWidth: photoRect.width,
+        copyLeft: copyRect.left,
+        photoMarginLeft: getComputedStyle(photo).marginLeft,
+        columns: getComputedStyle(card).gridTemplateColumns
+      };
+    });
+    assert.ok(vehicleFrame, viewport.label + ': first vehicle photo frame exists');
+    if (viewport.width >= 1025) {
+      assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 11) <= 1, 'desktop: photo frame keeps 10px inset from the card left border');
+      assert.ok(Math.abs(parseFloat(vehicleFrame.photoMarginLeft) - 10) <= 0.1, 'desktop: photo frame margin is exactly 10px');
+      const basePhotoTrack = (vehicleFrame.cardWidth - 2) * .32;
+      assert.ok(Math.abs(vehicleFrame.photoWidth - (basePhotoTrack + 10)) <= 2, 'desktop: photo frame right edge extends 20px while its left edge is inset 10px');
+      assert.ok(vehicleFrame.copyLeft - vehicleFrame.cardLeft >= basePhotoTrack + 20, 'desktop: vehicle information column shifts right with the wider photo track');
+    } else {
+      assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': original photo frame alignment remains unchanged below desktop');
+      assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': original photo frame begins at the card border');
+    }
+
     const layout = await page.evaluate(() => {
       const grid = document.querySelector('.bt-rental-content-layout');
       const main = document.querySelector('.bt-rental-main-column');

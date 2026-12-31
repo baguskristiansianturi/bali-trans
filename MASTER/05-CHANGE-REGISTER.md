@@ -169,3 +169,10 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Properti `image` pada data kendaraan Toyota Fortuner dan Toyota Rush di `assets/js/pages/private-transport-form.js` kini menunjuk ke aset tersebut. Kedua foto hanya digunakan pada thumbnail kartu katalog halaman sewa mobil.
 - Cache-buster script pada `sewa-mobil-bali.html` diperbarui. Harga, kategori, tautan detail, markup kartu, CSS, hero, dan aturan ketersediaan tidak diubah.
 - Perlu verifikasi CI, GitHub Pages deployment, serta respons HTTP kedua aset dan halaman publik setelah commit.
+
+
+## 1 Januari 2027 — Penyesuaian frame foto kendaraan khusus desktop
+- Hanya pada breakpoint desktop (min-width 1025px), kolom foto kartu armada diperlebar dengan menggeser batas kanan track gambar 20px dan memberi inset kiri 10px dari border kartu. Kolom informasi kendaraan mengikuti track yang lebih lebar sehingga konten bergeser ke kanan secara proporsional.
+- Aturan mobile dan tablet tidak diubah: margin foto tetap 0, grid card dan object-position tetap memakai desain responsif yang sudah ada. Tablet tetap memakai foto penuh sesuai lebar track aslinya.
+- Cache-buster stylesheet diperbarui dan `scripts/rental-layout-smoke.mjs` diberi pemeriksaan geometri frame desktop serta pemeriksaan bahwa mobile/tablet tetap tanpa inset tambahan.
+- Tidak mengubah foto, crop, harga, isi kartu, navigasi, atau logika ketersediaan.

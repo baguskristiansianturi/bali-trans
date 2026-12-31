@@ -1269,6 +1269,9 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
   column-gap:40px;
  }
  .bt-rental-main-column{align-self:start;margin:0;padding:0}
+ /* Desktop only: pull the photo frame 10px off the left border and extend its right edge 20px. The copy column follows the wider media track. */
+ .bt-rental-page .bt-vehicle-card{grid-template-columns:minmax(0,calc(32% + 20px)) minmax(0,1fr)}
+ .bt-rental-page .bt-vehicle-photo{margin-left:10px}
  .bt-rental-main-column>.bt-rental-fleet{padding-bottom:50px}
  .bt-rental-page #fleet .bt-fleet-list-end{
   margin-top:39px;
