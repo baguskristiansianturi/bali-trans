@@ -121,9 +121,9 @@ Halaman hanya menyediakan konten di dalam `.bt-hero-content`; semua geometri ber
 
 ## 8. Temuan akar masalah Bedugul — 31 Desember 2026
 
-Hero sebelumnya memakai selector langsung `.bt-hero > .bt-hero-copy` yang menetapkan `width:100%`, `max-width:none`, dan `margin:0`. Karena `.bt-hero-copy` juga merupakan elemen `.bt-wrap`, aturan tersebut mengalahkan kontrak container 1180px yang seharusnya memusatkan isi. Akibatnya isi hero mulai dari tepi viewport (x=0), bukan dari tepi container navbar/footer.
+Audit lanjutan menemukan dua sumber pergeseran yang berbeda. Pertama, selector `.bt-hero > .bt-hero-copy` pernah menetapkan `width:100%`, `max-width:none`, dan `margin:0`, sehingga membatalkan batas dan centering `.bt-wrap`. Selector tersebut dihapus. Kedua, halaman Bedugul memberi kelas `.bedugul-hero-photo-credit` pada kredit foto, tetapi stylesheet sebelumnya menargetkan `.dolphin-hero-photo-credit`. Karena aturan `position:absolute` tidak pernah cocok, kredit foto tetap menjadi flex item langsung di dalam hero dan menyusutkan `.bt-hero-copy`; pada viewport 320px lebar wrapper turun menjadi 285px dan mulai di x=0.
 
-Perbaikan yang benar adalah menghapus aturan pengganti tersebut dan menjaga `.bt-hero-copy` sebagai container `.bt-wrap` yang terpusat. Bidang hero sendiri cukup selebar parent (`width:100%`), sehingga tidak membutuhkan negative margin atau width viewport.
+Perbaikan lengkap: hero background memakai `width:100%` tanpa negative margin; `.bt-hero-copy` tetap container `.bt-wrap` terpusat; selector kredit foto diperbaiki agar elemen benar-benar `position:absolute` dan tidak ikut alur flex. Tes memeriksa lebar/posisi wrapper, garis container, dan posisi absolut kredit foto.
 
 Regression `scripts/bedugul-hero-smoke.mjs` memeriksa garis kiri/kanan hero content terhadap container navbar dan footer pada homepage dan Bedugul, selain membandingkan tinggi dan computed style hero.
 
