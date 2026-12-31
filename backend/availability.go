@@ -3,6 +3,7 @@ package main
 import (
  "context"
  "errors"
+ "fmt"
  "net/http"
  "sort"
  "strconv"
@@ -23,7 +24,7 @@ func (a *app) adminAvailability(w http.ResponseWriter,r *http.Request){
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"produk published tidak ditemukan");return};if err!=nil{writeError(w,400,"product_id tidak valid");return}
  requiresFleet:=productType=="car_rental"||productType=="transfer"||productType=="airport_transfer"||productType=="private_tour"||productType=="one_day_tour"||productType=="multi_day_tour"
  if !requiresFleet{writeJSON(w,200,map[string]any{"product_id":productID,"product_name":productName,"status":"inquiry_available","inventory_required":false,"note":"Produk ini tidak menggunakan alokasi unit armada otomatis."});return}
- rows,err:=a.db.Query(r.Context(),`SELECT m.id::text,m.make,m.model,COALESCE(c.minimum_units,1),u.id::text,COALESCE(u.unit_code,''),COALESCE(u.license_plate,''),COALESCE(m.passenger_capacity,0),u.ownership_type FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' LEFT JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND a.period && tstzrange($2,$3,'[)') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW())) WHERE c.product_id=$1 ORDER BY c.is_default DESC,m.make,m.model,u.unit_code`,productID,start,end)
+ rows,err:=a.db.Query(r.Context(),`SELECT m.id::text,m.make,m.model,COALESCE(c.minimum_units,1),u.id::text,COALESCE(u.unit_code,''),COALESCE(u.license_plate,''),COALESCE(m.passenger_capacity,0),u.ownership_type FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' LEFT JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=(($2::timestamptz AT TIME ZONE 'Asia/Makassar')::date) AND mb.ends_on>=(($3::timestamptz AT TIME ZONE 'Asia/Makassar')::date)) AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND a.period && tstzrange($2,$3,'[)') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW())) WHERE c.product_id=$1 ORDER BY c.is_default DESC,m.make,m.model,u.unit_code`,productID,start,end)
  if err!=nil{writeError(w,500,"gagal memeriksa ketersediaan armada");return};defer rows.Close()
  options:=[]availabilityModelOption{};index:=map[string]int{}
  for rows.Next(){var modelID,make,model string;var minimum int;var unitID,unitCode,plate,ownership *string;var capacity int
@@ -78,6 +79,17 @@ func (a *app) releaseBookingAllocation(w http.ResponseWriter,r *http.Request){
  if err=tx.Commit(r.Context());err!=nil{writeError(w,500,"gagal melepaskan alokasi");return};writeJSON(w,200,map[string]string{"allocation_id":r.PathValue("allocation_id"),"status":"released"})
 }
 
+func fleetCategoryLeadTimeDays(category string)(int,bool){
+ switch strings.ToLower(strings.TrimSpace(category)) {
+ case "reguler": return 2,true
+ case "premium": return 3,true
+ case "minivan": return 4,true
+ case "luxury": return 5,true
+ case "bus","super-bus": return 7,true
+ default: return 0,false
+ }
+}
+
 func hasAvailableRentalFleet(ctx context.Context,db *pgxpool.Pool,productID string,start,end time.Time,passengers int)(bool,error){
  var available bool
  err:=db.QueryRow(ctx,`SELECT EXISTS(SELECT 1 FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN LATERAL (SELECT COUNT(*) unit_count,COALESCE(SUM(COALESCE(u.passenger_capacity,0)),0) capacity FROM fleet_units u WHERE u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)'))) units ON TRUE WHERE c.product_id=$1 AND units.unit_count>=c.minimum_units AND units.capacity>=$4)`,productID,start,end,passengers).Scan(&available)
@@ -85,7 +97,7 @@ func hasAvailableRentalFleet(ctx context.Context,db *pgxpool.Pool,productID stri
 }
 func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string,start,end time.Time,passengers int,enforceInitialLeadTime bool)error{
  type candidate struct{model string;minimum int;unit string;capacity int;plate string}
- rows,err:=tx.Query(ctx,`SELECT m.id::text,c.minimum_units,u.id::text,COALESCE(m.passenger_capacity,0),COALESCE(u.license_plate,'') FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' WHERE c.product_id=$1 AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)')) ORDER BY c.is_default DESC,m.make,m.model,u.license_plate,u.id FOR UPDATE OF u SKIP LOCKED`,productID,start,end)
+ rows,err:=tx.Query(ctx,`SELECT m.id::text,c.minimum_units,u.id::text,COALESCE(m.passenger_capacity,0),COALESCE(u.license_plate,'') FROM catalog_product_vehicle_models c JOIN fleet_vehicle_models m ON m.id=c.vehicle_model_id AND m.status='active' JOIN fleet_units u ON u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned' WHERE c.product_id=$1 AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=(($2::timestamptz AT TIME ZONE 'Asia/Makassar')::date) AND mb.ends_on>=(($3::timestamptz AT TIME ZONE 'Asia/Makassar')::date)) AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks b WHERE b.fleet_unit_id=u.id AND b.status='active' AND b.period && tstzrange($2,$3,'[)')) AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations a WHERE a.fleet_unit_id=u.id AND a.status IN ('held','confirmed') AND (a.status<>'held' OR a.hold_expires_at IS NULL OR a.hold_expires_at>NOW()) AND a.period && tstzrange($2,$3,'[)')) ORDER BY c.is_default DESC,m.make,m.model,u.license_plate,u.id FOR UPDATE OF u SKIP LOCKED`,productID,start,end)
  if err!=nil{return err};candidates:=[]candidate{}
  for rows.Next(){var x candidate;if err:=rows.Scan(&x.model,&x.minimum,&x.unit,&x.capacity,&x.plate);err!=nil{rows.Close();return err};candidates=append(candidates,x)}
  rows.Close();if rows.Err()!=nil{return rows.Err()}
@@ -110,13 +122,12 @@ func reserveCarRentalFleet(ctx context.Context,tx pgx.Tx,productID,itemID string
     if err!=nil{return err}
     loc,locErr:=time.LoadLocation("Asia/Makassar");if locErr!=nil{return locErr}
     requestedDate:=start.In(loc).Format("2006-01-02")
+    lead,known:=fleetCategoryLeadTimeDays(category);if !known{return fmt.Errorf("kategori armada %q belum memiliki aturan lead time; minta admin memeriksa konfigurasi",category)}
+    earliestLead:=time.Now().In(loc).AddDate(0,0,lead).Format("2006-01-02")
+    if requestedDate<earliestLead {ready=false;break}
     if previousEnd!=nil {
-     earliest:=previousEnd.In(loc).AddDate(0,0,1).Format("2006-01-02")
-     if requestedDate<earliest {ready=false;break}
-    } else {
-     lead:=2;if category=="bus"||category=="super-bus"{lead=5}
-     earliest:=time.Now().In(loc).AddDate(0,0,lead).Format("2006-01-02")
-     if requestedDate<earliest {ready=false;break}
+     earliestAfterUse:=previousEnd.In(loc).AddDate(0,0,1).Format("2006-01-02")
+     if requestedDate<earliestAfterUse {ready=false;break}
     }
    }
    if !ready {continue}

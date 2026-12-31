@@ -1112,3 +1112,15 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Lead time dihitung per kategori: reguler/premium/luxury/minivan H-2; bus/super-bus H-5.
 - [x] Blokir tingkat model tetap mengalahkan status default tersedia.
 - [ ] Validasi SQL/backend build, respons API produksi per tanggal, dan browser UI setelah deployment Railway.
+
+
+## 1 Januari 2027 — kebijakan lead time dan sinkronisasi booking armada
+
+- [x] Tetapkan lead time booking website: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7.
+- [~] Terapkan aturan eksplisit per kategori pada backend; kategori yang tidak dikenal ditolak aman.
+- [~] Hapus fallback katalog yang pernah menganggap model tanpa unit fisik tersedia. Kalender publik hanya boleh menyatakan tersedia bila unit fisik aktif lolos pemeriksaan blokir/alokasi dan lead time.
+- [~] Booking admin dari kanal website/WhatsApp/Instagram/telepon/frontdesk menggunakan transaksi dan alokasi database yang sama. PostgreSQL exclusion constraint dan row lock SKIP LOCKED menjadi pengaman benturan.
+- [~] Refresh kalender publik setiap 20 detik pada desktop dan mobile; commit backend tercatat langsung, tampilan lintas sesi diperbarui melalui polling saat tab aktif.
+- [ ] Uji integrasi PostgreSQL seluruh kategori, booking serentak dua kanal, blokir model/unit, dan hanya satu booking memperoleh unit.
+- [ ] Uji beban dan ukur p95/p99 propagasi pada deployment aktif; target UI <=30 detik belum boleh diklaim lulus sebelum diukur.
+- [ ] Verifikasi status pending konfirmasi mitra Luxury; partner unit aktif saja belum merupakan suplai yang dikonfirmasi untuk tanggal tertentu.

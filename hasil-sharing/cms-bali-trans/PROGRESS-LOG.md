@@ -1638,3 +1638,13 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Perbaikan backend: katalog aktif menjadi fallback tersedia setelah lead time jika belum ada unit fisik aktif yang terdaftar. Jika unit fisik aktif sudah ada, status tetap dihitung berdasarkan booking/alokasi, blokir unit, dan kalender bersama. Blokir kalender model selalu tetap berlaku.
 - Aturan lead time: semua kategori selain bus/super-bus H-2; bus/super-bus H-5. Dengan tanggal lokal Bali 1 Jan 2027, mobil mulai 3 Jan dan bus mulai 6 Jan.
 - [ ] Menunggu build/deploy Railway dan pemeriksaan respons endpoint live; jangan menganggap UI sudah benar sebelum API mengembalikan true untuk tanggal yang memenuhi lead time.
+
+
+## 1 Januari 2027 — aturan lead time dan konsistensi kalender armada
+
+- Keputusan terbaru: booking website Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7. Admin dapat mengelola pengecualian/booking lintas kanal melalui dashboard, tetapi semua alokasi tetap masuk ke ledger armada yang sama.
+- Audit menemukan fallback katalog tanpa unit fisik pada backend/fleet_model_calendar.go yang bisa menghasilkan available=true hanya berdasarkan tanggal. Fallback ini dihapus; tanggal yang memenuhi lead time tidak dianggap tersedia tanpa unit fisik aktif.
+- backend/availability.go: lead time eksplisit per slug kategori; kategori tak dikenal ditolak aman. Pengecekan blokir kalender model ditambahkan pada pencarian admin dan alokasi booking. Lead time tetap diperiksa sekalipun unit pernah memiliki blokir/alokasi sebelumnya.
+- assets/js/pages/private-transport-form.js: kalender publik dijadwalkan refresh setiap 20 detik pada desktop/mobile. Ini batas polling sisi UI, bukan hasil ukur latensi produksi.
+- PostgreSQL exclusion constraint pada booking_vehicle_allocations dan row locking FOR UPDATE SKIP LOCKED menjadi mekanisme dasar pencegah double allocation; uji concurrency eksplisit, seluruh integration test, deployment dan pengukuran propagasi <=30 detik masih harus dijalankan.
+- Partner inventory: ownership_type=partner tersedia pada master unit, tetapi belum ada bukti konfirmasi suplai mitra per tanggal. Luxury tidak boleh dipublikasikan tersedia dari partner unit aktif semata.

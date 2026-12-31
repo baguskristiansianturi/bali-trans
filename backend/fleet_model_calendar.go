@@ -40,8 +40,10 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
    AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
     AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.period && tstzrange($3,$4,'[)'))
    AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=$2 AND mb.ends_on>=$1)
-   AND (
-    COALESCE((
+   AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date + CASE cat.slug
+     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'minivan' THEN 4
+     WHEN 'luxury' THEN 5 WHEN 'bus' THEN 7 WHEN 'super-bus' THEN 7 ELSE 366 END)
+   AND COALESCE((
      SELECT ($1::date >= ((MAX(prev.ends_at) AT TIME ZONE 'Asia/Makassar')::date + 1))
      FROM (
       SELECT bl.ends_at FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.ends_at<$3
@@ -49,28 +51,14 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
       SELECT al.ends_at FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
        AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.ends_at<$3
      ) prev
-    ),FALSE)
-    OR (
-     NOT EXISTS(
-      SELECT 1 FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.ends_at<$3
-      UNION ALL
-      SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
-       AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.ends_at<$3
-     )
-     AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date +
-       CASE WHEN cat.slug IN ('bus','super-bus') THEN 5 ELSE 2 END)
-    )
-   )
- )
- OR (
-  NOT EXISTS(SELECT 1 FROM fleet_units u0
-   WHERE u0.vehicle_model_id=m.id AND u0.operational_status='active' AND u0.ownership_type='owned')
-  AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date +
-   CASE WHEN public_cat.slug IN ('bus','super-bus') THEN 5 ELSE 2 END)
- )
+   ), NOT EXISTS(
+     SELECT 1 FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.ends_at<$3
+     UNION ALL
+     SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
+      AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.ends_at<$3
+   ))
  ) AS available
  FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
- JOIN fleet_vehicle_categories public_cat ON public_cat.id=m.category_id
  WHERE p.status='published' AND p.product_type='car_rental' AND p.commercial_group IN ('rental_with_driver','rental_self_drive')
  AND m.status='active' ORDER BY m.id,p.commercial_group`,start.Format("2006-01-02"),end.Format("2006-01-02"),startAt,endAt)
  if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }

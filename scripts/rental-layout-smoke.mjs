@@ -6,6 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rentalSource = fs.readFileSync(path.join(root, 'assets/js/pages/private-transport-form.js'), 'utf8');
+assert.match(rentalSource, /lastRefresh<20000/, 'availability preview refresh throttle is no more than 20 seconds');
+assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)loadAvailabilityPreview\(true\);\},20000\);/, 'availability preview refreshes every 20 seconds on desktop and mobile');
+assert.doesNotMatch(rentalSource, /60000/, 'no 60-second availability refresh remains');
 const prefix = '/bali-trans';
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {

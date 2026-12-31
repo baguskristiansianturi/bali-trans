@@ -81,7 +81,7 @@ async function syncCanonicalRates(){
 async function loadAvailabilityPreview(force=false){
  if(window.innerWidth<761)return;
  if(availabilityPreview.promise)return availabilityPreview.promise;
- if(availabilityPreview.state==='ready'&&!force&&Date.now()-availabilityPreview.lastRefresh<60000)return;
+ if(availabilityPreview.state==='ready'&&!force&&Date.now()-availabilityPreview.lastRefresh<20000)return;
  availabilityPreview.state='loading';render();
  const baliToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const [year,month,day]=baliToday.split('-').map(Number);
@@ -125,5 +125,5 @@ $('rentalSearchForm').addEventListener('submit',async e=>{
  catch(error){availabilityKnown=false;$('resultsNote').textContent='Status tanggal belum dapat dipastikan. '+error.message+' Tim Bali Trans perlu mengonfirmasi ketersediaan.';filtered=fleet.filter(v=>v.seats>=guests);}
  activeCategory='all';tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='all'));render();$('fleet').scrollIntoView({behavior:'smooth',block:'start'});
 });
-render();syncCanonicalRates();loadAvailabilityPreview();window.addEventListener('resize',()=>{if(window.innerWidth>=761&&availabilityPreview.state==='idle')loadAvailabilityPreview();},{passive:true});window.addEventListener('focus',()=>{if(window.innerWidth>=761)loadAvailabilityPreview(true);});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.innerWidth>=761)loadAvailabilityPreview(true);});window.setInterval(()=>{if(!document.hidden&&window.innerWidth>=761)loadAvailabilityPreview(true);},60000);
+render();syncCanonicalRates();loadAvailabilityPreview();window.addEventListener('resize',()=>{if(window.innerWidth>=761&&availabilityPreview.state==='idle')loadAvailabilityPreview();},{passive:true});window.addEventListener('focus',()=>{loadAvailabilityPreview(true);});document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAvailabilityPreview(true);});window.setInterval(()=>{if(!document.hidden&&window.innerWidth>=761)loadAvailabilityPreview(true);},20000);
 })();
