@@ -554,7 +554,7 @@ Untuk setiap pembaruan Master, catat:
 
 ## 31 Desember 2026 — akun pelanggan dengan WhatsApp sebagai identitas login
 
-- [x] Email akun dibuat opsional; nomor WhatsApp wajib dan unik untuk pendaftaran baru.
+- [x] Email akun dibuat opsional; minimal salah satu identitas email atau email atau nomor WhatsApp (minimal salah satu); nomor WhatsApp unik jika digunakan.
 - [x] Login member menerima email atau nomor WhatsApp pada satu kolom identitas.
 - [x] Nomor WhatsApp ternormalisasi disimpan pada akun dan profil pelanggan; perubahan profil memperbarui keduanya.
 - [x] Form member area menampilkan email sebagai opsional dan WhatsApp sebagai wajib.
