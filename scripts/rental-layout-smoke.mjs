@@ -67,13 +67,11 @@ try {
     assert.equal(shell.scrollWidth, shell.pageWidth, viewport.label + ': page has no horizontal overflow');
     if (viewport.width >= 1280) {
       assert.equal(shell.headerHeight, 95, 'desktop: shared navbar remains 95px');
-      assert.equal(layout.servicesColumns.split(' ').length, 4, 'desktop: all four transport service cards fit in one row');
       assert.equal(Math.round(shell.copyWidth), 1180, 'desktop: hero copy uses the 1180px master container');
       assert.ok(Math.abs(shell.contentWidth - shell.copyWidth * .7) <= 2, 'desktop: hero content uses the master 70% width');
       assert.equal(Math.round(shell.footerWidth), 1180, 'desktop: footer uses the same 1180px master container');
     } else if (viewport.width <= 760) {
       assert.equal(shell.headerHeight, 55, 'mobile: shared navbar remains 55px');
-      assert.equal(layout.servicesColumns.split(' ').length, 2, 'mobile: transport service cards remain in two columns');
       assert.ok(Math.abs(shell.contentWidth - shell.copyWidth) <= 1, 'mobile: hero content uses the full master container');
     }
 
@@ -101,6 +99,8 @@ try {
     assert.equal(layout.bookingInsideMain, true, viewport.label + ': booking CTA is inside the sticky parent boundary');
     assert.equal(layout.inclusionTitle, 'Fasilitas dan Harga Termasuk', viewport.label + ': right panel keeps the correct title');
     assert.equal(layout.inclusionCards, 6, viewport.label + ': all six included facilities remain visible');
+    if (viewport.width >= 1280) assert.equal(layout.servicesColumns.split(' ').length, 4, 'desktop: all four transport service cards fit in one row');
+    if (viewport.width <= 760) assert.equal(layout.servicesColumns.split(' ').length, 2, 'mobile: transport service cards remain in two columns');
     assert.equal(layout.serviceCardCount, 4, viewport.label + ': all four transport service cards remain present');
     if (viewport.width >= 1025) {
       assert.equal(layout.asidePosition, 'sticky', 'desktop: inclusion panel is sticky');
