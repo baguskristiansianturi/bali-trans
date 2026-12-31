@@ -450,3 +450,13 @@ Untuk setiap pembaruan Master, catat:
 - Samakan link stylesheet global dan font Manrope di homepage dan Bedugul. Shared header, secondary nav, mobile menu, footer, serta scroll-search behavior tetap berasal dari `global-shell.js` dan `global-shell.css`.
 - Browser smoke membandingkan computed style dan actual hero height langsung dengan homepage, serta shared navbar dan interaksi scroll/mobile pada 320/390/768/1280px.
 - Status: menunggu CI dan deployment terbaru; belum ada klaim verifikasi live.
+
+
+## 2026-12-31 — Satu implementasi hero master dan shared navbar pada Bedugul
+
+- Akar masalah: Bedugul sebelumnya meniru beberapa nilai hero homepage tetapi tetap membawa class legacy `dolphin-hero`, aturan CSS halaman sendiri, dan tidak mengaktifkan state body `bt-home-view` yang dipakai header homepage. Ini menyebabkan padding/overflow lama memengaruhi hero serta styling header tidak konsisten.
+- Hero master dipusatkan di `assets/css/global-shell.css`; aturan hero inline di `assets/js/views/home.js` dan aturan geometri hero di `assets/css/pages/bedugul-tour.css` dihapus. Wrapper master full-width dan flex-basis penuh digunakan oleh kedua halaman.
+- Baseline konten master responsif membuat tinggi render hero homepage/Bedugul sama pada empat viewport uji: 320px=434px, 390px=366px, 768px=460px, 1280px=436px (toleransi 1px). Konten halaman tetap berbeda tanpa memalsukan elemen pencarian homepage.
+- Bedugul memakai stylesheet global dan `global-shell.js` yang sama serta body state `bt-home-view`; Playwright membuktikan header, secondary navigation, menu mobile, dan scroll-search handoff sama dengan homepage.
+- Breadcrumb, label, judul, deskripsi, dua CTA/href, foto relevan, dan kredit foto dipertahankan. Tidak ada perubahan pada URL publik.
+- Deployment run `52928555728`: build, upload, dan deploy berhasil. Tes khusus hero/navbar lulus pada 320/390/768/1280px. Validasi penuh berhenti pada pemeriksaan global `about-us.html` terkait lebar search 40%, di luar halaman Bedugul.
