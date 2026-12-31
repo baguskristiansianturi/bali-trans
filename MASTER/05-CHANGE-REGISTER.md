@@ -487,3 +487,10 @@ Untuk setiap pembaruan Master, catat:
 - Tinggi render homepage/Bedugul sama: 459px, 366px, 460px, dan 436px. Lebar content container sama: 296px, 366px, 716px, dan 1180px. Garis kiri/kanan hero content sejajar dengan content area navbar dan footer. Kredit foto Bedugul terverifikasi absolute.
 - Navbar shared dan scroll-search handoff lulus pada homepage dan Bedugul.
 - Validasi keseluruhan kemudian berhenti pada assertion lama `about-us.html` untuk lebar search terbuka sekitar 40% shell secondary navbar. Kegagalan ini bukan pada hero atau navbar Bedugul dan tidak membatalkan hasil smoke khusus tersebut.
+
+
+## 31 Desember 2026 — Perbaikan sticky navbar Bedugul
+- [x] Menemukan konflik `overflow-x:hidden` pada elemen root halaman Bedugul yang mengganggu perilaku sticky navbar bersama.
+- [x] Mengganti root horizontal overflow menjadi `overflow-x:clip` agar clipping horizontal tetap terjaga tanpa membuat scroll container yang menghalangi sticky.
+- [x] Menambahkan browser regression yang menggulir homepage dan Bedugul sungguhan lalu memeriksa posisi header tetap di top viewport.
+- [ ] Menunggu hasil browser regression dan deployment commit perbaikan ini.
