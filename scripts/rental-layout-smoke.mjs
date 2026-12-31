@@ -18,7 +18,7 @@ assert.match(adminWorkspaceSource, /if\(unit\)q\.set\('unit_id',unit\)/, 'fleet 
 assert.match(adminWorkspaceSource, /name="starts_on" type="date" required/, 'fleet block uses simple inclusive date inputs');
 assert.match(adminWorkspaceSource, /productCache\.find\(p=>p\.product_type==='car_rental'/, 'offline shortcut preselects a published car-rental product');
 assert.match(adminWorkspaceSource, /await loadFleetCalendar\(\);window\.dispatchEvent\(new Event\('bali:dashboard-refresh'\)\)/, 'schedule changes refresh the dashboard immediately');
-assert.match(rentalSource, /if\(!window\.matchMedia\('\(min-width:761px\)'\)\.matches\)\{availabilityPreview\.state='idle';availabilityPreview\.days=\[\];return;\}/, 'mobile does not load desktop calendar previews');
+assert.match(rentalSource, /if\(!window\.matchMedia\('\(min-width:1025px\)'\)\.matches\)\{availabilityPreview\.state='idle';availabilityPreview\.days=\[\];return;\}/, 'mobile does not load desktop calendar previews');
 assert.match(rentalSource, /lastRefresh<20000/, 'availability preview refresh throttle is no more than 20 seconds');
 assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)\{loadAvailabilityPreview\(true\);refreshActiveSearch\(\);\}\},20000\);/, 'availability preview and active search refresh every 20 seconds on desktop and mobile');
 assert.doesNotMatch(rentalSource, /60000/, 'no 60-second availability refresh remains');
@@ -52,7 +52,7 @@ try {
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
-    if(viewport.width>=761){
+    if(viewport.width>=1025){
       await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
       await page.waitForFunction(() => {
         const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
@@ -177,11 +177,8 @@ try {
     } else if (viewport.width >= 761) {
       assert.equal(vehicleFrame.priceTop.display, 'block', 'tablet: price stays in the upper specification row');
       assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'tablet: starting-price label appears above the amount');
-      assert.equal(vehicleFrame.availability.display, 'block', 'tablet: availability is visible');
-      assert.equal(vehicleFrame.availability.heading, 'Available on', 'tablet: dates are labeled as backend availability');
-      assert.equal(vehicleFrame.availability.dateCount, 4, 'tablet: date indicators reduce to four to fit the card');
-      assert.ok(vehicleFrame.availability.actionWidth>=70, 'tablet: detail action keeps its reserved column');
-      assert.ok(vehicleFrame.availability.actionHeight<=26, 'tablet: detail action remains compact');
+      assert.equal(vehicleFrame.availability.display, 'none', 'tablet: live date availability is desktop-only');
+      assert.equal(vehicleFrame.availability.dateCount, 0, 'tablet: no date strip consumes card space');
     } else {
       assert.equal(vehicleFrame.priceTop.display, 'none', viewport.label+': upper price is hidden on mobile');
       assert.equal(vehicleFrame.availability.display, 'none', viewport.label+': mobile cards hide desktop-only availability details');
