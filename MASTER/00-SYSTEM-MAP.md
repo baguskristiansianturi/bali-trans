@@ -354,3 +354,12 @@ Judul H1 homepage: “Jelajahi Bali Bersama Ahlinya” (dua baris). Menggunakan 
 - `bedugul-tour.html` wajib mempertahankan shell luar dan blok isi terpisah. Jangan mengganti geometri master dengan margin kiri atau lebar hard-coded pada wrapper konten.
 - Konten spesifik Bedugul yang dipertahankan di dalam blok master: breadcrumb, label, H1, deskripsi, dan dua CTA; background memakai foto Bedugul yang relevan.
 - Regression: `scripts/bedugul-hero-smoke.mjs` memeriksa struktur shell, geometri, proporsi, padding, breakpoint, CTA, foto, dan overflow.
+
+
+## Shared homepage master hero dan global navigation — 31 Desember 2026
+
+- Sumber hero tunggal adalah `assets/css/global-shell.css`. Class `.bt-wrap`, `.bt-hero`, `.bt-hero-bg`, `.bt-hero-copy`, dan `.bt-hero-content` mendefinisikan shell, dimensi, overlay, background, padding, proporsi isi, tipografi, dan breakpoint mobile 760px.
+- `assets/js/views/home.js` hanya menghasilkan markup homepage dan tidak lagi menyimpan salinan CSS hero. `assets/css/pages/bedugul-tour.css` tidak boleh mendefinisikan ulang geometri atau tipografi `.bt-hero`; stylesheet itu hanya mengatur elemen konten spesifik halaman Bedugul, termasuk breadcrumb/kredit foto dan tombol.
+- `index.html` dan `bedugul-tour.html` wajib memuat `assets/css/global-shell.css` versi yang sama. Keduanya memakai `assets/js/global-shell.js` sebagai satu-satunya sumber header, secondary navigation, menu mobile, footer, dan perilaku search saat scroll.
+- Hero Bedugul mempertahankan breadcrumb, label, judul, deskripsi, dua CTA, dan foto Bedugul di dalam markup master yang sama.
+- Regression `scripts/bedugul-hero-smoke.mjs` membandingkan computed styles dan tinggi render homepage vs Bedugul pada empat viewport, serta memeriksa shared navbar, mobile menu, dan scroll-search handoff.
