@@ -1735,3 +1735,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - [x] Query kalender publik dan nilai `lead_time_days` disamakan: tanggal sebelum ambang kategori diberi status `booking_window_not_open`; tanggal setelah ambang tetap bergantung pada unit fisik aktif, booking/alokasi, dan blokir operasional.
 - [x] Unit test tabel kategori diperbarui untuk nilai H-2/H-3/H-4/H-5/H-7.
 - [ ] Backend CI, deployment Railway, dan pemeriksaan kalender live setelah commit koreksi ini masih harus diverifikasi; jangan menyatakan live selesai sebelum seluruhnya lulus.
+
+
+## 1 Januari 2027 — koreksi final batas pemesanan kategori bus
+
+- Aturan lead time website yang berlaku: Reguler H-2, Premium H-3, Luxury H-4, Minibus/Minivan H-5, dan Bus H-6. Super Bus mengikuti kategori Bus (H-6).
+- Lead time dihitung dari tanggal lokal saat pelanggan membuka/memuat kalender; tidak ditambahkan ke tanggal booking terakhir dan tidak menggeser tanggal yang diblokir pesanan.
+- Booking/alokasi hanya memblokir rentang tanggal yang benar-benar dipesan. Contoh: pada 1 Januari, pesanan Calya tanggal 1–2 tidak menghalangi tanggal 3; Reguler tanggal 3 memenuhi H-2 jika tidak ada booking/blokir lain.
+- Status booking_window_not_open tetap terpisah dari okupansi booking dan blokir operasional.
