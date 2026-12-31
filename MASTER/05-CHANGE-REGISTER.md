@@ -608,3 +608,13 @@ Untuk setiap pembaruan Master, catat:
 - [x] Admin dapat mengunduh PDF, menyiapkan pesan WhatsApp, atau membuka email pelanggan dengan ringkasan dokumen. Admin harus melampirkan PDF yang telah diunduh dan menekan tombol kirim sendiri.
 - [ ] Pengiriman email otomatis dan WhatsApp API belum terhubung. WhatsApp menggunakan aplikasi penyusun pesan; email menggunakan mailto. Pengiriman otomatis memerlukan kredensial SMTP/email dan WhatsApp Business Cloud API serta pengujian deliverability.
 - [ ] Belum diuji transaksi walk-in nyata dan pengiriman lampiran ke pelanggan nyata.
+
+
+### Verifikasi rilis walk-in dan dokumen — 31 Desember 2026
+
+- GitHub Pages deploy run `52955673982` untuk commit `60b1beac0c2d1b49f6becc89d5a60ce069626deb`: success.
+- Railway deploy `aa5d6084-6e8e-4de0-9f94-5e273cecace1` untuk commit yang sama: success; service online tanpa warning/critical issue.
+- Railway verifier `dd232d64-0583-4d7e-bd88-d3883a134da0`: VERIFIED; `/admin/` menampilkan `Masuk ke CMS` dan form `#apiLoginForm`.
+- Railway verifier `1473ca17-a0f2-4c71-89d6-58a928665ef6`: VERIFIED; `GET /healthz` mengembalikan HTTP 200.
+- Backend CI run `52955579844` untuk commit backend `9f984f90d8f8fc7cb92c4545b9aebf7c00e5b9f3`: success; Go tests, vet, API build, production container build lulus. Perubahan backend tidak berubah setelah commit ini.
+- Front-end JS syntax check pada source validation run `52955674079`: success. Source suite berhenti pada shared-shell/footer route regression lama; admin/member browser suites setelahnya dilewati. Belum ada uji login admin dan transaksi walk-in end-to-end dengan kredensial produksi.
