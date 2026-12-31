@@ -49,6 +49,7 @@ try {
         headerPosition: getComputedStyle(header).position,
         headerTransform: getComputedStyle(header).transform,
         footerHasMasterIdentity: !!footer.querySelector('.bt-footer-identity'),
+        heroTop: hero.getBoundingClientRect().top,
         heroHeight: hero.getBoundingClientRect().height,
         heroWidth: hero.getBoundingClientRect().width,
         heroH1Font: getComputedStyle(content.querySelector('h1')).fontSize,
@@ -99,7 +100,7 @@ try {
       assert.ok(shell.booking.height >= 80 && shell.booking.height <= 125, viewport.label + ': booking form stays compact in two rows');
       assert.ok(shell.booking.buttonHeight >= 34, viewport.label + ': booking CTA remains comfortably tappable');
       assert.ok(shell.booking.buttonLeft >= 0 && shell.booking.buttonRight <= viewport.width + 1, viewport.label + ': booking CTA stays inside the viewport');
-      assert.ok(shell.booking.bottom <= shell.heroHeight + 1, viewport.label + ': booking form remains inside the hero');
+      assert.ok(shell.booking.bottom <= shell.heroTop + shell.heroHeight + 1, viewport.label + ': booking form remains inside the hero');
     }
 
     const vehicleFrame = await page.evaluate(() => {
