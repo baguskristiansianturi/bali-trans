@@ -13,7 +13,7 @@ try{
  for(const width of [360,390,430]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
-  let models=[{id:'model-ci-1',make:'Toyota',model:'CI Avanza',variant:'',passenger_capacity:6,seat_count:7,status:'active',category_id:'fleet-category-ci',category_name:'Reguler'}],units=[{id:'unit-ci-1',vehicle_model_id:'model-ci-1',unit_code:'BT-CI-UNIT',license_plate:'DK 1234 CI',model_year:2022,ownership_type:'owned',operational_status:'active',make:'Toyota',model:'CI Avanza'}],fleetBlocks=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,hideDashboardFleetRows=false,requests=[];
+  let models=[{id:'model-ci-1',make:'Toyota',model:'CI Avanza',variant:'',passenger_capacity:6,seat_count:7,status:'active',category_id:'fleet-category-ci',category_name:'Reguler'}],units=[{id:'unit-ci-1',vehicle_model_id:'model-ci-1',unit_code:'BT-CI-UNIT',license_plate:'DK 1234 CI',model_year:2022,ownership_type:'owned',operational_status:'active',make:'Toyota',model:'CI Avanza'}],fleetBlocks=[],modelBlocks=[],fleetCategories=[{id:'fleet-category-ci',name:'Reguler',slug:'reguler',status:'active',sort_order:10}],bookings=[],customers=[],leads=[],promotions=[],createdBooking=null,allocated=false,allocationStatus='',invoiceCreated=false,invoiceIssued=false,invoicePaid=false,catalogCreated=false,tourCreated=false,tourPublished=false,legacyClassified=false,loggedIn=false,hideDashboardFleetRows=false,requests=[];
   await page.route('**/admin/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.BALI_TRANS_API_MODE=true;'}));
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method();requests.push({path,method,body:req.postData()});
@@ -78,7 +78,10 @@ try{
    if(path==='/api/v1/admin/fleet/units'&&method==='GET')return json(200,{items:units,total:units.length});
    if(path==='/api/v1/admin/fleet/units'&&method==='POST'){const b=req.postDataJSON();const item={id:'unit-ci-1',vehicle_model_id:b.vehicle_model_id,unit_code:b.unit_code,license_plate:b.license_plate||'',model_year:b.model_year,ownership_type:b.ownership_type,operational_status:b.operational_status,make:'Toyota',model:'Avanza'};units=[item];return json(201,item)}
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/status')return json(200,{id:'unit-ci-1',operational_status:req.postDataJSON().status});
-   if(path==='/api/v1/admin/fleet/calendar'&&method==='GET')return json(200,{events:fleetBlocks});
+   if(path==='/api/v1/admin/fleet/models/model-ci-1/availability'&&method==='GET')return json(200,{items:modelBlocks.filter(x=>x.status==='active')});
+  if(path==='/api/v1/admin/fleet/models/model-ci-1/availability-blocks'&&method==='POST'){const b=req.postDataJSON(),item={id:'model-block-ci-1',starts_on:b.starts_on,ends_on:b.ends_on,reason:b.reason,notes:b.notes||'',status:'active'};modelBlocks.push(item);return json(201,item)}
+  if(path==='/api/v1/admin/fleet/models/model-ci-1/availability-blocks/model-block-ci-1/cancel'&&method==='POST'){modelBlocks=modelBlocks.map(x=>({...x,status:'cancelled'}));return json(200,{id:'model-block-ci-1',status:'cancelled'})}
+  if(path==='/api/v1/admin/fleet/calendar'&&method==='GET')return json(200,{events:fleetBlocks});
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&method==='POST'){const b=req.postDataJSON(),item={id:'block-ci-'+(fleetBlocks.length+1),type:'block',unit_id:'unit-ci-1',vehicle:'Toyota Avanza',unit_label:'DK 1234 CI',starts_at:b.starts_at,ends_at:b.ends_at,status:'active',reference:b.reason,notes:b.notes||''};fleetBlocks.push(item);return json(201,item)}
    if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]});
    return json(404,{error:'Unmocked '+method+' '+path});
@@ -244,6 +247,20 @@ try{
    continue;
   }
   await openView('fleet');
+  await page.locator('[data-fleet-calendar-model="model-ci-1"]').click();
+  await page.waitForFunction(()=>{const card=document.querySelector('#fleetModelCalendarCard');return card&&!card.classList.contains('hidden')&&document.querySelector('#fleetModelCalendarSelect')?.value==='model-ci-1'});
+  await page.locator('#fleetModelBlockForm [name=starts_on]').fill('2027-01-05');
+  await page.locator('#fleetModelBlockForm [name=ends_on]').fill('2027-01-06');
+  await page.locator('#fleetModelBlockForm [name=reason]').selectOption('operational_block');
+  await page.locator('#fleetModelBlockForm [name=notes]').fill('CI model availability hold');
+  await page.locator('#fleetModelBlockForm button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#fleetModelCalendarEvents')?.textContent.includes('CI model availability hold'));
+  const modelBlockRequest=requests.find(x=>x.path==='/api/v1/admin/fleet/models/model-ci-1/availability-blocks'&&x.method==='POST');
+  if(!modelBlockRequest)throw new Error('Model-level availability form did not save to the backend API');
+  const modelBlockBody=JSON.parse(modelBlockRequest.body);
+  if(modelBlockBody.starts_on!=='2027-01-05'||modelBlockBody.ends_on!=='2027-01-06'||modelBlockBody.reason!=='operational_block')throw new Error('Model-level availability payload is incorrect: '+JSON.stringify(modelBlockBody));
+  await page.locator('[data-cancel-model-block="model-block-ci-1"]').click();
+  await page.waitForFunction(()=>document.querySelector('#fleetModelCalendarEvents')?.textContent.includes('Tidak ada tanggal yang diblokir'));
   await page.locator('#fleetAvailabilitySearchForm [name=passenger_count]').fill('6');
   await page.locator('#fleetAvailabilitySearchForm [name=starts_on]').fill('2027-01-05');
   await page.locator('#fleetAvailabilitySearchForm [name=ends_on]').fill('2027-01-05');
