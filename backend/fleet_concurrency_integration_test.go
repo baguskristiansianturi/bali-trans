@@ -36,8 +36,8 @@ func TestConcurrentRentalBookingsCannotDoubleAllocateOneUnit(t *testing.T) {
   _,_=db.Exec(ctx,"DELETE FROM booking_vehicle_allocations WHERE booking_item_id IN (SELECT bi.id FROM booking_items bi JOIN bookings b ON b.id=bi.booking_id WHERE b.idempotency_key LIKE $1)",keyPrefix)
   _,_=db.Exec(ctx,"DELETE FROM booking_status_history WHERE booking_id IN (SELECT id FROM bookings WHERE idempotency_key LIKE $1)",keyPrefix)
   _,_=db.Exec(ctx,"DELETE FROM booking_items WHERE booking_id IN (SELECT id FROM bookings WHERE idempotency_key LIKE $1)",keyPrefix)
-  _,_=db.Exec(ctx,"DELETE FROM customers WHERE id IN (SELECT customer_id FROM bookings WHERE idempotency_key LIKE $1 AND customer_id IS NOT NULL)",keyPrefix)
   _,_=db.Exec(ctx,"DELETE FROM bookings WHERE idempotency_key LIKE $1",keyPrefix)
+  _,_=db.Exec(ctx,"DELETE FROM customers WHERE email LIKE $1", "ci-race-"+suffix+"-%@example.test")
   if unitID!=""{_,_=db.Exec(ctx,"DELETE FROM fleet_units WHERE id=$1",unitID)}
   if productID!=""&&modelID!=""{_,_=db.Exec(ctx,"DELETE FROM catalog_product_vehicle_models WHERE product_id=$1 AND vehicle_model_id=$2",productID,modelID)}
   if modelID!=""{_,_=db.Exec(ctx,"DELETE FROM fleet_vehicle_models WHERE id=$1",modelID)}
