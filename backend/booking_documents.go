@@ -189,7 +189,7 @@ func (a *app) voucherPDF(w http.ResponseWriter,r *http.Request,member bool){
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,400,"voucher tidak valid");return}
  if member{owner,e:=a.memberCustomerID(r);if e!=nil||owner!=customerID{writeError(w,404,"voucher tidak ditemukan");return}}
  verifyURL:="https://bali-trans-api-production.up.railway.app/api/v1/vouchers/"+code
- lines:=[]string{"BALI TRANS","SERVICE VOUCHER","VOUCHER: "+number,"Layanan: "+title,"Status: "+status,"Kode verifikasi: "+code,"Verifikasi: "+verifyURL,"Berlaku: "+from+" - "+to,"Kuantitas: "+qty,"Telah digunakan: "+redeemed,"","Petunjuk: "+instructions,"","Tunjukkan kode atau QR verifikasi ini kepada petugas Bali Trans."}
+ lines:=[]string{"BALI TRANS","SERVICE VOUCHER","VOUCHER: "+number,"Layanan: "+title,"Status: "+status,"Kode verifikasi: "+code,"Verifikasi: "+verifyURL,"Berlaku: "+from+" - "+to,"Kuantitas: "+qty,"Telah digunakan: "+redeemed,"","Petunjuk: "+instructions,"","Tunjukkan kode verifikasi ini kepada petugas Bali Trans."}
  pdf:=buildInvoicePDF(lines);w.Header().Set("Content-Type","application/pdf");w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",number+".pdf"));w.WriteHeader(200);_,_=w.Write(pdf)
 }
 func (a *app) adminVoucherPDF(w http.ResponseWriter,r *http.Request){a.voucherPDF(w,r,false)}
