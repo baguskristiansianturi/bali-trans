@@ -110,7 +110,7 @@ try {
     'Bedugul stylesheet must not define or override homepage hero component rules');
   assert.doesNotMatch(homeJs, /\.bt-home \.bt-hero(?:-bg|-copy|-content)?\s*\{/,
     'Homepage must not keep a second inline hero implementation');
-  assert.match(sharedCss, /Homepage master hero — shared unchanged/,
+  assert.match(sharedCss, /Homepage master hero — full-bleed background with centered master-width content/,
     'Shared global stylesheet must own the homepage master hero');
 
   for (const width of [320, 390, 768, 1280]) {
