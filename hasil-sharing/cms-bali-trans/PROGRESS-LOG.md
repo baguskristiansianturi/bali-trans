@@ -1591,3 +1591,13 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Regression test diperbarui untuk memeriksa mode khusus 320px, mode gambar utuh pada mobile/tablet, dan alignment aksi harga.
 - Status deployment/test terbaru menunggu workflow commit ini.
 - Regression test sempat gagal karena blok assertion breakpoint tersisip pada pemeriksaan navbar, bukan pengukuran kartu; posisi assertion diperbaiki dan workflow dijalankan ulang.
+
+
+## 1 Januari 2027 — penyempurnaan hero sewa mobil mobile
+
+- Screenshot Android menunjukkan hero mengambil hampir seluruh tinggi viewport karena aturan khusus <=380px memaksa .bt-hero-content min-height 374px, ditambah padding copy, teks, dan booking form.
+- Mengganti komposisi mobile menjadi content-led: tidak ada fixed/min-height besar, padding lebih ringkas, judul sekitar 30–34px, deskripsi 13–14px, dan form dua kolom dengan tombol CTA tetap nyaman disentuh.
+- Struktur desktop dipertahankan; breakpoint tablet content width dinaikkan menjadi 78% agar form tidak terlalu sesak.
+- Aturan booking form mobile yang berulang dikonsolidasikan pada satu blok; tidak menambahkan override bertumpuk.
+- Cache stylesheet diperbarui; browser regression ditambah pengukuran tinggi hero, ukuran teks, tinggi form, dan containment tombol pada mobile.
+- Status browser test/deployment menunggu workflow terbaru.
