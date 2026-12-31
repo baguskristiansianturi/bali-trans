@@ -1,3 +1,16 @@
+## 31 Desember 2026 — Kalender operasional armada terpadu
+
+- [x] Menambahkan alasan blokir non-transaksi: pesanan dari luar website dan kendala sopir/kesiapan operasional, selain perawatan, pemakaian internal, dan blokir umum.
+- [x] Blokir tetap berada di `fleet_unit_blocks`; tidak membuat booking, invoice, kuitansi, payment, atau ledger Finance.
+- [x] Kalender unit fisik ditampilkan di workspace Armada; daftar booking dan blokir dibaca dari kalender yang sama. Model calendar lama disembunyikan dari alur operasional utama.
+- [x] Ketersediaan publik rental dihitung dari unit fisik aktif, alokasi booking, blokir unit, dan blokir model legacy. Model tanpa unit fisik aktif tidak dianggap tersedia.
+- [x] Lead time awal booking website dihitung per unit: H-2 untuk kendaraan non-bus dan H-5 untuk kategori Bus/Super Bus. Setelah jadwal sebelumnya selesai, tanggal berikutnya dapat dijual mulai hari kalender setelah selesai.
+- [x] Booking yang dimasukkan Admin melewati cutoff awal sehingga Admin dapat membuat jadwal operasional pertama.
+- [x] Migration 032 menambah alasan blokir; migration 033 menegakkan satu unit fisik non-pensiun per model untuk tahap operasional awal.
+- [ ] CI, migrasi production, deploy Railway, dan verifikasi browser/API masih menunggu hasil workflow. Jangan klaim release aktif sebelum langkah ini lulus.
+
+
+
 ## 2026-12-31 — Production release verification
 - Railway deployment 36a05ecd-de4a-4ef7-9987-27f991f361d6 is SUCCESS for commit 5fd7631615b755762e5840d257c85ed953628bac.
 - Backend CI passed race-enabled tests, Go vet, API build, and production container build. PostgreSQL migrations 029–031 applied successfully.
