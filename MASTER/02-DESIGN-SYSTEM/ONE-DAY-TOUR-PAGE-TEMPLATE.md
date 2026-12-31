@@ -1,0 +1,64 @@
+# Master Template — One Day Tour
+
+**Status:** Template dasar diterapkan pada halaman Bedugul; menunggu validasi browser dan deployment terakhir.  
+**Halaman acuan:** `bedugul-tour.html`  
+**Template shell:** [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md)
+
+## 1. Batas tanggung jawab
+
+- Navbar, secondary navigation, mega menu, mobile menu, sticky behavior, locale, dan footer hanya dimiliki `assets/js/global-shell.js` + `assets/css/global-shell.css`.
+- Hero memakai komponen homepage yang sama dari `global-shell.css`; halaman tur hanya mengisi slot konten dan CTA.
+- CSS halaman hanya mengatur isi One Day Tour di luar kerangka global dan elemen khusus di dalam hero (breadcrumb, foto kredit, serta tampilan dua CTA).
+- JS halaman hanya menangani data produk/CMS dan konten One Day Tour. Tidak boleh menginisialisasi navbar/footer atau membuat ulang hero.
+
+## 2. Kontrak markup hero
+
+Urutan elemen di dalam `.bt-hero-content`:
+1. Breadcrumb `.tour-breadcrumb`.
+2. Label master `.bt-eyebrow`.
+3. Satu H1 dengan ID `tour-title`.
+4. Ringkasan sebagai paragraf anak langsung `.bt-hero-content > p` agar kontrak CMS stabil.
+5. Dua CTA dalam `.one-day-tour-hero-actions`.
+
+Struktur shell harus tetap:
+- `.bt-hero` sebagai section full-bleed.
+- `.bt-hero-bg` untuk gambar background.
+- `.bt-wrap.bt-hero-copy` sebagai container master yang mengikuti lebar navbar/footer.
+- `.bt-hero-content` sebagai slot isi master.
+
+Jangan menambahkan aturan CSS halaman untuk `.bt-hero`, `.bt-hero-bg`, `.bt-hero-copy`, atau `.bt-hero-content`. Jangan menggunakan `overflow:hidden/auto/scroll` pada root `html/body`; clipping horizontal sudah diatur oleh global shell.
+
+## 3. Kontrak CSS dan JavaScript
+
+CSS yang dimuat halaman:
+- `assets/css/base.css` untuk fondasi dasar.
+- `assets/css/navigation.css` hanya untuk ukuran minimum opsi locale yang dipakai header bersama.
+- `assets/css/global-shell.css` untuk seluruh navbar, sticky behavior, hero master, dan footer.
+- `assets/css/pages/bedugul-tour.css` untuk komponen konten One Day Tour yang scoped di `.one-day-tour-page`.
+
+`assets/css/styles.css` tidak boleh dimuat pada template ini karena merupakan entry point gabungan dengan aturan lama halaman Dolphin dan homepage yang tidak diperlukan. `footer.css` juga tidak diperlukan; footer modern sepenuhnya dimiliki global shell.
+
+JavaScript yang dipakai:
+- `global-shell.js`: satu-satunya pemilik navbar/footer dan interaksinya.
+- `locale.js`: terjemahan halaman dan dukungan bahasa.
+- `bedugul-live.js`: pemuatan data CMS/preview, metadata, itinerary, FAQ, harga, dan konten halaman.
+
+CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"]`, `.bt-hero-content > p`, dan gambar `.bt-hero-bg`. Jangan menyisakan selector lama `.dolphin-*`, `.tour-hero-content`, `.tour-hero-subtitle`, atau `.tour-hero-facts` yang tidak ada pada markup master.
+
+## 4. Aturan reuse untuk halaman One Day Tour berikutnya
+
+- Duplikasi struktur halaman ini sebagai titik awal, bukan membuat hero/navbar baru.
+- Pertahankan urutan dan nama kelas generik `.one-day-tour-page` dan `.tour-*`.
+- Ganti data spesifik produk: slug CMS, title, breadcrumb, label, ringkasan, foto, CTA, itinerary, harga, inclusions/exclusions, FAQ, serta SEO metadata.
+- ID section harus generik dan konsisten; tautan CTA itinerary harus mengarah ke ID itinerary halaman yang sama.
+- Tambahkan variasi desain hanya setelah ada kebutuhan yang jelas dan melalui komponen/template bersama, bukan override per halaman.
+- Setiap halaman tur baru harus lolos regression shell dan hero pada 320, 390, 768, serta 1280px, tes sticky setelah scroll nyata, dan tes pemuatan data CMS.
+
+## 5. Kriteria bersih dan selesai
+
+- Tidak memuat `styles.css` atau CSS gabungan halaman lain.
+- Tidak ada selector `.dolphin-*` dalam HTML, CSS, atau JS template.
+- Tidak ada aturan page CSS yang menargetkan komponen master `.bt-hero*` atau navbar/footer bersama.
+- Tidak ada CSS inline untuk layout halaman; preview banner memakai class CSS.
+- Tidak ada class CSS yang tak terpakai kecuali kelas yang dibuat dinamis oleh CMS/JS atau state/pseudo-class.
+- Browser test membuktikan ukuran/alignment hero sama dengan homepage, geometri navbar sama, sticky header tetap di top viewport setelah scroll, mobile menu berfungsi, dan CMS benar-benar mengubah heading/ringkasan/gambar hero.
