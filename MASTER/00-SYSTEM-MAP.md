@@ -50,3 +50,10 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Every newly recorded manual payment atomically creates one receipt row and unique RCT number. Admin and Member portals have separate receipt-list/download controls; Member API enforces customer ownership.
 - Production deployment `e994e044-b2a1-48e9-9342-d7990cd045ac` succeeded. `/readyz` returned 200; Admin and Member portal entry screens passed Railway browser verifiers. Backend tests, Go vet, API build, and container build passed.
 - Historical payments are not backfilled. Automatic invoice issuance at booking confirmation, itinerary, e-voucher issue/redemption, and automated email/WhatsApp delivery remain unimplemented.
+
+## Halaman Sewa Mobil — penerapan master shell dan desktop sticky panel (31 Desember 2026)
+- `sewa-mobil-bali.html` tidak lagi menyertakan markup header sendiri. Shared shell menyisipkan navbar master dari `global-shell.js` dan footer master yang sama.
+- Hero halaman menggunakan selector/struktur master homepage; form pencarian sewa tetap berupa konten halaman di dalam `.bt-hero-content`.
+- Layout desktop memakai kolom kiri untuk armada dan informasi sampai CTA pemesanan, serta panel fasilitas 40% di kanan. Panel sticky pada top 115px dan berhenti di batas wrapper setelah section **PEMESANAN SEWA MOBIL**.
+- Tablet/mobile tidak memakai sticky; layout satu kolom dipertahankan.
+- Regression baru: `scripts/rental-layout-smoke.mjs`, dipanggil dari `.github/workflows/validate-prototype.yml`. Status CI dan Pages deploy untuk commit implementasi harus dicatat setelah workflow selesai.
