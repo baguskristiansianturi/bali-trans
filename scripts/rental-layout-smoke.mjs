@@ -23,7 +23,9 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const viewport of [{ width: 320, height: 740, label: 'mobile-320' }, { width: 360, height: 780, label: 'mobile-360' }, { width: 390, height: 844, label: 'mobile-390' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    let availabilityRequestCount=0;
     await page.route('**/fleet/availability*', async route => {
+      availabilityRequestCount++;
       const vehicleCodes=['calya','avanza','ertiga','rush','xpander','reborn','zenix','fortuner','denza','alphard','lexus-lm','hiace-premio','hiace-commuter','long-elf','bus-25','bus-30','bus-35','bus-40'];
       const params=new URL(route.request().url()).searchParams;
       const startDate=params.get('start_date'),endDate=params.get('end_date');
@@ -33,6 +35,7 @@ try {
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
     if (viewport.width >= 761) await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
+    if (viewport.width >= 761) assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks come from the live backend calendar');
     const shell = await page.evaluate(() => {
       const hero = document.querySelector('.bt-hero');
       const copy = hero.querySelector('.bt-wrap.bt-hero-copy');
@@ -120,23 +123,31 @@ try {
         photoMarginLeft: getComputedStyle(photo).marginLeft,
         copyRight: copyRect.right,
         bottomRow: (() => { const row=card.querySelector('.bt-vehicle-bottom'), price=window.innerWidth<=760?card.querySelector('.bt-vehicle-price-mobile'):card.querySelector('.bt-vehicle-price-top'), action=card.querySelector('.bt-vehicle-action'); const a=price.getBoundingClientRect(), b=action.getBoundingClientRect(); return {alignItems:getComputedStyle(row).alignItems,flexWrap:getComputedStyle(row).flexWrap,priceCenter:(a.top+a.bottom)/2,actionCenter:(b.top+b.bottom)/2,actionLeft:b.left,actionRight:b.right,copyRight:copyRect.right}; })(),
-         priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs-row'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect();return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2};})(),
-         availability: (()=>{const el=card.querySelector('.bt-vehicle-availability'),dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0);return {display:getComputedStyle(el).display,dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,datesText:dates.map(x=>x.textContent)};})(),
+         priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs-row'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize};})(),
+         availability: (()=>{const el=card.querySelector('.bt-vehicle-availability'),dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
         columns: getComputedStyle(card).gridTemplateColumns
       };
     });
     assert.ok(vehicleFrame, viewport.label + ': first vehicle photo frame exists');
     if (viewport.width >= 1025) {
       assert.equal(vehicleFrame.priceTop.display, 'block', 'desktop: price is moved to the upper specification row');
+      assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'desktop: starting-price label appears above the amount');
       assert.ok(Math.abs(vehicleFrame.priceTop.center-vehicleFrame.priceTop.specCenter)<=8, 'desktop: price aligns vertically with passenger and luggage specifications');
+      assert.equal(vehicleFrame.priceTop.amountColor, 'rgb(23, 52, 78)', 'desktop: price uses professional navy typography, not orange');
+      assert.ok(vehicleFrame.priceTop.amountFont.toLowerCase().includes('inter'), 'desktop: price uses Inter numeric typography');
       assert.equal(vehicleFrame.availability.display, 'block', 'desktop: availability is visible');
+      assert.equal(vehicleFrame.availability.heading, 'Available on', 'desktop: dates are labeled as backend availability');
       assert.equal(vehicleFrame.availability.dateCount, 7, 'desktop: seven live date indicators are visible');
       assert.ok(vehicleFrame.availability.actionWidth>=70, 'desktop: detail action has a dedicated 70px+ column');
+      assert.ok(vehicleFrame.availability.actionHeight<=27, 'desktop: detail action remains compact');
     } else if (viewport.width >= 761) {
       assert.equal(vehicleFrame.priceTop.display, 'block', 'tablet: price stays in the upper specification row');
+      assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'tablet: starting-price label appears above the amount');
       assert.equal(vehicleFrame.availability.display, 'block', 'tablet: availability is visible');
+      assert.equal(vehicleFrame.availability.heading, 'Available on', 'tablet: dates are labeled as backend availability');
       assert.equal(vehicleFrame.availability.dateCount, 4, 'tablet: date indicators reduce to four to fit the card');
       assert.ok(vehicleFrame.availability.actionWidth>=70, 'tablet: detail action keeps its reserved column');
+      assert.ok(vehicleFrame.availability.actionHeight<=26, 'tablet: detail action remains compact');
     } else {
       assert.equal(vehicleFrame.priceTop.display, 'none', viewport.label+': upper price is hidden on mobile');
       assert.equal(vehicleFrame.availability.display, 'none', viewport.label+': availability calendar is hidden on mobile');
