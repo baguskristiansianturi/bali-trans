@@ -26,3 +26,9 @@ Status: AUDIT DAN SPESIFIKASI SAJA. Belum ada perubahan kode/migrasi untuk lifec
 - Added distinct Admin/Member receipt-list and receipt-PDF routes, including member ownership checks. Updated Admin booking documents and Member Area to distinguish invoice PDF from receipt PDFs.
 - The invoice PDF handler no longer changes an invoice into a receipt based on aggregate amount paid.
 - Status: code committed; CI and Railway deployment verification pending. Historical payments are not backfilled. Full invoice visual redesign and automatic invoice issuance, itinerary, and e-voucher workflows remain open.
+
+## 2026-12-31 — Invoice/receipt release
+- Replaced the line-only PDF presentation with a structured A4 commercial-document layout: branded masthead, document number, customer panel, item rows, prominent totals/received/balance, and footer. Receipt PDF uses the same visual system but remains a separate payment-specific document.
+- `payment_receipts` migration, atomic one-per-payment receipt creation, idempotent replay protection, Admin/Member list and PDF endpoints, ownership guard, and portal download controls are now implemented.
+- Verification: backend CI for `fc9a144cb5e4de2752b7cbdd561e4c2f3d7f9111` passed Go tests, `go vet`, API build, and production container build. Railway deployment `e994e044-b2a1-48e9-9342-d7990cd045ac` is SUCCESS; `/readyz` HTTP 200; browser verifiers passed Admin and Member sign-in entry pages.
+- Remaining: no backfill for old payments; automatic invoice creation, itinerary, e-vouchers, and customer delivery automation are not part of this release.
