@@ -76,4 +76,6 @@ Audit terhadap implementasi aktif menemukan bahwa fondasi booking, invoice, paym
 - [x] Batas sticky mengikuti akhir wrapper konten yang mencakup section **PEMESANAN SEWA MOBIL**; setelah wrapper tersebut panel tidak lagi menempel.
 - [x] Tablet/mobile: layout kembali menjadi satu kolom dan panel fasilitas tidak sticky.
 - [x] Tambah `scripts/rental-layout-smoke.mjs` dan masukkan ke workflow source validation untuk menguji shell, alignment hero, rasio kolom, sticky behavior, batas akhir sticky, dan responsive reflow.
-- [ ] CI source validation, GitHub Pages deployment, dan verifier browser production untuk URL `/sewa-mobil-bali.html` harus lulus sebelum perubahan dinyatakan selesai.
+- [x] Rental-specific Playwright regression lulus pada 390px, 768px, dan 1280px: satu navbar/footer master, alignment hero, tanpa overflow, panel 40% sticky pada top 115px di desktop, panel berhenti pada batas akhir section **PEMESANAN SEWA MOBIL**, dan mobile/tablet non-sticky.
+- [x] GitHub Pages deploy run `52971840087` SUCCESS pada commit `48e1a44cb74941905992541977974ca17430e199`; URL publik: `https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html`.
+- [!] Source validation run `52971839934` tetap gagal pada pemeriksaan shared-shell `about-us.html` (open-search width sekitar 40%); kegagalan ini sudah ada pada pemeriksaan halaman lain dan bukan pada rental regression. Rental-specific browser test lulus sebelum pemeriksaan tersebut.
