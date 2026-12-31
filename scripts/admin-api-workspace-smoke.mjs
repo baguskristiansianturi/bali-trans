@@ -254,7 +254,7 @@ try{
   await page.locator('#fleetModelBlockForm [name=reason]').selectOption('operational_block');
   await page.locator('#fleetModelBlockForm [name=notes]').fill('CI model availability hold');
   await page.locator('#fleetModelBlockForm button[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#fleetModelCalendarEvents')?.textContent.includes('CI model availability hold'));
+  await page.waitForFunction(()=>document.querySelector('#fleetModelCalendarEvents')?.textContent.includes('CI model availability hold')).catch(async error=>{const state=await page.evaluate(()=>({cardHidden:document.querySelector('#fleetModelCalendarCard')?.classList.contains('hidden'),modelId:document.querySelector('#fleetModelCalendarSelect')?.value,events:document.querySelector('#fleetModelCalendarEvents')?.textContent,formExists:!!document.querySelector('#fleetModelBlockForm'),toast:document.querySelector('#toast')?.textContent,submitDisabled:document.querySelector('#fleetModelBlockForm button[type=submit]')?.disabled}));throw new Error('Model availability form diagnostic: '+JSON.stringify({state,requests:requests.filter(x=>x.path.includes('/fleet/models/')),errors})+'; '+error.message)});
   const modelBlockRequest=requests.find(x=>x.path==='/api/v1/admin/fleet/models/model-ci-1/availability-blocks'&&x.method==='POST');
   if(!modelBlockRequest)throw new Error('Model-level availability form did not save to the backend API');
   const modelBlockBody=JSON.parse(modelBlockRequest.body);
