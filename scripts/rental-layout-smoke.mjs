@@ -202,6 +202,8 @@ try {
       assert.equal(vehicleFrame.imageRect.objectFit, 'contain', 'desktop: full vehicle photo is never cropped');
       assert.ok(vehicleFrame.photoWidth >= (vehicleFrame.cardWidth - 2) * .29, 'desktop: image receives its own proportional first column');
       assert.ok(vehicleFrame.photoWidth >= 245, 'desktop: widened photo track keeps a 245px minimum');
+      assert.equal(await page.locator('#vehicleList .bt-vehicle-card .bt-vehicle-name').first().evaluate(el=>getComputedStyle(el).fontSize), '15px', 'desktop: vehicle title uses a compact 15px size');
+      assert.ok(vehicleFrame.cardWidth > 0, 'desktop: vehicle card geometry remains measurable after title adjustment');
     } else if (viewport.width <= 340) {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': photo frame remains anchored to the card grid');
       assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': no extra inset border is added beside the card border');
