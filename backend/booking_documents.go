@@ -6,6 +6,7 @@ import (
  "encoding/hex"
  "errors"
  "fmt"
+ "html"
  "net/http"
  "strings"
  "time"
@@ -165,6 +166,12 @@ func (a *app) verifyServiceVoucher(w http.ResponseWriter,r *http.Request){
  _,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE voucher_code=$1 AND status='issued' AND valid_until<NOW()",voucherCode)
  err:=a.db.QueryRow(r.Context(),`SELECT v.voucher_code,v.voucher_number,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text FROM service_vouchers v WHERE v.voucher_code=$1`,voucherCode).Scan(&code,&num,&status,&title,&from,&to,&quantity,&redeemed)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal memverifikasi voucher");return}
+ if strings.HasPrefix(r.URL.Path,"/voucher/"){
+  label:=map[string]string{"issued":"BERLAKU","pending_payment":"MENUNGGU PELUNASAN","redeemed":"SUDAH DITEBUS","expired":"KEDALUWARSA","void":"DIBATALKAN"}[status];if label==""{label=strings.ToUpper(status)}
+  w.Header().Set("Content-Type","text/html; charset=utf-8");w.Header().Set("Cache-Control","no-store")
+  _,_=fmt.Fprintf(w,`<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Verifikasi E-voucher · Bali Trans</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#f4f7fa;color:#18324d;margin:0;padding:28px 16px}.card{max-width:520px;margin:5vh auto;background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:26px;box-shadow:0 8px 28px #102d4d12}.brand{font-weight:800;letter-spacing:.12em;color:#102d4d}.status{display:inline-block;padding:7px 12px;border-radius:8px;background:#eaf3f6;font-weight:700;margin:14px 0}.muted{color:#65778a;font-size:13px}.value{font-weight:650;overflow-wrap:anywhere}</style><main class="card"><div class="brand">BALI TRANS</div><p class="muted">VERIFIKASI E-VOUCHER</p><h1>%s</h1><div class="status">%s</div><p class="muted">Layanan</p><p class="value">%s</p><p class="muted">Masa berlaku</p><p class="value">%s — %s</p><p class="muted">Kuantitas</p><p class="value">%s · Digunakan %s</p><p class="muted">Halaman verifikasi resmi Bali Trans. Status voucher diperiksa langsung dari sistem.</p></main></html>`,html.EscapeString(num),html.EscapeString(label),html.EscapeString(title),html.EscapeString(from),html.EscapeString(to),html.EscapeString(quantity),html.EscapeString(redeemed))
+  return
+ }
  writeJSON(w,200,map[string]any{"voucher_number":num,"status":status,"service":title,"valid_from":from,"valid_until":to,"quantity":quantity,"quantity_redeemed":redeemed})
 }
 
@@ -188,7 +195,7 @@ func (a *app) voucherPDF(w http.ResponseWriter,r *http.Request,member bool){
  err:=a.db.QueryRow(r.Context(),`SELECT v.id::text,v.voucher_number,v.voucher_code,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text,v.redemption_instructions,v.customer_id::text FROM service_vouchers v WHERE v.id=$1`,r.PathValue("id")).Scan(&id,&number,&code,&status,&title,&from,&to,&qty,&redeemed,&instructions,&customerID)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,400,"voucher tidak valid");return}
  if member{owner,e:=a.memberCustomerID(r);if e!=nil||owner!=customerID{writeError(w,404,"voucher tidak ditemukan");return}}
- verifyURL:="https://bali-trans-api-production.up.railway.app/api/v1/vouchers/"+code
+ verifyURL:="https://bali-trans-api-production.up.railway.app/voucher/"+code
  lines:=[]string{"BALI TRANS","SERVICE VOUCHER","VOUCHER: "+number,"Layanan: "+title,"Status: "+status,"Kode verifikasi: "+code,"Verifikasi: "+verifyURL,"Berlaku: "+from+" - "+to,"Kuantitas: "+qty,"Telah digunakan: "+redeemed,"","Petunjuk: "+instructions,"","Tunjukkan kode verifikasi ini kepada petugas Bali Trans."}
  pdf:=buildInvoicePDF(lines);w.Header().Set("Content-Type","application/pdf");w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Content-Disposition",fmt.Sprintf("attachment; filename=%q",number+".pdf"));w.WriteHeader(200);_,_=w.Write(pdf)
 }
