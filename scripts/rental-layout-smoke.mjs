@@ -111,8 +111,9 @@ try {
       await page.waitForTimeout(120);
       const stickyMid = await page.locator('.bt-rental-benefits-sidebar').evaluate(el => el.getBoundingClientRect().top);
       assert.ok(Math.abs(stickyMid - 115) <= 2, 'desktop: inclusion panel stays pinned while scrolling through the booking information');
-      const headerTop = await page.locator('.bt-site-header').evaluate(el => el.getBoundingClientRect().top);
-      assert.ok(Math.abs(headerTop) <= 1, 'desktop: shared navbar remains pinned at the top while scrolling');
+      const headerMetrics = await page.locator('.bt-site-header').evaluate(el => ({top:el.getBoundingClientRect().top,position:getComputedStyle(el).position,transform:getComputedStyle(el).transform,parent:getComputedStyle(el.parentElement).overflowY,bodyHeight:document.body.getBoundingClientRect().height,scrollY:window.scrollY}));
+      console.log('RENTAL STICKY HEADER METRICS '+JSON.stringify(headerMetrics));
+      assert.ok(Math.abs(headerMetrics.top) <= 1, 'desktop: shared navbar remains pinned at the top while scrolling');
       await page.locator('#rental-booking-cta').evaluate(el => el.scrollIntoView({ block: 'end' }));
       await page.waitForTimeout(120);
       const stopBoundary = await page.evaluate(() => {
