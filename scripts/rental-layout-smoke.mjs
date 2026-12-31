@@ -89,8 +89,12 @@ try {
         asideWidth: aside.getBoundingClientRect().width,
         columnGap: getComputedStyle(grid).columnGap,
         fleetEndBottom: fleetEnd?.getBoundingClientRect().bottom ?? null,
+        fleetEndLeft: fleetEnd?.getBoundingClientRect().left ?? null,
+        fleetEndRight: fleetEnd?.getBoundingClientRect().right ?? null,
         lastVehicleBottom: document.querySelector('#vehicleList .bt-vehicle-card:last-of-type')?.getBoundingClientRect().bottom ?? null,
         mainBottom: main.getBoundingClientRect().bottom,
+        gridBottom: grid.getBoundingClientRect().bottom,
+        sharedDivider: (()=>{const s=getComputedStyle(grid,'::after');const r=grid.getBoundingClientRect();return {display:s.display,bottom:s.bottom,left:r.left,right:r.right,height:s.height}})(),
         asideBottom: aside.getBoundingClientRect().bottom,
         fleetBottomPadding: getComputedStyle(fleet).paddingBottom,
         ctaTop: booking.getBoundingClientRect().top,
@@ -120,6 +124,10 @@ try {
       assert.equal(layout.sidebarZoneTitle, 'Area Penjemputan', 'desktop: pickup zones moved into right sidebar');
       assert.ok(layout.fleetEndBottom !== null, 'desktop: fleet list divider exists as the sticky boundary');
       assert.ok(Math.abs(layout.mainBottom - (layout.fleetEndBottom + 50)) <= 1, 'desktop: left column reserves exactly 50px after the fleet-list divider');
+      assert.equal(layout.sharedDivider.display, 'block', 'desktop: one shared divider spans both columns');
+      assert.ok(Math.abs(layout.sharedDivider.bottom - 50) <= 1, 'desktop: shared divider sits 50px above the layout bottom');
+      assert.ok(Math.abs(layout.sharedDivider.left - layout.fleetEndLeft) <= 1, 'desktop: shared divider begins at the fleet list edge');
+      assert.ok(Math.abs(layout.sharedDivider.right - layout.fleetEndRight) <= 1, 'desktop: shared divider ends at the right sidebar edge');
       assert.equal(layout.fleetBottomPadding, '50px', 'desktop: fleet divider has 50px breathing room below it');
       assert.equal(layout.ctaMarginTop, '0px', 'desktop: CTA spacing is supplied by the 50px fleet bottom padding');
       assert.equal(layout.columnGap, '40px', 'desktop: left-right spacing remains consistent at 40px');
@@ -158,7 +166,7 @@ try {
         const divider = document.querySelector('#fleet .bt-fleet-list-end').getBoundingClientRect();
         return { asideBottom: aside.bottom, dividerBottom: divider.bottom, difference: divider.bottom - aside.bottom };
       });
-      assert.ok(Math.abs(stopBoundary.difference - 50) <= 2, 'desktop: sticky panel ends exactly 50px above the fleet divider');
+      assert.ok(Math.abs(stopBoundary.difference - 50) <= 2, 'desktop: sticky panel ends exactly 50px above the shared divider');
     } else {
       assert.equal(layout.asidePosition, 'static', viewport.label + ': sticky side panel is disabled outside desktop');
       assert.equal(await page.locator('.bt-rental-content-layout').evaluate(el => getComputedStyle(el).display), viewport.width <= 760 ? 'flex' : 'grid', viewport.label + ': content reflows without desktop sticky behavior');
