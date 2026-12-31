@@ -1546,14 +1546,14 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-specs-row{display:contents}
  .bt-rental-page .bt-vehicle-specs{
   grid-column:2;grid-row:2;
-  display:flex;align-items:center;align-self:stretch;flex-wrap:wrap;
-  gap:8px 15px;min-width:0;margin:0;padding:8px 12px 10px 15px;
+  display:flex;align-items:flex-end;align-self:stretch;flex-wrap:wrap;
+  gap:8px 15px;min-width:0;margin:0;padding:0 12px 10px 15px;
  }
  .bt-rental-page .bt-vehicle-spec{white-space:nowrap}
  .bt-rental-page .bt-vehicle-price-top{
   grid-column:3;grid-row:2;
-  display:flex;align-items:center;justify-content:flex-end;align-self:stretch;
-  min-width:0;margin:0;padding:8px 16px 10px 8px;text-align:right;white-space:nowrap;
+  display:flex;align-items:flex-end;justify-content:flex-end;align-self:stretch;
+  min-width:0;margin:0;padding:0 16px 10px 8px;text-align:right;white-space:nowrap;
  }
  .bt-rental-page .bt-vehicle-price-top .bt-price-line{
   display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;
