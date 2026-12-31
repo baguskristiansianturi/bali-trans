@@ -241,3 +241,13 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - GitHub Pages deployment terbaru berhasil pada workflow **6409** (commit `013c3caa0d1c543c77b47639f7adc62cb31c69be`). Versi asset halaman sewa mobil saat ini `stable-three-column-calendar-15`.
 - Workflow rental UI sebelumnya menyelesaikan smoke test halaman sewa mobil, tetapi keseluruhan workflow gagal pada tes admin API terpisah karena elemen `#bookingNextStatus` tidak ditemukan. Source validation sebelumnya juga terkena kegagalan smoke test Bedugul pada pemeriksaan jarak section. Keduanya bukan kegagalan pada perubahan halaman sewa mobil.
 - Audit baca-saja tujuh tanggal langsung ke API produksi ditambahkan pada `scripts/rental-layout-smoke.mjs` agar status aktual backend per tanggal dapat diperiksa; hasil audit workflow terbaru masih berjalan. Jangan menyimpulkan pola tanggal 1–7 sudah benar sebelum hasil audit ini dicatat. Jika API sendiri mengembalikan pola yang salah, koreksi lanjutan harus dilakukan pada sumber kalender backend/dashboard, bukan dengan mengubah tampilan frontend.
+
+
+## 1 Januari 2027 — Koreksi proporsi kartu armada desktop (revisi terbaru)
+
+- Kartu desktop halaman `sewa-mobil-bali.html` memakai tiga kolom grid pada level kartu: foto kendaraan, informasi (nama/spesifikasi/kalender live), dan harga/label/aksi. Kolom foto menempel ke garis border kiri tanpa inset/margin tambahan.
+- Foto desktop menggunakan `object-fit: contain` agar seluruh kendaraan terlihat dan tidak terpotong; frame tetap mengisi tinggi kartu.
+- Baris spesifikasi penumpang/bagasi dan harga berada pada satu baris grid yang sama dan disejajarkan vertikal. Kalender tanggal tetap berada di kolom informasi; tombol detail tetap di kolom harga/aksi sehingga pembaruan kalender tidak mengubah lebar/posisi tombol atau tinggi kartu.
+- Jika tidak ada promo, harga menampilkan label “Mulai dari”. Jika ada promo, label tersebut digantikan harga asli tercoret di atas harga promo.
+- Harga promo, posisi foto, tiga kolom, dan batas kiri foto ditambahkan ke regression browser desktop. Tablet/mobile tidak diubah oleh aturan desktop baru.
+- Asset halaman diperbarui ke `desktop-three-column-photo-price-16`. Deployment dan smoke test commit terbaru harus diverifikasi sebelum menyatakan rilis selesai.
