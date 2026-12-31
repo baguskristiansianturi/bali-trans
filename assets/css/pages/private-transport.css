@@ -1503,3 +1503,11 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-availability{display:none!important}
  .bt-rental-page .bt-vehicle-action{display:flex;grid-column:2;grid-row:1;flex:0 0 auto;align-items:center;justify-content:flex-end;width:auto;margin:0}
 }
+
+
+/* Live date strips are desktop-only; keep tablet and phone rental cards compact. */
+@media(min-width:761px) and (max-width:1024px){
+ .bt-rental-page .bt-vehicle-availability{display:none!important}
+ .bt-rental-page .bt-vehicle-bottom{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:0;border-top:0}
+ .bt-rental-page .bt-vehicle-action{margin-left:auto}
+}
