@@ -160,6 +160,8 @@ try {
         photoOverflow: getComputedStyle(photo).overflow,
         photoMarginLeft: getComputedStyle(photo).marginLeft,
         copyRight: copyRect.right,
+        cardColumns: getComputedStyle(card).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length,
+        photoTouchesLeftBorder: Math.abs(photoRect.left-cardRect.left)<1,
         bottomRow: (() => { const row=card.querySelector('.bt-vehicle-bottom'), price=window.innerWidth<=760?card.querySelector('.bt-vehicle-price-mobile'):window.innerWidth>=1025?card.querySelector('.bt-vehicle-availability'):card.querySelector('.bt-vehicle-action'), action=card.querySelector('.bt-vehicle-action'); const a=price.getBoundingClientRect(), b=action.getBoundingClientRect(); return {alignItems:getComputedStyle(row).alignItems,flexWrap:getComputedStyle(row).flexWrap,priceCenter:(a.top+a.bottom)/2,actionCenter:(b.top+b.bottom)/2,actionLeft:b.left,actionRight:b.right,copyRight:copyRect.right}; })(),
          priceTop: (()=>{const el=card.querySelector('.bt-vehicle-price-top'),spec=card.querySelector('.bt-vehicle-specs'),a=el.getBoundingClientRect(),b=spec.getBoundingClientRect(),price=el.querySelector('strong');return {display:getComputedStyle(el).display,left:a.left,right:a.right,center:(a.top+a.bottom)/2,specCenter:(b.top+b.bottom)/2,kicker:el.querySelector('.bt-price-kicker')?.textContent,hasStrikethrough:!!el.querySelector('del'),amountColor:getComputedStyle(price).color,amountFont:getComputedStyle(price).fontFamily,amountSize:getComputedStyle(price).fontSize,objectFit:getComputedStyle(card.querySelector('.bt-vehicle-seo-image')).objectFit};})(),
          availability: (()=>{const el=card.querySelector('.bt-vehicle-availability');if(!el)return {display:'none',heading:'',dateCount:0,totalDates:0,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:[]};const dates=[...card.querySelectorAll('.bt-availability-date')].filter(x=>x.getBoundingClientRect().width>0),heading=el.querySelector('.bt-availability-heading');return {display:getComputedStyle(el).display,heading:heading.textContent.trim(),dateCount:dates.length,totalDates:el.querySelectorAll('.bt-availability-date').length,actionWidth:card.querySelector('.bt-vehicle-action').getBoundingClientRect().width,actionHeight:card.querySelector('.bt-vehicle-detail').getBoundingClientRect().height,datesText:dates.map(x=>x.textContent)};})(),
@@ -178,7 +180,7 @@ try {
       assert.ok(Math.abs(vehicleFrame.priceTop.center-vehicleFrame.priceTop.specCenter)<=8, 'desktop: price aligns vertically with passenger and luggage specifications');
       assert.equal(vehicleFrame.priceTop.amountColor, 'rgb(23, 52, 78)', 'desktop: price uses professional navy typography, not orange');
       assert.ok(vehicleFrame.priceTop.amountFont.toLowerCase().includes('inter'), 'desktop: price uses Inter numeric typography');
-      assert.equal(vehicleFrame.availability.display, 'block', 'desktop: availability is visible');
+      assert.equal(vehicleFrame.availability.display, 'flex', 'desktop: availability is visible in the information column');
       assert.equal(vehicleFrame.availability.heading, 'Available on', 'desktop: dates are labeled as backend availability');
       assert.equal(vehicleFrame.availability.dateCount, 7, 'desktop: seven live date indicators are visible');
       assert.ok(vehicleFrame.availability.actionWidth>=70, 'desktop: detail action has a dedicated 70px+ column');
@@ -195,11 +197,10 @@ try {
     }
 
     if (viewport.width >= 1025) {
-      assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 11) <= 1, 'desktop: photo frame keeps 10px inset from the card left border');
-      assert.ok(Math.abs(parseFloat(vehicleFrame.photoMarginLeft) - 10) <= 0.1, 'desktop: photo frame margin is exactly 10px');
-      const basePhotoTrack = (vehicleFrame.cardWidth - 2) * .29;
-      assert.ok(Math.abs(vehicleFrame.photoWidth - (basePhotoTrack + 10)) <= 2, 'desktop: photo frame keeps the adjusted 29% image track and 10px inset');
-      assert.ok(vehicleFrame.copyLeft - vehicleFrame.cardLeft >= basePhotoTrack + 20, 'desktop: vehicle information column follows the adjusted photo track');
+      assert.ok(vehicleFrame.photoTouchesLeftBorder, 'desktop: photo frame touches the card border without an inset');
+      assert.equal(vehicleFrame.photoMarginLeft, '0px', 'desktop: photo frame has no artificial left margin');
+      assert.equal(vehicleFrame.imageRect.objectFit, 'contain', 'desktop: full vehicle photo is never cropped');
+      assert.ok(vehicleFrame.photoWidth >= (vehicleFrame.cardWidth - 2) * .29, 'desktop: image receives its own proportional first column');
     } else if (viewport.width <= 340) {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': photo frame remains anchored to the card grid');
       assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': no extra inset border is added beside the card border');
