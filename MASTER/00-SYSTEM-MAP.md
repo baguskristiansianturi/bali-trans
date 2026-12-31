@@ -135,3 +135,13 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 
 
 - 31 Desember 2026: Admin workspace Armada diperbarui dengan cache-buster baru `fleet-calendar-live-20261231-1` pada `admin/index.html`; deployment Railway production `911d3bf2-1e60-4bc8-bb04-ccef95bcda37` SUCCESS pada commit `46fe795fba7be6d8ab288b92b98ae65bb4da4c1c`. Penyebab dashboard tampak belum berubah: versi query `workspaces.js` sebelumnya tidak ikut dinaikkan sehingga browser dapat memakai JavaScript lama dari cache. Browser end-to-end masih perlu dikonfirmasi pada sesi pengguna.
+
+
+## 1 Januari 2027 — Foto thumbnail katalog sewa mobil
+
+- Dua belas foto kendaraan yang sebelumnya berada di root repository dipindahkan secara Git ke `assets/images/` dengan nama file deskriptif dan konsisten: awalan `sewa-mobil-`, merek/model, dan `bali`.
+- `assets/js/pages/private-transport-form.js` menghubungkan foto Calya, Avanza, Ertiga, Xpander, Innova Reborn, Innova Zenix, Denza, Alphard, Lexus LM 500, Hiace Premio, Hiace 14 seat, dan Isuzu Elf 18 seat ke properti `image` pada data armada.
+- Pemakaian terbatas pada elemen gambar kartu kendaraan katalog sewa mobil. Tidak ada perubahan pada hero, banner, detail kendaraan, harga, atau logika ketersediaan.
+- Foto bus dan Toyota Rush belum tersedia dari unggahan ini; keduanya tetap memakai placeholder kartu yang sudah ada.
+- Gambar asli dipertahankan tanpa kompresi atau penggantian konten. Alt text kartu tetap dihasilkan dari nama kendaraan dan konteks layanan sewa mobil di Bali.
+- Perlu verifikasi deployment GitHub Pages dan tampilan kartu setelah commit.
