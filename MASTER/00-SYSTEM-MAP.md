@@ -161,3 +161,10 @@ Status pekerjaan: audit dan spesifikasi; implementasi serta verifikasi produksi 
 - Memperbarui cache-buster stylesheet. Harga, ketersediaan, tautan detail, dan struktur katalog tidak diubah.
 
 - Pemeriksaan CI awal menangkap satu kesalahan konkatenasi kelas setelah penghapusan penanda khusus Calya; sintaks telah dikoreksi sebelum deployment final.
+
+
+## 1 Januari 2027 — Foto Toyota Fortuner dan Toyota Rush
+- Dua foto baru yang diunggah pada root repository dipindahkan ke `assets/images/` dengan nama `sewa-mobil-toyota-fortuner-bali.jpg` dan `sewa-mobil-toyota-rush-bali.jpg`; file sumber JPG tetap dipertahankan tanpa perubahan konten.
+- Properti `image` pada data kendaraan Toyota Fortuner dan Toyota Rush di `assets/js/pages/private-transport-form.js` kini menunjuk ke aset tersebut. Kedua foto hanya digunakan pada thumbnail kartu katalog halaman sewa mobil.
+- Cache-buster script pada `sewa-mobil-bali.html` diperbarui. Harga, kategori, tautan detail, markup kartu, CSS, hero, dan aturan ketersediaan tidak diubah.
+- Perlu verifikasi CI, GitHub Pages deployment, serta respons HTTP kedua aset dan halaman publik setelah commit.
