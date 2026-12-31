@@ -1726,3 +1726,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Regression browser scripts/rental-layout-smoke.mjs diperbarui untuk memeriksa tujuh request kalender pada mobile/tablet/desktop serta status tanggal Avanza dan Alphard per kartu. Cache-buster stylesheet dan script pada sewa-mobil-bali.html dinaikkan agar browser mengambil aset terbaru. Hasil workflow dan deployment menunggu.
 
 - QA follow-up: first browser run confirmed mobile preview makes seven per-date requests and active search makes one request; the polling assertion was corrected from +1 to +8 to include both flows. Re-run pending.
+
+
+## 1 Januari 2027 — koreksi final lead time kalender armada
+
+- [x] Mengikuti instruksi final Owner: Reguler H-2, Premium H-3, Luxury H-4, Minibus H-5, Bus H-7 (termasuk Super Bus H-7).
+- [x] Backend helper lead-time untuk validasi booking diperbarui; slug lama `minivan` tetap dikenali sebagai alias kompatibilitas H-5, sedangkan slug kanonis `minibus` juga H-5.
+- [x] Query kalender publik dan nilai `lead_time_days` disamakan: tanggal sebelum ambang kategori diberi status `booking_window_not_open`; tanggal setelah ambang tetap bergantung pada unit fisik aktif, booking/alokasi, dan blokir operasional.
+- [x] Unit test tabel kategori diperbarui untuk nilai H-2/H-3/H-4/H-5/H-7.
+- [ ] Backend CI, deployment Railway, dan pemeriksaan kalender live setelah commit koreksi ini masih harus diverifikasi; jangan menyatakan live selesai sebelum seluruhnya lulus.
