@@ -1590,3 +1590,4 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Perubahan: overlap dibatasi pada 320–340px; gambar dimulai flush dari frame kartu (tanpa inset kiri); pada 341–1024px gambar memakai contain agar kendaraan terlihat utuh; harga dan tombol tetap satu baris dan center-aligned.
 - Regression test diperbarui untuk memeriksa mode khusus 320px, mode gambar utuh pada mobile/tablet, dan alignment aksi harga.
 - Status deployment/test terbaru menunggu workflow commit ini.
+- Regression test sempat gagal karena blok assertion breakpoint tersisip pada pemeriksaan navbar, bukan pengukuran kartu; posisi assertion diperbaiki dan workflow dijalankan ulang.
