@@ -1724,3 +1724,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Kalender kini dimuat pada mobile juga (sebelumnya request preview dihentikan di bawah 761px dan area kalender disembunyikan CSS). Pada layar kecil tanggal membungkus rapi ke baris berikutnya; harga dan tombol detail tetap pada baris aksi terpisah.
 - Status lead time dan suplai mitra memakai tampilan netral, bukan indikator tersedia. Status hijau hanya untuk tanggal yang backend nyatakan tersedia; unavailable tetap dicoret; unknown tetap netral.
 - Regression browser scripts/rental-layout-smoke.mjs diperbarui untuk memeriksa tujuh request kalender pada mobile/tablet/desktop serta status tanggal Avanza dan Alphard per kartu. Cache-buster stylesheet dan script pada sewa-mobil-bali.html dinaikkan agar browser mengambil aset terbaru. Hasil workflow dan deployment menunggu.
+
+- QA follow-up: first browser run confirmed mobile preview makes seven per-date requests and active search makes one request; the polling assertion was corrected from +1 to +8 to include both flows. Re-run pending.
