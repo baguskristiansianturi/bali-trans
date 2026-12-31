@@ -298,3 +298,11 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Pada desktop, posisi judul/tahun disetel ulang dan spesifikasi Seat/Luggage dimulai 15px setelah baris tahun; tinggi grid kartu dan kolom foto/aksi tidak diubah.
 - [x] Aturan mobile (maksimum 760px), gambar, harga, kalender ketersediaan, dan tombol tidak disentuh.
 - [ ] Menunggu regression browser desktop/tablet/mobile, GitHub Pages deployment, dan pemeriksaan URL publik.
+
+### Verifikasi lanjutan — jarak nama/tahun kendaraan ke Seat/Luggage (1 Januari 2027)
+
+- [x] Regression rental browser memverifikasi desktop: ukuran judul 14px dan jarak dari tahun kendaraan ke awal spesifikasi maksimal 15px; tes layout rental desktop/tablet/mobile yang dijalankan lulus.
+- [x] Workflow GitHub Pages run **6469** selesai dengan status **SUCCESS**; build/upload dan langkah deploy berhasil.
+- [x] Workflow rental UI run **106**: tes kartu armada desktop lulus; tes aksi blokir kalender dashboard juga lulus.
+- [!] Workflow validasi sumber run **6581** gagal pada pemeriksaan shared navbar/search di about-us.html, bukan pada halaman sewa mobil. Workflow rental UI run **106** gagal pada smoke Admin booking #bookingNextStatus yang tidak ditemukan setelah tes kartu armada dan kalender lulus.
+- [ ] Pemeriksaan publik visual langsung belum dapat dilakukan melalui browser tool pada sesi ini. URL publik tetap https://baguskristiansianturi.github.io/bali-trans/sewa-mobil-bali.html; deployment GitHub Pages sudah sukses.
