@@ -1699,3 +1699,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Akar masalah: pembukaan ekspresi `(EXISTS(` memiliki satu tanda kurung pembungkus berlebih setelah fallback katalog dihapus. Perbaikan dilakukan dengan mengubahnya menjadi `EXISTS(`.
 - Commit perbaikan SQL: `1381f48537aecc23f25764ad66f845ee7dddaa26`. Backend CI baru sedang berjalan; deployment produksi belum diperbarui pada saat catatan ini dibuat.
 - Jangan klaim kalender publik live atau SLA 30 detik tercapai sebelum CI baru lulus, Railway deploy sukses, endpoint HTTP kembali 2xx, dan tes multi-sesi browser selesai.
+
+
+## 1 Januari 2027 — Backend CI lulus setelah perbaikan kalender publik
+
+- Commit tes final `bc616a2884004963ceac99305536a73b01dff203` menggunakan fixture self-drive agar integration test fokus pada sinkronisasi inventaris, bukan ketentuan chauffeur yang tidak relevan untuk fixture.
+- Backend CI run `53038080931` completed **SUCCESS**: admin/member JavaScript syntax, OpenAPI YAML, PostgreSQL-backed Go tests (termasuk test public endpoint immediately after admin booking commit dan concurrent booking conflict), Go vet, API build, dan Docker production image build semuanya lulus.
+- Deployment Railway production `d4bfdf45-3007-4969-8073-7a50fe513e8e` telah dimulai dari commit tes final dan masih berstatus BUILDING saat pencatatan. Endpoint produksi belum diverifikasi pulih; deployment lama masih menjadi referensi live.
+- Interval polling yang dikonfirmasi tetap website 20 detik dan dashboard 15 detik. Endpoint response p95 produksi sebelumnya 55,34 ms pada periode ukur, tetapi itu bukan pengukuran end-to-end propagasi. SLA 30 detik tetap belum terbukti sampai deploy sukses dan uji browser multi-sesi selesai.
