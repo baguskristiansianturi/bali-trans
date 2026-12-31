@@ -1,0 +1,43 @@
+name: Verify Bali Trans rental availability UI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/js/pages/private-transport-form.js"
+      - "assets/css/pages/private-transport.css"
+      - "sewa-mobil-bali.html"
+      - "admin/workspaces.js"
+      - "admin/index.html"
+      - "scripts/rental-layout-smoke.mjs"
+      - "scripts/admin-api-workspace-smoke.mjs"
+      - "backend/availability.go"
+      - "backend/fleet_model_calendar.go"
+      - ".github/workflows/rental-availability-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rental-availability:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Chromium for browser smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Test desktop-only rental availability cards
+        run: node scripts/rental-layout-smoke.mjs
+
+      - name: Test dashboard booking and schedule block actions
+        run: node scripts/admin-api-workspace-smoke.mjs
