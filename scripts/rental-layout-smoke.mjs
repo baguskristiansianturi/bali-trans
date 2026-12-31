@@ -361,12 +361,13 @@ try {
       console.log('MOBILE ACTIVE SEARCH RESULT '+initialSearchNote+' requests='+availabilityRequestCount);
       assert.match(initialSearchNote,/menunggu konfirmasi mitra/i,'mobile search: Luxury partner supply is reported as pending');
       assert.match(initialSearchNote,/belum memenuhi batas pemesanan/i,'mobile search: lead-time eligibility is reported separately');
-      const mobileRequestCountBeforeRefresh=availabilityRequestCount;
+      const mobileRequestCountBeforeRefresh=availabilityRequestCount,visibleCardCountBeforeRefresh=await page.locator('#vehicleList .bt-vehicle-card').count();
       backendHasInventory=false;
       await page.waitForTimeout(22000);
       assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+1,'mobile: only the active selected-date search refreshes; no seven-day preview requests run');
-      const emptyState=await page.locator('#vehicleList .bt-vehicle-empty').textContent();
-      assert.match(emptyState,/Tidak ada kendaraan/i,'mobile: a vehicle booked through another channel disappears from the active search after refresh');
+      assert.equal(await page.locator('#vehicleList .bt-vehicle-card').count(),visibleCardCountBeforeRefresh,'mobile: a live refresh preserves the visible vehicle cards instead of collapsing the list');
+      const refreshedVehicleStatus=await page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-vehicle-status').textContent();
+      assert.equal(refreshedVehicleStatus.trim(),'Tidak tersedia','mobile: a vehicle booked through another channel remains visible with an updated unavailable status');
     }
     if (viewport.width >= 1280) {
       const desktopRequestCountBeforeRefresh=availabilityRequestCount;
