@@ -770,3 +770,15 @@ Direct-to-main delivery only; no PR was opened.
 - Menghilangkan padding bawah tambahan pada section rekomendasi sehingga jarak dari kartu terakhir ke garis/batas footer tepat 60px.
 - Browser smoke mengukur delapan jarak aktual menggunakan bounding box pada 320, 390, 768, dan 1280px, dengan toleransi 1px.
 - Status validasi dan deployment dicatat setelah workflow selesai.
+
+
+## 31 Desember 2026 — alur pemesanan Bedugul Tour
+
+- [x] Tombol Booking Sekarang pada hero Bedugul diarahkan ke halaman pemesanan khusus, termasuk saat konten hero diperbarui dari CMS.
+- [x] Membuat alur tiga tahap: Detail Pemesan, Review & Pembayaran, dan Konfirmasi.
+- [x] Mewajibkan negara, kota, nama lengkap, nomor WhatsApp, dan tanggal tour.
+- [x] Menampilkan pilihan Regular (per kendaraan) dan Inclusive (per orang); harga satuan dan total dibaca dari rate katalog CMS Bedugul dan dihitung otomatis sesuai kuantitas.
+- [x] Mengaktifkan hanya Bayar nanti di hari tour; transfer bank dan pembayaran online ditampilkan terkunci.
+- [x] Menyediakan ringkasan konfirmasi tanpa mengklaim reservasi tersimpan atau terkonfirmasi karena endpoint create-booking/invoice/payment belum tersedia untuk integrasi frontend.
+- [ ] Uji alur browser pada desktop/mobile dan verifikasi data rate live dari API katalog.
+- [ ] Tahap berikutnya: sambungkan submit pemesanan ke backend, validasi server-side, nomor booking, dan status reservasi sebelum mengaktifkan konfirmasi final.
