@@ -4,7 +4,7 @@
 .bt-shell{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - var(--bt-shell-gutter) - var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
 
 /* Homepage master hero — shared unchanged by the homepage and standalone landing pages. */
-.bt-wrap{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
+.bt-wrap{box-sizing:border-box;width:min(var(--bt-shell-max-width),calc(100% - var(--bt-shell-gutter) - var(--bt-shell-gutter)));max-width:var(--bt-shell-max-width);margin-inline:auto;padding-inline:0}
 .bt-hero{position:relative;isolation:isolate;min-height:315px;display:flex;align-items:center;background:#d7eafa}
 .bt-hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 48%}
 .bt-hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,25,43,.82),rgba(5,25,43,.68) 48%,rgba(5,25,43,.18) 100%)}
