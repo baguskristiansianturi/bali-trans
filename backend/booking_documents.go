@@ -163,7 +163,7 @@ func (a *app) redeemServiceVoucher(w http.ResponseWriter,r *http.Request){
 func (a *app) verifyServiceVoucher(w http.ResponseWriter,r *http.Request){
  var code,num,status,title,from,to,quantity,redeemed string
  voucherCode:=strings.ToUpper(strings.TrimSpace(r.PathValue("code")))
- _,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE voucher_code=$1 AND status='issued' AND valid_until<NOW()",voucherCode)
+ _,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE voucher_code=$1 AND status IN ('issued','pending_payment') AND valid_until<NOW()",voucherCode)
  err:=a.db.QueryRow(r.Context(),`SELECT v.voucher_code,v.voucher_number,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text FROM service_vouchers v WHERE v.voucher_code=$1`,voucherCode).Scan(&code,&num,&status,&title,&from,&to,&quantity,&redeemed)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,500,"gagal memverifikasi voucher");return}
  if strings.HasPrefix(r.URL.Path,"/voucher/"){
@@ -191,6 +191,7 @@ func (a *app) adminItineraryPDF(w http.ResponseWriter,r *http.Request){a.itinera
 func (a *app) memberItineraryPDF(w http.ResponseWriter,r *http.Request){a.itineraryPDF(w,r,true)}
 
 func (a *app) voucherPDF(w http.ResponseWriter,r *http.Request,member bool){
+ _,_=a.db.Exec(r.Context(),"UPDATE service_vouchers SET status='expired',updated_at=NOW() WHERE id=$1 AND status IN ('issued','pending_payment') AND valid_until<NOW()",r.PathValue("id"))
  var id,number,code,status,title,from,to,qty,redeemed,instructions,customerID string
  err:=a.db.QueryRow(r.Context(),`SELECT v.id::text,v.voucher_number,v.voucher_code,v.status,COALESCE(v.service_snapshot->>'title','Layanan Bali Trans'),v.valid_from::text,v.valid_until::text,v.quantity::text,v.quantity_redeemed::text,v.redemption_instructions,v.customer_id::text FROM service_vouchers v WHERE v.id=$1`,r.PathValue("id")).Scan(&id,&number,&code,&status,&title,&from,&to,&qty,&redeemed,&instructions,&customerID)
  if errors.Is(err,pgx.ErrNoRows){writeError(w,404,"voucher tidak ditemukan");return};if err!=nil{writeError(w,400,"voucher tidak valid");return}
