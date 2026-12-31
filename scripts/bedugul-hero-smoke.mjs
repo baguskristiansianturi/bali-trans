@@ -78,7 +78,12 @@ async function navbarAudit(page) {
       secondaryHeight: getComputedStyle(secondary).height,
       hasSearchToggle: !!document.querySelector('.bt-discovery-search-toggle'),
       hasMobileMenu: !!document.querySelector('#mobileMenuButton'),
-      hasMobilePanel: !!menu
+      hasMobilePanel: !!menu,
+      homeViewClass: document.body.classList.contains('bt-home-view'),
+      headerBackground: getComputedStyle(header).backgroundImage,
+      headerBorderBottom: getComputedStyle(header).borderBottom,
+      headerShadow: getComputedStyle(header).boxShadow,
+      headerBackdrop: getComputedStyle(header).backdropFilter
     };
   });
 }
@@ -108,7 +113,7 @@ try {
     const master = await heroAudit(homepage, '.bt-home .bt-hero');
     const actual = await heroAudit(bedugul, '.bedugul-hero');
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
-    for (const key of Object.keys(master).filter(key => !['actualHeight','shellWidth','shellLeft','diagnostics'].includes(key))) {
+    for (const key of Object.keys(master).filter(key => !['actualHeight','diagnostics'].includes(key))) {
       assert.equal(actual[key], master[key],
         'Bedugul hero must use the exact homepage master computed style at ' + width + 'px (' + key + '): ' + JSON.stringify({ master, actual }));
     }
