@@ -413,3 +413,14 @@ Untuk setiap pembaruan Master, catat:
 - Tinggi minimum tetap 315px desktop dan 350px mobile sesuai master homepage.
 - Regression test menambahkan assertion padding atas isi hero.
 - Deployment dan browser validation menunggu workflow.
+
+
+## 2026-12-31 — Hero Bedugul mengikuti hero master homepage
+
+- Komponen terdampak: `bedugul-tour.html`, `assets/css/pages/bedugul-tour.css`, dan `scripts/bedugul-hero-smoke.mjs`.
+- Acuan: aturan hero homepage di `assets/js/views/home.js`.
+- Menyamakan min-height 315px desktop/350px mobile, alignment, padding isi 70px 0 69px desktop dan 65px 16px 20px mobile, lebar konten 70% desktop/100% mobile, tipografi heading, serta treatment background/overlay.
+- Mempertahankan breadcrumb, label, judul, deskripsi, dua tombol beserta URL, dan kredit foto relevan. Menghapus subtitle dan baris fakta dari hero karena bukan bagian elemen yang diminta.
+- Tidak mengubah hero master homepage maupun komponen global.
+- Smoke test diperluas untuk memeriksa ukuran dan padding, struktur konten, kedua CTA, gambar, dan overflow pada empat viewport.
+- Status validasi/deployment: menunggu workflow.
