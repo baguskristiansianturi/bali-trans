@@ -633,3 +633,13 @@ Direct-to-main delivery only; no PR was opened.
 - [x] Perluas homepage browser smoke test untuk proporsi 35/65, tiga kartu penuh, ruang gap, dan overflow rail pada desktop/tablet.
 - [ ] Validasi browser penuh masih terhalang regression shared-shell navbar yang gagal pada about-us.html; deployment dan pemeriksaan visual live harus diverifikasi terpisah.
 
+## 31 Desember 2026 — Penyelarasan hero Bedugul Tour dengan master homepage
+
+- [x] Menyamakan tinggi minimum hero desktop 315px dan mobile 350px dengan master hero.
+- [x] Menggunakan background image element full-width, object-fit cover, dan overlay gelap responsif agar teks putih tetap terbaca.
+- [x] Menyamakan lebar konten hero menjadi 70% shell desktop dan 100% shell mobile; alignment konten tetap kiri.
+- [x] Mempertahankan dua tombol asli: “Booking sekarang” dan “Tambahkan ke itinerary”, termasuk URL dan kelas styling yang sudah ada.
+- [x] Mengganti gambar hero dan metadata Open Graph/Twitter/JSON-LD dengan foto Pura Ulun Danu Beratan yang relevan; mencantumkan kredit foto dan lisensi CC BY-SA 4.0.
+- [x] Menambahkan regression browser untuk ukuran 320/390/768/1280px, dimensi master, proporsi konten, foto/kredit, kedua CTA, dan horizontal overflow.
+- [ ] Menunggu hasil validasi CI dan deployment GitHub Pages sebelum menyatakan tampilan live terverifikasi.
+
