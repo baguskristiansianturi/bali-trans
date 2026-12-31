@@ -677,3 +677,13 @@ Direct-to-main delivery only; no PR was opened.
 - Urutan CI disesuaikan agar smoke test Bedugul berjalan sebelum regression shared-shell yang saat ini gagal pada halaman `about-us.html`; kegagalan global tidak lagi membuat tes Bedugul ter-skip.
 
 - Koreksi lanjutan hasil browser 320px: shell sempat menyusut menjadi 244px karena ekspresi lebar CSS tidak menghasilkan lebar shell yang diharapkan. Perhitungan gutter diganti menjadi pengurangan eksplisit dua token gutter; pengujian ulang menunggu workflow terbaru.
+
+
+## 31 Desember 2026 — Hero master dan navbar Bedugul memakai sumber bersama
+
+- Menghapus implementasi hero duplikat dari `assets/js/views/home.js` dan seluruh aturan geometri/typografi hero Bedugul dari `assets/css/pages/bedugul-tour.css`.
+- Memindahkan aturan hero master homepage (shell `.bt-wrap`, `.bt-hero`, background, overlay, padding, proporsi konten, heading, deskripsi, dan breakpoint 760px) ke `assets/css/global-shell.css`, yang dimuat oleh homepage dan Bedugul.
+- Homepage dan Bedugul sekarang menggunakan class struktur yang sama; Bedugul hanya menyimpan konten spesifik berupa breadcrumb, label, judul, deskripsi, kredit foto, dan dua CTA.
+- Memastikan Bedugul memuat stylesheet global yang sama, `global-shell.js` yang sama, serta font Manrope yang juga digunakan homepage. Header, secondary navigation, mobile menu, footer, dan perilaku search saat scroll dikelola shared shell, bukan implementasi halaman.
+- Browser regression diperbarui untuk membandingkan computed style hero dan geometri navbar langsung antara homepage dan Bedugul pada 320/390/768/1280px, termasuk actual rendered hero height, serta menguji scroll-search dan mobile menu.
+- Validasi browser/deployment menunggu workflow commit terbaru; tidak ada klaim visual live sebelum hasil tes selesai.
