@@ -35,3 +35,11 @@ Jangan menetapkan hero, breadcrumb, kartu, formulir, atau carousel khusus halama
 Rincian responsif hanya dicatat jika telah dikonfirmasi dari kode saat ini. Titik perubahan ukuran layar di CSS merupakan bukti adanya aturan gaya, bukan bukti bahwa tampilan sudah lulus pemeriksaan visual pada perangkat nyata.
 
 Pemeriksaan visual langsung pada Android dan desktop tetap menjadi pemeriksaan rilis tersendiri sesuai catatan serah terima dan peta jalan proyek.
+
+
+## Pembaruan Master Shell — 31 Desember 2026
+
+- Navbar, hero, footer, dan lebar container kini memiliki satu kontrak global pada [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md).
+- Sumber CSS bersama adalah `assets/css/global-shell.css`; sumber markup/perilaku navbar dan footer adalah `assets/js/global-shell.js`.
+- Hero menggunakan selector master bersama. Isi halaman boleh berbeda, tetapi geometri, tinggi, lebar, alignment, overlay, dan breakpoint tidak boleh dibuat ulang di stylesheet halaman.
+- Penerapan seluruh halaman dilakukan dengan memanggil sumber bersama; pengecualian dan halaman yang belum dimigrasikan dicatat pada System Map.
