@@ -1678,3 +1678,15 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Source validation run 53037374777 gagal hanya pada pemeriksaan lama global-shell-smoke untuk lebar area pencarian navbar di about-us.html; seluruh rental layout/browser smoke test sudah lulus pada run yang sama.
 - Batas verifikasi: endpoint HTTP produksi tidak dapat diambil langsung dari pemeriksa eksternal sesi ini. Deployment success tidak boleh disamakan dengan pengukuran latensi end-to-end. Target <=30 detik masih harus diukur pada jaringan produksi.
 - Blocker tersisa: belum ada workflow penyimpanan konfirmasi suplai mitra Luxury per tanggal. Selama belum ada konfirmasi eksplisit di backend, status Luxury harus tetap pending.
+
+
+## 1 Januari 2027 — verifikasi sinkronisasi booking lintas kanal dan kalender publik
+
+- Aturan website dikunci: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7. Kategori yang tidak dikenal tetap gagal aman.
+- Audit kode menunjukkan admin booking dan website booking menggunakan `createBooking`; sumber kanal disimpan di booking, sedangkan rental menjalankan `reserveCarRentalFleet` dalam transaksi database. Alokasi unit dibuat sebagai `held` sebelum commit, termasuk booking yang dimasukkan admin dari WhatsApp, Instagram, telepon, walk-in/frontdesk, dan kanal admin.
+- Pengamanan konkurensi memakai `FOR UPDATE OF u SKIP LOCKED` saat memilih unit dan exclusion constraint periode alokasi. Tes PostgreSQL `TestConcurrentRentalBookingsCannotDoubleAllocateOneUnit` mengirim dua intake bersamaan untuk satu unit dan mensyaratkan tepat satu sukses serta satu konflik. Backend CI run `53035683379` SUCCESS dengan PostgreSQL 17 service.
+- Interval pembaruan yang ditemukan: website rental 20 detik; dashboard command center dan workspace aktif 15 detik. Tab tersembunyi berhenti polling dan memuat ulang saat kembali aktif. Ini bounded polling untuk sesi aktif, bukan push/websocket.
+- Pengukuran Railway HTTP untuk endpoint `/api/v1/fleet/availability` selama 31 Desember 2026 UTC: 539 request; p95 total response 55,337 ms; maksimum 114 ms. Angka ini mengukur respons endpoint, bukan waktu dari commit admin sampai browser pelanggan melihat perubahan.
+- Menambahkan tes integrasi pada `backend/availability_integration_test.go`: endpoint publik diperiksa tersedia sebelum admin booking, lalu harus mengembalikan tidak tersedia segera setelah transaksi booking admin commit. Dengan demikian tes menutup jalur backend→endpoint publik, terpisah dari interval polling browser.
+- Commit tes: `9030f50037dc4512327ebf0c767e680cda4712ff`; perbaikan urutan cleanup tes: `4d8ef5450b0bd17f07d822773490d3098bec09cc`.
+- Status saat pencatatan: menunggu Backend CI untuk commit terakhir; uji multi-browser end-to-end dengan stopwatch dan hasil p95/p99 belum dijalankan. Jangan mengklaim SLA 30 detik sudah terbukti sampai pengujian tersebut lulus.
