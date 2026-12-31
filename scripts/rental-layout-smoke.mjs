@@ -148,7 +148,12 @@ try {
       const cardRect = card.getBoundingClientRect();
       const photoRect = photo.getBoundingClientRect();
       const copyRect = copy.getBoundingClientRect();
+      const vehicleName=card.querySelector('.bt-vehicle-name'),vehicleYear=card.querySelector('.bt-vehicle-make'),vehicleSpecs=card.querySelector('.bt-vehicle-specs');
+      const vehicleYearBottom=vehicleYear?.getBoundingClientRect().bottom??null;
+      const vehicleSpecsTop=vehicleSpecs?.getBoundingClientRect().top??null;
       return {
+        titleYearSpecGap: vehicleYearBottom===null||vehicleSpecsTop===null?null:vehicleSpecsTop-vehicleYearBottom,
+        titleFontSize: vehicleName?getComputedStyle(vehicleName).fontSize:null,
         cardLeft: cardRect.left,
         cardWidth: cardRect.width,
         photoLeft: photoRect.left,
@@ -202,8 +207,9 @@ try {
       assert.equal(vehicleFrame.imageRect.objectFit, 'contain', 'desktop: full vehicle photo is never cropped');
       assert.ok(vehicleFrame.photoWidth >= (vehicleFrame.cardWidth - 2) * .29, 'desktop: image receives its own proportional first column');
       assert.ok(vehicleFrame.photoWidth >= 245, 'desktop: widened photo track keeps a 245px minimum');
-      assert.equal(await page.locator('#vehicleList .bt-vehicle-card .bt-vehicle-name').first().evaluate(el=>getComputedStyle(el).fontSize), '15px', 'desktop: vehicle title uses a compact 15px size');
+      assert.equal(await page.locator('#vehicleList .bt-vehicle-card .bt-vehicle-name').first().evaluate(el=>getComputedStyle(el).fontSize), '14px', 'desktop: vehicle title uses a compact 14px size');
       assert.ok(vehicleFrame.cardWidth > 0, 'desktop: vehicle card geometry remains measurable after title adjustment');
+      assert.ok(vehicleFrame.titleYearSpecGap >= 0 && vehicleFrame.titleYearSpecGap <= 15.5, 'desktop: Seat/Luggage begins no more than 15px below the vehicle year');
     } else if (viewport.width <= 340) {
       assert.equal(vehicleFrame.photoMarginLeft, '0px', viewport.label + ': photo frame remains anchored to the card grid');
       assert.ok(Math.abs(vehicleFrame.photoLeft - vehicleFrame.cardLeft - 1) <= 1, viewport.label + ': no extra inset border is added beside the card border');
