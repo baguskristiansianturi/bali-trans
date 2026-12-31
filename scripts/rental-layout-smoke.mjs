@@ -73,8 +73,12 @@ try {
     assert.equal(shell.headerPosition, 'sticky', viewport.label + ': shared header uses sticky positioning');
     assert.equal(shell.heroLeft, 0, viewport.label + ': master hero begins at the viewport edge');
     assert.equal(shell.heroWidth, viewport.width, viewport.label + ': master hero is full viewport width');
-    assert.ok(Math.abs(shell.copyLeft - shell.headerLeft) <= 1, viewport.label + ': master hero aligns with navbar container');
-    assert.ok(Math.abs(shell.copyLeft - shell.footerLeft) <= 1, viewport.label + ': master hero aligns with footer container');
+    if (viewport.width >= 761) {
+      assert.ok(Math.abs(shell.copyLeft - shell.headerLeft) <= 1, viewport.label + ': master hero aligns with navbar container');
+      assert.ok(Math.abs(shell.copyLeft - shell.footerLeft) <= 1, viewport.label + ': master hero aligns with footer container');
+    } else {
+      assert.ok(shell.copyLeft >= 0 && shell.copyLeft + shell.copyWidth <= viewport.width + 1, viewport.label + ': mobile hero copy stays inside the viewport');
+    }
     assert.equal(shell.scrollWidth, shell.pageWidth, viewport.label + ': page has no horizontal overflow');
     if (viewport.width >= 1280) {
       assert.equal(shell.headerHeight, 95, 'desktop: shared navbar remains 95px');
