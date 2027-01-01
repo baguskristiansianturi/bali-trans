@@ -1941,3 +1941,15 @@ Catatan CI tambahan
 - [x] Jumlah awal terdata: 3 halaman detail — Bedugul Tour, Lovina Tour, dan Ubud and Bedugul Tour.
 - [x] Setiap entri memiliki nama, file sumber, URL publik, dan status; template master serta katalog dikecualikan dari jumlah produk.
 - [x] Menetapkan kewajiban memperbarui inventaris setiap kali halaman dibuat, URL berubah, atau status halaman berubah.
+
+
+## Bedugul Tour — lima kartu rekomendasi (2 Januari 2027)
+
+- [x] Kartu Bali Lovina Tour mengarah langsung ke landing page Lovina yang sudah ada.
+- [x] Kartu Ubud & Bedugul Tour mengarah langsung ke landing page yang sudah ada.
+- [x] Tiga kartu tanpa landing page tetap tampil tetapi non-interaktif: Bedugul & Tanah Lot, Bedugul & Jatiluwih, North Waterfall & Bedugul.
+- [x] Tidak memakai tautan katalog atau halaman kontak sebagai placeholder untuk kartu yang belum punya landing page.
+- [x] Regression smoke memeriksa lima judul, urutan kartu, dua href valid, dan tiga kartu planned tanpa href.
+- [ ] Jalankan browser regression Bedugul dan periksa workflow repository.
+- [ ] Verifikasi URL GitHub Pages setelah deployment sukses.
+- [ ] Setelah tiga landing page dibuat, aktifkan tautan kartu dan perbarui inventaris.
