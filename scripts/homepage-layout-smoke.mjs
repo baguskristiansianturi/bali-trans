@@ -31,7 +31,7 @@ mockTours.push({id:'not-day-tour',product_type:'activity',commercial_group:'day_
 try {
   for (const viewport of [{ width: 320, height: 740, label: 'mobile-small' }, { width: 390, height: 844, label: 'mobile' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.route('https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?**', route => route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'http://127.0.0.1:4175','access-control-allow-methods':'GET, OPTIONS','access-control-allow-headers':'Accept'},body:JSON.stringify({items:mockTours,total:mockTours.length})}));
+    await page.route(url => url.href.startsWith('https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?'), route => route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'http://127.0.0.1:4175','access-control-allow-methods':'GET, OPTIONS','access-control-allow-headers':'Accept'},body:JSON.stringify({items:mockTours,total:mockTours.length})}));
     await page.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#bt-popular-tours .bt-activity-card', { timeout: 15000 });
     await page.waitForSelector('.bt-home .bt-hero', { timeout: 15000 });
