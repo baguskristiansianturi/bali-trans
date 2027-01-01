@@ -3,8 +3,8 @@
 **Nama template:** One Day Tour Template  
 **Identitas teknis:** `one-day-tour-template`  
 **Halaman sumber desain:** `bedugul-tour.html` (referensi visual)  
-**Halaman master/preview:** `one-day-tour-template.html` (kerangka instruksi dan placeholder, bukan konten Bedugul)  
-**Status:** STRUKTUR MASTER DIBENTUK — HERO MENUNGGU PERANCANGAN ULANG; TEMPLATE MENUNGGU VALIDASI VISUAL DAN PERSETUJUAN  
+**Halaman master/preview:** `one-day-tour-template.html` (demo visual terisi dengan data ilustrasi dan Lorem Ipsum, bukan halaman produk aktif)  
+**Status:** DEMO VISUAL TERISI — MENUNGGU VALIDASI VISUAL DAN PERSETUJUAN  
 **Ruang lingkup:** seluruh halaman dari navbar bersama sampai footer bersama.
 
 ## 1. Prinsip sumber tunggal
@@ -103,3 +103,13 @@ Jangan menandai template sebagai standar final/approved sampai desain hero, stru
 ## Koreksi kesamaan layout — 1 Januari 2027
 
 Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class layout, urutan section, wrapper, dan komponen responsif dari `bedugul-tour.html`. Yang diganti hanya konten spesifik produk menjadi placeholder, bukan struktur atau layout. Struktur hero (termasuk background dan CTA), panel informasi itinerary, kartu destinasi, paket, why/FAQ, carousel ulasan, CTA penutup, lima kartu terkait, dan editorial harus tetap mengikuti master. Script khusus halaman Bedugul tidak dimuat pada template.
+
+
+## 1 Januari 2027 — mengubah One Day Tour Template menjadi demo visual terisi
+- [x] Mengganti placeholder dokumentasi dengan contoh konten visual: Ubud Cultural Discovery, subjudul, tiga destinasi contoh, itinerary berjam, highlight, FAQ, CTA, dan lima kartu rekomendasi.
+- [x] Mengisi dua kartu paket demo: Standard Package Rp750.000/mobil dan Premium Package Rp1.050.000/orang; angka dan rincian adalah data ilustrasi, bukan penawaran aktif.
+- [x] Menggunakan Lorem Ipsum untuk deskripsi editorial dan deskripsi contoh, serta foto ilustrasi eksternal yang sesuai untuk menguji komposisi visual.
+- [x] Bagian ulasan tetap mempertahankan struktur carousel master tetapi seluruh kartu dan catatan diberi label demo; tidak menampilkan testimoni pelanggan palsu.
+- [x] CTA demo diarahkan ke bagian paket; halaman tidak mengirim pengguna ke proses booking aktif.
+- [x] Halaman sumber bedugul-tour.html tidak diubah. Struktur section, kelas layout, dan pemanggilan shell global tetap dipertahankan.
+- [ ] Menunggu workflow validasi, deployment GitHub Pages, dan pemeriksaan tampilan aktual desktop/tablet/mobile.
