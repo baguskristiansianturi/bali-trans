@@ -665,3 +665,8 @@ Backend workflow #846 lulus penuh: Go tests, Go vet, API build, production conta
 Tombol Wishlist pada kartu One Day Tour homepage kini hanya muncul untuk produk katalog kanonis dengan ID dan status `published`. Klik mengarahkan ke `https://bali-trans-api-production.up.railway.app/member/` dengan parameter `wishlist` dan `wishlist_title`; setelah login/sesi terdeteksi, `member/member.js` memeriksa duplikasi, menyimpan via API member, membersihkan query intent, dan membuka tab Wishlist. Item bisa diteruskan ke Holiday Planner atau Keranjang. Hati dekoratif di kartu aktivitas/promosi statis dihapus sampai ada produk kanonis.
 
 Homepage browser smoke #7047 lulus termasuk redirect Wishlist; backend #850 lulus (Go tests/vet/build/container); deployment Pages #6935 lulus. Source suite kemudian gagal pada rental desktop date-strip smoke yang tidak terkait perubahan Wishlist, sehingga langkah authenticated Admin CMS/Member Area berikutnya dilewati. Jangan klaim browser live member terautentikasi sudah diverifikasi.
+
+
+## Handoff — inventaris One Day Tour (2 Januari 2027)
+
+Daftar terpusat berada di `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md`. Jumlah awal halaman produk yang sudah dibuat: **3** — Bedugul Tour (`bedugul-tour.html`), Lovina Tour (`bali-lovina-tour.html`), dan Ubud and Bedugul Tour (`ubud-and-bedugul-tour.html`). Template master dan katalog tidak masuk hitungan. Setiap pembuatan halaman baru atau perubahan URL/status wajib memperbarui inventaris ini. Status dibuat tidak otomatis berarti deployment/live sudah diverifikasi.
