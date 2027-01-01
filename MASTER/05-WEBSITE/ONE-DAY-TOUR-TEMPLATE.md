@@ -129,3 +129,70 @@ Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class la
 - [x] Aturan dibatasi ke `data-template-id="one-day-tour-template"`, sehingga tidak mengubah `bedugul-tour.html` maupun halaman lain yang memakai stylesheet Bedugul.
 - [x] Audit aset: tidak ada inline script atau script halaman lama; `locale.js` dan `global-shell.js` tetap diperlukan untuk locale serta navbar/footer bersama. Font Awesome dipakai oleh ikon halaman; Inter dipakai konten dan Manrope dipakai shared shell, sehingga seluruh dependensi aktif dipertahankan.
 - [ ] Menunggu validasi browser desktop/tablet/mobile dan GitHub Pages deploy.
+
+## Pedoman editorial dan batas panjang konten per komponen
+
+Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga pesan tetap jelas, proporsional dengan ruang visual, dan konsisten pada desktop maupun mobile. Jumlah kata adalah batas editorial, bukan target yang harus selalu dipenuhi; gunakan kalimat lebih pendek bila pesan sudah lengkap. Hitung kata berdasarkan pemisahan spasi. Nama, harga, jam, dan label data tidak perlu dipaksakan menjadi kalimat.
+
+| Komponen / area | Elemen | Pedoman panjang |
+|---|---|---:|
+| Hero | Eyebrow/kategori | 2–4 kata |
+| Hero | Judul utama | 5–9 kata; utamakan maksimal 2 baris desktop dan 3 baris mobile |
+| Hero | Subjudul/deskripsi singkat | 10–18 kata |
+| Hero | Label CTA | 2–4 kata |
+| Highlights | Judul keunggulan | 2–5 kata |
+| Highlights | Deskripsi tiap keunggulan | 8–14 kata; satu kalimat |
+| Pengantar Perjalanan / Overview | Eyebrow | 2–4 kata |
+| Pengantar Perjalanan / Overview | Judul | 5–9 kata |
+| Pengantar Perjalanan / Overview | Paragraf pertama | 15–25 kata |
+| Pengantar Perjalanan / Overview | Paragraf kedua | 12–20 kata |
+| Pengantar Perjalanan / Overview | Paragraf ketiga (opsional) | 12–20 kata |
+| Pengantar Perjalanan / Overview | Total isi | Maksimal 65 kata; idealnya 2–3 paragraf pendek |
+| Featured Destinations | Eyebrow | 2–4 kata |
+| Featured Destinations | Judul section | 4–9 kata |
+| Featured Destinations | Pengantar section | 8–16 kata |
+| Kartu destinasi | Nama destinasi | 2–5 kata |
+| Kartu destinasi | Short description | 8–16 kata; maksimal 2 kalimat pendek |
+| Kartu destinasi | Label kecil | 2–4 kata |
+| Itinerary | Nama agenda | 2–6 kata |
+| Itinerary | Deskripsi agenda | 10–20 kata |
+| Itinerary | Catatan tambahan | 6–14 kata |
+| Paket & Harga | Nama paket | 1–4 kata |
+| Paket & Harga | Deskripsi paket | 8–18 kata |
+| Paket & Harga | Nama benefit/inklusi | 2–6 kata per butir |
+| Why Choose This Tour | Judul section | 3–8 kata |
+| Why Choose This Tour | Judul alasan | 2–5 kata |
+| Why Choose This Tour | Deskripsi alasan | 10–18 kata |
+| FAQ | Pertanyaan | 5–12 kata |
+| FAQ | Jawaban | 20–45 kata; jawab langsung sebelum penjelasan |
+| Customer Reviews | Kutipan | 15–35 kata; hanya dari ulasan pelanggan yang benar-benar ada dan diizinkan |
+| Closing CTA | Eyebrow | 2–4 kata |
+| Closing CTA | Judul | 4–9 kata |
+| Closing CTA | Deskripsi | 10–20 kata |
+| Closing CTA | Label tombol | 2–4 kata |
+| Related Tour | Nama tur | 2–5 kata |
+| Related Tour | Deskripsi kartu | 8–16 kata |
+| Editorial Summary | Judul | 5–10 kata |
+| Editorial Summary | Paragraf | 35–60 kata per paragraf; pecah menjadi beberapa paragraf dengan satu gagasan utama per paragraf |
+
+### Aturan penulisan yang wajib diikuti
+
+1. Tulis berdasarkan fungsi dan ruang komponen, bukan sekadar mengisi semua slot. Jangan menambahkan kata hanya untuk mencapai batas minimum.
+2. Utamakan satu gagasan utama per paragraf. Hindari mengulang informasi yang sudah disampaikan pada hero, highlights, kartu destinasi, atau itinerary.
+3. Short description harus benar-benar singkat dan mudah dipindai; jangan mengubahnya menjadi paragraf editorial.
+4. Judul harus spesifik pada pengalaman/rute, mudah dipahami, dan tidak dijejali kata kunci.
+5. Jika judul melewati batas dan membungkus terlalu banyak baris, ringkas redaksinya sebelum mengecilkan ukuran font atau mengubah layout.
+6. Pertahankan jumlah paragraf sesuai desain. Pada Overview, gunakan dua paragraf bila sudah cukup; paragraf ketiga bersifat opsional.
+7. Pada mobile, periksa ulang tinggi teks, ritme antarparagraf, dan keseimbangan dengan gambar. Batas kata adalah panduan awal; hasil visual responsif tetap menjadi pemeriksaan akhir.
+8. Informasi faktual seperti durasi, fasilitas, harga, jam, jarak, dan klaim layanan harus diverifikasi. Batas kata tidak membenarkan pemotongan konteks yang dapat menyesatkan.
+9. Jangan membuat testimoni, rating, klaim pelanggan, atau fakta operasional fiktif demi mengisi ruang desain. Gunakan status demo yang jelas bila sedang membuat pratinjau.
+10. Untuk bahasa selain Indonesia, pertahankan panjang visual yang sebanding; jumlah kata antarbahasa tidak harus sama persis karena panjang kata dan struktur kalimat berbeda.
+
+### Contoh penerapan pada blok Pengantar Perjalanan
+
+- Eyebrow: PENGANTAR PERJALANAN (2 kata).
+- Judul: A Day of Culture, Nature & Discovery (judul ringkas; simbol ampersand diperlakukan sebagai pemisah visual).
+- Paragraf pertama: 15–25 kata untuk memperkenalkan pengalaman inti.
+- Paragraf kedua: 12–20 kata untuk menjelaskan nilai atau karakter perjalanan.
+- Paragraf ketiga: opsional, 12–20 kata untuk konteks tambahan yang belum disampaikan.
+- Maksimum keseluruhan isi: 65 kata, tidak termasuk eyebrow dan judul.
