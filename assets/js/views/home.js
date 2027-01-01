@@ -93,7 +93,7 @@ function loadPublishedOneDayTourCards(){
   const content=product.content&&typeof product.content==='object'?product.content:{};
   const configured=content.public_url||content.detail_url||content.page_url||'';
   if(configured){
-   try{const url=new URL(configured,window.location.href);if(url.origin===window.location.origin)return url.href}catch{}
+   try{const url=new URL(configured,window.location.href);if(url.origin===window.location.origin)return /^(?:https?:)?\\/\\//i.test(configured)?url.pathname+url.search+url.hash:configured}catch{}
   }
   return './bedugul-tour.html?slug='+encodeURIComponent(product.slug);
  };
