@@ -519,3 +519,10 @@ Catatan suite source validation
 - [x] CSS dibatasi ke `data-template-id="one-day-tour-template"`; `bedugul-tour.html` tidak disentuh.
 - [x] Audit script: tidak ada inline/legacy page script. `locale.js` dan `global-shell.js` adalah dua dependensi aktif untuk locale dan shared shell. Font Awesome, Inter, dan Manrope juga dipertahankan karena digunakan.
 - [ ] Validasi responsif, workflow, deployment, dan pemeriksaan URL publik menunggu.
+
+
+
+### Pedoman copywriting One Day Tour — 1 Januari 2027
+- [x] Menambahkan batas panjang kata per komponen pada dokumen master: hero, highlights, overview, destinasi, itinerary, paket, why/FAQ, review, CTA, related tours, dan editorial summary.
+- [x] Pengantar Perjalanan dibatasi maksimal 65 kata isi; 2 paragraf dianjurkan dan paragraf ketiga opsional.
+- [x] Pedoman ini menjadi acuan saat membuat/mengisi copy berikutnya, tanpa mengubah layout atau konten halaman saat ini.
