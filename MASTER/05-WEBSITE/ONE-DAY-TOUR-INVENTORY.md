@@ -16,7 +16,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Dibuat · GitHub Pages deployment sukses (run 7005) |
 | 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Dibuat · menunggu verifikasi deployment |
-| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Dibuat · tercantum di sitemap |\n| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Dibuat · GitHub Pages deployment sukses (run 7069) |
+| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Dibuat · tercantum di sitemap |\n| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Dibuat · GitHub Pages deployment sukses (workflow run 53191404510; pembaruan Crystal Bay Beach) |
 
 ## Rencana halaman berikutnya — belum dibuat
 
