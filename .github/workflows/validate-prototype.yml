@@ -150,6 +150,10 @@ jobs:
         shell: bash
         run: node scripts/bedugul-hero-smoke.mjs
 
+      - name: Run Ubud and Bedugul One Day Tour responsive tests
+        shell: bash
+        run: node scripts/ubud-bedugul-tour-smoke.mjs
+
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
