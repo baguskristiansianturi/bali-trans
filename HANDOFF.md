@@ -695,3 +695,12 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 - [x] Kartu rekomendasi Bedugul diperbaiki menjadi 3 tautan aktif (Lovina, Ubud & Bedugul, North Waterfall & Bedugul) dan 2 kartu planned non-interaktif (Tanah Lot, Jatiluwih).
 - [x] Workflow browser validation diperbaiki: smoke test North Waterfall dijalankan sebagai step tersendiri, bukan duplikasi key `run` pada satu step.
 - [ ] Menunggu ulang workflow validasi dan deployment untuk commit koreksi ini.
+
+
+## Status akhir halaman North Waterfall & Bedugul — 2 Januari 2027
+
+- [x] Browser regression khusus halaman baru lulus pada workflow #7086, mencakup 12 section master, lima destinasi, lima kartu terkait Bedugul, tujuh titik itinerary, enam FAQ, dua paket, empat viewport, dan tidak ada horizontal overflow.
+- [x] Browser regression Bedugul lulus pada workflow #7086; kartu North Waterfall aktif dan dua rencana lainnya tetap non-interaktif.
+- [x] GitHub Pages deployment #6974 SUCCESS untuk commit `69b40474b975477ebcaf0cd0b64c251390f09783`.
+- [ ] Workflow validasi repository penuh masih berjalan pada tes rental layout yang terpisah dari halaman One Day Tour. Hasil workflow penuh belum diklaim selesai.
+- [ ] Web reader tidak dapat membuka URL publik dalam sesi pemeriksaan; verifikasi deploy berasal dari GitHub Pages workflow dan verifikasi tampilan berasal dari browser smoke.
