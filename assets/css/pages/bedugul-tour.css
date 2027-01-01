@@ -253,3 +253,23 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
  .one-day-tour-page .tour-why-list h3,.one-day-tour-page .tour-faq-panel .tour-faq-grid summary{font-size:12px}
  .one-day-tour-page .tour-why-list p,.one-day-tour-page .tour-faq-panel .tour-faq-grid p{font-size:11px}
 }
+
+
+/* Final visual override: keep the Bedugul reasons and FAQ completely open, not card-like. */
+.one-day-tour-page .tour-why-faq-section .tour-why-faq-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.one-day-tour-page .tour-why-faq-section .tour-why-panel,
+.one-day-tour-page .tour-why-faq-section .tour-faq-panel{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
+.one-day-tour-page .tour-why-faq-section .tour-why-list li{border:0;border-bottom:1px solid #e8edf1;border-radius:0;background:transparent;padding:16px 10px;transition:background-color .18s ease}
+.one-day-tour-page .tour-why-faq-section .tour-why-list li:hover,
+.one-day-tour-page .tour-why-faq-section .tour-why-list li:focus-within{background:#f2f6f8}
+.one-day-tour-page .tour-why-faq-section .tour-why-number{width:auto;height:auto;display:block;border:0;border-radius:0;color:#7890a2;font-size:11px;font-weight:700;padding-top:2px}
+.one-day-tour-page .tour-why-faq-section .tour-faq-grid details{border:0;border-bottom:1px solid #e8edf1;border-radius:0;background:transparent;padding:16px 10px;transition:background-color .18s ease}
+.one-day-tour-page .tour-why-faq-section .tour-faq-grid details:hover,
+.one-day-tour-page .tour-why-faq-section .tour-faq-grid details:focus-within,
+.one-day-tour-page .tour-why-faq-section .tour-faq-grid details[open]{background:#f2f6f8}
+@media(min-width:1025px){
+ .one-day-tour-page .tour-why-faq-section .tour-why-faq-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+}
+@media(max-width:700px){
+ .one-day-tour-page .tour-why-faq-section .tour-why-faq-layout{gap:26px}
+}
