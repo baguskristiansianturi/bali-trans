@@ -107,6 +107,7 @@ try {
     assert.ok(layout.popularTourCards.every(x=>x.label.startsWith('Mulai dari Rp')&&!/per orang|per mobil|\/ orang|\/ mobil/i.test(x.label)&&x.alt.startsWith('Foto')&&x.src?.startsWith('https://')),viewport.label+': cards must use CMS images and Reguler starting prices without exposing rate units');
     assert.equal(layout.popularTourCards[0]?.href,'./ubud-and-bedugul-tour.html',viewport.label+': configured public detail URL must be used');
     assert.equal(layout.popularTourCards[1]?.href,'./bali-lovina-tour.html',viewport.label+': configured page URL must be used');
+    assert.equal(layout.popularTourCards[2]?.href,'./paket-tour-detail.html?slug=published-tour-2',viewport.label+': fallback must use the shared CMS One Day Tour detail route');
     assert.ok(layout.popularTourCards.every(x=>x.href&&!x.href.includes('full-day-tour-bali.html')),viewport.label+': each card must link to a product detail route, not the general catalogue');
     if (viewport.width > 760) {
       assert.ok(Math.abs(layout.destinationLayout.copyWidth/layout.destinationLayout.sectionWidth-0.35)<0.015, viewport.label + ': destination editorial copy must occupy 35% of the row');
