@@ -732,3 +732,11 @@ Catatan suite repository — 1 Januari 2027
 - [x] Memperbarui dokumentasi master dan design-system agar kepemilikan template tidak lagi tertukar.
 - [ ] Jalankan regression khusus Bedugul dan cek hasil deploy Pages sebelum menyatakan perubahan terverifikasi.
 - [ ] Catatan batas teknis: CSS/visual master kini shared dan langsung berlaku ke halaman yang memuat file tersebut. HTML masih statis per halaman; propagasi otomatis perubahan markup/struktur memerlukan refactor shared partial/build renderer dan belum diklaim selesai.
+
+
+## 1 Januari 2027 — halaman detail Lovina Tour
+- [x] Menambahkan halaman turunan `bali-lovina-tour.html` dari master `one-day-tour-template.html` dengan 12 section.
+- [x] Mengisi lima destinasi pilihan Bali Utara sesuai brief dan draft copy/itinerary/foto.
+- [x] Menandai harga sebagai ilustrasi, tidak menampilkan testimoni palsu, dan menjaga CTA non-booking.
+- [x] Menghubungkan kartu Lovina di katalog One Day Tour dan menambahkan URL ke sitemap.
+- [ ] Validasi browser, workflow, deployment, dan verifikasi URL publik.
