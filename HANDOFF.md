@@ -658,3 +658,10 @@ Validasi terakhir: backend Go tests, admin JS syntax, OpenAPI YAML syntax lulus 
 ## Handoff validasi — 2 Januari 2027
 
 Backend workflow #846 lulus penuh: Go tests, Go vet, API build, production container build, JS syntax dan OpenAPI YAML. GitHub Pages deployment #6918 juga lulus. Source checks #7030 lulus untuk syntax, route/content, dan HTML asset references, tetapi browser suite terhenti pada Contact/Admin Inbox smoke test karena test harness tidak mensimulasikan navigasi dashboard dan membiarkan view tetap hidden. Harness diperbaiki pada `scripts/contact-inbox-smoke.mjs`; rerun source/browser suite masih perlu dikonfirmasi. Belum ada inspeksi UI live terautentikasi untuk admin/member.
+
+
+## Handoff — Wishlist homepage aktif (2 Januari 2027)
+
+Tombol Wishlist pada kartu One Day Tour homepage kini hanya muncul untuk produk katalog kanonis dengan ID dan status `published`. Klik mengarahkan ke `https://bali-trans-api-production.up.railway.app/member/` dengan parameter `wishlist` dan `wishlist_title`; setelah login/sesi terdeteksi, `member/member.js` memeriksa duplikasi, menyimpan via API member, membersihkan query intent, dan membuka tab Wishlist. Item bisa diteruskan ke Holiday Planner atau Keranjang. Hati dekoratif di kartu aktivitas/promosi statis dihapus sampai ada produk kanonis.
+
+Homepage browser smoke #7047 lulus termasuk redirect Wishlist; backend #850 lulus (Go tests/vet/build/container); deployment Pages #6935 lulus. Source suite kemudian gagal pada rental desktop date-strip smoke yang tidak terkait perubahan Wishlist, sehingga langkah authenticated Admin CMS/Member Area berikutnya dilewati. Jangan klaim browser live member terautentikasi sudah diverifikasi.
