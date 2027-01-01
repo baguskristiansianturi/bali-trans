@@ -627,3 +627,18 @@ Catatan suite repository — 1 Januari 2027
 - [x] Mempertahankan garis pemisah lembut, ukuran paragraf 15px, dan lebar konten yang sudah dikoreksi.
 - [x] Memperbarui cache-buster stylesheet pada halaman Bedugul.
 - [ ] Menunggu validasi otomatis dan deployment GitHub Pages.
+
+
+### Audit dan pembersihan aset Bedugul Tour — 1 Januari 2027
+
+- [x] Memeriksa seluruh referensi CSS/JS pada `bedugul-tour.html`, pemilik shared shell, skrip carousel ulasan, integrasi CMS, dan aturan responsif halaman.
+- [x] Menghapus pemuatan `assets/css/base.css` dari halaman Bedugul karena aturan di dalamnya tidak dipakai oleh markup halaman ini; stylesheet locale/navigation, global shell, Font Awesome, Inter, dan Manrope tetap dipertahankan karena masih menjadi dependensi aktif.
+- [x] Menjadikan `locale.js` deferred. Urutan eksekusi tetap sebelum `global-shell.js`, sehingga selector bahasa/mata uang tetap tersedia tanpa memblokir parsing HTML.
+- [x] Membersihkan CSS lama untuk `.tour-details-grid`, `.tour-service-note-section`, dan `.one-day-tour-plan-grid` yang tidak lagi ada pada struktur halaman aktif.
+- [x] Memperbaiki cascade kartu One Day Tour terkait pada layar mobile: aturan khusus section terkait sebelumnya tetap memaksakan dua kolom walau aturan umum mobile satu kolom. Kini lima kartu terkait tersusun satu kolom dengan layout gambar/konten horizontal; konten dan urutannya tidak berubah.
+- [x] Menghapus adapter CMS yang sudah tidak memiliki target markup: renderer harga lama yang mencari `.one-day-tour-plan-grid`, renderer panel detail/private-tour yang mencari `.tour-details-grid`, serta selector FAQ lama. Integrasi metadata, hero, deskripsi, benefit, destinasi, itinerary, FAQ, CTA, dan preview CMS tetap aktif. Harga yang tampil saat ini tetap berasal dari markup halaman; tidak ada perubahan teks atau nominal.
+- [x] Mempertahankan `bedugul-reviews.js` karena menggerakkan tombol/keyboard carousel ulasan; mempertahankan `bedugul-live.js` untuk sinkronisasi konten CMS; mempertahankan `locale.js` dan `global-shell.js` untuk header/footer bersama serta locale.
+- [x] Memperbarui regression test agar memeriksa struktur aktual: tiga kartu destinasi, lima kartu terkait, seluruh jarak antar-section aktual (60px, 40px, dan 50px sesuai kontrak), serta satu kolom untuk lima kartu terkait pada mobile.
+- [x] Isi body halaman `bedugul-tour.html` tidak diedit: teks, harga, gambar, alt text, tautan, section, dan urutan delapan kartu dipertahankan.
+- [ ] Menunggu hasil regression browser/CI, deployment GitHub Pages, dan verifikasi URL publik. Belum dinyatakan selesai sebelum hasil workflow diperiksa.
+- Catatan cascade: selector yang berulang pada breakpoint berbeda tetap dipertahankan bila merupakan override responsif atau aturan final yang disengaja. Penggabungan massal lintas media query tidak dilakukan karena dapat mengubah cascade dan layout.
