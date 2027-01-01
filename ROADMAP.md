@@ -1,3 +1,11 @@
+## 1 Januari 2027 — pemadatan kartu armada: jarak judul/tahun ke Seat & Luggage 10px
+
+- [x] Desktop: ruang atas judul/tahun tepat 20px; jarak setelah tahun kendaraan menuju baris Seat & Luggage tepat 10px.
+- [x] Desktop: tinggi minimum kartu dikurangi dari 173px menjadi 172px dengan pemadatan baris informasi dan strip bawah; kolom foto tetap mengikuti tinggi kartu.
+- [x] Tablet: ruang atas visual judul/tahun 20px (padding 10px + offset 10px); jarak judul/tahun ke spesifikasi disetel 10px.
+- [x] Harga tetap berada pada baris informasi yang sama; tampilan mobile tidak disentuh.
+- [ ] Menunggu GitHub Pages deployment dan verifikasi halaman publik.
+
 ## 1 Januari 2027 — Rilis kartu rental dan integrasi ketersediaan armada
 
 - [x] Judul kartu kendaraan desktop menjadi 15px; tinggi minimum kartu desktop 173px. Gambar dan layout tablet/mobile dipertahankan.
