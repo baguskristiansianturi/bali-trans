@@ -35,6 +35,8 @@ try {
       title: document.querySelector('#tour-title')?.textContent.trim(),
       faq: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
       packages: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
+      reviewDemoCards: document.querySelectorAll('[data-review-demo]').length,
+      reviewPreviewNotes: document.querySelectorAll('.tour-review-preview-note').length,
       requestedDestinationsPresent: ['Diamond Beach','Kelingking Beach','Angel Billabong','Broken Beach'].every(name => document.querySelector('[data-template-section="tour-itinerary"]')?.textContent.includes(name)),
       robots: document.querySelector('meta[name="robots"]')?.content,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
@@ -46,6 +48,8 @@ try {
     assert.deepEqual(result.times, ['06.00','07.30','08.30','09.30','11.00','12.30','14.00','14.30','16.30','17.30','18.30']);
     assert.equal(result.faq, 6);
     assert.equal(result.packages, 2);
+    assert.equal(result.reviewDemoCards, 0, 'Do not display fabricated customer reviews');
+    assert.equal(result.reviewPreviewNotes, 0, 'Do not expose internal preview notes');
     assert.equal(result.requestedDestinationsPresent, true);
     assert.equal(result.robots, 'index,follow,max-image-preview:large');
     assert.equal(result.overflow, false, 'Page must not overflow horizontally');
