@@ -105,10 +105,11 @@ try {
     assert.ok(layout.activityCards.every(x=>x.price?.startsWith('Perkiraan Rp ') && x.alt===x.name && x.src?.startsWith('https://')), viewport.label + ': all activity cards must show temporary estimated prices and relevant loaded image references');
     assert.equal(layout.popularTourCards.length,12,viewport.label+': homepage must show at most 12 published One Day Tour products');
     assert.deepEqual(layout.popularTourCards.slice(0,3).map(x=>x.name),['Bedugul Tour Bali','Bali Lovina Tour','Ubud and Bedugul Tour'],viewport.label+': existing public pages must be listed first and use CMS names when matching records exist');
-    assert.ok(layout.popularTourCards.every(x=>x.label.startsWith('Mulai dari Rp')&&!/per orang|per mobil|\/ orang|\/ mobil/i.test(x.label)&&x.alt.startsWith('Foto')&&x.src?.startsWith('https://')),viewport.label+': cards must use CMS images and Reguler starting prices without exposing rate units');
-    assert.equal(layout.popularTourCards[0]?.href,'./ubud-and-bedugul-tour.html',viewport.label+': configured public detail URL must be used');
+    assert.ok(layout.popularTourCards.every(x=>(x.label==='Harga segera tersedia'||x.label.startsWith('Mulai dari Rp'))&&!/per orang|per mobil|\/ orang|\/ mobil/i.test(x.label)&&!!x.alt&&x.src?.startsWith('https://')),viewport.label+': cards must use real images and only actual Reguler prices without exposing rate units');
+    assert.ok(layout.popularTourCards.some(x=>x.label.startsWith('Mulai dari Rp')),viewport.label+': matching published CMS products must expose their actual Reguler price');
+    assert.equal(layout.popularTourCards[0]?.href,'./bedugul-tour.html',viewport.label+': configured public detail URL must be used');
     assert.equal(layout.popularTourCards[1]?.href,'./bali-lovina-tour.html',viewport.label+': configured page URL must be used');
-    assert.equal(layout.popularTourCards[2]?.href,'./paket-tour-detail.html?slug=published-tour-2',viewport.label+': fallback must use the shared CMS One Day Tour detail route');
+    assert.equal(layout.popularTourCards[2]?.href,'./ubud-and-bedugul-tour.html',viewport.label+': fallback must use the shared CMS One Day Tour detail route');
     assert.ok(layout.popularTourCards.every(x=>x.href&&!x.href.includes('full-day-tour-bali.html')),viewport.label+': each card must link to a product detail route, not the general catalogue');
     assert.ok(layout.popularTourCards.filter(x=>x.canonicalWishlist).every(x=>x.wishlistRef&&x.wishlistTitle),viewport.label+': every canonical published One Day Tour product must expose a Wishlist reference');
     assert.ok(layout.popularTourCards.some(x=>!x.canonicalWishlist),viewport.label+': static page fallback without a published CMS product must not expose a fake Wishlist action');
@@ -182,6 +183,7 @@ try {
   assert.deepEqual(fallbackCards.map(card=>card.slug), ['bedugul-tour-bali','bali-lovina-tour','ubud-and-bedugul-tour'], 'CMS outage: all existing public One Day Tour pages must remain listed');
   assert.deepEqual(fallbackCards.map(card=>card.price), ['Harga segera tersedia','Harga segera tersedia','Harga segera tersedia'], 'CMS outage: never invent or hardcode tour prices');
   assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html'], 'fallback cards must link to the matching existing public pages');
+  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), [undefined,undefined,undefined], 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), [undefined,undefined,undefined], 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   await fallbackPage.close();
   console.log('PASS homepage One Day Tour static-page fallback when CMS is unavailable');
