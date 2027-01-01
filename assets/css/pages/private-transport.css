@@ -1608,7 +1608,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 /* 1 Jan 2027: lower desktop/tablet vehicle title and specs; keep price anchored. */
 @media(min-width:1025px){
  .bt-rental-page .bt-vehicle-top{padding-top:30px}
- .bt-rental-page .bt-vehicle-specs{padding-top:10px}
+ .bt-rental-page .bt-vehicle-specs{padding-top:30px}
  .bt-rental-page .bt-vehicle-price-top{align-items:flex-end;padding-bottom:10px}
 }
 @media(min-width:761px) and (max-width:1024px){
