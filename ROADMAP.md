@@ -547,3 +547,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Menampilkan label kategori Long Trip dan Combination Trip sesuai klasifikasi yang diberikan.
 - [x] Menyelaraskan ringkasan tiap kartu dengan kombinasi kawasan/destinasi; seluruh kartu mengarah ke katalog One Day Tour.
 - [ ] Menunggu deployment dan validasi otomatis.
+
+
+### Relevansi foto rekomendasi One Day Tour Bedugul (1 Januari 2027)
+
+- [x] Mengganti lima foto generik pada kartu rekomendasi dengan foto yang menggambarkan lokasi/landskap terkait: Pantai Lovina, Pura Tanah Lot, terasering Tegallalang/Ubud, sawah Jatiluwih, dan Air Terjun Gitgit.
+- [x] Memperbarui alt text agar mendeskripsikan foto yang benar-benar ditampilkan.
+- [x] Menambahkan kredit foto dan tautan halaman sumber serta lisensi Creative Commons untuk memenuhi atribusi; foto dipotong mengikuti rasio kartu.
+- [ ] Menunggu GitHub Pages deploy dan verifikasi URL publik serta pemuatan kelima gambar.
+- Catatan validasi: workflow source validation terakhir gagal pada tes layout kalender rental desktop (scripts/rental-layout-smoke.mjs), bukan pada halaman Bedugul; tes lanjutan tetap perlu dipantau.
