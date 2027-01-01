@@ -2000,3 +2000,12 @@ Catatan CI tambahan
 - [x] Kartu silang Bedugul/Jatiluwih di halaman Bedugul, North Waterfall & Bedugul, serta Ubud & Bedugul diperbarui. Halaman yang sudah ada menjadi tautan aktif; Bedugul & Tanah Lot tetap placeholder non-klik.
 - [x] Regression smoke Bedugul dan North Waterfall diselaraskan; smoke browser khusus Bedugul & Jatiluwih ditambahkan ke workflow.
 - [ ] Menunggu browser validation dan GitHub Pages deployment.
+
+
+## Verifikasi Bedugul & Jatiluwih Tour — 2 Januari 2027
+
+- [x] Browser smoke halaman Bedugul & Jatiluwih lulus pada empat viewport (320/390/768/1280 px), mencakup 12 section master, lima destinasi, lima kartu rekomendasi, tujuh titik itinerary, enam FAQ, dan dua paket.
+- [x] Regression Bedugul, Ubud & Bedugul, serta North Waterfall & Bedugul lulus setelah tautan silang diselaraskan ke maksimum lima rekomendasi. Kartu Tanah Lot tetap non-klik karena landing page belum dibuat.
+- [x] GitHub Pages deployment #7005 SUCCESS untuk commit `a622d59649039ab3ba5fe605f9bb89bcad22ac3e`.
+- [!] Validasi repository penuh #7117 berhenti pada tes kalender desktop sewa mobil `scripts/rental-layout-smoke.mjs:75` (date strip `display:none`). Ini terpisah dari pekerjaan One Day Tour; seluruh tes One Day Tour yang dijalankan sebelumnya PASS.
+- [ ] Web reader tidak dapat memuat URL publik secara langsung pada sesi ini; deploy dikonfirmasi dari workflow GitHub Pages, dan responsivitas diuji lewat browser smoke di CI.
