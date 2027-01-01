@@ -20,10 +20,20 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(4175, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
+const mockTours = Array.from({length:13},(_,index)=>({
+  id:'tour-'+index,product_type:'one_day_tour',commercial_group:'day_tour',slug:index===0?'ubud-and-bedugul-tour':index===1?'bali-lovina-tour':'published-tour-'+index,
+  name:index===0?'Ubud and Bedugul Tour':index===1?'Bali Lovina Tour':'Published One Day Tour '+index,
+  summary:'Paket perjalanan Bali',content:{image_url:'https://images.example.test/tour-'+index+'.jpg',image_alt:'Foto '+index,...(index===0?{public_url:'./ubud-and-bedugul-tour.html'}:index===1?{page_url:'./bali-lovina-tour.html'}:{})},
+  rates:[{label:'Reguler',amount:String(650000+index*10000),currency:'IDR',rate_unit:'per_vehicle'},{label:'All Inclusive',amount:String(1100000+index*10000),currency:'IDR',rate_unit:'per_person'}]
+}));
+mockTours.push({id:'not-day-tour',product_type:'activity',commercial_group:'day_tour',slug:'activity-test',name:'Activity must not appear',content:{image_url:'https://images.example.test/activity.jpg'},rates:[]});
+
 try {
   for (const viewport of [{ width: 320, height: 740, label: 'mobile-small' }, { width: 390, height: 844, label: 'mobile' }, { width: 768, height: 900, label: 'tablet' }, { width: 1280, height: 900, label: 'desktop' }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    await page.route('https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?**', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:mockTours,total:mockTours.length})}));
     await page.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#bt-popular-tours .bt-activity-card', { timeout: 15000 });
     await page.waitForSelector('.bt-home .bt-hero', { timeout: 15000 });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     const layout = await page.evaluate(() => {
@@ -92,8 +102,12 @@ try {
     assert.deepEqual({original:layout.promoCards[0]?.original,discount:layout.promoCards[0]?.discount,period:layout.promoCards[0]?.period,imageAlt:layout.promoCards[0]?.imageAlt,href:layout.promoCards[0]?.href},{original:'Rp1.100.000',discount:'Rp900.000',period:'/ hari',imageAlt:'Sewa Toyota Hiace Commuter',href:'./sewa-mobil-bali.html'},viewport.label + ': transport promo must show struck-through regular price, discounted price, daily unit, relevant image alt, and canonical rental link');
     assert.deepEqual(layout.activityCards.map(x=>x.name), ['Mt Batur Jeep Sunrise','Bali Swing','Bali Zoo','White Water Rafting','Trekking','Bali Safari and Marine Park','Bali Spa Massage','Scuba Diving','Adventure Parasailing','Watching Dolphin','ATV Ride','Bali Zoo – Animal Encounter'], viewport.label + ': activity cards must retain the approved 12-item order');
     assert.ok(layout.activityCards.every(x=>x.price?.startsWith('Perkiraan Rp ') && x.alt===x.name && x.src?.startsWith('https://')), viewport.label + ': all activity cards must show temporary estimated prices and relevant loaded image references');
-    assert.deepEqual(layout.popularTourCards.map(x=>x.name), ['Nusa Penida Tour','Bedugul Tour','Lempuyang Tour','Uluwatu Tour','Ubud Tour','Kintamani Tour','Lovina Tour','East Bali Tour','Besakih Tour','Nusa Lembongan Tour','Penglipuran Tour','Jatiluwih Tour'], viewport.label + ': popular tour cards must retain the approved 12-item order');
-    assert.ok(layout.popularTourCards.every(x=>x.label==='Cek detail paket' && x.alt===x.name && x.src?.startsWith('https://') && x.href==='./full-day-tour-bali.html'), viewport.label + ': all popular tour cards must have relevant image references, honest non-price labels, and the existing tour catalog destination');
+    assert.equal(layout.popularTourCards.length,12,viewport.label+': homepage must show at most 12 published One Day Tour products');
+    assert.deepEqual(layout.popularTourCards.slice(0,2).map(x=>x.name),['Ubud and Bedugul Tour','Bali Lovina Tour'],viewport.label+': cards must follow published CMS catalogue order');
+    assert.ok(layout.popularTourCards.every(x=>x.label.startsWith('Mulai dari Rp')&&!/per orang|per mobil|\/ orang|\/ mobil/i.test(x.label)&&x.alt.startsWith('Foto')&&x.src?.startsWith('https://')),viewport.label+': cards must use CMS images and Reguler starting prices without exposing rate units');
+    assert.equal(layout.popularTourCards[0]?.href,'./ubud-and-bedugul-tour.html',viewport.label+': configured public detail URL must be used');
+    assert.equal(layout.popularTourCards[1]?.href,'./bali-lovina-tour.html',viewport.label+': configured page URL must be used');
+    assert.ok(layout.popularTourCards.every(x=>x.href&&!x.href.includes('full-day-tour-bali.html')),viewport.label+': each card must link to a product detail route, not the general catalogue');
     if (viewport.width > 760) {
       assert.ok(Math.abs(layout.destinationLayout.copyWidth/layout.destinationLayout.sectionWidth-0.35)<0.015, viewport.label + ': destination editorial copy must occupy 35% of the row');
       assert.ok(Math.abs(layout.destinationLayout.railWidth/layout.destinationLayout.sectionWidth-0.65)<0.015, viewport.label + ': destination cards rail must occupy 65% of the row');
