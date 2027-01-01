@@ -529,3 +529,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Item kelebihan dan FAQ hanya memakai garis bawah lembut; hover/focus/open memakai latar abu-biru muda.
 - [x] Penanda nomor dibuat tipografi sederhana tanpa lingkaran/border.
 - [ ] Menunggu deployment dan verifikasi workflow setelah perubahan terakhir.
+
+
+### Pratinjau ulasan pelanggan Bedugul (1 Januari 2027)
+
+- [x] Menambahkan section ulasan tepat setelah section alasan memilih dan FAQ Bedugul.
+- [x] Menampilkan empat kartu contoh dengan avatar inisial, nama contoh, kota/negara, rating visual, dan kutipan contoh; setiap kartu diberi label contoh agar tidak disalahartikan sebagai ulasan asli.
+- [x] Menambahkan carousel horizontal dengan tombol navigasi, scroll-snap, dukungan tombol panah keyboard, dan layout responsif desktop/tablet/mobile.
+- [x] Menyiapkan struktur kartu yang dapat diperbanyak saat ulasan pelanggan terverifikasi tersedia.
+- [ ] Menunggu validasi workflow dan deployment GitHub Pages; konten contoh harus diganti dengan ulasan asli sebelum dipublikasikan sebagai testimoni.
