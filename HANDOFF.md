@@ -511,3 +511,11 @@ Catatan suite source validation
 - [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
 - [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
+
+
+### One Day Tour Template — palet editorial dan audit aset (1 Januari 2027)
+- [x] Palet khusus preview ditambahkan melalui `assets/css/pages/one-day-tour-template.css`: heading non-hero #000; deskripsi dan short description rgba(0,0,0,.8).
+- [x] Hero dan CTA penutup bergambar dikecualikan; warna dan treatment-nya tetap.
+- [x] CSS dibatasi ke `data-template-id="one-day-tour-template"`; `bedugul-tour.html` tidak disentuh.
+- [x] Audit script: tidak ada inline/legacy page script. `locale.js` dan `global-shell.js` adalah dua dependensi aktif untuk locale dan shared shell. Font Awesome, Inter, dan Manrope juga dipertahankan karena digunakan.
+- [ ] Validasi responsif, workflow, deployment, dan pemeriksaan URL publik menunggu.
