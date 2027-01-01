@@ -2,7 +2,7 @@
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
-**Jumlah halaman produk yang sudah dibuat: 4**
+**Jumlah halaman produk yang sudah dibuat: 5**
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -13,17 +13,16 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Dibuat · tercantum di sitemap |
 | 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
-| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · deployment GitHub Pages sukses (run 6974) |
+| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
+| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Dibuat · menunggu verifikasi deployment |
 
 ## Rencana halaman berikutnya — belum dibuat
 
-Dua kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki landing page. Keduanya sengaja tidak dapat diklik dan **tidak masuk hitungan halaman yang sudah dibuat**. Kartu North Waterfall & Bedugul sudah diaktifkan setelah landing page dibuat.
+Satu kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki landing page. Kartu tersebut sengaja tidak dapat diklik dan **tidak masuk hitungan halaman yang sudah dibuat**. Kartu North Waterfall & Bedugul serta Bedugul & Jatiluwih sudah diaktifkan setelah landing page dibuat.
 
 | No. | Nama rencana halaman | Status | Integrasi kartu Bedugul |
 |---:|---|---|---|
-| 1 | Bedugul & Tanah Lot Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
-| 2 | Bedugul & Jatiluwih Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
-| 3 | North Waterfall & Bedugul Tour | Dibuat · menunggu verifikasi deployment | Kartu Bedugul Tour sudah diarahkan ke landing page |
+| 1 | Bedugul & Tanah Lot Tour | Direncanakan · belum dibuat | Kartu tetap non-interaktif sampai landing page selesai |
 
 ## Bukan halaman produk
 
@@ -69,3 +68,13 @@ Dua kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki l
 - [x] Langkah source checks, local asset references, shared shell, Contact/Admin inbox, Bedugul hero, Ubud & Bedugul, North Waterfall & Bedugul, serta homepage smoke lulus.
 - [!] Workflow penuh berhenti pada rental layout smoke `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop `display:none`, padahal tes mengharapkan tampil. Ini isu terpisah dari halaman One Day Tour dan sudah ada dalam catatan pekerjaan rental.
 - [x] GitHub Pages deployment run #6974 SUCCESS untuk halaman One Day Tour; deployment dokumentasi lanjutan akan diverifikasi terpisah.
+
+
+## Bedugul & Jatiluwih Tour — 2 Januari 2027
+
+- [x] Halaman `bedugul-and-jatiluwih-tour.html` dibuat dengan struktur 12 section One Day Tour master.
+- [x] Lima destinasi: Ulun Danu Beratan Temple, Handara Gate, Jatiluwih Rice Terrace, Alas Kedaton, dan Taman Ayun Temple.
+- [x] Itinerary, informasi perjalanan, FAQ, dua opsi paket dengan harga konfirmasi (tanpa nominal rekaan), serta editorial summary disesuaikan untuk rute Bedugul–Jatiluwih–Tabanan.
+- [x] Bagian rekomendasi dibatasi lima kartu; seluruh halaman Bedugul terkait saling menghubungkan halaman detail yang sudah dibuat. Hanya Bedugul & Tanah Lot yang tetap planned dan tidak dapat diklik.
+- [x] Katalog One Day Tour dan sitemap diperbarui; jumlah katalog menjadi 24 pilihan dan inventaris halaman detail menjadi 5.
+- [ ] Menunggu browser smoke dan deployment GitHub Pages.
