@@ -38,8 +38,7 @@ function renderHomeView(){
  ['Aktivitas','Sunrise Jeep Tour','Penawaran spesial sunrise','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85','discovery']
  ];
  const promoCards=promos.map(p=>'<article class="bt-promo-card"><a class="bt-promo-link" data-promo-route="'+p[4]+'" href="'+(p[4]==='transport'?'./sewa-mobil-bali.html':'./index.html?page='+p[4])+'"><img src="'+p[3]+'" alt="'+esc(p[1])+'" loading="lazy"><span class="bt-promo-tag">'+esc(p[0])+'</span><span class="bt-promo-copy"><strong>'+esc(p[1])+'</strong>'+(p[5]&&p[6]&&p[5]>p[6]?'<small class="bt-promo-price"><del>Rp'+new Intl.NumberFormat('id-ID').format(p[5])+'</del><strong>Rp'+new Intl.NumberFormat('id-ID').format(p[6])+'</strong><em>/ hari</em></small>':'<small>'+esc(p[2])+'</small>')+'</span></a><button class="bt-promo-love" type="button" aria-label="Tambahkan '+esc(p[1])+' ke wishlist" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i></button></article>').join('');
- const popularTours=[{"id":"nusa-penida-tour","name":"Nusa Penida Tour","price":"Cek detail paket","image":"https://www.checkpointtravel.se/media/4ldll5vb/shutterstock_2290982901-panoramic-view-of-kelingking-beach-in-nusa-penida-indonesia.jpg?autoorient=true&format=webp&height=1440&rxy=0.49718738160806364%2C0.5520167463465161&width=1920","tag":"Nusa Penida"},{"id":"bedugul-tour","name":"Bedugul Tour","price":"Cek detail paket","image":"https://blue.kumparan.com/image/upload/fl_progressive%2Cfl_lossy%2Cc_fill%2Cf_auto%2Cq_auto%3Abest%2Cw_640/v1634025439/01hcxr1j6kefp48t99f1rdqyvy.png","tag":"Bedugul"},{"id":"lempuyang-tour","name":"Lempuyang Tour","price":"Cek detail paket","image":"https://wanderon-images.gumlet.io/blogs/new/2024/02/traveler-standing-at-the-ancient-gates-of-pura-luhur-lempuyang-temple-in-bali.jpg","tag":"Lempuyang"},{"id":"uluwatu-tour","name":"Uluwatu Tour","price":"Cek detail paket","image":"https://image.kkday.com/v2/image/get/c_fill%2Cq_55%2Ct_webp%2Cw_960/s1.kkday.com/product_scm_26982/20260716232720_fnXOT/jpg","tag":"Uluwatu"},{"id":"ubud-tour","name":"Ubud Tour","price":"Cek detail paket","image":"https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1000&q=85","tag":"Ubud"},{"id":"kintamani-tour","name":"Kintamani Tour","price":"Cek detail paket","image":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85","tag":"Kintamani"},{"id":"lovina-tour","name":"Lovina Tour","price":"Cek detail paket","image":"https://4.bp.blogspot.com/-LfQY96SVJJo/VvHuu-asdBI/AAAAAAAAB6M/U_wrD1TddmACV203kVE28PqmahEXDTzLw/s1600/Lovina-beach-bali.jpg","tag":"Lovina"},{"id":"east-bali-tour","name":"East Bali Tour","price":"Cek detail paket","image":"https://balistarisland.com/wp-content/uploads/2016/04/tirta-gangga-bali-2.jpg","tag":"East Bali"},{"id":"besakih-tour","name":"Besakih Tour","price":"Cek detail paket","image":"https://cdn.getyourguide.com/image/format%3Dauto%2Cfit%3Dcrop%2Cgravity%3Dauto%2Cquality%3D60%2Cwidth%3D400%2Cheight%3D265%2Cdpr%3D2/tour_img/6908005cc65a4f3dd67f0d0ce1215a45b77f80d049ddc5f406ffa428f8fbbd7f.png","tag":"Besakih"},{"id":"nusa-lembongan-tour","name":"Nusa Lembongan Tour","price":"Cek detail paket","image":"https://www.smilenusapenida.com/assets/images/dream-beach-lembongan2.jpg","tag":"Nusa Lembongan"},{"id":"penglipuran-tour","name":"Penglipuran Tour","price":"Cek detail paket","image":"https://bali.com/wp-content/uploads/2023/10/penglipuran-village-bali-unwto-1000.webp","tag":"Penglipuran"},{"id":"jatiluwih-tour","name":"Jatiluwih Tour","price":"Cek detail paket","image":"https://www.discovabali.com/wp-content/uploads/2020/06/jatiluwih-rice-terraces.jpg","tag":"Jatiluwih"}];
- const popularTourCards=popularTours.map(t=>'<article class="bt-activity-card" data-tour-id="'+esc(t.id)+'"><a class="bt-activity-link" href="./full-day-tour-bali.html"><span class="bt-activity-photo"><img src="'+t.image+'" alt="'+esc(t.name)+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(t.name)+'</strong><small>'+esc(t.price)+'</small></span></span></a><button class="bt-activity-love" type="button" aria-label="Tambahkan '+esc(t.name)+' ke wishlist" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i></button></article>').join('');
+ const popularTourCards='';
  const featuredBlog=blogs[0]||null;
  return '<style>'+
  '.bt-home{--ink:#102f50;--blue:#087fbd;--muted:#647b8d;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}.bt-home *{box-sizing:border-box}.bt-home a{color:inherit}.bt-home .bt-section{padding:30px 0}.bt-home .bt-promo-section{padding-top:60px}.bt-home .bt-why-section{padding-bottom:60px}.bt-home .bt-eyebrow{display:block;color:#075d98;font-size:10px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.bt-home h2{margin:7px 0 0;color:#102f50;font-size:clamp(22px,2.4vw,28px);line-height:1.12;letter-spacing:-.035em;font-weight:850}.bt-home .bt-sub{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.55}.bt-home .bt-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.bt-home .bt-more{color:#087fbd;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}.bt-home .bt-promo-head{align-items:flex-end}.bt-home .bt-promo-head>div{min-width:0}.bt-home .bt-promo-all{display:inline-flex;align-items:center;gap:7px;flex:none;padding:0;border:0;background:transparent;color:#087fbd;text-decoration:none;font-size:11px;font-weight:750}.bt-home .bt-promo-all i{font-size:13px}.bt-home .bt-promo-all:hover{color:#075d98}.bt-home .bt-promo-all,.bt-home .bt-tour-all{color:#647b8d!important;font-weight:650}.bt-home .bt-promo-all:hover,.bt-home .bt-tour-all:hover{color:#334e63!important}'+
@@ -80,7 +79,48 @@ function renderPromoOffersView(){
  ];
  return '<main class="min-h-screen bg-white"><section class="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10"><a href="./index.html" onclick="event.preventDefault();navigateTo(\'home\')" class="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 no-underline"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a><p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-sky-700">SPESIAL UNTUK ANDA</p><h1 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Semua Promo &amp; Penawaran</h1><p class="mt-2 max-w-xl text-sm leading-6 text-slate-500">Jelajahi penawaran pilihan untuk transportasi, paket tour, dan aktivitas selama di Bali.</p><div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">'+offers.map(o=>'<a href="'+o[4]+'" class="group relative min-w-0 overflow-hidden rounded-xl bg-slate-100 text-white no-underline"><div class="aspect-[16/10] overflow-hidden"><img src="'+o[3]+'" alt="'+o[1]+'" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105"></div><div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div><span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-1 text-[10px] font-bold text-slate-800">'+o[0]+'</span><div class="absolute inset-x-3 bottom-3"><h2 class="text-base font-bold">'+o[1]+'</h2>'+(o[5]&&o[6]&&o[5]>o[6]?'<p class="bt-offer-price mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-white/90"><del>Rp'+new Intl.NumberFormat('id-ID').format(o[5])+'</del><strong class="text-base font-extrabold">Rp'+new Intl.NumberFormat('id-ID').format(o[6])+'</strong><span>/ hari</span></p>':'<p class="mt-1 text-xs leading-5 text-white/90">'+o[2]+'</p>')+'</div></a>').join('')+'</div></section></main>';
 }
+function loadPublishedOneDayTourCards(){
+ const grid=document.querySelector('.bt-tour-grid');
+ const section=document.querySelector('#bt-popular-tours');
+ if(!grid||grid.dataset.catalogLoadStarted==='1')return;
+ grid.dataset.catalogLoadStarted='1';
+ const API='https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?commercial_group=day_tour&limit=100';
+ const money=value=>{
+  const amount=Number(value);
+  return Number.isFinite(amount)&&amount>0?'Mulai dari Rp'+new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(amount):'Harga segera tersedia';
+ };
+ const safeTourURL=product=>{
+  const content=product.content&&typeof product.content==='object'?product.content:{};
+  const configured=content.public_url||content.detail_url||content.page_url||'';
+  if(configured){
+   try{const url=new URL(configured,window.location.href);if(url.origin===window.location.origin)return url.href}catch{}
+  }
+  return './bedugul-tour.html?slug='+encodeURIComponent(product.slug);
+ };
+ const render=products=>{
+  const items=(Array.isArray(products)?products:[])
+   .filter(product=>product&&product.product_type==='one_day_tour'&&product.commercial_group==='day_tour'&&product.status!=='archived')
+   .slice(0,12);
+  const cards=items.map(product=>{
+   const content=product.content&&typeof product.content==='object'?product.content:{};
+   const image=content.card_image_url||content.image_url||content.hero_image_url||content.cover_image_url||'';
+   if(!image)return '';
+   const regular=(Array.isArray(product.rates)?product.rates:[]).find(rate=>/\b(reguler|regular)\b/i.test(String(rate.label||'')));
+   const price=regular?money(regular.amount):'Harga segera tersedia';
+   const name=String(product.name||'Paket One Day Tour');
+   const slug=String(product.slug||'');
+   return '<article class="bt-activity-card" data-tour-id="'+esc(slug)+'"><a class="bt-activity-link" href="'+esc(safeTourURL(product))+'"><span class="bt-activity-photo"><img src="'+esc(image)+'" alt="'+esc(content.image_alt||name)+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(name)+'</strong><small>'+esc(price)+'</small></span></span></a><button class="bt-activity-love" type="button" aria-label="Tambahkan '+esc(name)+' ke wishlist" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i></button></article>';
+  }).filter(Boolean);
+  grid.innerHTML=cards.join('');
+  if(section)section.hidden=cards.length===0;
+ };
+ fetch(API,{method:'GET',headers:{Accept:'application/json'},mode:'cors',credentials:'omit'})
+  .then(response=>{if(!response.ok)throw new Error('Katalog One Day Tour tidak tersedia');return response.json()})
+  .then(payload=>render(payload.items))
+  .catch(()=>{grid.replaceChildren();if(section)section.hidden=true;});
+}
 function initHomeInteractivity(){
+ loadPublishedOneDayTourCards();
  const form=document.getElementById("btSearchForm");
  if(form&&form.dataset.ready!=="1"){
   form.dataset.ready="1";
