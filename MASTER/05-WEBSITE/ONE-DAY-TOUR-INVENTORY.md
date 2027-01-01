@@ -17,7 +17,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 
 ## Rencana halaman berikutnya — belum dibuat
 
-Tiga kartu rekomendasi di bagian bawah `bedugul-tour.html` sudah disiapkan secara visual, tetapi belum memiliki landing page. Ketiganya sengaja tidak dapat diklik dan **tidak masuk hitungan halaman yang sudah dibuat**.
+Dua kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki landing page. Keduanya sengaja tidak dapat diklik dan **tidak masuk hitungan halaman yang sudah dibuat**. Kartu North Waterfall & Bedugul sudah diaktifkan setelah landing page dibuat.
 
 | No. | Nama rencana halaman | Status | Integrasi kartu Bedugul |
 |---:|---|---|---|
