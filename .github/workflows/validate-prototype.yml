@@ -138,6 +138,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
+      - name: Run customer-service shared shell and hero responsive tests
+        shell: bash
+        run: node scripts/customer-service-shell-smoke.mjs
+
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
@@ -178,10 +182,6 @@ jobs:
       - name: Run authenticated Admin CMS workspace and persistence tests
         shell: bash
         run: node scripts/admin-api-workspace-smoke.mjs
-
-      - name: Run customer-service shared shell and hero responsive tests
-        shell: bash
-        run: node scripts/customer-service-shell-smoke.mjs
 
       - name: Run Member Area invoice and payment-status browser tests
         shell: bash
