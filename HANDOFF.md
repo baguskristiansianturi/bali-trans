@@ -563,3 +563,13 @@ Catatan suite source validation
 - [x] Mempertahankan harga, rincian paket, itinerary, FAQ, tautan booking, data CMS, carousel ulasan contoh yang diberi label, dan seluruh section lain yang tidak perlu diubah.
 - [x] Script `bedugul-live.js` tetap dipertahankan untuk sinkronisasi data CMS; `bedugul-reviews.js` tetap dipertahankan untuk navigasi carousel. Keduanya adalah fungsi khusus halaman, bukan penyimpangan layout master.
 - [ ] Menunggu regression browser Bedugul di desktop/tablet/mobile, pemeriksaan asset gambar, dan deployment GitHub Pages sebelum status akhir dinyatakan terverifikasi.
+
+
+### Koreksi renderer CMS Bedugul agar markup dinamis tetap identik dengan master — 1 Januari 2027
+
+- [x] Audit mendalam menemukan ketidaksesuaian utama setelah data CMS dimuat: `bedugul-live.js` membangun item itinerary dengan `.tour-timeline-number`, padahal master memakai urutan anak `.tour-timeline-pin`, `.tour-timeline-time`, dan `.tour-timeline-copy` beserta ikon lokasi SVG/font icon yang sama.
+- [x] Renderer itinerary CMS diperbaiki agar menghasilkan struktur dan urutan elemen yang sama persis dengan `one-day-tour-template.html`; CSS grid tiga kolom, garis timeline, ukuran pin, dan breakpoint master kini tetap berlaku sesudah data backend masuk.
+- [x] Ketika CMS tidak mengirim itinerary atau FAQ, halaman mempertahankan fallback statis Bedugul daripada menyembunyikan timeline atau mengosongkan accordion sehingga komposisi master tidak pecah.
+- [x] Memperbaiki renderer label Closing CTA agar hanya memperbarui teks dan mempertahankan ikon panah serta struktur tautan master.
+- [x] Memperluas `scripts/bedugul-hero-smoke.mjs`: fixture CMS sekarang menguji markup itinerary, urutan elemen, label/ikon Closing CTA, serta fallback lima agenda dan enam FAQ ketika data CMS kosong.
+- [ ] Menunggu workflow validasi browser terbaru dan deployment GitHub Pages untuk commit perubahan renderer/test.
