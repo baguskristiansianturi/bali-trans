@@ -1965,3 +1965,11 @@ Catatan CI tambahan
 - [x] Mengaktifkan kartu North Waterfall & Bedugul di `bedugul-tour.html`, menambahkan kartu ke katalog One Day Tour, sitemap, dan inventaris pusat.
 - [ ] Menjalankan browser regression untuk halaman baru dan workflow validasi repository.
 - [ ] Memastikan GitHub Pages deployment sukses dan memeriksa URL publik sebelum status live dinyatakan.
+
+
+## Koreksi struktur section North Waterfall & Bedugul — 2 Januari 2027
+
+- [x] Memastikan section Why/FAQ yang bersarang ditutup satu kali sesuai struktur master; menghapus penutup section berlebih agar DOM tidak terpotong.
+- [x] Kartu rekomendasi Bedugul diperbaiki menjadi 3 tautan aktif (Lovina, Ubud & Bedugul, North Waterfall & Bedugul) dan 2 kartu planned non-interaktif (Tanah Lot, Jatiluwih).
+- [x] Workflow browser validation diperbaiki: smoke test North Waterfall dijalankan sebagai step tersendiri, bukan duplikasi key `run` pada satu step.
+- [ ] Menunggu ulang workflow validasi dan deployment untuk commit koreksi ini.
