@@ -970,7 +970,7 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Browser smoke West Nusa Penida lulus pada empat viewport (320, 390, 768, 1280 px); seluruh 12 section master, empat destinasi, empat pilihan tur terkait, 15 waktu itinerary, enam FAQ, dua paket, dan tidak ada horizontal overflow.
 - [x] Browser smoke homepage lulus; manifest dan fallback statis memuat delapan halaman detail One Day Tour.
 - [x] GitHub Pages deployment sukses pada run #7069 untuk commit `7fb9c62123ef4b905be93baadb9b065fdf05611e`.
-- [ ] Validasi repository penuh masih berjalan pada tes rental master; tidak ada perubahan rental dalam pekerjaan West Nusa Penida.
+- [!] Validasi repository run #7181 berhenti pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none` (expected tetap tampil). Browser smoke West Nusa Penida empat viewport dan homepage lulus; pemeriksaan syntax, route, serta aset HTML lokal juga lulus. Tidak ada perubahan pada sistem rental dalam pekerjaan ini.
 
 
 ## West Nusa Penida Tour — 2 Januari 2027
