@@ -467,3 +467,12 @@ Catatan suite repository — 1 Januari 2027
 
 - Contact Inbox dan shell enam halaman sudah lulus tes yang relevan.
 - Workflow source validation keseluruhan masih gagal pada tes layout rental desktop yang tidak terkait Contact: skrip mengharapkan strip kalender tampil di desktop, tetapi computed display bernilai `none`. Jangan ubah perilaku kalender rental dalam pekerjaan Contact tanpa audit terpisah.
+
+
+## 1 Januari 2027 — penyatuan hero katalog One Day Tour ke master hero
+
+- [x] `full-day-tour-bali.html` tidak lagi memakai struktur hero lokal `.tc-hero` / `.tc-hero-inner` yang memiliki container dan padding ganda.
+- [x] Hero memakai komponen shared `.bt-hero` + `.bt-customer-hero`, background `.bt-hero-bg`, wrapper `.bt-wrap`, dan `.bt-hero-copy` / `.bt-hero-content` yang sama dengan hero master layanan pelanggan.
+- [x] Breadcrumb mengikuti `.bt-customer-breadcrumb`; judul, deskripsi, dan kolom pencarian tetap berada di dalam container master 1180px agar garis kiri konsisten dengan navbar/footer.
+- [x] Konten katalog dan perilaku pencarian/filter tidak diubah.
+- [ ] Menunggu browser regression desktop/tablet/mobile dan GitHub Pages deployment; belum mengklaim hasil visual live sebelum diverifikasi.
