@@ -1854,3 +1854,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Browser step `Test desktop-only rental availability cards` pada workflow `53071229752` selesai SUCCESS. Assertion mengukur jarak awal Seat/Luggage dari label tahun (maksimum 15,5px) dan alignment container spesifikasi dengan harga (selisih pusat maksimum 8px); keduanya lulus pada desktop.
 - GitHub Pages deploy run `53071247266` completed SUCCESS pada commit `ceb572198935df89a1d6a3c2e5bcd5009389f9f5`.
 - Tahap lain workflow rental (dashboard schedule smoke) dan validasi struktur global masih berjalan saat catatan dibuat. Hasil tersebut tidak mengubah kelulusan tes desktop kartu armada.
+
+
+## 1 Januari 2027 — perbaikan mobile: kalender ketersediaan desktop-only
+
+- Penyebab: CSS breakpoint mobile menampilkan `.bt-vehicle-availability` sebagai baris kedua, sementara JavaScript tetap memanggil preview tujuh hari saat load/focus/visibility/polling.
+- Perbaikan: sembunyikan strip preview pada max-width 760px dan guard `loadAvailabilityPreview()` pada viewport mobile. Polling pencarian tanggal terpilih tetap aktif, jadi validasi backend ketika pengguna mencari tanggal tidak dimatikan.
+- Regression test kini mewajibkan viewport 320/360/390px menampilkan nol tanggal preview dan nol request preview; request pencarian tanggal tetap diuji. Tablet dan desktop mempertahankan strip kalender.
+- Cache-buster CSS dan JS diperbarui di halaman rental. Belum final sampai workflow dan live deployment terverifikasi.
