@@ -854,3 +854,11 @@ Catatan suite repository — 1 Januari 2027
 Kartu One Day Tour homepage meneruskan Wishlist hanya untuk record katalog kanonis berstatus published. Klik menuju Member Area dengan product slug/title; sesudah login, intent disimpan melalui API member setelah pengecekan duplikasi, kemudian pengguna diarahkan ke tab Wishlist. Item dapat dilanjutkan ke Holiday Planner atau Keranjang. Kontrol hati pada aktivitas/promo statis yang belum mempunyai record katalog kanonis dihapus agar tidak menjadi pajangan.
 
 Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go tests/vet/build/container). Deployment #6935 PASS. Workflow source kemudian berhenti pada rental desktop date-strip smoke; authenticated Admin CMS/Member Area browser tests di langkah berikutnya dilewati. Browser live member terautentikasi belum diverifikasi.
+
+
+## 2 Januari 2027 — inventaris terpusat One Day Tour
+
+- [x] Membuat `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md` sebagai daftar tunggal halaman produk One Day Tour yang benar-benar sudah dibuat.
+- [x] Inventaris awal mencatat 3 halaman: Bedugul Tour, Lovina Tour, dan Ubud and Bedugul Tour; masing-masing mencantumkan file sumber, URL publik, dan status.
+- [x] Template master dan halaman katalog dipisahkan dari hitungan halaman produk.
+- [x] Menetapkan aturan pemeliharaan: setiap halaman baru/perubahan URL/status harus memperbarui inventaris dan dokumen proyek terkait.
