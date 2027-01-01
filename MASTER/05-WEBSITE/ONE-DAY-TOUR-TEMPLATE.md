@@ -205,3 +205,14 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 - `bedugul-tour.html` tetap mempertahankan konten produk, metadata SEO, booking CTA, ulasan, itinerary, harga, dan data destinasi. Yang diwariskan adalah kerangka dan aturan desain, bukan konten demo Ubud.
 - Urutan 12 section utama pada template dan Bedugul harus tetap sejalan. Setiap penambahan/pengubahan section pada master wajib direkonsiliasi ke halaman turunan dan diuji agar tidak ada halaman tertinggal.
 - Implementasi statis saat ini menggunakan HTML halaman terpisah; shared stylesheet menjamin perubahan desain/CSS bersama langsung berlaku pada kedua halaman. Propagasi perubahan markup/struktur otomatis lintas halaman masih memerlukan tahap refactor ke shared partial/build renderer dan tidak boleh diklaim otomatis sebelum mekanisme itu tersedia.
+
+
+## Implementasi turunan: Lovina Tour — 1 Januari 2027
+
+- Halaman baru: `bali-lovina-tour.html`, dibuat dari salinan struktur `one-day-tour-template.html` dan mempertahankan 12 penanda section master.
+- Lima destinasi sesuai brief: Pantai Lovina, Air Terjun Banyumala, Wanagiri Hidden Hills, Handara Gate, dan Ulun Danu Beratan Temple.
+- Memakai stylesheet dan dependensi master yang sama: `bedugul-tour.css`, `one-day-tour-master.css`, `global-shell.css`, `locale.js`, dan `global-shell.js`.
+- Konten itinerary, foto ilustrasi, dan harga diisi sebagai draft awal. Harga diberi penanda ilustrasi dan bukan penawaran final; review tidak direkayasa dan ditandai belum tersedia.
+- CTA hanya menuju anchor paket/itinerary, bukan alur booking aktif.
+- Kartu Lovina pada `full-day-tour-bali.html` kini membuka halaman detail baru; URL ditambahkan ke `sitemap.xml`.
+- Sebelum dianggap siap produksi, verifikasi harga/fasilitas final, lisensi/kecocokan foto, durasi dan urutan rute, serta uji browser dan deployment.
