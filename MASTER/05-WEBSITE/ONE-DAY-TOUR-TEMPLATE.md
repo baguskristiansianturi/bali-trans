@@ -2,19 +2,19 @@
 
 **Nama template:** One Day Tour Template  
 **Identitas teknis:** `one-day-tour-template`  
-**Halaman sumber desain:** `bedugul-tour.html` (referensi visual)  
+**Halaman master/struktur:** `one-day-tour-template.html` (sumber acuan keluarga One Day Tour)  
 **Halaman master/preview:** `one-day-tour-template.html` (demo visual terisi dengan data ilustrasi dan Lorem Ipsum, bukan halaman produk aktif)  
 **Status:** DEMO VISUAL TERISI — MENUNGGU VALIDASI VISUAL DAN PERSETUJUAN  
 **Ruang lingkup:** seluruh halaman dari navbar bersama sampai footer bersama.
 
 ## 1. Prinsip sumber tunggal
 
-Template ini mengambil struktur dan desain halaman `bedugul-tour.html` sebagai acuan keluarga halaman **One Day Tour**. Tidak dibuat salinan navbar, footer, CSS global, atau JavaScript global.
+`one-day-tour-template.html` adalah master visual dan struktur keluarga halaman **One Day Tour**. `bedugul-tour.html` adalah halaman produk/anak pertama yang mengikuti master, bukan sumber master. Tidak dibuat salinan navbar, footer, CSS global, atau JavaScript global.
 
 - **Navbar dan seluruh navigasi global** tetap dirender oleh `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`.
 - **Footer global** tetap dirender oleh `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`.
 - **Master container dan geometri hero bersama** mengikuti `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md`.
-- **Desain dan susunan konten One Day Tour** saat ini bersumber dari `bedugul-tour.html` dengan stylesheet `assets/css/pages/bedugul-tour.css`.
+- **Kerangka visual bersama** memakai komponen kelas One Day Tour yang sama pada semua halaman tur. Aturan palet editorial lintas halaman berada di `assets/css/pages/one-day-tour-master.css`; stylesheet `assets/css/pages/bedugul-tour.css` tetap memuat layout dan komponen keluarga yang sudah digunakan kedua halaman.
 - Identitas template ditandai pada elemen `main` melalui `data-template-name="One Day Tour Template"` dan `data-template-id="one-day-tour-template"`. Bagian konten memiliki penanda `data-template-section` agar dapat dikenali secara konsisten.
 
 Template tidak boleh menyalin markup navbar/footer ke halaman tur baru. Perubahan pada komponen global hanya dilakukan pada sumber globalnya.
@@ -196,3 +196,12 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 - Paragraf kedua: 12–20 kata untuk menjelaskan nilai atau karakter perjalanan.
 - Paragraf ketiga: opsional, 12–20 kata untuk konteks tambahan yang belum disampaikan.
 - Maksimum keseluruhan isi: 65 kata, tidak termasuk eyebrow dan judul.
+
+
+## Koreksi arsitektur master — 1 Januari 2027
+
+- `one-day-tour-template.html` adalah sumber master; `bedugul-tour.html` adalah halaman turunan/produk yang wajib mengikuti kerangka master.
+- Perubahan visual bersama tidak boleh dibatasi dengan selector khusus `data-template-id="one-day-tour-template"`. Gunakan `assets/css/pages/one-day-tour-master.css` agar aturan master diterapkan ke preview dan halaman turunan.
+- `bedugul-tour.html` tetap mempertahankan konten produk, metadata SEO, booking CTA, ulasan, itinerary, harga, dan data destinasi. Yang diwariskan adalah kerangka dan aturan desain, bukan konten demo Ubud.
+- Urutan 12 section utama pada template dan Bedugul harus tetap sejalan. Setiap penambahan/pengubahan section pada master wajib direkonsiliasi ke halaman turunan dan diuji agar tidak ada halaman tertinggal.
+- Implementasi statis saat ini menggunakan HTML halaman terpisah; shared stylesheet menjamin perubahan desain/CSS bersama langsung berlaku pada kedua halaman. Propagasi perubahan markup/struktur otomatis lintas halaman masih memerlukan tahap refactor ke shared partial/build renderer dan tidak boleh diklaim otomatis sebelum mekanisme itu tersedia.
