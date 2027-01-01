@@ -143,7 +143,7 @@ function loadPublishedOneDayTourCards(){
   .then(payload=>render(payload.items))
   .catch(()=>render([]));
 }
-function initHomeInteractivity(){
+function initHomeViewInteractivity(){
  loadPublishedOneDayTourCards();
  const form=document.getElementById("btSearchForm");
  if(form&&form.dataset.ready!=="1"){
