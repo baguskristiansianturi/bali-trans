@@ -1,3 +1,13 @@
+## 1 Januari 2027 — perbaikan kalender lead time sewa mobil lintas perangkat
+
+- [x] Preview ketersediaan 7 hari dari API backend sekarang dimuat pada desktop, tablet, dan mobile; sebelumnya loader sengaja berhenti di bawah 1025px.
+- [x] Strip tanggal dan status backend ditampilkan pada kartu kendaraan di semua breakpoint. Pada mobile tanggal dapat digeser horizontal; tablet menampilkan seluruh tanggal tanpa mengubah kolom utama kartu.
+- [x] Lead time API dan metadata lead_time_days diseragamkan: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
+- [x] Cache-busting CSS/JS halaman sewa mobil diperbarui agar browser mengambil asset kalender terbaru.
+- [x] Regression rental diperluas untuk memastikan 7 permintaan harian, status lead time, status blokir, dan status mitra tampil pada viewport 320px, 360px, 390px, 768px, dan 1280px.
+- [x] Integration test API menegaskan Reguler H-2: H-1 ditolak dengan booking_window_not_open, H-2 diterima, serta metadata lead_time_days=2.
+- [ ] Menunggu CI, GitHub Pages deployment, Railway deployment, dan verifikasi endpoint live. Jangan tandai selesai sebelum semuanya lulus.
+
 ## 1 Januari 2027 — warna deskripsi sidebar sewa mobil
 
 - [x] Semua deskripsi singkat pada kartu sidebar fasilitas disamakan dengan warna judul (`#173a55`).
