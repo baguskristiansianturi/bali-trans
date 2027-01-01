@@ -1870,3 +1870,23 @@ Catatan CI tambahan
 - [x] Regression test ditambah untuk kondisi API CMS 503: ketiga halaman publik tetap tampil, tautannya benar, dan harga tidak dibuat-buat.
 - [ ] Menunggu hasil homepage browser smoke, validasi repository, dan deployment GitHub Pages untuk commit perbaikan ini.
 - [ ] Pemeriksaan langsung API produksi masih belum dapat dilakukan dari lingkungan pemeriksaan ini; daftar halaman publik tetap dipastikan tampil tanpa bergantung pada API.
+
+
+## 2 Januari 2027 — penyederhanaan Admin Dashboard dan Wishlist fungsional
+
+- [x] Keputusan arsitektur: CMS adalah bagian Admin Dashboard untuk operasional admin, bukan sistem audit konten developer.
+- [x] Keputusan navigasi: kelompok Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, Pengaturan; submenu hanya untuk modul terkait dan tidak memajang fitur yang belum bekerja.
+- [x] Keputusan CMS: Terbitkan/Live, Tahan, Ubah Harga, Unggulkan untuk merchandising homepage “Spesial Untuk Anda — Promo & Penawaran”. Featured terpisah dari publish dan diskon.
+- [x] Keputusan audit: audit konten/SEO/kode/responsif/keamanan/regression/release tetap proses developer, di luar workflow CMS admin.
+- [x] Persyaratan Wishlist: backend PostgreSQL, member ownership, tambah/daftar/hapus, guest-to-member merge, sinkronisasi lintas sesi/perangkat, idempotensi, serta integrasi ke keranjang/booking/itinerary.
+- [ ] Audit aktual seluruh route/handler/service/migration Admin dan Member Area; catat fitur yang sudah benar-benar live versus UI/schema saja.
+- [ ] Implementasikan API wishlist terautentikasi dan migration PostgreSQL setelah audit struktur aktual.
+- [ ] Hubungkan tombol hati dan halaman Wishlist ke API; hapus perilaku pajangan/local-only.
+- [ ] Selesaikan integrasi wishlist ke keranjang/booking dan perencana itinerary sesuai kontrak backend.
+- [ ] Sederhanakan navigasi Admin Dashboard tanpa menghapus kapabilitas backend yang sudah bekerja.
+- [ ] PostgreSQL integration tests: CRUD, ownership, idempotensi, guest merge, produk nonaktif, concurrency.
+- [ ] Browser authenticated smoke pada 360/390/768/1280px, API error/loading states, refresh dan sinkronisasi sesi.
+- [ ] Deployment Railway dan verifikasi endpoint/dashboard/member live; GitHub Pages tidak menjalankan backend Go.
+- [ ] Backup off-server dan restore drill sebelum data pelanggan/transaksi penting dipakai di lingkungan produksi.
+
+**Status saat dicatat:** keputusan dan kontrak kerja didokumentasikan; implementasi Wishlist baru belum diverifikasi dan tidak boleh disebut aktif. Audit kode aktual menjadi langkah pertama sebelum perubahan backend agar tidak membuat endpoint/migration duplikat.
