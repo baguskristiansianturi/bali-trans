@@ -436,3 +436,8 @@ The first complete acceptance gate is an internal assisted sale with no public f
 Navigasi dashboard telah diringkas pada `admin/dashboard-workspace.js` menjadi enam kelompok expandable. Workspace operasional existing dipertahankan; tidak ada duplikasi modul. CMS tetap untuk tindakan admin (publish/hold/price/featured); audit konten tidak dimasukkan ke CMS.
 
 Wishlist Member Area menggunakan route authenticated `/api/v1/member/wishlist` (GET/POST/DELETE), PostgreSQL `customer_wishlist_items`, dan ownership per member. Integration test `backend/member_commerce_integration_test.go` menguji penambahan dan menolak penghapusan lintas akun. UI menghubungkan Wishlist ke Holiday Planner dan Keranjang. Guest wishlist tidak disediakan; pengguna harus login. Tambahan terbaru menyediakan aksi Wishlist → Keranjang melalui API `/api/v1/member/cart`.
+
+
+## Wishlist homepage dan batas produk kanonis — 2 Januari 2027
+
+Tombol Wishlist homepage hanya diberikan kepada record katalog yang memiliki `id` dan `status === 'published'`. Klik mengirim slug/title ke Member Area; setelah autentikasi, frontend mengecek item yang sudah ada, menyimpan melalui endpoint member, membersihkan query intent, dan membuka tab Wishlist. Kartu fallback halaman statis tetap tampil tetapi tidak menawarkan aksi simpan sampai memiliki record katalog kanonis. Kartu aktivitas/promo statis tanpa referensi produk tidak lagi menampilkan hati dekoratif. Wishlist login-only; tidak memakai localStorage/guest wishlist.
