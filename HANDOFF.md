@@ -546,3 +546,6 @@ Catatan suite source validation
 - [x] Harga ditandai sebagai ilustrasi awal, bukan penawaran final. Ulasan pelanggan tidak direkayasa.
 - [x] Kartu Lovina di katalog One Day Tour diarahkan ke halaman baru dan sitemap diperbarui.
 - [ ] CI/browser test dan deployment Pages masih harus diperiksa sebelum menyatakan halaman live.
+
+- [x] GitHub Pages deployment sukses untuk commit `bb4ad9697ab1b95949cb6465ff4703008574275d` (workflow run 53168308992).
+- [ ] Repository validation masih berlangsung pada smoke test layout rental; sintaks, route, aset lokal, dan Bedugul hero test yang selesai telah lulus. Pemeriksaan visual publik Lovina belum dapat dilakukan melalui browser eksternal pada sesi ini.
