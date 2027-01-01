@@ -1678,3 +1678,12 @@ Catatan CI tambahan
 
 
 - [x] Pemeriksaan cascade lanjutan menemukan dan menghapus empat aturan kartu rekomendasi yang benar-benar duplikat pada konteks CSS dasar yang sama; aturan finalnya sudah memuat nilai yang sama/lebih lengkap. Override pada media query tetap dipertahankan.
+
+
+### Hasil validasi audit Bedugul — 1 Januari 2027
+
+- [x] Pemeriksaan sintaks JavaScript, referensi route/content, dan aset HTML lokal pada workflow validasi selesai tanpa error.
+- [x] Regression Bedugul `scripts/bedugul-hero-smoke.mjs` lulus pada commit final kode `1653204e2f5b945ce3aa5b33b0b799c73d1529ae`: viewport 320, 390, 768, dan 1280px; tiga kartu destinasi dan lima kartu terkait; layout kartu terkait satu kolom di mobile; jarak section 60px, editorial 40px, footer 50px; hero CMS dan sticky shared navbar.
+- [x] Uji shared shell halaman customer service dan Contact Inbox juga lulus pada workflow yang sama.
+- [ ] Workflow source validation keseluruhan berstatus FAILURE pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender armada desktop terdeteksi `display:none` padahal tes mengharapkan terlihat. Kegagalan ini tidak berasal dari halaman Bedugul; langkah Bedugul sudah selesai dengan SUCCESS sebelum langkah rental dijalankan.
+- [ ] Deployment Pages untuk commit aset `d53906917823805f5959eba34d63f705d36ba508`: build dan upload static website sudah SUCCESS; tahap deploy masih berjalan saat catatan ini ditulis. URL publik baru dinyatakan selesai setelah job deploy terminal sukses.
