@@ -97,6 +97,8 @@ All eight package data folders exist. 3H2M and 4H3M have dedicated HTML entrypoi
 | `bali-private-day-tour.html` | `bali-private-day-tour` | KEEP; English private-tour page |
 | `booking-form.html` | `booking-form` | NOINDEX; shared booking form |
 
+Transport Services source assets now live under `produk-dan-layanan/transport-services/`: rental form/booking, airport transfer and checkout, intercity transfer, port transfer, legacy transport service hub, and private-tour styles/forms. The shared fleet presentation stylesheet is owned by `armada/shared/` because rental pages and vehicle detail pages both consume it.
+
 ## Armada
 
 | Current page | Audit status |
