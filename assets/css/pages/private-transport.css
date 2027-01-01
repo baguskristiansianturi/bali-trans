@@ -1490,7 +1490,6 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-price-top em{font-size:8px}
  .bt-rental-page .bt-availability-dates{gap:4px}
  .bt-rental-page .bt-availability-date{min-width:35px;padding:5px 4px;font-size:8px}
- .bt-rental-page .bt-availability-date:nth-child(n+5){display:none}
  .bt-rental-page .bt-vehicle-bottom{grid-template-columns:minmax(0,1fr) 70px;gap:8px}
  .bt-rental-page .bt-vehicle-action,.bt-rental-page .bt-vehicle-detail{width:70px}
  .bt-rental-page .bt-vehicle-detail{min-height:25px;font-size:8px}
@@ -1500,16 +1499,20 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-price-top{display:none}
  .bt-rental-page .bt-vehicle-price-mobile{display:block;flex:1 1 auto;min-width:0}
  .bt-rental-page .bt-vehicle-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 7px;margin:0;padding-top:9px;border-top:1px solid #edf1f4;min-width:0}
- .bt-rental-page .bt-vehicle-availability{display:none!important}
+ .bt-rental-page .bt-vehicle-availability{display:block;grid-column:1/-1;grid-row:2;min-width:0;padding-top:7px;border-top:1px solid #edf1f4}
+ .bt-rental-page .bt-availability-dates{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .bt-rental-page .bt-availability-dates::-webkit-scrollbar{display:none}
  .bt-rental-page .bt-vehicle-action{display:flex;grid-column:2;grid-row:1;flex:0 0 auto;align-items:center;justify-content:flex-end;width:auto;margin:0}
 }
 
 
-/* Live date strips are desktop-only; keep tablet and phone rental cards compact. */
+/* Tablet availability: keep all seven dates reachable without changing the card's main columns. */
 @media(min-width:761px) and (max-width:1024px){
- .bt-rental-page .bt-vehicle-availability{display:none!important}
- .bt-rental-page .bt-vehicle-bottom{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:0;border-top:0}
- .bt-rental-page .bt-vehicle-action{margin-left:auto}
+ .bt-rental-page .bt-vehicle-bottom{display:grid;grid-template-columns:minmax(0,1fr) 70px;grid-template-rows:auto auto;align-items:center;gap:7px 8px;padding-top:8px;border-top:1px solid #edf1f4}
+ .bt-rental-page .bt-vehicle-availability{display:block;grid-column:1;grid-row:1/-1;min-width:0}
+ .bt-rental-page .bt-availability-dates{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .bt-rental-page .bt-availability-dates::-webkit-scrollbar{display:none}
+ .bt-rental-page .bt-vehicle-action{grid-column:2;grid-row:1/-1;margin:0}
 }
 
 
