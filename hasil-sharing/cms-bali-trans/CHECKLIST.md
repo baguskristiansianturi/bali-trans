@@ -1401,3 +1401,12 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Browser test `Test desktop-only rental availability cards` lulus pada run `53071229752`, termasuk assertion Seat/Luggage berjarak maksimum 15,5px dari label tahun dan spesifikasi sejajar secara vertikal dengan harga.
 - [x] GitHub Pages deployment run `53071247266` completed SUCCESS pada commit `ceb572198935df89a1d6a3c2e5bcd5009389f9f5`.
 - [~] Tahap lain pada workflow rental (uji aksi Dashboard Admin) dan validasi struktur global masih berjalan; tidak mengubah hasil tes desktop kartu armada yang sudah lulus.
+
+
+## 1 Januari 2027 — ketersediaan kalender hanya di desktop
+
+- [x] Strip kalender tujuh hari disembunyikan pada viewport mobile (maks. 760px); kartu mobile kembali hanya menampilkan spesifikasi, harga, dan aksi.
+- [x] JavaScript tidak meminta data preview tujuh hari pada mobile dan tidak melakukan polling preview di mobile.
+- [x] Pencarian berdasarkan tanggal yang dipilih pengguna tetap memanggil backend dan status hasil pencarian tetap diperbarui otomatis.
+- [x] Browser smoke test diperbarui: mobile 320/360/390px harus tanpa strip dan tanpa tujuh request preview; tablet/desktop tetap mempertahankan kalender.
+- [~] Menunggu hasil browser smoke, validasi, dan deployment GitHub Pages.
