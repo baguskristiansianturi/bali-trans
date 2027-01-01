@@ -6,7 +6,9 @@
 - [x] Perbarui referensi aset katalog, homepage SPA, dan entrypoint detail 3H2M/4H3M tanpa mengubah URL publik.
 - [x] Buat inventaris kepemilikan halaman untuk Layanan Pelanggan, One Day Tour, Multi-Hari, Transport Services, Armada, Aktivitas & Pengalaman, editorial, dan halaman internal.
 - [ ] Lanjutkan pemindahan sumber halaman untuk keluarga lain setelah audit pemanggil, tautan, dan asset references.
-- [ ] Jalankan package page smoke, source validation, cek aset lokal, lalu verifikasi GitHub Pages live.
+- [x] Package browser smoke run 6698 lulus untuk 3H2M, 4H3M, dan seluruh durasi 5H4M–10H9M; seluruh halaman multi-hari ter-render dan lolos pemeriksaan mobile/pricing/itinerary.
+- [x] GitHub Pages deployment run 6586 SUCCESS pada commit `bfdee830f322708351e3a8704c78b46b4547accd`.
+- [!] Full source validation run 6698 berhenti setelah seluruh tes multi-hari lulus, pada pemeriksaan Bedugul CMS `#bedugul-title` yang timeout; ini jalur One Day Tour/CMS terpisah, bukan pemindahan paket multi-hari.
 - [!] Tidak ada halaman dihapus; kandidat unused belum dibuktikan bebas dari route alias, internal link, CMS/API link, sitemap, dan backlink eksternal.
 
 ---
