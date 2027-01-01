@@ -100,6 +100,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
+      - name: Run mobile browser smoke tests
+        shell: bash
+        run: node scripts/package-page-smoke.mjs
+
       - name: Run Bedugul hero responsive tests
         shell: bash
         run: node scripts/bedugul-hero-smoke.mjs
@@ -144,9 +148,6 @@ jobs:
         shell: bash
         run: node scripts/bali-activity-smoke.mjs
 
-      - name: Run mobile browser smoke tests
-        shell: bash
-        run: node scripts/package-page-smoke.mjs
 
       - name: Prevent outbound links to third-party websites
         shell: bash
