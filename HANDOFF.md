@@ -770,3 +770,14 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 - [x] Menambahkan halaman ke manifest homepage dan sitemap; inventaris naik menjadi tujuh halaman detail.
 - [x] Menambahkan browser smoke khusus empat viewport dan menghubungkannya ke workflow validasi.
 - [ ] Menunggu hasil browser smoke, validasi repository, dan deployment GitHub Pages sebelum menyatakan halaman live.
+
+
+## West Nusa Penida Tour — 2 Januari 2027
+
+- [x] Membuat `west-nusa-penida-tour.html` mengikuti struktur One Day Tour master dan mempertahankan shared navbar/footer serta 12 section template.
+- [x] Empat destinasi: Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay.
+- [x] Mengurangi seluruh 15 waktu itinerary 30 menit dari jadwal pengguna; waktu menjadi 06.00 hingga 18.30.
+- [x] Memperbarui kartu West Nusa Penida pada katalog agar menuju halaman detail baru; kartu East dan pilihan kombinasi tetap dipertahankan.
+- [x] Menambahkan West Nusa Penida ke manifest homepage dan sitemap; inventaris halaman detail bertambah dari tujuh menjadi delapan.
+- [x] Menambahkan browser smoke khusus empat viewport (320, 390, 768, 1280 px) dan memasukkannya ke workflow validasi.
+- [ ] Menunggu hasil browser smoke, validasi repository, dan deployment GitHub Pages sebelum menyatakan halaman live.
