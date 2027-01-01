@@ -193,3 +193,11 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 
 /* Bedugul section rhythm: fixed 60px between content blocks on every viewport. */
 body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
+
+
+/* Desktop Bedugul itinerary: timeline left, practical travel information right. */
+@media(min-width:1025px){
+ .one-day-tour-page .tour-itinerary-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:20px;align-items:start}
+ .one-day-tour-page .tour-timeline{width:100%;max-width:none;margin:0}
+ .one-day-tour-page .tour-itinerary-layout>.tour-info-panel{position:relative;align-self:start}
+}
