@@ -349,3 +349,13 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Koreksi lanjutan: blok nama dan tahun kendaraan diturunkan lagi 5px pada desktop dan tablet agar mengikuti penurunan baris Seat/Luggage; desktop padding atas judul 26px menjadi 31px, tablet offset blok judul 5px menjadi 10px.
 - [x] Posisi harga tidak digeser. Baris Seat/Luggage tetap pada alignment bawah yang sama dengan nominal harga di desktop; aturan mobile ≤760px tidak disentuh.
 - [ ] Regression browser dan deployment GitHub Pages untuk commit `c678a671a08df32c4323d083e6c8c39b7a944dec` masih menunggu.
+
+
+## 1 Januari 2027 — inventaris awal satu unit per model dan aturan lead time terbaru
+
+- [x] Arahan Owner diterapkan sebagai satu unit operasional awal untuk setiap model sewa mobil dengan sopir pada katalog (18 model). Migrasi `034_seed_one_unit_per_rental_vehicle.sql` idempotent, mempertahankan unit non-pensiun yang sudah ada, dan tidak membuat duplikasi.
+- [x] Semua unit awal berstatus aktif; kalender unit tidak memiliki blokir awal. Ketersediaan website tetap dihitung dari inventaris unit, booking/alokasi, dan blokir kalender backend yang sama dengan Dashboard.
+- [x] Aturan checkout online diperbarui di backend: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
+- [x] Dashboard Armada menampilkan jumlah unit aktif per model dan lead time kategori; aksi Atur ketersediaan tetap mengelola blokir tanggal pada kalender backend.
+- [x] Unit awal diberi kode inventaris internal; nomor polisi dan tahun kendaraan tetap kosong agar dapat dilengkapi melalui Dashboard.
+- [ ] Menunggu backend CI, migrasi production, deployment Railway, dan verifikasi data Dashboard serta halaman publik sewa mobil.
