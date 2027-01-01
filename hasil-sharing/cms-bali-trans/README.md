@@ -327,3 +327,5 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Link detail menggunakan `content.public_url`, `content.detail_url`, atau `content.page_url` jika berupa URL same-origin; fallback memakai template One Day Tour `bedugul-tour.html?slug=…` yang memuat data produk melalui API. Tidak ada perubahan CSS/desain kartu dan tidak ada mutasi backend/database.
 - Harga yang sudah tersimpan di backend tetap menjadi sumber data; perubahan dan audit harga tetap dilakukan melalui alur admin yang sudah tersedia. Pekerjaan ini hanya menghubungkan frontend homepage ke katalog publik dan menyajikan harga Reguler.
 - Status: perubahan source sudah di-commit; deployment dan uji browser lintas viewport masih menunggu verifikasi.
+
+- Uji homepage diperbarui di `scripts/homepage-layout-smoke.mjs`: mock API menerbitkan 13 One Day Tour dan satu produk aktivitas; browser memverifikasi batas 12 kartu, urutan katalog, foto CMS, harga Reguler berformat `Mulai dari`, tidak menampilkan satuan per orang/per mobil, URL detail produk, dan layout pada 320/390/768/1280px. Uji browser belum dijalankan pada commit ini; menunggu GitHub Actions.
