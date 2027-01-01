@@ -216,3 +216,5 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 - CTA hanya menuju anchor paket/itinerary, bukan alur booking aktif.
 - Kartu Lovina pada `full-day-tour-bali.html` kini membuka halaman detail baru; URL ditambahkan ke `sitemap.xml`.
 - Sebelum dianggap siap produksi, verifikasi harga/fasilitas final, lisensi/kecocokan foto, durasi dan urutan rute, serta uji browser dan deployment.
+
+- Status rilis halaman Lovina: GitHub Pages deployment sukses (run 53168308992, commit `bb4ad9697ab1b95949cb6465ff4703008574275d`). Pemeriksaan sintaks, route, aset lokal, dan Bedugul hero browser test lulus; repository validation masih berlangsung pada smoke test rental. Browser visual inspection halaman Lovina belum terkonfirmasi.
