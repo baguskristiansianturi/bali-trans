@@ -7,7 +7,11 @@
 - [x] Spasi desktop antara tahun kendaraan dan Seat/Luggage dikembalikan ke 10px; posisi judul/tahun yang sudah diturunkan tetap dipertahankan, tablet/mobile tidak disentuh.
 - [x] Regression rental diperluas untuk memastikan 7 permintaan harian, status lead time, status blokir, dan status mitra tampil pada viewport 320px, 360px, 390px, 768px, dan 1280px.
 - [x] Integration test API menegaskan Reguler H-2: H-1 ditolak dengan booking_window_not_open, H-2 diterima, serta metadata lead_time_days=2.
-- [ ] Menunggu CI, GitHub Pages deployment, Railway deployment, dan verifikasi endpoint live. Jangan tandai selesai sebelum semuanya lulus.
+- [x] Backend CI run 53069251517: Go tests, Go vet, API build, dan production container build PASS.
+- [x] Railway production API deployment 4893f368-8493-49ea-973b-31cb001aafd3 SUCCESS untuk commit aafea1c8bdd5ef3655a2a8e9dea81b7c0bbf929a.
+- [x] GitHub Pages deployment run 53069816697 SUCCESS; URL publik menggunakan halaman sewa mobil yang sama.
+- [x] Browser regression rental lulus untuk mobile 320/360/390px, tablet 768px, dan desktop 1280px. Live API audit 7 hari membuktikan: 1 Jan dan 2 Jan seluruh 18 model booking_window_not_open; 3 Jan empat model Reguler (Calya, Avanza, Ertiga, Rush) available dan 14 model kategori dengan lead time lebih panjang tetap booking_window_not_open.
+- [!] Source validation setelah regression rental lulus masih gagal pada pemeriksaan terpisah about-us.html di scripts/global-shell-smoke.mjs (lebar open-search navbar). Tidak berkaitan dengan kalender sewa mobil dan tidak mengubah hasil regression rental.
 
 ## 1 Januari 2027 — warna deskripsi sidebar sewa mobil
 
