@@ -838,3 +838,12 @@ Catatan suite repository — 1 Januari 2027
 - Wishlist harus terhubung ke backend PostgreSQL, mendukung tambah/daftar/hapus, ownership member, guest-to-member merge, sinkronisasi lintas perangkat, dan integrasi ke keranjang/booking/itinerary.
 - Langkah implementasi berikutnya dimulai dengan audit aktual route/handler/service/migration agar API dan schema tidak dibuat ganda; lanjut integration tests, browser tests, deploy dan verifikasi.
 - Status: keputusan/kontrak sudah didokumentasikan pada MASTER-BACKEND-FOUNDATION, CHECKLIST, HANDOFF, dan README. Implementasi Wishlist belum diverifikasi aktif dan tidak diklaim selesai.
+
+
+## 2 Januari 2027 — Dashboard Admin dan Wishlist
+
+- Implementasi navigasi Admin Dashboard diringkas menjadi enam area kerja: Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, Pengaturan. Workspace existing dipertahankan.
+- Wishlist member terhubung ke endpoint backend authenticated untuk list/add/delete, tersimpan di PostgreSQL dan memiliki integration test ownership. Item dapat diteruskan ke Holiday Planner atau Keranjang; alur Keranjang memakai API server.
+- Wishlist hanya untuk member login pada tahap ini; guest/localStorage wishlist tidak disediakan.
+- Backend tests, JS syntax, OpenAPI YAML syntax pada workflow #845 lulus. Menunggu hasil Go vet/build/container, source/browser #7025, deploy #6913 dan authenticated browser verification.
+- Audit konten tetap proses developer; CMS admin hanya mengelola publikasi, harga, penahanan, dan produk unggulan/promosi.
