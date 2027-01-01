@@ -104,7 +104,7 @@ try {
     assert.deepEqual(layout.activityCards.map(x=>x.name), ['Mt Batur Jeep Sunrise','Bali Swing','Bali Zoo','White Water Rafting','Trekking','Bali Safari and Marine Park','Bali Spa Massage','Scuba Diving','Adventure Parasailing','Watching Dolphin','ATV Ride','Bali Zoo – Animal Encounter'], viewport.label + ': activity cards must retain the approved 12-item order');
     assert.ok(layout.activityCards.every(x=>x.price?.startsWith('Perkiraan Rp ') && x.alt===x.name && x.src?.startsWith('https://')), viewport.label + ': all activity cards must show temporary estimated prices and relevant loaded image references');
     assert.equal(layout.popularTourCards.length,12,viewport.label+': homepage must show at most 12 published One Day Tour products');
-    assert.deepEqual(layout.popularTourCards.slice(0,3).map(x=>x.name),['Bedugul Tour Bali','Bali Lovina Tour','Ubud and Bedugul Tour'],viewport.label+': existing public pages must be listed first and use CMS names when matching records exist');
+    assert.deepEqual(layout.popularTourCards.slice(0,5).map(x=>x.name),['Bedugul Tour Bali','Bali Lovina Tour','Ubud and Bedugul Tour','North Waterfall & Bedugul Tour','Bedugul & Jatiluwih Tour'],viewport.label+': all five existing public One Day Tour pages must be listed first and use CMS names when matching records exist');
     assert.ok(layout.popularTourCards.every(x=>(x.label==='Harga segera tersedia'||x.label.startsWith('Mulai dari Rp'))&&!/per orang|per mobil|\/ orang|\/ mobil/i.test(x.label)&&!!x.alt&&x.src?.startsWith('https://')),viewport.label+': cards must use real images and only actual Reguler prices without exposing rate units');
     assert.ok(layout.popularTourCards.some(x=>x.label.startsWith('Mulai dari Rp')),viewport.label+': matching published CMS products must expose their actual Reguler price');
     assert.equal(layout.popularTourCards[0]?.href,'./bedugul-tour.html',viewport.label+': configured public detail URL must be used');
@@ -180,10 +180,10 @@ try {
   await fallbackPage.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
   await fallbackPage.waitForSelector('#bt-popular-tours .bt-activity-card', { timeout: 15000 });
   const fallbackCards = await fallbackPage.locator('#bt-popular-tours .bt-activity-card').evaluateAll(cards => cards.map(card => ({slug:card.dataset.tourId,name:card.querySelector('strong')?.textContent.trim(),price:card.querySelector('small')?.textContent.trim(),href:card.querySelector('a')?.getAttribute('href'),wishlistRef:card.querySelector('[data-wishlist-ref]')?.getAttribute('data-wishlist-ref')})));
-  assert.deepEqual(fallbackCards.map(card=>card.slug), ['bedugul-tour-bali','bali-lovina-tour','ubud-and-bedugul-tour'], 'CMS outage: all existing public One Day Tour pages must remain listed');
-  assert.deepEqual(fallbackCards.map(card=>card.price), ['Harga segera tersedia','Harga segera tersedia','Harga segera tersedia'], 'CMS outage: never invent or hardcode tour prices');
-  assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html'], 'fallback cards must link to the matching existing public pages');
-  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), [undefined,undefined,undefined], 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
+  assert.deepEqual(fallbackCards.map(card=>card.slug), ['bedugul-tour-bali','bali-lovina-tour','ubud-and-bedugul-tour','north-waterfall-and-bedugul-tour','bedugul-and-jatiluwih-tour'], 'CMS outage: all five existing public One Day Tour pages must remain listed');
+  assert.deepEqual(fallbackCards.map(card=>card.price), Array(5).fill('Harga segera tersedia'), 'CMS outage: never invent or hardcode tour prices');
+  assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html','./nort-waterfall-and-bedugul-tour.html','./bedugul-and-jatiluwih-tour.html'], 'fallback cards must link to all matching existing public pages');
+  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), Array(5).fill(undefined), 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), [undefined,undefined,undefined], 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   await fallbackPage.close();
   console.log('PASS homepage One Day Tour static-page fallback when CMS is unavailable');
