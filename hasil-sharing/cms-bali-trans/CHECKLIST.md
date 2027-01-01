@@ -1,3 +1,9 @@
+## 1 Januari 2027 — pemulihan posisi Seat/Luggage kartu armada
+
+- [x] Menelusuri regresi ke override desktop pada `assets/css/pages/private-transport.css`: `padding-top:10px` mengangkat Seat/Luggage dibanding posisi sebelum commit perbaikan terakhir.
+- [x] Mengembalikan `padding-top:30px` pada breakpoint desktop, sesuai posisi sebelum perubahan tersebut. Aturan tablet dan mobile tidak disentuh; harga dan sidebar tidak disentuh.
+- [~] Menunggu validasi struktur dan deployment GitHub Pages untuk commit `dbf9625ddf69e08c3916c249c8f40cc9c937f4ea`.
+
 ## 1 Januari 2027 — pemulihan pengujian detail booking Dashboard Admin
 
 - [x] Browser smoke API Admin kini menyediakan respons backend simulasi untuk riwayat follow-up dan dokumen booking, sesuai endpoint yang dipanggil oleh detail reservasi.
