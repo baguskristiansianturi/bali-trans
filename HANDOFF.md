@@ -811,3 +811,11 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 - [x] GitHub Pages deployment sukses pada run #53192986636 untuk commit `a83ff48dd1bb3a6de4772097563a70dd8f405cd8`; halaman detail, katalog, manifest, dan sitemap telah ikut terbit.
 - [x] Browser smoke West and East Nusa Penida serta homepage lulus pada run #53192986531.
 - [!] Validasi repository #53192986531 berakhir FAILURE hanya pada tes terpisah rental master desktop sticky layout (date strip desktop terbaca `display:none`). Browser smoke West and East Nusa Penida, seluruh One Day Tour sebelumnya, homepage, syntax, route, dan local asset references lulus. Tidak ada file rental yang diubah.
+
+
+### Finalisasi West and East Nusa Penida — 2 Januari 2027
+
+- [x] Bagian ulasan pelanggan tidak menampilkan testimoni/rating rekaan; placeholder demo dan catatan preview internal dihapus. Smoke test memastikan tidak ada kartu ulasan demo.
+- [x] Browser smoke West and East Nusa Penida lulus kembali pada empat viewport pada run #53193352524; homepage smoke juga lulus.
+- [x] GitHub Pages build dan deploy versi final sukses pada run #53193352559.
+- [!] Validasi penuh run #53193352524 berakhir FAILURE hanya pada tes rental master desktop sticky layout; seluruh langkah One Day Tour dan homepage yang dijalankan sebelumnya lulus. Tidak ada perubahan pada file rental.
