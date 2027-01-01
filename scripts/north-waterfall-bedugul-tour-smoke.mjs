@@ -65,7 +65,7 @@ try {
     const expectedDestinationColumns = width <= 700 ? 1 : 3;
     assert.equal(result.relatedColumns, expectedRelatedColumns, 'Related tour cards must follow the master responsive grid');
     assert.equal(result.destinationColumns, expectedDestinationColumns, 'Destination cards must follow the master responsive grid');
-    console.log('PASS Ubud and Bedugul responsive smoke ' + JSON.stringify({ viewport: width, ...result }));
+    console.log('PASS North Waterfall and Bedugul responsive smoke ' + JSON.stringify({ viewport: width, ...result }));
     await page.close();
   }
 } finally {
