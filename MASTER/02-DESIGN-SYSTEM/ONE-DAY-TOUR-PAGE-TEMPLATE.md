@@ -1,7 +1,8 @@
 # Master Template — One Day Tour
 
 **Status:** Template dasar diterapkan, browser smoke Bedugul lulus, dan GitHub Pages deployment berhasil. Validasi suite penuh masih memiliki kegagalan shared-shell terpisah pada `about-us.html`.  
-**Halaman acuan:** `bedugul-tour.html`  
+**Halaman master:** `one-day-tour-template.html`  
+**Halaman turunan pertama:** `bedugul-tour.html`  
 **Template shell:** [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md)
 
 ## 1. Batas tanggung jawab
@@ -34,7 +35,8 @@ CSS yang dimuat halaman:
 - `assets/css/base.css` untuk fondasi dasar.
 - `assets/css/navigation.css` hanya untuk ukuran minimum opsi locale yang dipakai header bersama.
 - `assets/css/global-shell.css` untuk seluruh navbar, sticky behavior, hero master, dan footer.
-- `assets/css/pages/bedugul-tour.css` untuk komponen konten One Day Tour yang scoped di `.one-day-tour-page`.
+- `assets/css/pages/bedugul-tour.css` untuk layout dan komponen konten One Day Tour yang scoped di `.one-day-tour-page`.
+- `assets/css/pages/one-day-tour-master.css` untuk aturan visual master lintas halaman, termasuk palet editorial; file ini harus dimuat oleh master preview dan seluruh halaman turunan.
 
 `assets/css/styles.css` tidak boleh dimuat pada template ini karena merupakan entry point gabungan dengan aturan lama halaman Dolphin dan homepage yang tidak diperlukan. `footer.css` juga tidak diperlukan; footer modern sepenuhnya dimiliki global shell.
 
@@ -98,3 +100,8 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - Status konfirmasi UI tidak boleh dinyatakan sebagai reservasi berhasil sebelum backend menyimpan booking dan mengembalikan referensi/status.
 
 - Browser smoke awal form Bedugul lulus pada 390px dan 1280px, termasuk kedua jenis tarif, total otomatis, review, opsi bayar nanti, metode terkunci, dan layar ringkasan konfirmasi. Full repository validation memiliki kegagalan terpisah pada regression navbar `about-us.html`.
+
+
+## Koreksi sumber master — 1 Januari 2027
+
+`one-day-tour-template.html` adalah master struktur dan visual. `bedugul-tour.html` merupakan halaman turunan yang mempertahankan data/isi Bedugul. Aturan visual bersama dipusatkan pada `assets/css/pages/one-day-tour-master.css` dan harus digunakan semua halaman One Day Tour. Struktur HTML Bedugul saat ini sudah memakai urutan section yang sepadan dengan master; karena halaman masih berupa HTML statis terpisah, perubahan markup belum otomatis dipropagasikan oleh runtime. Setiap perubahan struktur master wajib disinkronkan dan diregresikan ke halaman turunan sampai refactor shared partial/build renderer diselesaikan.
