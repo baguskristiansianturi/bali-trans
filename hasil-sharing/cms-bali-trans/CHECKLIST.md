@@ -1482,3 +1482,14 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Menu Pesan Kontak disiapkan pada CMS dengan inbox, pencarian, filter, dan tindakan balas melalui email/WhatsApp.
 - [x] Browser regression submit publik dan perubahan status inbox ditambahkan ke CI.
 - [ ] Belum menyatakan lulus sebelum CI, migration, uji backend, dan uji browser berhasil.
+
+
+## Hasil pengujian Contact Inbox — 1 Januari 2027
+
+- [x] Go tests + PostgreSQL migrations, Go vet, API build, production container build: PASS.
+- [x] Enam halaman layanan pelanggan pada 360/390/768/1280px: PASS.
+- [x] Form Kontak mengirim payload dan menampilkan reference code: PASS.
+- [x] Admin Inbox memuat pesan uji dan mengirim perubahan status, prioritas, serta catatan internal: PASS.
+- [x] GitHub Pages deploy: SUCCESS.
+- [ ] Railway backend production deploy + live DB/API test: menunggu pilihan akun Primary/Bagus.
+- [ ] Suite browser repository lainnya: masih berjalan.
