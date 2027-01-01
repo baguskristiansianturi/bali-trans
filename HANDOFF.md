@@ -1,3 +1,9 @@
+## 1 Januari 2027 — tipografi tautan footer global
+- [x] Tautan pada grup footer global (`.bt-footer-links a`) menggunakan 12px pada desktop dan 11px pada seluruh ukuran mobile, termasuk layar kecil.
+- [x] Warna tautan diseragamkan menjadi hitam 80% (`rgba(0,0,0,.8)`) pada kondisi normal; interaksi hover/focus tetap memiliki penanda visual.
+- [x] Perubahan dibatasi pada tautan navigasi di footer global; judul grup, deskripsi brand, tautan Selengkapnya, copyright, ikon sosial, dan konten halaman tidak diubah.
+- [ ] Menunggu validasi workflow dan deployment GitHub Pages.
+
 ## 1 Januari 2027 — warna teks deskripsi panjang Bedugul
 - [x] Paragraf editorial tepat di atas footer pada `bedugul-tour.html` menggunakan warna hitam 80% (`rgba(0,0,0,.8)`).
 - [x] Ukuran teks 15px, jarak section dari konten sebelumnya 40px, dan jarak menuju footer 50px tetap dipertahankan.
