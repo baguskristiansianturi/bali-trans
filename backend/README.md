@@ -114,3 +114,8 @@ Migration 026 menjadikan email akun opsional dan menambahkan nomor WhatsApp tern
 ## Member Wishlist — API dan penggunaan Member Area
 
 Member Wishlist memiliki endpoint authenticated `GET /api/v1/member/wishlist`, `POST /api/v1/member/wishlist`, dan `DELETE /api/v1/member/wishlist/{id}`. Data disimpan di `customer_wishlist_items` per `customer_accounts.id`. Handler mengikat record ke sesi member; integration test `backend/member_commerce_integration_test.go` membuktikan penambahan item dan bahwa akun lain menerima 404 saat mencoba menghapus item milik member berbeda. UI Member Area menghubungkan operasi ini ke daftar/tambah/hapus, Holiday Planner, dan Keranjang. Wishlist membutuhkan login; guest/localStorage wishlist belum disediakan.
+
+
+## Homepage Wishlist handoff
+
+Tombol Wishlist hanya ditampilkan pada produk katalog dengan ID dan status `published`. Klik membawa slug/title ke Member Area melalui URL intent. Setelah autentikasi, Member Area mengecek duplikasi, menyimpan item ke `customer_wishlist_items` melalui API, membersihkan parameter URL, dan menampilkan tab Wishlist. Item dapat diteruskan ke Holiday Planner atau Keranjang. Aktivitas dan promo statis tanpa produk kanonis tidak menampilkan kontrol Wishlist.
