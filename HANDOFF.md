@@ -1,4 +1,12 @@
 
+## Page-family asset ownership — 1 January 2027
+
+- Transport Services CSS/JS are grouped under `produk-dan-layanan/transport-services/`: rental, airport transfer/checkout, intercity, port, legacy transport hub, and private-tour page assets. 19 files moved; 10 HTML entrypoints updated without changing their public URLs.
+- Shared fleet presentation assets now live under `armada/shared/`: `private-transport.css` and `vehicle-detail.js`. 15 vehicle detail entrypoints, the generic vehicle template, and two rental entrypoints were updated.
+- The rental browser smoke script was updated to read the moved rental form source. CI now syntax-checks JS and checks CSS references in the new product and Armada folders.
+- Public HTML entrypoints stay at root for compatibility; route ownership and statuses are tracked in `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`.
+
+
 ## Page source organization — 1 January 2027
 
 - Multi-day tour source files moved from `paket-wisata/` to `produk-dan-layanan/paket-wisata-bali/`. Eight duration folders now use their current route/page slugs for 3H2M–10H9M.
