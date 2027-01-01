@@ -292,3 +292,10 @@ Catatan suite source validation
 - [x] Tablet dan mobile tetap menggunakan alur satu kolom melalui aturan default yang sudah ada; breakpoint responsif lama tidak diubah.
 - [x] Panel Layanan Private Tour yang tersisa setelah harga tetap menjadi satu panel full-width tersendiri.
 - [ ] Menunggu browser regression desktop 1280px serta tablet/mobile, dan deployment GitHub Pages; belum dinyatakan terverifikasi live.
+
+
+## 1 Januari 2027 — penawaran Bedugul tiga kolom pada desktop
+- [x] Bagian Penawaran di `bedugul-tour.html` disusun menjadi tiga kolom desktop: penjelasan perbedaan Regular dan All Inclusive di kiri, kartu Regular di tengah, dan kartu All Inclusive di kanan.
+- [x] Penjelasan membedakan basis harga yang sudah tercantum: Regular per mobil dengan tiket/makan terpisah; All Inclusive per orang dengan transportasi, tiket destinasi, dan makan.
+- [x] Pada tablet dan mobile, ketiga bagian kembali mengalir satu kolom; kartu dan CTA yang sudah ada dipertahankan.
+- [ ] Browser regression desktop/tablet/mobile dan GitHub Pages deployment untuk perubahan ini masih menunggu verifikasi.
