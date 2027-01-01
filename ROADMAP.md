@@ -1043,5 +1043,6 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Tes pertama mereproduksi kegagalan pada mobile: posisi rail tetap `scrollLeft=0` setelah 3,6 detik.
 - [x] Akar masalah ditemukan: `initHomeInteractivity()` dideklarasikan dua kali pada scope global—versi homepage di `views/home.js` tertimpa versi placeholder pada `interactions.js`. Akibatnya inisialisasi homepage (termasuk promo carousel) tidak pernah dipanggil.
 - [x] Fungsi homepage diganti nama menjadi `initHomeViewInteractivity()` dan pemanggil di `navigation.js` diselaraskan; cache-buster kedua script diperbarui.
-- [ ] Browser regression test setelah perbaikan harus lulus pada mobile dan desktop.
-- [ ] Deployment GitHub Pages untuk commit perbaikan akhir harus sukses dan homepage publik diperiksa.
+- [x] Browser regression test setelah perbaikan lulus pada mobile dan desktop: autoplay bergerak, berhenti saat hover/focus, lalu lanjut kembali setelah interaksi selesai.
+- [x] GitHub Pages build dan deploy sukses pada run #7136 untuk commit `b299adedc4f8f62870b31f2ddfdafbfc489e5013`.
+- [!] Validasi penuh tetap berakhir FAILURE pada tes terpisah rental master desktop sticky/date strip; tes khusus carousel promo lulus pada mobile dan desktop. Tidak ada file atau desain halaman sewa mobil yang diubah.
