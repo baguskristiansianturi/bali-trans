@@ -1780,3 +1780,7 @@ Catatan CI tambahan
 - [ ] Jalankan validasi HTML/asset dan browser smoke test untuk halaman baru.
 - [ ] Pastikan workflow validation dan deploy Pages berhasil, lalu verifikasi URL publik.
 - [ ] Konfirmasi harga, fasilitas, tiket, foto final, dan durasi/rute operasional sebelum publikasi komersial final.
+
+- [x] Deployment GitHub Pages untuk commit halaman Lovina selesai dengan status **success** (run 53168308992; commit `bb4ad9697ab1b95949cb6465ff4703008574275d`).
+- [ ] Validasi repository menyeluruh masih berjalan pada tes layout halaman sewa mobil; pemeriksaan sintaks, route, aset lokal, dan browser Bedugul yang sudah selesai berstatus lulus. Tes tersebut bukan tes khusus Lovina.
+- [ ] URL publik telah terbentuk, tetapi pemeriksaan visual langsung melalui browser eksternal belum berhasil dilakukan pada sesi ini.
