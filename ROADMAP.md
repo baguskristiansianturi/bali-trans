@@ -4,6 +4,7 @@
 - [x] Strip tanggal dan status backend ditampilkan pada kartu kendaraan di semua breakpoint. Pada mobile tanggal dapat digeser horizontal; tablet menampilkan seluruh tanggal tanpa mengubah kolom utama kartu.
 - [x] Lead time API dan metadata lead_time_days diseragamkan: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
 - [x] Cache-busting CSS/JS halaman sewa mobil diperbarui agar browser mengambil asset kalender terbaru.
+- [x] Spasi desktop antara tahun kendaraan dan Seat/Luggage dikembalikan ke 10px; posisi judul/tahun yang sudah diturunkan tetap dipertahankan, tablet/mobile tidak disentuh.
 - [x] Regression rental diperluas untuk memastikan 7 permintaan harian, status lead time, status blokir, dan status mitra tampil pada viewport 320px, 360px, 390px, 768px, dan 1280px.
 - [x] Integration test API menegaskan Reguler H-2: H-1 ditolak dengan booking_window_not_open, H-2 diterima, serta metadata lead_time_days=2.
 - [ ] Menunggu CI, GitHub Pages deployment, Railway deployment, dan verifikasi endpoint live. Jangan tandai selesai sebelum semuanya lulus.
