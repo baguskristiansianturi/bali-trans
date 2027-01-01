@@ -1478,7 +1478,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 @media(min-width:761px) and (max-width:1024px){
  .bt-rental-page .bt-vehicle-copy{padding:10px 12px}
  .bt-rental-page .bt-vehicle-name{font-size:14px}
- .bt-rental-page .bt-vehicle-specs-row{gap:7px;margin:8px 0 9px}
+ .bt-rental-page .bt-vehicle-specs-row{gap:7px;margin:10px 0 7px}
  .bt-rental-page .bt-vehicle-specs{gap:6px 9px}
  .bt-rental-page .bt-vehicle-spec{gap:4px;font-size:9px}
  .bt-rental-page .bt-vehicle-price-top .bt-price-kicker{font-size:9px}
@@ -1547,13 +1547,13 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-specs{
   grid-column:2;grid-row:2;
   display:flex;align-items:flex-start;align-self:stretch;flex-wrap:wrap;
-  gap:8px 15px;min-width:0;margin:0;padding:10px 12px 0 15px;
+  gap:8px 15px;min-width:0;margin:0;padding:0 12px 0 15px;
  }
  .bt-rental-page .bt-vehicle-spec{white-space:nowrap}
  .bt-rental-page .bt-vehicle-price-top{
   grid-column:3;grid-row:2;
   display:flex;align-items:flex-start;justify-content:flex-end;align-self:stretch;
-  min-width:0;margin:0;padding:10px 16px 0 8px;text-align:right;white-space:nowrap;
+  min-width:0;margin:0;padding:0 16px 0 8px;text-align:right;white-space:nowrap;
  }
  .bt-rental-page .bt-vehicle-price-top .bt-price-line{
   display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;
@@ -1598,5 +1598,5 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 }
 @media(min-width:1025px){
  .bt-rental-page .bt-vehicle-top{padding-top:20px}
- .bt-rental-page .bt-vehicle-specs{align-items:flex-start;padding:10px 12px 0 15px}
+ .bt-rental-page .bt-vehicle-specs{align-items:flex-start;padding:0 12px 0 15px}
 }
