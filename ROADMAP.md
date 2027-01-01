@@ -365,3 +365,8 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - Koreksi verifikasi 1 Januari 2027: backend produksi sebelumnya masih menjalankan commit sebelum migrasi inventaris 034; karena itu unit belum muncul di Dashboard. Deployment produksi harus memuat migrasi 034 sebelum status unit dapat diverifikasi.
 - API ketersediaan publik diselaraskan agar menerima semua sumber unit aktif (owned/partner/on_demand) dan memakai lead time Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
 - Integrasi backend menegaskan bahwa seluruh 18 model sewa mobil yang dipublikasikan memperoleh tepat satu unit awal aktif setelah migrasi; verifikasi produksi tetap menunggu deployment dan pemeriksaan data live.
+
+
+- Status deployment 1 Januari 2027: backend Railway production menjalankan commit `aaadac539e5fec4e16d46bc5f2d38aa9916c413a` dan berstatus `SUCCESS`; startup API melewati healthcheck. GitHub Pages untuk commit yang sama juga berstatus `success`.
+- Validasi Go pada commit inventaris `1dd00f8b60f9768f85cace55b2c371d842238040`: seluruh backend tests, `go vet`, dan build API lulus; build container produksi masih diproses pada saat pencatatan.
+- Integrasi test kini memeriksa 18 model rental published dan memastikan masing-masing memiliki unit aktif setelah migrasi. Dashboard menghitung unit aktif langsung dari endpoint `/admin/fleet/units`; verifikasi visual jumlah aktual di sesi Dashboard belum dilakukan.
