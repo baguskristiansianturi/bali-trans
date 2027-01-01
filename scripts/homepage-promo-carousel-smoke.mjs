@@ -34,8 +34,10 @@ try {
     assert.ok(dimensions.scrollWidth > dimensions.clientWidth + 4, viewport.label + ': promo rail must have horizontal overflow to scroll');
 
     await page.waitForTimeout(3600);
-    const firstMove = await rail.evaluate(el => el.scrollLeft);
-    assert.ok(firstMove > 8, viewport.label + ': promo carousel must advance automatically after 3 seconds (observed scrollLeft=' + firstMove + ')');
+    const diagnostic = await rail.evaluate(el => ({ scrollLeft: el.scrollLeft, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, ready: el.dataset.promoAutoplayReady || null, hover: el.matches(':hover'), hidden: document.hidden, activeElement: document.activeElement?.tagName + (document.activeElement?.id ? '#' + document.activeElement.id : ''), cardWidth: el.querySelector('.bt-promo-card')?.getBoundingClientRect().width, gap: getComputedStyle(el).gap }));
+    console.log('PROMO AUTOPLAY DIAGNOSTIC ' + viewport.label + ' ' + JSON.stringify(diagnostic));
+    const firstMove = diagnostic.scrollLeft;
+    assert.ok(firstMove > 8, viewport.label + ': promo carousel must advance automatically after 3 seconds (diagnostic=' + JSON.stringify(diagnostic) + ')');
 
     await rail.hover();
     await page.waitForTimeout(500);
