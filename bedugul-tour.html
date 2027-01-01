@@ -29,8 +29,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="bt-one-day-tour-page bt-home-view">
-<main class="one-day-tour-page">
- <section class="bt-hero one-day-tour-hero" aria-labelledby="tour-title">
+<main class="one-day-tour-page" data-template-name="One Day Tour Template" data-template-id="one-day-tour-template">
+ <section class="bt-hero one-day-tour-hero" data-template-section="hero" aria-labelledby="tour-title">
   <img class="one-day-tour-hero-bg bt-hero-bg" src="https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   <div class="bt-wrap bt-hero-copy"><div class="bt-hero-content">
    <nav class="tour-breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Beranda</a><span aria-hidden="true">›</span><a href="./full-day-tour-bali.html">One Day Tour Bali</a><span aria-hidden="true">›</span><span aria-current="page">Bedugul Tour</span></nav>
@@ -42,14 +42,14 @@
   <span class="one-day-tour-hero-photo-credit">Foto: Lucas Tran / <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></span>
  </section>
 
- <section class="tour-benefits" aria-label="Keunggulan perjalanan">
+ <section class="tour-benefits" data-template-section="tour-highlights" aria-label="Keunggulan perjalanan">
   <article class="tour-benefit"><span><i class="fas fa-car-side" aria-hidden="true"></i></span><div><strong>Perjalanan privat</strong><p>Perjalanan bersama kendaraan dan supir untuk rombongan Anda.</p></div></article>
   <article class="tour-benefit"><span><i class="fas fa-mountain-sun" aria-hidden="true"></i></span><div><strong>Suasana dataran tinggi</strong><p>Nikmati pura tepi danau, gerbang ikonik, dan panorama perbukitan.</p></div></article>
   <article class="tour-benefit"><span><i class="fas fa-route" aria-hidden="true"></i></span><div><strong>Rute fleksibel</strong><p>Susun kunjungan sesuai minat, waktu, dan titik penjemputan.</p></div></article>
   <article class="tour-benefit"><span><i class="fas fa-calendar-day" aria-hidden="true"></i></span><div><strong>Praktis dalam sehari</strong><p>Rangkaian destinasi pilihan dalam satu perjalanan harian.</p></div></article>
  </section>
 
- <section class="tour-landing-section tour-description-section" aria-labelledby="tour-intro-title">
+ <section class="tour-landing-section tour-description-section" data-template-section="tour-overview" aria-labelledby="tour-intro-title">
   <div class="tour-description-layout">
    <div class="tour-description-copy">
     <span class="tour-eyebrow">MENJELAJAHI BEDUGUL</span>
@@ -62,7 +62,7 @@
   </div>
  </section>
 
- <section class="tour-landing-section tour-places-section" aria-labelledby="tour-places-title">
+ <section class="tour-landing-section tour-places-section" data-template-section="featured-destinations" aria-labelledby="tour-places-title">
   <div class="tour-section-heading"><span class="tour-eyebrow">3 DESTINASI UTAMA</span><h2 id="tour-places-title">Tempat yang dikunjungi di Bedugul</h2><p>Rute Bedugul Tour ini berfokus pada tiga destinasi berikut, dengan urutan kunjungan yang sudah disusun agar perjalanan terasa nyaman.</p></div>
   <div class="tour-recommendation-row">
    <article class="tour-recommendation-card"><img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=82" alt="Pura Ulun Danu Beratan di tepi Danau Beratan Bedugul Bali" loading="lazy"><span class="tour-recommendation-body"><small>DESTINASI BEDUGUL</small><strong>Pura Ulun Danu Beratan</strong><span>Pura ikonik di tepi Danau Beratan dengan latar perbukitan yang menjadi salah satu panorama khas Bedugul.</span><em>Destinasi pilihan <i class="fas fa-map-marker-alt" aria-hidden="true"></i></em></span></article>
@@ -71,7 +71,7 @@
    <article class="tour-recommendation-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Gitgit_Waterfall.jpg/1280px-Gitgit_Waterfall.jpg" alt="Panorama danau dan perbukitan dari Wanagiri Hidden Hills Bali" loading="lazy"><span class="tour-recommendation-body"><small>DESTINASI KETIGA</small><strong>Wanagiri Hidden Hills</strong><span>Tempat menikmati panorama perbukitan dan danau dari ketinggian, dengan beberapa sudut pandang untuk berfoto.</span><em>Tempat kunjungan <i class="fas fa-map-marker-alt" aria-hidden="true"></i></em></span></article>
   </div></section>
 
- <section class="tour-landing-section tour-itinerary-section" aria-labelledby="tour-itinerary-title">
+ <section class="tour-landing-section tour-itinerary-section" data-template-section="tour-itinerary" aria-labelledby="tour-itinerary-title">
   <div class="tour-section-heading"><span class="tour-eyebrow">RANGKAIAN PERJALANAN</span><h2 id="tour-itinerary-title">Itinerary Bedugul Tour</h2><p>Perjalanan satu hari dengan tiga tempat kunjungan utama: Pura Ulun Danu Beratan, Gate Handara, dan Wanagiri Hidden Hills.</p></div>
   <div class="tour-itinerary-layout">
    <div class="tour-timeline">
@@ -91,7 +91,7 @@
   </div>
  </section>
 
- <section class="tour-landing-section" id="tour-pricing" aria-labelledby="tour-plan-title">
+ <section class="tour-landing-section" id="tour-pricing" data-template-section="tour-packages" aria-labelledby="tour-plan-title">
   <div class="tour-section-intro"><span class="tour-eyebrow">PENAWARAN</span><h2 id="tour-plan-title">Harga Paket Tour Bedugul</h2></div>
   <div class="tour-pricing-layout">
    <article class="tour-pricing-explainer">
@@ -126,7 +126,7 @@
   </div>
  </section>
 
- <section class="tour-landing-section tour-why-faq-section" aria-label="Alasan memilih Bedugul Tour dan pertanyaan umum">
+ <section class="tour-landing-section tour-why-faq-section" data-template-section="why-choose-this-tour" aria-label="Alasan memilih Bedugul Tour dan pertanyaan umum">
   <div class="tour-why-faq-layout">
    <article class="tour-why-panel" aria-labelledby="tour-why-title">
     <span class="tour-eyebrow">KENALI PENGALAMAN BEDUGUL</span>
@@ -141,7 +141,7 @@
     </ol>
    </article>
 
-   <section class="tour-faq-panel" aria-labelledby="tour-faq-title">
+   <section class="tour-faq-panel" data-template-section="frequently-asked-questions" aria-labelledby="tour-faq-title">
     <span class="tour-eyebrow">FAQ · BEDUGUL TOUR</span>
     <h2 id="tour-faq-title">Pertanyaan yang sering diajukan</h2>
     <p class="tour-faq-intro">Jawaban singkat sebelum Anda menentukan paket perjalanan.</p>
@@ -157,7 +157,7 @@
   </div>
  </section>
 
- <section class="tour-landing-section tour-reviews-section" aria-labelledby="tour-reviews-title">
+ <section class="tour-landing-section tour-reviews-section" data-template-section="customer-reviews" aria-labelledby="tour-reviews-title">
   <div class="tour-reviews-heading">
    <div><span class="tour-eyebrow">CERITA PERJALANAN</span><h2 id="tour-reviews-title">Apa kata pelanggan kami tentang paket ini?</h2><p>Pengalaman perjalanan yang dibagikan oleh para pelanggan Bali Trans.</p></div>
    <div class="tour-reviews-controls" aria-label="Navigasi ulasan">
@@ -174,12 +174,12 @@
   <p class="tour-review-preview-note"><i class="fas fa-info-circle" aria-hidden="true"></i> Contoh konten untuk pratinjau desain. Ulasan pelanggan asli akan ditampilkan setelah tersedia.</p>
  </section>
 
- <section class="tour-final-cta" >
+ <section class="tour-final-cta" data-template-section="closing-cta" >
   <div><span class="tour-eyebrow">MULAI RENCANAKAN PERJALANAN</span><h2>Jelajahi Bedugul bersama Bali Trans</h2><p>Ceritakan rencana liburan Anda dan temukan rute Bedugul yang paling sesuai untuk satu hari perjalanan.</p></div>
   <a class="tour-primary-cta" href="https://wa.me/628218187917?text=Halo%20Bali%20Trans%2C%20saya%20ingin%20merencanakan%20Bedugul%20Tour.">Hubungi Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
  </section>
 
- <section class="tour-related-section" aria-labelledby="tour-related-title">
+ <section class="tour-related-section" data-template-section="related-one-day-tours" aria-labelledby="tour-related-title">
   <div class="tour-section-heading"><span class="tour-eyebrow">JELAJAHI LEBIH LANJUT</span><h2 id="tour-related-title">Pilihan One Day Tour lainnya</h2><p>Ingin menjelajahi lebih banyak sisi Bali? Temukan pilihan perjalanan berdurasi lebih panjang atau gabungan beberapa kawasan berikut.</p></div>
   <div class="tour-recommendation-row">
    <a class="tour-recommendation-card" href="./full-day-tour-bali.html"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Lovina_Beach.jpg" alt="Pantai Lovina dengan garis pantai dan laut tenang di Bali Utara" loading="lazy"><span class="tour-recommendation-body"><small>LONG TRIP</small><strong>Bali Lovina Tour</strong><span>Jelajahi kawasan Lovina dan pesona Bali Utara dalam perjalanan satu hari yang lebih panjang.</span><em>Lihat pilihan tour <i class="fas fa-arrow-right" aria-hidden="true"></i></em></span></a>
@@ -191,7 +191,7 @@
 
  </section>
 
- <section class="tour-landing-section bedugul-editorial-description" aria-labelledby="bedugul-editorial-title">
+ <section class="tour-landing-section bedugul-editorial-description" data-template-section="editorial-summary" aria-labelledby="bedugul-editorial-title">
   <div class="bedugul-editorial-inner">
    <h2 id="bedugul-editorial-title">Mengenal Perjalanan Bedugul Tour Bali</h2>
    <p>Bedugul Tour Bali mengajak Anda meninggalkan suasana pesisir untuk menikmati udara sejuk dan pemandangan dataran tinggi Pulau Bali. Perjalanan satu hari ini berpusat pada tiga kunjungan, dimulai dari Pura Ulun Danu Beratan yang berdiri anggun di tepi danau, dilanjutkan menuju Gate Handara dengan gerbang berlatar perbukitan hijau, kemudian singgah di Wanagiri Hidden Hills untuk menyaksikan panorama danau dan lembah dari ketinggian. Rangkaian perjalanan dirancang agar setiap tempat dapat dinikmati tanpa terburu-buru, dengan waktu penjemputan, urutan kunjungan, serta durasi persinggahan yang dibicarakan bersama sebelum keberangkatan. Anda dapat memilih Paket Reguler dengan perhitungan harga per mobil, termasuk transportasi privat, atau Paket All Inclusive dengan harga per orang yang mencakup transportasi, tiket masuk destinasi, dan makan sesuai rincian paket. Kendaraan dan supir disiapkan untuk rombongan Anda, sehingga perjalanan terasa lebih leluasa dan tidak digabung dengan peserta lain. Tim Bali Trans membantu mengonfirmasi kebutuhan perjalanan, titik jemput, rincian biaya, serta ketersediaan sebelum pemesanan disepakati.</p>
