@@ -1,11 +1,11 @@
 ## 0. Aturan inventaris operasional — 31 Desember 2026
 
-- Pada tahap operasional awal, satu model kendaraan yang benar-benar diaktifkan memiliki maksimal **satu unit fisik non-pensiun**. Database menegakkan batas ini; unit berstatus pensiun dapat diganti.
-- Model katalog bukan unit fisik. Jangan membuat unit otomatis dari daftar harga/model. Owner/Admin hanya mendaftarkan kendaraan yang benar-benar tersedia.
+- Setiap model kendaraan pada katalog sewa mobil dengan sopir memiliki **satu unit awal aktif** pada inventaris operasional, sesuai arahan Owner 1 Januari 2027. Unit awal tidak membedakan sumber pemenuhan (armada sendiri/mitra); detail plat dan tahun kendaraan dapat dilengkapi di Dashboard.
+- Database menegakkan maksimal satu unit fisik non-pensiun per model. Unit berstatus pensiun dapat diganti.
 - Ketersediaan publik dihitung dari unit fisik aktif, alokasi booking, dan blokir kalender unit. Model tanpa unit fisik aktif tidak tersedia.
 - Jadwal booking dan blokir operasional menggunakan kalender unit yang sama.
 - Blokir dengan alasan pesanan luar website, kendala pengemudi/kesiapan, perawatan, pemakaian internal, atau alasan lain hanya membuat availability hold. Blokir tidak membuat booking, invoice, receipt, payment, atau catatan Finance.
-- Lead time booking online pertama per unit: Reguler/Premium/Luxury/Minivan H-2; Bus/Super Bus H-5. Setelah ada jadwal sebelumnya yang berakhir, tanggal mulai berikutnya baru dapat dijual pada hari kalender berikutnya. Jadwal yang dimasukkan Admin tidak dikenai cutoff awal dan menjadi riwayat operasional unit.
+- Lead time booking online pertama per unit: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6. Setelah ada jadwal sebelumnya yang berakhir, tanggal mulai berikutnya baru dapat dijual pada hari kalender berikutnya. Jadwal yang dimasukkan Admin tidak dikenai cutoff awal dan menjadi riwayat operasional unit.
 - Aturan ini berlaku pada kalender Bali/WITA. Periode tetap menggunakan rentang waktu [mulai, selesai) dan benturan dicegah di database.
 
 
@@ -15,7 +15,7 @@
 | Keterangan | Catatan |
 |---|---|
 | ID Dokumen | DATA-FLEET-001 |
-| Status | MASTER MODEL AWAL TERCATAT; UNIT FISIK, KEPEMILIKAN, SPESIFIKASI, DAN KETERSEDIAAN PERLU VALIDASI |
+| Status | 18 MODEL SEWA AKTIF; 1 UNIT AWAL PER MODEL DIDAFTARKAN MELALUI MIGRASI 034 |
 | Pertama dicatat | 2026-11-01 |
 | Terakhir diperbarui | 2026-12-25 |
 | Harga | BELUM DIBERIKAN — MENUNGGU KALKULATOR YANG DISETUJUI |
@@ -114,7 +114,7 @@ Ketersediaan dihitung berdasarkan tanggal **dan jam**, kapasitas penumpang, keco
 - Lexus LM 500 perlu verifikasi nama/varian.
 - Kapasitas kursi dan kapasitas penumpang belum boleh dianggap final; pastikan apakah kursi pengemudi dihitung.
 - Kapasitas bagasi harus dicatat per model/konfigurasi, bukan klaim umum.
-- Belum ada daftar jumlah unit fisik yang tervalidasi dalam dokumen ini.
+- Inventaris awal operasional: satu unit per masing-masing 18 model sewa mobil dengan sopir pada katalog; unit dapat dikelola status dan kalendernya dari Dashboard Admin.
 
 ## 3. Hubungan dengan Backend CMS
 
@@ -167,3 +167,12 @@ Untuk setiap kendaraan atau unit, kumpulkan jika tersedia:
 | Tanggal | Perubahan | Status |
 |---|---|---|
 | 2026-11-01 | Mencatat daftar awal kendaraan Regular, Premium, Minivan, serta arahan penggunaannya dari diskusi | PEMBAHASAN — pertanyaan validasi masih terbuka |
+
+
+## 9. Perubahan inventaris dan lead time — 1 Januari 2027
+
+- [x] Satu unit awal aktif dimasukkan untuk setiap model pada katalog sewa mobil dengan sopir (18 model); unit code internal dibuat otomatis, plat dan tahun kendaraan tetap dapat dilengkapi Owner/Admin.
+- [x] Unit awal memakai status operasional aktif dan tidak memiliki blokir kalender awal, sehingga pemeriksaan ketersediaan membaca unit yang sama dari Dashboard dan website.
+- [x] Lead time checkout website: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
+- [x] Lead time ditampilkan di daftar model Dashboard; tombol Atur ketersediaan tetap memakai kalender operasional backend.
+- [ ] Menunggu CI, migrasi production, deploy backend, serta verifikasi Dashboard dan halaman sewa mobil.
