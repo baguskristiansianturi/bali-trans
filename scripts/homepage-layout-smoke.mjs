@@ -158,6 +158,20 @@ try {
     console.log('PASS homepage ' + viewport.label + ' layout: ' + JSON.stringify(layout));
     await page.close();
   }
+
+  // Existing public One Day Tour pages remain visible even if the CMS catalog is
+  // temporarily unavailable; prices are never fabricated in this fallback.
+  const fallbackPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await fallbackPage.route(url => url.href.startsWith('https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?'), route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"temporarily unavailable"}'}));
+  await fallbackPage.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
+  await fallbackPage.waitForSelector('#bt-popular-tours .bt-activity-card', { timeout: 15000 });
+  const fallbackCards = await fallbackPage.locator('#bt-popular-tours .bt-activity-card').evaluateAll(cards => cards.map(card => ({slug:card.dataset.tourId,name:card.querySelector('strong')?.textContent.trim(),price:card.querySelector('small')?.textContent.trim(),href:card.querySelector('a')?.getAttribute('href')})));
+  assert.deepEqual(fallbackCards.map(card=>card.slug), ['bedugul-tour-bali','bali-lovina-tour','ubud-and-bedugul-tour'], 'CMS outage: all existing public One Day Tour pages must remain listed');
+  assert.deepEqual(fallbackCards.map(card=>card.price), ['Harga segera tersedia','Harga segera tersedia','Harga segera tersedia'], 'CMS outage: never invent or hardcode tour prices');
+  assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html'], 'fallback cards must link to the matching existing public pages');
+  await fallbackPage.close();
+  console.log('PASS homepage One Day Tour static-page fallback when CMS is unavailable');
+
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
