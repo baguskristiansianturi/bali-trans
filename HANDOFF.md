@@ -448,3 +448,6 @@ Catatan suite source validation
 - [x] Isi body halaman `bedugul-tour.html` tidak diedit: teks, harga, gambar, alt text, tautan, section, dan urutan delapan kartu dipertahankan.
 - [ ] Menunggu hasil regression browser/CI, deployment GitHub Pages, dan verifikasi URL publik. Belum dinyatakan selesai sebelum hasil workflow diperiksa.
 - Catatan cascade: selector yang berulang pada breakpoint berbeda tetap dipertahankan bila merupakan override responsif atau aturan final yang disengaja. Penggabungan massal lintas media query tidak dilakukan karena dapat mengubah cascade dan layout.
+
+- [x] Audit lanjutan Bedugul: empat aturan rekomendasi yang duplikat pada konteks CSS dasar yang sama telah dihapus; override lintas breakpoint tetap dipertahankan. Cache-buster stylesheet dinaikkan ke `20270101-bedugul-cleanup-2`.
+- [x] Test Bedugul hero pada workflow `53157232074` lulus sebelum suite rental yang terpisah. Suite source validation sebelumnya berhenti pada kegagalan rental desktop date strip (`scripts/rental-layout-smoke.mjs:75`), bukan pada Bedugul. Validasi ulang pada commit cleanup final sedang berjalan.
