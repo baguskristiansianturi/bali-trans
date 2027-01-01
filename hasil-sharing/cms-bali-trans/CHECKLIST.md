@@ -1,3 +1,9 @@
+## 1 Januari 2027 — warna teks deskripsi panjang Bedugul
+- [x] Paragraf editorial tepat di atas footer pada `bedugul-tour.html` menggunakan warna hitam 80% (`rgba(0,0,0,.8)`).
+- [x] Ukuran teks 15px, jarak section dari konten sebelumnya 40px, dan jarak menuju footer 50px tetap dipertahankan.
+- [x] Cache-buster stylesheet diperbarui agar perubahan warna dimuat browser.
+- [ ] Menunggu workflow GitHub Pages dan pemeriksaan hasil deployment.
+
 ## 1 Januari 2027 — mengunci lima kartu rekomendasi Bedugul di atas footer
 - [x] Section “Pilihan One Day Tour lainnya” mempertahankan tepat lima kartu hasil audit yang sudah ada di HTML; data CMS terkait tidak lagi menghapus atau mengganti daftar kartu khusus halaman Bedugul.
 - [x] Grid desktop menampilkan tiga kartu pada baris pertama dan dua pada baris kedua; tablet memakai dua kolom dan mobile satu kolom.
