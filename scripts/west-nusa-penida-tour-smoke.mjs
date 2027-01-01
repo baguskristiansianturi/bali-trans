@@ -35,13 +35,13 @@ try {
       title: document.querySelector('#tour-title')?.textContent.trim(),
       faq: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
       packages: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
-      westDestinationsPresent: ['Kelingking Beach','Angel Billabong','Broken Beach','Crystal Bay'].every(name => document.querySelector('[data-template-section="tour-itinerary"]')?.textContent.includes(name)),
+      westDestinationsPresent: ['Kelingking Beach','Angel Billabong','Broken Beach','Crystal Bay Beach'].every(name => document.querySelector('[data-template-section="tour-itinerary"]')?.textContent.includes(name)),
       robots: document.querySelector('meta[name="robots"]')?.content,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
     }));
     assert.equal(result.sections, 12, 'All One Day Tour master sections must be present');
     assert.equal(result.title, 'West Nusa Penida Tour');
-    assert.deepEqual(result.destinations, ['Kelingking Beach','Angel Billabong','Broken Beach','Crystal Bay']);
+    assert.deepEqual(result.destinations, ['Kelingking Beach','Angel Billabong','Broken Beach','Crystal Bay Beach']);
     assert.deepEqual(result.related, ['East Nusa Penida Tour','West and East Nusa Penida Tour','West and South Nusa Penida Tour','Snorkeling and Nusa Penida Tour']);
     assert.deepEqual(result.times, ['06.00','07.00','07.30','08.30','09.30','10.30','11.30','12.30','13.30','14.30','15.30','16.00','16.30','17.30','18.30']);
     assert.equal(result.faq, 6);
