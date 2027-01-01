@@ -1,3 +1,10 @@
+## 1 Januari 2027 — lead time menjadi status tidak tersedia yang dipaksakan backend
+
+- [x] Sumber keputusan lead time publik disatukan ke `fleetCategoryLeadTimeDays`; SQL hanya menghitung kondisi inventaris/unit, booking/alokasi, dan blokir operasional.
+- [x] API menerapkan cutoff setelah membaca hasil inventaris: bila tanggal mulai lebih awal dari hari ini + lead time kategori, `available` dipaksa `false` dan `availability_status=booking_window_not_open`, meskipun tidak ada blokir atau booking.
+- [x] Batas Reguler H-2 diuji untuk hari ini dan besok sebagai tidak tersedia, serta H-2 sebagai tanggal pertama yang dapat dipesan.
+- [ ] Menunggu CI, deploy Railway, dan audit endpoint produksi; belum mengklaim perubahan aktif di website sebelum verifikasi.
+
 > **Aturan desain responsif yang berlaku:** `docs/design/RESPONSIVE-DESIGN-STANDARD.md` adalah sumber kebenaran untuk perubahan UI. Khusus kartu sewa mobil, kalender ketersediaan 7 hari hanya tampil pada desktop (min-width 1025px); tablet dan mobile tidak menampilkan atau memuat preview kalender. Pencarian tanggal terpilih tetap memeriksa backend. Catatan historis di bawah yang bertentangan telah digantikan.
 
 ## 1 Januari 2027 — perbaikan kalender lead time sewa mobil lintas perangkat
