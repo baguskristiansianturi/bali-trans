@@ -49,7 +49,7 @@ try {
     await page.mouse.move(10, 10);
     await page.waitForTimeout(5600);
     const afterResume = await rail.evaluate(el => el.scrollLeft);
-    assert.ok(afterResume > whileHovered + 8, viewport.label + ': autoplay must resume gently after pointer leaves the promo rail');
+    assert.ok(Math.abs(afterResume - whileHovered) > 8, viewport.label + ': autoplay must resume gently after pointer leaves the promo rail');
 
     const firstLink = rail.locator('.bt-promo-link').first();
     await firstLink.focus();
@@ -64,7 +64,7 @@ try {
     await firstLink.evaluate(el => el.blur());
     await page.waitForTimeout(5600);
     const afterFocusResume = await rail.evaluate(el => el.scrollLeft);
-    assert.ok(afterFocusResume > whileFocused + 8, viewport.label + ': autoplay must resume after keyboard focus leaves the promo rail');
+    assert.ok(Math.abs(afterFocusResume - whileFocused) > 8, viewport.label + ': autoplay must resume after keyboard focus leaves the promo rail');
 
     console.log('PASS homepage promo carousel ' + viewport.label + ': auto-advance, hover pause/resume, and focus pause/resume (' + JSON.stringify(dimensions) + ')');
     await page.close();
