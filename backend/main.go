@@ -164,6 +164,10 @@ func run() error {
 	mux.Handle("GET /api/v1/admin/reviews", a.requireAdmin(http.HandlerFunc(a.adminReviews)))
 	mux.Handle("POST /api/v1/admin/reviews/{id}/moderate", a.requireAdmin(http.HandlerFunc(a.adminReviewModerate)))
 	mux.HandleFunc("GET /api/v1/payment-methods", a.publicPaymentMethods)
+	mux.HandleFunc("POST /api/v1/contact-enquiries", a.createPublicContactEnquiry)
+	mux.Handle("GET /api/v1/admin/contact-enquiries", a.requireAdmin(http.HandlerFunc(a.adminContactEnquiries)))
+	mux.Handle("GET /api/v1/admin/contact-enquiries/{id}", a.requireAdmin(http.HandlerFunc(a.adminContactEnquiry)))
+	mux.Handle("PATCH /api/v1/admin/contact-enquiries/{id}", a.requireAdmin(http.HandlerFunc(a.updateAdminContactEnquiry)))
 	mux.Handle("POST /api/v1/admin/logout", a.requireAdmin(http.HandlerFunc(a.logout)))
 	mux.Handle("GET /api/v1/admin/me", a.requireAdmin(http.HandlerFunc(a.me)))
 	mux.Handle("POST /api/v1/admin/password", a.requireAdmin(http.HandlerFunc(a.changeAdminPassword)))
@@ -409,6 +413,14 @@ func (a *app) cors(next http.Handler) http.Handler {
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 		}
 		publicOrigin := strings.TrimRight(strings.TrimSpace(os.Getenv("PUBLIC_ORIGIN")), "/")
+		// The public GitHub Pages site may submit contact enquiries only; it does
+		// not receive credentialed access to the admin API.
+		if r.URL.Path == "/api/v1/contact-enquiries" && (origin == "https://baguskristiansianturi.github.io" || (publicOrigin != "" && origin == publicOrigin)) {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+			w.Header().Set("Vary", "Origin")
+		}
 		if origin != "" && ((a.adminOrigin != "" && origin == a.adminOrigin) || (publicOrigin != "" && origin == publicOrigin)) {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
