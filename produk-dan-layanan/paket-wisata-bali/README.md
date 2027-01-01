@@ -1,46 +1,30 @@
-# Paket Wisata Bali
+# Paket Wisata Bali — struktur sumber
 
-Folder ini adalah ruang kerja terisolasi untuk katalog dan seluruh halaman detail Paket Wisata Bali. Pengembangan di sini tidak boleh mengubah tampilan homepage, rental mobil, atau layanan lain.
+Folder ini menjadi pemilik sumber katalog, template, dan data seluruh paket wisata multi-hari. Nama folder paket mengikuti slug halaman atau route yang benar-benar digunakan situs. File HTML entrypoint tetap di root agar URL publik yang sudah ada tidak berubah.
 
-## Struktur tetap
+## Struktur
 
-```
-paket-wisata/
-├── template/                 # Template landing page detail semua durasi
-│   ├── template.js           # Struktur dan interaksi halaman detail
-│   ├── template.css          # Seluruh gaya khusus halaman detail
-│   └── three-day-page.js     # Adapter halaman 3 Hari 2 Malam saat ini
-├── catalog/                  # Katalog semua paket yang sudah siap tayang
-│   ├── catalog.js             # Daftar paket terbit dan pembentuk kartu katalog
-│   └── catalog.css            # Gaya khusus katalog
-└── packages/                 # Daftar/folder halaman per durasi
-    ├── 3-hari-2-malam/
-    ├── 4-hari-3-malam/
-    ├── 5-hari-4-malam/
-    ├── 6-hari-5-malam/
-    ├── 7-hari-6-malam/
-    ├── 8-hari-7-malam/
-    ├── 9-hari-8-malam/
-    └── 10-hari-9-malam/
-```
+- `catalog/` — katalog publik `/paket-wisata-bali.html`.
+- `template/` — satu template detail bersama untuk seluruh durasi.
+- `packages/` — delapan folder data paket dari 3 Hari 2 Malam sampai 10 Hari 9 Malam.
 
-## Fungsi setiap bagian
+## Folder dan route paket
 
-1. **Template landing page** — pusat pengembangan layout, komponen, responsivitas, dan interaksi halaman detail. Perbaikan desain dilakukan satu kali di folder `template/`, lalu diterapkan ke halaman paket yang menggunakan template ini.
-2. **Katalog paket** — halaman publik `paket-wisata-bali.html`. Kartu paket dibentuk dari daftar terbit di `catalog/catalog.js`; hanya paket yang sudah memiliki konten dan siap dipublikasikan yang dimasukkan ke daftar tersebut.
-3. **Daftar halaman paket** — setiap durasi memiliki folder mandiri di `packages/`. Konten, itinerary, destinasi, catatan, harga, fasilitas, dan pengaturan pemesanan disimpan di folder durasi masing-masing.
+| Durasi | Folder data | Route publik saat ini |
+|---|---|---|
+| 3 Hari 2 Malam | `packages/paket-wisata-bali-3-hari-2-malam/` | `/paket-wisata-bali-3-hari-2-malam.html` |
+| 4 Hari 3 Malam | `packages/paket-wisata-bali-4-hari-3-malam/` | `/paket-wisata-bali-4-hari-3-malam.html` |
+| 5 Hari 4 Malam | `packages/package-5-hari-4-malam/` | `/?page=package-5-hari-4-malam` |
+| 6 Hari 5 Malam | `packages/package-6-hari-5-malam/` | `/?page=package-6-hari-5-malam` |
+| 7 Hari 6 Malam | `packages/package-7-hari-6-malam/` | `/?page=package-7-hari-6-malam` |
+| 8 Hari 7 Malam | `packages/package-8-hari-7-malam/` | `/?page=package-8-hari-7-malam` |
+| 9 Hari 8 Malam | `packages/package-9-hari-8-malam/` | `/?page=package-9-hari-8-malam` |
+| 10 Hari 9 Malam | `packages/package-10-hari-9-malam/` | `/?page=package-10-hari-9-malam` |
 
-## Aturan kerja
+## Batas kompatibilitas
 
-- Jangan menyalin template atau CSS ke folder paket.
-- Konten satu durasi hanya boleh diedit di folder durasi itu.
-- Perubahan desain bersama dilakukan di `template/`, bukan di file paket.
-- Paket baru dibuat di folder durasinya, diuji, lalu didaftarkan di `catalog/catalog.js` agar tampil di katalog publik.
-- Folder 5–10 hari sudah disiapkan sebagai ruang kerja; jangan tampilkan sebagai paket tersedia sebelum konten detailnya selesai.
-- Semua perubahan harus tetap berada dalam modul ini kecuali perubahan rute atau pemanggilan yang memang diperlukan.
-
-## Status saat ini
-
-- 3 Hari 2 Malam: data paket tersedia.
-- 4 Hari 3 Malam: data paket tersedia.
-- 5 Hari 4 Malam sampai 10 Hari 9 Malam: folder kerja tersedia, konten paket belum disiapkan.
+- Katalog tetap memakai `/paket-wisata-bali.html`.
+- Detail 3H2M dan 4H3M tetap memakai file HTML publik yang sudah ada.
+- Detail 5H4M sampai 10H9M tetap dirender melalui route SPA `?page=package-...` pada `index.html`.
+- Jangan memindahkan file HTML entrypoint dari root tanpa rencana redirect, canonical, sitemap, internal-link, dan regresi deployment.
+- Keberadaan data sumber bukan bukti harga, itinerary, operator, tiket, atau kesiapan operasional telah disetujui untuk transaksi.

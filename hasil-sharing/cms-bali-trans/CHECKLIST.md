@@ -1,3 +1,15 @@
+## 1 Januari 2027 — organisasi folder halaman Bali Trans
+
+- [x] Sumber paket multi-hari dipindahkan ke `produk-dan-layanan/paket-wisata-bali/` tanpa memindahkan entrypoint HTML publik.
+- [x] Delapan durasi 3H2M sampai 10H9M memiliki folder data tersendiri dengan nama mengikuti identitas halaman/route aktual.
+- [x] Path CSS/JS katalog, template, dan data paket diperbarui pada `index.html`, `paket-wisata-bali.html`, serta detail 3H2M/4H3M.
+- [x] Peta kepemilikan halaman dan status route dicatat di `docs/architecture/REPOSITORY_MAP.md`.
+- [ ] Pindahkan modul sumber untuk keluarga halaman lainnya setelah audit seluruh pemanggil dan asset references.
+- [ ] Jalankan package page smoke, source validation, pemeriksaan aset/route, dan verifikasi deployment GitHub Pages.
+- [!] Belum ada file dihapus. NOINDEX/REDIRECT/REVIEW bukan bukti halaman tidak digunakan.
+
+---
+
 ## 1 Januari 2027 — lead time menjadi status tidak tersedia yang dipaksakan backend
 
 - [x] Sumber keputusan lead time publik disatukan ke `fleetCategoryLeadTimeDays`; SQL hanya menghitung kondisi inventaris/unit, booking/alokasi, dan blokir operasional.

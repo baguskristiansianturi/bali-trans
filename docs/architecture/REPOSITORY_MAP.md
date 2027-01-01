@@ -93,3 +93,10 @@ Treat these as high-risk shared files and regression-test more than the target p
 - Styles are split across shared entry files, page-specific CSS and some feature-level watersport styles; cascade ownership should be checked before moving rules.
 - No package/build pipeline is assumed; the site is served statically and depends on external CDN assets.
 - The architecture map should be updated when a page, template, shared module or source of truth changes.
+
+## 8. Product page source ownership — 1 January 2027
+
+- Multi-day tour source module is grouped under `produk-dan-layanan/paket-wisata-bali/`; catalog, shared template, and eight duration data folders are owned there.
+- Duration folders use the current page/route identity: `paket-wisata-bali-3-hari-2-malam`, `paket-wisata-bali-4-hari-3-malam`, and `package-5-hari-4-malam` through `package-10-hari-9-malam`.
+- Public HTML entrypoints remain in repository root to preserve existing GitHub Pages URLs. Their asset references now point to the grouped source module.
+- Remaining page families are inventoried in `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`. Do not delete aliases, noindex tools, or review-state pages solely because they are absent from the sitemap.

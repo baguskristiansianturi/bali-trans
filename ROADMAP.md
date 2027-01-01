@@ -1,3 +1,16 @@
+## 1 Januari 2027 — pengelompokan sumber halaman dan paket multi-hari
+
+- [x] Audit awal route publik, file root HTML, SPA routes, dan aset halaman.
+- [x] Pindahkan modul katalog/template/data Paket Wisata Multi-Hari ke `produk-dan-layanan/paket-wisata-bali/`.
+- [x] Kelompokkan data 3H2M sampai 10H9M pada folder yang mengikuti identitas route/slug aktual.
+- [x] Perbarui referensi aset katalog, homepage SPA, dan entrypoint detail 3H2M/4H3M tanpa mengubah URL publik.
+- [x] Buat inventaris kepemilikan halaman untuk Layanan Pelanggan, One Day Tour, Multi-Hari, Transport Services, Armada, Aktivitas & Pengalaman, editorial, dan halaman internal.
+- [ ] Lanjutkan pemindahan sumber halaman untuk keluarga lain setelah audit pemanggil, tautan, dan asset references.
+- [ ] Jalankan package page smoke, source validation, cek aset lokal, lalu verifikasi GitHub Pages live.
+- [!] Tidak ada halaman dihapus; kandidat unused belum dibuktikan bebas dari route alias, internal link, CMS/API link, sitemap, dan backlink eksternal.
+
+---
+
 ## 1 Januari 2027 — lead time menjadi status tidak tersedia yang dipaksakan backend
 
 - [x] Sumber keputusan lead time publik disatukan ke `fleetCategoryLeadTimeDays`; SQL hanya menghitung kondisi inventaris/unit, booking/alokasi, dan blokir operasional.
