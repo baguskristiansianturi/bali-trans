@@ -1500,3 +1500,12 @@ Catatan CI tambahan
 - Contact Inbox browser test: PASS.
 - Customer-service shell test: PASS.
 - Full source validation workflow: FAIL pada tes strip kalender rental desktop (di luar scope Contact). Catat sebagai pekerjaan terpisah; tidak mengubah status tes Contact yang sudah lulus.
+
+
+## 1 Januari 2027 — penyatuan hero katalog One Day Tour ke master hero
+
+- [x] `full-day-tour-bali.html` tidak lagi memakai struktur hero lokal `.tc-hero` / `.tc-hero-inner` yang memiliki container dan padding ganda.
+- [x] Hero memakai komponen shared `.bt-hero` + `.bt-customer-hero`, background `.bt-hero-bg`, wrapper `.bt-wrap`, dan `.bt-hero-copy` / `.bt-hero-content` yang sama dengan hero master layanan pelanggan.
+- [x] Breadcrumb mengikuti `.bt-customer-breadcrumb`; judul, deskripsi, dan kolom pencarian tetap berada di dalam container master 1180px agar garis kiri konsisten dengan navbar/footer.
+- [x] Konten katalog dan perilaku pencarian/filter tidak diubah.
+- [ ] Menunggu browser regression desktop/tablet/mobile dan GitHub Pages deployment; belum mengklaim hasil visual live sebelum diverifikasi.
