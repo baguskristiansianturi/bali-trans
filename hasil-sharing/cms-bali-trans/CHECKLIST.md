@@ -3,6 +3,7 @@
 - [x] Sumber keputusan lead time publik disatukan ke `fleetCategoryLeadTimeDays`; SQL hanya menghitung kondisi inventaris/unit, booking/alokasi, dan blokir operasional.
 - [x] API memaksa `available=false` dan `availability_status=booking_window_not_open` untuk tanggal sebelum cutoff kategori, walaupun unit belum diblokir dan belum ada booking.
 - [x] Integration test Reguler H-2 mencakup hari ini dan besok tidak tersedia; H-2 menjadi tanggal pertama yang dapat dipesan.
+- [x] Regression desktop-only menemukan strip ketersediaan masih tampil pada mobile 360px; aturan CSS mobile diperbaiki dan cache-buster halaman diperbarui. Mobile/tablet tetap tanpa request preview tujuh hari.
 - [ ] Menunggu CI, deploy Railway, dan audit endpoint produksi; belum mengklaim perubahan aktif di website sebelum verifikasi.
 
 ## 1 Januari 2027 — koreksi jarak Seat/Luggage desktop (menggantikan restore 30px)
