@@ -1890,3 +1890,24 @@ Catatan CI tambahan
 - [ ] Backup off-server dan restore drill sebelum data pelanggan/transaksi penting dipakai di lingkungan produksi.
 
 **Status saat dicatat:** keputusan dan kontrak kerja didokumentasikan; implementasi Wishlist baru belum diverifikasi dan tidak boleh disebut aktif. Audit kode aktual menjadi langkah pertama sebelum perubahan backend agar tidak membuat endpoint/migration duplikat.
+
+
+## Implementasi Admin Dashboard ringkas & Wishlist aktif — 2 Januari 2027
+
+### Sudah diimplementasikan
+- Navigasi Admin Dashboard diringkas menjadi enam kelompok: Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, Pengaturan. Submenu dibuka saat kelompok dipilih; halaman workspace yang sudah ada tetap dipakai, tidak diduplikasi. Menu Peta Modul yang tidak dibutuhkan sebagai menu harian tidak lagi ditampilkan.
+- Wishlist Member Area sudah tersambung ke API member `/api/v1/member/wishlist` untuk daftar, tambah, dan hapus; data disimpan pada PostgreSQL (`customer_wishlist_items`) dengan ownership akun. Backend integration test `backend/member_commerce_integration_test.go` menguji pembuatan item dan menolak penghapusan oleh akun member lain.
+- Item Wishlist kini memiliki tindakan nyata: teruskan ke Holiday Planner atau tambahkan ke Keranjang. Penambahan ke keranjang memanggil `/api/v1/member/cart`; bukan hanya mengubah ikon/tampilan browser.
+- Wishlist memerlukan sesi member/login. Guest wishlist/localStorage dan merge otomatis guest-to-member tidak disediakan pada tahap ini; jangan menampilkan klaim sinkronisasi guest. Ini menghindari penyimpanan sementara yang tidak menjadi sumber data.
+- CMS tetap wilayah kerja admin: Terbitkan/Live, Tahan, Ubah Harga, Unggulkan untuk merchandising homepage. Audit konten/SEO/kode/responsif tetap tanggung jawab developer di luar workflow CMS.
+
+### Validasi
+- [x] Backend Go test suite pada workflow #845: backend tests PASS.
+- [x] Admin JavaScript syntax check pada workflow #845: PASS.
+- [x] OpenAPI YAML syntax check pada workflow #845: PASS.
+- [ ] Go vet/build/container dan workflow keseluruhan #845 selesai.
+- [ ] Source/browser workflow #7025 selesai; run #7021 sebelumnya gagal pada test Contact/Admin inbox karena tombol Buka pada modal tidak terlihat (selector ditemukan tetapi visibility timeout), bukan pada fitur Wishlist.
+- [ ] Deployment GitHub Pages workflow #6913 selesai; backend Go tetap berjalan di Railway, bukan GitHub Pages.
+- [ ] Authenticated browser test Wishlist untuk login member nyata dan CRUD end-to-end.
+
+**Batas klaim:** API dan persistence Wishlist telah ada serta memiliki integration test ownership. Perubahan terbaru menambah alur Wishlist → Keranjang. Belum ada bukti browser test dengan akun member nyata atau verifikasi UI live pada sesi terautentikasi; jangan mengklaim seluruh proses produksi telah diuji.
