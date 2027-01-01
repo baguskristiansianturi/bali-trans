@@ -2079,3 +2079,12 @@ Catatan CI tambahan
 - [x] Bagian “JELAJAHI LEBIH LANJUT” menautkan East Nusa Penida Tour, West Nusa Penida Tour, West and South Nusa Penida Tour, dan Snorkeling and Nusa Penida Tour.
 - [x] Kartu katalog West and East Nusa Penida diaktifkan menuju halaman detail; manifest homepage, sitemap, dan inventaris diperbarui menjadi sembilan halaman detail.
 - [x] Browser smoke khusus empat viewport dibuat dan dimasukkan ke workflow validasi; hasil pengujian dan deployment akan dicatat setelah workflow selesai.
+
+
+### Hasil validasi West and East Nusa Penida — 2 Januari 2027
+
+- [x] Browser smoke halaman West and East Nusa Penida lulus pada empat viewport (320, 390, 768, 1280 px): 12 section master, empat destinasi, empat tur terkait, 11 agenda itinerary, enam FAQ, dua paket, dan tanpa horizontal overflow.
+- [x] Browser smoke homepage lulus; manifest dan fallback saat CMS tidak tersedia menampilkan sembilan halaman detail One Day Tour.
+- [x] Pemeriksaan JavaScript syntax, route/content references, dan local HTML asset references lulus.
+- [!] Validasi repository #53192543300 berhenti pada scripts/rental-layout-smoke.mjs untuk date strip desktop; seluruh smoke One Day Tour sampai homepage termasuk halaman baru ini lulus sebelum langkah rental. Tidak ada file rental yang diubah.
+- [ ] GitHub Pages deployment untuk revisi sitemap terakhir masih menunggu verifikasi; deployment sebelumnya untuk halaman/katalog/manifest berhasil pada run #53192414890.
