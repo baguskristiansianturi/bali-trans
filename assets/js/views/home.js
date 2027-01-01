@@ -126,7 +126,8 @@ function loadPublishedOneDayTourCards(){
    const price=regular?money(regular.amount):'Harga segera tersedia';
    const name=String(product.name||'Paket One Day Tour');
    const slug=String(product.slug||'');
-   return '<article class="bt-activity-card" data-tour-id="'+esc(slug)+'"><a class="bt-activity-link" href="'+esc(safeTourURL(product))+'"><span class="bt-activity-photo"><img src="'+esc(image)+'" alt="'+esc(content.image_alt||name)+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(name)+'</strong><small>'+esc(price)+'</small></span></span></a><button class="bt-activity-love" type="button" data-wishlist-ref="'+esc(slug)+'" data-wishlist-title="'+esc(name)+'" aria-label="Simpan '+esc(name)+' ke Wishlist"><i class="far fa-heart" aria-hidden="true"></i></button></article>';
+   const wishlistButton=product.id&&product.status==='published'?'<button class="bt-activity-love" type="button" data-wishlist-ref="'+esc(slug)+'" data-wishlist-title="'+esc(name)+'" aria-label="Simpan '+esc(name)+' ke Wishlist"><i class="far fa-heart" aria-hidden="true"></i></button>':'';
+   return '<article class="bt-activity-card" data-tour-id="'+esc(slug)+'"><a class="bt-activity-link" href="'+esc(safeTourURL(product))+'"><span class="bt-activity-photo"><img src="'+esc(image)+'" alt="'+esc(content.image_alt||name)+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(name)+'</strong><small>'+esc(price)+'</small></span></span></a>'+wishlistButton+'</article>';
   }).filter(Boolean);
   grid.innerHTML=cards.join('');
   if(section)section.hidden=cards.length===0;
