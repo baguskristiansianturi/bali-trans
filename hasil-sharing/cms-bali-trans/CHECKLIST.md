@@ -1645,3 +1645,12 @@ Catatan CI tambahan
 - [x] Jarak setelah section editorial ke footer memakai margin footer bersama sebesar 60px; padding bawah tambahan dihapus agar jarak tidak terhitung ganda.
 - [x] Garis pemisah, jarak atas, dan ukuran paragraf 15px dipertahankan.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
+
+
+### Penyesuaian jarak editorial Bedugul (1 Januari 2027)
+
+- [x] Mengubah jarak sebelum section deskripsi panjang menjadi 40px, mengikuti kontainer dan lebar section halaman yang sama.
+- [x] Mengubah jarak setelah deskripsi panjang menuju footer menjadi 50px melalui aturan footer Bedugul.
+- [x] Mempertahankan garis pemisah lembut, ukuran paragraf 15px, dan lebar konten yang sudah dikoreksi.
+- [x] Memperbarui cache-buster stylesheet pada halaman Bedugul.
+- [ ] Menunggu validasi otomatis dan deployment GitHub Pages.
