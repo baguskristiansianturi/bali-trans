@@ -1563,6 +1563,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-price-top del{display:block;color:#9aa5ad;font-size:11px;font-weight:450;text-decoration-thickness:1px}
  .bt-rental-page .bt-vehicle-price-top strong{display:flex;align-items:baseline;gap:3px;margin:0;color:#17344e;font-size:19px;font-weight:760;line-height:1.15}
  .bt-rental-page .bt-vehicle-bottom{display:contents}
+ .bt-rental-page .bt-vehicle-availability{display:none!important}
  .bt-rental-page .bt-vehicle-availability{
   grid-column:2;grid-row:3;
   display:flex;flex-direction:column;justify-content:center;align-self:stretch;
