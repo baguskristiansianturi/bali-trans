@@ -1862,3 +1862,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Perbaikan: sembunyikan strip preview pada max-width 760px dan guard `loadAvailabilityPreview()` pada viewport mobile. Polling pencarian tanggal terpilih tetap aktif, jadi validasi backend ketika pengguna mencari tanggal tidak dimatikan.
 - Regression test kini mewajibkan viewport 320/360/390px menampilkan nol tanggal preview dan nol request preview; request pencarian tanggal tetap diuji. Tablet dan desktop mempertahankan strip kalender.
 - Cache-buster CSS dan JS diperbarui di halaman rental. Belum final sampai workflow dan live deployment terverifikasi.
+
+
+## 1 Januari 2027 — aturan desain responsif dijadikan standar proyek
+
+- Dibuat dokumen wajib `docs/design/RESPONSIVE-DESIGN-STANDARD.md` sebagai sumber kebenaran desain responsif dan prosedur perubahan UI.
+- Aturan kalender rental ditegaskan: preview 7 hari desktop-only (min-width 1025px); tablet dan mobile tidak merender atau memuat preview. Search tanggal terpilih tetap memanggil backend.
+- Implementasi CSS, JS, dan browser smoke test diselaraskan dengan aturan tersebut.
+- ROADMAP diberi catatan override eksplisit agar catatan historis yang bertentangan tidak dipakai sebagai instruksi aktif.
