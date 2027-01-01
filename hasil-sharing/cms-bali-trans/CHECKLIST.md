@@ -1933,3 +1933,11 @@ Catatan CI tambahan
 - [x] Browser homepage smoke #7047: layout 320/390/768/1280, data CMS, fallback halaman statis, dan redirect Wishlist dengan slug/nama kanonis PASS.
 - [x] Backend workflow #850: Go tests, vet, build API, production container PASS. GitHub Pages deployment #6935 PASS.
 - [!] Source workflow #7047 kemudian terhenti pada `rental-layout-smoke` karena strip tanggal desktop tidak terlihat; langkah homepage Wishlist sebelumnya PASS. Test tersebut menghentikan langkah berikutnya sehingga authenticated Admin CMS/Member Area browser tests pada workflow tersebut dilewati. Backend Wishlist tetap memiliki integration test ownership; belum ada sesi browser member live yang diautentikasi.
+
+
+## 2 Januari 2027 — inventaris halaman One Day Tour
+
+- [x] Membuat inventaris tunggal `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md` untuk daftar dan penghitungan halaman produk One Day Tour.
+- [x] Jumlah awal terdata: 3 halaman detail — Bedugul Tour, Lovina Tour, dan Ubud and Bedugul Tour.
+- [x] Setiap entri memiliki nama, file sumber, URL publik, dan status; template master serta katalog dikecualikan dari jumlah produk.
+- [x] Menetapkan kewajiban memperbarui inventaris setiap kali halaman dibuat, URL berubah, atau status halaman berubah.
