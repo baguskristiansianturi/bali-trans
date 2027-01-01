@@ -13,7 +13,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Dibuat · tercantum di sitemap |
 | 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
-| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · menunggu verifikasi deployment |
+| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · deployment GitHub Pages sukses (run 6974) |
 
 ## Rencana halaman berikutnya — belum dibuat
 
@@ -53,3 +53,12 @@ Dua kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki l
 - Bagian “JELAJAHI LEBIH LANJUT” menampilkan lima tur Bedugul terkait: Bedugul Tour, Lovina Tour, Ubud & Bedugul Tour, Bedugul & Tanah Lot (planned), dan Bedugul & Jatiluwih (planned).
 - Kartu North Waterfall & Bedugul pada halaman Bedugul Tour sudah diarahkan ke landing page. Dua kartu planned lainnya tetap non-interaktif.
 - Slug mengikuti penulisan yang diminta: `nort-waterfall-and-bedugul-tour.html` (tanpa huruf “h” setelah “n”); judul publik memakai ejaan “North”.
+
+
+### Status verifikasi publik — 2 Januari 2027
+
+- [x] Browser smoke khusus North Waterfall & Bedugul lulus pada workflow repository #7086: 12 section master, lima destinasi, lima rekomendasi terkait, tujuh titik itinerary, enam FAQ, dua paket, empat viewport (320/390/768/1280px), dan tidak ada horizontal overflow.
+- [x] Regression Bedugul lulus pada workflow #7086: lima kartu terkait dengan tiga tautan aktif (Lovina, Ubud & Bedugul, North Waterfall & Bedugul) serta dua kartu planned non-interaktif.
+- [x] GitHub Pages deployment run #6974 SUCCESS untuk commit `69b40474b975477ebcaf0cd0b64c251390f09783`.
+- [ ] Validasi repository keseluruhan masih berjalan pada langkah rental layout terpisah; belum ada hasil akhir workflow penuh saat catatan ini dibuat.
+- [ ] Pembaca web pada sesi pemeriksaan tidak berhasil memuat URL publik secara langsung; status deployment dikonfirmasi dari workflow GitHub Pages dan tampilan/responsivitas halaman diuji oleh browser smoke di workflow.
