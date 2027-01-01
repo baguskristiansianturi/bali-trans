@@ -27,7 +27,7 @@ jobs:
           while IFS= read -r -d '' file; do
             echo "Checking $file"
             node --check "$file"
-          done < <(find assets/js admin -type f -name '*.js' -print0)
+          done < <(find assets/js admin produk-dan-layanan -type f -name '*.js' -print0)
 
       - name: Check route and content references
         shell: bash
@@ -242,7 +242,7 @@ jobs:
               source = js_file.read_text(encoding="utf-8")
               if re.search(r"\bstyle\s*=\s*[\"']", source, re.I):
                   inline_js_styles.append(str(js_file))
-          css_files = sorted((root / "assets" / "css").rglob("*.css"))
+          css_files = sorted(list((root / "assets" / "css").rglob("*.css")) + list((root / "produk-dan-layanan").rglob("*.css")))
           missing_css = []
           css_refs = 0
           for css_file in css_files:
