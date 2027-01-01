@@ -982,3 +982,5 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Menambahkan West Nusa Penida ke manifest homepage dan sitemap; inventaris halaman detail bertambah dari tujuh menjadi delapan.
 - [x] Menambahkan browser smoke khusus empat viewport (320, 390, 768, 1280 px) dan memasukkannya ke workflow validasi.
 - [ ] Menunggu hasil browser smoke, validasi repository, dan deployment GitHub Pages sebelum menyatakan halaman live.
+
+- [x] Nama destinasi terakhir diselaraskan persis dengan permintaan: **Crystal Bay Beach** (halaman detail, browser smoke, dan inventaris).
