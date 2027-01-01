@@ -61,7 +61,7 @@
             switch (viewName) {
                 case 'home':
                     container.innerHTML = renderHomeView();
-                    initHomeInteractivity();
+                    initHomeViewInteractivity();
                     break;
                 case 'about':
                     container.innerHTML = renderAboutView();
