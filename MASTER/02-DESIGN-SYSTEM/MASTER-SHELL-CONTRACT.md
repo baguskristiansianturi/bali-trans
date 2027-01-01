@@ -135,3 +135,8 @@ Master ini adalah sumber dasar untuk halaman yang sudah ada maupun halaman baru.
 ## 10. Koreksi konteks sticky Bedugul — 31 Desember 2026
 
 Audit setelah laporan bahwa navbar Bedugul tidak menempel saat scroll menemukan `overflow-x:hidden` pada `html, body.bt-bedugul-page` di stylesheet halaman. Aturan ini mengubah konteks overflow root dan mengganggu perilaku sticky header. Diganti menjadi `overflow-x:clip`, yang tetap memotong overflow horizontal tanpa membuat scroll container baru. Regression sekarang benar-benar menggulir homepage dan Bedugul, lalu memastikan header tetap berada di posisi atas viewport; pemeriksaan `position:sticky` saja tidak lagi dianggap cukup.
+
+
+### Compact customer-service variation
+
+The following six routes use the shared navbar/footer and the same .bt-hero / .bt-hero-bg / .bt-wrap.bt-hero-copy / .bt-hero-content structure: Help, Contact, Member Area, Order Confirmation, Terms, and Privacy. Their named modifier .bt-customer-hero is defined centrally in assets/css/global-shell.css (not in page CSS). It keeps the 1180px master container and exact navbar/footer alignment, desktop content width 70%, mobile content width 100%, and left alignment. Unlike the full homepage hero, this compact variant uses content-led height: the content column has no forced minimum height; bottom spacing is 70px desktop and 52px mobile. Breadcrumb, eyebrow, title, and description remain inside .bt-hero-content. Member Area loads the same global shell assets from the public site and sets bt-public-site-url so its shared navigation links return to the canonical Bali Trans website rather than the API host.

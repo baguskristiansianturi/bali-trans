@@ -78,6 +78,15 @@
           ['account','Akun & keamanan','Kontak dan perlindungan informasi','fa-shield-halved']
         ];
 
+        function renderCustomerServiceHero(title, description, eyebrow, breadcrumbLabel, extraClass = '') {
+          return '<section class="bt-hero bt-customer-hero '+extraClass+'">' +
+            '<img class="bt-hero-bg" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true">' +
+            '<div class="bt-wrap bt-hero-copy"><div class="bt-hero-content">' +
+              '<nav class="bt-customer-breadcrumb" aria-label="Breadcrumb"><a href="./index.html" onclick="event.preventDefault();navigateTo(\'home\')">Beranda</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">'+breadcrumbLabel+'</span></nav>' +
+              '<p class="bt-eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p>'+description+'</p>' +
+            '</div></div></section>';
+        }
+
         function renderHelpCenterView() {
           const allQuestions = Object.keys(BALI_HELP_TOPICS).reduce(function(items,key){
             BALI_HELP_TOPICS[key].sections.forEach(function(section,index){
@@ -98,7 +107,7 @@
           const searchable=allQuestions.map(function(item){
             return '<details class="bt-help-question bt-help-search-item" data-help-search="'+(item.title+' '+item.question+' '+item.answer).toLowerCase().replace(/"/g,'&quot;')+'"><summary>'+item.question+'<i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="bt-help-answer"><p>'+item.answer+'</p><a href="?page=help-topic&item='+item.topic+'" onclick="event.preventDefault();navigateTo(\'help-topic\',\''+item.topic+'\')">Baca panduan terkait <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></details>';
           }).join('');
-          return '<main class="bt-about-page bt-help-center"><section class="bt-about-hero bt-help-hero"><div class="bt-about-hero-shade"></div><div class="bt-about-wrap bt-about-hero-inner"><nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo(\'home\')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Pusat Bantuan</span></nav><div class="bt-about-hero-copy"><p class="bt-about-kicker">PUSAT BANTUAN BALI TRANS</p><h1>Ada yang bisa kami bantu?</h1><p>Temukan panduan pemesanan, pembayaran, konfirmasi, voucher, dan kebutuhan perjalanan Anda.</p></div></div></section>' +
+          return '<main class="bt-about-page bt-help-center">' + renderCustomerServiceHero('Ada yang bisa kami bantu?', 'Temukan panduan pemesanan, pembayaran, konfirmasi, voucher, dan kebutuhan perjalanan Anda.', 'PUSAT BANTUAN BALI TRANS', 'Pusat Bantuan', 'bt-help-hero') +
           '<section class="bt-help-search-band"><div class="bt-about-wrap"><div class="bt-help-search-panel"><label for="btHelpSearch">Cari jawaban atau topik bantuan</label><div class="bt-help-search-control"><i class="fas fa-search" aria-hidden="true"></i><input id="btHelpSearch" type="search" placeholder="Contoh: pembayaran belum dikonfirmasi" autocomplete="off" oninput="filterHelpCenter(this.value)"><button type="button" onclick="clearHelpSearch()" aria-label="Hapus pencarian"><i class="fas fa-times" aria-hidden="true"></i></button></div><p id="btHelpSearchHint">Cari berdasarkan kata atau masalah yang sedang Anda alami.</p></div></div></section>' +
           '<section class="bt-about-section bt-help-main-section"><div class="bt-about-wrap"><div class="bt-help-section-heading"><div><p class="bt-about-kicker">BANTUAN BERDASARKAN KEBUTUHAN</p><h2>Jelajahi topik bantuan</h2><p>Pilih topik untuk melihat panduan dan langkah yang dapat Anda lakukan.</p></div></div><div class="bt-help-category-grid" id="btHelpCategories">'+categories+'</div>' +
           '<section class="bt-help-popular"><div class="bt-help-section-heading"><div><p class="bt-about-kicker">JAWABAN CEPAT</p><h2>Pertanyaan yang sering dicari</h2><p>Beberapa hal yang paling sering perlu dipastikan sebelum dan sesudah memesan.</p></div></div><div class="bt-help-popular-list">'+popular+'</div></section>' +
@@ -191,7 +200,7 @@
           const content = isPrivacy
             ? '<div class="bt-legal-groups">'+privacySections.map(section => '<article class="bt-legal-item"><h2>'+section[0]+'</h2><p>'+section[1]+'</p></article>').join('')+'</div>'
             : '<div class="bt-legal-groups">'+termsGroups.map((group,index) => '<details class="bt-legal-group" '+(index===0?'open':'')+'><summary><span><strong>'+group.title+'</strong><span>'+group.intro+'</span></span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="bt-legal-group-body">'+group.sections.map(section => '<article class="bt-legal-item"><h3>'+section[0]+'</h3><p>'+section[1]+'</p></article>').join('')+'</div></details>').join('')+'</div>';
-          return '<main class="bt-about-page bt-legal-page '+(isPrivacy?'bt-legal-privacy':'bt-legal-terms')+'"><section class="bt-about-hero bt-legal-hero"><div class="bt-about-hero-shade"></div><div class="bt-about-wrap bt-about-hero-inner"><nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo(\'home\')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">'+title+'</span></nav><div class="bt-about-hero-copy"><p class="bt-about-kicker">INFORMASI BALI TRANS</p><h1>'+title+'</h1><p>'+intro+'</p></div></div></section><section class="bt-legal-content"><div class="bt-about-wrap"><div class="bt-legal-intro"><p>'+(isPrivacy?'Kami menghargai privasi pengunjung dan berupaya menggunakan informasi secara wajar sesuai kebutuhan komunikasi dan layanan.':'Ketentuan ini membantu menjelaskan proses komunikasi dan pengaturan layanan Bali Trans. Rincian khusus untuk setiap perjalanan akan dicantumkan dalam penawaran atau konfirmasi tertulis.')+'</p></div>'+content+(isPrivacy?'':'<p class="bt-legal-note">Setiap layanan dapat memiliki ketentuan tambahan sesuai jenis perjalanan dan penyedia yang terlibat. Pastikan Anda memahami rincian layanan, biaya, jadwal, dan ketentuan yang berlaku sebelum memberikan persetujuan.</p>')+'<button type="button" class="bt-legal-contact" onclick="navigateTo(\'contact\')">Hubungi Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></section></main>';
+          return '<main class="bt-about-page bt-legal-page '+(isPrivacy?'bt-legal-privacy':'bt-legal-terms')+'">'+renderCustomerServiceHero(title, intro, 'INFORMASI BALI TRANS', title, 'bt-legal-hero')+'<section class="bt-legal-content"><div class="bt-about-wrap"><div class="bt-legal-intro"><p>'+(isPrivacy?'Kami menghargai privasi pengunjung dan berupaya menggunakan informasi secara wajar sesuai kebutuhan komunikasi dan layanan.':'Ketentuan ini membantu menjelaskan proses komunikasi dan pengaturan layanan Bali Trans. Rincian khusus untuk setiap perjalanan akan dicantumkan dalam penawaran atau konfirmasi tertulis.')+'</p></div>'+content+(isPrivacy?'':'<p class="bt-legal-note">Setiap layanan dapat memiliki ketentuan tambahan sesuai jenis perjalanan dan penyedia yang terlibat. Pastikan Anda memahami rincian layanan, biaya, jadwal, dan ketentuan yang berlaku sebelum memberikan persetujuan.</p>')+'<button type="button" class="bt-legal-contact" onclick="navigateTo(\'contact\')">Hubungi Bali Trans <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></section></main>';
         }
 
         function renderPartnersView() {
@@ -326,17 +335,7 @@
           const minDate = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().split('T')[0]; })();
           return `
             <main class="bt-about-page bt-contact-redesign">
-              <section class="bt-about-hero bt-contact-hero">
-                <div class="bt-about-hero-shade"></div>
-                <div class="bt-about-wrap bt-about-hero-inner">
-                  <nav class="bt-about-breadcrumb" aria-label="Breadcrumb"><button type="button" onclick="navigateTo('home')">Beranda</button><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Kontak</span></nav>
-                  <div class="bt-about-hero-copy">
-                    <p class="bt-about-kicker">HUBUNGI BALI TRANS</p>
-                    <h1>Kami siap membantu rencana perjalanan Anda.</h1>
-                    <p>Butuh bantuan cepat atau ingin menanyakan layanan? Pilih jalur komunikasi yang paling sesuai dengan kebutuhan Anda.</p>
-                  </div>
-                </div>
-              </section>
+              ${renderCustomerServiceHero('Kami siap membantu rencana perjalanan Anda.', 'Butuh bantuan cepat atau ingin menanyakan layanan? Pilih jalur komunikasi yang paling sesuai dengan kebutuhan Anda.', 'HUBUNGI BALI TRANS', 'Kontak Kami', 'bt-contact-hero')}
               <section class="bt-about-section bt-contact-main">
                 <div class="bt-about-wrap">
                   <div class="bt-contact-intro-new"><p class="bt-about-kicker">PILIH JALUR KOMUNIKASI</p><h2>Ada yang bisa kami bantu?</h2><p>Untuk bantuan langsung, hubungi layanan pelanggan. Untuk pertanyaan layanan atau permintaan informasi, kirimkan detail melalui formulir.</p></div>
@@ -452,7 +451,7 @@ function submitAccountAccess(event, action) {
         }
         function renderOrderConfirmationView(){
           return '<main class="bt-support-page bt-support-confirmation">' +
-            renderSupportPageHero('Konfirmasi Pesanan', 'Kirim referensi pemesanan agar tim Bali Trans dapat membantu memeriksa status perjalanan Anda.', 'Konfirmasi pesanan') +
+            renderCustomerServiceHero('Konfirmasi Pesanan', 'Kirim referensi pemesanan agar tim Bali Trans dapat membantu memeriksa status perjalanan Anda.', 'BANTUAN PEMESANAN', 'Konfirmasi Pesanan', 'bt-confirmation-hero') +
             '<section class="bt-support-section"><div class="bt-support-container bt-confirmation-layout">' +
               '<div class="bt-confirmation-intro"><p class="bt-support-eyebrow">BOOKING ASSISTANCE</p><h2>Periksa informasi pesanan Anda.</h2><p>Siapkan detail yang digunakan saat melakukan pemesanan agar tim kami dapat menindaklanjuti permintaan dengan lebih mudah.</p>' +
                 '<div class="bt-confirmation-steps"><div><span><i class="fas fa-hashtag" aria-hidden="true"></i></span><p><strong>Nomor referensi</strong><small>Gunakan kode referensi pada pesan atau dokumen pemesanan.</small></p></div><div><span><i class="fas fa-address-card" aria-hidden="true"></i></span><p><strong>Kontak pemesan</strong><small>Masukkan email atau nomor WhatsApp yang digunakan saat memesan.</small></p></div><div><span><i class="fas fa-headset" aria-hidden="true"></i></span><p><strong>Tindak lanjut tim</strong><small>Tim Bali Trans akan membantu setelah permintaan diterima.</small></p></div></div>' +

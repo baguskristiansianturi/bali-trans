@@ -108,3 +108,11 @@ Treat these as high-risk shared files and regression-test more than the target p
 - Shared vehicle presentation assets: `armada/shared/private-transport.css` and `armada/shared/vehicle-detail.js`.
 - Static HTML entrypoints remain at repository root. `scripts/rental-layout-smoke.mjs` now resolves the grouped rental form script; validation workflow scans JavaScript and CSS under the new product/armada folders.
 - Full route and page ownership inventory: `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`.
+
+
+## Customer-service shell alignment — 1 January 2027
+
+- SPA customer-service routes: index.html?page=help, ?page=contact, ?page=order-confirmation, ?page=terms, and ?page=privacy; they render the same global navbar/footer and renderCustomerServiceHero().
+- Member portal: member/index.html on the Railway API host; it consumes the exact public global-shell.css and global-shell.js assets from GitHub Pages. bt-public-site-url points generated navigation links to the public site origin.
+- Shared hero modifier .bt-customer-hero is owned by assets/css/global-shell.css; content aligns with .bt-shell and .bt-footer-inner, with 70% desktop / 100% mobile content width and content-led height.
+- Regression: scripts/customer-service-shell-smoke.mjs tests all six routes at 360, 390, 768, and 1280px.

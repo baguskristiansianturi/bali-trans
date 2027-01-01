@@ -1,3 +1,15 @@
+## 1 Januari 2027 — penyatuan navbar dan hero enam halaman layanan pelanggan
+
+- [x] Bantuan, Kontak Kami, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi menggunakan helper hero bersama renderCustomerServiceHero().
+- [x] Member Area memakai navbar/footer global-shell.js yang sama; header dan footer lokal lama dihapus.
+- [x] Hero keenam halaman memakai .bt-hero + .bt-customer-hero, wrapper master 1180px, rata kiri dengan garis container navbar/footer.
+- [x] Tinggi hero mengikuti konten (tanpa min-height paksa pada kolom teks); bottom spacing 70px desktop / 52px mobile.
+- [x] Cache-buster aset global dan renderer diperbarui; meta base URL portal menjaga link navigasi tetap menuju situs Bali Trans publik.
+- [ ] Browser smoke keenam halaman pada 360, 390, 768, dan 1280px; tunggu hasil GitHub Actions sebelum menandai lulus.
+- [ ] Verifikasi deployment GitHub Pages dan Railway Member Area setelah workflow selesai.
+
+---
+
 
 ## Validasi sumber terbaru — 1 Januari 2027
 

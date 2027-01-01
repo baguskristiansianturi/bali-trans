@@ -4,13 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#102d4d">
+<meta name="bt-public-site-url" content="https://baguskristiansianturi.github.io/bali-trans/">
 <title>Member Area — Bali Trans</title>
-<link rel="stylesheet" href="./member.css">
+<link rel="stylesheet" href="./member.css?v=20270101-customer-shell-1">
+<link rel="stylesheet" href="https://baguskristiansianturi.github.io/bali-trans/assets/css/global-shell.css?v=20270101-customer-hero-1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<header class="member-header"><a href="../" class="brand">BALI TRANS</a><a href="../" class="back-link">Kembali ke website</a></header>
+<section class="bt-hero bt-customer-hero member-intro bt-member-hero">
+<img class="bt-hero-bg" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true">
+<div class="bt-wrap bt-hero-copy"><div class="bt-hero-content">
+<nav class="bt-customer-breadcrumb" aria-label="Breadcrumb"><a href="https://baguskristiansianturi.github.io/bali-trans/">Beranda</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Member Area</span></nav>
+<p class="bt-eyebrow">BALI TRANS ACCOUNT</p><h1>Satu akun untuk perjalanan Anda.</h1><p>Simpan profil perjalanan dan akses layanan Bali Trans dari satu tempat. Pendaftaran akun tidak otomatis membuat booking.</p>
+</div></div></section>
 <main class="member-shell">
-<section class="member-intro"><p class="eyebrow">BALI TRANS ACCOUNT</p><h1>Satu akun untuk perjalanan Anda.</h1><p>Simpan profil perjalanan dan akses layanan Bali Trans dari satu tempat. Pendaftaran akun tidak otomatis membuat booking.</p></section>
 <section id="authPanel" class="auth-card">
 <div class="tabs"><button type="button" class="tab active" data-tab="login">Masuk</button><button type="button" class="tab" data-tab="register">Daftar akun</button></div>
 <form id="loginForm" class="member-form"><label>Email atau nomor WhatsApp<input type="text" name="identifier" autocomplete="username" placeholder="email@contoh.com / +62812…" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><p class="form-message" id="loginMessage"></p><button class="primary" type="submit">Masuk ke Member Area</button></form>
@@ -46,7 +54,8 @@
 <form id="itineraryForm" class="planner-form"><label>Nama rencana<input name="name" required maxlength="160" placeholder="Liburan keluarga di Bali"></label><div class="two"><label>Tanggal & waktu tiba<input type="datetime-local" name="arrival_at"></label><label>Tanggal & waktu pulang<input type="datetime-local" name="departure_at"></label></div><div class="two"><label>Lokasi kedatangan<input name="arrival_place" placeholder="Bandara Ngurah Rai"></label><label>Lokasi kepulangan<input name="departure_place" placeholder="Bandara Ngurah Rai"></label></div><div class="two"><label>Jumlah orang<input name="party_size" type="number" min="1" max="100" value="2"></label><label>Anggaran (IDR)<input name="budget_amount" type="number" min="0" step="10000" value="0"></label></div><label>Catatan perjalanan<textarea name="notes" rows="2" placeholder="Preferensi dan waktu santai…"></textarea></label><button class="primary" type="submit">Buat rencana perjalanan</button><p class="form-message" id="plannerMessage"></p></form><form id="agendaForm" class="planner-form"><label>Tambahkan agenda ke rencana<select name="itinerary_id" id="agendaPlan" required><option value="">Pilih rencana perjalanan</option></select></label><div class="two"><label>Tanggal agenda<input type="date" name="day_date"></label><label>Jam mulai<input type="time" name="starts_at"></label><label>Jam selesai<input type="time" name="ends_at"></label></div><div class="two"><label>Nama aktivitas / waktu bebas<input name="title" required maxlength="240" placeholder="Contoh: Belajar surfing atau waktu santai"></label><label>Lokasi<input name="location" maxlength="240" placeholder="Kuta"></label></div><div class="two"><label>Estimasi biaya (IDR)<input type="number" name="estimated_cost" min="0" value="0"></label><label>Durasi (menit)<input type="number" name="duration_minutes" min="0" max="1440" placeholder="120"></label><label>Urutan agenda<input type="number" name="sort_order" min="0" value="0"></label></div><label>Catatan agenda<textarea name="notes" rows="2" maxlength="2000"></textarea></label><button class="primary" type="submit">Tambahkan ke itinerary</button><p class="form-message" id="agendaMessage"></p></form><div id="itineraryItems" class="saved-list"></div></section>
 <section class="member-section tab-panel hidden" id="profile"><h3>Profil</h3><p class="muted">Perbarui nama, nomor telepon, negara, dan bahasa. Email login tidak dapat diganti tanpa proses verifikasi.</p><form id="profileForm" class="planner-form"><label>Nama lengkap<input name="full_name" maxlength="200" required></label><label>Email login<input id="profileEmail" type="email" disabled></label><label>Nomor telepon / WhatsApp<input name="phone" maxlength="40"></label><div class="two"><label>Kode negara<input name="country_code" maxlength="2" placeholder="ID"></label><label>Bahasa<select name="preferred_language"><option value="id">Indonesia</option><option value="en">English</option></select></label></div><button class="primary" type="submit">Simpan profil</button><p class="form-message" id="profileMessage"></p></form></section></div></section>
 </main>
-<footer>© Bali Trans · Member Area</footer>
+
 <script>if(location.hostname==="baguskristiansianturi.github.io"){location.replace("https://bali-trans-api-production.up.railway.app/member/"+location.search+location.hash)}</script><script src="./qrcode.min.js?v=20261231-1" defer></script>
 <script src="./member.js?v=member-order-documents-20261231-4" defer></script>
+<script src="https://baguskristiansianturi.github.io/bali-trans/assets/js/global-shell.js?v=20270101-customer-shell-1" defer></script>
 </body></html>

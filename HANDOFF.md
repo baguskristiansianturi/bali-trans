@@ -1,3 +1,14 @@
+## Perbaikan enam halaman layanan pelanggan — 1 Januari 2027
+
+- Semua enam halaman (Bantuan, Kontak Kami, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, Kebijakan Privasi) memakai pola hero ringkas bersama yang menggunakan .bt-hero dan container .bt-wrap master.
+- Navbar/footer SPA tetap berasal dari global-shell.js; Member Area memuat stylesheet dan script global shell yang sama dari GitHub Pages CDN. Header/footer lokal Member Area dihapus.
+- global-shell.js mendukung meta bt-public-site-url agar tautan shell pada portal Railway menuju domain publik GitHub Pages.
+- Hero text aligned left pada container yang sama dengan navbar/footer, 70% lebar desktop dan 100% mobile; tinggi mengikuti konten, bottom spacing 70px desktop / 52px mobile.
+- Cache-buster untuk global shell dan static page renderer diperbarui.
+- Browser regression scripts/customer-service-shell-smoke.mjs ditambahkan untuk keenam route pada 360/390/768/1280px; hasil CI dan deployment masih menunggu.
+
+---
+
 
 ## Validasi sumber terbaru — 1 Januari 2027
 

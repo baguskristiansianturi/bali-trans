@@ -16,8 +16,9 @@
     currencyScript.defer = true;
     document.head.appendChild(currencyScript);
   }
-  const siteBase = new URL('../../', shellScriptUrl).pathname;
-  const page = function (path) { return siteBase + path; };
+  const publicSiteMeta = document.querySelector('meta[name="bt-public-site-url"]');
+  const siteBaseUrl = publicSiteMeta ? new URL(publicSiteMeta.content, document.baseURI) : new URL('../../', shellScriptUrl);
+  const page = function (path) { return new URL(path, siteBaseUrl).href; };
   const home = page('index.html');
   const routes = {
     home,

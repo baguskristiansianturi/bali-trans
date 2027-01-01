@@ -139,3 +139,10 @@ Jangan mengarahkan Paket Tour ke SPA generik ?page=packages. Route lama tersebut
 - `sewa-mobil-bali.html` tidak lagi menyimpan markup navbar lama di HTML. Karena tidak ada `.bt-site-header` lokal, `global-shell.js` memasang header master lengkap termasuk utilitas desktop, secondary navigation, mega menu, dan panel mobile.
 - Footer juga tetap disisipkan oleh shared shell; halaman rental tidak membuat header/footer sendiri.
 - Regresi shared shell mencakup halaman rental untuk memastikan tepat satu header/footer, alignment container, dan perilaku desktop/mobile.
+
+
+## Enam halaman layanan pelanggan — 1 Januari 2027
+
+- Rute ?page=help, ?page=contact, ?page=order-confirmation, ?page=terms, ?page=privacy, dan portal /member/ memakai satu implementasi navbar/footer dari assets/js/global-shell.js.
+- Member Area memuat file global shell yang sama dari aset publik GitHub Pages, bukan markup navbar lokal; bt-public-site-url memastikan link Beranda, Bantuan, Blog, dan footer mengarah ke domain situs publik.
+- Jangan mengembalikan header/footer lokal pada member/index.html atau menambah varian navbar pada renderer SPA.

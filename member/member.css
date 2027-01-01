@@ -48,3 +48,9 @@
 @media(max-width:420px){.row-actions{display:grid;grid-template-columns:1fr 1fr}.row-actions button{width:100%;font-size:11px}}
 
 .voucher-qr{display:inline-flex;align-items:center;justify-content:center;width:164px;min-height:164px;padding:7px;margin:8px 0;background:#fff;border:1px solid #e5eaf0;border-radius:10px}.voucher-qr img,.voucher-qr canvas{display:block;max-width:150px;height:auto}
+
+/* Member Area uses the same global navigation and compact customer-service hero as the public support pages. */
+.bt-hero.member-intro{display:flex;max-width:none;width:100%;margin:0;box-sizing:border-box}
+.bt-member-hero .bt-hero-copy{width:min(var(--bt-shell-max-width),calc(100% - 2 * var(--bt-shell-gutter)))}
+.bt-member-hero .bt-hero-content{width:70%;max-width:760px}
+@media(max-width:760px){.bt-member-hero .bt-hero-content{width:100%}}

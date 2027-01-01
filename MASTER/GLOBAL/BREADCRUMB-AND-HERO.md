@@ -50,3 +50,12 @@ Selain aturan lebar `.bt-hero-copy` yang pernah membatalkan container master, di
 - `sewa-mobil-bali.html` sekarang menggunakan hero master homepage dengan struktur `.bt-hero > img.bt-hero-bg + .bt-wrap.bt-hero-copy > .bt-hero-content`.
 - Form pencarian tanggal dan jumlah penumpang tetap berada di dalam `.bt-hero-content`; stylesheet halaman hanya mengatur tampilan form tersebut, tidak mengatur geometri hero master.
 - Tidak ada overlay foto keluarga atau selector `.bt-home-hero` legacy pada halaman rental.
+
+
+## Implementasi enam halaman layanan pelanggan — 1 Januari 2027
+
+- Bantuan, Kontak Kami, Member Area, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi memakai struktur hero master .bt-hero dengan wrapper .bt-wrap.bt-hero-copy dan .bt-hero-content.
+- Variasi .bt-customer-hero didefinisikan hanya di assets/css/global-shell.css: tinggi mengikuti isi, lebar isi 70% desktop/100% mobile, selalu rata kiri pada container navbar/footer 1180px.
+- Ruang bawah hero 70px desktop dan 52px mobile untuk menjaga ritme dari deskripsi singkat ke konten halaman.
+- Breadcrumb, label, judul, dan deskripsi berada dalam .bt-hero-content; tidak ada offset lokal per halaman.
+- Member Area menggunakan navbar/footer global-shell.js dan stylesheet global yang sama; meta bt-public-site-url menjaga seluruh tautan navigasi menuju situs publik GitHub Pages.
