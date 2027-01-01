@@ -30,14 +30,14 @@ function renderHomeView(){
  ];
  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const destinationCards=destinations.map(d=>'<a class="bt-image-card" href="./index.html?page=discovery&amp;item='+encodeURIComponent(d[3])+'" onclick="event.preventDefault();navigateTo(\'discovery\',\''+d[3]+'\')"><img src="'+d[2]+'" alt="'+esc(d[0])+'" loading="lazy"><span class="bt-image-card-copy"><strong><i class="fas fa-map-marker-alt"></i> '+esc(d[0])+'</strong><small>'+esc(d[1])+'</small></span></a>').join('');
- const activityCards=activities.map(a=>'<article class="bt-activity-card"><a class="bt-activity-link" href="./index.html?page=discovery&amp;item='+encodeURIComponent(a[3])+'" onclick="event.preventDefault();navigateTo(\'discovery\',\''+a[3]+'\')"><span class="bt-activity-photo"><img src="'+a[2]+'" alt="'+esc(a[0])+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(a[0])+'</strong><small>'+esc(a[1])+'</small></span></span></a><button class="bt-activity-love" type="button" aria-label="Tambahkan '+esc(a[0])+' ke wishlist" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i></button></article>').join('');
+ const activityCards=activities.map(a=>'<article class="bt-activity-card"><a class="bt-activity-link" href="./index.html?page=discovery&amp;item='+encodeURIComponent(a[3])+'" onclick="event.preventDefault();navigateTo(\'discovery\',\''+a[3]+'\')"><span class="bt-activity-photo"><img src="'+a[2]+'" alt="'+esc(a[0])+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(a[0])+'</strong><small>'+esc(a[1])+'</small></span></span></a></article>').join('');
  const promos=[
  ['Transport','Sewa Toyota Hiace Commuter','Harga promo sewa mobil','https://www.balinitours.com/wp-content/uploads/2025/03/Hiace-Comuter-white-1000x1000-1.jpg','transport',1100000,900000],
  ['Paket Tour','Paket Tour Bali 4 Hari 3 Malam','Harga khusus paket pilihan','https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85','packages'],
  ['Watersport','Watersport Tanjung Benoa','Cek harga promo aktivitas','https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1000&q=85','discovery'],
  ['Aktivitas','Sunrise Jeep Tour','Penawaran spesial sunrise','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85','discovery']
  ];
- const promoCards=promos.map(p=>'<article class="bt-promo-card"><a class="bt-promo-link" data-promo-route="'+p[4]+'" href="'+(p[4]==='transport'?'./sewa-mobil-bali.html':'./index.html?page='+p[4])+'"><img src="'+p[3]+'" alt="'+esc(p[1])+'" loading="lazy"><span class="bt-promo-tag">'+esc(p[0])+'</span><span class="bt-promo-copy"><strong>'+esc(p[1])+'</strong>'+(p[5]&&p[6]&&p[5]>p[6]?'<small class="bt-promo-price"><del>Rp'+new Intl.NumberFormat('id-ID').format(p[5])+'</del><strong>Rp'+new Intl.NumberFormat('id-ID').format(p[6])+'</strong><em>/ hari</em></small>':'<small>'+esc(p[2])+'</small>')+'</span></a><button class="bt-promo-love" type="button" aria-label="Tambahkan '+esc(p[1])+' ke wishlist" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i></button></article>').join('');
+ const promoCards=promos.map(p=>'<article class="bt-promo-card"><a class="bt-promo-link" data-promo-route="'+p[4]+'" href="'+(p[4]==='transport'?'./sewa-mobil-bali.html':'./index.html?page='+p[4])+'"><img src="'+p[3]+'" alt="'+esc(p[1])+'" loading="lazy"><span class="bt-promo-tag">'+esc(p[0])+'</span><span class="bt-promo-copy"><strong>'+esc(p[1])+'</strong>'+(p[5]&&p[6]&&p[5]>p[6]?'<small class="bt-promo-price"><del>Rp'+new Intl.NumberFormat('id-ID').format(p[5])+'</del><strong>Rp'+new Intl.NumberFormat('id-ID').format(p[6])+'</strong><em>/ hari</em></small>':'<small>'+esc(p[2])+'</small>')+'</span></a></article>').join('');
  const popularTourCards='';
  const featuredBlog=blogs[0]||null;
  queueMicrotask(()=>loadPublishedOneDayTourCards());
@@ -126,7 +126,7 @@ function loadPublishedOneDayTourCards(){
    const price=regular?money(regular.amount):'Harga segera tersedia';
    const name=String(product.name||'Paket One Day Tour');
    const slug=String(product.slug||'');
-   return '<article class="bt-activity-card" data-tour-id="'+esc(slug)+'"><a class="bt-activity-link" href="'+esc(safeTourURL(product))+'"><span class="bt-activity-photo"><img src="'+esc(image)+'" alt="'+esc(content.image_alt||name)+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(name)+'</strong><small>'+esc(price)+'</small></span></span></a><button class="bt-activity-love" type="button" aria-label="Tambahkan '+esc(name)+' ke wishlist" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i></button></article>';
+   return '<article class="bt-activity-card" data-tour-id="'+esc(slug)+'"><a class="bt-activity-link" href="'+esc(safeTourURL(product))+'"><span class="bt-activity-photo"><img src="'+esc(image)+'" alt="'+esc(content.image_alt||name)+'" loading="lazy"><span class="bt-activity-info"><strong>'+esc(name)+'</strong><small>'+esc(price)+'</small></span></span></a><button class="bt-activity-love" type="button" data-wishlist-ref="'+esc(slug)+'" data-wishlist-title="'+esc(name)+'" aria-label="Simpan '+esc(name)+' ke Wishlist"><i class="far fa-heart" aria-hidden="true"></i></button></article>';
   }).filter(Boolean);
   grid.innerHTML=cards.join('');
   if(section)section.hidden=cards.length===0;
@@ -152,26 +152,17 @@ function initHomeInteractivity(){
    navigateTo("destinations");
   });
  }
- const activityGrid=document.querySelector('.bt-activity-grid');
- if(activityGrid&&activityGrid.dataset.loveReady!=="1"){
-  activityGrid.dataset.loveReady="1";
-  activityGrid.addEventListener("click",event=>{
-   const button=event.target.closest(".bt-activity-love");
-   if(!button)return;
-   const active=button.getAttribute("aria-pressed")==="true";
-   button.setAttribute("aria-pressed",String(!active));
-   const icon=button.querySelector("i");
-   if(icon){icon.classList.toggle("far",active);icon.classList.toggle("fas",!active);}
-  });
- }
  const tourGrid=document.querySelector('.bt-tour-grid');
- if(tourGrid&&tourGrid.dataset.loveReady!=="1"){
-  tourGrid.dataset.loveReady="1";
+ if(tourGrid&&tourGrid.dataset.wishlistReady!=="1"){
+  tourGrid.dataset.wishlistReady="1";
   tourGrid.addEventListener("click",event=>{
-   const button=event.target.closest(".bt-activity-love");if(!button)return;
-   const active=button.getAttribute("aria-pressed")==="true";
-   button.setAttribute("aria-pressed",String(!active));
-   const icon=button.querySelector("i");if(icon){icon.classList.toggle("far",active);icon.classList.toggle("fas",!active);}
+   const button=event.target.closest("[data-wishlist-ref]");
+   if(!button)return;
+   event.preventDefault();event.stopPropagation();
+   const target=new URL("https://bali-trans-api-production.up.railway.app/member/");
+   target.searchParams.set("wishlist",button.dataset.wishlistRef);
+   target.searchParams.set("wishlist_title",button.dataset.wishlistTitle||button.dataset.wishlistRef);
+   window.location.href=target.toString();
   });
  }
  const setupHomeCarousel=(rail,cardSelector,interval=3000)=>{
@@ -214,11 +205,6 @@ function initHomeInteractivity(){
   promoRail.addEventListener("click",event=>{
    const link=event.target.closest(".bt-promo-link");
    if(link&&link.dataset.promoRoute&&link.dataset.promoRoute!=="transport"){event.preventDefault();navigateTo(link.dataset.promoRoute);return;}
-   const button=event.target.closest(".bt-promo-love");if(!button)return;
-   const active=button.getAttribute("aria-pressed")==="true";
-   button.setAttribute("aria-pressed",String(!active));
-   const icon=button.querySelector("i");
-   if(icon){icon.classList.toggle("far",active);icon.classList.toggle("fas",!active);}
   });
  }
 }
