@@ -1858,3 +1858,15 @@ Catatan CI tambahan
 - Uji homepage diperbarui di `scripts/homepage-layout-smoke.mjs`: mock API menerbitkan 13 One Day Tour dan satu produk aktivitas; browser memverifikasi batas 12 kartu, urutan katalog, foto CMS, harga Reguler berformat `Mulai dari`, tidak menampilkan satuan per orang/per mobil, URL detail produk, dan layout pada 320/390/768/1280px. Homepage browser smoke PASS pada commit `0e80489be02eb212e57fa64c0e1d3fdfc5277933`.
 
 - Hasil akhir validasi repository untuk commit `0e80489be02eb212e57fa64c0e1d3fdfc5277933`: homepage smoke test sudah PASS sebelum job berhenti. Job keseluruhan FAILED hanya pada pemeriksaan terpisah `scripts/rental-layout-smoke.mjs:75` (`desktop: live date strip remains visible on desktop only`; hasil aktual `display:none`). Kegagalan rental ini tidak berasal dari homepage One Day Tour; dicatat sebagai pekerjaan terpisah dan tidak diubah dalam lingkup ini.
+
+
+## 2 Januari 2027 — integrasi kartu One Day Tour homepage dengan halaman publik
+
+- [x] Mempertahankan desain, markup kartu, class CSS, urutan section, dan seluruh layout homepage yang sudah disetujui; perubahan hanya pada sumber data dan fallback renderer kartu.
+- [x] Menyatukan tiga halaman One Day Tour yang sudah dibuat (Bedugul, Lovina, Ubud & Bedugul) ke daftar homepage melalui manifest halaman publik, sehingga tidak bergantung pada keberadaan row katalog CMS.
+- [x] Data katalog CMS tetap dipadankan berdasarkan slug; harga hanya dibaca dari rate Reguler/Regular CMS dan tetap ditampilkan sebagai `Mulai dari Rp...`. Jika rate CMS belum tersedia atau API gagal, harga tidak direkayasa dan label menjadi `Harga segera tersedia`.
+- [x] Produk One Day Tour CMS lain tetap dapat ditambahkan setelah tiga halaman yang sudah ada, maksimum 12 kartu; produk non-One-Day Tour tetap difilter.
+- [x] URL setiap kartu mengarah ke halaman publik yang sesuai; tidak mengubah backend, database, harga, atau alur audit admin.
+- [x] Regression test ditambah untuk kondisi API CMS 503: ketiga halaman publik tetap tampil, tautannya benar, dan harga tidak dibuat-buat.
+- [ ] Menunggu hasil homepage browser smoke, validasi repository, dan deployment GitHub Pages untuk commit perbaikan ini.
+- [ ] Pemeriksaan langsung API produksi masih belum dapat dilakukan dari lingkungan pemeriksaan ini; daftar halaman publik tetap dipastikan tampil tanpa bergantung pada API.
