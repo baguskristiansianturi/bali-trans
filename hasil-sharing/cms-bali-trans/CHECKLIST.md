@@ -1767,3 +1767,16 @@ Catatan CI tambahan
 - [x] Memperbarui dokumentasi master dan design-system agar kepemilikan template tidak lagi tertukar.
 - [ ] Jalankan regression khusus Bedugul dan cek hasil deploy Pages sebelum menyatakan perubahan terverifikasi.
 - [ ] Catatan batas teknis: CSS/visual master kini shared dan langsung berlaku ke halaman yang memuat file tersebut. HTML masih statis per halaman; propagasi otomatis perubahan markup/struktur memerlukan refactor shared partial/build renderer dan belum diklaim selesai.
+
+
+## 1 Januari 2027 — halaman Lovina Tour
+- [x] Membuat `bali-lovina-tour.html` dengan kerangka dan 12 section dari `one-day-tour-template.html`.
+- [x] Mengisi lima destinasi: Pantai Lovina, Air Terjun Banyumala, Wanagiri Hidden Hills, Handara Gate, dan Ulun Danu Beratan Temple.
+- [x] Mengisi copy overview, itinerary estimasi, FAQ, editorial summary, dan dua harga ilustrasi yang secara eksplisit belum menjadi penawaran final.
+- [x] Tidak membuat testimoni palsu; area ulasan menyatakan ulasan terverifikasi belum tersedia.
+- [x] CTA diarahkan ke section paket/itinerary dan tidak mengklaim booking aktif.
+- [x] Menghubungkan kartu Lovina di katalog `full-day-tour-bali.html` ke halaman detail baru.
+- [x] Menambahkan URL halaman ke `sitemap.xml`.
+- [ ] Jalankan validasi HTML/asset dan browser smoke test untuk halaman baru.
+- [ ] Pastikan workflow validation dan deploy Pages berhasil, lalu verifikasi URL publik.
+- [ ] Konfirmasi harga, fasilitas, tiket, foto final, dan durasi/rute operasional sebelum publikasi komersial final.
