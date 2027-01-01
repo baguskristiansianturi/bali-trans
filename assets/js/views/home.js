@@ -159,6 +159,51 @@ function initHomeInteractivity(){
    navigateTo("destinations");
   });
  }
+ const setupPromoCarousel=(rail,cardSelector,interval=3000)=>{
+  if(!rail||rail.dataset.promoAutoplayReady==="1")return;
+  rail.dataset.promoAutoplayReady="1";
+  let timer=null,resumeTimer=null;
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  const clearResume=()=>{if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}};
+  const pause=()=>{stop();clearResume();};
+  const start=()=>{
+   if(document.hidden||timer||rail.matches(":hover")||rail.contains(document.activeElement))return;
+   timer=setInterval(()=>{
+    if(!rail.isConnected){stop();return;}
+    const card=rail.querySelector(cardSelector);if(!card)return;
+    const gap=parseFloat(getComputedStyle(rail).gap)||0;
+    const step=card.getBoundingClientRect().width+gap;
+    const max=rail.scrollWidth-rail.clientWidth;
+    if(max<=4)return;
+    if(rail.scrollLeft>=max-8)rail.scrollTo({left:0,behavior:"smooth"});
+    else rail.scrollBy({left:step,behavior:"smooth"});
+   },interval);
+  };
+  const resumeGently=()=>{
+   stop();clearResume();
+   if(document.hidden)return;
+   resumeTimer=setTimeout(()=>{resumeTimer=null;start();},2200);
+  };
+  rail.addEventListener("pointerenter",pause);
+  rail.addEventListener("pointerleave",resumeGently);
+  rail.addEventListener("pointerdown",pause,{passive:true});
+  rail.addEventListener("pointerup",resumeGently,{passive:true});
+  rail.addEventListener("pointercancel",resumeGently,{passive:true});
+  rail.addEventListener("touchstart",pause,{passive:true});
+  rail.addEventListener("touchend",resumeGently,{passive:true});
+  rail.addEventListener("touchcancel",resumeGently,{passive:true});
+  rail.addEventListener("wheel",()=>{pause();resumeGently();},{passive:true});
+  rail.addEventListener("keydown",()=>{pause();resumeGently();});
+  rail.addEventListener("focusin",pause);
+  rail.addEventListener("focusout",event=>{
+   if(!rail.contains(event.relatedTarget))resumeGently();
+  });
+  document.addEventListener("visibilitychange",()=>{
+   if(document.hidden)pause();
+   else resumeGently();
+  });
+  start();
+ };
  const setupHomeCarousel=(rail,cardSelector,interval=3000)=>{
   if(!rail||rail.dataset.autoplayReady==="1")return;
   rail.dataset.autoplayReady="1";
@@ -191,7 +236,7 @@ function initHomeInteractivity(){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();clearResume();}else start();});
   start();
  };
- setupHomeCarousel(document.querySelector('[data-promo-carousel="1"]'),".bt-promo-card");
+ setupPromoCarousel(document.querySelector('[data-promo-carousel="1"]'),".bt-promo-card");
  setupHomeCarousel(document.querySelector('[data-destination-carousel="1"]'),".bt-image-card",2500);
  const promoRail=document.querySelector('[data-promo-carousel="1"]');
  if(promoRail&&promoRail.dataset.clickReady!=="1"){
