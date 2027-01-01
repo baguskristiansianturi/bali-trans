@@ -526,3 +526,15 @@ Catatan suite source validation
 - [x] Menambahkan batas panjang kata per komponen pada dokumen master: hero, highlights, overview, destinasi, itinerary, paket, why/FAQ, review, CTA, related tours, dan editorial summary.
 - [x] Pengantar Perjalanan dibatasi maksimal 65 kata isi; 2 paragraf dianjurkan dan paragraf ketiga opsional.
 - [x] Pedoman ini menjadi acuan saat membuat/mengisi copy berikutnya, tanpa mengubah layout atau konten halaman saat ini.
+
+
+## 1 Januari 2027 — koreksi master One Day Tour dan propagasi ke Bedugul
+
+- [x] Menegaskan `one-day-tour-template.html` sebagai sumber master; `bedugul-tour.html` adalah halaman turunan, bukan master.
+- [x] Memusatkan palet editorial master ke `assets/css/pages/one-day-tour-master.css` tanpa selector yang hanya menargetkan halaman preview.
+- [x] Memuat stylesheet master bersama pada `one-day-tour-template.html` dan `bedugul-tour.html`, sehingga judul section konten menjadi hitam 100% dan deskripsi menjadi hitam 80%; hero dan closing CTA tetap dikecualikan.
+- [x] Menghapus stylesheet palet lama yang hanya berlaku untuk preview agar tidak ada sumber aturan ganda.
+- [x] Mempertahankan konten, metadata SEO, harga, itinerary, foto, review, dan tautan booking Bedugul; tidak menyalin konten demo Ubud ke halaman produk.
+- [x] Memperbarui dokumentasi master dan design-system agar kepemilikan template tidak lagi tertukar.
+- [ ] Jalankan regression khusus Bedugul dan cek hasil deploy Pages sebelum menyatakan perubahan terverifikasi.
+- [ ] Catatan batas teknis: CSS/visual master kini shared dan langsung berlaku ke halaman yang memuat file tersebut. HTML masih statis per halaman; propagasi otomatis perubahan markup/struktur memerlukan refactor shared partial/build renderer dan belum diklaim selesai.
