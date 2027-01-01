@@ -1,3 +1,10 @@
+## 1 Januari 2027 — perbaikan fixture browser detail booking Admin
+
+- Commit `b1d30db8037192024dc32f9f24df678ec6aaea8e`: memperbaiki fixture `scripts/admin-api-workspace-smoke.mjs` agar detail booking menyediakan endpoint follow-up dan dokumen yang memang diminta oleh workspace.
+- Browser test kini menunggu `#bookingFollowupForm` dan `#bookingNextStatus` tampil sebelum menguji transisi status, alokasi, dan pelepasan unit.
+- Ini memperbaiki kelengkapan pengujian, bukan mengklaim perubahan fitur produksi. Hasil GitHub Actions masih harus diperiksa sebelum status dinyatakan PASS.
+- Fokus tindak lanjut Admin: verifikasi kalender blokir unit/model sebagai sumber data tunggal availability website dan dashboard; tidak ada perubahan frontend publik.
+
 ## 1 Januari 2027 — perapian kartu armada desktop (validasi/deploy menunggu)
 - Halaman: `sewa-mobil-bali.html`; asset CSS page-scoped `assets/css/pages/private-transport.css`.
 - Blok aturan desktop tiga kolom dirapikan langsung (bukan menambah override baru): row grid dibuat eksplisit untuk nama/tahun, spesifikasi/harga, serta availability/tombol. Padding vertikal kolom tengah mengikuti brief 20px atas dan 20px bawah.
