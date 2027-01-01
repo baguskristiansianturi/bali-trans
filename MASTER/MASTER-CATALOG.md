@@ -45,6 +45,12 @@
 | [Mulai dari Sini](./START-HERE.md) | SUDAH ADA | Prosedur memulai sesi proyek |
 | [Dokumen cetak biru teknis](./README.md) | SUDAH ADA — inventaris awal | Struktur website dan komponen yang telah ada |
 
+## Dokumen Master Website yang Ditambahkan — 1 Januari 2027
+
+| Dokumen | Status | Kegunaan |
+|---|---|---|
+| [One Day Tour Template](./05-WEBSITE/ONE-DAY-TOUR-TEMPLATE.md) | STRUKTUR MASTER DIBENTUK — hero menunggu perancangan ulang | Acuan struktur halaman One Day Tour dari navbar global, bagian konten, hingga footer global; sumber desain awal `bedugul-tour.html` |
+
 ## Prinsip Sumber Kebenaran
 
 1. Gunakan Data Master untuk fakta bisnis dan data acuan yang telah disetujui.
