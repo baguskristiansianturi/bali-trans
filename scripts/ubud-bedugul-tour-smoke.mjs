@@ -52,7 +52,7 @@ try {
     });
     assert.equal(result.sections, 12, 'All 12 One Day Tour master sections must be present');
     assert.equal(result.destinationCards, 4, 'Exactly four main destinations must be rendered');
-    assert.equal(result.relatedCards, 7, 'All seven related tours must be rendered');
+    assert.equal(result.relatedCards, 5, 'Exactly five Bedugul-related tours must be rendered');
     assert.equal(result.itineraryStops, 6, 'Itinerary must include pickup, four destinations, and return');
     assert.equal(result.faqItems, 6, 'Six FAQs must be rendered');
     assert.equal(result.packageCards, 2, 'Both package cards must be rendered');
