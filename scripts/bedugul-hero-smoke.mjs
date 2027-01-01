@@ -219,9 +219,10 @@ try {
     assert.equal(cardAudit.destinationCount, 3, 'Bedugul must retain exactly three destination cards');
     assert.equal(cardAudit.relatedCount, 5, 'Bedugul must retain exactly five related tour cards');
     assert.deepEqual(cardAudit.related.map(card => card.title), ['Bali Lovina Tour', 'Bedugul & Tanah Lot Tour', 'Ubud & Bedugul Tour', 'Bedugul & Jatiluwih Tour', 'North Waterfall & Bedugul Tour'], 'Bedugul related-tour cards must keep the approved five-item order');
-    assert.deepEqual(cardAudit.related.map(card => card.tag), ['A', 'DIV', 'A', 'DIV', 'A'], 'Only related tours with existing landing pages may be interactive links');
+    assert.deepEqual(cardAudit.related.map(card => card.tag), ['A', 'DIV', 'A', 'A', 'A'], 'Only related tours with existing landing pages may be interactive links');
     assert.equal(cardAudit.related[0].href, './bali-lovina-tour.html', 'Lovina card must open its own landing page');
     assert.equal(cardAudit.related[2].href, './ubud-and-bedugul-tour.html', 'Ubud & Bedugul card must open its own landing page');
+    assert.equal(cardAudit.related[3].href, './bedugul-and-jatiluwih-tour.html', 'Bedugul & Jatiluwih card must open its own landing page');
     assert.equal(cardAudit.related[4].href, './nort-waterfall-and-bedugul-tour.html', 'North Waterfall & Bedugul card must open its own landing page');
     assert.ok(cardAudit.related.filter(card => card.tag === 'DIV').every(card => card.status === 'planned' && !card.href), 'Planned tour cards must not expose a clickable destination');
     assert.equal(cardAudit.relatedDisplay, 'grid', 'Related tour cards must render in a grid at ' + width + 'px');
