@@ -1337,3 +1337,12 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Koreksi lanjutan: blok nama dan tahun kendaraan diturunkan lagi 5px pada desktop dan tablet agar mengikuti penurunan baris Seat/Luggage; desktop padding atas judul 26px menjadi 31px, tablet offset blok judul 5px menjadi 10px.
 - [x] Posisi harga tidak digeser. Baris Seat/Luggage tetap pada alignment bawah yang sama dengan nominal harga di desktop; aturan mobile ≤760px tidak disentuh.
 - [ ] Regression browser dan deployment GitHub Pages untuk commit `c678a671a08df32c4323d083e6c8c39b7a944dec` masih menunggu.
+
+
+## 1 Januari 2027 — input unit awal armada dan sinkronisasi lead time
+
+- [x] Migrasi 034 mendaftarkan satu unit aktif untuk setiap model sewa mobil dengan sopir pada katalog (18 model), tanpa membuat duplikat jika unit non-pensiun sudah ada.
+- [x] Unit awal berstatus aktif dan kalendernya kosong; backend tetap menjadi sumber status tanggal, booking, serta blokir yang dibaca Dashboard dan website.
+- [x] Lead time terbaru diterapkan: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
+- [x] Daftar model di Dashboard kini menampilkan jumlah unit aktif dan lead time tiap kategori.
+- [ ] Jalankan CI dan deploy backend; verifikasi migrasi, jumlah 18 unit, endpoint availability, tampilan Dashboard, serta halaman `sewa-mobil-bali.html`.
