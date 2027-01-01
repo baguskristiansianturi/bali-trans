@@ -829,3 +829,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Regression test ditambah untuk kondisi API CMS 503: ketiga halaman publik tetap tampil, tautannya benar, dan harga tidak dibuat-buat.
 - [ ] Menunggu hasil homepage browser smoke, validasi repository, dan deployment GitHub Pages untuk commit perbaikan ini.
 - [ ] Pemeriksaan langsung API produksi masih belum dapat dilakukan dari lingkungan pemeriksaan ini; daftar halaman publik tetap dipastikan tampil tanpa bergantung pada API.
+
+
+## 2 Januari 2027 — Admin Dashboard sederhana dan Wishlist aktif
+
+- Arah Admin Dashboard dikunci menjadi enam kelompok: Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, Pengaturan.
+- CMS hanya untuk tindakan operasional admin: Terbitkan/Live, Tahan, Ubah Harga, Unggulkan untuk promosi homepage “Spesial Untuk Anda — Promo & Penawaran”. Audit konten adalah proses developer di luar CMS.
+- Wishlist harus terhubung ke backend PostgreSQL, mendukung tambah/daftar/hapus, ownership member, guest-to-member merge, sinkronisasi lintas perangkat, dan integrasi ke keranjang/booking/itinerary.
+- Langkah implementasi berikutnya dimulai dengan audit aktual route/handler/service/migration agar API dan schema tidak dibuat ganda; lanjut integration tests, browser tests, deploy dan verifikasi.
+- Status: keputusan/kontrak sudah didokumentasikan pada MASTER-BACKEND-FOUNDATION, CHECKLIST, HANDOFF, dan README. Implementasi Wishlist belum diverifikasi aktif dan tidak diklaim selesai.
