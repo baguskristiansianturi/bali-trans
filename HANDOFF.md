@@ -644,3 +644,12 @@ CMS berada di dalam satu Admin Dashboard yang sederhana. Kelompok navigasi: Ring
 Wishlist Member Area wajib benar-benar terhubung ke backend PostgreSQL: tambah/daftar/hapus, ownership per member, guest-to-member merge, sinkronisasi lintas perangkat, dan jalur lanjut ke keranjang/booking/itinerary. Jangan menganggap ikon hati atau penyimpanan localStorage sebagai implementasi.
 
 Langkah berikutnya: audit aktual route/handler/service/migration dan Member Area; implementasikan kontrak/migration/API Wishlist; hubungkan UI; sederhanakan navigasi admin; jalankan integration + authenticated browser tests; deploy dan verifikasi. Jangan mengklaim aktif sebelum seluruh bukti tersedia. Railway/Neon tetap lingkungan transisi non-kritis; Hostinger VPS adalah target produksi setelah disiapkan, backup off-server, restore drill, dan persetujuan.
+
+
+## 2 Januari 2027 — hasil implementasi dashboard dan Wishlist
+
+Admin Dashboard telah disederhanakan pada `admin/dashboard-workspace.js` dan `admin/dashboard-workspace.css` menjadi enam kelompok navigasi: Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, Pengaturan. Workspace lama tetap dipakai; hanya navigasinya yang dikelompokkan dan diringkas.
+
+Member Wishlist menggunakan API authenticated `/api/v1/member/wishlist` dan tabel PostgreSQL `customer_wishlist_items`. Backend integration test yang ada menguji insert dan ownership (member lain tidak dapat menghapus item). UI daftar/tambah/hapus sudah terhubung; perubahan terbaru menambah aksi langsung Wishlist → Keranjang serta tetap mendukung Wishlist → Holiday Planner. Wishlist mensyaratkan login; guest/localStorage wishlist tidak disediakan.
+
+Validasi terakhir: backend Go tests, admin JS syntax, OpenAPI YAML syntax lulus pada workflow #845. Go vet/build/container dan deploy #6913 masih berjalan saat catatan ini dibuat. Workflow browser #7021 sebelumnya terhenti oleh kegagalan test Contact/Admin inbox (tombol Buka tidak terlihat), bukan karena Wishlist; workflow #7025 harus dicek ulang. Belum ada authenticated live browser test untuk akun member nyata.
