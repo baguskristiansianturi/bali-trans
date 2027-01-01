@@ -41,6 +41,25 @@ func TestPostgresMigrationAndBedugulSeed(t *testing.T) {
 	if migrationCount != 35 {
 		t.Fatalf("expected thirty-five recorded migrations, got %d", migrationCount)
 	}
+
+	var rentalModelCount, seededUnitModelCount int
+	if err := db.QueryRow(ctx, `
+		SELECT COUNT(DISTINCT m.id),
+		       COUNT(DISTINCT m.id) FILTER (WHERE EXISTS (
+		         SELECT 1 FROM fleet_units u
+		         WHERE u.vehicle_model_id=m.id AND u.operational_status='active'
+		       ))
+		FROM catalog_products p
+		JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
+		WHERE p.product_type='car_rental'
+		  AND p.commercial_group='rental_with_driver'
+		  AND p.status='published'
+		  AND m.status='active'`).Scan(&rentalModelCount, &seededUnitModelCount); err != nil {
+		t.Fatalf("count seeded chauffeur-rental inventory: %v", err)
+	}
+	if rentalModelCount != 18 || seededUnitModelCount != rentalModelCount {
+		t.Fatalf("expected one active initial unit for each of 18 published rental models, got %d models and %d seeded", rentalModelCount, seededUnitModelCount)
+	}
 	var orderDocumentTables int
 	if err := db.QueryRow(ctx, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('booking_itineraries','booking_itinerary_items','service_vouchers','service_voucher_redemptions')").Scan(&orderDocumentTables); err != nil { t.Fatalf("check order document tables: %v", err) }
 	if orderDocumentTables != 4 { t.Fatalf("expected all four order document tables, got %d", orderDocumentTables) }
