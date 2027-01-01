@@ -83,7 +83,9 @@ try{
   if(path==='/api/v1/admin/fleet/models/model-ci-1/availability-blocks/model-block-ci-1/cancel'&&method==='POST'){modelBlocks=modelBlocks.map(x=>({...x,status:'cancelled'}));return json(200,{id:'model-block-ci-1',status:'cancelled'})}
   if(path==='/api/v1/admin/fleet/calendar'&&method==='GET')return json(200,{events:fleetBlocks});
    if(path==='/api/v1/admin/fleet/units/unit-ci-1/blocks'&&method==='POST'){const b=req.postDataJSON(),item={id:'block-ci-'+(fleetBlocks.length+1),type:'block',unit_id:'unit-ci-1',vehicle:'Toyota Avanza',unit_label:'DK 1234 CI',starts_at:b.starts_at,ends_at:b.ends_at,status:'active',reference:b.reason,notes:b.notes||''};fleetBlocks.push(item);return json(201,item)}
-   if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[],status_history:[{id:1,new_status:'inquiry'}]});
+   if(path==='/api/v1/admin/bookings/booking-ci-1')return json(200,{booking:createdBooking,items:[{id:'item-ci-1',product_id:'product-ci-1',product_name:'CI Bedugul Tour',product_type:'car_rental',rate_label:'Per vehicle',line_total:'375000.00',currency:'IDR',starts_at:'2027-01-05T08:00:00Z',ends_at:'2027-01-05T16:00:00Z',passenger_count:3}],status_history:[{id:1,new_status:createdBooking.status,created_at:new Date().toISOString()}],allocations:allocated?[{id:'allocation-ci-1',booking_item_id:'item-ci-1',fleet_unit_id:'unit-ci-1',unit_code:'',license_plate:'DK 1234 CI',status:allocationStatus,hold_expires_at:allocationStatus==='held'?new Date(Date.now()+1800000).toISOString():''}]:[]});
+   if(path==='/api/v1/admin/bookings/booking-ci-1/followups'&&method==='GET')return json(200,{items:[]});
+   if(path==='/api/v1/admin/bookings/booking-ci-1/documents'&&method==='GET')return json(200,{itinerary:null,vouchers:[]});
    return json(404,{error:'Unmocked '+method+' '+path});
   });
   await page.goto('http://127.0.0.1:4175/admin/',{waitUntil:'domcontentloaded'});
@@ -295,6 +297,8 @@ try{
   }
   await openView('bookings');
   await page.locator('[data-booking-detail="booking-ci-1"]').click();
+  await page.locator('#bookingFollowupForm').waitFor();
+  await page.locator('#bookingNextStatus').waitFor();
   await page.locator('#bookingNextStatus').selectOption('pending_confirmation');
   await page.locator('#bookingStatusApply').click();
   await page.waitForFunction(()=>document.querySelector('#bookingDetail')?.textContent.includes('Menunggu konfirmasi'));
