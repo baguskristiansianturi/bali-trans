@@ -743,3 +743,17 @@ Catatan suite repository — 1 Januari 2027
 
 - [x] Deployment GitHub Pages untuk halaman Lovina berhasil pada run 53168308992.
 - [ ] Validasi menyeluruh masih berjalan pada tes halaman rental; pemeriksaan khusus halaman Lovina belum tersedia sebagai browser smoke test tersendiri. Pemeriksaan visual URL publik belum dapat dilakukan pada sesi ini.
+
+
+## 1 Januari 2027 — audit konsistensi Bedugul terhadap One Day Tour master
+
+- [x] Audit perbandingan langsung antara `bedugul-tour.html`, `one-day-tour-template.html`, dan halaman turunan Lovina: ketiganya memakai 12 penanda section yang sama, urutan section, wrapper utama, class layout, FAQ accordion, panel itinerary, paket, carousel ulasan, CTA penutup, rekomendasi tur, dan editorial summary.
+- [x] Memastikan tiga kartu destinasi Bedugul tetap dipertahankan karena rute produk Bedugul memang terdiri dari Pura Ulun Danu Beratan, Handara Gate, dan Wanagiri Hidden Hills. Jumlah kartu pada grid master fleksibel; enam kartu pada demo Ubud bukan syarat jumlah untuk setiap paket.
+- [x] Menemukan perbedaan isi yang memengaruhi ritme visual: overview Bedugul sebelumnya 3 paragraf/sekitar 110 kata (melewati batas master maksimal 65 kata), editorial summary berupa satu paragraf panjang sekitar 150 kata, serta beberapa copy panel alasan memilih lebih panjang dari pedoman komponen.
+- [x] Memadatkan overview menjadi 2 paragraf dengan total sekitar 40–50 kata dan memperpendek intro/deskripsi panel alasan memilih agar sesuai rentang copy master tanpa mengubah makna layanan.
+- [x] Memecah editorial summary menjadi 3 paragraf ringkas yang masing-masing mengikuti rentang 35–60 kata; heading dan `aria-labelledby` diseragamkan ke ID `tour-editorial-title` seperti template.
+- [x] Audit foto menemukan gambar kartu Handara Gate sebelumnya menampilkan sawah Jatiluwih, sedangkan gambar Wanagiri Hidden Hills menampilkan Air Terjun Gitgit. Kedua gambar diganti dengan foto yang sesuai lokasi dan alt text tetap mendeskripsikan objek yang benar.
+- [x] Menyamakan cache-buster stylesheet layout Bedugul dengan master dan halaman Lovina: `20270101-kawasan-tour-cleanup-2`.
+- [x] Mempertahankan harga, rincian paket, itinerary, FAQ, tautan booking, data CMS, carousel ulasan contoh yang diberi label, dan seluruh section lain yang tidak perlu diubah.
+- [x] Script `bedugul-live.js` tetap dipertahankan untuk sinkronisasi data CMS; `bedugul-reviews.js` tetap dipertahankan untuk navigasi carousel. Keduanya adalah fungsi khusus halaman, bukan penyimpangan layout master.
+- [ ] Menunggu regression browser Bedugul di desktop/tablet/mobile, pemeriksaan asset gambar, dan deployment GitHub Pages sebelum status akhir dinyatakan terverifikasi.
