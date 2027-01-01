@@ -184,7 +184,6 @@ try {
   assert.deepEqual(fallbackCards.map(card=>card.price), Array(5).fill('Harga segera tersedia'), 'CMS outage: never invent or hardcode tour prices');
   assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html','./nort-waterfall-and-bedugul-tour.html','./bedugul-and-jatiluwih-tour.html'], 'fallback cards must link to all matching existing public pages');
   assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), Array(5).fill(undefined), 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
-  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), [undefined,undefined,undefined], 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   await fallbackPage.close();
   console.log('PASS homepage One Day Tour static-page fallback when CMS is unavailable');
 
