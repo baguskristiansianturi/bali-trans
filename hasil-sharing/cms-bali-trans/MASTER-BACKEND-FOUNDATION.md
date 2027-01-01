@@ -396,3 +396,36 @@ Do not overload one product status or publish flag. Maintain separate concepts f
 A product may be available for internal assisted sale before public website promotion. A public editorial page may exist while price approval is pending, but it must collect an enquiry rather than display an invented official price or accept a confirmed priced sale. Creative preview may show a clearly labelled provisional price; public APIs and CS quotes must use approved rates only.
 
 The first complete acceptance gate is an internal assisted sale with no public frontend. Only after this passes should the public website be treated as an additional channel client. See the operating-model document for the Facebook enquiry scenario and detailed test criteria.
+
+
+## Keputusan arsitektur — penyederhanaan Admin Dashboard dan aktivasi Wishlist (2 Januari 2027)
+
+### Admin Dashboard dan CMS
+
+- Satu **Admin Dashboard** menjadi pintu masuk seluruh pekerjaan admin. CMS bukan aplikasi terpisah dan bukan alat audit konten developer.
+- Navigasi dashboard disederhanakan ke enam kelompok: **Ringkasan**, **Penjualan**, **Produk & CMS**, **Operasional**, **Keuangan**, dan **Pengaturan**. Submenu hanya ditampilkan di dalam kelompok terkait; jangan memajang banyak kartu/menu yang belum berfungsi.
+- CMS/admin mengelola siklus operasional publikasi: **Terbitkan/Live**, **Tahan**, **Ubah Harga**, dan **Unggulkan**. Unggulkan berarti merchandising/promosi, termasuk penempatan pada homepage **“Spesial Untuk Anda — Promo & Penawaran”**. Status unggulan tidak sama dengan status publikasi dan tidak otomatis memberi diskon.
+- CMS juga menjadi bagian dari pekerjaan admin untuk katalog, harga/promo, ketersediaan, booking, armada, driver/staf, invoice, pelanggan, dan kebutuhan operasional terkait.
+- **Audit konten adalah tanggung jawab developer**, dilakukan melalui proses pemeriksaan kode, konten, SEO, keamanan, aksesibilitas, responsive, regression, dan release. Jangan menambahkan workflow audit developer sebagai pekerjaan admin CMS.
+- Setiap menu yang ditampilkan aktif wajib terhubung ke API dan database PostgreSQL. Fitur yang kontrak/API/validasinya belum selesai harus ditandai belum tersedia atau tidak ditampilkan sebagai fitur aktif; UI mockup/localStorage bukan bukti fungsi.
+
+### Wishlist Member Area — wajib fungsional
+
+- Wishlist menjadi fitur transaksi/retensi yang nyata, bukan ikon dekoratif atau data sementara browser.
+- Data wishlist disimpan di backend PostgreSQL dan mengacu pada ID produk katalog kanonis; bukan menyimpan salinan harga/nama yang bisa basi sebagai sumber kebenaran.
+- Member yang login dapat melihat, menambah, dan menghapus item wishlist; data tetap tersedia lintas perangkat dan sesi.
+- Saat pengguna login setelah menyimpan pilihan sebagai tamu, item tamu harus dapat digabungkan secara aman ke wishlist member tanpa duplikasi. Penyimpanan tamu boleh memakai token/session sementara, tetapi PostgreSQL menjadi sumber data setelah sinkronisasi; jangan menjadikan localStorage sebagai penyimpanan permanen.
+- Tombol hati pada kartu/detail harus membaca status wishlist, menambah/menghapus melalui API, menampilkan status loading/error yang jelas, dan memperbarui daftar wishlist. Klik tidak boleh hanya mengubah tampilan lokal.
+- Wishlist terhubung ke langkah berikutnya: membuka detail produk, menambahkan item yang memenuhi syarat ke keranjang/permintaan booking, dan memilih item untuk perencana itinerary. Item yang tidak lagi aktif/tidak tersedia tetap ditampilkan dengan status yang jujur dan tidak boleh diam-diam di-booking.
+- Kontrak API minimal: `GET /api/v1/member/wishlist`, `POST /api/v1/member/wishlist/items` (idempotent untuk produk yang sama), dan `DELETE /api/v1/member/wishlist/items/{product_id}`; seluruh route member dilindungi autentikasi/sesi dan ownership.
+- Pengujian wajib mencakup tambah, daftar, hapus, idempotensi, isolasi antar-member, sinkronisasi guest-to-member, produk nonaktif/terarsip, refresh/perangkat berbeda, dan error API. Jangan menandai Wishlist aktif sebelum uji backend + browser terautentikasi lulus.
+
+### Urutan implementasi
+
+1. Audit route, handler, service, migration, dan halaman Admin/Member Area yang benar-benar ada; jangan mengasumsikan nama file atau endpoint.
+2. Tetapkan kontrak domain/API dan migration wishlist serta navigasi dashboard sederhana.
+3. Implementasikan backend, repository, validasi, autentikasi/ownership, dan integration tests PostgreSQL.
+4. Hubungkan dashboard/member UI ke API yang telah lulus; hilangkan kontrol pajangan atau fallback localStorage yang menyamar sebagai data operasional.
+5. Jalankan browser smoke pada mobile dan desktop, backend CI, deployment, lalu verifikasi URL live. Perbarui checklist/handoff dengan bukti aktual.
+
+**Batas klaim:** fondasi schema atau halaman UI yang terlihat tidak berarti fitur operasional telah aktif. Railway/Neon saat ini adalah lingkungan transisi untuk pengembangan/uji non-kritis; hosting produksi tetap Hostinger VPS setelah disiapkan dan disetujui. Jangan masukkan data pelanggan/transaksi penting sebelum backup off-server dan uji restore terverifikasi.
