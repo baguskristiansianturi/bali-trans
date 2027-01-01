@@ -799,3 +799,8 @@ Catatan suite repository — 1 Januari 2027
 
 - [x] Memverifikasi gambar melalui halaman sumber Wikimedia Commons dan mengganti URL `Special:FilePath` menjadi thumbnail langsung `upload.wikimedia.org` untuk mengurangi redirect; foto Penglipuran pada kartu tur terkait juga diganti ke foto Commons berlisensi CC BY-SA 4.0 dan atribusinya ditambahkan.
 - [ ] Perlu memeriksa kembali run validasi/deployment terbaru setelah pembaruan URL thumbnail dan atribusi foto.
+
+- [x] Regression browser khusus Ubud and Bedugul Tour lulus pada commit kode halaman dan tes: viewport 320, 390, 768, 1280px; 12 section; empat destinasi; tujuh related tours; enam item itinerary termasuk pickup 07.00; enam FAQ; dua paket; review demo ditandai; tidak ada horizontal overflow. Grid destinasi mengikuti master (1 kolom mobile, 3 tablet/desktop); grid tur terkait mengikuti master (1 mobile, 2 tablet, 3 desktop).
+- [x] Pemeriksaan sintaks JavaScript, route/content references, local HTML assets, dan SEO monitor lulus.
+- [ ] Workflow repository keseluruhan berstatus FAILURE pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: strip kalender armada desktop terbaca `display:none` padahal tes mengharapkan tampil. Tes khusus Ubud and Bedugul Tour sudah SUCCESS sebelum tes rental; kegagalan tidak berasal dari halaman baru.
+- [ ] Deployment Pages untuk commit dokumentasi/kode terbaru `73aae6db0327e85975dbee430f3afbdae54af786` masih berstatus PENDING di GitHub Actions; build/deploy terminal belum dapat dikonfirmasi. Jangan nyatakan URL preview terbaru live sebelum job deploy sukses.
