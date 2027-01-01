@@ -201,3 +201,6 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
  .one-day-tour-page .tour-timeline{width:100%;max-width:none;margin:0}
  .one-day-tour-page .tour-itinerary-layout>.tour-info-panel{position:relative;align-self:start}
 }
+
+.one-day-tour-page .tour-service-note-section{display:block}
+.one-day-tour-page .tour-service-note-section>.tour-info-panel{width:100%}
