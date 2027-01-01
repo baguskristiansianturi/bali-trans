@@ -947,3 +947,13 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Kartu silang Bedugul & Tanah Lot diaktifkan pada empat halaman Bedugul terkait yang sudah terbit; halaman baru menautkan lima tur terkait dan tidak melebihi batas lima kartu.
 - [x] Browser smoke khusus halaman baru ditambahkan untuk 320, 390, 768, dan 1280 px; homepage smoke diperluas untuk enam halaman, termasuk fallback saat API CMS tidak tersedia.
 - [ ] Menunggu hasil validasi dan deployment GitHub Pages sebelum menyatakan halaman live.
+
+
+### Hasil validasi Bedugul & Tanah Lot — 2 Januari 2027
+
+- [x] Browser smoke halaman Bedugul & Tanah Lot lulus pada workflow #7150 untuk viewport 320, 390, 768, dan 1280 px: 12 section master, empat destinasi, lima rekomendasi terkait (semuanya tautan aktif), enam titik itinerary, enam FAQ, dua paket, dan tanpa horizontal overflow.
+- [x] Browser smoke homepage lulus setelah assertion fallback diperbarui untuk enam halaman. Manifest dan fallback menampilkan halaman Bedugul & Tanah Lot.
+- [x] Regression browser Bedugul, Ubud & Bedugul, North Waterfall & Bedugul, dan Bedugul & Jatiluwih lulus; tautan silang Tanah Lot aktif.
+- [x] Pemeriksaan JavaScript syntax, route/content references, local HTML asset references, dan SEO Monitor lulus.
+- [!] Validasi repository #7150 berhenti pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none`. Semua tes One Day Tour baru dan homepage yang dijalankan sebelumnya lulus; kegagalan rental tidak berasal dari perubahan halaman ini.
+- [ ] GitHub Pages deployment run #7038 masih pending; halaman belum dinyatakan live sampai deployment selesai.
