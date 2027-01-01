@@ -448,7 +448,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
  .bt-footer-tagline{font-size:10px;line-height:1.7}
  .bt-footer-links{gap:8px}
  .bt-footer-links h2,.bt-payment-methods h2{font-size:11px}
- .bt-footer-links a{font-size:10px;line-height:1.5}
+ .bt-footer-links a{font-size:11px;line-height:1.55;color:rgba(0,0,0,.8)}
  .bt-payment-methods{max-width:none}
  .bt-payment-grid{gap:5px}
  .bt-payment-card{height:32px;padding:3px}
