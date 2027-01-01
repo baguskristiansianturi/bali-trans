@@ -1,3 +1,5 @@
+> **Aturan desain responsif yang berlaku:** `docs/design/RESPONSIVE-DESIGN-STANDARD.md` adalah sumber kebenaran untuk perubahan UI. Khusus kartu sewa mobil, kalender ketersediaan 7 hari hanya tampil pada desktop (min-width 1025px); tablet dan mobile tidak menampilkan atau memuat preview kalender. Pencarian tanggal terpilih tetap memeriksa backend. Catatan historis di bawah yang bertentangan telah digantikan.
+
 ## 1 Januari 2027 — perbaikan kalender lead time sewa mobil lintas perangkat
 
 - [x] Preview ketersediaan 7 hari dari API backend sekarang dimuat pada desktop, tablet, dan mobile; sebelumnya loader sengaja berhenti di bawah 1025px.
