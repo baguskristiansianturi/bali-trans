@@ -1,3 +1,11 @@
+## 2 Januari 2027 — koreksi inisialisasi carousel Promo & Penawaran
+
+- [x] Menelusuri penyebab carousel promo tidak bergerak: inisialisasi sebelumnya mencari elemen promo secara sinkron saat `renderHomeView()` masih menyusun HTML; elemen belum masuk DOM sehingga fungsi autoplay tidak pernah terpasang.
+- [x] Memindahkan inisialisasi khusus carousel promo ke `queueMicrotask()`, setelah HTML homepage selesai dimasukkan ke DOM.
+- [x] Menjaga interval 3 detik, pause saat hover/fokus/interaksi pengguna, dan jeda resume 2,2 detik.
+- [x] Mengubah cache-buster homepage agar browser mengambil skrip hasil perbaikan.
+- [ ] Menunggu validasi, deployment GitHub Pages, dan verifikasi homepage publik untuk perbaikan ini.
+
 ## 2 Januari 2027 — kontrol autoplay carousel Promo & Penawaran homepage
 
 - [x] Autoplay carousel promo homepage memakai interval 3 detik.
