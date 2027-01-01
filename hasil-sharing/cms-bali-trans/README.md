@@ -318,3 +318,12 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - Railway deployment `3862a4e9-ce36-4760-b1ad-a2913cd5842a` SUCCESS. GitHub Pages deployment `51726821820` SUCCESS.
 - Full source validation `51726821910` SUCCESS; JavaScript admin syntax, 57 shared-shell pages, authenticated Admin CMS smoke, Bali Activity responsive, mobile package smoke, external links, dan global HTML/CSS audit lulus.
 - Owner sign-in dikonfirmasi pengguna; password telah diganti. Jangan reset password lagi tanpa permintaan eksplisit.
+
+
+## Homepage — Paket Tour Populer (frontend catalogue binding)
+- `assets/js/views/home.js` tidak lagi menyimpan 12 kartu One Day Tour statis. Bagian `PILIHAN PERJALANAN / Paket Tour Populer Kami` mempertahankan markup dan class kartu (`bt-activity-card`, `bt-activity-link`, `bt-activity-photo`, `bt-activity-info`, `bt-activity-love`) serta CSS/layout yang sudah ada.
+- Homepage membaca `GET /api/v1/catalog/products?commercial_group=day_tour&limit=100`, lalu hanya menampilkan produk `product_type=one_day_tour` yang dikembalikan katalog publik (endpoint hanya mengembalikan status `published`), maksimal 12 kartu. Tidak ada kartu contoh/fallback statis; jika katalog gagal dimuat atau kosong, bagian ini disembunyikan.
+- Foto dan nama memakai data produk CMS. Harga kartu mengambil rate berlabel `Reguler`/`Regular` saja dan ditampilkan sebagai `Mulai dari Rp…`; satuan `per_vehicle`/`per_person` tidak ditampilkan. Jika rate Reguler belum ada, harga tampil `Harga segera tersedia` dan tidak mengambil harga All Inclusive sebagai pengganti.
+- Link detail menggunakan `content.public_url`, `content.detail_url`, atau `content.page_url` jika berupa URL same-origin; fallback memakai template One Day Tour `bedugul-tour.html?slug=…` yang memuat data produk melalui API. Tidak ada perubahan CSS/desain kartu dan tidak ada mutasi backend/database.
+- Harga yang sudah tersimpan di backend tetap menjadi sumber data; perubahan dan audit harga tetap dilakukan melalui alur admin yang sudah tersedia. Pekerjaan ini hanya menghubungkan frontend homepage ke katalog publik dan menyajikan harga Reguler.
+- Status: perubahan source sudah di-commit; deployment dan uji browser lintas viewport masih menunggu verifikasi.
