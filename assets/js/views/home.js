@@ -92,7 +92,9 @@ function loadPublishedOneDayTourCards(){
  const pageManifest=[
   {slug:'bedugul-tour-bali',name:'Bedugul Tour Bali',url:'./bedugul-tour.html',image:'https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&cs=tinysrgb&w=1200',alt:'Panorama danau dan kawasan pegunungan Bedugul Bali'},
   {slug:'bali-lovina-tour',name:'Lovina Tour Bali',url:'./bali-lovina-tour.html',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=82',alt:'Suasana pantai di kawasan Lovina, Bali Utara'},
-  {slug:'ubud-and-bedugul-tour',name:'Ubud and Bedugul Tour',url:'./ubud-and-bedugul-tour.html',image:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg',alt:'Pura Ulun Danu Beratan di tepi Danau Beratan'}
+  {slug:'ubud-and-bedugul-tour',name:'Ubud and Bedugul Tour',url:'./ubud-and-bedugul-tour.html',image:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg',alt:'Pura Ulun Danu Beratan di tepi Danau Beratan'},
+  {slug:'north-waterfall-and-bedugul-tour',name:'North Waterfall & Bedugul Tour',url:'./nort-waterfall-and-bedugul-tour.html',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg',alt:'Banyumala Twin Waterfall dalam perjalanan North Waterfall & Bedugul'},
+  {slug:'bedugul-and-jatiluwih-tour',name:'Bedugul & Jatiluwih Tour',url:'./bedugul-and-jatiluwih-tour.html',image:'https://www.discovabali.com/wp-content/uploads/2020/06/jatiluwih-rice-terraces.jpg',alt:'Hamparan sawah terasering Jatiluwih dalam tur Bedugul & Jatiluwih'}
  ];
  const money=value=>{
   const amount=Number(value);
