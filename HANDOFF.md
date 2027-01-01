@@ -273,3 +273,12 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 Catatan suite source validation
 
 - Tes Contact Inbox dan customer-service shell lulus. Workflow source validation keseluruhan tetap gagal pada pemeriksaan rental desktop: live date strip terhitung `display:none` ketika tes mengharapkan terlihat. Ini di luar perubahan Contact dan perlu audit kalender rental terpisah.
+
+
+## 1 Januari 2027 — penyatuan hero katalog One Day Tour ke master hero
+
+- [x] `full-day-tour-bali.html` tidak lagi memakai struktur hero lokal `.tc-hero` / `.tc-hero-inner` yang memiliki container dan padding ganda.
+- [x] Hero memakai komponen shared `.bt-hero` + `.bt-customer-hero`, background `.bt-hero-bg`, wrapper `.bt-wrap`, dan `.bt-hero-copy` / `.bt-hero-content` yang sama dengan hero master layanan pelanggan.
+- [x] Breadcrumb mengikuti `.bt-customer-breadcrumb`; judul, deskripsi, dan kolom pencarian tetap berada di dalam container master 1180px agar garis kiri konsisten dengan navbar/footer.
+- [x] Konten katalog dan perilaku pencarian/filter tidak diubah.
+- [ ] Menunggu browser regression desktop/tablet/mobile dan GitHub Pages deployment; belum mengklaim hasil visual live sebelum diverifikasi.
