@@ -1808,3 +1808,14 @@ Catatan CI tambahan
 - [x] Memperbaiki renderer label Closing CTA agar hanya memperbarui teks dan mempertahankan ikon panah serta struktur tautan master.
 - [x] Memperluas `scripts/bedugul-hero-smoke.mjs`: fixture CMS sekarang menguji markup itinerary, urutan elemen, label/ikon Closing CTA, serta fallback lima agenda dan enam FAQ ketika data CMS kosong.
 - [ ] Menunggu workflow validasi browser terbaru dan deployment GitHub Pages untuk commit perubahan renderer/test.
+
+
+### Verifikasi akhir penyelarasan Bedugul — 1 Januari 2027
+
+- [x] Regression browser Bedugul pada viewport 320, 390, 768, dan 1280px lulus pada workflow validasi `53169948719`, termasuk kesamaan tinggi/lebarnya hero terhadap master, alignment navbar/footer, jarak antar-section, tiga kartu destinasi, lima kartu tur terkait, dan tidak ada horizontal overflow.
+- [x] Uji CMS Bedugul lulus: itinerary hasil render memakai `.tour-timeline-pin` + ikon lokasi, urutan anak `tour-timeline-pin → tour-timeline-time → tour-timeline-copy`, label Closing CTA tetap mempertahankan ikon panah, dan data itinerary/FAQ kosong tetap memakai fallback statis master.
+- [x] Pemeriksaan sumber lulus untuk sintaks JavaScript, referensi route/konten, dan aset HTML lokal sebelum rangkaian browser tests dimulai.
+- [x] Cache-buster script renderer diperbarui menjadi `20270101-master-itinerary-1`; cache-buster CSS Bedugul disamakan dengan template dan Lovina.
+- [x] GitHub Pages deployment run `53169948561` untuk commit kode `fbac83397f8387fe7a24be09e2bb368e86643142` berstatus SUCCESS. URL: https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html
+- [ ] Workflow validasi repository `53169948719` berstatus FAILURE pada tes terpisah halaman sewa mobil: `scripts/rental-layout-smoke.mjs:75`, date strip kalender desktop terbaca `display:none` padahal tes mengharapkan terlihat. Langkah browser Bedugul sudah selesai dengan SUCCESS sebelum tes rental berjalan; kegagalan ini bukan berasal dari halaman Bedugul. Langkah setelah tes rental dilewati oleh workflow.
+- [ ] Pemeriksaan halaman publik melalui pembaca web tidak berhasil dimuat pada sesi ini; status deploy dikonfirmasi dari workflow, sedangkan pemeriksaan tampilan dan CMS dilakukan melalui browser smoke test lokal di workflow.
