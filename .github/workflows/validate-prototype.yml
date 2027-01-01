@@ -138,6 +138,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
+      - name: Run rental master shell and desktop sticky layout tests
+        shell: bash
+        run: node scripts/rental-layout-smoke.mjs
+
       - name: Run mobile browser smoke tests
         shell: bash
         run: node scripts/package-page-smoke.mjs
@@ -150,9 +154,6 @@ jobs:
         shell: bash
         run: node scripts/bedugul-booking-smoke.mjs
 
-      - name: Run rental master shell and desktop sticky layout tests
-        shell: bash
-        run: node scripts/rental-layout-smoke.mjs
 
       - name: Run shared shell and footer route regression tests
         shell: bash
