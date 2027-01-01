@@ -97,7 +97,7 @@ function loadPublishedOneDayTourCards(){
   if(configured){
    try{const url=new URL(configured,window.location.href);if(url.origin===window.location.origin)return (configured.startsWith('http://')||configured.startsWith('https://')||configured.startsWith('//'))?url.pathname+url.search+url.hash:configured}catch{}
   }
-  return './bedugul-tour.html?slug='+encodeURIComponent(product.slug);
+  return product.slug==='bedugul-tour-bali'?'./bedugul-tour.html':'./paket-tour-detail.html?slug='+encodeURIComponent(product.slug);
  };
  const render=products=>{
   const items=(Array.isArray(products)?products:[])
