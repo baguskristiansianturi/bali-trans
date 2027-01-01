@@ -299,3 +299,12 @@ Catatan suite source validation
 - [x] Penjelasan membedakan basis harga yang sudah tercantum: Regular per mobil dengan tiket/makan terpisah; All Inclusive per orang dengan transportasi, tiket destinasi, dan makan.
 - [x] Pada tablet dan mobile, ketiga bagian kembali mengalir satu kolom; kartu dan CTA yang sudah ada dipertahankan.
 - [ ] Browser regression desktop/tablet/mobile dan GitHub Pages deployment untuk perubahan ini masih menunggu verifikasi.
+
+
+## 1 Januari 2027 — section alasan memilih Bedugul Tour dan FAQ dua kolom
+
+- [x] Tepat setelah bagian Penawaran tiga kolom, ditambahkan satu section baru dengan dua panel sejajar pada desktop (min-width: 1025px): “Mengapa memilih Bedugul Tour?” di kiri dan FAQ di kanan.
+- [x] Panel alasan berisi lima kelebihan yang sesuai dengan layanan yang dijelaskan di halaman: suasana dataran tinggi, tiga destinasi utama, perjalanan privat, dua pilihan paket, dan agenda yang dapat dibicarakan.
+- [x] FAQ berisi enam pertanyaan tentang destinasi, durasi, perbedaan paket, tiket/makan, konsep privat, serta pemesanan dan ketersediaan. FAQ lama dipindahkan agar tidak ada duplikasi.
+- [x] Tablet dan mobile menampilkan kedua panel secara bertumpuk; FAQ tetap berupa accordion native yang dapat dibuka pengguna.
+- [ ] Menunggu CI/browser regression dan deployment GitHub Pages untuk commit ini. Belum menyatakan hasil live terverifikasi.
