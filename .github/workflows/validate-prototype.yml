@@ -182,6 +182,10 @@ jobs:
         shell: bash
         run: node scripts/homepage-layout-smoke.mjs
 
+      - name: Run homepage promo carousel autoplay, pause, and resume tests
+        shell: bash
+        run: node scripts/homepage-promo-carousel-smoke.mjs
+
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
