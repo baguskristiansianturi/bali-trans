@@ -4,7 +4,12 @@
 - [x] API memaksa `available=false` dan `availability_status=booking_window_not_open` untuk tanggal sebelum cutoff kategori, walaupun unit belum diblokir dan belum ada booking.
 - [x] Integration test Reguler H-2 mencakup hari ini dan besok tidak tersedia; H-2 menjadi tanggal pertama yang dapat dipesan.
 - [x] Regression desktop-only menemukan strip ketersediaan masih tampil pada mobile 360px; aturan CSS mobile diperbaiki dan cache-buster halaman diperbarui. Mobile/tablet tetap tanpa request preview tujuh hari.
-- [ ] Menunggu CI, deploy Railway, dan audit endpoint produksi; belum mengklaim perubahan aktif di website sebelum verifikasi.
+- [x] Backend CI run `53074761050` lulus: Go tests, Go vet, API build, dan production container build.
+- [x] Railway production deploy `1c5fbea5-9dd2-4e79-83cd-f5a5f6564b06` SUCCESS untuk kode lead-time baru (`9f319f9507892273ad94860df91e524d6757f2da`).
+- [x] Verifier live API `8ae619b8-e809-4f2a-bec5-97df70472f48` VERIFIED: Calya, Avanza, Ertiga, Rush ditolak pada 1–2 Januari (`available=false`, `booking_window_not_open`) dan tersedia mulai 3 Januari.
+- [x] GitHub Pages deploy `53074955242` SUCCESS; halaman publik `/sewa-mobil-bali.html` memuat perbaikan strip mobile dan cache-buster.
+- [~] Browser regression desktop/tablet/mobile sedang diperiksa ulang setelah assertion test diarahkan ke kartu Avanza yang diuji; jangan tandai UI regression lulus sebelum hasil run terbaru selesai.
+- [!] Source validation masih memiliki kegagalan terpisah pada shared-shell `about-us.html`; bukan bagian dari perubahan kalender rental.
 
 ## 1 Januari 2027 — koreksi jarak Seat/Luggage desktop (menggantikan restore 30px)
 
