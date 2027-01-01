@@ -1472,3 +1472,13 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Pencarian tanggal terpilih tetap menggunakan pemeriksaan availability backend.
 - [x] Regression test mencakup 320, 360, 390, 768, dan 1280px; kalender hanya boleh terlihat pada 1280px.
 - [ ] Menunggu browser workflow dan deployment terbaru selesai.
+
+
+## 1 Januari 2027 — Contact Inbox (menunggu validasi)
+
+- [x] Formulir Kontak diarahkan ke API backend dan menampilkan nomor referensi setelah berhasil disimpan.
+- [x] Database contact_inquiries dan rate-limit per IP berbasis hash disiapkan melalui migration.
+- [x] API admin terlindungi sesi untuk daftar, detail, filter, status, prioritas, catatan internal, dan follow-up.
+- [x] Menu Pesan Kontak disiapkan pada CMS dengan inbox, pencarian, filter, dan tindakan balas melalui email/WhatsApp.
+- [x] Browser regression submit publik dan perubahan status inbox ditambahkan ke CI.
+- [ ] Belum menyatakan lulus sebelum CI, migration, uji backend, dan uji browser berhasil.
