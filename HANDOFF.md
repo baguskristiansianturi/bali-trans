@@ -249,3 +249,13 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - [x] Baris judul kartu dikurangi dari 55px menjadi 50px dan tinggi minimum kartu/foto disesuaikan dari 178px menjadi 173px; pengurangan total 5px tanpa mengubah proporsi gambar atau kolom foto.
 - [x] Perubahan hanya pada breakpoint desktop min-width:1025px. Tablet dan mobile tidak diubah. Regression memeriksa ukuran font judul desktop.
 - [ ] Menunggu hasil CI, browser regression, deployment GitHub Pages, dan verifikasi halaman publik.
+
+
+## Contact Inbox — 1 Januari 2027 (validasi belum dijalankan)
+
+- Audit menemukan formulir Kontak sebelumnya hanya membuat tautan WhatsApp; tidak ada penyimpanan server atau inbox admin.
+- Branch `contact-inbox-20270101` menambahkan endpoint publik `POST /api/v1/contact-enquiries`, tabel `contact_inquiries`, hashed-IP rate limit, endpoint admin terlindungi, serta menu Pesan Kontak.
+- Form publik menerima email atau WhatsApp (minimal satu), layanan, tanggal opsional, dan pesan; sukses menampilkan reference code.
+- Admin dapat mencari/filter pesan, membaca detail, mengubah status/prioritas, menyimpan catatan internal dan waktu follow-up, serta membuka email/WhatsApp untuk membalas.
+- Browser smoke publik dan admin telah ditambahkan ke workflow. Belum dijalankan atau dideploy; validasi CI, migration, CORS, dan uji live masih wajib.
+- Deployment Railway produksi memerlukan pilihan akun koneksi: Primary atau Bagus.
