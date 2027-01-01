@@ -93,6 +93,104 @@ jobs:
           console.log('Checked ' + views.length + ' route types, ' + new Set(discoveryKeys).size + ' discovery keys, ' + metadataKeys.length + ' metadata keys, ' + master.destinations.filter(destination => destination.route).length + ' master routes, ' + master.destinations.length + ' master records, and ' + articleIds.length + ' sourced article IDs.');
           NODE
 
+      - name: Check local HTML asset references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from html.parser import HTMLParser
+          root = Path(".").resolve()
+          missing = []
+          class Assets(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ("src", "href") and value:
+                          self.refs.append(value)
+          for page in sorted(root.glob("*.html")):
+              parser = Assets()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for ref in parser.refs:
+                  parsed = urlsplit(ref.strip())
+                  if parsed.scheme or parsed.netloc or ref.startswith(("#", "?", "mailto:", "tel:", "data:")):
+                      continue
+                  clean = parsed.path
+                  if not clean or clean.startswith("/"):
+                      continue
+                  target = (page.parent / clean).resolve()
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.is_file():
+                      missing.append(str(page.relative_to(root)) + ": " + ref)
+          if missing:
+              raise SystemExit("Missing local HTML assets:\\n" + "\\n".join(missing))
+          print("All local src/href references from root HTML entrypoints resolve.")
+          PY
+
+      - name: Install Chromium for browser smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Run mobile browser smoke tests
+        shell: bash
+        run: node scripts/package-page-smoke.mjs
+
+      - name: Run Bedugul hero responsive tests
+        shell: bash
+        run: node scripts/bedugul-hero-smoke.mjs
+
+      - name: Run Bedugul booking form and pricing browser tests
+        shell: bash
+        run: node scripts/bedugul-booking-smoke.mjs
+
+      - name: Run rental master shell and desktop sticky layout tests
+        shell: bash
+        run: node scripts/rental-layout-smoke.mjs
+
+      - name: Run shared shell and footer route regression tests
+        shell: bash
+        run: node scripts/global-shell-smoke.mjs
+
+      - name: Run homepage header and hero responsive layout tests
+        shell: bash
+        run: node scripts/homepage-layout-smoke.mjs
+
+      - name: Run Private Tour hero and content responsive tests
+        shell: bash
+        run: node scripts/private-tour-hero-smoke.mjs
+
+      - name: Run blog article title and cover alignment tests
+        shell: bash
+        run: node scripts/blog-article-layout-smoke.mjs
+
+      - name: Run blog catalog search, filter, and carousel tests
+        shell: bash
+        run: node scripts/blog-catalog-smoke.mjs
+
+      - name: Run authenticated Admin CMS workspace and persistence tests
+        shell: bash
+        run: node scripts/admin-api-workspace-smoke.mjs
+
+      - name: Run Member Area invoice and payment-status browser tests
+        shell: bash
+        run: node scripts/member-invoice-smoke.mjs
+
+      - name: Run Bali Activity responsive browser tests
+        shell: bash
+        run: node scripts/bali-activity-smoke.mjs
+
+
+      - name: Prevent outbound links to third-party websites
+        shell: bash
+        run: node scripts/no-external-links.mjs
+
       - name: Check all HTML assets, externalized CSS/JS, and CSS references
         shell: bash
         run: |
@@ -238,63 +336,3 @@ jobs:
               raise SystemExit("\n".join(problems))
           print(f"Checked {len(html_files)} HTML pages, {html_refs} local HTML references, {len(css_files)} CSS files, {css_refs} local CSS references, and {len(sitemap_urls)} sitemap URLs; no inline styles/scripts in HTML or style attributes in JS-generated markup remain.")
           PY
-
-      - name: Install Chromium for browser smoke tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm install --no-save playwright
-          npx playwright install chromium
-
-      - name: Run mobile browser smoke tests
-        shell: bash
-        run: node scripts/package-page-smoke.mjs
-
-      - name: Run Bedugul hero responsive tests
-        shell: bash
-        run: node scripts/bedugul-hero-smoke.mjs
-
-      - name: Run Bedugul booking form and pricing browser tests
-        shell: bash
-        run: node scripts/bedugul-booking-smoke.mjs
-
-      - name: Run rental master shell and desktop sticky layout tests
-        shell: bash
-        run: node scripts/rental-layout-smoke.mjs
-
-      - name: Run shared shell and footer route regression tests
-        shell: bash
-        run: node scripts/global-shell-smoke.mjs
-
-      - name: Run homepage header and hero responsive layout tests
-        shell: bash
-        run: node scripts/homepage-layout-smoke.mjs
-
-      - name: Run Private Tour hero and content responsive tests
-        shell: bash
-        run: node scripts/private-tour-hero-smoke.mjs
-
-      - name: Run blog article title and cover alignment tests
-        shell: bash
-        run: node scripts/blog-article-layout-smoke.mjs
-
-      - name: Run blog catalog search, filter, and carousel tests
-        shell: bash
-        run: node scripts/blog-catalog-smoke.mjs
-
-      - name: Run authenticated Admin CMS workspace and persistence tests
-        shell: bash
-        run: node scripts/admin-api-workspace-smoke.mjs
-
-      - name: Run Member Area invoice and payment-status browser tests
-        shell: bash
-        run: node scripts/member-invoice-smoke.mjs
-
-      - name: Run Bali Activity responsive browser tests
-        shell: bash
-        run: node scripts/bali-activity-smoke.mjs
-
-
-      - name: Prevent outbound links to third-party websites
-        shell: bash
-        run: node scripts/no-external-links.mjs
