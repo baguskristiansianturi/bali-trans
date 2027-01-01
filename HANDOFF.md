@@ -494,3 +494,13 @@ Catatan suite source validation
 - [x] Konten spesifik Bedugul diganti dengan placeholder template; aset gambar contoh menggunakan placeholder netral. `bedugul-tour.html` tidak diubah.
 - [x] Menghapus script khusus Bedugul dari halaman template; hanya locale dan global shell yang dimuat.
 - [ ] Menunggu deployment dan validasi workflow terbaru. Kesamaan struktur sumber sudah diperiksa; verifikasi visual browser desktop/tablet/mobile tetap diperlukan.
+
+
+## 1 Januari 2027 — mengubah One Day Tour Template menjadi demo visual terisi
+- [x] Mengganti placeholder dokumentasi dengan contoh konten visual: Ubud Cultural Discovery, subjudul, tiga destinasi contoh, itinerary berjam, highlight, FAQ, CTA, dan lima kartu rekomendasi.
+- [x] Mengisi dua kartu paket demo: Standard Package Rp750.000/mobil dan Premium Package Rp1.050.000/orang; angka dan rincian adalah data ilustrasi, bukan penawaran aktif.
+- [x] Menggunakan Lorem Ipsum untuk deskripsi editorial dan deskripsi contoh, serta foto ilustrasi eksternal yang sesuai untuk menguji komposisi visual.
+- [x] Bagian ulasan tetap mempertahankan struktur carousel master tetapi seluruh kartu dan catatan diberi label demo; tidak menampilkan testimoni pelanggan palsu.
+- [x] CTA demo diarahkan ke bagian paket; halaman tidak mengirim pengguna ke proses booking aktif.
+- [x] Halaman sumber bedugul-tour.html tidak diubah. Struktur section, kelas layout, dan pemanggilan shell global tetap dipertahankan.
+- [ ] Menunggu workflow validasi, deployment GitHub Pages, dan pemeriksaan tampilan aktual desktop/tablet/mobile.
