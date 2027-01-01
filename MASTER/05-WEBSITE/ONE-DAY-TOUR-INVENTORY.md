@@ -2,7 +2,7 @@
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
-**Jumlah halaman produk yang sudah dibuat: 3**
+**Jumlah halaman produk yang sudah dibuat: 4**
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -13,6 +13,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Dibuat · tercantum di sitemap |
 | 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
+| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · menunggu verifikasi deployment |
 
 ## Rencana halaman berikutnya — belum dibuat
 
@@ -22,7 +23,7 @@ Tiga kartu rekomendasi di bagian bawah `bedugul-tour.html` sudah disiapkan secar
 |---:|---|---|---|
 | 1 | Bedugul & Tanah Lot Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
 | 2 | Bedugul & Jatiluwih Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
-| 3 | North Waterfall & Bedugul Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
+| 3 | North Waterfall & Bedugul Tour | Dibuat · menunggu verifikasi deployment | Kartu Bedugul Tour sudah diarahkan ke landing page |
 
 ## Bukan halaman produk
 
@@ -43,3 +44,12 @@ Tiga kartu rekomendasi di bagian bawah `bedugul-tour.html` sudah disiapkan secar
 ## Riwayat pembaruan
 
 - 2 Januari 2027: inventaris awal dibuat berdasarkan halaman detail yang sudah tercatat di repository dan sitemap. Total awal: 3 halaman.
+
+
+## North Waterfall & Bedugul Tour — 2 Januari 2027
+
+- Halaman dibuat dari struktur `one-day-tour-template.html` dan mempertahankan 12 section master.
+- Lima destinasi: Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring.
+- Bagian “JELAJAHI LEBIH LANJUT” menampilkan lima tur Bedugul terkait: Bedugul Tour, Lovina Tour, Ubud & Bedugul Tour, Bedugul & Tanah Lot (planned), dan Bedugul & Jatiluwih (planned).
+- Kartu North Waterfall & Bedugul pada halaman Bedugul Tour sudah diarahkan ke landing page. Dua kartu planned lainnya tetap non-interaktif.
+- Slug mengikuti penulisan yang diminta: `nort-waterfall-and-bedugul-tour.html` (tanpa huruf “h” setelah “n”); judul publik memakai ejaan “North”.
