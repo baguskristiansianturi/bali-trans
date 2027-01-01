@@ -53,11 +53,13 @@ try {
 
     const firstLink = rail.locator('.bt-promo-link').first();
     await firstLink.focus();
-    await page.waitForTimeout(300);
-    const focusedAt = await rail.evaluate(el => el.scrollLeft);
+    await page.waitForTimeout(1000);
+    const focusDiagnostic = await rail.evaluate(el => ({ scrollLeft: el.scrollLeft, activeInsideRail: el.contains(document.activeElement), activeElement: document.activeElement?.tagName, ready: el.dataset.promoAutoplayReady }));
+    console.log('PROMO FOCUS DIAGNOSTIC ' + viewport.label + ' ' + JSON.stringify(focusDiagnostic));
+    const focusedAt = focusDiagnostic.scrollLeft;
     await page.waitForTimeout(3300);
     const whileFocused = await rail.evaluate(el => el.scrollLeft);
-    assert.ok(Math.abs(whileFocused - focusedAt) < 2, viewport.label + ': autoplay must pause while a promo link has keyboard focus');
+    assert.ok(focusDiagnostic.activeInsideRail && Math.abs(whileFocused - focusedAt) < 2, viewport.label + ': autoplay must pause while a promo link has keyboard focus (diagnostic=' + JSON.stringify(focusDiagnostic) + ', after=' + whileFocused + ')');
 
     await firstLink.evaluate(el => el.blur());
     await page.waitForTimeout(5600);
