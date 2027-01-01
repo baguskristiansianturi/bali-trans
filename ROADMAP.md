@@ -847,3 +847,10 @@ Catatan suite repository — 1 Januari 2027
 - Wishlist hanya untuk member login pada tahap ini; guest/localStorage wishlist tidak disediakan.
 - Backend tests, JS syntax, OpenAPI YAML syntax pada workflow #845 lulus. Menunggu hasil Go vet/build/container, source/browser #7025, deploy #6913 dan authenticated browser verification.
 - Audit konten tetap proses developer; CMS admin hanya mengelola publikasi, harga, penahanan, dan produk unggulan/promosi.
+
+
+## 2 Januari 2027 — Wishlist homepage benar-benar aktif
+
+Kartu One Day Tour homepage meneruskan Wishlist hanya untuk record katalog kanonis berstatus published. Klik menuju Member Area dengan product slug/title; sesudah login, intent disimpan melalui API member setelah pengecekan duplikasi, kemudian pengguna diarahkan ke tab Wishlist. Item dapat dilanjutkan ke Holiday Planner atau Keranjang. Kontrol hati pada aktivitas/promo statis yang belum mempunyai record katalog kanonis dihapus agar tidak menjadi pajangan.
+
+Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go tests/vet/build/container). Deployment #6935 PASS. Workflow source kemudian berhenti pada rental desktop date-strip smoke; authenticated Admin CMS/Member Area browser tests di langkah berikutnya dilewati. Browser live member terautentikasi belum diverifikasi.
