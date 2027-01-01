@@ -1610,3 +1610,11 @@ Catatan CI tambahan
 
 
 - [x] Menghapus paragraf kredit foto yang tampil di halaman publik Bedugul Tour; tidak menampilkan link eksternal/keterangan lisensi di bawah kartu rekomendasi. Tautan pada kartu tetap menuju katalog internal One Day Tour.
+
+
+### Penyesuaian halaman Bedugul Tour — hapus section Layanan Private Tour (1 Januari 2027)
+
+- [x] Menghapus seluruh section `LAYANAN PRIVATE TOUR` dari `bedugul-tour.html` sesuai arahan.
+- [x] Mempertahankan CTA akhir halaman dan section `Pilihan One Day Tour lainnya`.
+- [x] Mempertahankan lima kartu rekomendasi One Day Tour; cache-buster script Bedugul diperbarui agar perubahan terkait dimuat bersama revisi halaman.
+- [ ] Menunggu workflow validasi dan deployment GitHub Pages; belum menyatakan perubahan live sebelum deploy berhasil.
