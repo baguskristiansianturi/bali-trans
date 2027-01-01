@@ -1627,3 +1627,12 @@ Catatan CI tambahan
 - [x] Mengatur teks paragraf 15px dengan line-height nyaman, garis pemisah abu-abu lembut, dan jarak vertikal 60px pada desktop; jarak disesuaikan untuk layar kecil.
 - [x] Memperbarui cache-buster stylesheet khusus Bedugul.
 - [ ] Menunggu validasi otomatis dan deployment GitHub Pages.
+
+
+### Lebar deskripsi editorial dan jarak footer Bedugul (1 Januari 2027)
+
+- [x] Memperluas kontainer deskripsi editorial agar mengikuti seluruh lebar area konten halaman, tanpa batas maksimum 980px.
+- [x] Menetapkan ruang bawah 60px antara akhir section deskripsi dan footer global, termasuk pada layar mobile.
+- [x] Mempertahankan garis pemisah lembut, jarak atas section, dan ukuran paragraf 15px.
+- [x] Memperbarui cache-buster stylesheet Bedugul.
+- [ ] Menunggu validasi otomatis dan deployment GitHub Pages.
