@@ -1,3 +1,10 @@
+
+
+## 1 Januari 2027 — menjaga kartu One Day Tour terkait Bedugul tetap tampil
+- [x] Memperbaiki deteksi halaman Bedugul pada renderer CMS: identitas halaman dikenali dari slug produk **atau** URL `bedugul-tour.html` / `bedugul-tour-bali.html`.
+- [x] Section “Pilihan One Day Tour lainnya” tidak lagi disembunyikan ketika respons CMS memakai slug alias atau tidak membawa daftar `content.related`; lima kartu statis tetap menjadi fallback yang selalu tampil pada halaman Bedugul.
+- [x] Cache-buster `bedugul-live.js` diperbarui agar perbaikan segera dimuat browser.
+- [ ] Menunggu pemeriksaan workflow dan deployment GitHub Pages.
 ## 1 Januari 2027 — penyatuan navbar dan hero enam halaman layanan pelanggan
 
 - [x] Bantuan, Kontak Kami, Konfirmasi Pesanan, Syarat & Ketentuan, dan Kebijakan Privasi menggunakan helper hero bersama renderCustomerServiceHero().
