@@ -585,3 +585,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Mempertahankan CTA akhir halaman dan section `Pilihan One Day Tour lainnya`.
 - [x] Mempertahankan lima kartu rekomendasi One Day Tour; cache-buster script Bedugul diperbarui agar perubahan terkait dimuat bersama revisi halaman.
 - [ ] Menunggu workflow validasi dan deployment GitHub Pages; belum menyatakan perubahan live sebelum deploy berhasil.
+
+
+### Deskripsi editorial Bedugul Tour tepat di atas footer (1 Januari 2027)
+
+- [x] Menambahkan deskripsi editorial 150 kata yang merangkum perjalanan, tiga destinasi, pilihan Paket Reguler dan All Inclusive, serta layanan perjalanan privat; isi membahas paket dan pengalaman, bukan fitur halaman.
+- [x] Menempatkan section sebagai section terakhir di dalam konten `bedugul-tour.html`, tepat sebelum footer global.
+- [x] Mengatur teks paragraf 15px dengan line-height nyaman, garis pemisah abu-abu lembut, dan jarak vertikal 60px pada desktop; jarak disesuaikan untuk layar kecil.
+- [x] Memperbarui cache-buster stylesheet khusus Bedugul.
+- [ ] Menunggu validasi otomatis dan deployment GitHub Pages.
