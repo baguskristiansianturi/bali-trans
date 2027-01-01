@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(4175, '127.0.0.1', resolve));
 const browser = await chromium.launch({ headless: true });
 const mockTours = Array.from({length:13},(_,index)=>({
-  id:'tour-'+index,product_type:'one_day_tour',commercial_group:'day_tour',slug:index===0?'ubud-and-bedugul-tour':index===1?'bali-lovina-tour':'published-tour-'+index,
+  id:'tour-'+index,product_type:'one_day_tour',commercial_group:'day_tour',status:'published',slug:index===0?'ubud-and-bedugul-tour':index===1?'bali-lovina-tour':'published-tour-'+index,
   name:index===0?'Ubud and Bedugul Tour':index===1?'Bali Lovina Tour':'Published One Day Tour '+index,
   summary:'Paket perjalanan Bali',content:{image_url:'https://images.example.test/tour-'+index+'.jpg',image_alt:'Foto '+index,...(index===0?{public_url:'./ubud-and-bedugul-tour.html'}:index===1?{page_url:'./bali-lovina-tour.html'}:{})},
   rates:[{label:'Reguler',amount:String(650000+index*10000),currency:'IDR',rate_unit:'per_vehicle'},{label:'All Inclusive',amount:String(1100000+index*10000),currency:'IDR',rate_unit:'per_person'}]
@@ -72,7 +72,8 @@ try {
         reviewSectionCount: document.querySelectorAll('#bt-reviews, .bt-review-section, .bt-review-grid, [data-review-carousel]').length,
         promoCards: [...document.querySelectorAll('#bt-special-offers .bt-promo-card')].map(card => ({name:card.querySelector('.bt-promo-copy>strong')?.textContent.trim(),original:card.querySelector('.bt-promo-price del')?.textContent.trim(),discount:card.querySelector('.bt-promo-price strong')?.textContent.trim(),period:card.querySelector('.bt-promo-price em')?.textContent.trim(),imageAlt:card.querySelector('img')?.alt,href:card.querySelector('.bt-promo-link')?.getAttribute('href')})),
         activityCards: [...document.querySelectorAll('#bt-activities .bt-activity-card')].map(card => ({name:card.querySelector('.bt-activity-info strong')?.textContent.trim(),price:card.querySelector('.bt-activity-info small')?.textContent.trim(),alt:card.querySelector('img')?.alt,src:card.querySelector('img')?.getAttribute('src')})),
-        popularTourCards: [...document.querySelectorAll('#bt-popular-tours .bt-activity-card')].map(card => ({name:card.querySelector('.bt-activity-info strong')?.textContent.trim(),label:card.querySelector('.bt-activity-info small')?.textContent.trim(),alt:card.querySelector('img')?.alt,src:card.querySelector('img')?.getAttribute('src'),href:card.querySelector('.bt-activity-link')?.getAttribute('href'),wishlistRef:card.querySelector('[data-wishlist-ref]')?.getAttribute('data-wishlist-ref'),wishlistTitle:card.querySelector('[data-wishlist-title]')?.getAttribute('data-wishlist-title')})),
+        staticHeartCount: document.querySelectorAll('#bt-activities .bt-activity-love, #bt-special-offers .bt-promo-love').length,
+        popularTourCards: [...document.querySelectorAll('#bt-popular-tours .bt-activity-card')].map(card => ({name:card.querySelector('.bt-activity-info strong')?.textContent.trim(),label:card.querySelector('.bt-activity-info small')?.textContent.trim(),alt:card.querySelector('img')?.alt,src:card.querySelector('img')?.getAttribute('src'),href:card.querySelector('.bt-activity-link')?.getAttribute('href'),wishlistRef:card.querySelector('[data-wishlist-ref]')?.getAttribute('data-wishlist-ref'),wishlistTitle:card.querySelector('[data-wishlist-title]')?.getAttribute('data-wishlist-title'),canonicalWishlist:Boolean(card.querySelector('[data-wishlist-ref]'))})),
         destinationLayout: (()=>{const section=document.querySelector('#bt-destinations .bt-discover-row');const copy=section.querySelector('.bt-side-copy');const rail=section.querySelector('.bt-destination-rail');const cards=[...rail.querySelectorAll('.bt-image-card')];return {sectionWidth:section.getBoundingClientRect().width,copyWidth:copy.getBoundingClientRect().width,railWidth:rail.getBoundingClientRect().width,gap:getComputedStyle(rail).gap,cardWidths:cards.slice(0,3).map(card=>card.getBoundingClientRect().width),cardCount:cards.length,overflow:rail.scrollWidth>rail.clientWidth};})(),
         descriptionBottom: hero.querySelector('.bt-hero-content>p').getBoundingClientRect().bottom,
         searchTop: hero.querySelector('#btSearchForm').getBoundingClientRect().top,
@@ -109,7 +110,9 @@ try {
     assert.equal(layout.popularTourCards[1]?.href,'./bali-lovina-tour.html',viewport.label+': configured page URL must be used');
     assert.equal(layout.popularTourCards[2]?.href,'./paket-tour-detail.html?slug=published-tour-2',viewport.label+': fallback must use the shared CMS One Day Tour detail route');
     assert.ok(layout.popularTourCards.every(x=>x.href&&!x.href.includes('full-day-tour-bali.html')),viewport.label+': each card must link to a product detail route, not the general catalogue');
-    assert.ok(layout.popularTourCards.every(x=>x.wishlistRef&&x.wishlistTitle),viewport.label+': every published One Day Tour card must expose a canonical Wishlist product reference');
+    assert.ok(layout.popularTourCards.filter(x=>x.canonicalWishlist).every(x=>x.wishlistRef&&x.wishlistTitle),viewport.label+': every canonical published One Day Tour product must expose a Wishlist reference');
+    assert.ok(layout.popularTourCards.some(x=>!x.canonicalWishlist),viewport.label+': static page fallback without a published CMS product must not expose a fake Wishlist action');
+    assert.equal(layout.staticHeartCount,0,viewport.label+': non-catalog activity and promotional cards must not show decorative Wishlist hearts');
     if (viewport.width > 760) {
       assert.ok(Math.abs(layout.destinationLayout.copyWidth/layout.destinationLayout.sectionWidth-0.35)<0.015, viewport.label + ': destination editorial copy must occupy 35% of the row');
       assert.ok(Math.abs(layout.destinationLayout.railWidth/layout.destinationLayout.sectionWidth-0.65)<0.015, viewport.label + ': destination cards rail must occupy 65% of the row');
@@ -156,6 +159,15 @@ try {
     assert.ok(Math.abs(layout.contentLeft - layout.footerLeft) <= 1, viewport.label + ': homepage content must align with the footer shell edge');
     assert.ok(Math.abs(layout.contentLeft - layout.sectionLeft) <= 1, viewport.label + ': hero and homepage sections must share one horizontal grid');
     assert.ok(['left', 'start'].includes(layout.textAlign), viewport.label + ': hero copy must be left aligned in LTR layout');
+    if(viewport.label==='desktop'){
+      await page.route('https://bali-trans-api-production.up.railway.app/member/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<title>Member Wishlist test</title>'}));
+      await page.locator('#bt-popular-tours [data-wishlist-ref]').first().click();
+      await page.waitForURL(url=>url.pathname==='/member/');
+      const wishlistURL=new URL(page.url());
+      assert.equal(wishlistURL.searchParams.get('wishlist'),'bali-lovina-tour','homepage Wishlist action must pass the canonical published product slug to Member Area');
+      assert.equal(wishlistURL.searchParams.get('wishlist_title'),'Bali Lovina Tour','homepage Wishlist action must pass the product title to Member Area');
+      console.log('PASS homepage tour Wishlist action redirects with canonical product intent');
+    }
     console.log('PASS homepage ' + viewport.label + ' layout: ' + JSON.stringify(layout));
     await page.close();
   }
@@ -166,10 +178,11 @@ try {
   await fallbackPage.route(url => url.href.startsWith('https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?'), route => route.fulfill({status:503,contentType:'application/json',body:'{"error":"temporarily unavailable"}'}));
   await fallbackPage.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
   await fallbackPage.waitForSelector('#bt-popular-tours .bt-activity-card', { timeout: 15000 });
-  const fallbackCards = await fallbackPage.locator('#bt-popular-tours .bt-activity-card').evaluateAll(cards => cards.map(card => ({slug:card.dataset.tourId,name:card.querySelector('strong')?.textContent.trim(),price:card.querySelector('small')?.textContent.trim(),href:card.querySelector('a')?.getAttribute('href')})));
+  const fallbackCards = await fallbackPage.locator('#bt-popular-tours .bt-activity-card').evaluateAll(cards => cards.map(card => ({slug:card.dataset.tourId,name:card.querySelector('strong')?.textContent.trim(),price:card.querySelector('small')?.textContent.trim(),href:card.querySelector('a')?.getAttribute('href'),wishlistRef:card.querySelector('[data-wishlist-ref]')?.getAttribute('data-wishlist-ref')})));
   assert.deepEqual(fallbackCards.map(card=>card.slug), ['bedugul-tour-bali','bali-lovina-tour','ubud-and-bedugul-tour'], 'CMS outage: all existing public One Day Tour pages must remain listed');
   assert.deepEqual(fallbackCards.map(card=>card.price), ['Harga segera tersedia','Harga segera tersedia','Harga segera tersedia'], 'CMS outage: never invent or hardcode tour prices');
   assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html'], 'fallback cards must link to the matching existing public pages');
+  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), [undefined,undefined,undefined], 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   await fallbackPage.close();
   console.log('PASS homepage One Day Tour static-page fallback when CMS is unavailable');
 
