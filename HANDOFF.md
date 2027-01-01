@@ -362,3 +362,7 @@ Catatan suite source validation
 - [x] Menambahkan kredit foto dan tautan halaman sumber serta lisensi Creative Commons untuk memenuhi atribusi; foto dipotong mengikuti rasio kartu.
 - [ ] Menunggu GitHub Pages deploy dan verifikasi URL publik serta pemuatan kelima gambar.
 - Catatan validasi: workflow source validation terakhir gagal pada tes layout kalender rental desktop (scripts/rental-layout-smoke.mjs), bukan pada halaman Bedugul; tes lanjutan tetap perlu dipantau.
+
+
+- [x] Pemeriksaan sumber gambar mengonfirmasi kelima lokasi pada halaman sumber Wikimedia Commons; host thumbnail dikoreksi ke `upload.wikimedia.org` (bukan `thumb.wikimedia.org`) agar URL gambar sesuai pola CDN yang benar.
+- [ ] Deploy ulang setelah koreksi URL gambar pada commit `555b9459d86c8157e6c35d6cbe58924ed9fd8d1c` masih perlu dipastikan.
