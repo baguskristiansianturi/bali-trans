@@ -653,3 +653,8 @@ Admin Dashboard telah disederhanakan pada `admin/dashboard-workspace.js` dan `ad
 Member Wishlist menggunakan API authenticated `/api/v1/member/wishlist` dan tabel PostgreSQL `customer_wishlist_items`. Backend integration test yang ada menguji insert dan ownership (member lain tidak dapat menghapus item). UI daftar/tambah/hapus sudah terhubung; perubahan terbaru menambah aksi langsung Wishlist → Keranjang serta tetap mendukung Wishlist → Holiday Planner. Wishlist mensyaratkan login; guest/localStorage wishlist tidak disediakan.
 
 Validasi terakhir: backend Go tests, admin JS syntax, OpenAPI YAML syntax lulus pada workflow #845. Go vet/build/container dan deploy #6913 masih berjalan saat catatan ini dibuat. Workflow browser #7021 sebelumnya terhenti oleh kegagalan test Contact/Admin inbox (tombol Buka tidak terlihat), bukan karena Wishlist; workflow #7025 harus dicek ulang. Belum ada authenticated live browser test untuk akun member nyata.
+
+
+## Handoff validasi — 2 Januari 2027
+
+Backend workflow #846 lulus penuh: Go tests, Go vet, API build, production container build, JS syntax dan OpenAPI YAML. GitHub Pages deployment #6918 juga lulus. Source checks #7030 lulus untuk syntax, route/content, dan HTML asset references, tetapi browser suite terhenti pada Contact/Admin Inbox smoke test karena test harness tidak mensimulasikan navigasi dashboard dan membiarkan view tetap hidden. Harness diperbaiki pada `scripts/contact-inbox-smoke.mjs`; rerun source/browser suite masih perlu dikonfirmasi. Belum ada inspeksi UI live terautentikasi untuk admin/member.
