@@ -1,4 +1,15 @@
 
+## Validasi sumber terbaru — 1 Januari 2027
+
+- [x] JS syntax check lulus untuk file yang berada di `produk-dan-layanan/` dan `armada/`.
+- [x] Route/content reference check lulus.
+- [x] Local HTML asset reference check lulus setelah seluruh path lama di `about-us.html` dan `detail-mobil-bali.html` diperbarui.
+- [x] Browser package regression run 6698 lulus untuk 3H2M, 4H3M, dan 5H4M–10H9M.
+- [x] GitHub Pages deploy run 6603 SUCCESS untuk commit `f033b7d88c5e6e9c6381eec151b0860f0dc6af2e`.
+- [!] Validation run 6715 berhenti pada rental desktop assertion `live date strip remains visible on desktop only`; path JS rental yang dipindahkan sudah berhasil dimuat dan tes mobile/tablet lulus sebelum assertion desktop. Ini isu responsive rental terpisah dari restrukturisasi folder.
+- [!] Full comprehensive asset audit masih melaporkan baseline lain: sitemap belum memuat alias `detail-mobil-bali.html` dan template dinamis `paket-tour-detail.html`, serta inline scripts tersisa pada `bedugul-booking.html` dan `member-area.html`. Tidak diubah dalam scope folder ini.
+
+
 ## Page-family asset ownership — 1 January 2027
 
 - Transport Services CSS/JS are grouped under `produk-dan-layanan/transport-services/`: rental, airport transfer/checkout, intercity, port, legacy transport hub, and private-tour page assets. 19 files moved; 10 HTML entrypoints updated without changing their public URLs.
