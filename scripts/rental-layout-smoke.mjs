@@ -57,7 +57,7 @@ try {
       assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),0,viewport.label+': tablet/mobile render no availability dates');
       assert.equal(availabilityRequestCount,0,viewport.label+': tablet/mobile do not fetch the seven-day availability preview');
     }else{
-      await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
+      await availabilityStrip.locator('.bt-availability-date').first().waitFor({state:'visible',timeout:15000});
       await page.waitForFunction(() => {
         const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
         return card?.querySelector('.bt-availability-date.is-partner-pending');
