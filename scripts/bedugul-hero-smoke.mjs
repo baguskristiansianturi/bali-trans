@@ -125,21 +125,23 @@ try {
     const actual = await heroAudit(bedugul, '.one-day-tour-hero');
     const spacingAudit = await bedugul.evaluate(() => {
       const pairs = [
-        ['MENJELAJAHI BEDUGUL', '.tour-benefits', '.tour-description-section'],
-        ['3 DESTINASI UTAMA', '.tour-description-section', '.tour-places-section'],
-        ['RANGKAIAN PERJALANAN', '.tour-places-section', '.tour-itinerary-section'],
-        ['PENAWARAN', '.tour-itinerary-section', '#tour-pricing'],
-        ['PERTANYAAN UMUM', '.tour-details-grid', '.tour-faq-section'],
-        ['MULAI RENCANAKAN PERJALANAN', '.tour-faq-section', '.tour-final-cta'],
-        ['JELAJAHI LEBIH LANJUT', '.tour-final-cta', '.tour-related-section'],
-        ['Kartu terakhir ke batas footer', '.tour-related-section', '.bt-site-footer']
+        ['Keunggulan ke pengantar', '.tour-benefits', '.tour-description-section', 60],
+        ['Pengantar ke destinasi', '.tour-description-section', '.tour-places-section', 60],
+        ['Destinasi ke itinerary', '.tour-places-section', '.tour-itinerary-section', 60],
+        ['Itinerary ke penawaran', '.tour-itinerary-section', '#tour-pricing', 60],
+        ['Penawaran ke alasan dan FAQ', '#tour-pricing', '.tour-why-faq-section', 60],
+        ['Alasan dan FAQ ke ulasan', '.tour-why-faq-section', '.tour-reviews-section', 60],
+        ['Ulasan ke CTA akhir', '.tour-reviews-section', '.tour-final-cta', 60],
+        ['CTA akhir ke tur terkait', '.tour-final-cta', '.tour-related-section', 60],
+        ['Tur terkait ke editorial', '.tour-related-section', '.bedugul-editorial-description', 40],
+        ['Editorial ke footer bersama', '.bedugul-editorial-description', '.bt-site-footer', 50]
       ];
-      return pairs.map(([label, previous, next]) => {
+      return pairs.map(([label, previous, next, expected]) => {
         const a=document.querySelector(previous), b=document.querySelector(next);
-        return {label,gap:a&&b?Number((b.getBoundingClientRect().top-a.getBoundingClientRect().bottom).toFixed(2)):null};
+        return {label,expected,gap:a&&b?Number((b.getBoundingClientRect().top-a.getBoundingClientRect().bottom).toFixed(2)):null};
       });
     });
-    for (const item of spacingAudit) assert.ok(Math.abs(item.gap-60)<=1, 'Bedugul section spacing must be 60px at '+width+'px: '+JSON.stringify(item));
+    for (const item of spacingAudit) assert.ok(item.gap!==null && Math.abs(item.gap-item.expected)<=1, 'Bedugul section spacing mismatch at '+width+'px: '+JSON.stringify(item));
     console.log('PASS 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
 
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
@@ -207,15 +209,22 @@ try {
       assert.notEqual(pageNav.secondaryDisplay, 'none');
     }
     const cardAudit = await bedugul.evaluate(() => {
-      const row = document.querySelector('.tour-recommendation-row');
-      const cards = [...document.querySelectorAll('.tour-recommendation-card')];
-      return { display: getComputedStyle(row).display, columns: getComputedStyle(row).gridTemplateColumns, count: cards.length, cards: cards.map(card => ({display:getComputedStyle(card).display, imageHeight:card.querySelector('img')?.getBoundingClientRect().height, bodyDisplay:getComputedStyle(card.querySelector('.tour-recommendation-body')).display, title:card.querySelector('strong')?.textContent.trim()})) };
+      const destinationRow = document.querySelector('.tour-places-section .tour-recommendation-row');
+      const relatedRow = document.querySelector('.tour-related-section .tour-recommendation-row');
+      const destinationCards = [...document.querySelectorAll('.tour-places-section .tour-recommendation-card')];
+      const relatedCards = [...document.querySelectorAll('.tour-related-section .tour-recommendation-card')];
+      const cards = [...destinationCards, ...relatedCards];
+      return {destinationCount:destinationCards.length,relatedCount:relatedCards.length,destinationColumns:getComputedStyle(destinationRow).gridTemplateColumns,relatedDisplay:getComputedStyle(relatedRow).display,relatedColumns:getComputedStyle(relatedRow).gridTemplateColumns,cards:cards.map(card=>({display:getComputedStyle(card).display,imageHeight:card.querySelector('img')?.getBoundingClientRect().height,bodyDisplay:getComputedStyle(card.querySelector('.tour-recommendation-body')).display,title:card.querySelector('strong')?.textContent.trim()}))};
     });
-    assert.equal(cardAudit.display, 'grid', 'Recommendation cards must render in a grid at ' + width + 'px');
-    assert.equal(cardAudit.count, 6, 'Bedugul page must render three destination cards and three related tour cards');
+    assert.equal(cardAudit.destinationCount, 3, 'Bedugul must retain exactly three destination cards');
+    assert.equal(cardAudit.relatedCount, 5, 'Bedugul must retain exactly five related tour cards');
+    assert.equal(cardAudit.relatedDisplay, 'grid', 'Related tour cards must render in a grid at ' + width + 'px');
     assert.ok(cardAudit.cards.every(card => card.imageHeight > 100 && card.bodyDisplay === 'flex' && card.title), 'Every recommendation card must have a visible image and structured body: ' + JSON.stringify(cardAudit));
-    if (width <= 700) assert.ok(cardAudit.cards.every(card => card.display === 'grid'), 'Mobile recommendation cards must use the horizontal image/content layout');
-    console.log('PASS homepage master hero + cards + shared navbar ' + width + 'px ' + JSON.stringify(cardAudit));
+    if (width <= 700) {
+      assert.equal(cardAudit.relatedColumns.split(' ').length, 1, 'Related tour cards must stack in one column on mobile');
+      assert.ok(cardAudit.cards.every(card => card.display === 'grid'), 'Mobile recommendation cards must use the horizontal image/content layout');
+    }
+    console.log('PASS homepage master hero + 3 destination cards + 5 related cards + shared navbar ' + width + 'px ' + JSON.stringify(cardAudit));
   }
 
   for (const page of [homepage, bedugul]) {
