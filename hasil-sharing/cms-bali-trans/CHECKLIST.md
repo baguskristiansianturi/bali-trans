@@ -1921,3 +1921,15 @@ Catatan CI tambahan
 - [!] Browser workflow #7030 terhenti pada Contact/Admin Inbox smoke test. Penyebabnya test harness membuat halaman contact workspace tanpa memasang event navigasi dashboard sehingga view tetap `hidden`; tombol `Buka` ditemukan tetapi tidak visible. Script `scripts/contact-inbox-smoke.mjs` sudah diperbaiki agar harness menyertakan perilaku navigasi yang memang disediakan dashboard. Perlu rerun workflow setelah commit koreksi.
 - [ ] Rerun source/browser workflow dan authenticated browser verification Wishlist/Admin.
 - [ ] Verifikasi UI langsung pada sesi admin/member live belum dilakukan; GitHub Pages berhasil deploy, tetapi web inspection tool tidak dapat membuka URL pada sesi ini.
+
+
+## Wishlist homepage tersambung ke Member Area — 2 Januari 2027
+
+- [x] Tombol hati pada kartu One Day Tour homepage sekarang meneruskan slug dan nama produk kanonis ke Member Area Railway melalui parameter `wishlist` dan `wishlist_title`.
+- [x] Setelah sesi member aktif (termasuk setelah login), Member Area memeriksa Wishlist, menghindari duplikasi, menyimpan item melalui `POST /api/v1/member/wishlist`, membersihkan parameter intent dari URL, lalu membuka tab Wishlist.
+- [x] Kontrol Wishlist hanya ditampilkan untuk produk katalog kanonis yang memiliki ID dan status `published`. Halaman statis yang belum memiliki record katalog tetap tampil sebagai halaman publik, tetapi tidak diberi tombol Wishlist palsu.
+- [x] Tombol hati dekoratif di kartu aktivitas/promosi statis yang belum terhubung ke produk kanonis dihapus; tidak ada lagi kontrol Wishlist yang hanya mengubah ikon.
+- [x] `index.html` dan `member/index.html` cache-busting version diperbarui.
+- [x] Browser homepage smoke #7047: layout 320/390/768/1280, data CMS, fallback halaman statis, dan redirect Wishlist dengan slug/nama kanonis PASS.
+- [x] Backend workflow #850: Go tests, vet, build API, production container PASS. GitHub Pages deployment #6935 PASS.
+- [!] Source workflow #7047 kemudian terhenti pada `rental-layout-smoke` karena strip tanggal desktop tidak terlihat; langkah homepage Wishlist sebelumnya PASS. Test tersebut menghentikan langkah berikutnya sehingga authenticated Admin CMS/Member Area browser tests pada workflow tersebut dilewati. Backend Wishlist tetap memiliki integration test ownership; belum ada sesi browser member live yang diautentikasi.
