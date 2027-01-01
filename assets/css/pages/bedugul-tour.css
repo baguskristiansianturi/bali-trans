@@ -315,8 +315,8 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
 
 
 /* Editorial package description placed immediately above the shared footer. */
-.one-day-tour-page .bedugul-editorial-description{margin:60px 0 0;padding:60px 0;border-top:1px solid #e7edf1}
-.one-day-tour-page .bedugul-editorial-inner{max-width:980px;margin:0 auto}
+.one-day-tour-page .bedugul-editorial-description{box-sizing:border-box;width:100%;margin:60px 0 0;padding:60px 0;border-top:1px solid #e7edf1}
+.one-day-tour-page .bedugul-editorial-inner{width:100%;max-width:none;margin:0}
 .one-day-tour-page .bedugul-editorial-inner h2{margin:0 0 16px;color:var(--ink);font-size:22px;font-weight:650;line-height:1.35;letter-spacing:-.02em}
 .one-day-tour-page .bedugul-editorial-inner p{margin:0;color:var(--body);font-size:15px;line-height:1.85;font-weight:400}
-@media(max-width:700px){.one-day-tour-page .bedugul-editorial-description{margin-top:44px;padding:42px 0 52px}.one-day-tour-page .bedugul-editorial-inner h2{font-size:20px}.one-day-tour-page .bedugul-editorial-inner p{font-size:15px;line-height:1.8}}
+@media(max-width:700px){.one-day-tour-page .bedugul-editorial-description{margin-top:44px;padding:42px 0 60px}.one-day-tour-page .bedugul-editorial-inner h2{font-size:20px}.one-day-tour-page .bedugul-editorial-inner p{font-size:15px;line-height:1.8}}
