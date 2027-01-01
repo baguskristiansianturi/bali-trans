@@ -1,3 +1,13 @@
+
+## Page source organization — 1 January 2027
+
+- Multi-day tour source files moved from `paket-wisata/` to `produk-dan-layanan/paket-wisata-bali/`. Eight duration folders now use their current route/page slugs for 3H2M–10H9M.
+- Updated script/style references in `index.html`, `paket-wisata-bali.html`, and the 3H2M/4H3M entrypoints. Public page URLs were preserved.
+- Added `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md` to map customer service, One Day Tour, Multi-Day, Transport Services, Armada, activities/experiences, editorial and internal pages. Only Multi-Day source has been physically moved so far; remaining families are next migration batches.
+- Browser regression run 6698 passed 3H2M, 4H3M, and 5H4M–10H9M on mobile. The workflow later failed on a separate Bedugul CMS selector timeout (`#bedugul-title`).
+- GitHub Pages deployment run 6586 succeeded for commit `bfdee830f322708351e3a8704c78b46b4547accd`.
+- No page was deleted. Pages marked NOINDEX/REDIRECT/REVIEW are not assumed unused; remove only after inbound-link and dependency audit.
+
 # Bali Trans — Handoff
 
 ## Verified work — 1 January 2027: rental cards and fleet availability
