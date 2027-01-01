@@ -295,3 +295,15 @@ body.sidebar-open .bt-menu-scrim { display:block; }
   .bt-mobile-nav { display:grid; }
   .bt-mobile-nav button { min-height:48px; }
 }
+
+
+/* Admin navigation: six concise work areas with expandable submenus. */
+.bt-nav-group { margin:3px 0 5px; }
+.bt-nav-group-toggle { width:100%; min-height:34px; padding:7px 12px; display:flex; align-items:center; justify-content:space-between; border:0; border-radius:7px; background:transparent; color:#9bb6d0; text-align:left; font-size:10px; font-weight:800; letter-spacing:.025em; cursor:pointer; }
+.bt-nav-group-toggle:hover,.bt-nav-group.is-open>.bt-nav-group-toggle { color:#fff; background:rgba(255,255,255,.07); }
+.bt-nav-chevron { font-size:14px; transition:transform .18s ease; }
+.bt-nav-group.is-open .bt-nav-chevron { transform:rotate(180deg); }
+.bt-nav-group-items { padding:2px 0 3px 7px; }
+.bt-nav-group-items[hidden] { display:none; }
+.bt-nav-group-items .side-link { margin:2px 0; }
+@media(max-width:700px) { .bt-nav-group-toggle { min-height:40px; font-size:11px; } .bt-nav-group-items { padding-left:5px; } }
