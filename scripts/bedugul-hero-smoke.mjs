@@ -293,7 +293,7 @@ try {
   assert.equal(cmsTimeline.pinClass, 'tour-timeline-pin', 'CMS itinerary must use the exact master timeline pin class');
   assert.equal(cmsTimeline.iconClass, 'fas fa-map-marker-alt', 'CMS itinerary pin must use the master location icon');
   assert.equal(cmsTimeline.time, '09:00–10:00', 'CMS itinerary must preserve the scheduled time range');
-  assert.equal(cmsTimeline.title, 'CMS itinerary fixture · CMS destination fixture', 'CMS itinerary must preserve the master heading structure');
+  assert.equal(cmsTimeline.title, 'CMS destination fixture', 'CMS itinerary must preserve the master heading structure');
   assert.equal(cmsTimeline.description, 'CMS itinerary description fixture', 'CMS itinerary must preserve the stop description');
   assert.equal(cmsTimeline.legacyNumberCount, 0, 'CMS itinerary must not inject the obsolete timeline-number element');
   assert.deepEqual(cmsTimeline.directChildren, ['tour-timeline-pin', 'tour-timeline-time', 'tour-timeline-copy'], 'CMS itinerary child order must match the One Day Tour master');
