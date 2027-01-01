@@ -343,3 +343,10 @@ Percobaan langsung terbaru pada workspace yang sama, dengan konfigurasi Docker/F
 - [x] Regression test ditambah untuk kondisi API CMS 503: ketiga halaman publik tetap tampil, tautannya benar, dan harga tidak dibuat-buat.
 - [ ] Menunggu hasil homepage browser smoke, validasi repository, dan deployment GitHub Pages untuk commit perbaikan ini.
 - [ ] Pemeriksaan langsung API produksi masih belum dapat dilakukan dari lingkungan pemeriksaan ini; daftar halaman publik tetap dipastikan tampil tanpa bergantung pada API.
+
+
+## Arahan Admin Dashboard dan Wishlist — 2 Januari 2027
+
+CMS adalah bagian dari satu Admin Dashboard operasional yang sederhana. Navigasi dikelompokkan menjadi Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, dan Pengaturan. CMS mengelola Terbitkan/Live, Tahan, Ubah Harga, serta Unggulkan untuk promosi homepage “Spesial Untuk Anda — Promo & Penawaran”. Unggulkan adalah merchandising, bukan audit dan bukan otomatis diskon. Audit konten/SEO/kode/responsif/keamanan tetap tanggung jawab developer di luar CMS.
+
+Wishlist Member Area wajib menjadi fitur backend nyata: data PostgreSQL per member, tambah/daftar/hapus, guest-to-member merge, sinkronisasi lintas sesi/perangkat, dan integrasi ke keranjang/booking/itinerary. Ikon hati atau localStorage saja tidak dihitung aktif. Kontrak minimal dan acceptance tests tercatat di `MASTER-BACKEND-FOUNDATION.md` serta `CHECKLIST.md`. Implementasi belum diverifikasi aktif; audit kode aktual harus mendahului penambahan route/migration agar tidak duplikatif.
