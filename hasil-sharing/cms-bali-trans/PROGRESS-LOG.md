@@ -1,3 +1,10 @@
+## 1 Januari 2027 — koreksi final jarak Seat/Luggage desktop
+
+- Koreksi terbaru membatalkan interpretasi restore padding 30px pada catatan sebelumnya: aturan desktop kini mengatur posisi judul/tahun ke 20px dan Seat/Luggage ke 10px.
+- Seat/Luggage tetap berada di grid row/kolom spesifikasi yang sama dengan harga; jarak vertikal dari label tahun dijaga sekitar 10px, tidak menempel.
+- Perubahan hanya pada breakpoint desktop min-width 1025px; tablet/mobile dan kolom harga tidak diubah.
+- CSS commit dan dokumentasi dicatat sebelum status final; browser regression serta GitHub Pages harus sukses dan hasil halaman publik diperiksa sebelum menyatakan tuntas.
+
 ## 1 Januari 2027 — restore posisi Seat/Luggage
 
 - Commit `dbf9625ddf69e08c3916c249c8f40cc9c937f4ea` mengembalikan padding atas spesifikasi kendaraan desktop dari 10px menjadi 30px. Inilah override pada commit `ec14f4a` yang mengangkat posisi Seat/Luggage.
