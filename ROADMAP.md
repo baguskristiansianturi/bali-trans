@@ -900,5 +900,12 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Browser regression khusus halaman baru lulus pada workflow #7086, mencakup 12 section master, lima destinasi, lima kartu terkait Bedugul, tujuh titik itinerary, enam FAQ, dua paket, empat viewport, dan tidak ada horizontal overflow.
 - [x] Browser regression Bedugul lulus pada workflow #7086; kartu North Waterfall aktif dan dua rencana lainnya tetap non-interaktif.
 - [x] GitHub Pages deployment #6974 SUCCESS untuk commit `69b40474b975477ebcaf0cd0b64c251390f09783`.
-- [ ] Workflow validasi repository penuh masih berjalan pada tes rental layout yang terpisah dari halaman One Day Tour. Hasil workflow penuh belum diklaim selesai.
+- [!] Workflow validasi repository #7086 berakhir FAILURE pada tes terpisah `scripts/rental-layout-smoke.mjs:75` karena date strip kalender desktop terbaca `display:none`. Browser smoke halaman North Waterfall & Bedugul dan Bedugul sudah PASS sebelum langkah rental; kegagalan tersebut tidak berasal dari halaman One Day Tour.
 - [ ] Web reader tidak dapat membuka URL publik dalam sesi pemeriksaan; verifikasi deploy berasal dari GitHub Pages workflow dan verifikasi tampilan berasal dari browser smoke.
+
+
+## Hasil akhir validasi repository #7086 — 2 Januari 2027
+
+- [x] Langkah source checks, local asset references, shared shell, Contact/Admin inbox, Bedugul hero, Ubud & Bedugul, North Waterfall & Bedugul, serta homepage smoke lulus.
+- [!] Workflow penuh berhenti pada rental layout smoke `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop `display:none`, padahal tes mengharapkan tampil. Ini isu terpisah dari halaman One Day Tour dan sudah ada dalam catatan pekerjaan rental.
+- [x] GitHub Pages deployment run #6974 SUCCESS untuk halaman One Day Tour; deployment dokumentasi lanjutan akan diverifikasi terpisah.
