@@ -57,7 +57,7 @@ try {
       assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),0,viewport.label+': tablet/mobile render no availability dates');
       assert.equal(availabilityRequestCount,0,viewport.label+': tablet/mobile do not fetch the seven-day availability preview');
     }else{
-      await availabilityStrip.locator('.bt-availability-date').first().waitFor({state:'visible',timeout:15000});
+      await availabilityStrip.locator('.bt-availability-date').first().waitFor({state:'attached',timeout:15000});
       await page.waitForFunction(() => {
         const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
         return card?.querySelector('.bt-availability-date.is-partner-pending');
@@ -71,7 +71,10 @@ try {
       assert.ok(await blockedDate.evaluate(el=>el.classList.contains('is-unavailable')),viewport.label+': backend blocked status overrides a contradictory available=true flag');
       const unknownDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Rush'}).locator('.bt-availability-date').first();
       assert.ok(await unknownDate.evaluate(el=>el.classList.contains('is-unknown')),viewport.label+': a missing backend status never becomes green from available=true alone');
-      assert.notEqual(await availabilityStrip.evaluate(el=>getComputedStyle(el).display),'none',viewport.label+': live date strip remains visible on desktop only');
+      const previewLayout=await availabilityStrip.evaluate(el=>({display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility,height:el.getBoundingClientRect().height}));
+      assert.notEqual(previewLayout.display,'none',viewport.label+': live date strip remains visible on desktop only');
+      assert.equal(previewLayout.visibility,'visible',viewport.label+': desktop date strip is not visibility-hidden');
+      assert.ok(previewLayout.height>0,viewport.label+': desktop date strip has visible layout height');
       assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),7,viewport.label+': all seven daily statuses remain rendered on desktop');
       assert.equal(availabilityRequestCount,7,viewport.label+': seven daily checks run only on desktop');
     }
