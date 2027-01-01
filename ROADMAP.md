@@ -986,4 +986,5 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Nama destinasi terakhir diselaraskan persis dengan permintaan: **Crystal Bay Beach** (halaman detail, browser smoke, dan inventaris).
 
 - [x] Pembaruan nama **Crystal Bay Beach** dan copy destinasi dipublikasikan; GitHub Pages build dan deploy sukses pada workflow run `53191404510` setelah commit halaman `89e03e2397c50493bc95300473a5ce7dc4757d34`.
-- [ ] Validasi repository terbaru `53191404501` masih berjalan; smoke khusus West Nusa Penida belum mencapai step-nya pada pemeriksaan terakhir. Validasi run sebelumnya pernah gagal di tes rental master desktop sticky layout yang tidak terkait halaman tur ini.
+- [x] Browser smoke khusus West Nusa Penida lulus pada empat viewport (320, 390, 768, 1280 px), termasuk empat destinasi dengan nama **Crystal Bay Beach**, empat tautan tur terkait, 15 waktu itinerary, dan tanpa horizontal overflow.
+- [ ] Validasi repository `53191404501` masih berjalan pada tes rental master desktop sticky layout; ini terpisah dari halaman tur. Validasi sebelumnya pernah gagal pada tes rental yang sama.
