@@ -520,3 +520,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Menambahkan hover/focus background abu-biru sangat muda pada tiap item alasan dan FAQ; FAQ yang sedang terbuka mempertahankan highlight lembut.
 - [x] Mempertahankan dua kolom desktop, susunan bertumpuk di tablet/mobile, lima kelebihan, dan maksimal enam FAQ.
 - [ ] Menunggu validasi workflow dan deployment GitHub Pages untuk revisi visual ini.
+
+
+### Penegasan visual terbuka — Bedugul Why & FAQ (1 Januari 2027)
+
+- [x] Cache stylesheet diberi versi baru agar browser meminta CSS terbaru.
+- [x] Override akhir memastikan kedua panel tidak memiliki border, radius, background panel, outline, maupun shadow.
+- [x] Item kelebihan dan FAQ hanya memakai garis bawah lembut; hover/focus/open memakai latar abu-biru muda.
+- [x] Penanda nomor dibuat tipografi sederhana tanpa lingkaran/border.
+- [ ] Menunggu deployment dan verifikasi workflow setelah perubahan terakhir.
