@@ -44,7 +44,7 @@ try {
       const audit = await page.evaluate(() => {
         const one = selector => document.querySelector(selector);
         const rect = el => { const r=el.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; };
-        const header=one('.bt-site-header'), headerShell=one('.bt-site-header .bt-shell');
+        const header=one('.bt-site-header'), headerShell=one('.bt-site-header .bt-header-row');
         const hero=one('.bt-customer-hero'), content=hero.querySelector('.bt-hero-content');
         const footerShell=one('.bt-site-footer .bt-footer-inner');
         return {
