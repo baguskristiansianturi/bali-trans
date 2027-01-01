@@ -1848,3 +1848,9 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Catatan operasional: dashboard tidak membuat unit fisik otomatis. Jumlah tersedia tetap nol sampai inventaris unit nyata atau suplai mitra yang terkonfirmasi dicatat; status tersebut kini dijelaskan, bukan disamarkan sebagai ketersediaan.
 
 - Cache-buster stylesheet halaman rental dinaikkan ke `20270101-desktop-year-spec-gap-10` melalui commit `ae44126a8fe1c345be318c7bbee2916d2f689f20` agar browser memuat CSS yang telah dikoreksi.
+
+## 1 Januari 2027 — verifikasi koreksi Seat/Luggage desktop
+
+- Browser step `Test desktop-only rental availability cards` pada workflow `53071229752` selesai SUCCESS. Assertion mengukur jarak awal Seat/Luggage dari label tahun (maksimum 15,5px) dan alignment container spesifikasi dengan harga (selisih pusat maksimum 8px); keduanya lulus pada desktop.
+- GitHub Pages deploy run `53071247266` completed SUCCESS pada commit `ceb572198935df89a1d6a3c2e5bcd5009389f9f5`.
+- Tahap lain workflow rental (dashboard schedule smoke) dan validasi struktur global masih berjalan saat catatan dibuat. Hasil tersebut tidak mengubah kelulusan tes desktop kartu armada.
