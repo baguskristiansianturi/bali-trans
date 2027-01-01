@@ -170,7 +170,7 @@ jobs:
         shell: bash
         run: node scripts/east-nusa-penida-tour-smoke.mjs
 
-      - name: Run West Nusa Penida One Day Tour responsive tests
+      - name: Run West Nusa Penida One Day Tour responsive tests (four viewports)
         shell: bash
         run: node scripts/west-nusa-penida-tour-smoke.mjs
 
