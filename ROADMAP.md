@@ -1035,3 +1035,13 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Browser smoke West and East Nusa Penida lulus kembali pada empat viewport pada run #53193352524; homepage smoke juga lulus.
 - [x] GitHub Pages build dan deploy versi final sukses pada run #53193352559.
 - [!] Validasi penuh run #53193352524 berakhir FAILURE hanya pada tes rental master desktop sticky layout; seluruh langkah One Day Tour dan homepage yang dijalankan sebelumnya lulus. Tidak ada perubahan pada file rental.
+
+
+### Perbaikan autoplay Promo & Penawaran homepage — 2 Januari 2027
+
+- [x] Browser regression test khusus carousel promo ditambahkan untuk viewport mobile dan desktop: auto-advance 3 detik, pause saat hover/focus, dan resume setelah interaksi selesai.
+- [x] Tes pertama mereproduksi kegagalan pada mobile: posisi rail tetap `scrollLeft=0` setelah 3,6 detik.
+- [x] Akar masalah ditemukan: `initHomeInteractivity()` dideklarasikan dua kali pada scope global—versi homepage di `views/home.js` tertimpa versi placeholder pada `interactions.js`. Akibatnya inisialisasi homepage (termasuk promo carousel) tidak pernah dipanggil.
+- [x] Fungsi homepage diganti nama menjadi `initHomeViewInteractivity()` dan pemanggil di `navigation.js` diselaraskan; cache-buster kedua script diperbarui.
+- [ ] Browser regression test setelah perbaikan harus lulus pada mobile dan desktop.
+- [ ] Deployment GitHub Pages untuk commit perbaikan akhir harus sukses dan homepage publik diperiksa.
