@@ -279,3 +279,8 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 - [x] Pemeriksaan sintaks JavaScript, route/content references, local HTML assets, dan SEO monitor lulus.
 - [ ] Workflow repository keseluruhan berstatus FAILURE pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: strip kalender armada desktop terbaca `display:none` padahal tes mengharapkan tampil. Tes khusus Ubud and Bedugul Tour sudah SUCCESS sebelum tes rental; kegagalan tidak berasal dari halaman baru.
 - [ ] Deployment Pages untuk commit dokumentasi/kode terbaru `73aae6db0327e85975dbee430f3afbdae54af786` masih berstatus PENDING di GitHub Actions; build/deploy terminal belum dapat dikonfirmasi. Jangan nyatakan URL preview terbaru live sebelum job deploy sukses.
+
+
+## Inventaris halaman produk One Day Tour
+
+Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-DAY-TOUR-INVENTORY.md`](./ONE-DAY-TOUR-INVENTORY.md). Gunakan inventaris tersebut untuk menghitung dan menyajikan daftar halaman; jangan menghitung file template/preview ini atau halaman katalog sebagai halaman produk. Setiap halaman turunan baru wajib didaftarkan setelah file detail benar-benar dibuat, beserta URL dan status aktualnya.
