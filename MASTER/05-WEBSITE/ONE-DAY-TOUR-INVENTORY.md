@@ -14,7 +14,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Dibuat · tercantum di sitemap |
 | 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
-| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Dibuat · menunggu verifikasi deployment |
+| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Dibuat · GitHub Pages deployment sukses (run 7005) |
 
 ## Rencana halaman berikutnya — belum dibuat
 
@@ -78,3 +78,14 @@ Satu kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki 
 - [x] Bagian rekomendasi dibatasi lima kartu; seluruh halaman Bedugul terkait saling menghubungkan halaman detail yang sudah dibuat. Hanya Bedugul & Tanah Lot yang tetap planned dan tidak dapat diklik.
 - [x] Katalog One Day Tour dan sitemap diperbarui; jumlah katalog menjadi 24 pilihan dan inventaris halaman detail menjadi 5.
 - [ ] Menunggu browser smoke dan deployment GitHub Pages.
+
+
+### Verifikasi halaman Bedugul & Jatiluwih — 2 Januari 2027
+
+- [x] Browser smoke halaman baru lulus pada workflow validasi #7117 untuk viewport 320, 390, 768, dan 1280 px.
+- [x] Browser regression Bedugul hero/kartu rekomendasi lulus; kartu Bedugul & Jatiluwih aktif, sedangkan Bedugul & Tanah Lot tetap planned/non-klik.
+- [x] Browser smoke Ubud & Bedugul dan North Waterfall & Bedugul lulus setelah semua daftar terkait diseragamkan menjadi maksimal lima kartu.
+- [x] Pemeriksaan JavaScript syntax, route/content references, dan local HTML asset references lulus.
+- [x] GitHub Pages deployment run #7005 SUCCESS untuk commit `a622d59649039ab3ba5fe605f9bb89bcad22ac3e`.
+- [!] Workflow validasi repository #7117 gagal hanya pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none`. Seluruh smoke test One Day Tour terkait sudah lulus sebelum langkah rental tersebut.
+- [ ] Web reader tidak dapat membuka URL publik secara langsung pada sesi ini; status live dikonfirmasi dari GitHub Pages deployment run, sedangkan layout diuji melalui browser smoke lokal di workflow.
