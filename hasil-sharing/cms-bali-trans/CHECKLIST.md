@@ -1,3 +1,11 @@
+## 1 Januari 2027 — koreksi jarak Seat/Luggage desktop (menggantikan restore 30px)
+
+- [x] Judul/tahun kendaraan desktop dikembalikan ke padding atas 20px.
+- [x] Seat/Luggage desktop menggunakan padding atas 10px pada baris spesifikasi; target jarak sekitar 10px dari tahun kendaraan, tanpa menempel.
+- [x] Harga tetap berada pada kolom/baris spesifikasi yang sama dan tidak diubah.
+- [x] Tablet dan mobile tidak diubah.
+- [~] Menunggu browser regression dan deployment GitHub Pages; belum dinyatakan selesai sebelum hasil live diverifikasi.
+
 ## 1 Januari 2027 — pemulihan posisi Seat/Luggage kartu armada
 
 - [x] Menelusuri regresi ke override desktop pada `assets/css/pages/private-transport.css`: `padding-top:10px` mengangkat Seat/Luggage dibanding posisi sebelum commit perbaikan terakhir.
