@@ -142,6 +142,10 @@ jobs:
         shell: bash
         run: node scripts/customer-service-shell-smoke.mjs
 
+      - name: Run Contact page submission and Admin inbox browser tests
+        shell: bash
+        run: node scripts/contact-inbox-smoke.mjs
+
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
