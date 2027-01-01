@@ -720,3 +720,15 @@ Catatan suite repository — 1 Januari 2027
 - [x] Mendokumentasikan batas kata per area agar konten mengikuti kapasitas layout, bukan ditulis terlalu panjang lalu dipaksa masuk.
 - [x] Overview: judul 5–9 kata, paragraf 15–25 / 12–20 / 12–20 kata (ketiga opsional), total isi maksimal 65 kata.
 - [x] Pedoman mencakup seluruh komponen template dan prinsip akurasi, anti-pengulangan, serta pengecekan mobile.
+
+
+## 1 Januari 2027 — koreksi master One Day Tour dan propagasi ke Bedugul
+
+- [x] Menegaskan `one-day-tour-template.html` sebagai sumber master; `bedugul-tour.html` adalah halaman turunan, bukan master.
+- [x] Memusatkan palet editorial master ke `assets/css/pages/one-day-tour-master.css` tanpa selector yang hanya menargetkan halaman preview.
+- [x] Memuat stylesheet master bersama pada `one-day-tour-template.html` dan `bedugul-tour.html`, sehingga judul section konten menjadi hitam 100% dan deskripsi menjadi hitam 80%; hero dan closing CTA tetap dikecualikan.
+- [x] Menghapus stylesheet palet lama yang hanya berlaku untuk preview agar tidak ada sumber aturan ganda.
+- [x] Mempertahankan konten, metadata SEO, harga, itinerary, foto, review, dan tautan booking Bedugul; tidak menyalin konten demo Ubud ke halaman produk.
+- [x] Memperbarui dokumentasi master dan design-system agar kepemilikan template tidak lagi tertukar.
+- [ ] Jalankan regression khusus Bedugul dan cek hasil deploy Pages sebelum menyatakan perubahan terverifikasi.
+- [ ] Catatan batas teknis: CSS/visual master kini shared dan langsung berlaku ke halaman yang memuat file tersebut. HTML masih statis per halaman; propagasi otomatis perubahan markup/struktur memerlukan refactor shared partial/build renderer dan belum diklaim selesai.
