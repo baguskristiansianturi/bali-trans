@@ -1,3 +1,10 @@
+## 1 Januari 2027 — pemulihan pengujian detail booking Dashboard Admin
+
+- [x] Browser smoke API Admin kini menyediakan respons backend simulasi untuk riwayat follow-up dan dokumen booking, sesuai endpoint yang dipanggil oleh detail reservasi.
+- [x] Pengujian menunggu panel follow-up dan kontrol transisi status booking benar-benar tampil sebelum melanjutkan pengujian status/alokasi.
+- [~] Menunggu GitHub Actions pada commit `b1d30db8037192024dc32f9f24df678ec6aaea8e`; belum menandai alur booking dashboard lulus sebelum workflow selesai.
+- [ ] Setelah smoke penuh lulus, lanjutkan audit kalender armada: blokir manual dari Dashboard Admin harus menjadi sumber status availability API/website, termasuk tanggal dan rentang waktu.
+
 ## 1 Januari 2027 — perbaikan kalender lead time sewa mobil lintas perangkat
 
 - [x] Preview ketersediaan 7 hari dari API backend sekarang dimuat pada desktop, tablet, dan mobile; sebelumnya loader sengaja berhenti di bawah 1025px.
