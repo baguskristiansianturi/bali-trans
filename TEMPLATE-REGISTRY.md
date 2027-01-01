@@ -1,6 +1,6 @@
 # Bali Trans — Template & Component Registry
 
-Updated: 1 November 2026
+Updated: 1 January 2027
 
 This file is the canonical index of reusable layouts and shared components. When a page or component is approved, update its status and source path here. Do not create a new visual system for an existing page family.
 
@@ -25,6 +25,7 @@ This file is the canonical index of reusable layouts and shared components. When
 | Car rental booking | `car-rental-booking.html` | `assets/css/pages/car-rental-booking.css`, `assets/js/pages/car-rental-booking.js` | Frontend flow implemented 13 Dec 2026; backend/payment gateway not connected; awaiting live visual QA |
 | Tour detail — Bali Dolphin Tour | SPA renderer in `assets/js/views/detail.js` | `assets/css/styles.css`; SEO metadata/schema in `assets/js/navigation.js` | Template SEO layer implemented (heading/alt/meta/JSON-LD); production indexing remains blocked by site-wide noindex and client-rendered SPA architecture |
 | Tour packages | `bali-private-day-tour.html` | `assets/css/pages/bali-private-day-tour.css`, `assets/js/pages/bali-private-day-tour-form.js` | Launch service family; existing package/detail layout retained |
+| **One Day Tour Template** | `bedugul-tour.html` (template identity: `one-day-tour-template`) | Shared shell: `assets/js/global-shell.js` + `assets/css/global-shell.css`; current content styling: `assets/css/pages/bedugul-tour.css`; Bedugul-specific scripts remain page-owned | Structure mapped from navbar through footer; hero redesign deferred; CSS/data extraction and cross-page reuse not yet implemented; awaiting visual validation and approval |
 | Destination hub | `assets/js/views/destination-hub.js` | `assets/css/pages/destination-hub.css`; taxonomy `content/bali-master-data.json`; published article links from `BALI_BLOGS` | First responsive implementation; awaiting Mas Bagus's visual approval and live QA |
 | Destination category catalog | To be selected and approved | Reuses destination catalog card/filter components with category context | Structure defined; visual template not yet approved |
 | Destination place detail | To be selected and approved | Destination place data from `MASTER/01-DATA/DESTINATION-MASTER.md`; dedicated place renderer/styles to be recorded | Separate destination template required; not yet approved |
