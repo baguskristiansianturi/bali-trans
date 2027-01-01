@@ -1493,3 +1493,10 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] GitHub Pages deploy: SUCCESS.
 - [ ] Railway backend production deploy + live DB/API test: menunggu pilihan akun Primary/Bagus.
 - [ ] Suite browser repository lainnya: masih berjalan.
+
+
+Catatan CI tambahan
+
+- Contact Inbox browser test: PASS.
+- Customer-service shell test: PASS.
+- Full source validation workflow: FAIL pada tes strip kalender rental desktop (di luar scope Contact). Catat sebagai pekerjaan terpisah; tidak mengubah status tes Contact yang sudah lulus.
