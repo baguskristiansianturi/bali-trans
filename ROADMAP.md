@@ -2,6 +2,9 @@
 
 - [x] Audit awal route publik, file root HTML, SPA routes, dan aset halaman.
 - [x] Pindahkan modul katalog/template/data Paket Wisata Multi-Hari ke `produk-dan-layanan/paket-wisata-bali/`.
+- [x] Kelompokkan 19 aset CSS/JS Transport Services ke subfolder `produk-dan-layanan/transport-services/`.
+- [x] Pindahkan shared fleet CSS/JS ke `armada/shared/` dan perbarui 17 halaman model/entrypoint rental yang menggunakannya.
+- [x] Perbarui browser smoke rental agar membaca JS dari lokasi sumber yang baru.
 - [x] Kelompokkan data 3H2M sampai 10H9M pada folder yang mengikuti identitas route/slug aktual.
 - [x] Perbarui referensi aset katalog, homepage SPA, dan entrypoint detail 3H2M/4H3M tanpa mengubah URL publik.
 - [x] Buat inventaris kepemilikan halaman untuk Layanan Pelanggan, One Day Tour, Multi-Hari, Transport Services, Armada, Aktivitas & Pengalaman, editorial, dan halaman internal.
