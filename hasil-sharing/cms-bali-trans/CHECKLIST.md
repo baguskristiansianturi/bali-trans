@@ -1,3 +1,10 @@
+## 1 Januari 2027 — penyesuaian ukuran teks tahun kendaraan
+
+- [x] Teks tahun kendaraan pada kartu armada diturunkan satu tingkat, dari 10px menjadi 9px.
+- [x] Aturan hanya berlaku mulai lebar 761px (tablet dan desktop); aturan mobile tidak diubah.
+- [x] Judul kendaraan, jarak elemen, posisi harga, serta ukuran kartu tidak diubah dalam penyesuaian ini.
+- [ ] Menunggu workflow dan deployment GitHub Pages; URL publik belum diverifikasi.
+
 ## 1 Januari 2027 — pemadatan kartu armada: jarak judul/tahun ke Seat & Luggage 10px
 
 - [x] Desktop: ruang atas judul/tahun tepat 20px; jarak setelah tahun kendaraan menuju baris Seat & Luggage tepat 10px.
