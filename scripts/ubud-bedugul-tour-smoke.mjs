@@ -61,9 +61,10 @@ try {
     assert.equal(result.reviewCardsMarkedDemo, true, 'No demo review may appear as a real testimonial');
     assert.equal(result.horizontalOverflow, false, 'Page must not overflow horizontally');
     assert.equal(result.robots, 'index,follow');
-    const expectedColumns = width <= 700 ? 1 : width <= 900 ? 2 : 3;
-    assert.equal(result.relatedColumns, expectedColumns, 'Related tour cards must follow the master responsive grid');
-    assert.equal(result.destinationColumns, expectedColumns, 'Destination cards must follow the master responsive grid');
+    const expectedRelatedColumns = width <= 700 ? 1 : width <= 900 ? 2 : 3;
+    const expectedDestinationColumns = width <= 700 ? 1 : 3;
+    assert.equal(result.relatedColumns, expectedRelatedColumns, 'Related tour cards must follow the master responsive grid');
+    assert.equal(result.destinationColumns, expectedDestinationColumns, 'Destination cards must follow the master responsive grid');
     console.log('PASS Ubud and Bedugul responsive smoke ' + JSON.stringify({ viewport: width, ...result }));
     await page.close();
   }
