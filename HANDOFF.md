@@ -810,4 +810,4 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 - [!] Validasi repository #53192543300 berhenti pada scripts/rental-layout-smoke.mjs untuk date strip desktop; seluruh smoke One Day Tour sampai homepage termasuk halaman baru ini lulus sebelum langkah rental. Tidak ada file rental yang diubah.
 - [x] GitHub Pages deployment sukses pada run #53192986636 untuk commit `a83ff48dd1bb3a6de4772097563a70dd8f405cd8`; halaman detail, katalog, manifest, dan sitemap telah ikut terbit.
 - [x] Browser smoke West and East Nusa Penida serta homepage lulus pada run #53192986531.
-- [~] Validasi repository #53192986531 telah melewati semua One Day Tour dan homepage smoke; pada pemeriksaan terakhir masih menjalankan tes rental master desktop yang terpisah.
+- [!] Validasi repository #53192986531 berakhir FAILURE hanya pada tes terpisah rental master desktop sticky layout (date strip desktop terbaca `display:none`). Browser smoke West and East Nusa Penida, seluruh One Day Tour sebelumnya, homepage, syntax, route, dan local asset references lulus. Tidak ada file rental yang diubah.
