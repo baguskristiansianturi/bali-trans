@@ -87,6 +87,13 @@ function loadPublishedOneDayTourCards(){
  if(!grid||grid.dataset.catalogLoadStarted==='1')return;
  grid.dataset.catalogLoadStarted='1';
  const API='https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?commercial_group=day_tour&limit=100';
+ // These are already-created, public One Day Tour pages. Their presence must not
+ // depend on whether an editor has also created the matching CMS catalogue row.
+ const pageManifest=[
+  {slug:'bedugul-tour-bali',name:'Bedugul Tour Bali',url:'./bedugul-tour.html',image:'https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&cs=tinysrgb&w=1200',alt:'Panorama danau dan kawasan pegunungan Bedugul Bali'},
+  {slug:'bali-lovina-tour',name:'Lovina Tour Bali',url:'./bali-lovina-tour.html',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=82',alt:'Suasana pantai di kawasan Lovina, Bali Utara'},
+  {slug:'ubud-and-bedugul-tour',name:'Ubud and Bedugul Tour',url:'./ubud-and-bedugul-tour.html',image:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg',alt:'Pura Ulun Danu Beratan di tepi Danau Beratan'}
+ ];
  const money=value=>{
   const amount=Number(value);
   return Number.isFinite(amount)&&amount>0?'Mulai dari Rp'+new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(amount):'Harga segera tersedia';
@@ -97,15 +104,23 @@ function loadPublishedOneDayTourCards(){
   if(configured){
    try{const url=new URL(configured,window.location.href);if(url.origin===window.location.origin)return (configured.startsWith('http://')||configured.startsWith('https://')||configured.startsWith('//'))?url.pathname+url.search+url.hash:configured}catch{}
   }
+  const known=pageManifest.find(page=>page.slug===product.slug);
+  if(known)return known.url;
   return product.slug==='bedugul-tour-bali'?'./bedugul-tour.html':'./paket-tour-detail.html?slug='+encodeURIComponent(product.slug);
  };
  const render=products=>{
-  const items=(Array.isArray(products)?products:[])
-   .filter(product=>product&&product.product_type==='one_day_tour'&&product.commercial_group==='day_tour'&&product.status!=='archived')
-   .slice(0,12);
+  const catalog=(Array.isArray(products)?products:[])
+   .filter(product=>product&&product.product_type==='one_day_tour'&&product.commercial_group==='day_tour'&&product.status!=='archived');
+  const bySlug=new Map(catalog.map(product=>[String(product.slug||''),product]));
+  const merged=pageManifest.map(page=>{
+   const cms=bySlug.get(page.slug)||{};
+   return {...page,...cms,content:{...(cms.content&&typeof cms.content==='object'?cms.content:{}),image_url:(cms.content&&cms.content.card_image_url)||(cms.content&&cms.content.image_url)||(cms.content&&cms.content.hero_image_url)||page.image,image_alt:(cms.content&&cms.content.image_alt)||page.alt,public_url:page.url}};
+  });
+  const knownSlugs=new Set(pageManifest.map(page=>page.slug));
+  const items=[...merged,...catalog.filter(product=>!knownSlugs.has(String(product.slug||'')))].slice(0,12);
   const cards=items.map(product=>{
    const content=product.content&&typeof product.content==='object'?product.content:{};
-   const image=content.card_image_url||content.image_url||content.hero_image_url||content.cover_image_url||'';
+   const image=content.card_image_url||content.image_url||content.hero_image_url||content.cover_image_url||product.image||'';
    if(!image)return '';
    const regular=(Array.isArray(product.rates)?product.rates:[]).find(rate=>/\b(reguler|regular)\b/i.test(String(rate.label||'')));
    const price=regular?money(regular.amount):'Harga segera tersedia';
@@ -119,7 +134,7 @@ function loadPublishedOneDayTourCards(){
  fetch(API,{method:'GET',headers:{Accept:'application/json'},mode:'cors',credentials:'omit'})
   .then(response=>{if(!response.ok)throw new Error('Katalog One Day Tour tidak tersedia');return response.json()})
   .then(payload=>render(payload.items))
-  .catch(()=>{grid.replaceChildren();if(section)section.hidden=true;});
+  .catch(()=>render([]));
 }
 function initHomeInteractivity(){
  loadPublishedOneDayTourCards();
