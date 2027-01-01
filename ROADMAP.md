@@ -511,3 +511,12 @@ Catatan suite repository — 1 Januari 2027
 - Pemeriksaan sumber memastikan satu section baru berada setelah Penawaran dan sebelum catatan layanan, berisi tepat lima kelebihan serta enam FAQ; section FAQ lama sudah tidak ada sehingga konten tidak terduplikasi.
 - URL publik: https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html
 - Pemeriksaan visual langsung melalui pembaca halaman tidak berhasil dimuat; status deploy sukses tidak disamakan dengan verifikasi visual.
+
+
+### Revisi visual — section Mengapa Bedugul dan FAQ (1 Januari 2027)
+
+- [x] Menghapus seluruh border, radius, background panel, dan shadow pada pembungkus kedua kolom agar tampil terbuka dan editorial.
+- [x] Mengganti pemisah item alasan dan FAQ menjadi garis bawah tipis berwarna abu-abu lembut.
+- [x] Menambahkan hover/focus background abu-biru sangat muda pada tiap item alasan dan FAQ; FAQ yang sedang terbuka mempertahankan highlight lembut.
+- [x] Mempertahankan dua kolom desktop, susunan bertumpuk di tablet/mobile, lima kelebihan, dan maksimal enam FAQ.
+- [ ] Menunggu validasi workflow dan deployment GitHub Pages untuk revisi visual ini.
