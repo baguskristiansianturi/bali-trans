@@ -130,9 +130,15 @@
     timeline.hidden=false;
     const note=timeline.querySelector('.tour-itinerary-note');
     timeline.querySelectorAll('.tour-timeline-item').forEach(node=>node.remove());
-    pkg.itinerary.forEach((stop,index)=>{
+    pkg.itinerary.forEach(stop=>{
       const item=element('article','tour-timeline-item');
-      item.append(element('span','tour-timeline-number',index+1),element('div','tour-timeline-time',stop.time||(stop.dayNumber?'Hari '+stop.dayNumber:'')));
+      const pin=element('span','tour-timeline-pin');
+      pin.setAttribute('aria-hidden','true');
+      const icon=element('i');
+      icon.className='fas fa-map-marker-alt';
+      icon.setAttribute('aria-hidden','true');
+      pin.append(icon);
+      item.append(pin,element('div','tour-timeline-time',stop.time||(stop.dayNumber?'Hari '+stop.dayNumber:'')));
       const copy=element('div','tour-timeline-copy');
       copy.append(element('h3','',(stop.dayTitle?stop.dayTitle+' · ':'')+(stop.title||'Lokasi perjalanan')));
       if(stop.note)copy.append(element('p','',stop.note));
