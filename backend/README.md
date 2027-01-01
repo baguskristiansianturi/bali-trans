@@ -109,3 +109,8 @@ The registry is descriptive metadata, not a permissions system and not a claim t
 ## Member login dengan nomor WhatsApp
 
 Migration 026 menjadikan email akun opsional dan menambahkan nomor WhatsApp ternormalisasi sebagai identitas login alternatif. Pendaftaran member wajib menyertakan nama dan password, serta minimal salah satu identitas: email atau nomor WhatsApp unik. Email boleh dikosongkan jika nomor WhatsApp diisi; nomor WhatsApp boleh dikosongkan jika email diisi. Login menerima email atau nomor WhatsApp pada satu kolom identitas. Nomor WhatsApp disimpan pada profil pelanggan dan akun login dengan indeks unik parsial. Perubahan nomor profil memperbarui kedua record. Login tetap memakai password, sesi server-side, CSRF, dan pembatasan percobaan; verifikasi OTP WhatsApp belum diaktifkan dan tidak boleh dianggap sudah tersedia.
+
+
+## Member Wishlist — API dan penggunaan Member Area
+
+Member Wishlist memiliki endpoint authenticated `GET /api/v1/member/wishlist`, `POST /api/v1/member/wishlist`, dan `DELETE /api/v1/member/wishlist/{id}`. Data disimpan di `customer_wishlist_items` per `customer_accounts.id`. Handler mengikat record ke sesi member; integration test `backend/member_commerce_integration_test.go` membuktikan penambahan item dan bahwa akun lain menerima 404 saat mencoba menghapus item milik member berbeda. UI Member Area menghubungkan operasi ini ke daftar/tambah/hapus, Holiday Planner, dan Keranjang. Wishlist membutuhkan login; guest/localStorage wishlist belum disediakan.
