@@ -1,3 +1,10 @@
+## 1 Januari 2027 — mengunci lima kartu rekomendasi Bedugul di atas footer
+- [x] Section “Pilihan One Day Tour lainnya” mempertahankan tepat lima kartu hasil audit yang sudah ada di HTML; data CMS terkait tidak lagi menghapus atau mengganti daftar kartu khusus halaman Bedugul.
+- [x] Grid desktop menampilkan tiga kartu pada baris pertama dan dua pada baris kedua; tablet memakai dua kolom dan mobile satu kolom.
+- [x] Section dibuat terisolasi dalam alur dokumen dan efek transform hover pada lima kartu dinonaktifkan agar kartu tidak bertumpuk/menimpa area section sebelumnya maupun footer.
+- [x] Cache-buster renderer Bedugul diperbarui ke `20270101-bedugul-five-cards-2`.
+- [ ] Menunggu regression workflow dan deployment GitHub Pages untuk commit perbaikan ini.
+
 
 
 ## 1 Januari 2027 — menjaga kartu One Day Tour terkait Bedugul tetap tampil
