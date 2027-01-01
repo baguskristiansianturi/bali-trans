@@ -5,7 +5,9 @@
 - [x] Path CSS/JS katalog, template, dan data paket diperbarui pada `index.html`, `paket-wisata-bali.html`, serta detail 3H2M/4H3M.
 - [x] Peta kepemilikan halaman dan status route dicatat lengkap di `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`, dengan indeks arsitektur pada `docs/architecture/REPOSITORY_MAP.md`.
 - [ ] Pindahkan modul sumber untuk keluarga halaman lainnya setelah audit seluruh pemanggil dan asset references.
-- [ ] Jalankan package page smoke, source validation, pemeriksaan aset/route, dan verifikasi deployment GitHub Pages.
+- [x] Package browser smoke run 6698 lulus: 3H2M, 4H3M, 5H4M, 6H5M, 7H6M, 8H7M, 9H8M, dan 10H9M; semua halaman lolos pemeriksaan mobile yang dicakup script.
+- [x] GitHub Pages deployment run 6586 SUCCESS pada commit `bfdee830f322708351e3a8704c78b46b4547accd`.
+- [!] Full source validation run 6698 berhenti pada timeout elemen `#bedugul-title` di tes Bedugul CMS setelah tes seluruh paket multi-hari lulus.
 - [!] Belum ada file dihapus. NOINDEX/REDIRECT/REVIEW bukan bukti halaman tidak digunakan.
 
 ---
