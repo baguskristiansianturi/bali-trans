@@ -1846,3 +1846,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 
 - Hasil akhir dashboard fleet: workflow terfokus `Verify Bali Trans admin fleet dashboard` run `53048395807` lulus (browser mock 360/390/430 px; kondisi tanpa unit fisik, fallback snapshot, dan pemulihan snapshot normal). Railway production deployment `5c7a6602-5a78-47a7-89f4-e73e3c7181b9` berstatus SUCCESS; log replica mengonfirmasi `/healthz` healthcheck succeeded. Perubahan dashboard sudah terpasang di service `bali-trans-api`.
 - Catatan operasional: dashboard tidak membuat unit fisik otomatis. Jumlah tersedia tetap nol sampai inventaris unit nyata atau suplai mitra yang terkonfirmasi dicatat; status tersebut kini dijelaskan, bukan disamarkan sebagai ketersediaan.
+
+- Cache-buster stylesheet halaman rental dinaikkan ke `20270101-desktop-year-spec-gap-10` melalui commit `ae44126a8fe1c345be318c7bbee2916d2f689f20` agar browser memuat CSS yang telah dikoreksi.
