@@ -862,3 +862,14 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Inventaris awal mencatat 3 halaman: Bedugul Tour, Lovina Tour, dan Ubud and Bedugul Tour; masing-masing mencantumkan file sumber, URL publik, dan status.
 - [x] Template master dan halaman katalog dipisahkan dari hitungan halaman produk.
 - [x] Menetapkan aturan pemeliharaan: setiap halaman baru/perubahan URL/status harus memperbarui inventaris dan dokumen proyek terkait.
+
+
+## 2 Januari 2027 — koreksi kartu rekomendasi pada Bedugul Tour
+
+- [x] Kartu Bali Lovina Tour diarahkan langsung ke `bali-lovina-tour.html`.
+- [x] Kartu Ubud & Bedugul Tour diarahkan langsung ke `ubud-and-bedugul-tour.html`.
+- [x] Tiga kartu yang landing page-nya belum dibuat (Bedugul & Tanah Lot, Bedugul & Jatiluwih, North Waterfall & Bedugul) tetap tampil sebagai kartu visual non-interaktif; tidak ada href/tautan sementara ke katalog atau halaman kontak.
+- [x] Menambahkan status planned dan label bahwa landing page sedang disiapkan; gaya hover kartu non-interaktif dinonaktifkan.
+- [x] Memperluas `scripts/bedugul-hero-smoke.mjs` untuk memeriksa urutan lima kartu, dua URL detail aktif, dan tiga kartu non-interaktif.
+- [ ] Menjalankan workflow validasi browser dan memeriksa deployment GitHub Pages sebelum perubahan dinyatakan live.
+- [ ] Setelah tiga landing page dibuat, aktifkan tautan masing-masing kartu dan perbarui inventaris One Day Tour.
