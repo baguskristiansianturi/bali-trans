@@ -41,8 +41,8 @@
 - [x] Focused desktop rental-card and model/unit availability-block tests PASS; schedule tests PASS at 360px, 390px, and 430px.
 - [!] Full Admin workspace smoke berhenti pada selector booking `#bookingNextStatus` setelah tes schedule fleet lulus.
 - [!] Source validation berhenti pada assertion open-search `about-us.html` di `scripts/global-shell-smoke.mjs`.
-- [!] Database produksi memiliki 18 model aktif dan 0 unit fisik. Ketersediaan publik harus tetap kosong sampai kendaraan aktual didaftarkan; jangan membuat unit fiktif.
-- [ ] Konfirmasi dan daftarkan unit armada aktual. Setelah inventaris nyata tersedia, admin cukup mengubah status dan rentang ketersediaan melalui dashboard.
+- [!] Database produksi terverifikasi memiliki 18 model aktif dan 18 unit aktif (4 Reguler, 4 Premium, 3 Luxury, 3 Minivan, 4 Bus). Pemeriksaan jadwal 3 Januari 2027 menunjukkan 18 unit tidak terkena blokir model/unit atau booking/alokasi; Reguler telah memenuhi lead time H-2.
+- [ ] Inventaris awal sudah tercatat di production. Admin mengelola status dan rentang ketersediaan berikutnya melalui dashboard.
 
 ## 1 Januari 2027 — penyelarasan vertikal kartu armada desktop
 - [x] Desktop mulai 1025px: kolom tengah memakai ruang atas 20px dan ruang bawah 20px; garis pemisah, label Available on, serta strip tanggal memiliki jarak yang konsisten.
@@ -1162,20 +1162,20 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 ## 1 Januari 2027 — koreksi default ketersediaan dan lead time katalog
 - [~] SUPERSEDED: katalog rental pernah dianggap dapat dipesan setelah lead time meskipun tanpa unit fisik aktif. Fallback berbahaya tersebut sudah dihapus; model katalog tanpa suplai fisik tidak tersedia.
 - [x] Bila unit fisik aktif milik sendiri sudah tercatat, ketersediaan tetap mengikuti unit yang tidak terkena booking/alokasi atau blokir operasional.
-- [~] SUPERSEDED: aturan lama H-2/H-5 sudah diganti dengan Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus/Super Bus H-7.
+- [~] SUPERSEDED: aturan lama diganti dengan aturan aktif Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus/Super Bus H-6.
 - [x] Blokir tingkat model/unit, booking, dan alokasi mengalahkan ketersediaan; tanpa unit fisik aktif status tidak tersedia.
 - [x] Go tests + PostgreSQL integration tests + Go vet + API/container build berhasil pada run 53035683379. Respons HTTP live endpoint tetap perlu diverifikasi langsung.
 
 
 ## 1 Januari 2027 — kebijakan lead time dan sinkronisasi booking armada
 
-- [x] Lead time booking website: Reguler H-2, Premium H-3, Minivan H-4, Luxury H-5, Bus H-7, Super Bus H-7.
+- [x] Lead time booking website: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
 - [x] Backend menolak kategori yang belum memiliki aturan lead time; lead time diperiksa terpisah dari suplai dan okupansi.
 - [x] Fallback katalog tanpa unit fisik yang sebelumnya dapat menghasilkan available=true sudah dihapus. Kalender publik hanya menganggap tersedia jika unit fisik owned aktif lolos pemeriksaan lead time, blokir, dan alokasi.
 - [x] Booking kanal admin untuk produk sewa mobil (WhatsApp/Instagram/telepon/frontdesk) menahan unit melalui transaksi dan alokasi database yang sama. Admin dapat melewati lead time website untuk pemesanan manual; produk tur non-rental tetap mengikuti alur alokasi manual yang tersedia di dashboard.
 - [x] Pencegahan double-booking: row lock SKIP LOCKED dan exclusion constraint PostgreSQL; integration test simultan dua booking memperebutkan satu unit membuktikan hanya satu yang berhasil.
 - [x] Status API membedakan booking_window_not_open, needs_partner_confirmation, available, dan unavailable. Luxury dengan unit mitra aktif tetapi belum ada suplai terkonfirmasi ditampilkan menunggu konfirmasi mitra, bukan tersedia.
-- [x] Website: kalender desktop/tablet dan pencarian aktif mobile refresh setiap 20 detik; saat tab kembali aktif, refresh dipicu segera. Dashboard utama dan workspace Booking/Armada refresh setiap 15 detik.
+- [x] Website: kalender 7 hari dan pencarian aktif refresh setiap 20 detik pada desktop, tablet, dan mobile; saat tab kembali aktif, refresh dipicu segera. Dashboard utama dan workspace Booking/Armada refresh setiap 15 detik.
 - [x] Browser smoke test rental berhasil pada mobile 320/360/390, tablet, dan desktop; termasuk pengujian polling 20 detik, status Luxury pending, dan status lead time.
 - [x] Go unit tests, PostgreSQL integration tests (termasuk concurrency), Go vet, API build, dan container build berhasil pada backend CI run 53036250701.
 - [x] Backend Railway deployment berhasil: 9191efcb-6043-4f17-a75d-0ea88feb6978, commit db7b9967f905acf0dcc20ef78838ce10fe8862b3.
