@@ -988,3 +988,13 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Pembaruan nama **Crystal Bay Beach** dan copy destinasi dipublikasikan; GitHub Pages build dan deploy sukses pada workflow run `53191404510` setelah commit halaman `89e03e2397c50493bc95300473a5ce7dc4757d34`.
 - [x] Browser smoke khusus West Nusa Penida lulus pada empat viewport (320, 390, 768, 1280 px), termasuk empat destinasi dengan nama **Crystal Bay Beach**, empat tautan tur terkait, 15 waktu itinerary, dan tanpa horizontal overflow.
 - [ ] Validasi repository `53191404501` masih berjalan pada tes rental master desktop sticky layout; ini terpisah dari halaman tur. Validasi sebelumnya pernah gagal pada tes rental yang sama.
+
+
+## West and East Nusa Penida Tour — 2 Januari 2027
+
+- [x] Membuat `west-and-east-nusa-penida-tour.html` mengikuti struktur halaman One Day Tour master dan mempertahankan shared navbar/footer.
+- [x] Empat destinasi: Diamond Beach, Kelingking Beach, Angel Billabong, dan Broken Beach.
+- [x] Itinerary 11 agenda mengikuti seluruh waktu pengguna setelah dikurangi 30 menit: 06.00 sampai estimasi tiba hotel 18.30.
+- [x] Bagian “JELAJAHI LEBIH LANJUT” menautkan East Nusa Penida Tour, West Nusa Penida Tour, West and South Nusa Penida Tour, dan Snorkeling and Nusa Penida Tour.
+- [x] Kartu katalog West and East Nusa Penida diaktifkan menuju halaman detail; manifest homepage, sitemap, dan inventaris diperbarui menjadi sembilan halaman detail.
+- [x] Browser smoke khusus empat viewport dibuat dan dimasukkan ke workflow validasi; hasil pengujian dan deployment akan dicatat setelah workflow selesai.
