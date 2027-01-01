@@ -1,6 +1,9 @@
 ## 1 Januari 2027 — organisasi folder halaman Bali Trans
 
 - [x] Sumber paket multi-hari dipindahkan ke `produk-dan-layanan/paket-wisata-bali/` tanpa memindahkan entrypoint HTML publik.
+- [x] 19 aset CSS/JS Transport Services dipindahkan ke subfolder sesuai slug halaman.
+- [x] Shared fleet stylesheet dan renderer dipindahkan ke `armada/shared/`; 17 entrypoint kendaraan/rental diperbarui.
+- [x] Rental browser smoke script diarahkan ke sumber JS baru; CI syntax/CSS scan diperluas ke folder `produk-dan-layanan/` dan `armada/`.
 - [x] Delapan durasi 3H2M sampai 10H9M memiliki folder data tersendiri dengan nama mengikuti identitas halaman/route aktual.
 - [x] Path CSS/JS katalog, template, dan data paket diperbarui pada `index.html`, `paket-wisata-bali.html`, serta detail 3H2M/4H3M.
 - [x] Peta kepemilikan halaman dan status route dicatat lengkap di `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`, dengan indeks arsitektur pada `docs/architecture/REPOSITORY_MAP.md`.
