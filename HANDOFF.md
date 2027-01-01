@@ -740,3 +740,12 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 - [x] `scripts/homepage-layout-smoke.mjs` diperbarui untuk memverifikasi kelima halaman pada mode API normal dan saat API tidak tersedia.
 - [ ] Menunggu hasil workflow validasi dan GitHub Pages deployment untuk commit perbaikan ini.
 - Aturan publikasi berikutnya: setiap halaman One Day Tour baru yang sudah dibuat dan dipublikasikan wajib didaftarkan pada `pageManifest` homepage, selain diperbarui pada katalog, sitemap, dan inventaris. File HTML statis tidak dapat ditemukan otomatis oleh browser GitHub Pages tanpa manifest/indeks publik.
+
+
+## 2 Januari 2027 — Bedugul & Tanah Lot Tour
+
+- [x] Halaman detail `bedugul-and-tanah-lot-tour.html` dibuat dari struktur 12 section One Day Tour master, dengan empat destinasi: Ulun Danu Beratan Temple, Handara Gate, Wanagiri Hidden Hills, dan Tanah Lot Temple.
+- [x] Katalog One Day Tour bertambah menjadi 26 kartu; manifest homepage mencakup enam halaman One Day Tour; sitemap dan inventaris diperbarui.
+- [x] Kartu silang Bedugul & Tanah Lot diaktifkan pada empat halaman Bedugul terkait yang sudah terbit; halaman baru menautkan lima tur terkait dan tidak melebihi batas lima kartu.
+- [x] Browser smoke khusus halaman baru ditambahkan untuk 320, 390, 768, dan 1280 px; homepage smoke diperluas untuk enam halaman, termasuk fallback saat API CMS tidak tersedia.
+- [ ] Menunggu hasil validasi dan deployment GitHub Pages sebelum menyatakan halaman live.
