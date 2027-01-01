@@ -153,19 +153,6 @@ function initHomeInteractivity(){
    navigateTo("destinations");
   });
  }
- const tourGrid=document.querySelector('.bt-tour-grid');
- if(tourGrid&&tourGrid.dataset.wishlistReady!=="1"){
-  tourGrid.dataset.wishlistReady="1";
-  tourGrid.addEventListener("click",event=>{
-   const button=event.target.closest("[data-wishlist-ref]");
-   if(!button)return;
-   event.preventDefault();event.stopPropagation();
-   const target=new URL("https://bali-trans-api-production.up.railway.app/member/");
-   target.searchParams.set("wishlist",button.dataset.wishlistRef);
-   target.searchParams.set("wishlist_title",button.dataset.wishlistTitle||button.dataset.wishlistRef);
-   window.location.href=target.toString();
-  });
- }
  const setupHomeCarousel=(rail,cardSelector,interval=3000)=>{
   if(!rail||rail.dataset.autoplayReady==="1")return;
   rail.dataset.autoplayReady="1";
@@ -209,3 +196,15 @@ function initHomeInteractivity(){
   });
  }
 }
+
+// Delegate Wishlist clicks at document level so the handler is available even
+// when the homepage view is mounted dynamically after this script executes.
+document.addEventListener("click",event=>{
+ const button=event.target.closest('#bt-popular-tours [data-wishlist-ref]');
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();
+ const target=new URL("https://bali-trans-api-production.up.railway.app/member/");
+ target.searchParams.set("wishlist",button.dataset.wishlistRef);
+ target.searchParams.set("wishlist_title",button.dataset.wishlistTitle||button.dataset.wishlistRef);
+ window.location.href=target.toString();
+});
