@@ -236,16 +236,20 @@ function initHomeInteractivity(){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();clearResume();}else start();});
   start();
  };
- setupPromoCarousel(document.querySelector('[data-promo-carousel="1"]'),".bt-promo-card");
+ // Promo markup is returned by renderHomeView and only enters the DOM
+ // after this function returns. Bind its carousel on the next microtask.
+ queueMicrotask(()=>{
+  const promoRail=document.querySelector('[data-promo-carousel="1"]');
+  setupPromoCarousel(promoRail,".bt-promo-card",3000);
+  if(promoRail&&promoRail.dataset.clickReady!=="1"){
+   promoRail.dataset.clickReady="1";
+   promoRail.addEventListener("click",event=>{
+    const link=event.target.closest(".bt-promo-link");
+    if(link&&link.dataset.promoRoute&&link.dataset.promoRoute!=="transport"){event.preventDefault();navigateTo(link.dataset.promoRoute);return;}
+   });
+  }
+ });
  setupHomeCarousel(document.querySelector('[data-destination-carousel="1"]'),".bt-image-card",2500);
- const promoRail=document.querySelector('[data-promo-carousel="1"]');
- if(promoRail&&promoRail.dataset.clickReady!=="1"){
-  promoRail.dataset.clickReady="1";
-  promoRail.addEventListener("click",event=>{
-   const link=event.target.closest(".bt-promo-link");
-   if(link&&link.dataset.promoRoute&&link.dataset.promoRoute!=="transport"){event.preventDefault();navigateTo(link.dataset.promoRoute);return;}
-  });
- }
 }
 
 // Delegate Wishlist clicks at document level so the handler is available even
