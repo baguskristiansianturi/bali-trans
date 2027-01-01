@@ -1,3 +1,15 @@
+## 1 Januari 2027 — pembentukan One Day Tour Template
+
+- [x] Menetapkan nama template **One Day Tour Template** dengan identitas teknis `one-day-tour-template`.
+- [x] Menjadikan `bedugul-tour.html` sebagai sumber struktur/desain master keluarga One Day Tour tanpa mengubah URL publiknya.
+- [x] Memberi penanda teknis pada elemen `main` dan setiap section: Hero, Tour Highlights, Tour Overview, Featured Destinations, Tour Itinerary, Tour Packages & Pricing, Why Choose This Tour, Frequently Asked Questions, Customer Reviews, Closing CTA, Related One Day Tours, dan Editorial Summary.
+- [x] Memetakan Navbar dan Footer sebagai komponen global yang tetap dipanggil dari `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`; tidak dibuat salinan lokal.
+- [x] Membuat spesifikasi struktur dan kontrak pemakaian ulang di `MASTER/05-WEBSITE/ONE-DAY-TOUR-TEMPLATE.md`, lalu mencatatnya di Template Registry dan Master Catalog.
+- [x] Tidak mengubah teks/konten Bedugul, harga, gambar, tautan, urutan bagian, desain global, atau perilaku JavaScript.
+- [ ] Desain ulang/configurasi One Day Tour Hero sengaja ditunda ke tahap berikutnya.
+- [ ] Ekstraksi CSS dan integrasi data reusable untuk halaman One Day Tour lain belum dilakukan; perlu audit terpisah agar tidak menduplikasi kode Bedugul.
+- [ ] Menunggu validasi source, deployment GitHub Pages, dan pemeriksaan halaman publik. Template belum berstatus final/approved sampai validasi visual dan persetujuan.
+
 ## 1 Januari 2027 — penyempurnaan visual itinerary Bedugul
 - [x] Menghilangkan border, radius, latar kotak, dan padding pembungkus timeline; garis pemisah bawah antaragenda tetap dipertahankan.
 - [x] Mengganti lima angka penanda itinerary dengan ikon pin peta.
