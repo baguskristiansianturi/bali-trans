@@ -560,3 +560,6 @@ Catatan suite repository — 1 Januari 2027
 
 - [x] Pemeriksaan sumber gambar mengonfirmasi kelima lokasi pada halaman sumber Wikimedia Commons; host thumbnail dikoreksi ke `upload.wikimedia.org` (bukan `thumb.wikimedia.org`) agar URL gambar sesuai pola CDN yang benar.
 - [ ] Deploy ulang setelah koreksi URL gambar pada commit `555b9459d86c8157e6c35d6cbe58924ed9fd8d1c` masih perlu dipastikan.
+
+
+- [x] Menghapus paragraf kredit foto yang tampil di halaman publik Bedugul Tour; tidak menampilkan link eksternal/keterangan lisensi di bawah kartu rekomendasi. Tautan pada kartu tetap menuju katalog internal One Day Tour.
