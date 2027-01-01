@@ -120,3 +120,12 @@ Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class la
 - [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
 - [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
+
+
+## 1 Januari 2027 — palet editorial khusus One Day Tour preview
+- [x] Menambahkan stylesheet khusus `assets/css/pages/one-day-tour-template.css`, dimuat setelah stylesheet visual Bedugul.
+- [x] Judul konten non-hero memakai hitam pekat `#000`; deskripsi, short description, label, dan teks pendukung memakai hitam 80% (`rgba(0,0,0,.8)`).
+- [x] Warna teks, CTA, dan overlay pada hero dipertahankan; CTA penutup bergambar juga tidak diubah.
+- [x] Aturan dibatasi ke `data-template-id="one-day-tour-template"`, sehingga tidak mengubah `bedugul-tour.html` maupun halaman lain yang memakai stylesheet Bedugul.
+- [x] Audit aset: tidak ada inline script atau script halaman lama; `locale.js` dan `global-shell.js` tetap diperlukan untuk locale serta navbar/footer bersama. Font Awesome dipakai oleh ikon halaman; Inter dipakai konten dan Manrope dipakai shared shell, sehingga seluruh dependensi aktif dipertahankan.
+- [ ] Menunggu validasi browser desktop/tablet/mobile dan GitHub Pages deploy.
