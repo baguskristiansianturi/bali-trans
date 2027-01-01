@@ -98,3 +98,8 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 - Persetujuan final desain setelah pemeriksaan visual lintas breakpoint.
 
 Jangan menandai template sebagai standar final/approved sampai desain hero, struktur, responsivitas, dan pemakaian ulang divalidasi serta disetujui.
+
+
+## Koreksi kesamaan layout — 1 Januari 2027
+
+Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class layout, urutan section, wrapper, dan komponen responsif dari `bedugul-tour.html`. Yang diganti hanya konten spesifik produk menjadi placeholder, bukan struktur atau layout. Struktur hero (termasuk background dan CTA), panel informasi itinerary, kartu destinasi, paket, why/FAQ, carousel ulasan, CTA penutup, lima kartu terkait, dan editorial harus tetap mengikuti master. Script khusus halaman Bedugul tidak dimuat pada template.
