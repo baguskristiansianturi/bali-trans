@@ -1410,3 +1410,12 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Pencarian berdasarkan tanggal yang dipilih pengguna tetap memanggil backend dan status hasil pencarian tetap diperbarui otomatis.
 - [x] Browser smoke test diperbarui: mobile 320/360/390px harus tanpa strip dan tanpa tujuh request preview; tablet/desktop tetap mempertahankan kalender.
 - [~] Menunggu hasil browser smoke, validasi, dan deployment GitHub Pages.
+
+
+## Aturan baku desain responsif — wajib sebelum mengubah UI
+
+- [x] Sumber kebenaran desain dan proses perubahan: `docs/design/RESPONSIVE-DESIGN-STANDARD.md`.
+- [x] Kartu sewa mobil: kalender 7 hari hanya desktop (min-width 1025px); tablet/mobile tidak menampilkan dan tidak meminta preview kalender.
+- [x] Pencarian tanggal terpilih tetap menggunakan pemeriksaan availability backend.
+- [x] Regression test mencakup 320, 360, 390, 768, dan 1280px; kalender hanya boleh terlihat pada 1280px.
+- [ ] Menunggu browser workflow dan deployment terbaru selesai.
