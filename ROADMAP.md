@@ -461,3 +461,9 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] GitHub Pages deployment sukses (run 53139322223, commit 1078da31197a089277b9235e30440e920ba92432).
 - [ ] Deployment backend Railway dan uji API/database live menunggu pilihan akun koneksi Primary atau Bagus.
 - [ ] Suite browser lain di workflow source validation masih berjalan; jangan menyatakan seluruh repository lulus sebelum selesai.
+
+
+Catatan suite repository — 1 Januari 2027
+
+- Contact Inbox dan shell enam halaman sudah lulus tes yang relevan.
+- Workflow source validation keseluruhan masih gagal pada tes layout rental desktop yang tidak terkait Contact: skrip mengharapkan strip kalender tampil di desktop, tetapi computed display bernilai `none`. Jangan ubah perilaku kalender rental dalam pekerjaan Contact tanpa audit terpisah.
