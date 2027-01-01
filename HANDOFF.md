@@ -308,3 +308,12 @@ Catatan suite source validation
 - [x] FAQ berisi enam pertanyaan tentang destinasi, durasi, perbedaan paket, tiket/makan, konsep privat, serta pemesanan dan ketersediaan. FAQ lama dipindahkan agar tidak ada duplikasi.
 - [x] Tablet dan mobile menampilkan kedua panel secara bertumpuk; FAQ tetap berupa accordion native yang dapat dibuka pengguna.
 - [ ] Menunggu CI/browser regression dan deployment GitHub Pages untuk commit ini. Belum menyatakan hasil live terverifikasi.
+
+
+### Status deployment — section alasan memilih dan FAQ Bedugul (1 Januari 2027)
+
+- GitHub Pages deployment workflow 53145940116 selesai dengan status SUCCESS setelah seluruh file halaman, stylesheet, dan dokumentasi perubahan dipush ke main.
+- Pemeriksaan struktur sumber pada workflow 53145940169 masih berjalan saat catatan ini diperbarui; hasil browser regression desktop/tablet/mobile belum tersedia.
+- Pemeriksaan sumber memastikan satu section baru berada setelah Penawaran dan sebelum catatan layanan, berisi tepat lima kelebihan serta enam FAQ; section FAQ lama sudah tidak ada sehingga konten tidak terduplikasi.
+- URL publik: https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html
+- Pemeriksaan visual langsung melalui pembaca halaman tidak berhasil dimuat; status deploy sukses tidak disamakan dengan verifikasi visual.
