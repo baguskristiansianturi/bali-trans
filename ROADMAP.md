@@ -967,7 +967,10 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Memperbarui katalog One Day Tour pada kelompok Trip Antar Pulau; East Nusa Penida menjadi tautan halaman detail. Menambahkan kartu katalog West and South Nusa Penida dan Snorkeling and Nusa Penida serta menamai ulang kartu kombinasi menjadi West and East Nusa Penida Tour.
 - [x] Menambahkan halaman ke manifest homepage dan sitemap; inventaris naik menjadi tujuh halaman detail.
 - [x] Menambahkan browser smoke khusus empat viewport dan menghubungkannya ke workflow validasi.
-- [ ] Menunggu hasil browser smoke, validasi repository, dan deployment GitHub Pages sebelum menyatakan halaman live.
+- [x] Browser smoke West Nusa Penida lulus pada empat viewport (320, 390, 768, 1280 px); seluruh 12 section master, empat destinasi, empat pilihan tur terkait, 15 waktu itinerary, enam FAQ, dua paket, dan tidak ada horizontal overflow.
+- [x] Browser smoke homepage lulus; manifest dan fallback statis memuat delapan halaman detail One Day Tour.
+- [x] GitHub Pages deployment sukses pada run #7069 untuk commit `7fb9c62123ef4b905be93baadb9b065fdf05611e`.
+- [ ] Validasi repository penuh masih berjalan pada tes rental master; tidak ada perubahan rental dalam pekerjaan West Nusa Penida.
 
 
 ## West Nusa Penida Tour — 2 Januari 2027
