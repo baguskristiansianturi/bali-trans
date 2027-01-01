@@ -538,3 +538,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Menambahkan carousel horizontal dengan tombol navigasi, scroll-snap, dukungan tombol panah keyboard, dan layout responsif desktop/tablet/mobile.
 - [x] Menyiapkan struktur kartu yang dapat diperbanyak saat ulasan pelanggan terverifikasi tersedia.
 - [ ] Menunggu validasi workflow dan deployment GitHub Pages; konten contoh harus diganti dengan ulasan asli sebelum dipublikasikan sebagai testimoni.
+
+
+### Copy rekomendasi One Day Tour terkait Bedugul (1 Januari 2027)
+
+- [x] Memperbarui judul pengantar dan deskripsi section Jelajahi Lebih Lanjut.
+- [x] Mengganti rekomendasi lama menjadi lima paket: Bali Lovina Tour, Bedugul & Tanah Lot Tour, Ubud & Bedugul Tour, Bedugul & Jatiluwih Tour, dan North Waterfall & Bedugul Tour.
+- [x] Menampilkan label kategori Long Trip dan Combination Trip sesuai klasifikasi yang diberikan.
+- [x] Menyelaraskan ringkasan tiap kartu dengan kombinasi kawasan/destinasi; seluruh kartu mengarah ke katalog One Day Tour.
+- [ ] Menunggu deployment dan validasi otomatis.
