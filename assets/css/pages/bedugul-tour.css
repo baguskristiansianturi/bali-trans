@@ -308,8 +308,3 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
 }
 @media(max-width:380px){.one-day-tour-page .tour-reviews-heading{flex-direction:column}.one-day-tour-page .tour-reviews-controls{align-self:flex-end}}
 
-
-/* Related tour photo credits: quiet, readable attribution below the card row. */
-.one-day-tour-page .tour-related-photo-credit{margin:12px 0 0;color:#84919c;font-size:10px;line-height:1.65}
-.one-day-tour-page .tour-related-photo-credit a{color:#617b91;text-decoration:underline;text-decoration-color:#c5d0d9;text-underline-offset:2px}
-.one-day-tour-page .tour-related-photo-credit a:hover{color:#294b68}
