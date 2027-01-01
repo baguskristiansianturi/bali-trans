@@ -350,15 +350,15 @@
                       <form id="contactEnquiryForm" onsubmit="submitContactEnquiry(event)" class="bt-support-form bt-contact-form-new">
                         <label class="bt-support-field"><span>Nama lengkap <b>*</b></span><input id="contactName" name="name" required autocomplete="name" placeholder="Nama Anda"></label>
                         <div class="bt-support-form-grid">
-                          <label class="bt-support-field"><span>Email <b>*</b></span><input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="nama@email.com"></label>
+                          <label class="bt-support-field"><span>Email</span><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
                           <label class="bt-support-field"><span>Nomor WhatsApp</span><input id="contactPhone" name="phone" type="tel" autocomplete="tel" placeholder="+62..."></label>
                         </div>
                         <div class="bt-support-form-grid">
-                          <label class="bt-support-field"><span>Layanan yang ditanyakan <b>*</b></span><select id="contactService" name="service" required><option value="">Pilih layanan</option><option>Sewa mobil</option><option>Sewa motor</option><option>Antar-jemput bandara</option><option>Antar-jemput pelabuhan</option><option>Transportasi privat</option><option>Paket perjalanan / tur</option><option>Lainnya</option></select></label>
+                          <label class="bt-support-field"><span>Layanan yang ditanyakan <b>*</b></span><select id="contactService" name="service" required><option value="">Pilih layanan</option><option>Sewa mobil</option><option>Sewa mobil dengan sopir</option><option>Sewa mobil tanpa sopir</option><option>Paket tur harian</option><option>Paket tur beberapa hari</option><option>Tiket aktivitas &amp; pengalaman</option><option>Lainnya</option></select></label>
                           <label class="bt-support-field"><span>Rencana tanggal</span><input id="contactDate" name="date" type="date" min="${minDate}"></label>
                         </div>
                         <label class="bt-support-field bt-support-message-field"><span>Pesan atau pertanyaan <b>*</b></span><textarea id="contactMessage" name="message" required rows="4" placeholder="Tuliskan kebutuhan atau hal yang ingin Anda tanyakan..."></textarea></label>
-                        <div class="bt-contact-form-submit"><button type="submit">Kirim permintaan <i class="fas fa-arrow-right" aria-hidden="true"></i></button><p>Belum ada pemesanan yang dibuat melalui formulir ini.</p></div>
+                        <label hidden aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><div class="bt-contact-form-submit"><button type="submit">Kirim permintaan <i class="fas fa-arrow-right" aria-hidden="true"></i></button><p>Isi email atau WhatsApp minimal salah satu. Pesan akan tersimpan di sistem; ini bukan konfirmasi pemesanan.</p><p id="contactEnquiryStatus" class="bt-contact-form-note" role="status" aria-live="polite" hidden></p></div>
                       </form>
                     </section>
                   </div>
@@ -467,24 +467,27 @@ function submitAccountAccess(event, action) {
             '</div></section></main>';
         }
         function submitOrderConfirmation(event){event.preventDefault();var form=event.currentTarget;if(!form||!form.reportValidity())return;var notice=document.getElementById('btOrderConfirmationNotice');if(!notice)return;notice.classList.remove('hidden');notice.textContent='Form konfirmasi sudah disiapkan, tetapi belum dikirim atau disimpan karena sistem backend belum terhubung. Silakan hubungi tim Bali Trans melalui halaman Kontak.';}
-function submitContactEnquiry(event) {
+async function submitContactEnquiry(event) {
             event.preventDefault();
             const form = document.getElementById('contactEnquiryForm');
-            if (!form || !form.reportValidity()) return;
-            const data = new FormData(form);
-            const message = [
-                'Halo Bali Trans, saya ingin menanyakan layanan.',
-                'Nama: ' + data.get('name'),
-                'Email: ' + data.get('email'),
-                'WhatsApp: ' + (data.get('phone') || 'Tidak dicantumkan'),
-                'Layanan: ' + data.get('service'),
-                'Rencana tanggal: ' + (data.get('date') || 'Belum ditentukan'),
-                'Pertanyaan: ' + data.get('message')
-            ].join('\\n');
-            const contactNumber = window.BALI_TRANS_WHATSAPP_NUMBER || '';
-            if (!contactNumber) {
-                showToast('Formulir belum dapat dikirim karena alamat penerima belum dikonfigurasi. Silakan hubungi layanan pelanggan.');
-                return;
+            if (!form || !form.reportValidity() || form.dataset.submitting === 'true') return;
+            const payload = Object.fromEntries(new FormData(form).entries());
+            if (!payload.email && !payload.phone) { showToast('Isi email atau nomor WhatsApp agar tim dapat menghubungi Anda.'); return; }
+            const button = form.querySelector('button[type="submit"]'), status = document.getElementById('contactEnquiryStatus');
+            form.dataset.submitting = 'true';
+            if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); button.dataset.label = button.textContent; button.textContent = 'Mengirim permintaan…'; }
+            if (status) { status.hidden = false; status.className = 'bt-contact-form-note'; status.textContent = 'Mengirim permintaan ke sistem Bali Trans…'; }
+            try {
+                const response = await fetch('https://bali-trans-api-production.up.railway.app/api/v1/contact-enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.error || 'Permintaan belum dapat dikirim. Silakan coba kembali.');
+                form.reset();
+                if (status) { status.className = 'bt-contact-form-note is-success'; status.textContent = 'Permintaan berhasil diterima. Nomor referensi: ' + result.reference + '. Simpan nomor ini untuk tindak lanjut.'; }
+                if (typeof showToast === 'function') showToast('Permintaan kontak berhasil dikirim.');
+            } catch (error) {
+                if (status) { status.className = 'bt-contact-form-note is-error'; status.textContent = (error.message || 'Terjadi kendala saat mengirim permintaan.') + ' Anda juga dapat menghubungi layanan pelanggan melalui WhatsApp.'; }
+            } finally {
+                form.dataset.submitting = 'false';
+                if (button) { button.disabled = false; button.removeAttribute('aria-busy'); button.textContent = button.dataset.label || 'Kirim permintaan'; }
             }
-            window.open('https://wa.me/' + contactNumber.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
         }
