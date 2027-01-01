@@ -1,3 +1,10 @@
+## 1 Januari 2027 — penyempurnaan visual itinerary Bedugul
+- [x] Menghilangkan border, radius, latar kotak, dan padding pembungkus timeline; garis pemisah bawah antaragenda tetap dipertahankan.
+- [x] Mengganti lima angka penanda itinerary dengan ikon pin peta.
+- [x] Menambahkan satu garis vertikal tipis yang menghubungkan pin-pin agenda berurutan; garis berhenti pada pin terakhir.
+- [x] Perubahan hanya pada markup penanda itinerary dan aturan CSS yang sudah ada. Teks, jam, urutan agenda, catatan itinerary, serta panel informasi perjalanan tidak diubah.
+- [ ] Menunggu validasi struktur dan deployment GitHub Pages.
+
 ## 1 Januari 2027 — tipografi tautan footer global
 - [x] Tautan pada grup footer global (`.bt-footer-links a`) menggunakan 12px pada desktop dan 11px pada seluruh ukuran mobile, termasuk layar kecil.
 - [x] Warna tautan diseragamkan menjadi hitam 80% (`rgba(0,0,0,.8)`) pada kondisi normal; interaksi hover/focus tetap memiliki penanda visual.
