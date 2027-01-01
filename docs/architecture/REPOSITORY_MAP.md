@@ -100,3 +100,11 @@ Treat these as high-risk shared files and regression-test more than the target p
 - Duration folders use the current page/route identity: `paket-wisata-bali-3-hari-2-malam`, `paket-wisata-bali-4-hari-3-malam`, and `package-5-hari-4-malam` through `package-10-hari-9-malam`.
 - Public HTML entrypoints remain in repository root to preserve existing GitHub Pages URLs. Their asset references now point to the grouped source module.
 - Remaining page families are inventoried in `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`. Do not delete aliases, noindex tools, or review-state pages solely because they are absent from the sitemap.
+
+### Current page-source moves — 1 January 2027
+
+- Multi-day tour catalog, shared template, and eight duration data folders: `produk-dan-layanan/paket-wisata-bali/`.
+- Transport Services page-specific CSS/JS: `produk-dan-layanan/transport-services/` (rental, airport transfer/checkout, intercity, port, legacy transport hub, private tour).
+- Shared vehicle presentation assets: `armada/shared/private-transport.css` and `armada/shared/vehicle-detail.js`.
+- Static HTML entrypoints remain at repository root. `scripts/rental-layout-smoke.mjs` now resolves the grouped rental form script; validation workflow scans JavaScript and CSS under the new product/armada folders.
+- Full route and page ownership inventory: `docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md`.
