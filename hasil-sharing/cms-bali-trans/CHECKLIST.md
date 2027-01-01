@@ -1346,3 +1346,9 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - [x] Lead time terbaru diterapkan: Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
 - [x] Daftar model di Dashboard kini menampilkan jumlah unit aktif dan lead time tiap kategori.
 - [ ] Jalankan CI dan deploy backend; verifikasi migrasi, jumlah 18 unit, endpoint availability, tampilan Dashboard, serta halaman `sewa-mobil-bali.html`.
+
+### Inventaris awal armada dan aturan lead time — 1 Januari 2027
+
+- Koreksi verifikasi 1 Januari 2027: backend produksi sebelumnya masih menjalankan commit sebelum migrasi inventaris 034; karena itu unit belum muncul di Dashboard. Deployment produksi harus memuat migrasi 034 sebelum status unit dapat diverifikasi.
+- API ketersediaan publik diselaraskan agar menerima semua sumber unit aktif (owned/partner/on_demand) dan memakai lead time Reguler H-2, Premium H-3, Luxury H-4, Minivan H-5, Bus H-6, Super Bus H-6.
+- Integrasi backend menegaskan bahwa seluruh 18 model sewa mobil yang dipublikasikan memperoleh tepat satu unit awal aktif setelah migrasi; verifikasi produksi tetap menunggu deployment dan pemeriksaan data live.
