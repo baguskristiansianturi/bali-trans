@@ -20,7 +20,7 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 .one-day-tour-page .tour-benefit strong{display:block;margin:1px 0 4px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.4}
 .one-day-tour-page .tour-benefit p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
 .one-day-tour-page .tour-landing-section{width:min(1180px,calc(100% - 48px));min-width:0;margin:60px auto 0}
-.one-day-tour-page .tour-related-section{width:min(1180px,calc(100% - 48px));min-width:0;margin:60px auto 0;padding-bottom:0}
+.one-day-tour-page .tour-related-section{display:flow-root;position:relative;isolation:isolate;clear:both;width:min(1180px,calc(100% - 48px));min-width:0;margin:60px auto 0;padding:0 0 1px}
 .one-day-tour-page .tour-recommendation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .one-day-tour-page .tour-recommendation-card{min-width:0}
 .one-day-tour-page .tour-recommendation-body{padding:18px;gap:10px}
@@ -160,6 +160,9 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 .one-day-tour-page .one-day-tour-hero-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .one-day-tour-page .one-day-tour-button-icon{display:block;flex:0 0 17px;width:17px;height:17px}
 .one-day-tour-page .tour-recommendation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px;width:100%}
+.one-day-tour-page .tour-related-section .tour-recommendation-row{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;align-items:stretch;gap:18px}
+.one-day-tour-page .tour-related-section .tour-recommendation-card{position:relative;transform:none!important;min-height:0}
+.one-day-tour-page .tour-related-section .tour-recommendation-card:hover{transform:none!important}
 .one-day-tour-page .tour-recommendation-card{display:flex;flex-direction:column;min-width:0;min-height:100%;overflow:hidden;border:1px solid #e3e9ef;border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 3px 14px rgba(23,43,77,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .one-day-tour-page .tour-recommendation-card:hover{transform:translateY(-2px);border-color:#cbd7e2;box-shadow:0 9px 24px rgba(23,43,77,.09)}
 .one-day-tour-page .tour-recommendation-card>img{display:block;width:100%;height:210px;max-width:none;object-fit:cover;object-position:center;background:#edf1f4}
@@ -175,6 +178,7 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
  .one-day-tour-page .tour-recommendation-body{padding:14px}
  .one-day-tour-page .tour-recommendation-body strong{font-size:14px}
 }
+@media(max-width:900px){.one-day-tour-page .tour-related-section .tour-recommendation-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:700px){
  .one-day-tour-page .tour-recommendation-row{grid-template-columns:minmax(0,1fr);gap:13px}
  .one-day-tour-page .tour-recommendation-card{display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);min-height:142px}
