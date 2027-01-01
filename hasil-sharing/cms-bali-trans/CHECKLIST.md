@@ -1829,7 +1829,7 @@ Catatan CI tambahan
 - [x] Mengisi tujuh pilihan tur terkait: Full Day Ubud Tour (Normal Trip), Ubud and Kintamani Tour (Normal Trip), serta Ubud and Tanah Lot, Besakih, Canggu, Penglipuran Village, dan Uluwatu (Long Trip · Combination Trip).
 - [x] Harga belum ditetapkan karena tidak diberikan dalam brief; kartu paket menampilkan status konfirmasi, bukan nominal harga yang dibuat-buat. Struktur paket Reguler per mobil dan All Inclusive per orang menunggu rincian komersial final.
 - [x] Kartu ulasan tetap berupa contoh yang secara eksplisit diberi label demo; tidak ada testimoni atau rating pelanggan palsu.
-- [x] Foto utama dan kartu destinasi menggunakan sumber Wikimedia Commons dengan tautan atribusi dan keterangan lisensi; tidak menampilkan kredit yang tidak terverifikasi.
+- [x] Foto utama dan kartu destinasi menggunakan sumber Wikimedia Commons; atribusi nama fotografer dan lisensi ditampilkan sebagai teks tanpa tautan eksternal agar tetap mematuhi kebijakan navigasi internal Bali Trans.
 - [x] Menambahkan Ubud and Bedugul Tour ke katalog `full-day-tour-bali.html` pada kelompok Combination Trip dan menambahkan URL baru ke `sitemap.xml`.
 - [x] Menambahkan regression browser `scripts/ubud-bedugul-tour-smoke.mjs` ke workflow `.github/workflows/validate-prototype.yml`. Pengujian mencakup viewport 320, 390, 768, 1280px; 12 section; 4 destinasi; 7 tur terkait; itinerary; FAQ; paket; status review demo; dan horizontal overflow.
 - [ ] Menunggu workflow validasi browser dan deployment GitHub Pages untuk commit halaman, katalog, sitemap, tes, workflow, dan dokumentasi.
