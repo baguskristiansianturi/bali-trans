@@ -1636,3 +1636,12 @@ Catatan CI tambahan
 - [x] Mempertahankan garis pemisah lembut, jarak atas section, dan ukuran paragraf 15px.
 - [x] Memperbarui cache-buster stylesheet Bedugul.
 - [ ] Menunggu validasi otomatis dan deployment GitHub Pages.
+
+
+### Koreksi lebar editorial Bedugul mengikuti kontainer halaman (1 Januari 2027)
+
+- [x] Kontainer deskripsi editorial mengikuti aturan .tour-landing-section yang dipakai seluruh section utama: lebar maksimum 1180px dan gutter 24px desktop; pada layar hingga 700px mengikuti lebar calc(100% - 32px).
+- [x] Menghapus override width:100% yang sebelumnya membuat deskripsi melebar melebihi kontainer section lain.
+- [x] Jarak setelah section editorial ke footer memakai margin footer bersama sebesar 60px; padding bawah tambahan dihapus agar jarak tidak terhitung ganda.
+- [x] Garis pemisah, jarak atas, dan ukuran paragraf 15px dipertahankan.
+- [ ] Menunggu validasi dan deployment GitHub Pages.
