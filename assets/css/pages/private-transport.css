@@ -1612,3 +1612,9 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-top>div:first-child{top:15px}
  .bt-rental-page .bt-vehicle-specs-row{margin-top:15px}
 }
+
+
+/* 1 Jan 2027: reduce vehicle-year label by one step on tablet/desktop only. */
+@media(min-width:761px){
+ .bt-rental-page .bt-vehicle-make{font-size:9px}
+}
