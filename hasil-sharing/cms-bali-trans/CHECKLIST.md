@@ -1989,3 +1989,14 @@ Catatan CI tambahan
 - [x] Langkah source checks, local asset references, shared shell, Contact/Admin inbox, Bedugul hero, Ubud & Bedugul, North Waterfall & Bedugul, serta homepage smoke lulus.
 - [!] Workflow penuh berhenti pada rental layout smoke `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop `display:none`, padahal tes mengharapkan tampil. Ini isu terpisah dari halaman One Day Tour dan sudah ada dalam catatan pekerjaan rental.
 - [x] GitHub Pages deployment run #6974 SUCCESS untuk halaman One Day Tour; deployment dokumentasi lanjutan akan diverifikasi terpisah.
+
+
+## Bedugul & Jatiluwih Tour — 2 Januari 2027
+
+- [x] Halaman detail `bedugul-and-jatiluwih-tour.html` dibuat menggunakan struktur 12 section One Day Tour master.
+- [x] Lima destinasi: Ulun Danu Beratan Temple, Handara Gate, Jatiluwih Rice Terrace, Alas Kedaton, dan Taman Ayun Temple.
+- [x] Itinerary, informasi perjalanan, FAQ, pilihan paket tanpa harga rekaan, dan editorial summary disesuaikan dengan rute Bedugul–Jatiluwih–Tabanan.
+- [x] Katalog dan sitemap diperbarui; inventaris halaman detail mencatat lima halaman.
+- [x] Kartu silang Bedugul/Jatiluwih di halaman Bedugul, North Waterfall & Bedugul, serta Ubud & Bedugul diperbarui. Halaman yang sudah ada menjadi tautan aktif; Bedugul & Tanah Lot tetap placeholder non-klik.
+- [x] Regression smoke Bedugul dan North Waterfall diselaraskan; smoke browser khusus Bedugul & Jatiluwih ditambahkan ke workflow.
+- [ ] Menunggu browser validation dan GitHub Pages deployment.
