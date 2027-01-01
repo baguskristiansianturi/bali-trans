@@ -56,7 +56,7 @@ try {
     assert.equal(result.sections, 12, 'All 12 One Day Tour master sections must be present');
     assert.equal(result.destinationCards, 5, 'Exactly five main destinations must be rendered');
     assert.deepEqual(result.destinationNames, ['Banyumala Twin Waterfall', 'Wanagiri Hidden Hills', 'Tamblingan Lake', 'Ulun Danu Beratan Temple', 'Banjar Hot Spring']);
-    assert.deepEqual(result.relatedNames, ['Bedugul Tour', 'Lovina Tour', 'Ubud & Bedugul Tour', 'Bedugul & Tanah Lot Tour', 'Bedugul & Jatiluwih Tour']);
+    assert.deepEqual(result.relatedNames, ['Bedugul Tour', 'Bali Lovina Tour', 'Ubud & Bedugul Tour', 'Bedugul & Tanah Lot Tour', 'Bedugul & Jatiluwih Tour']);
     assert.deepEqual(result.relatedTags, ['A', 'A', 'A', 'DIV', 'A'], 'Only existing Bedugul-related detail pages should be linked');
     assert.equal(result.relatedCards, 5, 'Exactly five Bedugul-related tours must be rendered');
     assert.equal(result.itineraryStops, 7, 'Itinerary must include pickup, five destinations, and return');
