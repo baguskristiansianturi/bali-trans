@@ -670,3 +670,8 @@ Homepage browser smoke #7047 lulus termasuk redirect Wishlist; backend #850 lulu
 ## Handoff — inventaris One Day Tour (2 Januari 2027)
 
 Daftar terpusat berada di `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md`. Jumlah awal halaman produk yang sudah dibuat: **3** — Bedugul Tour (`bedugul-tour.html`), Lovina Tour (`bali-lovina-tour.html`), dan Ubud and Bedugul Tour (`ubud-and-bedugul-tour.html`). Template master dan katalog tidak masuk hitungan. Setiap pembuatan halaman baru atau perubahan URL/status wajib memperbarui inventaris ini. Status dibuat tidak otomatis berarti deployment/live sudah diverifikasi.
+
+
+## Handoff — kartu rekomendasi Bedugul Tour (2 Januari 2027)
+
+Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kartu. Bali Lovina Tour kini diarahkan ke `./bali-lovina-tour.html`, dan Ubud & Bedugul Tour ke `./ubud-and-bedugul-tour.html`. Tiga kartu yang belum memiliki landing page—Bedugul & Tanah Lot, Bedugul & Jatiluwih, dan North Waterfall & Bedugul—tetap berupa kartu visual non-interaktif tanpa href, dengan label “Landing page sedang disiapkan”. Jangan hubungkan ke katalog/kontak sebagai pengganti landing page. Setelah masing-masing landing page selesai dibuat, baru pasang jalur langsungnya dan perbarui `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md`. Smoke test Bedugul sudah diperluas untuk mengunci perilaku ini; workflow dan deploy masih harus diperiksa.
