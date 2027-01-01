@@ -451,3 +451,13 @@ Kartu armada pada halaman `sewa-mobil-bali.html` menampilkan harga di kanan bari
 - [x] Browser smoke untuk submit publik dan pengelolaan inbox ditambahkan ke workflow.
 - [ ] Jalankan Go tests, vet, API build, migration, browser smoke, dan uji submit end-to-end setelah merge.
 - [ ] Deploy dan verifikasi live API serta Dashboard Admin; akun Railway produksi masih perlu dipilih: Primary atau Bagus.
+
+
+## Hasil validasi Contact Inbox — 1 Januari 2027
+
+- [x] Backend CI: Go tests (termasuk migration PostgreSQL), `go vet`, build API, dan build container produksi lulus (run 53138928249).
+- [x] Browser regression enam halaman layanan pelanggan lulus pada 360, 390, 768, dan 1280px (run 53139525273, step 8).
+- [x] Browser smoke formulir Kontak mengirim payload dan menerima nomor referensi; Admin Inbox membaca pesan serta mengirim perubahan status/prioritas/catatan ke API (run 53139525273, step 9).
+- [x] GitHub Pages deployment sukses (run 53139322223, commit 1078da31197a089277b9235e30440e920ba92432).
+- [ ] Deployment backend Railway dan uji API/database live menunggu pilihan akun koneksi Primary atau Bagus.
+- [ ] Suite browser lain di workflow source validation masih berjalan; jangan menyatakan seluruh repository lulus sebelum selesai.
