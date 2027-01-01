@@ -1738,3 +1738,12 @@ Catatan CI tambahan
 - [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
 - [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
+
+
+## 1 Januari 2027 — One Day Tour Template: palet editorial
+- [x] Judul seluruh section konten di luar hero: hitam 100% (`#000000`).
+- [x] Deskripsi dan short description: hitam 80% (`rgba(0,0,0,.8)`).
+- [x] Warna hero dipertahankan, termasuk breadcrumb, eyebrow, judul/subjudul, dan tombol.
+- [x] Palet baru ditempatkan di `assets/css/pages/one-day-tour-template.css` dan dibatasi pada `data-template-id` template; tidak memengaruhi Bedugul.
+- [x] Audit script/aset: dua script yang ada merupakan dependensi aktif (`locale.js`, `global-shell.js`); tidak ditemukan inline atau script lama yang aman dihapus. Font Awesome, Inter, dan Manrope tetap dipakai.
+- [ ] Uji tampilan desktop/tablet/mobile, workflow, deploy Pages, dan cek URL publik.
