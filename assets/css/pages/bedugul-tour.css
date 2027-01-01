@@ -273,3 +273,37 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
 @media(max-width:700px){
  .one-day-tour-page .tour-why-faq-section .tour-why-faq-layout{gap:26px}
 }
+
+
+/* Bedugul customer reviews: editorial carousel, designed for real reviews to be added later. */
+.one-day-tour-page .tour-reviews-section{min-width:0}
+.one-day-tour-page .tour-reviews-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.one-day-tour-page .tour-reviews-heading h2{margin:7px 0 9px;color:var(--ink);font-size:25px;font-weight:650;line-height:1.3;letter-spacing:-.025em}
+.one-day-tour-page .tour-reviews-heading p{margin:0;color:var(--body);font-size:13px;line-height:1.7}
+.one-day-tour-page .tour-reviews-controls{display:flex;flex:none;gap:8px}
+.one-day-tour-page .tour-review-arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dfe6ec;border-radius:50%;background:#fff;color:#294b68;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.one-day-tour-page .tour-review-arrow:hover{border-color:#c8d5df;background:#f1f5f8;transform:translateY(-1px)}
+.one-day-tour-page .tour-review-arrow:focus-visible{outline:2px solid #7898b2;outline-offset:3px}
+.one-day-tour-page .tour-reviews-track{display:grid;grid-auto-columns:calc((100% - 42px)/4);grid-auto-flow:column;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbd5de transparent;padding:2px 1px 12px}
+.one-day-tour-page .tour-review-card{display:flex;min-width:0;min-height:220px;flex-direction:column;gap:15px;padding:19px;border:1px solid #e5ebf0;border-radius:12px;background:#fff;scroll-snap-align:start;box-shadow:0 4px 16px rgba(23,43,77,.035)}
+.one-day-tour-page .tour-review-top{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;column-gap:11px;row-gap:8px}
+.one-day-tour-page .tour-review-avatar{display:grid;grid-row:span 2;place-items:center;width:42px;height:42px;border-radius:50%;background:#eaf0f4;color:#385a73;font-size:12px;font-weight:700;letter-spacing:.02em}
+.one-day-tour-page .tour-review-author{display:flex;min-width:0;flex-direction:column;gap:3px}
+.one-day-tour-page .tour-review-author strong{overflow:hidden;color:var(--ink);font-size:13px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.one-day-tour-page .tour-review-author span{color:var(--muted);font-size:11px;line-height:1.4}
+.one-day-tour-page .tour-review-stars{grid-column:2;color:#bd9550;font-size:12px;letter-spacing:2px;line-height:1}
+.one-day-tour-page .tour-review-quote{margin:0;color:#526273;font-size:12px;line-height:1.75}
+.one-day-tour-page .tour-review-package{margin-top:auto;padding-top:10px;border-top:1px solid #edf1f4;color:#81909d;font-size:10px;font-weight:600;letter-spacing:.025em}
+.one-day-tour-page .tour-review-preview-note{display:flex;align-items:center;gap:7px;margin:8px 0 0;color:#8995a0;font-size:10px;line-height:1.6}
+.one-day-tour-page .tour-review-preview-note i{color:#7890a2}
+@media(max-width:1024px){.one-day-tour-page .tour-reviews-track{grid-auto-columns:calc((100% - 14px)/2)}}
+@media(max-width:700px){
+ .one-day-tour-page .tour-reviews-heading{align-items:flex-start;gap:12px}
+ .one-day-tour-page .tour-reviews-heading h2{font-size:21px}
+ .one-day-tour-page .tour-reviews-heading p{font-size:12px}
+ .one-day-tour-page .tour-reviews-controls{gap:6px}
+ .one-day-tour-page .tour-review-arrow{width:35px;height:35px}
+ .one-day-tour-page .tour-reviews-track{grid-auto-columns:minmax(0,86%);grid-auto-columns:86%;gap:11px}
+ .one-day-tour-page .tour-review-card{min-height:205px;padding:16px}
+}
+@media(max-width:380px){.one-day-tour-page .tour-reviews-heading{flex-direction:column}.one-day-tour-page .tour-reviews-controls{align-self:flex-end}}
