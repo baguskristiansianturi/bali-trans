@@ -675,3 +675,15 @@ Daftar terpusat berada di `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md`. Jumlah 
 ## Handoff — kartu rekomendasi Bedugul Tour (2 Januari 2027)
 
 Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kartu. Bali Lovina Tour kini diarahkan ke `./bali-lovina-tour.html`, dan Ubud & Bedugul Tour ke `./ubud-and-bedugul-tour.html`. Tiga kartu yang belum memiliki landing page—Bedugul & Tanah Lot, Bedugul & Jatiluwih, dan North Waterfall & Bedugul—tetap berupa kartu visual non-interaktif tanpa href, dengan label “Landing page sedang disiapkan”. Jangan hubungkan ke katalog/kontak sebagai pengganti landing page. Setelah masing-masing landing page selesai dibuat, baru pasang jalur langsungnya dan perbarui `MASTER/05-WEBSITE/ONE-DAY-TOUR-INVENTORY.md`. Smoke test Bedugul sudah diperluas untuk mengunci perilaku ini; workflow dan deploy masih harus diperiksa.
+
+
+## North Waterfall & Bedugul Tour — 2 Januari 2027
+
+- [x] Membuat `nort-waterfall-and-bedugul-tour.html` dengan struktur 12 section dari template master One Day Tour.
+- [x] Mengisi lima destinasi sesuai brief: Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring.
+- [x] Menyusun itinerary long trip dengan penjemputan pagi; waktu kembali dapat mencapai malam hari dan jadwal bersifat estimasi.
+- [x] Harga paket tidak direkayasa; nominal ditandai “Konfirmasi” sampai harga final disetujui.
+- [x] Bagian “JELAJAHI LEBIH LANJUT” berisi maksimal lima tur Bedugul terkait. Tiga halaman tersedia ditautkan langsung; Bedugul & Tanah Lot serta Bedugul & Jatiluwih tetap planned tanpa href.
+- [x] Mengaktifkan kartu North Waterfall & Bedugul di `bedugul-tour.html`, menambahkan kartu ke katalog One Day Tour, sitemap, dan inventaris pusat.
+- [ ] Menjalankan browser regression untuk halaman baru dan workflow validasi repository.
+- [ ] Memastikan GitHub Pages deployment sukses dan memeriksa URL publik sebelum status live dinyatakan.
