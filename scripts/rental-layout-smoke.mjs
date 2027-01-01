@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const rentalSource = fs.readFileSync(path.join(root, 'assets/js/pages/private-transport-form.js'), 'utf8');
+const rentalSource = fs.readFileSync(path.join(root, 'produk-dan-layanan/transport-services/sewa-mobil-bali/private-transport-form.js'), 'utf8');
 const adminWorkspaceSource = fs.readFileSync(path.join(root, 'admin/workspaces.js'), 'utf8');
 assert.match(adminWorkspaceSource, /window\.setInterval\(refreshVisibleWorkspace,15000\)/, 'admin booking and fleet workspaces refresh within 15 seconds');
 assert.match(adminWorkspaceSource, /loadBookings\(\)\.catch\(\(\)=>\{\}\)/, 'admin booking list refreshes after shared booking changes');
