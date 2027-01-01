@@ -146,6 +146,10 @@ jobs:
         shell: bash
         run: node scripts/contact-inbox-smoke.mjs
 
+      - name: Run Bedugul hero responsive tests
+        shell: bash
+        run: node scripts/bedugul-hero-smoke.mjs
+
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
@@ -153,10 +157,6 @@ jobs:
       - name: Run mobile browser smoke tests
         shell: bash
         run: node scripts/package-page-smoke.mjs
-
-      - name: Run Bedugul hero responsive tests
-        shell: bash
-        run: node scripts/bedugul-hero-smoke.mjs
 
       - name: Run Bedugul booking form and pricing browser tests
         shell: bash
