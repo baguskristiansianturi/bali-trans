@@ -635,3 +635,12 @@ Catatan suite source validation
 - [x] Regression test ditambah untuk kondisi API CMS 503: ketiga halaman publik tetap tampil, tautannya benar, dan harga tidak dibuat-buat.
 - [ ] Menunggu hasil homepage browser smoke, validasi repository, dan deployment GitHub Pages untuk commit perbaikan ini.
 - [ ] Pemeriksaan langsung API produksi masih belum dapat dilakukan dari lingkungan pemeriksaan ini; daftar halaman publik tetap dipastikan tampil tanpa bergantung pada API.
+
+
+## 2 Januari 2027 — arahan kerja Admin Dashboard, CMS, backend, dan Wishlist
+
+CMS berada di dalam satu Admin Dashboard yang sederhana. Kelompok navigasi: Ringkasan, Penjualan, Produk & CMS, Operasional, Keuangan, Pengaturan. Admin menggunakan CMS untuk Terbitkan/Live, Tahan, Ubah Harga, dan Unggulkan untuk promosi homepage “Spesial Untuk Anda — Promo & Penawaran”. Audit konten adalah tanggung jawab developer, bukan workflow admin.
+
+Wishlist Member Area wajib benar-benar terhubung ke backend PostgreSQL: tambah/daftar/hapus, ownership per member, guest-to-member merge, sinkronisasi lintas perangkat, dan jalur lanjut ke keranjang/booking/itinerary. Jangan menganggap ikon hati atau penyimpanan localStorage sebagai implementasi.
+
+Langkah berikutnya: audit aktual route/handler/service/migration dan Member Area; implementasikan kontrak/migration/API Wishlist; hubungkan UI; sederhanakan navigasi admin; jalankan integration + authenticated browser tests; deploy dan verifikasi. Jangan mengklaim aktif sebelum seluruh bukti tersedia. Railway/Neon tetap lingkungan transisi non-kritis; Hostinger VPS adalah target produksi setelah disiapkan, backup off-server, restore drill, dan persetujuan.
