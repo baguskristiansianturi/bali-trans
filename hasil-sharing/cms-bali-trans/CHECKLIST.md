@@ -1747,3 +1747,11 @@ Catatan CI tambahan
 - [x] Palet baru ditempatkan di `assets/css/pages/one-day-tour-template.css` dan dibatasi pada `data-template-id` template; tidak memengaruhi Bedugul.
 - [x] Audit script/aset: dua script yang ada merupakan dependensi aktif (`locale.js`, `global-shell.js`); tidak ditemukan inline atau script lama yang aman dihapus. Font Awesome, Inter, dan Manrope tetap dipakai.
 - [ ] Uji tampilan desktop/tablet/mobile, workflow, deploy Pages, dan cek URL publik.
+
+
+
+## 1 Januari 2027 — standar editorial per komponen One Day Tour
+- [x] Menetapkan batas panjang kata untuk hero, highlights, overview, kartu destinasi, itinerary, paket, why/FAQ, review, CTA, rekomendasi, dan editorial summary dalam dokumen master.
+- [x] Overview memiliki batas maksimum 65 kata untuk isi tiga paragraf; paragraf ketiga opsional.
+- [x] Pedoman menekankan fungsi tiap paragraf, anti-pengulangan, akurasi fakta, dan pengecekan ulang komposisi mobile.
+- [ ] Terapkan panduan ini ketika menulis/mengisi copy halaman One Day Tour berikutnya; validasi visual tetap diperlukan.
