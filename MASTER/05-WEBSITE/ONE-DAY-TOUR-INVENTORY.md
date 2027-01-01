@@ -89,3 +89,13 @@ Satu kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki 
 - [x] GitHub Pages deployment run #7005 SUCCESS untuk commit `a622d59649039ab3ba5fe605f9bb89bcad22ac3e`.
 - [!] Workflow validasi repository #7117 gagal hanya pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none`. Seluruh smoke test One Day Tour terkait sudah lulus sebelum langkah rental tersebut.
 - [ ] Web reader tidak dapat membuka URL publik secara langsung pada sesi ini; status live dikonfirmasi dari GitHub Pages deployment run, sedangkan layout diuji melalui browser smoke lokal di workflow.
+
+
+## Sinkronisasi homepage One Day Tour — 2 Januari 2027
+
+- [x] Akar masalah ditemukan pada `assets/js/views/home.js`: fallback manifest homepage sebelumnya hanya mendaftarkan tiga halaman (Bedugul, Lovina, Ubud & Bedugul), sehingga halaman statis baru tidak muncul meskipun file detailnya sudah live dan katalog One Day Tour sudah diperbarui.
+- [x] Manifest homepage sekarang memuat kelima halaman detail yang benar-benar sudah dibuat, termasuk North Waterfall & Bedugul (`nort-waterfall-and-bedugul-tour.html`) dan Bedugul & Jatiluwih (`bedugul-and-jatiluwih-tour.html`).
+- [x] Fallback tetap menampilkan halaman statis saat API CMS gagal; harga tetap "Harga segera tersedia" sampai ada rate Reguler kanonis, dan Wishlist tidak ditampilkan tanpa record produk published.
+- [x] `scripts/homepage-layout-smoke.mjs` diperbarui untuk memverifikasi kelima halaman pada mode API normal dan saat API tidak tersedia.
+- [ ] Menunggu hasil workflow validasi dan GitHub Pages deployment untuk commit perbaikan ini.
+- Aturan publikasi berikutnya: setiap halaman One Day Tour baru yang sudah dibuat dan dipublikasikan wajib didaftarkan pada `pageManifest` homepage, selain diperbarui pada katalog, sitemap, dan inventaris. File HTML statis tidak dapat ditemukan otomatis oleh browser GitHub Pages tanpa manifest/indeks publik.
