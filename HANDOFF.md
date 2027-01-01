@@ -599,3 +599,6 @@ Catatan suite source validation
 - [x] Menambahkan regression browser `scripts/ubud-bedugul-tour-smoke.mjs` ke workflow `.github/workflows/validate-prototype.yml`. Pengujian mencakup viewport 320, 390, 768, 1280px; 12 section; 4 destinasi; 7 tur terkait; itinerary; FAQ; paket; status review demo; dan horizontal overflow.
 - [ ] Menunggu workflow validasi browser dan deployment GitHub Pages untuk commit halaman, katalog, sitemap, tes, workflow, dan dokumentasi.
 - URL target: https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html
+
+- [x] Koreksi ekspektasi regression test: grid destinasi master mempertahankan 3 kolom pada 768px, sementara grid tur terkait memakai 2 kolom pada rentang tablet. Tes kini memeriksa breakpoint masing-masing komponen, bukan mengasumsikan keduanya sama.
+- [ ] Jalankan ulang validasi browser setelah koreksi tes; deployment konten sebelumnya sudah sukses, tetapi commit koreksi tes memicu deployment/validasi berikutnya.
