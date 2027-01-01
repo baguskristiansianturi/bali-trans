@@ -1,3 +1,13 @@
+## 2 Januari 2027 — kontrol autoplay carousel Promo & Penawaran homepage
+
+- [x] Autoplay carousel promo homepage memakai interval 3 detik.
+- [x] Autoplay berhenti saat pointer berada di area carousel, saat fokus keyboard/Tab masuk, serta selama interaksi pointer, sentuh, swipe, wheel, atau keyboard.
+- [x] Setelah interaksi berakhir/fokus meninggalkan carousel/tab kembali aktif, autoplay menunggu 2,2 detik sebelum timer 3 detik berjalan kembali agar tidak terasa terburu-buru.
+- [x] Perpindahan kartu tetap memakai scroll halus dan snap yang sudah ada; ukuran, rasio, gambar, isi kartu, serta layout desktop/mobile tidak diubah.
+- [x] Perubahan perilaku diisolasi ke carousel Promo & Penawaran; carousel destinasi dan bagian homepage lain tidak disentuh.
+- [x] Cache-buster hanya untuk pemuatan ulang `assets/js/views/home.js` diperbarui pada `index.html`.
+- [ ] Menunggu pemeriksaan source/JavaScript, GitHub Actions, deployment GitHub Pages, dan pemeriksaan homepage publik.
+
 ## 1 Januari 2027 — pembentukan One Day Tour Template
 
 - [x] Menetapkan nama template **One Day Tour Template** dengan identitas teknis `one-day-tour-template`.
