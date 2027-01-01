@@ -705,3 +705,11 @@ Catatan suite repository — 1 Januari 2027
 - [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
 - [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
+
+
+## 1 Januari 2027 — One Day Tour Template: editorial palette dan cleanup aset
+- [x] Menambahkan CSS terisolasi untuk preview One Day Tour; heading konten hitam 100%, deskripsi/short description hitam 80%.
+- [x] Mempertahankan seluruh warna teks dan CTA hero serta treatment CTA penutup.
+- [x] Tidak mengubah stylesheet bersama atau halaman `bedugul-tour.html`.
+- [x] Audit menunjukkan hanya `locale.js` dan `global-shell.js` sebagai script aktif; keduanya dipertahankan. Font Awesome, Inter, dan Manrope juga terbukti dipakai.
+- [ ] Menunggu uji browser, CI, deployment Pages, dan verifikasi live.
