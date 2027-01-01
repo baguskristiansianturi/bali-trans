@@ -408,7 +408,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
 .bt-footer-about-arrow{display:block;flex:0 0 10px;width:10px;height:10px}
 .bt-footer-links{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:10px}
 .bt-footer-links h2,.bt-payment-methods h2{margin:2px 0 5px;color:#172b4d;font-size:12px;font-weight:750;line-height:1.4}
-.bt-footer-links a{color:#64748b;font-size:11px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
+.bt-footer-links a{color:rgba(0,0,0,.8);font-size:12px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
 .bt-footer-links a:hover,.bt-footer-links a:focus-visible{color:#172b4d;text-decoration:underline;text-underline-offset:3px}
 .bt-payment-methods{display:flex;min-width:0;flex-direction:column;gap:10px;margin:0;padding:0}
 .bt-payment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -430,7 +430,7 @@ body.bt-rental-page-shell .bt-home-site-header{position:sticky!important;top:0!i
  .bt-footer-tagline{max-width:520px}
  .bt-footer-links{gap:9px}
  .bt-footer-links h2,.bt-payment-methods h2{font-size:12px}
- .bt-footer-links a{font-size:11px}
+ .bt-footer-links a{font-size:11px;color:rgba(0,0,0,.8)}
  .bt-payment-methods{grid-column:1/-1;max-width:360px}
  .bt-payment-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
  .bt-payment-card{height:36px}
