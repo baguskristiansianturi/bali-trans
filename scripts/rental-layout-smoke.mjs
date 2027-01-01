@@ -191,13 +191,13 @@ try {
     } else if (viewport.width >= 761) {
       assert.equal(vehicleFrame.priceTop.display, 'block', 'tablet: price stays in the upper specification row');
       assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'tablet: starting-price label appears above the amount');
-      assert.equal(vehicleFrame.availability.display, 'none', 'tablet: live date availability is desktop-only');
-      assert.equal(vehicleFrame.availability.dateCount, 0, 'tablet: no date strip consumes card space');
+      assert.equal(vehicleFrame.availability.display, 'block', 'tablet: live date availability is visible');
+      assert.equal(vehicleFrame.availability.totalDates, 7, 'tablet: all seven daily statuses are rendered');
       assert.ok(vehicleFrame.titleYearSpecGap >= 0 && vehicleFrame.titleYearSpecGap <= 15.5, 'tablet: Seat/Luggage begins no more than 15px below the vehicle year');
     } else {
       assert.equal(vehicleFrame.priceTop.display, 'none', viewport.label+': upper price is hidden on mobile');
-      assert.equal(vehicleFrame.availability.display, 'none', viewport.label+': mobile cards hide desktop-only availability details');
-      assert.equal(vehicleFrame.availability.dateCount, 0, viewport.label+': no date strip consumes mobile card space');
+      assert.equal(vehicleFrame.availability.display, 'block', viewport.label+': mobile cards show live availability details');
+      assert.equal(vehicleFrame.availability.totalDates, 7, viewport.label+': all seven daily statuses are rendered on mobile');
     }
 
     if (viewport.width >= 1025) {
