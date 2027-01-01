@@ -259,3 +259,12 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - Admin dapat mencari/filter pesan, membaca detail, mengubah status/prioritas, menyimpan catatan internal dan waktu follow-up, serta membuka email/WhatsApp untuk membalas.
 - Browser smoke publik dan admin telah ditambahkan ke workflow. Belum dijalankan atau dideploy; validasi CI, migration, CORS, dan uji live masih wajib.
 - Deployment Railway produksi memerlukan pilihan akun koneksi: Primary atau Bagus.
+
+
+## Contact Inbox — hasil CI 1 Januari 2027
+
+- Backend Go tests termasuk migration PostgreSQL, vet, API build, dan production container build lulus pada run `53138928249`.
+- Browser smoke halaman layanan pelanggan lulus untuk 6 route pada 360, 390, 768, dan 1280px; Contact form POST dan reference code lulus; Admin Inbox GET dan PATCH status/prioritas/catatan internal lulus pada run `53139525273`.
+- GitHub Pages deployment sukses pada run `53139322223`, commit `1078da31197a089277b9235e30440e920ba92432`.
+- Backend Railway production belum diterapkan; uji live API/database belum dilakukan. User perlu memilih akun koneksi Primary atau Bagus sebelum Railway redeploy.
+- Suite browser lainnya pada source workflow belum selesai; status harus diperbarui setelah run berakhir.
