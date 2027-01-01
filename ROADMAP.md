@@ -642,3 +642,6 @@ Catatan suite repository — 1 Januari 2027
 - [x] Isi body halaman `bedugul-tour.html` tidak diedit: teks, harga, gambar, alt text, tautan, section, dan urutan delapan kartu dipertahankan.
 - [ ] Menunggu hasil regression browser/CI, deployment GitHub Pages, dan verifikasi URL publik. Belum dinyatakan selesai sebelum hasil workflow diperiksa.
 - Catatan cascade: selector yang berulang pada breakpoint berbeda tetap dipertahankan bila merupakan override responsif atau aturan final yang disengaja. Penggabungan massal lintas media query tidak dilakukan karena dapat mengubah cascade dan layout.
+
+
+- [x] Pemeriksaan cascade lanjutan menemukan dan menghapus empat aturan kartu rekomendasi yang benar-benar duplikat pada konteks CSS dasar yang sama; aturan finalnya sudah memuat nilai yang sama/lebih lengkap. Override pada media query tetap dipertahankan.
