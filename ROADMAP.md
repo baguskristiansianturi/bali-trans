@@ -713,3 +713,10 @@ Catatan suite repository — 1 Januari 2027
 - [x] Tidak mengubah stylesheet bersama atau halaman `bedugul-tour.html`.
 - [x] Audit menunjukkan hanya `locale.js` dan `global-shell.js` sebagai script aktif; keduanya dipertahankan. Font Awesome, Inter, dan Manrope juga terbukti dipakai.
 - [ ] Menunggu uji browser, CI, deployment Pages, dan verifikasi live.
+
+
+
+## 1 Januari 2027 — pedoman panjang copy One Day Tour
+- [x] Mendokumentasikan batas kata per area agar konten mengikuti kapasitas layout, bukan ditulis terlalu panjang lalu dipaksa masuk.
+- [x] Overview: judul 5–9 kata, paragraf 15–25 / 12–20 / 12–20 kata (ketiga opsional), total isi maksimal 65 kata.
+- [x] Pedoman mencakup seluruh komponen template dan prinsip akurasi, anti-pengulangan, serta pengecekan mobile.
