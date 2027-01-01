@@ -18,7 +18,8 @@ assert.match(adminWorkspaceSource, /if\(unit\)q\.set\('unit_id',unit\)/, 'fleet 
 assert.match(adminWorkspaceSource, /name="starts_on" type="date" required/, 'fleet block uses simple inclusive date inputs');
 assert.match(adminWorkspaceSource, /productCache\.find\(p=>p\.product_type==='car_rental'/, 'offline shortcut preselects a published car-rental product');
 assert.match(adminWorkspaceSource, /await loadFleetCalendar\(\);window\.dispatchEvent\(new Event\('bali:dashboard-refresh'\)\)/, 'schedule changes refresh the dashboard immediately');
-assert.match(rentalSource, /if\(!window\.matchMedia\('\(min-width:1025px\)'\)\.matches\)\{availabilityPreview\.state='idle';availabilityPreview\.days=\[\];return;\}/, 'mobile does not load desktop calendar previews');
+assert.doesNotMatch(rentalSource, /availabilityPreview\.state='idle';availabilityPreview\.days=\[\];return;/, 'availability preview is not disabled below desktop');
+assert.match(rentalSource, /const dateMarkup=availabilityPreview\.state/, 'all viewport cards render the live availability strip');
 assert.match(rentalSource, /lastRefresh<20000/, 'availability preview refresh throttle is no more than 20 seconds');
 assert.match(rentalSource, /window.setInterval\(\(\)=>\{if\(!document.hidden\)\{loadAvailabilityPreview\(true\);refreshActiveSearch\(\);\}\},20000\);/, 'availability preview and active search refresh every 20 seconds on desktop and mobile');
 assert.doesNotMatch(rentalSource, /60000/, 'no 60-second availability refresh remains');
@@ -52,27 +53,24 @@ try {
     await page.goto('http://127.0.0.1:4177' + prefix + '/sewa-mobil-bali.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
-    if(viewport.width>=1025){
-      await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
-      await page.waitForFunction(() => {
-        const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
-        return card?.querySelector('.bt-availability-date.is-partner-pending');
-      }, null, { timeout: 15000 });
-      const alphardDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-date').first();
-      assert.match(await alphardDate.getAttribute('title'), /Menunggu konfirmasi mitra/, viewport.label + ': partner-pending status is attached to its actual date');
-      const avanzaDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-date').first();
-      assert.match(await avanzaDate.getAttribute('title'), /Belum memenuhi batas pemesanan/, viewport.label + ': lead-time status overrides a contradictory physical-availability flag');
-      assert.ok(await avanzaDate.evaluate(el=>el.classList.contains('is-booking-window')), viewport.label + ': lead-time date is visually excluded, never green/available');
-      const blockedDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Ertiga'}).locator('.bt-availability-date').first();
-      assert.ok(await blockedDate.evaluate(el=>el.classList.contains('is-unavailable')),viewport.label+': backend blocked status overrides a contradictory available=true flag');
-      const unknownDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Rush'}).locator('.bt-availability-date').first();
-      assert.ok(await unknownDate.evaluate(el=>el.classList.contains('is-unknown')),viewport.label+': a missing backend status never becomes green from available=true alone');
-      assert.equal(availabilityRequestCount, 7, viewport.label + ': seven individual day checks run on desktop/tablet only');
-    }else{
-      await page.waitForTimeout(250);
-      assert.equal(await page.locator('.bt-vehicle-availability').count(),0,viewport.label+': mobile cards do not render the seven-day availability strip');
-      assert.equal(availabilityRequestCount,0,viewport.label+': mobile does not make seven preview requests');
-    }
+    await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
+    await page.waitForFunction(() => {
+      const card=[...document.querySelectorAll('#vehicleList .bt-vehicle-card')].find(el=>el.textContent.includes('Alphard'));
+      return card?.querySelector('.bt-availability-date.is-partner-pending');
+    }, null, { timeout: 15000 });
+    const alphardDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Alphard' }).locator('.bt-availability-date').first();
+    assert.match(await alphardDate.getAttribute('title'), /Menunggu konfirmasi mitra/, viewport.label + ': partner-pending status is attached to its actual date');
+    const avanzaDate = page.locator('#vehicleList .bt-vehicle-card').filter({ hasText: 'Avanza' }).locator('.bt-availability-date').first();
+    assert.match(await avanzaDate.getAttribute('title'), /Belum memenuhi batas pemesanan/, viewport.label + ': lead-time status overrides a contradictory physical-availability flag');
+    assert.ok(await avanzaDate.evaluate(el=>el.classList.contains('is-booking-window')), viewport.label + ': lead-time date is visually excluded, never green/available');
+    const blockedDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Ertiga'}).locator('.bt-availability-date').first();
+    assert.ok(await blockedDate.evaluate(el=>el.classList.contains('is-unavailable')),viewport.label+': backend blocked status overrides a contradictory available=true flag');
+    const unknownDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Rush'}).locator('.bt-availability-date').first();
+    assert.ok(await unknownDate.evaluate(el=>el.classList.contains('is-unknown')),viewport.label+': a missing backend status never becomes green from available=true alone');
+    const availabilityStrip=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Avanza'}).locator('.bt-vehicle-availability');
+    assert.notEqual(await availabilityStrip.evaluate(el=>getComputedStyle(el).display),'none',viewport.label+': live date strip is visible on every viewport');
+    assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),7,viewport.label+': all seven daily statuses are present');
+    assert.equal(availabilityRequestCount, 7, viewport.label + ': seven daily availability checks run on every viewport');
     const shell = await page.evaluate(() => {
       const hero = document.querySelector('.bt-hero');
       const copy = hero.querySelector('.bt-wrap.bt-hero-copy');
