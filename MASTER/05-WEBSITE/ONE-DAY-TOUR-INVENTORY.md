@@ -14,6 +14,16 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Dibuat · tercantum di sitemap |
 | 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
 
+## Rencana halaman berikutnya — belum dibuat
+
+Tiga kartu rekomendasi di bagian bawah `bedugul-tour.html` sudah disiapkan secara visual, tetapi belum memiliki landing page. Ketiganya sengaja tidak dapat diklik dan **tidak masuk hitungan halaman yang sudah dibuat**.
+
+| No. | Nama rencana halaman | Status | Integrasi kartu Bedugul |
+|---:|---|---|---|
+| 1 | Bedugul & Tanah Lot Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
+| 2 | Bedugul & Jatiluwih Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
+| 3 | North Waterfall & Bedugul Tour | Direncanakan · belum dibuat | Aktifkan tautan setelah landing page selesai |
+
 ## Bukan halaman produk
 
 | Item | File | Perlakuan |
