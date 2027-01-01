@@ -504,3 +504,10 @@ Catatan suite source validation
 - [x] CTA demo diarahkan ke bagian paket; halaman tidak mengirim pengguna ke proses booking aktif.
 - [x] Halaman sumber bedugul-tour.html tidak diubah. Struktur section, kelas layout, dan pemanggilan shell global tetap dipertahankan.
 - [ ] Menunggu workflow validasi, deployment GitHub Pages, dan pemeriksaan tampilan aktual desktop/tablet/mobile.
+
+
+## 1 Januari 2027 — kartu destinasi One Day Tour menjadi enam
+- [x] Section destinasi pada `one-day-tour-template.html` kini menampilkan enam kartu contoh dalam grid responsif.
+- [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
+- [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
+- [ ] Menunggu validasi dan deployment GitHub Pages.
