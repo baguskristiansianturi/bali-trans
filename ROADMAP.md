@@ -1,3 +1,9 @@
+## 1 Januari 2027 — warna deskripsi sidebar sewa mobil
+
+- [x] Semua deskripsi singkat pada kartu sidebar fasilitas disamakan dengan warna judul (`#173a55`).
+- [x] Selector dibatasi pada deskripsi di sidebar; warna teks area armada dan komponen lain tidak disentuh.
+- [ ] Menunggu workflow dan deployment GitHub Pages.
+
 ## 1 Januari 2027 — penyesuaian ukuran teks tahun kendaraan
 
 - [x] Teks tahun kendaraan pada kartu armada diturunkan satu tingkat, dari 10px menjadi 9px.
