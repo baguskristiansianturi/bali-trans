@@ -219,34 +219,36 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
 }
 
 
-/* Bedugul: editorial reasons + compact FAQ, paired as a balanced two-column section. */
-.one-day-tour-page .tour-why-faq-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
-.one-day-tour-page .tour-why-panel,.one-day-tour-page .tour-faq-panel{min-width:0;padding:26px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 5px 22px rgba(23,43,77,.035)}
+/* Bedugul: open editorial two-column layout with subtle dividers and quiet hover states. */
+.one-day-tour-page .tour-why-faq-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:start}
+.one-day-tour-page .tour-why-panel,.one-day-tour-page .tour-faq-panel{min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .one-day-tour-page .tour-why-panel h2,.one-day-tour-page .tour-faq-panel h2{margin:7px 0 10px;color:var(--ink);font-size:23px;font-weight:650;line-height:1.3;letter-spacing:-.02em}
 .one-day-tour-page .tour-why-intro,.one-day-tour-page .tour-faq-intro{margin:0;color:var(--body);font-size:13px;line-height:1.75}
 .one-day-tour-page .tour-why-list{display:grid;gap:0;margin:20px 0 0;padding:0;list-style:none}
-.one-day-tour-page .tour-why-list li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:15px 0;border-top:1px solid #edf0f3}
+.one-day-tour-page .tour-why-list li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:15px 12px;border:0;border-bottom:1px solid #e9eef2;border-radius:8px;background:transparent;transition:background-color .2s ease}
+.one-day-tour-page .tour-why-list li:hover,.one-day-tour-page .tour-why-list li:focus-within{background:#f4f7f9}
 .one-day-tour-page .tour-why-number{display:grid;place-items:center;width:34px;height:34px;border:1px solid #dce5ec;border-radius:50%;color:#58748b;font-size:10px;font-weight:700;letter-spacing:.04em}
 .one-day-tour-page .tour-why-list h3{margin:0 0 4px;color:var(--ink);font-size:13px;font-weight:650;line-height:1.45}
 .one-day-tour-page .tour-why-list p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
 .one-day-tour-page .tour-faq-panel .tour-faq-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px}
-.one-day-tour-page .tour-faq-panel .tour-faq-grid details{padding:15px 2px;border:0;border-top:1px solid #edf0f3;border-radius:0;background:transparent}
-.one-day-tour-page .tour-faq-panel .tour-faq-grid summary{position:relative;display:block;padding-right:25px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.55;list-style:none}
+.one-day-tour-page .tour-faq-panel .tour-faq-grid details{padding:15px 12px;border:0;border-bottom:1px solid #e9eef2;border-radius:8px;background:transparent;transition:background-color .2s ease}
+.one-day-tour-page .tour-faq-panel .tour-faq-grid details:hover,.one-day-tour-page .tour-faq-panel .tour-faq-grid details:focus-within,.one-day-tour-page .tour-faq-panel .tour-faq-grid details[open]{background:#f4f7f9}
+.one-day-tour-page .tour-faq-panel .tour-faq-grid summary{position:relative;display:block;padding-right:25px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.55;list-style:none;cursor:pointer}
 .one-day-tour-page .tour-faq-panel .tour-faq-grid summary::-webkit-details-marker{display:none}
 .one-day-tour-page .tour-faq-panel .tour-faq-grid summary:after{position:absolute;top:0;right:2px;content:"+";color:#71879a;font-size:19px;font-weight:400;line-height:1}
 .one-day-tour-page .tour-faq-panel .tour-faq-grid details[open] summary:after{content:"−"}
 .one-day-tour-page .tour-faq-panel .tour-faq-grid p{margin:9px 24px 0 0;color:var(--body);font-size:12px;line-height:1.7}
 @media(min-width:1025px){
- .one-day-tour-page .tour-why-faq-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
- .one-day-tour-page .tour-why-panel,.one-day-tour-page .tour-faq-panel{height:100%;padding:27px}
+ .one-day-tour-page .tour-why-faq-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+ .one-day-tour-page .tour-why-panel,.one-day-tour-page .tour-faq-panel{height:100%;padding:0}
 }
 @media(max-width:700px){
- .one-day-tour-page .tour-why-faq-layout{gap:14px}
- .one-day-tour-page .tour-why-panel,.one-day-tour-page .tour-faq-panel{padding:19px}
+ .one-day-tour-page .tour-why-faq-layout{gap:26px}
+ .one-day-tour-page .tour-why-panel,.one-day-tour-page .tour-faq-panel{padding:0}
  .one-day-tour-page .tour-why-panel h2,.one-day-tour-page .tour-faq-panel h2{font-size:21px}
  .one-day-tour-page .tour-why-intro,.one-day-tour-page .tour-faq-intro{font-size:12px}
  .one-day-tour-page .tour-why-list{margin-top:14px}
- .one-day-tour-page .tour-why-list li{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:13px 0}
+ .one-day-tour-page .tour-why-list li{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:13px 10px}
  .one-day-tour-page .tour-why-number{width:30px;height:30px}
  .one-day-tour-page .tour-why-list h3,.one-day-tour-page .tour-faq-panel .tour-faq-grid summary{font-size:12px}
  .one-day-tour-page .tour-why-list p,.one-day-tour-page .tour-faq-panel .tour-faq-grid p{font-size:11px}
