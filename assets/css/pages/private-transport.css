@@ -1618,3 +1618,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
 @media(min-width:761px){
  .bt-rental-page .bt-vehicle-make{font-size:9px}
 }
+
+
+/* 1 Jan 2027: match all rental sidebar short descriptions to their title color. */
+.bt-rental-page .bt-rental-benefits-sidebar .bt-inclusion-grid-six article>p{color:#173a55}
