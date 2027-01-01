@@ -957,3 +957,14 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Pemeriksaan JavaScript syntax, route/content references, local HTML asset references, dan SEO Monitor lulus.
 - [!] Validasi repository #7150 berhenti pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none`. Semua tes One Day Tour baru dan homepage yang dijalankan sebelumnya lulus; kegagalan rental tidak berasal dari perubahan halaman ini.
 - [ ] GitHub Pages deployment run #7038 masih pending; halaman belum dinyatakan live sampai deployment selesai.
+
+
+## East Nusa Penida Tour — 2 Januari 2027
+
+- [x] Membuat `east-nusa-penida-tour.html` mengikuti kerangka One Day Tour master, termasuk shared navbar/footer dan seluruh section template.
+- [x] Empat destinasi utama: Atuh Beach, Diamond Beach, Tree House Molenteng, dan Teletubbies Hill.
+- [x] Mengubah seluruh 15 waktu itinerary dengan pengurangan 30 menit: 06.00 sampai estimasi tiba hotel 18.30. Biaya naik/memanjat Tree House Molenteng diberi keterangan tidak termasuk.
+- [x] Memperbarui katalog One Day Tour pada kelompok Trip Antar Pulau; East Nusa Penida menjadi tautan halaman detail. Menambahkan kartu katalog West and South Nusa Penida dan Snorkeling and Nusa Penida serta menamai ulang kartu kombinasi menjadi West and East Nusa Penida Tour.
+- [x] Menambahkan halaman ke manifest homepage dan sitemap; inventaris naik menjadi tujuh halaman detail.
+- [x] Menambahkan browser smoke khusus empat viewport dan menghubungkannya ke workflow validasi.
+- [ ] Menunggu hasil browser smoke, validasi repository, dan deployment GitHub Pages sebelum menyatakan halaman live.
