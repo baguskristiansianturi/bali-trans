@@ -1911,3 +1911,13 @@ Catatan CI tambahan
 - [ ] Authenticated browser test Wishlist untuk login member nyata dan CRUD end-to-end.
 
 **Batas klaim:** API dan persistence Wishlist telah ada serta memiliki integration test ownership. Perubahan terbaru menambah alur Wishlist → Keranjang. Belum ada bukti browser test dengan akun member nyata atau verifikasi UI live pada sesi terautentikasi; jangan mengklaim seluruh proses produksi telah diuji.
+
+
+## Validasi lanjutan — 2 Januari 2027
+
+- [x] Workflow backend #846: Go tests PASS, Go vet PASS, API build PASS, production container build PASS, admin JavaScript syntax PASS, OpenAPI YAML PASS.
+- [x] GitHub Pages deployment #6918: build dan deploy PASS.
+- [x] Source static checks #7030: JavaScript syntax, route/content references, dan local HTML asset references PASS.
+- [!] Browser workflow #7030 terhenti pada Contact/Admin Inbox smoke test. Penyebabnya test harness membuat halaman contact workspace tanpa memasang event navigasi dashboard sehingga view tetap `hidden`; tombol `Buka` ditemukan tetapi tidak visible. Script `scripts/contact-inbox-smoke.mjs` sudah diperbaiki agar harness menyertakan perilaku navigasi yang memang disediakan dashboard. Perlu rerun workflow setelah commit koreksi.
+- [ ] Rerun source/browser workflow dan authenticated browser verification Wishlist/Admin.
+- [ ] Verifikasi UI langsung pada sesi admin/member live belum dilakukan; GitHub Pages berhasil deploy, tetapi web inspection tool tidak dapat membuka URL pada sesi ini.
