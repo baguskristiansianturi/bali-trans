@@ -41,15 +41,15 @@ try {
     }));
     assert.equal(result.sections, 12, 'All One Day Tour master sections must be present');
     assert.equal(result.title, 'West and East Nusa Penida Tour');
-    assert.deepEqual(result.destinations, ['Kelingking Beach','Angel Billabong','Broken Beach','Crystal Bay Beach']);
+    assert.deepEqual(result.destinations, ['Diamond Beach','Kelingking Beach','Angel Billabong','Broken Beach']);
     assert.deepEqual(result.related, ['East Nusa Penida Tour','West Nusa Penida Tour','West and South Nusa Penida Tour','Snorkeling and Nusa Penida Tour']);
     assert.deepEqual(result.times, ['06.00','07.30','08.30','09.30','11.00','12.30','14.00','14.30','16.30','17.30','18.30']);
     assert.equal(result.faq, 6);
     assert.equal(result.packages, 2);
-    assert.equal(result.westDestinationsPresent, true);
+    assert.equal(result.requestedDestinationsPresent, true);
     assert.equal(result.robots, 'index,follow,max-image-preview:large');
     assert.equal(result.overflow, false, 'Page must not overflow horizontally');
-    console.log('PASS West Nusa Penida responsive smoke ' + JSON.stringify(result));
+    console.log('PASS West and East Nusa Penida responsive smoke ' + JSON.stringify(result));
     await page.close();
   }
 } finally {
