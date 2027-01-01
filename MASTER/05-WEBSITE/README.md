@@ -11,6 +11,7 @@ Kelompok ini menerjemahkan informasi bisnis, aturan, dan kebutuhan pelanggan yan
 | Arsitektur Konten | BELUM DIMULAI | Jenis konten, kolom data, kategori, hubungan, penempatan halaman |
 | Arsitektur Alur Pengguna & Interaksi | BELUM DIMULAI | Navigasi, pencarian, pertanyaan, pemesanan, kondisi antarmuka |
 | Kontrak Komponen & Pola Halaman | SEBAGIAN TERSEDIA | Komponen bersama, variasi, masukan, keluaran, pengecualian |
+| [One Day Tour Template](./ONE-DAY-TOUR-TEMPLATE.md) | STRUKTUR MASTER DIBENTUK — HERO MENUNGGU PERANCANGAN ULANG | Susunan komponen halaman dari navbar global sampai footer global, berdasarkan `bedugul-tour.html` |
 | Sistem Desain | SEBAGIAN TERSEDIA / PERLU DIPERIKSA | Huruf, warna, jarak, ikon, tampilan responsif, aksesibilitas |
 | Model Data & Skema Konten | BELUM DIMULAI | Entitas layanan, armada, destinasi, aktivitas, artikel, harga, bahasa |
 | Spesifikasi Teknis Mesin Harga | MENUNGGU DATA | Masukan kalkulator, rumus, validasi, kontrak keluaran |
