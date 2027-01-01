@@ -808,4 +808,6 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 - [x] Browser smoke homepage lulus; manifest dan fallback saat CMS tidak tersedia menampilkan sembilan halaman detail One Day Tour.
 - [x] Pemeriksaan JavaScript syntax, route/content references, dan local HTML asset references lulus.
 - [!] Validasi repository #53192543300 berhenti pada scripts/rental-layout-smoke.mjs untuk date strip desktop; seluruh smoke One Day Tour sampai homepage termasuk halaman baru ini lulus sebelum langkah rental. Tidak ada file rental yang diubah.
-- [ ] GitHub Pages deployment untuk revisi sitemap terakhir masih menunggu verifikasi; deployment sebelumnya untuk halaman/katalog/manifest berhasil pada run #53192414890.
+- [x] GitHub Pages deployment sukses pada run #53192986636 untuk commit `a83ff48dd1bb3a6de4772097563a70dd8f405cd8`; halaman detail, katalog, manifest, dan sitemap telah ikut terbit.
+- [x] Browser smoke West and East Nusa Penida serta homepage lulus pada run #53192986531.
+- [~] Validasi repository #53192986531 telah melewati semua One Day Tour dan homepage smoke; pada pemeriksaan terakhir masih menjalankan tes rental master desktop yang terpisah.
