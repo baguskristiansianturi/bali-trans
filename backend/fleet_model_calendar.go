@@ -40,9 +40,6 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
    AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
     AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.period && tstzrange($3,$4,'[)'))
    AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=$2 AND mb.ends_on>=$1)
-   AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date + CASE cat.slug
-     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'luxury' THEN 4
-     WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 6 WHEN 'super-bus' THEN 6 ELSE 366 END)
    AND COALESCE((
      SELECT ($1::date >= ((MAX(prev.ends_at) AT TIME ZONE 'Asia/Makassar')::date + 1))
      FROM (
@@ -59,7 +56,6 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
    ))
  ) AS available,
  COALESCE(public_cat.slug,'') AS category_slug,
- CASE public_cat.slug WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'luxury' THEN 4 WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 6 WHEN 'super-bus' THEN 6 ELSE 366 END AS lead_time_days,
  EXISTS(SELECT 1 FROM fleet_units partner_unit WHERE partner_unit.vehicle_model_id=m.id AND partner_unit.operational_status='active' AND partner_unit.ownership_type IN ('partner','on_demand')) AS partner_supply_present
  FROM catalog_products p JOIN fleet_vehicle_models m ON m.id=p.fleet_vehicle_model_id
  LEFT JOIN fleet_vehicle_categories public_cat ON public_cat.id=m.category_id
@@ -68,7 +64,7 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
  if err!=nil { writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return }
  type item struct { Slug string `json:"slug"`; Name string `json:"name"`; VehicleCode string `json:"vehicle_code"`; ModelID string `json:"model_id"`; PassengerCapacity int `json:"passenger_capacity"`; Available bool `json:"available"`; CategorySlug string `json:"-"`; LeadTimeDays int `json:"lead_time_days"`; PartnerSupplyPresent bool `json:"-"`; AvailabilityStatus string `json:"availability_status"` }
  items:=make([]item,0)
- for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available,&v.CategorySlug,&v.LeadTimeDays,&v.PartnerSupplyPresent);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};loc,_:=time.LoadLocation("Asia/Makassar");eligibleDate:=time.Now().In(loc).AddDate(0,0,v.LeadTimeDays).Format("2006-01-02");if start.Format("2006-01-02")<eligibleDate {v.AvailabilityStatus="booking_window_not_open"} else if v.Available {v.AvailabilityStatus="available"} else if v.CategorySlug=="luxury" && v.PartnerSupplyPresent {v.AvailabilityStatus="needs_partner_confirmation"} else {v.AvailabilityStatus="unavailable"};items=append(items,v)}
+ for rows.Next(){var v item;if err:=rows.Scan(&v.Slug,&v.Name,&v.VehicleCode,&v.ModelID,&v.PassengerCapacity,&v.Available,&v.CategorySlug,&v.PartnerSupplyPresent);err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca model kendaraan");return};loc,locErr:=time.LoadLocation("Asia/Makassar");if locErr!=nil {loc=time.FixedZone("WITA",8*60*60)};lead,known:=fleetCategoryLeadTimeDays(v.CategorySlug);if !known {lead=366};v.LeadTimeDays=lead;today:=time.Now().In(loc);eligibleDate:=time.Date(today.Year(),today.Month(),today.Day(),0,0,0,0,loc).AddDate(0,0,lead);requestedDate:=time.Date(start.In(loc).Year(),start.In(loc).Month(),start.In(loc).Day(),0,0,0,0,loc);if requestedDate.Before(eligibleDate) {v.Available=false;v.AvailabilityStatus="booking_window_not_open"} else if v.Available {v.AvailabilityStatus="available"} else if v.CategorySlug=="luxury" && v.PartnerSupplyPresent {v.AvailabilityStatus="needs_partner_confirmation"} else {v.AvailabilityStatus="unavailable"};items=append(items,v)}
  if err:=rows.Err();err!=nil{rows.Close();writeError(w,http.StatusInternalServerError,"gagal membaca ketersediaan armada");return};rows.Close()
  writeJSON(w,http.StatusOK,map[string]any{"items":items,"total":len(items),"start_date":start.Format("2006-01-02"),"end_date":end.Format("2006-01-02"),"inventory_source":"physical_units_and_shared_calendar","checked_at":time.Now().UTC()})
 }
