@@ -154,6 +154,10 @@ jobs:
         shell: bash
         run: node scripts/ubud-bedugul-tour-smoke.mjs
 
+      - name: Run homepage header and hero responsive layout tests
+        shell: bash
+        run: node scripts/homepage-layout-smoke.mjs
+
       - name: Run rental master shell and desktop sticky layout tests
         shell: bash
         run: node scripts/rental-layout-smoke.mjs
@@ -170,10 +174,6 @@ jobs:
       - name: Run shared shell and footer route regression tests
         shell: bash
         run: node scripts/global-shell-smoke.mjs
-
-      - name: Run homepage header and hero responsive layout tests
-        shell: bash
-        run: node scripts/homepage-layout-smoke.mjs
 
       - name: Run Private Tour hero and content responsive tests
         shell: bash
