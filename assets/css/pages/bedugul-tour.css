@@ -318,5 +318,5 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:50px}
 .one-day-tour-page .bedugul-editorial-description{margin-top:40px;padding:60px 0 0;border-top:1px solid #e7edf1}
 .one-day-tour-page .bedugul-editorial-inner{width:100%;margin:0}
 .one-day-tour-page .bedugul-editorial-inner h2{margin:0 0 16px;color:var(--ink);font-size:22px;font-weight:650;line-height:1.35;letter-spacing:-.02em}
-.one-day-tour-page .bedugul-editorial-inner p{margin:0;color:var(--body);font-size:15px;line-height:1.85;font-weight:400}
+.one-day-tour-page .bedugul-editorial-inner p{margin:0;color:rgba(0,0,0,.8);font-size:15px;line-height:1.85;font-weight:400}
 @media(max-width:700px){.one-day-tour-page .bedugul-editorial-description{padding-top:42px}.one-day-tour-page .bedugul-editorial-inner h2{font-size:20px}.one-day-tour-page .bedugul-editorial-inner p{font-size:15px;line-height:1.8}}
