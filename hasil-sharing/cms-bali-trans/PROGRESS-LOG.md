@@ -1,3 +1,9 @@
+## 1 Januari 2027 — restore posisi Seat/Luggage
+
+- Commit `dbf9625ddf69e08c3916c249c8f40cc9c937f4ea` mengembalikan padding atas spesifikasi kendaraan desktop dari 10px menjadi 30px. Inilah override pada commit `ec14f4a` yang mengangkat posisi Seat/Luggage.
+- Perubahan dibatasi ke satu deklarasi desktop; breakpoint tablet/mobile, judul/tahun, harga, sidebar, dan layout lain tidak diubah.
+- Status belum dinyatakan selesai sampai workflow validasi dan GitHub Pages selesai serta hasil halaman publik diperiksa.
+
 ## 1 Januari 2027 — perbaikan fixture browser detail booking Admin
 
 - Commit `b1d30db8037192024dc32f9f24df678ec6aaea8e`: memperbaiki fixture `scripts/admin-api-workspace-smoke.mjs` agar detail booking menyediakan endpoint follow-up dan dokumen yang memang diminta oleh workspace.
