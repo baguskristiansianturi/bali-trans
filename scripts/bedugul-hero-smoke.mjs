@@ -249,7 +249,16 @@ try {
       description: 'Deskripsi uji CMS.'
     },
     rates: [],
-    itinerary_days: [],
+    itinerary_days: [{
+      day_number: 1,
+      title: 'CMS itinerary fixture',
+      items: [{
+        start_time: '09:00',
+        end_time: '10:00',
+        title: 'CMS destination fixture',
+        description: 'CMS itinerary description fixture'
+      }]
+    }],
     faqs: [],
     seo: {}
   };
@@ -266,6 +275,29 @@ try {
   assert.equal(cmsHero.title, cmsFixture.name, 'CMS must update the master hero heading');
   assert.equal(cmsHero.summary, cmsFixture.summary, 'CMS must update the direct master hero paragraph');
   assert.ok(cmsHero.image?.includes('27375301'), 'CMS image must update the master hero background image');
+  const cmsTimeline = await bedugul.evaluate(() => {
+    const item = document.querySelector('.tour-timeline-item');
+    const pin = item?.querySelector('.tour-timeline-pin');
+    return {
+      itemCount: document.querySelectorAll('.tour-timeline-item').length,
+      pinClass: pin?.className || '',
+      iconClass: pin?.querySelector('i')?.className || '',
+      time: item?.querySelector('.tour-timeline-time')?.textContent.trim() || '',
+      title: item?.querySelector('.tour-timeline-copy h3')?.textContent.trim() || '',
+      description: item?.querySelector('.tour-timeline-copy p')?.textContent.trim() || '',
+      legacyNumberCount: document.querySelectorAll('.tour-timeline-number').length,
+      directChildren: item ? [...item.children].map(node => node.className) : []
+    };
+  });
+  assert.equal(cmsTimeline.itemCount, 1, 'CMS fixture must replace static itinerary stops');
+  assert.equal(cmsTimeline.pinClass, 'tour-timeline-pin', 'CMS itinerary must use the exact master timeline pin class');
+  assert.equal(cmsTimeline.iconClass, 'fas fa-map-marker-alt', 'CMS itinerary pin must use the master location icon');
+  assert.equal(cmsTimeline.time, '09:00–10:00', 'CMS itinerary must preserve the scheduled time range');
+  assert.equal(cmsTimeline.title, 'CMS itinerary fixture · CMS destination fixture', 'CMS itinerary must preserve the master heading structure');
+  assert.equal(cmsTimeline.description, 'CMS itinerary description fixture', 'CMS itinerary must preserve the stop description');
+  assert.equal(cmsTimeline.legacyNumberCount, 0, 'CMS itinerary must not inject the obsolete timeline-number element');
+  assert.deepEqual(cmsTimeline.directChildren, ['tour-timeline-pin', 'tour-timeline-time', 'tour-timeline-copy'], 'CMS itinerary child order must match the One Day Tour master');
+  console.log('PASS CMS itinerary uses exact One Day Tour master markup ' + JSON.stringify(cmsTimeline));
   console.log('PASS CMS content updates One Day Tour master hero ' + JSON.stringify(cmsHero));
 
   for (const [page, label] of [[homepage, 'Homepage'], [bedugul, 'Bedugul']]) {
