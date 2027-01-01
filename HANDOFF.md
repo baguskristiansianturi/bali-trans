@@ -282,3 +282,13 @@ Catatan suite source validation
 - [x] Breadcrumb mengikuti `.bt-customer-breadcrumb`; judul, deskripsi, dan kolom pencarian tetap berada di dalam container master 1180px agar garis kiri konsisten dengan navbar/footer.
 - [x] Konten katalog dan perilaku pencarian/filter tidak diubah.
 - [ ] Menunggu browser regression desktop/tablet/mobile dan GitHub Pages deployment; belum mengklaim hasil visual live sebelum diverifikasi.
+
+
+## 1 Januari 2027 — layout dua kolom itinerary Bedugul (desktop)
+
+- [x] Pada desktop (min-width: 1025px), itinerary/timeline ditempatkan di kolom kiri dan panel Informasi Perjalanan di kolom kanan.
+- [x] Lebar kolom memakai proporsi 1.55fr : 0.85fr dengan jarak 20px; timeline menggunakan lebar penuh kolom kiri.
+- [x] Panel Informasi Perjalanan dipindahkan ke dalam layout itinerary sehingga berada sejajar dengan timeline; isi dan empat poin informasinya dipertahankan.
+- [x] Tablet dan mobile tetap menggunakan alur satu kolom melalui aturan default yang sudah ada; breakpoint responsif lama tidak diubah.
+- [x] Panel Layanan Private Tour yang tersisa setelah harga tetap menjadi satu panel full-width tersendiri.
+- [ ] Menunggu browser regression desktop 1280px serta tablet/mobile, dan deployment GitHub Pages; belum dinyatakan terverifikasi live.
