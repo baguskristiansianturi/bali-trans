@@ -451,3 +451,12 @@ Catatan suite source validation
 
 - [x] Audit lanjutan Bedugul: empat aturan rekomendasi yang duplikat pada konteks CSS dasar yang sama telah dihapus; override lintas breakpoint tetap dipertahankan. Cache-buster stylesheet dinaikkan ke `20270101-bedugul-cleanup-2`.
 - [x] Test Bedugul hero pada workflow `53157232074` lulus sebelum suite rental yang terpisah. Suite source validation sebelumnya berhenti pada kegagalan rental desktop date strip (`scripts/rental-layout-smoke.mjs:75`), bukan pada Bedugul. Validasi ulang pada commit cleanup final sedang berjalan.
+
+
+### Hasil validasi audit Bedugul — 1 Januari 2027
+
+- [x] Pemeriksaan sintaks JavaScript, referensi route/content, dan aset HTML lokal pada workflow validasi selesai tanpa error.
+- [x] Regression Bedugul `scripts/bedugul-hero-smoke.mjs` lulus pada commit final kode `1653204e2f5b945ce3aa5b33b0b799c73d1529ae`: viewport 320, 390, 768, dan 1280px; tiga kartu destinasi dan lima kartu terkait; layout kartu terkait satu kolom di mobile; jarak section 60px, editorial 40px, footer 50px; hero CMS dan sticky shared navbar.
+- [x] Uji shared shell halaman customer service dan Contact Inbox juga lulus pada workflow yang sama.
+- [ ] Workflow source validation keseluruhan berstatus FAILURE pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender armada desktop terdeteksi `display:none` padahal tes mengharapkan terlihat. Kegagalan ini tidak berasal dari halaman Bedugul; langkah Bedugul sudah selesai dengan SUCCESS sebelum langkah rental dijalankan.
+- [ ] Deployment Pages untuk commit aset `d53906917823805f5959eba34d63f705d36ba508`: build dan upload static website sudah SUCCESS; tahap deploy masih berjalan saat catatan ini ditulis. URL publik baru dinyatakan selesai setelah job deploy terminal sukses.
