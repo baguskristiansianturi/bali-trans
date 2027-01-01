@@ -378,7 +378,7 @@ try {
       const mobileRequestCountBeforeRefresh=availabilityRequestCount,visibleCardCountBeforeRefresh=await page.locator('#vehicleList .bt-vehicle-card').count();
       backendHasInventory=false;
       await page.waitForTimeout(22000);
-      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+1,'mobile: only the active selected-date search refreshes; no seven-day preview requests run');
+      assert.equal(availabilityRequestCount,mobileRequestCountBeforeRefresh+8,'mobile: seven-day calendar preview and active selected-date search both refresh');
       assert.equal(await page.locator('#vehicleList .bt-vehicle-card').count(),visibleCardCountBeforeRefresh,'mobile: a live refresh preserves the visible vehicle cards instead of collapsing the list');
       const refreshedVehicleStatus=await page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Calya'}).locator('.bt-vehicle-status').textContent();
       assert.equal(refreshedVehicleStatus.trim(),'Tidak tersedia','mobile: a vehicle booked through another channel remains visible with an updated unavailable status');
