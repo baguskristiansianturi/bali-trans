@@ -2,7 +2,7 @@
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
-**Jumlah halaman produk yang sudah dibuat: 5**
+**Jumlah halaman produk yang sudah dibuat: 6**
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -15,14 +15,15 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Dibuat · GitHub Pages deployment sukses (run 7005) |
+| 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Dibuat · menunggu verifikasi deployment |
 
 ## Rencana halaman berikutnya — belum dibuat
 
-Satu kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki landing page. Kartu tersebut sengaja tidak dapat diklik dan **tidak masuk hitungan halaman yang sudah dibuat**. Kartu North Waterfall & Bedugul serta Bedugul & Jatiluwih sudah diaktifkan setelah landing page dibuat.
+Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. Bedugul & Tanah Lot sudah dibuat dan kartu silang pada halaman-halaman terkait diaktifkan.
 
 | No. | Nama rencana halaman | Status | Integrasi kartu Bedugul |
 |---:|---|---|---|
-| 1 | Bedugul & Tanah Lot Tour | Direncanakan · belum dibuat | Kartu tetap non-interaktif sampai landing page selesai |
+| — | Tidak ada halaman Bedugul terkait yang masih direncanakan pada kelompok ini. |
 
 ## Bukan halaman produk
 
@@ -99,3 +100,15 @@ Satu kartu rekomendasi di bagian bawah `bedugul-tour.html` masih belum memiliki 
 - [x] `scripts/homepage-layout-smoke.mjs` diperbarui untuk memverifikasi kelima halaman pada mode API normal dan saat API tidak tersedia.
 - [ ] Menunggu hasil workflow validasi dan GitHub Pages deployment untuk commit perbaikan ini.
 - Aturan publikasi berikutnya: setiap halaman One Day Tour baru yang sudah dibuat dan dipublikasikan wajib didaftarkan pada `pageManifest` homepage, selain diperbarui pada katalog, sitemap, dan inventaris. File HTML statis tidak dapat ditemukan otomatis oleh browser GitHub Pages tanpa manifest/indeks publik.
+
+
+## Bedugul & Tanah Lot Tour — 2 Januari 2027
+
+- [x] Membuat `bedugul-and-tanah-lot-tour.html` dengan struktur 12 section One Day Tour master.
+- [x] Empat destinasi: Ulun Danu Beratan Temple, Handara Gate, Wanagiri Hidden Hills, dan Tanah Lot Temple.
+- [x] Menyesuaikan pengantar, itinerary enam titik (penjemputan, empat destinasi, kembali), paket, FAQ, editorial summary, metadata SEO, dan TouristTrip schema. Nominal harga tidak direka; tetap dikonfirmasi.
+- [x] Bagian “JELAJAHI LEBIH LANJUT / Pilihan One Day Tour lainnya” memuat lima tur terkait maksimal: Bedugul, Lovina, Ubud & Bedugul, North Waterfall & Bedugul, dan Bedugul & Jatiluwih.
+- [x] Mengaktifkan kartu silang Bedugul & Tanah Lot dari halaman Bedugul, Ubud & Bedugul, North Waterfall & Bedugul, serta Bedugul & Jatiluwih.
+- [x] Katalog One Day Tour (26 kartu), manifest homepage (6 halaman detail), sitemap, dan inventaris diperbarui.
+- [x] Browser smoke khusus halaman baru ditambahkan untuk 320, 390, 768, dan 1280 px; homepage smoke diperluas untuk enam halaman, termasuk fallback saat API CMS tidak tersedia.
+- [ ] Menunggu hasil validasi dan deployment GitHub Pages.
