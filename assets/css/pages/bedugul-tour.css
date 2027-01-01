@@ -206,18 +206,14 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:60px}
 .one-day-tour-page .tour-service-note-section>.tour-info-panel{width:100%}
 
 
-/* Bedugul offer section: explanatory copy + Regular + All Inclusive on desktop. */
+/* Bedugul offer: three sibling columns on desktop, stacked on tablet/mobile. */
 .one-day-tour-page .tour-pricing-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
 .one-day-tour-page .tour-pricing-explainer{min-width:0;padding:22px;border:1px solid var(--line);border-radius:12px;background:#f8fafb}
 .one-day-tour-page .tour-pricing-explainer h3{margin:0 0 14px;color:var(--ink);font-size:19px;font-weight:650;line-height:1.35}
 .one-day-tour-page .tour-pricing-explainer p{margin:0 0 13px;color:var(--body);font-size:13px;line-height:1.75}
 .one-day-tour-page .tour-pricing-explainer p strong{color:var(--ink);font-weight:650}
 .one-day-tour-page .tour-pricing-explainer .tour-pricing-hint{margin:17px 0 0;padding-top:13px;border-top:1px solid #e5eaf0;color:var(--muted);font-size:11px;line-height:1.65}
-.one-day-tour-page .tour-pricing-layout>.tour-package-section{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;min-width:0}
-.one-day-tour-page .tour-pricing-layout .tour-package-card{height:100%}
+.one-day-tour-page .tour-pricing-layout>.tour-package-card{display:flex;min-width:0;height:100%}
 @media(min-width:1025px){
- .one-day-tour-page .tour-pricing-layout{grid-template-columns:minmax(250px,.88fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
- .one-day-tour-page .tour-pricing-layout>.tour-package-section{grid-template-columns:repeat(2,minmax(0,1fr));display:contents}
- .one-day-tour-page .tour-pricing-explainer{grid-column:1;align-self:stretch}
- .one-day-tour-page .tour-pricing-layout>.tour-package-section>.tour-package-card{grid-row:1}
+ .one-day-tour-page .tour-pricing-layout{grid-template-columns:minmax(250px,.88fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
 }
