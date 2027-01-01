@@ -679,3 +679,12 @@ Catatan suite repository — 1 Januari 2027
 - [x] Uji shared shell halaman customer service dan Contact Inbox juga lulus pada workflow yang sama.
 - [ ] Workflow source validation keseluruhan berstatus FAILURE pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender armada desktop terdeteksi `display:none` padahal tes mengharapkan terlihat. Kegagalan ini tidak berasal dari halaman Bedugul; langkah Bedugul sudah selesai dengan SUCCESS sebelum langkah rental dijalankan.
 - [ ] Deployment Pages untuk commit aset `d53906917823805f5959eba34d63f705d36ba508`: build dan upload static website sudah SUCCESS; tahap deploy masih berjalan saat catatan ini ditulis. URL publik baru dinyatakan selesai setelah job deploy terminal sukses.
+
+
+## 1 Januari 2027 — Koreksi kesamaan layout One Day Tour Template
+
+- [x] Struktur 12 section pada `one-day-tour-template.html` diselaraskan kembali dengan urutan dan class section `bedugul-tour.html` sebagai master visual.
+- [x] Memulihkan struktur hero dengan background dan dua CTA, panel informasi di sisi itinerary, kontrol carousel ulasan, lima kartu tur terkait, serta wrapper editorial.
+- [x] Konten spesifik Bedugul diganti dengan placeholder template; aset gambar contoh menggunakan placeholder netral. `bedugul-tour.html` tidak diubah.
+- [x] Menghapus script khusus Bedugul dari halaman template; hanya locale dan global shell yang dimuat.
+- [ ] Menunggu deployment dan validasi workflow terbaru. Kesamaan struktur sumber sudah diperiksa; verifikasi visual browser desktop/tablet/mobile tetap diperlukan.
