@@ -2,7 +2,7 @@
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
-**Jumlah halaman produk yang sudah dibuat: 7**
+**Jumlah halaman produk yang sudah dibuat: 8**
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -16,11 +16,11 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 | 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Dibuat · tercantum di sitemap |
 | 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Dibuat · GitHub Pages deployment sukses (run 7005) |
 | 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Dibuat · menunggu verifikasi deployment |
-| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Dibuat · menunggu verifikasi deployment |
+| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Dibuat · tercantum di sitemap |\n| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Dibuat · menunggu verifikasi deployment |
 
 ## Rencana halaman berikutnya — belum dibuat
 
-Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East Nusa Penida Tour telah dibuat; tur Nusa Penida lain pada kartu terkait masih berupa pilihan katalog dan belum memiliki halaman detail.
+Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan West Nusa Penida Tour telah dibuat; tur kombinasi dan snorkeling pada kartu terkait masih berupa pilihan katalog dan belum memiliki halaman detail.
 
 | No. | Nama rencana halaman | Status | Integrasi kartu Bedugul |
 |---:|---|---|---|
@@ -123,3 +123,4 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East Nusa
 - [x] Pemeriksaan JavaScript syntax, route/content references, local HTML asset references, dan SEO Monitor lulus.
 - [!] Validasi repository #7150 berhenti pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none`. Semua tes One Day Tour baru dan homepage yang dijalankan sebelumnya lulus; kegagalan rental tidak berasal dari perubahan halaman ini.
 - [ ] GitHub Pages deployment run #7038 masih pending; halaman belum dinyatakan live sampai deployment selesai.
+\n\n## West Nusa Penida Tour — 2 Januari 2027\n\n- Halaman `west-nusa-penida-tour.html` dibuat dengan kerangka 12 section One Day Tour master dan shared navbar/footer.\n- Destinasi: Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay.\n- Lima belas titik itinerary mengikuti jadwal pengguna dengan pengurangan 30 menit: 06.00 hingga estimasi tiba hotel 18.30.\n- Bagian “JELAJAHI LEBIH LANJUT” memuat East Nusa Penida Tour, West and East Nusa Penida Tour, West and South Nusa Penida Tour, dan Snorkeling and Nusa Penida Tour.\n- Kartu katalog West Nusa Penida diaktifkan menuju halaman detail; manifest homepage, sitemap, checklist, roadmap, dan handoff disinkronkan.\n- Browser smoke empat viewport ditambahkan; status live menunggu hasil workflow deployment.\n
