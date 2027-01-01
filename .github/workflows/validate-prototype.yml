@@ -162,6 +162,10 @@ jobs:
         shell: bash
         run: node scripts/bedugul-jatiluwih-tour-smoke.mjs
 
+      - name: Run Bedugul and Tanah Lot One Day Tour responsive tests
+        shell: bash
+        run: node scripts/bedugul-tanah-lot-tour-smoke.mjs
+
       - name: Run homepage header and hero responsive layout tests
         shell: bash
         run: node scripts/homepage-layout-smoke.mjs
