@@ -82,6 +82,7 @@ function renderPromoOffersView(){
 function loadPublishedOneDayTourCards(){
  const grid=document.querySelector('.bt-tour-grid');
  const section=document.querySelector('#bt-popular-tours');
+ const esc=value=>String(value==null?'':value).replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[char]));
  if(!grid||grid.dataset.catalogLoadStarted==='1')return;
  grid.dataset.catalogLoadStarted='1';
  const API='https://bali-trans-api-production.up.railway.app/api/v1/catalog/products?commercial_group=day_tour&limit=100';
