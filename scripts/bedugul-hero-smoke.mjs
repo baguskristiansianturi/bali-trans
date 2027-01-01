@@ -246,7 +246,10 @@ try {
     content: {
       image_url: 'https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&cs=tinysrgb&w=1920',
       image_alt: 'Foto uji hero Bedugul',
-      description: 'Deskripsi uji CMS.'
+      description: 'Deskripsi uji CMS.',
+      cta_title: 'CMS closing CTA fixture',
+      cta_label: 'CMS CTA Regression',
+      cta_url: '#tour-pricing'
     },
     rates: [],
     itinerary_days: [{
@@ -298,6 +301,32 @@ try {
   assert.equal(cmsTimeline.legacyNumberCount, 0, 'CMS itinerary must not inject the obsolete timeline-number element');
   assert.deepEqual(cmsTimeline.directChildren, ['tour-timeline-pin', 'tour-timeline-time', 'tour-timeline-copy'], 'CMS itinerary child order must match the One Day Tour master');
   console.log('PASS CMS itinerary uses exact One Day Tour master markup ' + JSON.stringify(cmsTimeline));
+  const cmsCTA = await bedugul.evaluate(() => {
+    const link = document.querySelector('.tour-final-cta a');
+    return {
+      title: document.querySelector('.tour-final-cta h2')?.textContent.trim() || '',
+      label: link?.childNodes ? [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent.trim()).join(' ') : '',
+      iconClass: link?.querySelector('i')?.className || '',
+      href: link?.getAttribute('href') || ''
+    };
+  });
+  assert.equal(cmsCTA.title, 'CMS closing CTA fixture', 'CMS must update the master closing CTA title');
+  assert.equal(cmsCTA.label, 'CMS CTA Regression', 'CMS must update the closing CTA label');
+  assert.equal(cmsCTA.iconClass, 'fas fa-arrow-right', 'CMS must preserve the master closing CTA arrow icon');
+  assert.equal(cmsCTA.href, '#tour-pricing', 'CMS must update the closing CTA destination without replacing its structure');
+  console.log('PASS CMS closing CTA preserves master icon and markup ' + JSON.stringify(cmsCTA));
+  cmsFixture.itinerary_days = [];
+  await bedugul.reload({ waitUntil: 'domcontentloaded' });
+  await bedugul.waitForFunction(() => document.querySelector('#tour-title')?.textContent.trim() === 'Bedugul CMS Regression');
+  const fallbackSections = await bedugul.evaluate(() => ({
+    timelineHidden: document.querySelector('.tour-timeline')?.hidden,
+    timelineItems: document.querySelectorAll('.tour-timeline-item').length,
+    faqItems: document.querySelectorAll('.tour-faq-grid details').length
+  }));
+  assert.equal(fallbackSections.timelineHidden, false, 'Empty CMS itinerary must retain the static master timeline');
+  assert.equal(fallbackSections.timelineItems, 5, 'Empty CMS itinerary must retain the five static Bedugul stops');
+  assert.equal(fallbackSections.faqItems, 6, 'Empty CMS FAQ data must retain the six static master FAQs');
+  console.log('PASS empty CMS sections preserve static master fallbacks ' + JSON.stringify(fallbackSections));
   console.log('PASS CMS content updates One Day Tour master hero ' + JSON.stringify(cmsHero));
 
   for (const [page, label] of [[homepage, 'Homepage'], [bedugul, 'Bedugul']]) {
