@@ -34,7 +34,8 @@ try {
     await page.route('https://baguskristiansianturi.github.io/bali-trans/assets/**', async route => {
       const url = new URL(route.request().url());
       const localPath = url.pathname.replace('/bali-trans/', '/');
-      await route.continue({ url:'http://127.0.0.1:4176' + localPath + url.search });
+      const file = path.resolve(root, '.' + localPath);
+      await route.fulfill({ status: 200, contentType: mime[path.extname(file)] || 'application/octet-stream', body: await readFile(file) });
     });
     for (const route of routes) {
       await page.goto('http://127.0.0.1:4176' + route.path, { waitUntil: 'domcontentloaded' });
