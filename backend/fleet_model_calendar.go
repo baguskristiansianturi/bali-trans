@@ -35,13 +35,13 @@ func (a *app) publicFleetModelAvailability(w http.ResponseWriter,r *http.Request
  EXISTS(
   SELECT 1 FROM fleet_units u
   JOIN fleet_vehicle_categories cat ON cat.id=m.category_id
-  WHERE u.vehicle_model_id=m.id AND u.operational_status='active' AND u.ownership_type='owned'
+  WHERE u.vehicle_model_id=m.id AND u.operational_status='active'
    AND NOT EXISTS(SELECT 1 FROM fleet_unit_blocks bl WHERE bl.fleet_unit_id=u.id AND bl.status='active' AND bl.period && tstzrange($3,$4,'[)'))
    AND NOT EXISTS(SELECT 1 FROM booking_vehicle_allocations al WHERE al.fleet_unit_id=u.id AND al.status IN ('held','confirmed')
     AND (al.status<>'held' OR al.hold_expires_at IS NULL OR al.hold_expires_at>NOW()) AND al.period && tstzrange($3,$4,'[)'))
    AND NOT EXISTS(SELECT 1 FROM fleet_model_availability_blocks mb WHERE mb.vehicle_model_id=m.id AND mb.status='active' AND mb.starts_on<=$2 AND mb.ends_on>=$1)
    AND $1::date >= ((NOW() AT TIME ZONE 'Asia/Makassar')::date + CASE cat.slug
-     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 2 WHEN 'luxury' THEN 5
+     WHEN 'reguler' THEN 2 WHEN 'premium' THEN 3 WHEN 'luxury' THEN 4
      WHEN 'minibus' THEN 5 WHEN 'minivan' THEN 5 WHEN 'bus' THEN 6 WHEN 'super-bus' THEN 6 ELSE 366 END)
    AND COALESCE((
      SELECT ($1::date >= ((MAX(prev.ends_at) AT TIME ZONE 'Asia/Makassar')::date + 1))
