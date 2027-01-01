@@ -2,7 +2,8 @@
 
 **Nama template:** One Day Tour Template  
 **Identitas teknis:** `one-day-tour-template`  
-**Halaman sumber desain:** `bedugul-tour.html`  
+**Halaman sumber desain:** `bedugul-tour.html` (referensi visual)  
+**Halaman master/preview:** `one-day-tour-template.html` (kerangka instruksi dan placeholder, bukan konten Bedugul)  
 **Status:** STRUKTUR MASTER DIBENTUK — HERO MENUNGGU PERANCANGAN ULANG; TEMPLATE MENUNGGU VALIDASI VISUAL DAN PERSETUJUAN  
 **Ruang lingkup:** seluruh halaman dari navbar bersama sampai footer bersama.
 
@@ -64,7 +65,7 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 |---|---|---|
 | Navbar, navigasi, menu, pencarian, locale, akun | `assets/js/global-shell.js` | Satu sumber global untuk semua halaman yang menggunakan shell. |
 | Gaya navbar, footer, container, dan geometri hero bersama | `assets/css/global-shell.css` | Jangan ditimpa dengan CSS halaman One Day Tour. |
-| Template markup saat ini | `bedugul-tour.html` | Menjadi sumber acuan struktur One Day Tour; URL publik Bedugul tetap dipertahankan. |
+| Referensi desain dan struktur | `bedugul-tour.html` | Hanya menjadi acuan visual/struktur; konten Bedugul tidak disalin sebagai isi template. |\n| Halaman master/preview | `one-day-tour-template.html` | Berisi instruksi penggunaan, slot judul/deskripsi, tiga contoh slot destinasi, contoh itinerary, slot paket, FAQ, CTA, ulasan, dan editorial. Tidak boleh berisi harga, destinasi, testimoni, atau CTA Bedugul yang dianggap data master. |
 | Gaya komponen konten One Day Tour | `assets/css/pages/bedugul-tour.css` | Saat ini dimiliki halaman Bedugul; ekstraksi ke stylesheet keluarga baru hanya dilakukan setelah audit pemakai dan validasi tanpa duplikasi. |
 | Review Bedugul | `assets/js/pages/bedugul-reviews.js` | Integrasi khusus Bedugul saat ini; jangan disalin mentah ke halaman tur lain. |
 | Data/live rendering Bedugul | `assets/js/pages/bedugul-live.js` | Integrasi khusus Bedugul saat ini; pemakaian ulang harus melalui kontrak data/adapter, bukan salin-tempel. |
@@ -80,7 +81,7 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 6. Pertahankan semantik heading, aksesibilitas, tautan yang benar-benar tersedia, serta responsivitas yang telah ada.
 7. `bedugul-tour.html` tetap menjadi URL publik Bedugul dan contoh sumber template; pembuatan template tidak mengubah URL atau konten halaman tersebut.
 
-## 6. Batas tahap pekerjaan
+## 6. Aturan isi halaman master/preview\n\nHalaman `one-day-tour-template.html` adalah halaman kerja untuk menunjukkan cara mengisi desain, bukan halaman tur sungguhan. Semua teks dalam tanda kurung siku adalah placeholder yang wajib diganti saat membuat halaman tur baru.\n\n- Hero: kategori/label, judul tur, deskripsi pendek, gambar, dan CTA yang dapat dikonfigurasi. Desain hero masih menunggu perancangan ulang.\n- Overview: judul pengantar dan 2–3 paragraf penjelasan pengalaman.\n- Destinasi: kartu bernomor Destinasi 01, 02, 03 dengan nama, foto, alt text, short description, dan label. Jumlah kartu mengikuti rute aktual.\n- Itinerary: waktu, nama agenda/destinasi, deskripsi kegiatan, dan catatan estimasi. Jumlah agenda tidak dikunci.\n- Paket: nama, deskripsi, basis harga, harga, termasuk/tidak termasuk, dan CTA. Nilai contoh tidak boleh dianggap harga jual.\n- Alasan memilih, FAQ, ulasan terverifikasi, CTA penutup, rekomendasi tur, dan editorial diisi berdasarkan fakta paket yang sebenarnya.\n- Jangan gunakan konten, harga, foto, tautan booking, atau testimoni Bedugul sebagai default template.\n\n## 7. Batas tahap pekerjaan
 
 **Selesai pada tahap pembentukan master ini:**
 - Penamaan resmi struktur sebagai **One Day Tour Template**.
