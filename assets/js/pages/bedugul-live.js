@@ -61,7 +61,7 @@
     const hero=document.querySelector('.bt-hero-content');
     const heroEyebrow=hero?.querySelector('.bt-eyebrow');
     const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
-    const isBedugul=product.slug==='bedugul-tour-bali';
+    const isBedugul=product.slug==='bedugul-tour-bali'||/\/bedugul-tour(?:-bali)?\.html$/i.test(window.location.pathname);
     const benefitsSection=document.querySelector('.tour-benefits'),placesSection=document.querySelector('.tour-places-section');
     const detailsSection=document.querySelector('.tour-details-grid'),relatedSection=document.querySelector('.tour-related-section'),closingCTA=document.querySelector('.tour-final-cta');
     const faqSection=document.querySelector('.tour-faq-section'),introSection=document.querySelector('.tour-description-section');
