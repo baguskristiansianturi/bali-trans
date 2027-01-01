@@ -1393,3 +1393,5 @@ Dokumen acuan: `BDM-OPERATING-MODEL-WORKSPACES-AND-CHANNEL-INDEPENDENT-SALES.md`
 - Status deployment 1 Januari 2027: backend Railway production menjalankan commit `aaadac539e5fec4e16d46bc5f2d38aa9916c413a` dan berstatus `SUCCESS`; startup API melewati healthcheck. GitHub Pages untuk commit yang sama juga berstatus `success`.
 - Validasi Go pada commit inventaris `1dd00f8b60f9768f85cace55b2c371d842238040`: seluruh backend tests, `go vet`, dan build API lulus; build container produksi masih diproses pada saat pencatatan.
 - Integrasi test kini memeriksa 18 model rental published dan memastikan masing-masing memiliki unit aktif setelah migrasi. Dashboard menghitung unit aktif langsung dari endpoint `/admin/fleet/units`; verifikasi visual jumlah aktual di sesi Dashboard belum dilakukan.
+
+- [x] Cache-buster stylesheet pada `sewa-mobil-bali.html` dinaikkan ke `20270101-desktop-year-spec-gap-10` agar desktop mengambil CSS koreksi.
