@@ -18,7 +18,7 @@ assert.match(adminWorkspaceSource, /if\(unit\)q\.set\('unit_id',unit\)/, 'fleet 
 assert.match(adminWorkspaceSource, /name="starts_on" type="date" required/, 'fleet block uses simple inclusive date inputs');
 assert.match(adminWorkspaceSource, /productCache\.find\(p=>p\.product_type==='car_rental'/, 'offline shortcut preselects a published car-rental product');
 assert.match(adminWorkspaceSource, /await loadFleetCalendar\(\);window\.dispatchEvent\(new Event\('bali:dashboard-refresh'\)\)/, 'schedule changes refresh the dashboard immediately');
-assert.match(rentalSource, /if\(window\.innerWidth<=760\)return;/, 'mobile never requests the seven-day availability preview');
+assert.match(rentalSource, /if\(window\.innerWidth<1025\)return;/, 'tablet and mobile never request the seven-day availability preview');
 assert.match(rentalSource, /lastRefresh<20000/, 'desktop and tablet availability preview refresh throttle is no more than 20 seconds');
 assert.match(rentalSource, /window\.setInterval\(\(\)=>\{if\(!document\.hidden\)\{loadAvailabilityPreview\(true\);refreshActiveSearch\(\);\}\},20000\);/, 'active date searches keep refreshing while preview loading is viewport-guarded');
 const prefix = '/bali-trans';
@@ -52,10 +52,10 @@ try {
     await page.waitForSelector('.bt-site-header[data-ready="true"]', { timeout: 15000 });
     await page.waitForSelector('.bt-site-footer', { timeout: 15000 });
     const availabilityStrip=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Avanza'}).locator('.bt-vehicle-availability');
-    if(viewport.width<=760){
-      assert.equal(await availabilityStrip.evaluate(el=>getComputedStyle(el).display),'none',viewport.label+': seven-day availability strip is hidden on mobile');
-      assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),0,viewport.label+': no availability dates are rendered on mobile');
-      assert.equal(availabilityRequestCount,0,viewport.label+': mobile does not fetch the seven-day availability preview');
+    if(viewport.width<1025){
+      assert.equal(await availabilityStrip.evaluate(el=>getComputedStyle(el).display),'none',viewport.label+': seven-day availability strip is desktop-only');
+      assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),0,viewport.label+': tablet/mobile render no availability dates');
+      assert.equal(availabilityRequestCount,0,viewport.label+': tablet/mobile do not fetch the seven-day availability preview');
     }else{
       await page.waitForSelector('.bt-availability-date', { timeout: 15000 });
       await page.waitForFunction(() => {
@@ -71,9 +71,9 @@ try {
       assert.ok(await blockedDate.evaluate(el=>el.classList.contains('is-unavailable')),viewport.label+': backend blocked status overrides a contradictory available=true flag');
       const unknownDate=page.locator('#vehicleList .bt-vehicle-card').filter({hasText:'Rush'}).locator('.bt-availability-date').first();
       assert.ok(await unknownDate.evaluate(el=>el.classList.contains('is-unknown')),viewport.label+': a missing backend status never becomes green from available=true alone');
-      assert.notEqual(await availabilityStrip.evaluate(el=>getComputedStyle(el).display),'none',viewport.label+': live date strip remains visible on tablet and desktop');
-      assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),7,viewport.label+': all seven daily statuses remain rendered on tablet and desktop');
-      assert.equal(availabilityRequestCount,7,viewport.label+': seven daily checks run only where the preview is shown');
+      assert.notEqual(await availabilityStrip.evaluate(el=>getComputedStyle(el).display),'none',viewport.label+': live date strip remains visible on desktop only');
+      assert.equal(await availabilityStrip.locator('.bt-availability-date').count(),7,viewport.label+': all seven daily statuses remain rendered on desktop');
+      assert.equal(availabilityRequestCount,7,viewport.label+': seven daily checks run only on desktop');
     }
     const shell = await page.evaluate(() => {
       const hero = document.querySelector('.bt-hero');
@@ -195,8 +195,8 @@ try {
     } else if (viewport.width >= 761) {
       assert.equal(vehicleFrame.priceTop.display, 'block', 'tablet: price stays in the upper specification row');
       assert.equal(vehicleFrame.priceTop.kicker, 'Mulai dari', 'tablet: starting-price label appears above the amount');
-      assert.equal(vehicleFrame.availability.display, 'block', 'tablet: live date availability is visible');
-      assert.equal(vehicleFrame.availability.totalDates, 7, 'tablet: all seven daily statuses are rendered');
+      assert.equal(vehicleFrame.availability.display, 'none', 'tablet: seven-day availability is hidden');
+      assert.equal(vehicleFrame.availability.totalDates, 0, 'tablet: no availability dates are rendered');
       assert.ok(vehicleFrame.titleYearSpecGap >= 0 && vehicleFrame.titleYearSpecGap <= 15.5, 'tablet: Seat/Luggage begins no more than 15px below the vehicle year');
     } else {
       assert.equal(vehicleFrame.priceTop.display, 'none', viewport.label+': upper price is hidden on mobile');
