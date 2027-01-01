@@ -268,3 +268,8 @@ Live preview: https://baguskristiansianturi.github.io/bali-trans/
 - GitHub Pages deployment sukses pada run `53139322223`, commit `1078da31197a089277b9235e30440e920ba92432`.
 - Backend Railway production belum diterapkan; uji live API/database belum dilakukan. User perlu memilih akun koneksi Primary atau Bagus sebelum Railway redeploy.
 - Suite browser lainnya pada source workflow belum selesai; status harus diperbarui setelah run berakhir.
+
+
+Catatan suite source validation
+
+- Tes Contact Inbox dan customer-service shell lulus. Workflow source validation keseluruhan tetap gagal pada pemeriksaan rental desktop: live date strip terhitung `display:none` ketika tes mengharapkan terlihat. Ini di luar perubahan Contact dan perlu audit kalender rental terpisah.
