@@ -163,7 +163,7 @@ try {
     if(viewport.label==='desktop'){
       await page.route('https://bali-trans-api-production.up.railway.app/member/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<title>Member Wishlist test</title>'}));
       await page.locator('#bt-popular-tours [data-wishlist-ref]').first().click();
-      await page.waitForURL(url=>url.pathname==='/member/');
+      await page.waitForURL(url=>url.pathname==='/member/',{waitUntil:'commit'});
       const wishlistURL=new URL(page.url());
       assert.equal(wishlistURL.searchParams.get('wishlist'),'bali-lovina-tour','homepage Wishlist action must pass the canonical published product slug to Member Area');
       assert.equal(wishlistURL.searchParams.get('wishlist_title'),'Bali Lovina Tour','homepage Wishlist action must pass the product title to Member Area');
