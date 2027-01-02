@@ -62,11 +62,7 @@
 
 /* One Day Tour hero spacing — preserve the existing hero height. */
 @media (min-width:1025px) {
-.one-day-tour-page > .one-day-tour-hero > .bt-hero-copy {
-    padding:40px 0 0;
-  }
-  .one-day-tour-page > .one-day-tour-hero .bt-hero-content {
-    min-height:0;
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content {
     justify-content:flex-start;
   }
   .one-day-tour-page > .one-day-tour-hero .tour-breadcrumb {
@@ -85,9 +81,4 @@
   .one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions {
     margin-top:50px;
   }
-  .one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions .tour-primary-cta {
-    min-height:46px;
-    padding-top:0;
-    padding-bottom:0;
   }
-}

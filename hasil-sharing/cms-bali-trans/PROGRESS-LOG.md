@@ -2111,3 +2111,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Menghapus penetapan tinggi Hero 510 px yang keliru dan tidak diminta.
 - Tinggi Hero kembali mengikuti aturan yang sudah ada sebelumnya; hanya spacing breadcrumb, judul, deskripsi, dan CTA yang diatur.
 - Cache-buster master dan generator diselaraskan; deployment ulang menunggu workflow.
+
+
+## 2 Januari 2027 — pemulihan ukuran Hero One Day Tour
+- Setelah koreksi 510px, pemeriksaan CSS menunjukkan Hero masih mengecil karena override `padding:40px 0 0` dan `min-height:0`; ukuran CTA juga sempat dipaksa 46px.
+- Ketiga override dimensi tersebut dihapus. Hero kembali memakai ukuran/padding dari `global-shell.css` (min-height 315px; copy padding 70px 0 69px; content min-height 297px), tanpa menetapkan tinggi baru.
+- Margin spacing antar elemen tetap terpisah dari dimensi dasar. Smoke test mengunci agar padding/min-height global dan ukuran CTA tidak dioverride.
+- Menunggu validasi dan deployment commit pemulihan.

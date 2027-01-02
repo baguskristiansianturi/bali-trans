@@ -2349,3 +2349,11 @@ Catatan CI tambahan
 - [x] Menghapus override tinggi/min-height 510 px yang sebelumnya tidak diminta.
 - [x] Mempertahankan tinggi Hero dari aturan desain sebelumnya; perubahan hanya mengatur jarak konten di dalam Hero.
 - [ ] Menunggu build, deployment, dan pemeriksaan halaman master serta turunan.
+
+
+## 2 Januari 2027 — pemulihan ukuran Hero One Day Tour
+- Menghapus override padding atas `.bt-hero-copy` dan `min-height` `.bt-hero-content` yang membuat Hero menyusut dari aturan global sebelumnya.
+- Menghapus override tinggi/padding CTA agar ukuran tombol kembali mengikuti komponen aslinya.
+- Ukuran Hero kembali mengikuti aturan global yang sudah ada: `min-height:315px`, padding copy `70px 0 69px`, dan `min-height:297px` pada konten. Tidak menetapkan angka tinggi Hero baru.
+- Jarak antar elemen yang masih dipertahankan hanya berupa margin; tidak mengubah dimensi dasar Hero.
+- Menambahkan smoke assertion agar override dimensi/padding tersebut tidak muncul kembali. Deployment menunggu workflow.

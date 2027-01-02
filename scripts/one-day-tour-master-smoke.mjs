@@ -64,4 +64,5 @@ assert.match(masterCss,/\.bt-eyebrow\s*\{[^}]*line-height:\s*15px/s,'Hero eyebro
 assert.match(masterCss,/\.bt-hero-content h1\s*\{[^}]*margin:\s*0 0 20px/s,'Hero title-to-description spacing must be 20px');
 assert.match(masterCss,/\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*50px/s,'Hero description-to-button spacing must be 50px');
 
-assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s*\{[^}]*\b(?:height|min-height)\s*:/s,'Hero spacing must not override the existing One Day Tour hero height');
+assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero(?:\s*>\s*\.bt-hero-copy|\s+\.bt-hero-content)\s*\{[^}]*\b(?:height|min-height|padding)\s*:/s,'Hero spacing must preserve the original global hero sizing and copy padding');
+assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s+\.tour-primary-cta\s*\{[^}]*\b(?:min-height|padding)\s*:/s,'Hero spacing must preserve the original CTA dimensions');
