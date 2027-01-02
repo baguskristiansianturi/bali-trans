@@ -1898,3 +1898,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - [x] GitHub Pages deployment run `53248351388` SUCCESS pada commit `9c9a49bd77aaa0f6791a0b75ab091304bac50717`.
 - [x] Build renderer One Day Tour dan build katalog lulus; browser smoke responsif/pencarian katalog lulus termasuk assertion spacing 60px dan 50px.
 - [x] SEO Monitor run `53248351382` SUCCESS. Validasi repository penuh masih berjalan saat catatan ini dibuat; hasilnya tidak diklaim lulus.
+
+
+## 2 Januari 2027 — koreksi jarak luar CTA katalog One Day Tour
+
+- Koreksi interpretasi spacing CTA: 50px sebelumnya berada sebagai padding di dalam latar CTA, bukan ruang kosong antara akhir section CTA dan footer.
+- CTA kini menggunakan `margin-bottom:50px` pada desktop dan mobile; padding internal dikembalikan ke 30px (desktop) dan 23px (mobile), agar ruang kosong benar-benar berada di luar latar CTA.
+- Smoke test diperbarui untuk menguji `margin-bottom` sebagai outer gap, bukan padding bawah.
+- Stylesheet cache-buster diperbarui agar browser mengambil aturan terbaru.
+- Deployment dan hasil validasi dicatat setelah workflow selesai.
