@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,6 +31,15 @@ jobs:
         run: node scripts/build-one-day-tour-pages.mjs
       - name: Verify every One Day Tour descendant matches the master
         run: node scripts/one-day-tour-page-sync-smoke.mjs
+      - name: Save the rebuilt One Day Tour pages in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- bali-lovina-tour.html bedugul-and-jatiluwih-tour.html bedugul-and-tanah-lot-tour.html bedugul-tour.html east-nusa-penida-tour.html nort-waterfall-and-bedugul-tour.html nusadua-and-ubud-tour.html ubud-and-bedugul-tour.html west-and-east-nusa-penida-tour.html west-nusa-penida-tour.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild all One Day Tour pages from master template"
+            git push origin HEAD:main
+          fi
       - name: Build One Day Tour catalogue from published product data
         run: node scripts/build-one-day-tour-catalog.mjs
       - name: Check One Day Tour master structure
