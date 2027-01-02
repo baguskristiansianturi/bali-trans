@@ -2215,3 +2215,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 ## 2 Januari 2027 — audit kerangka internal One Day Tour
 
 Audit kelas komponen struktural dilakukan pada seluruh 10 data turunan dan 11 section. Hasil pemeriksaan lokal berbasis sumber: 10/10 halaman lulus untuk kelas komponen inti yang berasal dari master. Dua kelas ulasan dikecualikan dari kewajiban karena hanya relevan pada status ulasan tertentu. Smoke test sinkronisasi diperkuat agar audit ini berjalan otomatis pada validasi berikutnya. Belum ada klaim browser/CI/deployment sampai workflow terbaru selesai.
+
+
+## 2 Januari 2027 — koreksi audit struktur One Day Tour
+
+- Audit class-presence sebelumnya tidak membuktikan kesamaan struktur DOM; klaim 10/10 lulus untuk kesamaan struktur dicabut.
+- Generator kini menormalkan ikon SVG kedua CTA Hero dari master dan memastikan kredit Pexels menggunakan tautan seperti master bila sumber foto memang Pexels.
+- Catatan itinerary yang tersimpan di luar `.tour-itinerary-layout` dipindahkan saat build ke dalam `.tour-timeline`; teks catatan tidak dihapus atau ditulis ulang.
+- Smoke test memeriksa komponen nyata pada setiap section, termasuk dua kartu paket, empat highlight, timeline dan panel informasi, CTA Hero berikon, struktur kartu, review, FAQ, dan editorial. Konten dinamis tetap dipertahankan.
+- Status source smoke dan deployment belum dinyatakan lulus sampai workflow berjalan pada commit koreksi ini.

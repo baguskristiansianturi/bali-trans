@@ -2487,3 +2487,12 @@ Catatan CI tambahan
 - [x] Memisahkan dua kelas yang memang kondisional berdasarkan keadaan ulasan pelanggan: `tour-review-stars` dan `tour-review-preview-note`; keduanya tidak dipaksakan pada halaman tanpa rating/ulasan terverifikasi.
 - [x] Memperkuat `scripts/one-day-tour-page-sync-smoke.mjs` agar memeriksa kelas komponen `tour-*`, `one-day-tour-*`, dan `bt-*` selain urutan dan pembungkus section.
 - [ ] Menunggu workflow source smoke, browser regression, dan deployment untuk membuktikan pemeriksaan baru pada CI serta halaman publik.
+
+
+## 2 Januari 2027 — koreksi audit struktur One Day Tour
+
+- Audit class-presence sebelumnya tidak membuktikan kesamaan struktur DOM; klaim 10/10 lulus untuk kesamaan struktur dicabut.
+- Generator kini menormalkan ikon SVG kedua CTA Hero dari master dan memastikan kredit Pexels menggunakan tautan seperti master bila sumber foto memang Pexels.
+- Catatan itinerary yang tersimpan di luar `.tour-itinerary-layout` dipindahkan saat build ke dalam `.tour-timeline`; teks catatan tidak dihapus atau ditulis ulang.
+- Smoke test memeriksa komponen nyata pada setiap section, termasuk dua kartu paket, empat highlight, timeline dan panel informasi, CTA Hero berikon, struktur kartu, review, FAQ, dan editorial. Konten dinamis tetap dipertahankan.
+- Status source smoke dan deployment belum dinyatakan lulus sampai workflow berjalan pada commit koreksi ini.
