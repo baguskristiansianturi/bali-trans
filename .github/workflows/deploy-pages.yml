@@ -25,6 +25,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Render all One Day Tour pages from the single master
         run: node scripts/build-one-day-tour-pages.mjs
+      - name: Build One Day Tour catalogue from published product data
+        run: node scripts/build-one-day-tour-catalog.mjs
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:

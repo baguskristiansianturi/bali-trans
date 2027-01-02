@@ -143,3 +143,12 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
 - FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
 - Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.
+
+
+## Sinkronisasi katalog — 2 Januari 2027
+
+- URL katalog kanonis: `https://baguskristiansianturi.github.io/bali-trans/bali-one-day-tour.html`.
+- Judul publik: **Bali One Day Tour Packages**.
+- Katalog dibuat otomatis oleh `scripts/build-one-day-tour-catalog.mjs` dari metadata `catalog` pada setiap `data/one-day-tours/*.json`.
+- Jumlah kartu harus sama dengan jumlah data landing page; katalog aktif hanya menampilkan halaman produk yang memiliki file sumber dan tidak menambahkan rute placeholder.
+- URL lama `full-day-tour-bali.html` dipertahankan sebagai pengalihan ke URL baru dan tidak lagi menjadi URL kanonis.

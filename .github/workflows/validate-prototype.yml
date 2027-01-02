@@ -26,6 +26,12 @@ jobs:
       - name: Check One Day Tour single-master renderer
         run: node scripts/one-day-tour-master-smoke.mjs
 
+      - name: Build One Day Tour catalogue from published product data
+        run: node scripts/build-one-day-tour-catalog.mjs
+
+      - name: Check One Day Tour catalogue synchronization
+        run: node scripts/one-day-tour-catalog-smoke.mjs
+
       - name: Check JavaScript syntax
         shell: bash
         run: |

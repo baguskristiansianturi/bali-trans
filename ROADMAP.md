@@ -1071,3 +1071,14 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
 - FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
 - Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.
+
+
+## 2 Januari 2027 — katalog Bali One Day Tour Packages
+
+- [x] Mengganti URL katalog kanonis menjadi `bali-one-day-tour.html` dengan judul publik **Bali One Day Tour Packages**.
+- [x] Menjadikan metadata katalog di sembilan data produk One Day Tour sebagai sumber kartu, kategori, gambar, kawasan, deskripsi, dan tautan detail.
+- [x] Menambahkan generator katalog pada build dan validasi; jumlah kartu serta URL detail harus selalu sama dengan seluruh data produk yang tersedia.
+- [x] Menghapus kartu rute placeholder dari katalog aktif; katalog hanya menampilkan sembilan landing page produk yang sudah dibuat.
+- [x] Menyediakan pengalihan dari URL lama `full-day-tour-bali.html` dan memperbarui canonical katalog, sitemap, serta breadcrumb halaman turunan.
+- [x] Menyempurnakan tampilan katalog untuk desktop, tablet, dan mobile dengan grid kartu, filter kawasan, pencarian, serta navigasi kategori.
+- [ ] Menunggu hasil validasi otomatis, deployment GitHub Pages, dan pemeriksaan URL publik.
