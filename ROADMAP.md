@@ -1144,4 +1144,6 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Master katalog dipindahkan ke `bali-day-tours-template.html`; generator tetap memakai sembilan data produk One Day Tour sebagai sumber kartu.
 - Copy pembuka dan editorial diubah ke bahasa Inggris dengan istilah Full-Day Tour dan One-Day Tour sebagai variasi pendukung.
 - Shared navigation, homepage CTA, private tour links, sitemap, inventory, dan smoke tests diselaraskan. Klasifikasi empat grup produk tetap sama.
-- Deployment dan tes spesifik katalog masih menunggu verifikasi setelah perubahan.
+- [x] GitHub Pages deployment run `53260202377` SUCCESS pada commit `fd2928fe1b7f4d619f47918fd3fed994b6ae74f9`.
+- [x] Build renderer, sinkronisasi katalog, smoke test responsif/pencarian, dan SEO Monitor run `53260202360` SUCCESS.
+- [!] Validasi repository run `53260202282` gagal hanya pada tes terpisah rental master desktop: assertion date strip harus terlihat di desktop. Seluruh tes katalog yang relevan telah lulus sebelum tes rental tersebut.
