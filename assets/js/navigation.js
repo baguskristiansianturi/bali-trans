@@ -94,7 +94,7 @@
                     container.innerHTML = renderServiceInfoView(params);
                     break;
                 case 'packages':
-                    // Legacy generic tour catalogue now forwards to the dedicated One Day Tour hub.
+                    // Legacy generic tour catalogue now forwards to the Bali Day Tours catalogue.
                     window.location.href = 'bali-day-tours.html';
                     return;
                 case 'package-3-hari-2-malam':
