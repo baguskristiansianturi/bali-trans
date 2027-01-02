@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check One Day Tour single-master renderer
+        run: node scripts/one-day-tour-master-smoke.mjs
+
       - name: Check JavaScript syntax
         shell: bash
         run: |
