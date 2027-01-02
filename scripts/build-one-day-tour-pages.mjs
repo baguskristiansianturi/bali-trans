@@ -7,8 +7,9 @@ const slots=[...main.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].ma
 if(slots.length!==11||new Set(slots).size!==11)throw new Error('Master must define exactly 11 top-level content slots; found '+slots.length);
 function tagEnd(s,i){let q=null;for(;i<s.length;i++){const c=s[i];if(q){if(c===q)q=null;}else if(c==='"'||c==="'")q=c;else if(c==='>')return i+1;}throw Error('Unclosed HTML tag');}
 function extract(s,id){
- const re=new RegExp('<([a-z][\\w:-]*)\\b[^>]*\\bdata-template-section=(["\\'])'+id+'\\2[^>]*>','i');
- const m=re.exec(s);if(!m)throw Error('Missing section '+id);
+ const tags=/<([a-z][\w:-]*)\b[^>]*>/ig;let m=null;
+ while((m=tags.exec(s))){if(new RegExp('\\bdata-template-section=["\\x27]'+id+'["\\x27]','i').test(m[0]))break;m=null;}
+ if(!m)throw Error('Missing section '+id);
  const tag=m[1].toLowerCase(),openEnd=tagEnd(s,m.index);let depth=1;
  const t=/<\/?([a-z][\w:-]*)\b[^>]*>/ig;t.lastIndex=openEnd;let x;
  while((x=t.exec(s))){
