@@ -1,3 +1,13 @@
+## 2 Januari 2027 — sinkronisasi desain seluruh halaman turunan One Day Tour
+
+- Master `one-day-tour-template.html` tetap menjadi satu-satunya acuan markup keluarga One Day Tour; seluruh 10 halaman turunan dirender ulang oleh `scripts/build-one-day-tour-pages.mjs` dari 11 slot master dan data JSON masing-masing.
+- Aturan visual kategori kartu rekomendasi dipindahkan dari inline `<style>` khusus halaman preview ke `assets/css/pages/one-day-tour-master.css`, sehingga master dan seluruh halaman turunan memakai aturan identik: lowercase, tepat 11px pada semua breakpoint.
+- Versi stylesheet bersama dinaikkan ke `20270102-shared-category-label-11px-1`; generator menerapkan versi tersebut pada seluruh halaman hasil render saat deployment.
+- Smoke test diperketat untuk memeriksa kesamaan struktur hasil render terhadap master, pemakaian stylesheet global/keluarga, font Inter untuk konten, Manrope untuk shell, larangan inline styling per halaman, serta aturan kategori 11px lowercase.
+- Tidak mengubah copy, foto, harga, itinerary, tujuan tautan, atau gaya tautan kartu. Tidak mengubah halaman di luar keluarga One Day Tour.
+- [ ] Menunggu hasil smoke/CI dan deployment GitHub Pages; status visual live belum dinyatakan selesai sebelum workflow sukses.
+
+
 - Halaman detail terbaru yang dicatat dalam dokumentasi ini: `nusadua-and-ubud-tour.html`.
 
 
