@@ -165,9 +165,7 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 .one-day-tour-page .tour-places-section .tour-recommendation-media{position:relative;isolation:isolate;display:block;flex:0 0 auto;width:100%;height:210px;overflow:hidden;background:#edf1f4}
 .one-day-tour-page .tour-places-section .tour-recommendation-media>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .one-day-tour-page .tour-places-section .tour-recommendation-overlay{position:absolute;left:12px;bottom:11px;z-index:1;display:block;max-width:calc(100% - 24px);color:#fff;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.72)}
-.one-day-tour-page .tour-places-section .tour-recommendation-overlay small{display:block;color:#fff;font-size:12px;font-weight:500;letter-spacing:0;line-height:1.2;text-shadow:inherit}
-.one-day-tour-page .tour-recommendation-location{display:flex;align-items:center;gap:5px;color:#718096;font-size:11px;font-weight:400;letter-spacing:0;line-height:1.35}
-.one-day-tour-page .tour-recommendation-location i{font-size:10px;line-height:1}
+.one-day-tour-page .tour-places-section .tour-recommendation-overlay small{display:block;color:#fff;font-size:12px;font-weight:400;letter-spacing:0;line-height:1;text-shadow:inherit}
 .one-day-tour-page .tour-recommendation-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;padding:17px 18px 18px}
 .one-day-tour-page .tour-recommendation-body small{display:block;color:#718096;font-size:10px;font-weight:650;letter-spacing:.1em;line-height:1.45}
 .one-day-tour-page .tour-recommendation-body strong{display:block;color:var(--ink);font-size:16px;font-weight:650;line-height:1.35}
@@ -189,9 +187,8 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
  .one-day-tour-page .tour-recommendation-card>img{width:100%;height:100%;min-height:142px;object-fit:cover}
  .one-day-tour-page .tour-places-section .tour-recommendation-media{height:auto;min-height:142px;align-self:stretch}
  .one-day-tour-page .tour-places-section .tour-recommendation-media>img{height:100%;min-height:142px}
- .one-day-tour-page .tour-places-section .tour-recommendation-overlay{left:10px;bottom:10px;max-width:calc(100% - 20px);gap:3px}
+ .one-day-tour-page .tour-places-section .tour-recommendation-overlay{left:10px;bottom:10px;max-width:calc(100% - 20px)}
  .one-day-tour-page .tour-places-section .tour-recommendation-overlay small{font-size:11px}
- .one-day-tour-page .tour-recommendation-location{font-size:10px}
  .one-day-tour-page .tour-recommendation-body{gap:6px;padding:12px}
  .one-day-tour-page .tour-recommendation-body strong{font-size:14px}
  .one-day-tour-page .tour-recommendation-body>span{font-size:11px;line-height:1.5}
