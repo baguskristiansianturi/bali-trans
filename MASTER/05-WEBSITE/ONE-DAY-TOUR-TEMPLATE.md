@@ -342,3 +342,8 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 ## 2 Januari 2027 — kontrak komponen internal dan pemeriksaan turunan
 
 Setiap halaman turunan wajib menggunakan struktur komponen bersama yang sama di dalam 11 slot master. Data boleh mengubah jumlah item dan isi teks/foto, tetapi tidak boleh menghilangkan wrapper komponen, kontrol, atau struktur layout yang menjadi bagian master. Catatan itinerary harus berada di section Tour Itinerary, bukan Featured Destinations. Bagian ulasan tanpa review terverifikasi memakai empty state pada struktur review bersama; jangan membuat testimoni/rating ilustrasi pada halaman produk. Smoke test memeriksa komponen internal, bukan hanya jumlah dan urutan section tingkat atas.
+
+
+## Verifikasi komponen turunan — 2 Januari 2027
+
+Source smoke dan browser smoke keluarga One Day Tour lulus pada commit `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`. Seluruh 10 halaman dibangun ulang dari master saat deployment GitHub Pages run 7494. Regression khusus One Day Tour yang dijalankan pada workflow validasi run 7606 lulus untuk seluruh sembilan halaman yang memiliki browser smoke terpisah; validasi penuh repository masih berjalan. Pemeriksaan visual manual langsung pada URL publik belum dikonfirmasi.
