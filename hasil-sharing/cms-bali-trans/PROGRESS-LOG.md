@@ -2131,3 +2131,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Tour Highlights diberi jarak 40px dari Hero.
 - Seluruh section setelah Tour Highlights memakai jarak antar-section 60px; override Editorial 40px dihapus dengan menyamakan margin-top menjadi 60px.
 - Ukuran label Hero tetap 14px desktop dan 12px mobile. Generator dan smoke test memakai cache-buster master baru.
+
+- Regression browser test diperbarui: breadcrumb maksimum 40px dari atas Hero, jarak Hero ke Tour Highlights 40px, dan semua gap section setelah Highlights (termasuk Tur terkait ke Editorial) 60px. Assertion lama Editorial 40px dihapus karena sudah tidak sesuai standar baru.

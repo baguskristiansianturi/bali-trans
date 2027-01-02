@@ -133,16 +133,23 @@ try {
         ['Alasan dan FAQ ke ulasan', '.tour-why-faq-section', '.tour-reviews-section', 60],
         ['Ulasan ke CTA akhir', '.tour-reviews-section', '.tour-final-cta', 60],
         ['CTA akhir ke tur terkait', '.tour-final-cta', '.tour-related-section', 60],
-        ['Tur terkait ke editorial', '.tour-related-section', '.tour-editorial-section', 40],
+        ['Tur terkait ke editorial', '.tour-related-section', '.tour-editorial-section', 60],
         ['Editorial ke footer bersama', '.tour-editorial-section', '.bt-site-footer', 50]
       ];
-      return pairs.map(([label, previous, next, expected]) => {
+      const hero = document.querySelector('.one-day-tour-hero');
+      const breadcrumb = hero.querySelector('.tour-breadcrumb');
+      const highlights = document.querySelector('.tour-benefits');
+      const breadcrumbOffset = Number((breadcrumb.getBoundingClientRect().top - hero.getBoundingClientRect().top).toFixed(2));
+      const heroToHighlights = Number((highlights.getBoundingClientRect().top - hero.getBoundingClientRect().bottom).toFixed(2));
+      return { breadcrumbOffset, heroToHighlights, pairs: pairs.map(([label, previous, next, expected]) => {
         const a=document.querySelector(previous), b=document.querySelector(next);
         return {label,expected,gap:a&&b?Number((b.getBoundingClientRect().top-a.getBoundingClientRect().bottom).toFixed(2)):null};
-      });
+      }) };
     });
-    for (const item of spacingAudit) assert.ok(item.gap!==null && Math.abs(item.gap-item.expected)<=1, 'Bedugul section spacing mismatch at '+width+'px: '+JSON.stringify(item));
-    console.log('PASS 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
+    assert.ok(spacingAudit.breadcrumbOffset<=40.5, 'Bedugul breadcrumb must be no more than 40px below Hero top at '+width+'px: '+JSON.stringify(spacingAudit));
+    assert.ok(Math.abs(spacingAudit.heroToHighlights-40)<=1, 'Bedugul Tour Highlights must start 40px below Hero at '+width+'px: '+JSON.stringify(spacingAudit));
+    for (const item of spacingAudit.pairs) assert.ok(item.gap!==null && Math.abs(item.gap-item.expected)<=1, 'Bedugul section spacing mismatch at '+width+'px: '+JSON.stringify(item));
+    console.log('PASS 40px Hero offsets and 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
 
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
     assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));
