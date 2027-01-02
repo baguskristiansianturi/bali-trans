@@ -54,10 +54,6 @@ for(const file of dataFiles){
  }
  assert.ok(html.includes('fonts.googleapis.com/css2?family=Inter:'),file+' generated page must use Inter for content');
  assert.ok(html.includes('fonts.googleapis.com/css2?family=Manrope:'),file+' generated page must use Manrope for the shared shell');
- /* shared font dependencies are verified independently of page-specific SEO metadata */
- for(const dependency of [] ){
-  assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
- }
 }
 const destinationCardCss=fs.readFileSync('assets/css/pages/one-day-tour.css','utf8');
 for(const file of dataFiles){
