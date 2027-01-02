@@ -11,4 +11,4 @@ assert.match(page,/<title>Bali One Day Tour Packages \| Bali Trans<\/title>/);
 assert.match(page,/bali-one-day-tour\.html/);
 
 assert.doesNotMatch(page,/tc-region-filter|Filter kawasan/i);
-assert.match(page,/tc-editorial/);
+assert.match(page,/tc-editorial/);\nconst editorial=page.match(/<section class="tc-editorial"[\\s\\S]*?<\\/section>/)?.[0]||'';\nconst editorialWords=(editorial.replace(/<[^>]+>/g,' ').match(/[\\p{L}\\p{N}]+(?:[-’'][\\p{L}\\p{N}]+)*/gu)||[]).length;\nassert.ok(editorialWords<=200,'editorial copy must not exceed 200 words');\nassert.equal(fs.existsSync('full-day-tour-bali.html'),false,'legacy catalogue URL must be deleted');\nassert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy catalogue script must be deleted');\nassert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');\nassert.deepEqual([...page.matchAll(/href="#tc-group-([^"]+)"/g)].map(m=>m[1]),['normal','long','combination','island'],'approved catalogue group taxonomy/order must remain unchanged');
