@@ -2454,3 +2454,6 @@ Catatan CI tambahan
 - [x] GitHub Pages deployment run **7494** berhasil untuk commit `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`.
 - [ ] Validasi penuh repository masih berjalan pada saat catatan ini dibuat; hasil akhir suite penuh akan dicatat setelah selesai.
 - [!] Pemeriksaan visual manual langsung melalui browser eksternal tidak tersedia pada sesi ini; jangan mengklaim inspeksi visual langsung telah dilakukan.
+
+
+- [x] Pulihkan markup CTA pada lima kartu di section Related One Day Tours pada sumber preview master (`<em>Lihat pilihan tour ...</em>`); tanpa perubahan CSS, desain, atau isi kartu.

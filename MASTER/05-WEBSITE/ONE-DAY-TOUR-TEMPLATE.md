@@ -347,3 +347,8 @@ Setiap halaman turunan wajib menggunakan struktur komponen bersama yang sama di 
 ## Verifikasi komponen turunan — 2 Januari 2027
 
 Source smoke dan browser smoke keluarga One Day Tour lulus pada commit `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`. Seluruh 10 halaman dibangun ulang dari master saat deployment GitHub Pages run 7494. Regression khusus One Day Tour yang dijalankan pada workflow validasi run 7606 lulus untuk seluruh sembilan halaman yang memiliki browser smoke terpisah; validasi penuh repository masih berjalan. Pemeriksaan visual manual langsung pada URL publik belum dikonfirmasi.
+
+
+## 2 Januari 2027 — pemulihan markup tautan kartu tur terkait
+
+- Master preview mengembalikan elemen CTA kartu tur terkait ke markup `<em>` dan label `Lihat pilihan tour`, sama seperti markup halaman turunan. Tidak ada perubahan CSS, desain, isi kartu, atau struktur section.
