@@ -2310,3 +2310,13 @@ Catatan CI tambahan
 - [x] CI GitHub Pages run `53282322914` pada HEAD `0f7931c46f108505af9be6c1e4cf14c95ffde118` lulus: render master, build katalog, master smoke, preview smoke, katalog smoke, publikasi atomik, upload artefak, dan deploy.
 - [x] Memperkuat `one-day-tour-master-smoke.mjs` agar penambahan halaman berikutnya gagal build bila dependensi stylesheet/shell global tidak lengkap.
 - [ ] Pemeriksaan visual manual langsung pada setiap halaman publik belum dilakukan dalam sesi ini; kesamaan struktur dan build telah diverifikasi otomatis.
+
+
+## 2 Januari 2027 — perubahan CTA kartu harga Bali Day Tours
+
+- [x] CTA setiap kartu paket harga pada seluruh halaman One Day Tour distandarkan melalui renderer bersama `scripts/build-one-day-tour-pages.mjs`, bukan mengedit halaman produk satu per satu.
+- [x] Ikon WhatsApp Font Awesome Brands dan label `Tanya paket ini` menggantikan label CTA lama; URL WhatsApp per paket tetap dipertahankan agar pesan awal tetap menyebut nama paket dan destinasi.
+- [x] Preview visual master memakai label dan ikon yang sama melalui `one-day-tour-template-preview.js`.
+- [x] Gaya tombol dikelola di `one-day-tour-master.css`; cache version master dan seluruh data halaman ditingkatkan agar stylesheet baru dimuat.
+- [x] Smoke test diperluas untuk memastikan setiap data produk memiliki CTA paket dengan ikon WhatsApp dan label yang benar, sekaligus tetap cocok persis dengan render master.
+- [ ] Validasi CI dan deployment GitHub Pages menunggu workflow commit perubahan ini.
