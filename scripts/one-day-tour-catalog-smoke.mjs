@@ -10,8 +10,8 @@ const links=[...page.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.ht
 assert.equal(files.length,9,'expected nine One Day Tour product data files');
 assert.equal(links.length,18,'catalog must render image and detail links for each product');
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
-assert.match(page,/<title>Bali Day Tours – Private Full-Day Trips \\| Bali Trans<\\/title>/);
-assert.match(page,/bali-day-tours\\.html/);
+assert.match(page,/<title>Bali Day Tours – Private Full-Day Trips \| Bali Trans<\/title>/);
+assert.match(page,/bali-day-tours\.html/);
 assert.doesNotMatch(page,/tc-region-filter|Filter kawasan/i);
 assert.match(page,/tc-editorial/);
 
@@ -27,7 +27,7 @@ assert.match(css,/\.tc-bottom\{margin-bottom:50px;padding:23px 0\}/,'mobile CTA 
 assert.ok(fs.existsSync('bali-one-day-tour.html'),'previous catalogue URL must remain as a redirect');
 const legacy=fs.readFileSync('bali-one-day-tour.html','utf8');
 assert.match(legacy,/http-equiv="refresh"/);
-assert.match(legacy,/bali-day-tours\\.html/);
+assert.match(legacy,/bali-day-tours\.html/);
 assert.equal(fs.existsSync('full-day-tour-bali.html'),false,'older legacy catalogue URL must remain retired');
 assert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy catalogue script must be deleted');
 assert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');
