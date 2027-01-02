@@ -21,9 +21,9 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 - Semua tautan footer dirakit dari objek rute bersama di `assets/js/global-shell.js`.
 - Navigasi Blog tetap tersedia pada header bersama dan menuju katalog `/blog/`; footer tidak menampilkan tautan Blog.
-- Kolom **Produk & Layanan** menampilkan lima tautan dalam urutan tetap: **Bali Day Tours**, **Bali Tour Package**, **Bali Activities Tour**, **Bali Private Transport**, dan **Bali Attraction Ticket**.
-- Bali Day Tours menuju `/bali-day-tours.html`; Bali Tour Package menuju `/paket-wisata-bali.html`; Bali Activities Tour menuju `/bali-activity/`; Bali Private Transport menuju `/private-transport.html`.
-- Bali Attraction Ticket menuju katalog aktivitas pada anchor kategori `/bali-activity/#kategori` sampai katalog tiket atraksi khusus tersedia. Jangan mengarang atau menautkan halaman tiket placeholder.
+- Kolom **Produk & Layanan** menampilkan empat tautan aktif: **Bali Day Tours**, **Bali Tour Package**, **Activities Tour**, dan **Private Transport**. Dua item berikutnya tampil sebagai teks maintenance non-interaktif: **Attraction Ticket** dan **Car & Moto Bike Rentals**.
+- Bali Day Tours menuju `/bali-day-tours.html`; Bali Tour Package menuju `/paket-wisata-bali.html`; Activities Tour menuju `/bali-activity/`; Private Transport menuju `/private-transport.html`.
+- Attraction Ticket dan Car & Moto Bike Rentals belum memiliki halaman siap-publikasi. Keduanya wajib berupa elemen teks, bukan anchor/button, tidak memiliki href, dan label `(Maintenance)` berukuran 9px. Jangan buat tautan placeholder atau area klik sebelum halaman siap.
 - Penanganan navigasi SPA hanya boleh mengambil alih tautan yang benar-benar menunjuk dokumen entry `index.html` pada origin dan path homepage yang sama.
 - Tautan ke direktori halaman mandiri seperti `/blog/` harus dibiarkan melakukan navigasi browser normal.
 - URL publik yang sudah digunakan tetap dipertahankan; jangan mengubah struktur URL hanya untuk merapikan kode.
@@ -128,3 +128,10 @@ Footer menggunakan container yang sama dengan navbar dan isi hero: maksimum 1180
 - Footer master menampilkan lima tautan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, dan Bali Attraction Ticket.
 - Tautan katalog menggunakan halaman yang sudah tersedia. Bali Attraction Ticket sementara menuju bagian kategori katalog aktivitas (`/bali-activity/#kategori`), bukan halaman tiket terpisah yang belum ada.
 - Browser smoke memeriksa teks, urutan, dan tujuan kelima tautan pada setiap halaman shared-shell.
+
+
+## Koreksi status Produk & Layanan — 2 Januari 2027
+
+- Empat produk yang sudah siap dan sedang dikembangkan bertahap tetap berupa tautan aktif: Bali Day Tours, Bali Tour Package, Activities Tour, Private Transport.
+- Dua produk belum siap: Attraction Ticket dan Car & Moto Bike Rentals. Keduanya tampil sebagai teks non-klik dengan penanda `(Maintenance)` 9px; bukan link disabled yang masih memiliki href.
+- Urutan item mengikuti urutan yang ditetapkan pengguna. Tidak menampilkan halaman maintenance sebagai tujuan navigasi.
