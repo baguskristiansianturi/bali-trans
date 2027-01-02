@@ -2320,3 +2320,12 @@ Catatan CI tambahan
 - [x] Gaya tombol dikelola di `one-day-tour-master.css`; cache version master dan seluruh data halaman ditingkatkan agar stylesheet baru dimuat.
 - [x] Smoke test diperluas untuk memastikan setiap data produk memiliki CTA paket dengan ikon WhatsApp dan label yang benar, sekaligus tetap cocok persis dengan render master.
 - [ ] Validasi CI dan deployment GitHub Pages menunggu workflow commit perubahan ini.
+
+
+## 2 Januari 2027 — penyederhanaan visual Tour Highlights
+
+- Bagian Tour Highlights pada master One Day Tour menggunakan latar transparan tanpa border, radius panel, atau padding kartu.
+- Setiap item hanya menampilkan ikon tanpa chip/latar, subjudul, dan deskripsi; struktur konten empat kolom/dua kolom/mobile tetap mengikuti grid responsif yang ada.
+- Aturan ditempatkan pada stylesheet master bersama agar seluruh halaman turunan memakai tampilan yang sama. Generator menyelaraskan cache-buster stylesheet pada seluruh halaman hasil generate tanpa mengubah data, tautan, atau isi produk.
+- Smoke test memeriksa tidak adanya background/border panel dan background ikon, serta memastikan seluruh halaman turunan memuat versi stylesheet master terbaru.
+- Status CI, deployment GitHub Pages, dan pemeriksaan visual live dicatat setelah workflow selesai.
