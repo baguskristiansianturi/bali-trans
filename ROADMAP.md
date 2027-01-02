@@ -1279,3 +1279,12 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Koreksi terbatas pada posisi catatan itinerary, elemen hero Nusa Dua and Ubud, dan struktur review kosong Lovina serta West and East Nusa Penida.
 - Smoke test diperluas agar memeriksa komponen wajib per section pada seluruh record, bukan hanya wrapper.
 - Hasil build, browser regression, dan deployment masih menunggu verifikasi.
+
+
+## 2 Januari 2027 — hasil perbaikan sinkronisasi One Day Tour
+
+- Sembilan record data yang menyimpang dikoreksi; semua 10 halaman tetap dihasilkan dari master.
+- Source smoke komponen internal dan seluruh browser smoke One Day Tour yang tersedia lulus pada workflow validasi run 7606.
+- GitHub Pages deployment run 7494 SUCCESS untuk commit `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`.
+- Validasi penuh repository masih berlangsung saat pembaruan status ini dibuat.
+- Pemeriksaan visual manual langsung pada URL publik belum dikonfirmasi.
