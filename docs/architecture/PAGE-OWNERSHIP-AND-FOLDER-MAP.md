@@ -173,4 +173,4 @@ Belum ada file yang dinyatakan aman dihapus. Route `NOINDEX`, `REDIRECT`, atau `
 
 | Page | Canonical URL | Ownership |
 |---|---|---|
-| ubud-tour.html | /ubud-tour.html | Generated detail page owned by `data/one-day-tours/ubud-tour.json`; rendered by `scripts/build-one-day-tour-pages.mjs` from `one-day-tour-template.html`. Uses the shared One Day Tour stylesheet and master interactions. |
+| `ubud-tour.html` | /ubud-tour.html | Generated detail page owned by `data/one-day-tours/ubud-tour.json`; rendered by `scripts/build-one-day-tour-pages.mjs` from `one-day-tour-template.html`. Uses the shared One Day Tour stylesheet and master interactions. |
