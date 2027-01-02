@@ -31,8 +31,8 @@
 }
 
 /* Tour Highlights: icon, subtitle and description only; no panel or icon-chip backgrounds. */
-.one-day-tour-page .tour-benefits{
-  margin:18px auto 0;
+ .one-day-tour-page .tour-benefits{
+  margin:40px auto 0;
   padding:0;
   background:transparent;
   border:0;
@@ -60,7 +60,20 @@
 
 
 
-/* One Day Tour hero spacing — preserve the existing hero height. */
+/* One Day Tour master spacing — preserve the existing hero dimensions. */
+.one-day-tour-page > .one-day-tour-hero .bt-hero-copy {
+  padding-top:40px;
+  padding-bottom:99px;
+}
+.one-day-tour-page .tour-editorial-section {
+  margin-top:60px;
+}
+@media (max-width:760px) {
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-copy {
+    padding-top:40px;
+    padding-bottom:45px;
+  }
+}
 @media (min-width:1025px) {
 .one-day-tour-page > .one-day-tour-hero .bt-hero-content {
     justify-content:flex-start;

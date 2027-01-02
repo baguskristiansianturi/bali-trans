@@ -45,13 +45,17 @@ for(const file of dataFiles){
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
- assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-eyebrow-size-1'),file+' must load the current shared master stylesheet');
+ assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-spacing-1'),file+' must load the current shared master stylesheet');
  for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
 }
 const masterCss=fs.readFileSync('assets/css/pages/one-day-tour-master.css','utf8');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*background:\s*transparent/s,'Tour Highlights panel must have no background');
+assert.match(masterCss,/\.tour-benefits\s*\{[^}]*margin:\s*40px auto 0/s,'Tour Highlights must begin 40px below the Hero');
+assert.match(masterCss,/\.one-day-tour-page > \.one-day-tour-hero \.bt-hero-copy\s*\{[^}]*padding-top:\s*40px;[^}]*padding-bottom:\s*99px/s,'Desktop Hero top offset must be 40px while preserving combined original vertical padding');
+assert.match(masterCss,/@media\s*\(max-width:\s*760px\)\s*\{[^}]*\.one-day-tour-page > \.one-day-tour-hero \.bt-hero-copy\s*\{[^}]*padding-top:\s*40px;[^}]*padding-bottom:\s*45px/s,'Mobile Hero top offset must be 40px while preserving combined original vertical padding');
+assert.match(masterCss,/\.one-day-tour-page \.tour-editorial-section\s*\{[^}]*margin-top:\s*60px/s,'Editorial section must retain the 60px gap used by all sections after Tour Highlights');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*border:\s*0/s,'Tour Highlights panel must have no border');
 assert.match(masterCss,/\.tour-benefit>span\s*\{[^}]*background:\s*transparent/s,'Tour Highlights icon must not sit in a background chip');
 const baseCss=fs.readFileSync('assets/css/pages/one-day-tour.css','utf8');

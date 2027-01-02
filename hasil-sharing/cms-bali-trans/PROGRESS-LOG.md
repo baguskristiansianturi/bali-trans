@@ -2124,3 +2124,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Mengatur `.bt-eyebrow` khusus Hero One Day Tour menjadi 14px pada desktop (min-width 1025px) dan 12px pada mobile/tablet (max-width 1024px).
 - Hanya ukuran teks label yang berubah; tidak menyentuh dimensi Hero, spacing, H1, deskripsi, atau CTA.
 - Versi stylesheet master diperbarui menjadi `20270102-tour-eyebrow-size-1` dan disinkronkan pada template, generator, serta smoke test.
+
+
+## 2 Januari 2027 — koreksi spacing master One Day Tour
+- Breadcrumb Hero diposisikan 40px dari batas atas Hero pada desktop dan mobile. Padding vertikal atas/bawah diatur ulang dengan jumlah tetap agar tinggi Hero tidak berubah.
+- Tour Highlights diberi jarak 40px dari Hero.
+- Seluruh section setelah Tour Highlights memakai jarak antar-section 60px; override Editorial 40px dihapus dengan menyamakan margin-top menjadi 60px.
+- Ukuran label Hero tetap 14px desktop dan 12px mobile. Generator dan smoke test memakai cache-buster master baru.

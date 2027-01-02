@@ -2365,3 +2365,10 @@ Catatan CI tambahan
 - Cache-buster stylesheet diperbarui pada master dan generator agar seluruh halaman turunan mengambil aturan yang sama.
 - Smoke test mengunci ukuran label desktop 14px dan mobile/tablet 12px.
 - Deployment menunggu hasil workflow.
+
+
+## 2 Januari 2027 — koreksi spacing master One Day Tour
+- Breadcrumb Hero diposisikan 40px dari batas atas Hero pada desktop dan mobile. Padding vertikal atas/bawah diatur ulang dengan jumlah tetap agar tinggi Hero tidak berubah.
+- Tour Highlights diberi jarak 40px dari Hero.
+- Seluruh section setelah Tour Highlights memakai jarak antar-section 60px; override Editorial 40px dihapus dengan menyamakan margin-top menjadi 60px.
+- Ukuran label Hero tetap 14px desktop dan 12px mobile. Generator dan smoke test memakai cache-buster master baru.
