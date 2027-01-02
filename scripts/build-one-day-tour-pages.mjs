@@ -9,7 +9,7 @@ if(slots.length!==11||new Set(slots).size!==11)throw new Error('Master must defi
 const files=fs.readdirSync(dataDir).filter(x=>x.endsWith('.json')).sort();
 const targets=new Set();
 const masterCssVersion='20270102-hero-compact-spacing-1';
- const baseCssVersion='20270102-place-card-overlay-editorial-type-1';
+ const baseCssVersion='20270102-place-category-only-overlay-2';
 
 // Package-card actions are a shared master component: preserve each product's
 // WhatsApp destination while standardizing its visible icon and label.
