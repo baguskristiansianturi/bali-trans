@@ -4,7 +4,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 
 **Jumlah halaman produk yang sudah dibuat: 9**
 
-Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL lama `full-day-tour-bali.html` telah dipensiunkan.
+Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL lama `bali-one-day-tour.html` menjadi redirect noindex ke katalog baru; URL lebih lama `full-day-tour-bali.html` tetap dipensiunkan.
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -180,3 +180,13 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - URL kanonis baru: `bali-day-tours.html`. URL `bali-one-day-tour.html` tetap disediakan sebagai redirect ke URL baru; jumlah sembilan halaman produk dan klasifikasi kategori tidak berubah.
 - Master katalog: `bali-day-tours-template.html`; generator: `scripts/build-one-day-tour-catalog.mjs`.
 - Deployment dan tes untuk perubahan ini menunggu verifikasi workflow dan URL publik.
+
+
+### Verifikasi perubahan katalog Bali Day Tours — 2 Januari 2027
+
+- [x] Build master produk dan generator katalog lulus; sembilan halaman produk dan tautan kartu tersinkron.
+- [x] Smoke test katalog responsif/pencarian lulus pada viewport 320, 390, 768, dan 1280 px; kategori tetap Normal Trip, Long Trip, Combinations Trip, dan Trip Antar Pulau.
+- [x] URL lama `bali-one-day-tour.html` dihasilkan sebagai redirect noindex menuju `bali-day-tours.html`.
+- [x] GitHub Pages deployment run `53260202377` SUCCESS pada commit `fd2928fe1b7f4d619f47918fd3fed994b6ae74f9`.
+- [x] SEO Monitor run `53260202360` SUCCESS.
+- [!] Validasi repository run `53260202282` FAILURE hanya pada regression terpisah rental master desktop (`Run rental master shell and desktop sticky layout tests`: assertion date strip desktop visible). Build katalog, sinkronisasi, dan browser smoke katalog sebelumnya lulus; kegagalan tidak berasal dari katalog.
