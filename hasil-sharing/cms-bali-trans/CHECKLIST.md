@@ -2414,3 +2414,13 @@ Catatan CI tambahan
 - [ ] Seluruh halaman turunan dihasilkan ulang dari master; validasi JSON, source smoke, browser smoke, dan deployment harus lulus sebelum dinyatakan selesai.
 
 - [ ] Pratinjau `one-day-tour-template.html` dan smoke test pratinjau juga harus mengikuti aturan label kategori saja; tidak boleh meminta atau menampilkan ikon pin/teks lokasi.
+
+
+## Aturan kerja wajib — batas scope master dan halaman turunan
+
+- URL atau file yang secara eksplisit diberikan pengguna adalah batas kerja. Jangan memperluas scope atas inisiatif sendiri.
+- Jika pengguna meminta perbaikan **master** (contoh: `one-day-tour-template.html`), kerjakan master tersebut saja. Jangan membuka, membaca, memeriksa, mengaudit, menguji, atau mengubah halaman turunan maupun data masing-masing halaman turunan.
+- Anggap halaman turunan mengikuti master melalui mekanisme template/generator yang sudah ada. Jangan melakukan propagasi manual ke halaman turunan; jangan menjadikan pemeriksaan halaman turunan sebagai bagian pekerjaan master.
+- File pendukung milik master (misalnya stylesheet, script, data preview, atau smoke test khusus master) hanya boleh disentuh jika memang diperlukan langsung untuk menyelesaikan permintaan master. Jangan mengubah generator, katalog, inventaris, halaman lain, atau dokumentasi lain yang tidak diminta.
+- Jika perubahan master ternyata tidak dapat dilakukan tanpa memperluas scope, berhenti dan minta persetujuan pengguna sebelum membuka atau mengubah area tambahan. Jangan menebak izin.
+- Sebelum menyatakan selesai, laporkan dengan jelas file yang benar-benar diubah. Jangan mengklaim pekerjaan turunan ikut diperiksa atau diperbarui.
