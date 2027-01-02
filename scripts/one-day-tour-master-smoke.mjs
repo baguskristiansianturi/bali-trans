@@ -24,7 +24,7 @@ for(const file of dataFiles){
  assert.ok(data.head.includes('assets/css/global-shell.css'),file+' must load shared global shell CSS');
  assert.ok(data.head.includes('fonts.googleapis.com/css2?family=Inter:'),file+' must use the shared Inter content font');
  assert.ok(data.head.includes('fonts.googleapis.com/css2?family=Manrope:'),file+' must use the shared Manrope shell font');
- assert.doesNotMatch(JSON.stringify(data.sections),/<style\\b|\\bstyle\\s*=/i,file+' must not introduce page-specific inline styling outside the shared master stylesheet');
+ assert.doesNotMatch(JSON.stringify(data.sections),/<style\b|\bstyle\s*=/i,file+' must not introduce page-specific inline styling outside the shared master stylesheet');
  assert.ok(typeof data.tail==='string'&&data.tail.includes('</body>')&&data.tail.includes('</html>'),file+' must provide a complete document tail');
  assert.ok(data.tail.includes('assets/js/locale.js'),file+' must load shared locale behavior');
  assert.ok(data.tail.includes('assets/js/global-shell.js'),file+' must load the shared navbar/footer shell');
