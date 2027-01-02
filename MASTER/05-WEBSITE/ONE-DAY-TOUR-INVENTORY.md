@@ -204,3 +204,10 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - Generator `scripts/build-one-day-tour-catalog.mjs` hanya menghasilkan `bali-day-tours.html`.
 - Script katalog diganti menjadi `assets/js/bali-day-tours.js` dan direferensikan dari `bali-day-tours-template.html`; file `assets/js/bali-one-day-tour.js` dihapus.
 - Smoke test memastikan URL dan script lama tidak ada setelah build.
+
+
+## Pilihan tur terkait Ubud — 2 Januari 2027
+
+- Bagian rekomendasi pada halaman Ubud and Bedugul Tour memuat sembilan kartu, termasuk **Ubud and Penglipuran Village Tour** sebagai kartu kesembilan.
+- Kartu baru diklasifikasikan **Long Trip · Combination Trip**, memakai foto Desa Penglipuran karya Pwellesley (Wikimedia Commons, CC BY-SA 4.0).
+- Kartu rekomendasi tidak menambah jumlah landing page One Day Tour pada inventaris; halaman detail Penglipuran belum dibuat dan kartu tetap non-interaktif sampai URL detail tersedia.

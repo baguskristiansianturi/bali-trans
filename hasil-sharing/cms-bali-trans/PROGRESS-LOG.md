@@ -2010,3 +2010,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Empat item pertama berupa tautan aktif ke katalog/halaman yang sudah tersedia.
 - Dua item maintenance bukan tautan atau tombol; teks penanda `(Maintenance)` ditata 9px dan tidak dapat diklik sampai halaman terkait siap.
 - Browser regression diperbarui untuk memastikan label, urutan, empat href aktif, font 9px, dan non-interaktif pada dua item maintenance.
+
+
+## 2 Januari 2027 — penambahan opsi Penglipuran
+
+- Menambahkan **Ubud and Penglipuran Village Tour** sebagai kartu kesembilan pada bagian “Pilihan One Day Tour lainnya” di halaman Ubud and Bedugul Tour.
+- Klasifikasi kartu: **Long Trip · Combination Trip**. Foto memakai karya Pwellesley dari Wikimedia Commons dengan lisensi CC BY-SA 4.0 dan atribusi pada catatan kredit foto yang sudah tersedia.
+- Memperbarui smoke test agar memeriksa sembilan judul serta sembilan label kategori.
+- Kartu tetap non-interaktif karena halaman detail belum dibuat. Ini tidak menambah jumlah landing page One Day Tour pada inventaris.
+- Status workflow validasi dan deployment menunggu hasil run untuk commit perubahan ini.

@@ -1232,3 +1232,12 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Footer Produk & Layanan menampilkan empat tautan aktif berurutan: Bali Day Tours, Bali Tour Package, Activities Tour, Private Transport.
 - Attraction Ticket dan Car & Moto Bike Rentals tampil sebagai teks `(Maintenance)` 9px tanpa anchor, href, button, atau interaksi klik sampai halaman masing-masing siap.
 - Browser smoke memeriksa empat href aktif, dua label maintenance, ukuran font 9px, dan ketiadaan elemen interaktif.
+
+
+## 2 Januari 2027 — opsi Ubud and Penglipuran Village Tour
+
+- Menambahkan kartu kesembilan **Ubud and Penglipuran Village Tour** pada bagian rekomendasi halaman Ubud and Bedugul Tour.
+- Label kategori: **Long Trip · Combination Trip**; foto Penglipuran menggunakan Wikimedia Commons (Pwellesley, CC BY-SA 4.0).
+- Smoke test khusus diperbarui untuk mengunci jumlah sembilan kartu, urutan sembilan judul, dan klasifikasi kategori.
+- Kartu tetap non-interaktif karena landing page detail belum tersedia; inventaris jumlah halaman detail tidak bertambah.
+- Menunggu hasil browser smoke, validasi repository, dan GitHub Pages deployment sebelum menyatakan perubahan live.

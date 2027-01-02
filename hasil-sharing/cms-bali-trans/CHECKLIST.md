@@ -2248,3 +2248,12 @@ Catatan CI tambahan
 - [x] Attraction Ticket dan Car & Moto Bike Rentals tampil sebagai `(Maintenance)` ukuran 9px, tanpa link/href dan tidak dapat diklik.
 - [x] Browser smoke memeriksa urutan, href empat item aktif, dua item maintenance, font 9px, dan status non-klik.
 - [ ] Jalankan browser smoke shared-shell, validasi repository, deployment GitHub Pages, dan pemeriksaan visual live sebelum menandai selesai.
+
+
+## Penambahan opsi Ubud and Penglipuran Village Tour — 2 Januari 2027
+
+- [x] Tambahkan kartu kesembilan **Ubud and Penglipuran Village Tour** pada rekomendasi Ubud and Bedugul Tour.
+- [x] Klasifikasi **Long Trip · Combination Trip** dan gunakan foto Penglipuran berlisensi CC BY-SA 4.0 dengan atribusi.
+- [x] Perbarui smoke test untuk memeriksa sembilan judul dan label kategori.
+- [x] Pertahankan kartu sebagai non-interaktif karena landing page detail belum tersedia; jumlah halaman detail pada inventaris tidak bertambah.
+- [ ] Menunggu hasil validasi, browser smoke responsif, dan deployment GitHub Pages.
