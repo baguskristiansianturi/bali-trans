@@ -57,7 +57,7 @@ function populateRelated(card,data){
  else{delete card.attrs.href;card.attrs.class=[...new Set([...(card.attrs.class||"").split(/\s+/),"tour-recommendation-card-pending"])].join(" ");}
  setImage(first(card,n=>n.tag==="img"),data.image);const body=byClass(card,"tour-recommendation-body");
  setText(first(body,n=>n.tag==="small"),data.category);setText(first(body,n=>n.tag==="strong"),data.title);setText(direct(body,n=>n.tag==="span")[0],data.description);
- const cta=first(body,n=>n.tag==="em");if(cta){const arrow=first(cta,n=>n.tag==="i");cta.children=arrow?[{type:"text",value:String(data.ctaText||"")},{type:"element",tag:"i",attrs:{...arrow.attrs},children:[]}]:[{type:"text",value:String(data.ctaText||"")}];if(arrow&&!data.href)arrow.attrs.hidden="hidden";}
+ const cta=first(body,n=>n.tag==="em");if(cta){if(data.href){const arrow=first(cta,n=>n.tag==="i");cta.children=arrow?[{type:"text",value:"Lihat detail tour"},{type:"element",tag:"i",attrs:{...arrow.attrs},children:[]}]:[{type:"text",value:"Lihat detail tour"}];}else{body.children=body.children.filter(node=>node!==cta);}}
 }
 function populateReview(card,data){
  setText(byClass(card,"tour-review-avatar"),data.avatarText);const author=byClass(card,"tour-review-author");
