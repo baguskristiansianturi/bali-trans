@@ -84,6 +84,10 @@ All eight package data folders exist. 3H2M and 4H3M have dedicated HTML entrypoi
 
 | Current page | Canonical identity | Audit status |
 |---|---|---|
+| `bali-private-transport.html` | `bali-private-transport` | KEEP; private transport catalogue linking car charter, airport, port, and intercity transfer services |
+
+| Current page | Canonical identity | Audit status |
+|---|---|---|
 | `sewa-mobil-bali.html` | `sewa-mobil-bali` | KEEP; rental catalogue |
 | `sewa-mobil-calya-bali.html` | `sewa-mobil-calya-bali` | KEEP; rental landing |
 | `car-rental-booking.html` | `car-rental-booking` | NOINDEX; rental booking |
