@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const root=process.cwd();
+const expectedCount=(await readdir(path.join(root,'data/one-day-tours'))).filter(file=>file.endsWith('.json')).length;
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml'};
 const server=createServer(async(req,res)=>{
  try{
@@ -21,7 +22,7 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:900}});
  await page.goto('http://127.0.0.1:4176/bali-day-tours.html',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('.tc-card');
- assert.equal(await page.locator('.tc-card').count(),10,'catalog should contain exactly ten published One Day Tour pages');
+ assert.equal(await page.locator('.tc-card').count(),expectedCount,'catalog should contain one card per registered One Day Tour page');
  assert.equal(await page.locator('.bt-site-header').count(),1,'shared Bali Trans header should mount once');
  assert.equal(await page.locator('.bt-site-footer').count(),1,'shared Bali Trans footer should mount once');
  for(const width of [320,390,768,1280]){
@@ -32,12 +33,12 @@ try{
    gridColumns:getComputedStyle(document.querySelector('#tc-group-combination .tc-grid')).gridTemplateColumns.split(' ').length
   }));
   assert.ok(audit.documentWidth<=audit.viewport,'horizontal overflow at '+width+'px: '+JSON.stringify(audit));
-  assert.equal(audit.cardCount,10,'all catalog cards should be visible at '+width+'px');
+  assert.equal(audit.cardCount,expectedCount,'all catalog cards should be visible at '+width+'px');
   assert.equal(audit.gridColumns,width<=640?1:width<=900?2:3,'responsive card grid columns at '+width+'px');
  }
  await page.locator('#tc-tour-search').fill('Handara');
  assert.ok(await page.locator('.tc-card:not([hidden])').count()>=1,'search should find pages mentioning Handara');
  await page.locator('#tc-search-clear').click();
- assert.equal(await page.locator('.tc-card:not([hidden])').count(),10,'clear search should restore all published pages');
+ assert.equal(await page.locator('.tc-card:not([hidden])').count(),expectedCount,'clear search should restore all published pages');
  console.log('Bali Day Tours catalogue browser smoke passed at 320, 390, 768, and 1280px; search passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
