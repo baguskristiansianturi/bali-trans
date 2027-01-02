@@ -1,1 +1,17 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';const h=fs.readFileSync('one-day-tour-template.html','utf8'),j=fs.readFileSync('assets/js/pages/one-day-tour-template-preview.js','utf8');for(const id of ['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'])assert.ok(h.includes('data-template-section="'+id+'"'));for(const c of ['tour-benefit','tour-recommendation-card','tour-timeline-item','tour-package-card','tour-review-card','tour-editorial-inner'])assert.ok(h.includes(c));assert.ok(j.includes('one-day-tour-template.html')&&j.includes('data-one-day-tour-page'));assert.doesNotMatch(h,/ONE-DAY-TOUR:CONTENT:/);console.log('PASS: populated master component template.');
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('one-day-tour-template.html','utf8');
+const data=JSON.parse(fs.readFileSync('data/one-day-tour-template-preview.json','utf8'));
+const js=fs.readFileSync('assets/js/pages/one-day-tour-template-preview.js','utf8');
+const ids=['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'];
+assert.ok(html.includes('data-template-id="one-day-tour-template"'),'master identity missing');
+assert.equal((html.match(/assets\/css\/pages\/one-day-tour\.css\?v=/g)||[]).length,1,'master preview must load one shared stylesheet');
+for(const id of ids)assert.ok(html.includes('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->')&&typeof data.sections[id]==='string'&&data.sections[id].trim(),'preview section missing: '+id);
+assert.deepEqual(Object.keys(data.sections).sort(),ids.slice().sort(),'preview data must contain exactly 11 sections');
+const ctas=[...data.sections['tour-packages'].matchAll(/<a\b(?=[^>]*\bone-day-tour-package-cta\b)[^>]*>([\s\S]*?)<\/a>/gi)];
+assert.ok(ctas.length>0,'preview package CTA missing');
+for(const cta of ctas)assert.match(cta[1],/<i class="fa-brands fa-whatsapp" aria-hidden="true"><\/i><span>Tanya paket ini<\/span>/,'preview CTA must be stored in the data source');
+assert.doesNotMatch(js,/packageSection|fa-whatsapp|Tanya paket ini/,'preview renderer must not rewrite package CTA markup');
+assert.ok(js.includes('one-day-tour-template-preview.json')&&js.includes('data-template-id="one-day-tour-template"'),'preview renderer must remain scoped to the master');
+assert.doesNotMatch(html,/one-day-tour-master\.css/,'master must not load legacy override CSS');
+console.log('PASS: One Day Tour master preview uses the single stylesheet and direct preview data.');
