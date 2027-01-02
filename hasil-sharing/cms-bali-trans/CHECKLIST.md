@@ -2412,3 +2412,5 @@ Catatan CI tambahan
 - [ ] Kartu hanya menampilkan label kategori di kiri bawah dalam gambar; tidak boleh ada label lokasi, alamat, ikon pin, atau field lokasi tambahan di bagian kartu.
 - [ ] Source smoke memeriksa keseluruhan markup setiap kartu dan menolak markup lokasi terpisah.
 - [ ] Seluruh halaman turunan dihasilkan ulang dari master; validasi JSON, source smoke, browser smoke, dan deployment harus lulus sebelum dinyatakan selesai.
+
+- [ ] Pratinjau `one-day-tour-template.html` dan smoke test pratinjau juga harus mengikuti aturan label kategori saja; tidak boleh meminta atau menampilkan ikon pin/teks lokasi.

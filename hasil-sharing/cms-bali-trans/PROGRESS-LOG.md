@@ -2172,3 +2172,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Ditemukan markup penutup span berlebih pada 7 berkas data yang merusak struktur HTML kartu. Perbaikan menghapus penutup liar tanpa mengubah judul destinasi, deskripsi, gambar, atau konten lain.
 - CSS legacy untuk teks lokasi (tour-recommendation-body em) dihapus. Smoke test diperketat agar memeriksa keseluruhan kartu dan gagal bila teks/markup lokasi terpisah muncul kembali.
 - Status validasi dan deployment menunggu workflow; belum menyatakan halaman live selesai.
+
+- Audit lanjutan menemukan akar kegagalan preview master: `one-day-tour-template-preview-smoke.mjs` masih mensyaratkan ikon pin dan teks lokasi. Data preview diperbaiki menjadi category-only, markup span liar dibersihkan, dan smoke test preview diubah agar menolak lokasi terpisah.

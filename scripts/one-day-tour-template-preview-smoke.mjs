@@ -14,8 +14,10 @@ const cards=[...data.sections['featured-destinations'].matchAll(/<article class=
 assert.ok(cards.length>0,'preview must contain destination cards');
 for(const [index,card] of cards.entries()){
  const media=card[1].match(/<div class="tour-recommendation-media">([\s\S]*?)<\/div>/)?.[1]||'';
- assert.match(media,/<span class="tour-recommendation-overlay"><small>[^<]+<\/small><em><i class="fas fa-map-marker-alt"[^>]*><\/i>[^<]+<\/em><\/span>/,'preview destination '+(index+1)+' must have category and location overlay');
- assert.doesNotMatch(card[1],/<small>DESTINASI\s+\d+/i,'preview must not show numbered destination labels');
+ assert.match(media,/<span class="tour-recommendation-overlay"><small>[^<]+<\/small><\/span>$/,'preview destination '+(index+1)+' must show only the category label inside the image');
+ assert.doesNotMatch(card[1],/<em>|fa-map-marker-alt|tour-recommendation-location|location-label|(?:^|>)\\s*(?:lokasi|alamat)\\s*:/i,'preview destination cards must not contain separate location text or data');
+ assert.doesNotMatch(media,/<\/span><\/span>$/,'preview destination image must not contain an unmatched closing span');
+ assert.doesNotMatch(card[1],/<small>DESTINASI\\s+\\d+/i,'preview must not show numbered destination labels');
 }
 assert.match(data.sections['editorial-summary'],/class="tour-editorial-inner"/,'preview Editorial Summary must use shared typography class');
 assert.doesNotMatch(data.sections['editorial-summary'],/bedugul-editorial-inner/,'preview must not use a page-specific editorial class');
