@@ -18,7 +18,7 @@
   "tail": "\n<script src=\"./assets/js/pages/bedugul-reviews.js?v=20270101-1\" defer></script>\n<script src=\"./assets/js/pages/bedugul-live.js?v=20270101-master-itinerary-1\" defer></script>\n<script src=\"./assets/js/locale.js?v=20261029-6\" defer></script>\n<script src=\"./assets/js/global-shell.js?v=member-portal-routing-20261231-1\" defer></script>\n</body>\n</html>",
   "catalog": {
     "group": "normal",
-    "groupLabel": "Rute utama",
+    "groupLabel": "Normal Trip",
     "region": "north",
     "regionLabel": "Bali Utara · Bedugul",
     "location": "Bedugul · Tabanan",
