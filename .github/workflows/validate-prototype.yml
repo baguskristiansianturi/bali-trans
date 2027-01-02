@@ -256,6 +256,10 @@ jobs:
         shell: bash
         run: node scripts/bali-activity-smoke.mjs
 
+      - name: Run Attraction Ticket responsive and search browser tests
+        shell: bash
+        run: node scripts/attraction-ticket-browser-smoke.mjs
+
 
       - name: Prevent outbound links to third-party websites
         shell: bash
