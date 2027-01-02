@@ -37,6 +37,5 @@ assert.deepEqual([...inventoryPages].sort(),expected,'inventory must list every 
 const ownership=read('docs/architecture/PAGE-OWNERSHIP-AND-FOLDER-MAP.md');
 const latest=inventoryPages.at(-1);
 assert.ok(ownership.includes('`'+latest+'`'),'page ownership map must include latest published page '+latest);
-const latest=inventoryPages.at(-1);
 for(const doc of ['ROADMAP.md','hasil-sharing/cms-bali-trans/CHECKLIST.md','hasil-sharing/cms-bali-trans/PROGRESS-LOG.md'])assert.ok(read(doc).includes(latest),doc+' must record the latest published detail page');
 console.log('PASS atomic One Day Tour publication: '+pages.length+' detail pages, catalogue, homepage manifest, sitemap, inventory, ownership map, and project documentation.');
