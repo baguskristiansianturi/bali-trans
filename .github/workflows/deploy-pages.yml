@@ -23,6 +23,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Render all One Day Tour pages from the single master
+        run: node scripts/build-one-day-tour-pages.mjs
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:

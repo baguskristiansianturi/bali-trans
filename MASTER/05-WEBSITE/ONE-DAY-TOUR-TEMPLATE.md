@@ -292,3 +292,13 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 - `bedugul-tour.html` hanya halaman produk turunan, setara dengan delapan halaman One Day Tour lainnya.
 - Layout keluarga dimiliki `assets/css/pages/one-day-tour.css`; tidak ada file CSS dengan identitas Bedugul yang menjadi dependensi bersama.
 - Perubahan master tidak boleh memerlukan penyalinan perubahan manual ke halaman produk. Mekanisme propagasi otomatis lintas halaman masih harus diselesaikan dan diuji sebelum arsitektur dinyatakan tuntas.
+
+
+## 2 Januari 2027 — satu master dijalankan pada proses build
+
+- `one-day-tour-template.html` menjadi satu-satunya pemilik kerangka `<main>` dan wrapper 11 section tingkat atas.
+- `scripts/build-one-day-tour-pages.mjs` mengambil isi konten section dari sembilan halaman produk, lalu membangun ulang seluruh `<main>` menggunakan kerangka master. FAQ tetap berada di dalam section Why Choose sesuai struktur desain saat ini.
+- Workflow GitHub Pages menjalankan renderer sebelum artefak situs diunggah, sehingga perubahan wrapper/urutan/atribut pada master diterapkan pada seluruh halaman produk dalam setiap deployment.
+- File produk mempertahankan head/SEO dan konten masing-masing; bagian dalam section adalah slot konten produk, bukan sumber wrapper section keluarga.
+- Smoke test `scripts/one-day-tour-master-smoke.mjs` memeriksa 11 slot master dan hasil render sembilan halaman.
+- Catatan batasan: isi komponen di dalam slot masih berupa markup konten per produk. Pemisahan setiap kartu/field menjadi JSON terstruktur adalah tahap lanjutan; jangan menyebutnya sudah menjadi CMS data murni.

@@ -126,3 +126,11 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - [!] Validasi repository #7150 berhenti pada tes terpisah `scripts/rental-layout-smoke.mjs:75`: date strip kalender desktop terbaca `display:none`. Semua tes One Day Tour baru dan homepage yang dijalankan sebelumnya lulus; kegagalan rental tidak berasal dari perubahan halaman ini.
 - [ ] GitHub Pages deployment run #7038 masih pending; halaman belum dinyatakan live sampai deployment selesai.
 \n\n## West Nusa Penida Tour — 2 Januari 2027\n\n- Halaman `west-nusa-penida-tour.html` dibuat dengan kerangka 12 section One Day Tour master dan shared navbar/footer.\n- Destinasi: Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach.\n- Lima belas titik itinerary mengikuti jadwal pengguna dengan pengurangan 30 menit: 06.00 hingga estimasi tiba hotel 18.30.\n- Bagian “JELAJAHI LEBIH LANJUT” memuat East Nusa Penida Tour, West and East Nusa Penida Tour, West and South Nusa Penida Tour, dan Snorkeling and Nusa Penida Tour.\n- Kartu katalog West Nusa Penida diaktifkan menuju halaman detail; manifest homepage, sitemap, checklist, roadmap, dan handoff disinkronkan.\n- Browser smoke empat viewport ditambahkan; status live menunggu hasil workflow deployment.\n
+
+## Status arsitektur master — 2 Januari 2027
+
+- Master tunggal: `one-day-tour-template.html`.
+- Renderer build: `scripts/build-one-day-tour-pages.mjs`.
+- Halaman produk: 9 halaman; semuanya dirender ulang dari kerangka master saat deploy Pages.
+- Smoke test renderer: `scripts/one-day-tour-master-smoke.mjs`.
+- FAQ adalah subbagian Why Choose, bukan master atau section layout terpisah.
