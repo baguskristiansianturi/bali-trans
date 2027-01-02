@@ -2143,3 +2143,7 @@ Catatan CI tambahan
 - Smoke test diperbarui untuk menguji `margin-bottom` sebagai outer gap, bukan padding bawah.
 - Stylesheet cache-buster diperbarui agar browser mengambil aturan terbaru.
 - Deployment dan hasil validasi dicatat setelah workflow selesai.
+
+- [x] Deployment commit `dc40234223840e8a39a326e50abe2a18af89cd6a` berhasil dipublikasikan ke GitHub Pages (run `53258849473`, SUCCESS).
+- [x] Build master produk dan katalog serta smoke test responsif/pencarian katalog lulus; smoke test memverifikasi jarak luar CTA 50px pada desktop dan mobile (run `53258849458`, step katalog SUCCESS).
+- [x] SEO Monitor SUCCESS (run `53258849477`). Validasi repository penuh masih berjalan saat pencatatan.
