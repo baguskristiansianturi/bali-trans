@@ -150,6 +150,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
+      - name: Run Bali One Day Tour catalogue responsive and filter tests
+        shell: bash
+        run: node scripts/one-day-tour-catalog-browser-smoke.mjs
+
       - name: Run customer-service shared shell and hero responsive tests
         shell: bash
         run: node scripts/customer-service-shell-smoke.mjs
