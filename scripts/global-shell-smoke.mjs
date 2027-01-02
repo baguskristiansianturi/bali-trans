@@ -105,12 +105,12 @@ try {
     assert.equal(structure.footerBlogCount, 0, item.label + ': footer must not contain a Blog link');
     assert.deepEqual(structure.footerProductLinks, [
       { label: 'Bali Day Tours', href: '/bali-trans/bali-day-tours.html' },
-      { label: 'Bali Tour Package', href: '/bali-trans/paket-wisata-bali.html' },
-      { label: 'Activities Tour', href: '/bali-trans/bali-activity/' },
-      { label: 'Private Transport', href: '/bali-trans/bali-private-transport.html' }
-    ], item.label + ': four active footer product links and order match the approved catalogue');
+      { label: 'Bali Tour Package', href: '/bali-trans/bali-tour-package.html' },
+      { label: 'Activities Tour', href: '/bali-trans/bali-activities-tour.html' },
+      { label: 'Private Transport', href: '/bali-trans/bali-private-transport.html' },
+      { label: 'Attraction Ticket', href: '/bali-trans/tiket-atraksi-bali.html' }
+    ], item.label + ': five active footer product links and order match the approved catalogue');
     assert.deepEqual(structure.footerMaintenance, [
-      { label: 'Attraction Ticket', status: '(Maintenance)', fontSize: '9px', clickable: false },
       { label: 'Car & Moto Bike Rentals', status: '(Maintenance)', fontSize: '9px', clickable: false }
     ], item.label + ': maintenance items remain small and non-clickable');
     assert.ok(structure.headerBlogHref.includes('/blog/') || structure.headerBlogHref.includes('page=blog'), item.label + ': header Blog link remains available');
