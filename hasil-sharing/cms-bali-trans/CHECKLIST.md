@@ -1,3 +1,12 @@
+## 3 Januari 2027 — perbaikan CTA kartu “Pilihan One Day Tour lainnya”
+
+- [x] Memperbaiki master `one-day-tour-template.html`: label default CTA menjadi “Lihat detail tour” dan memakai ikon Font Awesome `fa-arrow-right`.
+- [x] Menambahkan aturan CSS bersama untuk CTA related cards: 11px desktop/tablet, 10px mobile; warna sea-blue, semibold, ikon 10px/9px, dan ukuran selalu lebih kecil daripada judul kartu.
+- [x] Menyamakan teks CTA seluruh data tur: “Lihat detail tour” hanya untuk halaman detail yang tersedia; “Jelajahi katalog” untuk tujuan katalog.
+- [x] Memperbaiki tujuan tautan kartu West Nusa Penida dan West & East Nusa Penida ke halaman detail yang sudah tersedia; opsi yang belum punya halaman detail diarahkan ke katalog One Day Tours.
+- [x] Menambahkan regression check untuk teks CTA, tujuan berdasarkan tipe halaman, ikon panah master, dan ukuran CTA.
+- [ ] Menunggu build ulang 10 halaman, smoke, browser validation, dan deployment GitHub Pages. Tampilan publik belum dinyatakan selesai sebelum deploy sukses.
+
 ## 3 Januari 2027 — penyamaan struktur dan komponen seluruh halaman One Day Tour
 
 - [x] Memastikan seluruh 10 halaman detail dibangun ulang dari `one-day-tour-template.html` melalui generator master + data produk; konten produk tetap dipertahankan.
