@@ -1,3 +1,11 @@
+## Status validasi dan deployment — 2 Januari 2027
+
+- [x] Bali Tour Package smoke test lulus.
+- [x] Browser test katalog lulus: delapan kartu, pencarian, dan layout 390/768/1280px.
+- [x] Deployment GitHub Pages untuk perubahan katalog berhasil.
+- [ ] Validasi penuh repository masih berjalan; belum ada kegagalan pada langkah yang telah selesai.
+- [ ] Pemeriksaan visual langsung pada URL publik belum dapat dilakukan dari sesi ini.
+
 ## 2 Januari 2027 — penggantian katalog Bali Tour Package
 
 - [x] Katalog multi-hari menggunakan URL kanonis baru `bali-tour-package.html` dengan judul publik **Bali Tour Package**.
