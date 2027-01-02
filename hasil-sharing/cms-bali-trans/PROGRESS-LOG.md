@@ -2082,3 +2082,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Memperbarui cache version stylesheet pada 10 data produk dan cache version preview script pada master.
 - Smoke test kini memvalidasi label dan ikon untuk setiap CTA paket, selain exact parity dengan markup master.
 - Status: menunggu hasil workflow CI dan deployment GitHub Pages.
+
+
+## 2 Januari 2027 — penyederhanaan visual Tour Highlights
+
+- Bagian Tour Highlights pada master One Day Tour menggunakan latar transparan tanpa border, radius panel, atau padding kartu.
+- Setiap item hanya menampilkan ikon tanpa chip/latar, subjudul, dan deskripsi; struktur konten empat kolom/dua kolom/mobile tetap mengikuti grid responsif yang ada.
+- Aturan ditempatkan pada stylesheet master bersama agar seluruh halaman turunan memakai tampilan yang sama. Generator menyelaraskan cache-buster stylesheet pada seluruh halaman hasil generate tanpa mengubah data, tautan, atau isi produk.
+- Smoke test memeriksa tidak adanya background/border panel dan background ikon, serta memastikan seluruh halaman turunan memuat versi stylesheet master terbaru.
+- Status CI, deployment GitHub Pages, dan pemeriksaan visual live dicatat setelah workflow selesai.
