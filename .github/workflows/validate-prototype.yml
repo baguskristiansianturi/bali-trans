@@ -35,6 +35,9 @@ jobs:
       - name: Check Bali Private Transport catalogue
         run: node scripts/bali-private-transport-smoke.mjs
 
+      - name: Check Bali Tour Package catalogue
+        run: node scripts/bali-tour-package-smoke.mjs
+
       - name: Check JavaScript syntax
         shell: bash
         run: |
@@ -156,6 +159,10 @@ jobs:
       - name: Run Bali Day Tours catalogue responsive and search tests
         shell: bash
         run: node scripts/one-day-tour-catalog-browser-smoke.mjs
+
+      - name: Run Bali Tour Package responsive and search tests
+        shell: bash
+        run: node scripts/bali-tour-package-browser-smoke.mjs
 
       - name: Run customer-service shared shell and hero responsive tests
         shell: bash
