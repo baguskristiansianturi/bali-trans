@@ -71,7 +71,7 @@
           '<input class="bt-discovery-search-input" id="btDiscoverySearchInput" type="search" placeholder="Cari aktivitas, tur, atau destinasi..." aria-label="Cari aktivitas, tur, atau destinasi" tabindex="-1">' +
         '</form>' +
         '<a href="' + page('things-to-do-bali.html') + '" data-no-translate="true" data-mega-trigger="things" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Thing to Do in Bali</a>' +
-        '<a href="' + page('full-day-tour-bali.html') + '" data-no-translate="true" data-mega-trigger="tours" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Tours</a>' +
+        '<a href="' + page('bali-one-day-tour.html') + '" data-no-translate="true" data-mega-trigger="tours" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Tours</a>' +
         '<a href="' + routes.destinations + '" data-no-translate="true" data-mega-trigger="destinations" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Popular Destinations</a>' +
         '<a href="' + routes.guides + '" data-no-translate="true" data-mega-trigger="culture" aria-haspopup="true" aria-controls="btMegaMenu" aria-expanded="false">Culture and Budaya</a>' +
       '</nav></div>' +
@@ -87,11 +87,11 @@
         '</section>' +
         '<section class="bt-mega-panel hidden" data-mega-panel="tours">' +
           '<div class="bt-mega-menu-inner">' +
-            '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">BALI TOUR COLLECTION</span><h3>Popular Tours</h3><p>Pilih perjalanan satu hari atau susun liburan Bali untuk beberapa hari.</p><a class="bt-mega-primary-link" href="' + page('full-day-tour-bali.html') + '">Jelajahi semua tur <span aria-hidden="true">→</span></a></div>' +
-            '<div class="bt-mega-column"><h4>One Day Tour</h4><a href="' + page('full-day-tour-bali.html') + '">Paket tur harian</a><a href="' + page('bedugul-tour.html') + '">Bedugul Tour</a><a href="' + page('full-day-tour-bali.html') + '">Tur privat sehari</a></div>' +
+            '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">BALI TOUR COLLECTION</span><h3>Popular Tours</h3><p>Pilih perjalanan satu hari atau susun liburan Bali untuk beberapa hari.</p><a class="bt-mega-primary-link" href="' + page('bali-one-day-tour.html') + '">Jelajahi semua tur <span aria-hidden="true">→</span></a></div>' +
+            '<div class="bt-mega-column"><h4>One Day Tour</h4><a href="' + page('bali-one-day-tour.html') + '">Paket tur harian</a><a href="' + page('bedugul-tour.html') + '">Bedugul Tour</a><a href="' + page('bali-one-day-tour.html') + '">Tur privat sehari</a></div>' +
             '<div class="bt-mega-column"><h4>Multi-Day Tour</h4><a href="' + page('paket-wisata-bali.html') + '">Paket wisata beberapa hari</a><a href="' + page('paket-wisata-bali-3-hari-2-malam.html') + '">3 Hari 2 Malam</a><a href="' + page('paket-wisata-bali-4-hari-3-malam.html') + '">4 Hari 3 Malam</a></div>' +
             '<div class="bt-mega-column"><h4>Perjalanan privat</h4><a href="' + page('private-tour-bali.html') + '">Private Tour Bali</a><a href="' + page('bali-private-day-tour.html') + '">Bali Private Day Tour</a></div>' +
-            '<a class="bt-mega-feature bt-mega-feature-tour" href="' + page('full-day-tour-bali.html') + '"><span class="bt-mega-feature-kicker">PLAN YOUR DAY</span><strong>Temukan rute wisata yang sesuai dengan waktu Anda.</strong><span class="bt-mega-feature-action">Pilih tur <b aria-hidden="true">↗</b></span></a>' +
+            '<a class="bt-mega-feature bt-mega-feature-tour" href="' + page('bali-one-day-tour.html') + '"><span class="bt-mega-feature-kicker">PLAN YOUR DAY</span><strong>Temukan rute wisata yang sesuai dengan waktu Anda.</strong><span class="bt-mega-feature-action">Pilih tur <b aria-hidden="true">↗</b></span></a>' +
           '</div>' +
         '</section>' +
         '<section class="bt-mega-panel hidden" data-mega-panel="destinations">' +
@@ -142,7 +142,7 @@
         '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan destinasi, aktivitas, paket wisata, dan layanan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda. <a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya <svg class="bt-footer-about-arrow" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>' +
       '</section>' +
       '<nav class="bt-footer-links bt-footer-products" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-        '<a href="' + page('full-day-tour-bali.html') + '">One Day Tour</a>' +
+        '<a href="' + page('bali-one-day-tour.html') + '">One Day Tour</a>' +
         '<a href="' + routes.tours + '">Paket Wisata Multi-Hari</a>' +
         '<a href="' + page('transport-service.html') + '">Transportasi Privat</a>' +
         '<a href="' + page('bali-airport-transfer.html') + '">Transfer Bandara</a>' +

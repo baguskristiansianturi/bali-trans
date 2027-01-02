@@ -95,7 +95,7 @@
                     break;
                 case 'packages':
                     // Legacy generic tour catalogue now forwards to the dedicated One Day Tour hub.
-                    window.location.href = 'full-day-tour-bali.html';
+                    window.location.href = 'bali-one-day-tour.html';
                     return;
                 case 'package-3-hari-2-malam':
                     if (window.location.pathname === '/' || /\/bali-trans\/$/.test(window.location.pathname) || /\/index\.html$/.test(window.location.pathname)) {
