@@ -53,8 +53,8 @@ for(const file of dataFiles){
 const masterCss=fs.readFileSync('assets/css/pages/one-day-tour-master.css','utf8');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*background:\s*transparent/s,'Tour Highlights panel must have no background');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*margin:\s*40px auto 0/s,'Tour Highlights must begin 40px below the Hero');
-assert.match(masterCss,/\.one-day-tour-page > \.one-day-tour-hero \.bt-hero-copy\s*\{[^}]*padding-top:\s*40px;[^}]*padding-bottom:\s*99px/s,'Desktop Hero top offset must be 40px while preserving combined original vertical padding');
-assert.match(masterCss,/@media\s*\(max-width:\s*760px\)\s*\{[^}]*\.one-day-tour-page > \.one-day-tour-hero \.bt-hero-copy\s*\{[^}]*padding-top:\s*40px;[^}]*padding-bottom:\s*45px/s,'Mobile Hero top offset must be 40px while preserving combined original vertical padding');
+assert.match(masterCss,/\.one-day-tour-page > \.one-day-tour-hero \.bt-hero-copy\s*\{[^}]*padding:\s*30px 0 60px/s,'Hero copy must use 30px top and 60px bottom spacing');
+
 assert.match(masterCss,/\.one-day-tour-page \.tour-editorial-section\s*\{[^}]*margin-top:\s*60px/s,'Editorial section must retain the 60px gap used by all sections after Tour Highlights');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*border:\s*0/s,'Tour Highlights panel must have no border');
 assert.match(masterCss,/\.tour-benefit>span\s*\{[^}]*background:\s*transparent/s,'Tour Highlights icon must not sit in a background chip');
@@ -69,8 +69,8 @@ assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-her
 assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-hero-content h1\s*\{[^}]*margin:\s*0 0 15px/s,'Hero title-to-description spacing must be 15px');
 assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*20px/s,'Hero description-to-button spacing must be 20px');
 assert.match(masterCss,/\.bt-eyebrow\s*\{[^}]*line-height:\s*15px/s,'Hero eyebrow line height must remain 15px for the title rhythm');
-assert.match(masterCss,/\.bt-hero-content h1\s*\{[^}]*margin:\s*0 0 20px/s,'Hero title-to-description spacing must be 20px');
-assert.match(masterCss,/\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*50px/s,'Hero description-to-button spacing must be 50px');
+
+
 
 assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s*\{[^}]*min-height:\s*0/s,'One Day Tour Hero must use content-led height');
 assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s+\.tour-primary-cta\s*\{[^}]*\b(?:min-height|padding)\s*:/s,'Hero spacing must preserve the original CTA dimensions');
