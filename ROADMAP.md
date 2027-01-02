@@ -1,4 +1,4 @@
-## Status validasi dan deployment — 2 Januari 2027
+## 2 Januari 2027 — Bali Activities Tour\n\n- [x] Membuat katalog publik `bali-activities-tour.html` dengan hero, breadcrumb, pencarian, kartu, editorial copy, dan CTA mengikuti master desain Bali Day Tours.\n- [x] Menggunakan shared stylesheet `assets/css/pages/tour-catalog.css`; tidak membuat stylesheet katalog duplikat.\n- [x] Menghubungkan 14 kartu ke halaman detail watersport yang telah tersedia; kategori yang ditampilkan saat ini Bahari & Watersport.\n- [x] Mengubah `/bali-activity/` menjadi redirect kompatibilitas, serta memperbarui navigasi global, Things To Do, sitemap, ownership map, dan smoke test.\n- [ ] Menunggu hasil browser smoke, validasi penuh, deployment GitHub Pages, dan pemeriksaan visual publik.\n\n## Status validasi dan deployment — 2 Januari 2027
 
 - [x] Bali Tour Package smoke test lulus.
 - [x] Browser test katalog lulus: delapan kartu, pencarian, dan layout 390/768/1280px.
