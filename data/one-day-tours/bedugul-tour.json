@@ -530,5 +530,8 @@
         "Anda dapat memilih Paket Reguler dengan harga per mobil atau Paket All Inclusive dengan harga per orang. Rincian fasilitas, titik penjemputan, urutan kunjungan, dan ketersediaan dikonfirmasi bersama tim Bali Trans sebelum tanggal keberangkatan perjalanan ditetapkan."
       ]
     }
-  }
+  },
+  "integrations": [
+    "./assets/js/pages/bedugul-live.js?v=20270102-master-compatible-1"
+  ]
 }
