@@ -24,4 +24,11 @@ assert.deepEqual([...page.matchAll(/href="#tc-group-([^"]+)"/g)].map(match=>matc
 
 assert.deepEqual([...page.matchAll(/href="#tc-group-([^"]+)"/g)].map(m=>m[1]),['normal','long','combination','island']);
 for(const label of ['Normal Trip','Long Trip','Combinations Trip','Trip Antar Pulau']) assert.ok(page.includes('>'+label+'</a>') || page.includes('>'+label+'</h3>'), 'missing category label '+label);
+for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',combination:'Combinations Trip',island:'Trip Antar Pulau'})){
+ const section=page.match(new RegExp('<section class="tc-trip-group"[^>]*data-group="'+id+'"[\\s\\S]*?<\\/section>'))?.[0]||'';
+ assert.ok(section.includes('<h3 id="tc-heading-'+id+'">'+label+'</h3>'),id+' heading must match its category');
+ const tags=[...section.matchAll(/<span class="tc-tag">([^<]+)<\\/span>/g)].map(m=>m[1]);
+ assert.ok(tags.length>0,id+' category must contain labelled cards');
+ assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
+}
 console.log('One Day Tour catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy under 200 words.');
