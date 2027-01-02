@@ -12,6 +12,8 @@ body.bt-tour-catalog-page{margin:0;min-width:320px;background:#fff}
 .bt-tour-catalog .tc-breadcrumb{display:flex;align-items:center;gap:10px;margin:0 0 54px;color:rgba(255,255,255,.78);font-size:11px}
 .bt-tour-catalog .tc-breadcrumb a{color:inherit}
 .bt-tour-catalog .tc-breadcrumb span:last-child{color:#fff;font-weight:600}
+.bt-tour-catalog .tc-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bt-tour-catalog .tc-intro .tc-eyebrow{color:#607f91}
 .bt-tour-catalog .tc-eyebrow{display:block;margin:0 0 12px;color:#b9d9e9;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .bt-tour-catalog .tc-hero h1{max-width:700px;margin:0;color:#fff;font-size:clamp(34px,5vw,56px);font-weight:650;letter-spacing:-.045em;line-height:1.08}
 .bt-tour-catalog .tc-hero p{max-width:620px;margin:17px 0 0;color:rgba(255,255,255,.92);font-size:14px;line-height:1.75}
