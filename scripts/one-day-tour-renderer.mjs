@@ -102,6 +102,10 @@ function populateMaster(masterHtml,data){
  {const s=S("related-one-day-tours"),d=c.related||{},hd=byClass(s,"tour-section-heading"),row=byClass(s,"tour-recommendation-row");setText(byClass(hd,"tour-eyebrow"),d.eyebrow);setText(first(hd,n=>n.tag==="h2"),d.title);setText(direct(hd,n=>n.tag==="p")[0],d.description);replaceList(row,n=>hasClass(n,"tour-recommendation-card"),d.cards,populateRelated);}
  // Editorial
  {const s=S("editorial-summary"),d=c.editorial||{},inner=byClass(s,"tour-editorial-inner");setText(first(inner,n=>n.tag==="h2"),d.title);replaceList(inner,n=>n.tag==="p",d.paragraphs,(p,value)=>setText(p,value));}
+ const body=first(root,n=>n.tag==="body");
+ const localeIndex=body.children.findIndex(node=>node.type==="element"&&node.tag==="script"&&(node.attrs.src||"").includes("locale.js"));
+ const runtimeScripts=(data.integrations||[]).filter(src=>typeof src==="string"&&src.startsWith("./assets/js/"));
+ if(runtimeScripts.length){if(localeIndex<0)throw new Error("Master locale script slot missing for page integrations");body.children.splice(localeIndex,0,...runtimeScripts.map(src=>({type:"element",tag:"script",attrs:{src,defer:true},children:[]})));}
  return serialize(root);
 }
 export function renderOneDayTour(masterHtml,data){if(data.schema_version!==3||!data.seo||!data.content||data.sections||data.head||data.tail)throw new Error("One Day Tour data must use structured schema_version 3 and contain no HTML fragments.");return populateMaster(masterHtml,data);}

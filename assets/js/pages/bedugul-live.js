@@ -109,14 +109,37 @@
     }
     const benefits=document.querySelector('.tour-benefits');
     if(benefits&&Array.isArray(content.benefits)&&content.benefits.length){
-      benefits.replaceChildren();content.benefits.forEach((item,index)=>{const article=element('article','tour-benefit'),iconWrap=element('span'),icon=element('i'),body=element('div');icon.className=['fas fa-car-side','fas fa-mountain-sun','fas fa-route','fas fa-calendar-day'][index%4];icon.setAttribute('aria-hidden','true');iconWrap.append(icon);body.append(element('strong','',item.title),element('p','',item.description));article.append(iconWrap,body);benefits.append(article)})
+      const prototype=benefits.querySelector('.tour-benefit');
+      if(prototype){
+        const cards=content.benefits.map(item=>{
+          const card=prototype.cloneNode(true),icon=card.querySelector('i');
+          if(icon&&item.icon)icon.className=item.icon;
+          const title=card.querySelector('strong'),description=card.querySelector('p');
+          if(title)title.textContent=item.title||'';
+          if(description)description.textContent=item.description||'';
+          return card;
+        });
+        benefits.replaceChildren(...cards);
+      }
     }
     const places=document.querySelector('.tour-places-section');
     if(places&&Array.isArray(content.destinations)&&content.destinations.length){
       const heading=places.querySelector('.tour-section-heading');
       if(content.destinations_title&&heading?.querySelector('h2'))heading.querySelector('h2').textContent=content.destinations_title;
-      const row=places.querySelector('.tour-recommendation-row');
-      if(row){row.replaceChildren();content.destinations.forEach((item,index)=>{const card=element('article','tour-recommendation-card'),img=element('img');img.src=item.image_url||'';img.alt=item.image_alt||item.name||'';img.loading='lazy';const body=element('span','tour-recommendation-body');body.append(element('small','',item.label||'DESTINASI'),element('strong','',item.name||''),element('span','',item.description||''));const tag=element('em','',item.tagline||'Tempat kunjungan');const pin=element('i');pin.className='fas fa-map-marker-alt';pin.setAttribute('aria-hidden','true');tag.append(document.createTextNode(' '),pin);body.append(tag);card.append(img,body);row.append(card)})}
+      const row=places.querySelector('.tour-recommendation-row'),prototype=row?.querySelector('.tour-recommendation-card');
+      if(row&&prototype){
+        const cards=content.destinations.map(item=>{
+          const card=prototype.cloneNode(true),img=card.querySelector('img'),body=card.querySelector('.tour-recommendation-body');
+          if(img){img.src=item.image_url||img.src;img.alt=item.image_alt||item.name||'';img.loading='lazy';}
+          const category=card.querySelector('.tour-recommendation-overlay small');
+          if(category)category.textContent=item.label||'DESTINASI';
+          const title=body?.querySelector('strong'),description=body?.querySelector('span');
+          if(title)title.textContent=item.name||'';
+          if(description)description.textContent=item.description||'';
+          return card;
+        });
+        row.replaceChildren(...cards);
+      }
     }
     const cta=document.querySelector('.tour-final-cta');
     if(cta){const eyebrow=cta.querySelector('.tour-eyebrow'),title=cta.querySelector('h2'),desc=cta.querySelector('p'),link=cta.querySelector('a');if(content.cta_eyebrow&&eyebrow)eyebrow.textContent=content.cta_eyebrow;if(content.cta_title&&title)title.textContent=content.cta_title;if(content.cta_description&&desc)desc.textContent=content.cta_description;if(content.cta_label&&link)updateCtaLabel(link,content.cta_label);if(content.cta_url&&link)link.href=content.cta_url}
@@ -125,31 +148,36 @@
   }
   function updateItinerary(pkg) {
     const timeline=document.querySelector('.tour-timeline');
-    if(!timeline)return;
-    if(!pkg.itinerary.length)return;
-    timeline.hidden=false;
+    if(!timeline||!pkg.itinerary.length)return;
+    const prototype=timeline.querySelector('.tour-timeline-item');
+    if(!prototype)return;
     const note=timeline.querySelector('.tour-itinerary-note');
-    timeline.querySelectorAll('.tour-timeline-item').forEach(node=>node.remove());
-    pkg.itinerary.forEach(stop=>{
-      const item=element('article','tour-timeline-item');
-      const pin=element('span','tour-timeline-pin');
-      pin.setAttribute('aria-hidden','true');
-      const icon=element('i');
-      icon.className='fas fa-map-marker-alt';
-      icon.setAttribute('aria-hidden','true');
-      pin.append(icon);
-      item.append(pin,element('div','tour-timeline-time',stop.time||(stop.dayNumber?'Hari '+stop.dayNumber:'')));
-      const copy=element('div','tour-timeline-copy');
-      copy.append(element('h3','',(stop.dayTitle?stop.dayTitle+' · ':'')+(stop.title||'Lokasi perjalanan')));
-      if(stop.note)copy.append(element('p','',stop.note));
-      item.append(copy);timeline.insertBefore(item,note||null);
+    const items=pkg.itinerary.map(stop=>{
+      const item=prototype.cloneNode(true);
+      const time=item.querySelector('.tour-timeline-time');
+      const title=item.querySelector('.tour-timeline-copy h3');
+      const description=item.querySelector('.tour-timeline-copy p');
+      if(time)time.textContent=stop.time||(stop.dayNumber?'Hari '+stop.dayNumber:'');
+      if(title)title.textContent=(stop.dayTitle?stop.dayTitle+' · ':'')+(stop.title||'Lokasi perjalanan');
+      if(description){if(stop.note)description.textContent=stop.note;else description.remove();}
+      return item;
     });
+    timeline.querySelectorAll('.tour-timeline-item').forEach(node=>node.remove());
+    items.forEach(item=>timeline.insertBefore(item,note||null));
+    timeline.hidden=false;
   }
   function updateFAQs(pkg) {
     const grid=document.querySelector('.tour-faq-grid');
     if(!grid||!Array.isArray(pkg.faqs)||!pkg.faqs.length)return;
-    grid.replaceChildren();
-    pkg.faqs.forEach(faq=>{const details=element('details');details.append(element('summary','',faq.question||'Pertanyaan'),element('p','',faq.answer||''));grid.append(details)});
+    const prototype=grid.querySelector('details');
+    if(!prototype)return;
+    const details=pkg.faqs.map(faq=>{
+      const item=prototype.cloneNode(true),question=item.querySelector('summary'),answer=item.querySelector('p');
+      if(question)question.textContent=faq.question||'Pertanyaan';
+      if(answer)answer.textContent=faq.answer||'';
+      return item;
+    });
+    grid.replaceChildren(...details);
   }
   function normalizeProduct(product) {
     const content=product.content&&typeof product.content==='object'?product.content:{};

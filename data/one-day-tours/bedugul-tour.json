@@ -542,5 +542,7 @@
       ]
     }
   },
-  "integrations": []
+  "integrations": [
+    "./assets/js/pages/bedugul-live.js?v=20270102-master-compatible-1"
+  ]
 }
