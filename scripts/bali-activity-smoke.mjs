@@ -47,24 +47,24 @@ try {
 
     // Dedicated activity and experience catalogue, with its own page and search.
     const activityPage = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await activityPage.goto(pathToFileURL(resolve('bali-activity/index.html')).href, { waitUntil: 'domcontentloaded' });
+    await activityPage.goto(pathToFileURL(resolve('bali-activities-tour.html')).href, { waitUntil: 'domcontentloaded' });
     await activityPage.waitForSelector('.bt-site-header');
     await activityPage.waitForSelector('.bt-site-footer');
-    await activityPage.waitForSelector('.ba-hero h1');
-    await activityPage.waitForSelector('#baActivityGrid .ba-activity-card');
+    await activityPage.waitForSelector('.tc-hero h1');
+    await activityPage.waitForSelector('#tc-activity-grid .tc-card');
     const activityMetrics = await activityPage.evaluate(() => ({
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth,
-      title: document.querySelector('.ba-hero h1')?.textContent?.trim() || '',
-      cards: document.querySelectorAll('#baActivityGrid .ba-activity-card').length,
+      title: document.querySelector('.tc-hero h1')?.textContent?.trim() || '',
+      cards: document.querySelectorAll('#tc-activity-grid .tc-card').length,
       canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
       robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
     }));
     if (activityMetrics.scrollWidth > activityMetrics.width + 1) throw new Error(viewport.name + ' Activity catalogue horizontal overflow: ' + JSON.stringify(activityMetrics));
-    if (!activityMetrics.title || activityMetrics.cards < 1 || !activityMetrics.canonical.endsWith('/bali-activity/') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' dedicated Activity & Experience page is incomplete: ' + JSON.stringify(activityMetrics));
-    await activityPage.locator('#baSearchInput').fill('rafting');
-    await activityPage.waitForFunction(() => [...document.querySelectorAll('#baActivityGrid .ba-activity-card')].some(card => !card.hidden));
-    const visibleActivityCards = await activityPage.locator('#baActivityGrid .ba-activity-card:not([hidden])').count();
+    if (!activityMetrics.title || activityMetrics.cards < 1 || !activityMetrics.canonical.endsWith('/bali-activities-tour.html') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' Bali Activities Tour catalogue is incomplete: ' + JSON.stringify(activityMetrics));
+    await activityPage.locator('#tc-activity-search').fill('rafting');
+    await activityPage.waitForFunction(() => [...document.querySelectorAll('#tc-activity-grid .tc-card')].some(card => !card.hidden));
+    const visibleActivityCards = await activityPage.locator('#tc-activity-grid .tc-card:not([hidden])').count();
     if (visibleActivityCards < 1) throw new Error(viewport.name + ' Activity & Experience search returned no rafting result');
     console.log('PASS Activity & Experience catalogue ' + viewport.name + ': dedicated URL, independent search, responsive cards, shared shell, and no overflow');
     await activityPage.close();
