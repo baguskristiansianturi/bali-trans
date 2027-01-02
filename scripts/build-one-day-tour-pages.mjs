@@ -61,6 +61,15 @@ function normalizeSectionContent(id, source) {
     );
   }
 
+  if (id === 'why-choose-this-tour') {
+    content = content.replace(/<section\\b(?=[^>]*\\bclass="tour-faq-panel")[^>]*>/i, match => match.replace(/^<section\\b/i, '<div'));
+    const faqStart = content.indexOf('<div class="tour-faq-panel"');
+    if (faqStart < 0) throw new Error('FAQ component missing in ' + id);
+    const faqEnd = content.indexOf('</section>', faqStart);
+    if (faqEnd < 0) throw new Error('FAQ component is not closed in ' + id);
+    content = content.slice(0, faqEnd) + '</div>' + content.slice(faqEnd + '</section>'.length);
+  }
+
   if (id === 'tour-itinerary') {
     const noteMatch = content.match(/<p class="tour-itinerary-note"[^>]*>[\s\S]*?<\/p>\s*$/i);
     if (noteMatch) {

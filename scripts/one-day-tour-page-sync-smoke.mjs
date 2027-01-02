@@ -60,6 +60,15 @@ function normalizeSectionContent(id, source) {
     content = content.replace(/(<span class="one-day-tour-hero-photo-credit">[\s\S]*?)\bPexels\b(?![^<]*<\/a>)([\s\S]*?<\/span>)/i,
       (all, before, after) => before + '<a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a>' + after);
   }
+  if (id === 'why-choose-this-tour') {
+    content = content.replace(/<section\\b(?=[^>]*\\bclass="tour-faq-panel")[^>]*>/i, match => match.replace(/^<section\\b/i, '<div'));
+    const faqStart = content.indexOf('<div class="tour-faq-panel"');
+    if (faqStart < 0) throw new Error('FAQ component missing in ' + id);
+    const faqEnd = content.indexOf('</section>', faqStart);
+    if (faqEnd < 0) throw new Error('FAQ component is not closed in ' + id);
+    content = content.slice(0, faqEnd) + '</div>' + content.slice(faqEnd + '</section>'.length);
+  }
+
   if (id === 'tour-itinerary') {
     const note = content.match(/<p class="tour-itinerary-note"[^>]*>[\s\S]*?<\/p>\s*$/i);
     if (note) {
@@ -126,8 +135,11 @@ for (const file of files) {
     }
   }
 
+  assert.equal((main.match(/<section\\b/gi) || []).length, 11, data.source_page + ' must contain exactly the 11 master sections');
   const why = getSection(main, 'why-choose-this-tour').inner;
   assert.ok(why.includes('tour-why-panel') && why.includes('tour-faq-panel'), data.source_page + ' Why Choose / FAQ components missing');
+  assert.ok(/<div class="tour-faq-panel"[^>]*>/.test(why), data.source_page + ' FAQ must be a component inside Why Choose, not an extra section');
+  assert.ok(!/<section\\b[^>]*class="tour-faq-panel"/i.test(why), data.source_page + ' contains an unlisted FAQ section');
 
   const reviews = getSection(main, 'customer-reviews').inner;
   assert.ok(reviews.includes('tour-reviews-heading') && reviews.includes('tour-reviews-track'), data.source_page + ' reviews structure differs from master');

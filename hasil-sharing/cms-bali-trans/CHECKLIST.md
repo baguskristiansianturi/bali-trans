@@ -1,3 +1,13 @@
+## 2 Januari 2027 — kontrak tepat 11 section One Day Tour
+
+- [x] Menetapkan urutan 11 section utama pada `one-day-tour-template.html`: Hero, Tour Highlights, Tour Overview, Featured Destinations, Tour Itinerary, Tour Packages, Why Choose This Tour, Customer Reviews, Closing CTA, Related One Day Tours, Editorial Summary.
+- [x] Mengubah FAQ menjadi komponen `div.tour-faq-panel` di dalam Why Choose This Tour, bukan section ke-12; class komponen dipertahankan agar selector stylesheet tetap bekerja.
+- [x] Generator menormalisasi markup FAQ dari seluruh data turunan menjadi komponen div yang sama sebelum halaman HTML dibangun.
+- [x] Smoke test memverifikasi tepat 11 elemen section, urutan, wrapper/class master, serta posisi FAQ di dalam Why Choose untuk seluruh halaman turunan.
+- [ ] Build, browser regression, dan deployment untuk perubahan ini — menunggu verifikasi.
+
+---
+
 ## 2 Januari 2027 — master tunggal dan sinkronisasi otomatis One Day Tour
 
 - [x] Menetapkan `one-day-tour-template.html` sebagai sumber markup pembungkus/kerangka section untuk seluruh halaman detail One Day Tour.
