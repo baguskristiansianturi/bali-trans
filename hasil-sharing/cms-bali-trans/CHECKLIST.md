@@ -1,3 +1,10 @@
+## 3 Januari 2027 — penyempurnaan kartu destinasi mobile dan regression browser
+
+- [x] Mempertahankan layout horizontal kartu Related One Day Tours seperti sebelumnya; rasio 35% hanya berlaku untuk kartu pada Featured Destinations.
+- [x] Regression check master mengunci proporsi 35%, label kategori pada kolom kanan, dan susunan judul/deskripsi di bawah label.
+- [x] Browser smoke existing tetap memeriksa susunan horizontal seluruh kartu rekomendasi pada mobile; aturan 35% dibatasi hanya untuk kartu destinasi.
+- [ ] Menunggu validasi browser, deployment ulang GitHub Pages, dan pemeriksaan hasil publik.
+
 ## 3 Januari 2027 — proporsi kartu destinasi One Day Tour pada mobile
 
 - [x] Memperbarui hanya breakpoint mobile (maksimal 700px) pada stylesheet keluarga One Day Tour: frame foto menjadi 35% lebar kartu dan konten teks berada di kolom kanan.
