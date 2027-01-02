@@ -93,7 +93,8 @@ try {
       headers: document.querySelectorAll('.bt-site-header').length,
       footers: document.querySelectorAll('.bt-site-footer').length,
       footerBlogCount: document.querySelectorAll('.bt-site-footer a[href*="/blog/"]').length,
-      footerProductLinks: [...document.querySelectorAll('.bt-footer-products a')].map(a => ({ label: a.textContent.trim(), href: new URL(a.getAttribute('href'), document.baseURI).pathname + new URL(a.getAttribute('href'), document.baseURI).hash })),
+      footerProductLinks: [...document.querySelectorAll('.bt-footer-products > a')].map(a => ({ label: a.textContent.trim(), href: new URL(a.getAttribute('href'), document.baseURI).pathname + new URL(a.getAttribute('href'), document.baseURI).hash })),
+      footerMaintenance: [...document.querySelectorAll('.bt-footer-products > .bt-footer-maintenance')].map(el => ({ label: el.childNodes[0].textContent.trim(), status: el.querySelector('small')?.textContent.trim(), fontSize: getComputedStyle(el.querySelector('small')).fontSize, clickable: !!el.closest('a,button,[role="link"]') })),
       headerBlogHref: document.querySelector('.bt-site-header a[href*="/blog/"], .bt-site-header a[href*="page=blog"]')?.getAttribute('href') || '',
       footerLeft: document.querySelector('.bt-site-footer').getBoundingClientRect().left,
       footerRight: document.querySelector('.bt-site-footer').getBoundingClientRect().right,
@@ -105,10 +106,13 @@ try {
     assert.deepEqual(structure.footerProductLinks, [
       { label: 'Bali Day Tours', href: '/bali-trans/bali-day-tours.html' },
       { label: 'Bali Tour Package', href: '/bali-trans/paket-wisata-bali.html' },
-      { label: 'Bali Activities Tour', href: '/bali-trans/bali-activity/' },
-      { label: 'Bali Private Transport', href: '/bali-trans/private-transport.html' },
-      { label: 'Bali Attraction Ticket', href: '/bali-trans/bali-activity/#kategori' }
-    ], item.label + ': footer product links and order match the approved catalogue');
+      { label: 'Activities Tour', href: '/bali-trans/bali-activity/' },
+      { label: 'Private Transport', href: '/bali-trans/private-transport.html' }
+    ], item.label + ': four active footer product links and order match the approved catalogue');
+    assert.deepEqual(structure.footerMaintenance, [
+      { label: 'Attraction Ticket', status: '(Maintenance)', fontSize: '9px', clickable: false },
+      { label: 'Car & Moto Bike Rentals', status: '(Maintenance)', fontSize: '9px', clickable: false }
+    ], item.label + ': maintenance items remain small and non-clickable');
     assert.ok(structure.headerBlogHref.includes('/blog/') || structure.headerBlogHref.includes('page=blog'), item.label + ': header Blog link remains available');
     assert.ok(structure.footerLeft >= -1 && structure.footerRight <= structure.viewport + 1, item.label + ': footer fits mobile viewport');
 
