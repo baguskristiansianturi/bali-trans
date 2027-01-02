@@ -4,7 +4,7 @@
 - [x] Mengubah FAQ menjadi komponen `div.tour-faq-panel` di dalam Why Choose This Tour, bukan section ke-12; class komponen dipertahankan agar selector stylesheet tetap bekerja.
 - [x] Generator menormalisasi markup FAQ dari seluruh data turunan menjadi komponen div yang sama sebelum halaman HTML dibangun.
 - [x] Smoke test memverifikasi tepat 11 elemen section, urutan, wrapper/class master, serta posisi FAQ di dalam Why Choose untuk seluruh halaman turunan.
-- [ ] Build, browser regression, dan deployment untuk perubahan ini — menunggu verifikasi.
+- [x] Build generator dan deployment GitHub Pages berhasil pada commit `cff36b1903d69670a3b8791f4c88407b8a3e05d9` (deployment run `53319687341`); smoke test sinkronisasi 11 section lulus dan seluruh 9 tes responsive halaman One Day Tour lulus pada validation run `53319687495`.
 
 ---
 
