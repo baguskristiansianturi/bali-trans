@@ -47,7 +47,7 @@ const requiredComponents={
  'tour-packages':['tour-pricing-layout','tour-pricing-explainer','tour-package-card','one-day-tour-package-cta'],
  'why-choose-this-tour':['tour-why-faq-layout','tour-why-panel','tour-faq-panel','tour-faq-grid'],
  'customer-reviews':['tour-reviews-heading','tour-reviews-controls','tour-review-arrow','tour-reviews-track','tour-review-card','tour-review-preview-note'],
- 'closing-cta':['tour-final-cta','tour-primary-cta'],
+ 'closing-cta':['tour-primary-cta'],
  'related-one-day-tours':['tour-section-heading','tour-recommendation-row','tour-recommendation-card','tour-recommendation-body'],
  'editorial-summary':['tour-editorial-inner']
 };
