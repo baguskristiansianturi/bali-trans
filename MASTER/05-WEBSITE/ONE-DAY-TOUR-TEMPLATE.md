@@ -4,17 +4,17 @@
 **Identitas teknis:** `one-day-tour-template`  
 **Halaman master/struktur:** `one-day-tour-template.html` (sumber acuan keluarga One Day Tour)  
 **Halaman master/preview:** `one-day-tour-template.html` (demo visual terisi dengan data ilustrasi dan Lorem Ipsum, bukan halaman produk aktif)  
-**Status:** DEMO VISUAL TERISI — MENUNGGU VALIDASI VISUAL DAN PERSETUJUAN  
+**Status:** MASTER TUNGGAL ONE DAY TOUR — seluruh halaman produk wajib mengikuti struktur dan stylesheet bersama  
 **Ruang lingkup:** seluruh halaman dari navbar bersama sampai footer bersama.
 
 ## 1. Prinsip sumber tunggal
 
-`one-day-tour-template.html` adalah master visual dan struktur keluarga halaman **One Day Tour**. `bedugul-tour.html` adalah halaman produk/anak pertama yang mengikuti master, bukan sumber master. Tidak dibuat salinan navbar, footer, CSS global, atau JavaScript global.
+`one-day-tour-template.html` adalah master visual dan struktur keluarga halaman **One Day Tour**. Semua file produk, termasuk `bedugul-tour.html`, adalah halaman turunan yang mengikuti master; tidak ada halaman produk yang menjadi sumber master. Tidak dibuat salinan navbar, footer, CSS global, atau JavaScript global.
 
 - **Navbar dan seluruh navigasi global** tetap dirender oleh `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`.
 - **Footer global** tetap dirender oleh `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`.
 - **Master container dan geometri hero bersama** mengikuti `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md`.
-- **Kerangka visual bersama** memakai komponen kelas One Day Tour yang sama pada semua halaman tur. Aturan palet editorial lintas halaman berada di `assets/css/pages/one-day-tour-master.css`; stylesheet `assets/css/pages/bedugul-tour.css` tetap memuat layout dan komponen keluarga yang sudah digunakan kedua halaman.
+- **Kerangka visual bersama** memakai komponen kelas One Day Tour yang sama pada semua halaman tur. Seluruh layout dan komponen keluarga berada di `assets/css/pages/one-day-tour.css`. `assets/css/pages/one-day-tour-master.css` hanya berisi aturan editorial tambahan. Tidak ada stylesheet, komponen, atau halaman Bedugul yang menjadi sumber master.
 - Identitas template ditandai pada elemen `main` melalui `data-template-name="One Day Tour Template"` dan `data-template-id="one-day-tour-template"`. Bagian konten memiliki penanda `data-template-section` agar dapat dikenali secara konsisten.
 
 Template tidak boleh menyalin markup navbar/footer ke halaman tur baru. Perubahan pada komponen global hanya dilakukan pada sumber globalnya.
@@ -65,7 +65,7 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 |---|---|---|
 | Navbar, navigasi, menu, pencarian, locale, akun | `assets/js/global-shell.js` | Satu sumber global untuk semua halaman yang menggunakan shell. |
 | Gaya navbar, footer, container, dan geometri hero bersama | `assets/css/global-shell.css` | Jangan ditimpa dengan CSS halaman One Day Tour. |
-| Referensi desain dan struktur | `bedugul-tour.html` | Hanya menjadi acuan visual/struktur; konten Bedugul tidak disalin sebagai isi template. |\n| Halaman master/preview | `one-day-tour-template.html` | Berisi instruksi penggunaan, slot judul/deskripsi, tiga contoh slot destinasi, contoh itinerary, slot paket, FAQ, CTA, ulasan, dan editorial. Tidak boleh berisi harga, destinasi, testimoni, atau CTA Bedugul yang dianggap data master. |
+| Referensi desain dan struktur | `one-day-tour-template.html` | Satu-satunya master struktur dan desain; semua halaman produk termasuk Bedugul wajib mengikuti master ini. |\n| Halaman master/preview | `one-day-tour-template.html` | Berisi instruksi penggunaan, slot judul/deskripsi, tiga contoh slot destinasi, contoh itinerary, slot paket, FAQ, CTA, ulasan, dan editorial. Tidak boleh berisi harga, destinasi, testimoni, atau CTA Bedugul yang dianggap data master. |
 | Gaya komponen konten One Day Tour | `assets/css/pages/bedugul-tour.css` | Saat ini dimiliki halaman Bedugul; ekstraksi ke stylesheet keluarga baru hanya dilakukan setelah audit pemakai dan validasi tanpa duplikasi. |
 | Review Bedugul | `assets/js/pages/bedugul-reviews.js` | Integrasi khusus Bedugul saat ini; jangan disalin mentah ke halaman tur lain. |
 | Data/live rendering Bedugul | `assets/js/pages/bedugul-live.js` | Integrasi khusus Bedugul saat ini; pemakaian ulang harus melalui kontrak data/adapter, bukan salin-tempel. |
@@ -284,3 +284,11 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 ## Inventaris halaman produk One Day Tour
 
 Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-DAY-TOUR-INVENTORY.md`](./ONE-DAY-TOUR-INVENTORY.md). Gunakan inventaris tersebut untuk menghitung dan menyajikan daftar halaman; jangan menghitung file template/preview ini atau halaman katalog sebagai halaman produk. Setiap halaman turunan baru wajib didaftarkan setelah file detail benar-benar dibuat, beserta URL dan status aktualnya.
+
+
+## Penegasan kepemilikan master — 2 Januari 2027
+
+- `one-day-tour-template.html` adalah satu-satunya master keluarga One Day Tour.
+- `bedugul-tour.html` hanya halaman produk turunan, setara dengan delapan halaman One Day Tour lainnya.
+- Layout keluarga dimiliki `assets/css/pages/one-day-tour.css`; tidak ada file CSS dengan identitas Bedugul yang menjadi dependensi bersama.
+- Perubahan master tidak boleh memerlukan penyalinan perubahan manual ke halaman produk. Mekanisme propagasi otomatis lintas halaman masih harus diselesaikan dan diuji sebelum arsitektur dinyatakan tuntas.
