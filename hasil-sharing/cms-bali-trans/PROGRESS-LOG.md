@@ -2174,3 +2174,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Status validasi dan deployment menunggu workflow; belum menyatakan halaman live selesai.
 
 - Audit lanjutan menemukan akar kegagalan preview master: `one-day-tour-template-preview-smoke.mjs` masih mensyaratkan ikon pin dan teks lokasi. Data preview diperbaiki menjadi category-only, markup span liar dibersihkan, dan smoke test preview diubah agar menolak lokasi terpisah.
+
+
+## 2 Januari 2027 — aturan scope kerja master One Day Tour
+
+- Mencatat aturan kerja permanen: bila pengguna meminta master `one-day-tour-template.html`, scope hanya master dan file pendukung yang benar-benar diperlukan langsung.
+- Dilarang membuka, membaca, mengaudit, menguji, atau mengubah halaman/data turunan dalam pekerjaan master. Turunan mengikuti master melalui mekanisme reusable yang sudah ada; tidak dilakukan propagasi manual.
+- Scope tidak boleh diperluas ke generator, katalog, inventaris, halaman lain, atau dokumentasi lain tanpa instruksi/persetujuan eksplisit pengguna.
+- Jika ada ketergantungan yang mengharuskan perluasan scope, hentikan pekerjaan dan minta persetujuan terlebih dahulu.
+- Perubahan dokumentasi ini hanya mencatat batas kerja; tidak mengubah kode atau halaman website.
