@@ -79,10 +79,10 @@
         '<section class="bt-mega-panel hidden" data-mega-panel="things">' +
           '<div class="bt-mega-menu-inner">' +
             '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">EXPLORE BALI</span><h3>Things to do in Bali</h3><p>Temukan aktivitas, pengalaman, dan cara seru menikmati Pulau Dewata.</p><a class="bt-mega-primary-link" href="' + page('things-to-do-bali.html') + '">Jelajahi semua <span aria-hidden="true">→</span></a></div>' +
-            '<div class="bt-mega-column"><h4>Aktivitas &amp; Pengalaman</h4><a href="' + page('bali-activity/') + '">Aktivitas dan pengalaman</a><a href="' + page('watersport-paket-watersport-wisata-laut.html') + '">Watersport Bali</a><a href="' + page('bali-activity/') + '">Tiket dan atraksi</a></div>' +
+            '<div class="bt-mega-column"><h4>Aktivitas &amp; Pengalaman</h4><a href="' + page('bali-activities-tour.html') + '">Aktivitas dan pengalaman</a><a href="' + page('watersport-paket-watersport-wisata-laut.html') + '">Watersport Bali</a><a href="' + page('bali-activities-tour.html') + '">Tiket dan atraksi</a></div>' +
             '<div class="bt-mega-column"><h4>Jelajahi Bali</h4><a href="' + routes.destinations + '">Destinasi pilihan</a><a href="' + page('things-to-do-bali.html') + '">Inspirasi kegiatan</a></div>' +
-            '<div class="bt-mega-column"><h4>Pengalaman populer</h4><a href="' + page('watersport-paket-watersport-wisata-laut.html') + '">Wisata bahari</a><a href="' + page('bali-activity/') + '">Lihat katalog aktivitas</a></div>' +
-            '<a class="bt-mega-feature" href="' + page('bali-activity/') + '"><span class="bt-mega-feature-kicker">FIND YOUR EXPERIENCE</span><strong>Hari liburan yang lebih berkesan dimulai di sini.</strong><span class="bt-mega-feature-action">Lihat aktivitas <b aria-hidden="true">↗</b></span></a>' +
+            '<div class="bt-mega-column"><h4>Pengalaman populer</h4><a href="' + page('watersport-paket-watersport-wisata-laut.html') + '">Wisata bahari</a><a href="' + page('bali-activities-tour.html') + '">Lihat katalog aktivitas</a></div>' +
+            '<a class="bt-mega-feature" href="' + page('bali-activities-tour.html') + '"><span class="bt-mega-feature-kicker">FIND YOUR EXPERIENCE</span><strong>Hari liburan yang lebih berkesan dimulai di sini.</strong><span class="bt-mega-feature-action">Lihat aktivitas <b aria-hidden="true">↗</b></span></a>' +
           '</div>' +
         '</section>' +
         '<section class="bt-mega-panel hidden" data-mega-panel="tours">' +
@@ -144,7 +144,7 @@
       '<nav class="bt-footer-links bt-footer-products" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
         '<a href="' + page('bali-day-tours.html') + '">Bali Day Tours</a>' +
         '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-        '<a href="' + page('bali-activity/') + '">Activities Tour</a>' +
+        '<a href="' + page('bali-activities-tour.html') + '">Activities Tour</a>' +
         '<a href="' + page('bali-private-transport.html') + '">Private Transport</a>' +
         '<span class="bt-footer-maintenance" aria-disabled="true">Attraction Ticket <small>(Maintenance)</small></span>' +
         '<span class="bt-footer-maintenance" aria-disabled="true">Car &amp; Moto Bike Rentals <small>(Maintenance)</small></span>' +
