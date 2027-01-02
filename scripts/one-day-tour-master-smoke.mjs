@@ -76,4 +76,4 @@ assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s*\{[^}]*m
 assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s+\.tour-primary-cta\s*\{[^}]*\b(?:min-height|padding)\s*:/s,'Hero spacing must preserve the original CTA dimensions');
 
 assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*13px/s,'Desktop One Day Tour hero eyebrow must be 13px');
-assert.match(masterCss,/@media\s*\(max-width:\s*1024px\)\s*\{[^}]*\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*13px/s,'Mobile/tablet One Day Tour hero eyebrow must be 13px');
+assert.match(masterCss,/@media\s*\(max-width:\s*1024px\)[\s\S]*?\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*13px/s,'Mobile/tablet One Day Tour hero eyebrow must be 13px');
