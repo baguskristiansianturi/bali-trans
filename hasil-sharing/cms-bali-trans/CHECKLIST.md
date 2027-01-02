@@ -2173,3 +2173,11 @@ Catatan CI tambahan
 - [x] Tidak menggandakan Bali Activities Tour; tautan Bali Attraction Ticket sementara mengarah ke bagian kategori katalog aktivitas.
 - [x] Tambahkan assertion browser untuk label, urutan, dan href footer.
 - [ ] Build, browser smoke shared-shell, validasi repository, deployment, dan pemeriksaan live menunggu verifikasi workflow.
+
+
+## Koreksi footer Produk & Layanan — 2 Januari 2027
+
+- [x] Empat layanan siap memakai tautan aktif: Bali Day Tours, Bali Tour Package, Activities Tour, Private Transport.
+- [x] Attraction Ticket dan Car & Moto Bike Rentals tampil sebagai `(Maintenance)` ukuran 9px, tanpa link/href dan tidak dapat diklik.
+- [x] Browser smoke memeriksa urutan, href empat item aktif, dua item maintenance, font 9px, dan status non-klik.
+- [ ] Jalankan browser smoke shared-shell, validasi repository, deployment GitHub Pages, dan pemeriksaan visual live sebelum menandai selesai.
