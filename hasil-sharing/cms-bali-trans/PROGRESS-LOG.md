@@ -1,3 +1,13 @@
+## 2 Januari 2027 — katalog Bali Private Transport
+
+- Dibuat entrypoint publik `bali-private-transport.html` sebagai katalog empat layanan.
+- Nama “Bali directly transfer” diperbaiki menjadi **Bali Intercity Transfer**, mengikuti nama layanan pada halaman detail yang sudah ada dan menjelaskan perjalanan point-to-point.
+- Layout memakai master CSS katalog Bali Day Tours (`assets/css/pages/tour-catalog.css`) agar struktur, kartu, pencarian, hero, CTA, dan responsivitas tetap konsisten tanpa duplikasi stylesheet.
+- Pencarian memakai `assets/js/bali-private-transport.js`; empat rute kartu: `sewa-mobil-bali.html`, `bali-airport-transfer.html`, `bali-port-transfer.html`, `bali-intercity-transfer.html`.
+- Tautan footer Private Transport diarahkan ke katalog baru. Sitemap, page ownership map, dan dokumentasi folder transport diperbarui.
+- Regression script `scripts/bali-private-transport-smoke.mjs` ditambahkan ke workflow validasi.
+- Status: kode dan dokumentasi sudah masuk ke `main`; validasi, deployment, dan pemeriksaan halaman publik masih menunggu. Tidak menyatakan halaman live sebelum seluruh pemeriksaan tersebut selesai.
+
 ## 1 Januari 2027 — koreksi final jarak Seat/Luggage desktop
 
 - Koreksi terbaru membatalkan interpretasi restore padding 30px pada catatan sebelumnya: aturan desktop kini mengatur posisi judul/tahun ke 20px dan Seat/Luggage ke 10px.
