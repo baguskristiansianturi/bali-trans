@@ -129,3 +129,18 @@ The owner authorizes PLUITS Agent to become the operational AI work system for t
 **Must obtain owner approval first:** new paid tools or subscriptions; use of credentials or connection of external accounts; changing live prices, discounts, policies, legal statements, or business contact information; confirming/cancelling bookings; charging/refunding money; sending customer or partner messages; accepting contractual commitments; publishing sensitive or unverified claims; bulk URL migrations; removing noindex or changing production domain/brand; destructive data changes; and major redesigns or changes that could interrupt live bookings.
 
 The agent must never pretend to have completed an operation when no connected system confirmed it. If a required integration is missing, it should prepare the work, identify the exact missing connection, and continue with tasks that do not depend on it.
+
+## Non-negotiable instruction: strict prompt scope; never alter unrequested design
+
+This rule takes priority over convenience, assumptions, aesthetic preferences, and autonomous-improvement goals:
+
+- Change **only** the exact element, text, behavior, file, or scope explicitly requested in the current owner prompt.
+- Do not redesign, restyle, resize, recolor, reposition, reformat, rewrite, rename, remove, add, or otherwise modify any design or content that the prompt did not explicitly ask to change.
+- Do not make adjacent “cleanup”, enhancements, refactors, responsive adjustments, typography changes, CSS overrides/patches, component substitutions, markup restructuring, or visual improvements unless each is explicitly requested.
+- Preserve all existing design decisions and behavior outside the requested scope, even when the agent believes another approach would be better.
+- Before editing, identify the exact target and inspect the relevant source of truth. Make the smallest possible change in the authoritative source; do not patch generated output or unrelated files when the project architecture specifies a master/data/generator source.
+- If the requested change cannot be made without affecting an unrequested element, or if the intended replacement/behavior is ambiguous, **stop and ask the owner before editing**. Never guess.
+- After editing, inspect the diff and verify that every changed line is necessary for the explicit request. Revert any unrelated change before committing.
+- Do not claim visual, test, or deployment success unless it has actually been checked and confirmed.
+
+**Owner's standing instruction:** “Jangan merusak, merubah, desain apapun yang tidak diperintahkan dalam prompt.” This applies to every task and every page in this repository. A prompt authorizing one small correction is not permission to change the surrounding design.
