@@ -33,6 +33,8 @@ jobs:
         run: node scripts/build-one-day-tour-catalog.mjs
       - name: Check One Day Tour master structure
         run: node scripts/one-day-tour-master-smoke.mjs
+      - name: Check populated One Day Tour master preview
+        run: node scripts/one-day-tour-template-preview-smoke.mjs
       - name: Check One Day Tour catalogue synchronization
         run: node scripts/one-day-tour-catalog-smoke.mjs
       - name: Check atomic One Day Tour publication synchronization
