@@ -1,3 +1,9 @@
+## 2 Januari 2027 — koreksi jumlah paket Adventure & Sightseeing Tours
+
+- [x] Audit ulang daftar asli pengguna: jumlah yang benar adalah 27 paket (20 Adventure & Outdoor, 6 Wildlife & Nature, 1 Wellness & Dining), bukan 28.
+- [x] Melengkapi tiga kombinasi Bali Safari Park yang sebelumnya terlewat: Uluwatu, Kintamani, dan Tanah Lot.
+- [x] Memperbarui jumlah katalog, structured data, master data, source smoke, dan browser smoke. Pencarian Kintamani kini menguji enam hasil.
+
 ## 2 Januari 2027 — pembuatan katalog Adventure & Sightseeing Tours
 
 - Menambahkan halaman adventure-sightseeing-tour.html dengan nama katalog Adventure & Sightseeing Tours; istilah Tour dipilih agar konsisten dengan katalog Bali Trans yang lain.

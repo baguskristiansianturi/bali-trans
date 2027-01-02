@@ -5,7 +5,7 @@
 - Display name: Adventure & Sightseeing Tours
 - Naming decision: Use Tour for the catalogue and product naming, not Trip. This follows Bali Trans' Bali Day Tours and Activities Tour conventions.
 - Design owner: shared Bali Day Tours catalogue master, assets/css/pages/tour-catalog.css.
-- Public inventory: 28 supplied combination names. Names are catalogue labels, not verified operational product facts.
+- Public inventory: 27 supplied combination names. Names are catalogue labels, not verified operational product facts.
 - Commercial status: provider, itinerary sequence, operating location, age/participant rules, inclusions, duration, price, and availability require confirmation before booking.
 - CTA policy: internal Bali Trans enquiry; do not link to the reference competitor's website.
 
@@ -32,9 +32,12 @@
 - Bali Swing and Kintamani Tour
 - Bali Swing and Tanah Lot Tour
 
-## 2. Wildlife & Nature Combinations (3)
+## 2. Wildlife & Nature Combinations (6)
 
 - Bali Safari Park and Ubud Tour
+- Bali Safari Park and Uluwatu Tour
+- Bali Safari Park and Kintamani Tour
+- Bali Safari Park and Tanah Lot Tour
 - Bali Bird Park and Ubud Tour
 - Bali Zoo Park and Ubud Tour
 
