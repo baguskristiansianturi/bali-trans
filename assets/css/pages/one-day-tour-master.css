@@ -5,7 +5,7 @@
   color: #000;
 }
 
-.one-day-tour-page > section:not(.bt-hero):not(.tour-final-cta) :is(p,.tour-eyebrow,.tour-package-tag,.tour-benefit p,.tour-section-heading p,.tour-section-intro p,.tour-description-copy p,.tour-timeline-time,.tour-timeline-copy p,.tour-itinerary-note,.tour-recommendation-body small,.tour-recommendation-body > span,.tour-recommendation-body em,.one-day-tour-package-heading p,.one-day-tour-package-price small,.one-day-tour-package-price span,.tour-package-card ul,.tour-info-row small,.tour-why-number,.tour-why-list p,.tour-why-intro,.tour-faq-intro,.tour-faq-grid p,.tour-reviews-heading p,.tour-review-author span,.tour-review-quote,.tour-review-package,.tour-review-preview-note,.bedugul-editorial-inner p) {
+.one-day-tour-page > section:not(.bt-hero):not(.tour-final-cta) :is(p,.tour-eyebrow,.tour-package-tag,.tour-benefit p,.tour-section-heading p,.tour-section-intro p,.tour-description-copy p,.tour-timeline-time,.tour-timeline-copy p,.tour-itinerary-note,.tour-recommendation-body small,.tour-recommendation-body > span,.tour-recommendation-body em,.one-day-tour-package-heading p,.one-day-tour-package-price small,.one-day-tour-package-price span,.tour-package-card ul,.tour-info-row small,.tour-why-number,.tour-why-list p,.tour-why-intro,.tour-faq-intro,.tour-faq-grid p,.tour-reviews-heading p,.tour-review-author span,.tour-review-quote,.tour-review-package,.tour-review-preview-note,.tour-editorial-inner p) {
   color: rgba(0, 0, 0, .8);
 }
 
