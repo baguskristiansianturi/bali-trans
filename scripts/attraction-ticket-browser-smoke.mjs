@@ -25,10 +25,10 @@ try{
  assert.equal(await page.locator('.tc-card').count(),6,'all six attraction cards should render');
  assert.equal(await page.locator('.bt-site-header').count(),1,'shared header should mount once');
  assert.equal(await page.locator('.bt-site-footer').count(),1,'shared footer should mount once');
- const footerProducts=(await page.locator('.bt-footer-products > a').allTextContents()).map(label=>label.trim());
- assert.deepEqual(footerProducts,['Bali Day Tours','Bali Tour Package','Activities Tour','Private Transport','Attraction Ticket'],'shared footer should expose the five active catalogues in order');
- const maintenance=(await page.locator('.bt-footer-products > .bt-footer-maintenance').allTextContents()).map(label=>label.trim());
- assert.deepEqual(maintenance,['Car & Moto Bike Rentals (Maintenance)'],'only Car & Moto Bike Rentals should remain in maintenance');
+ const footerProductRoutes=await page.locator('.bt-footer-products > a').evaluateAll(links=>links.map(link=>new URL(link.href).pathname));
+ assert.deepEqual(footerProductRoutes,['/bali-trans/bali-day-tours.html','/bali-trans/bali-tour-package.html','/bali-trans/bali-activities-tour.html','/bali-trans/bali-private-transport.html','/bali-trans/tiket-atraksi-bali.html'],'shared footer should expose the five active catalogues in order');
+ assert.equal(await page.locator('.bt-footer-products > .bt-footer-maintenance').count(),1,'only one product should remain in maintenance');
+ assert.equal(await page.locator('.bt-footer-products > .bt-footer-maintenance small').evaluate(el=>getComputedStyle(el).fontSize),'9px','remaining maintenance label should retain the 9px status style');
  assert.ok(await page.locator('#btMegaMenu a[href*="tiket-atraksi-bali.html"]').count()>=1,'shared mega menu should link to Attraction Ticket');
  for(const width of [320,360,390,768,1440]){
   await page.setViewportSize({width,height:900});
