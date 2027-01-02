@@ -1,3 +1,11 @@
+## Status akhir Bali Tour Package — 2 Januari 2027
+
+- [x] Smoke test katalog lulus.
+- [x] Browser test katalog lulus pada 390, 768, dan 1280px; pencarian serta clear search lulus.
+- [x] Deployment GitHub Pages berhasil.
+- [ ] Workflow validasi penuh repository masih berjalan.
+- [ ] Pemeriksaan visual langsung pada halaman publik belum terkonfirmasi dari sesi ini.
+
 ## 2 Januari 2027 — Bali Tour Package
 
 - [x] URL kanonis katalog diubah ke `/bali-tour-package.html`; URL lama menjadi redirect tanpa aset katalog.
