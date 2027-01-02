@@ -2151,3 +2151,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Perubahan diterapkan pada seluruh 10 sumber data halaman One Day Tour dan data pratinjau master; markup kartu menggunakan pembungkus media reusable, bukan label di atas judul.
 - Editorial Summary memakai class master yang sama pada halaman preview dan halaman produk. Heading mengikuti tipografi heading section; paragraf memakai font Inter dari root, ukuran 14px, warna body bersama, dan line-height 1.9.
 - Aturan lama pada selector stylesheet bersama diedit langsung; tidak menambah file CSS/JS atau override tambalan. Cache-buster base stylesheet, generator, smoke test, dan dokumentasi disinkronkan.
+
+
+## 2 Januari 2027 — koreksi overlay kartu tempat One Day Tour
+- Koreksi instruksi: hanya kategori tempat yang tampil sebagai overlay di kiri bawah gambar. Nama area/lokasi dipindahkan ke isi kartu, tepat setelah judul; lokasi tidak lagi menumpuk di atas foto.
+- Tipografi kategori dibuat lebih ringan dan ringkas: 12px desktop, 11px mobile, tanpa letter-spacing lebar atau bold berlebihan. Lokasi pada isi kartu memakai 11px desktop dan 10px mobile.
+- Perubahan diterapkan pada seluruh 10 data produk dan preview master, dengan CSS bersama, generator cache-buster, serta smoke test yang memastikan overlay tidak memuat lokasi.
+- Hero dan stylesheet/script terpisah tidak disentuh; tidak menambah file CSS/JS.
