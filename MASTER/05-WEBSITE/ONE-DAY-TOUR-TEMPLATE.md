@@ -302,3 +302,12 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 - File produk mempertahankan head/SEO dan konten masing-masing; bagian dalam section adalah slot konten produk, bukan sumber wrapper section keluarga.
 - Smoke test `scripts/one-day-tour-master-smoke.mjs` memeriksa 11 slot master dan hasil render sembilan halaman.
 - Catatan batasan: isi komponen di dalam slot masih berupa markup konten per produk. Pemisahan setiap kartu/field menjadi JSON terstruktur adalah tahap lanjutan; jangan menyebutnya sudah menjadi CMS data murni.
+
+
+## Koreksi final arsitektur data — 2 Januari 2027
+
+- Sembilan halaman produk bukan lagi sumber markup. Konten per produk disimpan pada `data/one-day-tours/*.json` bersama head/SEO dan isi konten 11 slot section.
+- `one-day-tour-template.html` adalah satu-satunya pemilik markup kerangka `<main>` dan wrapper 11 section tingkat atas.
+- `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
+- FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
+- Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.

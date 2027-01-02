@@ -4,9 +4,14 @@ const master=fs.readFileSync('one-day-tour-template.html','utf8').match(/<main\b
 assert.ok(master,'master main missing');
 const slots=[...master.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].map(x=>x[1]);
 assert.equal(slots.length,11,'master must own all 11 top-level section shells');
-for(const page of ['bedugul-tour.html','bali-lovina-tour.html','ubud-and-bedugul-tour.html','nort-waterfall-and-bedugul-tour.html','bedugul-and-jatiluwih-tour.html','bedugul-and-tanah-lot-tour.html','east-nusa-penida-tour.html','west-nusa-penida-tour.html','west-and-east-nusa-penida-tour.html']){
- const html=fs.readFileSync(page,'utf8'),main=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
- assert.ok(main,page+' main missing');assert.ok(!main.includes('ONE-DAY-TOUR:CONTENT:'),page+' has unresolved master slot');
- for(const id of ['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'])assert.ok(main.includes('data-template-section="'+id+'"'),page+' missing '+id);
+const dataFiles=fs.readdirSync('data/one-day-tours').filter(x=>x.endsWith('.json'));
+assert.equal(dataFiles.length,9,'exactly nine One Day Tour content records are required');
+const ids=['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'];
+for(const file of dataFiles){
+ const data=JSON.parse(fs.readFileSync('data/one-day-tours/'+file,'utf8'));
+ assert.equal(Object.keys(data.sections).length,11,file+' must provide 11 top-level section content blocks');
+ const html=fs.readFileSync(data.source_page,'utf8'),main=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
+ assert.ok(main,file+' generated main missing');assert.ok(!main.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved slot');
+ for(const id of ids)assert.ok(main.includes('data-template-section="'+id+'"'),file+' missing '+id);
 }
-console.log('PASS: all nine product pages are built from the single master shell.');
+console.log('PASS: one master, nine JSON content records, nine generated product pages.');

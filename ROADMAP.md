@@ -1062,3 +1062,12 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - `scripts/build-one-day-tour-pages.mjs` membangun ulang sembilan halaman produk dari kerangka master pada proses deploy GitHub Pages dan proses validasi.
 - `scripts/one-day-tour-master-smoke.mjs` memeriksa slot master dan hasil render seluruh sembilan halaman.
 - Seluruh konten produk dipertahankan dari halaman asal sebagai isi slot. Pemodelan konten tiap kartu/field menjadi JSON terstruktur belum termasuk dalam perubahan renderer ini.
+
+
+## Koreksi final arsitektur data — 2 Januari 2027
+
+- Sembilan halaman produk bukan lagi sumber markup. Konten per produk disimpan pada `data/one-day-tours/*.json` bersama head/SEO dan isi konten 11 slot section.
+- `one-day-tour-template.html` adalah satu-satunya pemilik markup kerangka `<main>` dan wrapper 11 section tingkat atas.
+- `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
+- FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
+- Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.

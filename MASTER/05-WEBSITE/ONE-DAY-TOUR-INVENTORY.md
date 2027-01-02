@@ -134,3 +134,12 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - Halaman produk: 9 halaman; semuanya dirender ulang dari kerangka master saat deploy Pages.
 - Smoke test renderer: `scripts/one-day-tour-master-smoke.mjs`.
 - FAQ adalah subbagian Why Choose, bukan master atau section layout terpisah.
+
+
+## Koreksi final arsitektur data — 2 Januari 2027
+
+- Sembilan halaman produk bukan lagi sumber markup. Konten per produk disimpan pada `data/one-day-tours/*.json` bersama head/SEO dan isi konten 11 slot section.
+- `one-day-tour-template.html` adalah satu-satunya pemilik markup kerangka `<main>` dan wrapper 11 section tingkat atas.
+- `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
+- FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
+- Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.
