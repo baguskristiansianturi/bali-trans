@@ -167,3 +167,10 @@ Belum ada file yang dinyatakan aman dihapus. Route `NOINDEX`, `REDIRECT`, atau `
 | Page | Canonical URL | Ownership |
 |---|---|---|
 | adventure-sightseeing-tour.html | /adventure-sightseeing-tour.html | Public catalogue using the shared Bali Day Tours catalogue master stylesheet and global shell; page-owned CSS/JS only for visual tiles and filtering. Linked from Popular Tours. Contains 28 combined activity/sightseeing offers in three groups. |
+
+
+## One Day Tour — Ubud Tour
+
+| Page | Canonical URL | Ownership |
+|---|---|---|
+| ubud-tour.html | /ubud-tour.html | Generated detail page owned by `data/one-day-tours/ubud-tour.json`; rendered by `scripts/build-one-day-tour-pages.mjs` from `one-day-tour-template.html`. Uses the shared One Day Tour stylesheet and master interactions. |
