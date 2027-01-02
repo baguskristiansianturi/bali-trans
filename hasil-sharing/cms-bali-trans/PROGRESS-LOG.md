@@ -2019,3 +2019,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Memperbarui smoke test agar memeriksa sembilan judul serta sembilan label kategori.
 - Kartu tetap non-interaktif karena halaman detail belum dibuat. Ini tidak menambah jumlah landing page One Day Tour pada inventaris.
 - Status workflow validasi dan deployment menunggu hasil run untuk commit perubahan ini.
+
+
+## 2 Januari 2027 — koreksi markup kartu Penglipuran
+
+- Memperbaiki struktur HTML bagian rekomendasi: kartu Penglipuran sebelumnya tersisip di antara heading dan `.tour-recommendation-row`, sehingga tidak ikut layout/grid kartu bersama.
+- Memindahkan kartu ke dalam satu `.tour-recommendation-row` yang sama dengan delapan kartu lain. Struktur dan kelas mengikuti kartu master yang sudah ada; tidak ada renderer atau skrip khusus kartu baru.
+- Memperkuat `ubud-bedugul-tour-smoke.mjs` untuk memastikan hanya ada satu row rekomendasi dan seluruh sembilan kartu menjadi anak row tersebut.
+- Status validasi dan deployment menunggu workflow commit perbaikan.

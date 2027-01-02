@@ -40,6 +40,8 @@ try {
         relatedCards: document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card').length,
         relatedTitles: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-body strong')].map(node => node.textContent.trim()),
         relatedLabels: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-body small')].map(node => node.textContent.trim()),
+        relatedRows: document.querySelectorAll('[data-template-section="related-one-day-tours"] > .tour-recommendation-row').length,
+        relatedCardsOutsideRow: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card')].filter(card => !card.parentElement.matches('.tour-recommendation-row')).length,
         itineraryStops: document.querySelectorAll('[data-template-section="tour-itinerary"] .tour-timeline-item').length,
         faqItems: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
         packageCards: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
@@ -55,6 +57,8 @@ try {
     assert.equal(result.sections, 12, 'All 12 One Day Tour master sections must be present');
     assert.equal(result.destinationCards, 4, 'Exactly four main destinations must be rendered');
     assert.equal(result.relatedCards, 9, 'Exactly nine Ubud-related tours must be rendered');
+    assert.equal(result.relatedRows, 1, 'All related tour cards must use the shared recommendation row');
+    assert.equal(result.relatedCardsOutsideRow, 0, 'No related tour card may sit outside the shared recommendation row');
     assert.deepEqual(result.relatedTitles, ['Full Day Ubud Tour', 'Ubud and Kintamani Tour', 'Ubud and Tanah Lot Tour', 'Ubud and Uluwatu Tour', 'Nusa dua & Ubud Tour', 'Ubud and Besakih Tour', 'Ubud and Canggu Tour', 'Ubud And Seminyak Tour', 'Ubud and Penglipuran Village Tour']);
     assert.deepEqual(result.relatedLabels, ['NORMAL TRIP', 'NORMAL TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP']);
     assert.equal(result.itineraryStops, 6, 'Itinerary must include pickup, four destinations, and return');

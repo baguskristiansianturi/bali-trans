@@ -1241,3 +1241,11 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Smoke test khusus diperbarui untuk mengunci jumlah sembilan kartu, urutan sembilan judul, dan klasifikasi kategori.
 - Kartu tetap non-interaktif karena landing page detail belum tersedia; inventaris jumlah halaman detail tidak bertambah.
 - Menunggu hasil browser smoke, validasi repository, dan GitHub Pages deployment sebelum menyatakan perubahan live.
+
+
+## 2 Januari 2027 — perbaikan kartu Penglipuran
+
+- Memperbaiki posisi kartu **Ubud and Penglipuran Village Tour** yang sebelumnya berada di luar `.tour-recommendation-row` karena penyisipan markup pada batas penutup heading yang keliru.
+- Kini kartu kesembilan berada dalam row rekomendasi yang sama dan menggunakan struktur kartu bersama yang sudah dipakai delapan pilihan lainnya; tidak ada skrip/komponen render khusus.
+- Memperketat smoke test responsif agar memverifikasi satu row bersama dan nol kartu rekomendasi yang berada di luarnya.
+- Menunggu hasil validasi, browser test, dan GitHub Pages deployment.

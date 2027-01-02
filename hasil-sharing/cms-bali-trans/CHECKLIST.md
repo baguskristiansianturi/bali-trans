@@ -2257,3 +2257,11 @@ Catatan CI tambahan
 - [x] Perbarui smoke test untuk memeriksa sembilan judul dan label kategori.
 - [x] Pertahankan kartu sebagai non-interaktif karena landing page detail belum tersedia; jumlah halaman detail pada inventaris tidak bertambah.
 - [ ] Menunggu hasil validasi, browser smoke responsif, dan deployment GitHub Pages.
+
+
+## Perbaikan struktur kartu Penglipuran — 2 Januari 2027
+
+- [x] Pindahkan kartu **Ubud and Penglipuran Village Tour** ke dalam `.tour-recommendation-row` bersama delapan kartu terkait lainnya.
+- [x] Pertahankan satu struktur kartu bersama (`tour-recommendation-card` / `tour-recommendation-body`); tidak membuat skrip render atau komponen khusus Penglipuran.
+- [x] Tambahkan pemeriksaan browser bahwa seluruh sembilan kartu berada di satu baris rekomendasi master dan tidak ada kartu di luar baris.
+- [ ] Menunggu hasil validasi dan deployment.
