@@ -1476,7 +1476,7 @@ body.bt-rental-page-shell>main.bt-rental-page{display:block;width:100%;max-width
  .bt-rental-page .bt-vehicle-detail{display:inline-flex;align-items:center;justify-content:center;width:76px;min-height:26px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:550;line-height:1;white-space:nowrap}
 }
 @media(min-width:761px) and (max-width:1024px){
- .bt-rental-page .bt-vehicle-availability{display:none!important}
+ /* Desktop availability strip stays visible; tablet/mobile hide it in their own breakpoints. */
  .bt-rental-page .bt-vehicle-bottom{display:flex;justify-content:flex-end;align-items:center;padding-top:8px;border-top:1px solid #edf1f4}
  .bt-rental-page .bt-vehicle-copy{padding:10px 12px}
  .bt-rental-page .bt-vehicle-name{font-size:14px}
