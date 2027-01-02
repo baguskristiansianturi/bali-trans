@@ -2091,3 +2091,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Aturan ditempatkan pada stylesheet master bersama agar seluruh halaman turunan memakai tampilan yang sama. Generator menyelaraskan cache-buster stylesheet pada seluruh halaman hasil generate tanpa mengubah data, tautan, atau isi produk.
 - Smoke test memeriksa tidak adanya background/border panel dan background ikon, serta memastikan seluruh halaman turunan memuat versi stylesheet master terbaru.
 - Status CI, deployment GitHub Pages, dan pemeriksaan visual live dicatat setelah workflow selesai.
+
+
+## 2 Januari 2027 — penegasan ikon Tour Highlights tanpa bulatan
+
+- Aturan dasar ikon diubah agar ikon tampil langsung tanpa lingkaran, warna latar, kotak berukuran tetap, border, atau shadow. Ikon berdampingan dengan subjudul dan deskripsi.
+- Aturan ukuran ikon mobile yang sebelumnya memberi kotak 30×30 dihapus; grid responsif tetap dipertahankan.
+- Generator memperbarui cache-buster stylesheet dasar pada seluruh halaman turunan; stylesheet master transparan tetap berlaku. Konten, urutan section, dan tautan paket tidak diubah.
+- Smoke test ditambah untuk mendeteksi aturan ikon dengan latar atau ukuran kotak lama.
