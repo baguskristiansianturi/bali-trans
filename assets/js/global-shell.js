@@ -23,7 +23,7 @@
   const routes = {
     home,
     destinations: home + '?page=destinations',
-    tours: page('paket-wisata-bali.html'),
+    tours: page('bali-tour-package.html'),
     guides: page('blog/'),
     about: page('about-us.html'),
     contact: home + '?page=contact',
@@ -89,7 +89,7 @@
           '<div class="bt-mega-menu-inner">' +
             '<div class="bt-mega-intro"><span class="bt-mega-eyebrow">BALI TOUR COLLECTION</span><h3>Popular Tours</h3><p>Pilih perjalanan satu hari atau susun liburan Bali untuk beberapa hari.</p><a class="bt-mega-primary-link" href="' + page('bali-day-tours.html') + '">Jelajahi semua tur <span aria-hidden="true">→</span></a></div>' +
             '<div class="bt-mega-column"><h4>Bali Day Tours</h4><a href="' + page('bali-day-tours.html') + '">Bali Day Tours</a><a href="' + page('bedugul-tour.html') + '">Bedugul Tour</a><a href="' + page('bali-day-tours.html') + '">Private full-day tours</a></div>' +
-            '<div class="bt-mega-column"><h4>Multi-Day Tour</h4><a href="' + page('paket-wisata-bali.html') + '">Paket wisata beberapa hari</a><a href="' + page('paket-wisata-bali-3-hari-2-malam.html') + '">3 Hari 2 Malam</a><a href="' + page('paket-wisata-bali-4-hari-3-malam.html') + '">4 Hari 3 Malam</a></div>' +
+            '<div class="bt-mega-column"><h4>Multi-Day Tour</h4><a href="' + page('bali-tour-package.html') + '">Paket wisata beberapa hari</a><a href="' + page('paket-wisata-bali-3-hari-2-malam.html') + '">3 Hari 2 Malam</a><a href="' + page('paket-wisata-bali-4-hari-3-malam.html') + '">4 Hari 3 Malam</a></div>' +
             '<div class="bt-mega-column"><h4>Perjalanan privat</h4><a href="' + page('private-tour-bali.html') + '">Private Tour Bali</a><a href="' + page('bali-private-day-tour.html') + '">Bali Private Day Tour</a></div>' +
             '<a class="bt-mega-feature bt-mega-feature-tour" href="' + page('bali-day-tours.html') + '"><span class="bt-mega-feature-kicker">PLAN YOUR DAY</span><strong>Temukan rute wisata yang sesuai dengan waktu Anda.</strong><span class="bt-mega-feature-action">Pilih tur <b aria-hidden="true">↗</b></span></a>' +
           '</div>' +
