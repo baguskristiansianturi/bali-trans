@@ -42,6 +42,8 @@ jobs:
         run: node scripts/attraction-ticket-smoke.mjs
       - name: Check Bali Activities Tour catalogue source
         run: node scripts/bali-activities-tour-smoke.mjs
+      - name: Check Adventure & Sightseeing Tour catalogue source
+        run: node scripts/adventure-sightseeing-tour-smoke.mjs
 
       - name: Check JavaScript syntax
         shell: bash
@@ -168,6 +170,10 @@ jobs:
       - name: Run Bali Activities Tour responsive and search browser tests
         shell: bash
         run: node scripts/bali-activities-tour-browser-smoke.mjs
+
+      - name: Run Adventure & Sightseeing Tour responsive and search browser tests
+        shell: bash
+        run: node scripts/adventure-sightseeing-tour-browser-smoke.mjs
 
       - name: Run Bali Day Tours catalogue responsive and search tests
         shell: bash

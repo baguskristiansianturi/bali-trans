@@ -1,3 +1,12 @@
+## 2 Januari 2027 — pembuatan katalog Adventure & Sightseeing Tours
+
+- Menambahkan halaman adventure-sightseeing-tour.html dengan nama katalog Adventure & Sightseeing Tours; istilah Tour dipilih agar konsisten dengan katalog Bali Trans yang lain.
+- Memasukkan 28 nama persis dari daftar pengguna dan mengelompokkannya menjadi 20 Adventure & Outdoor, 3 Wildlife & Nature, dan 1 Wellness & Dining.
+- Halaman memakai shared master assets/css/pages/tour-catalog.css, global shell, breadcrumb, hero, pencarian, kartu, editorial, CTA enquiry internal, serta tautan silang Bali Activities Tour dan Bali Day Tours.
+- Menambahkan tautan pada mega menu Popular Tours. Tidak menggunakan URL referensi pesaing pada kartu dan tidak mengarang harga, lokasi operator, durasi, itinerary, inclusions, atau availability.
+- Membuat master data produk, memperbarui page ownership, sitemap, roadmap, checklist, dan workflow dengan source/browser smoke tests.
+- Deployment dan validasi menunggu workflow push; inspeksi visual live belum diklaim.
+
 ## 2 Januari 2027 — pengisian konten Bali Activities Tour
 
 - Katalog bali-activities-tour.html diperluas menjadi 41 kartu: 24 Individual Activities dan 17 Combo Activities, dengan nama sesuai daftar yang diberikan.

@@ -158,3 +158,10 @@ Belum ada file yang dinyatakan aman dihapus. Route `NOINDEX`, `REDIRECT`, atau `
 |---|---|---|
 | bali-activities-tour.html | bali-activities-tour | KEEP; catalogue of 24 individual activity tours and 17 combo activity tours. Cards lead to internal enquiry; unverified prices and availability are not displayed. |
 | bali-activity/index.html | legacy alias | REDIRECT; compatibility route to bali-activities-tour.html. |
+
+
+## Adventure & Sightseeing Tours
+
+| Page | Canonical URL | Ownership |
+|---|---|---|
+| adventure-sightseeing-tour.html | /adventure-sightseeing-tour.html | Public catalogue using the shared Bali Day Tours catalogue master stylesheet and global shell; page-owned CSS/JS only for visual tiles and filtering. Linked from Popular Tours. Contains 28 combined activity/sightseeing offers in three groups. |
