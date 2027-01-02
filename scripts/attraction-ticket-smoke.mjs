@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const page=fs.readFileSync('tiket-atraksi-bali.html','utf8');
+const js=fs.readFileSync('assets/js/attraction-ticket.js','utf8');
+const sharedCss=fs.readFileSync('assets/css/pages/tour-catalog.css','utf8');
+assert.match(page,/<title>Attraction Ticket \| Tiket Atraksi &amp; Tempat Wisata Bali \| Bali Trans<\/title>/);
+assert.match(page,/rel="canonical" href="https:\/\/baguskristiansianturi\.github\.io\/bali-trans\/tiket-atraksi-bali\.html"/);
+assert.match(page,/name="robots" content="index,follow"/);
+assert.match(page,/class="tc-hero"/);
+assert.match(page,/id="tc-ticket-search"/);
+assert.match(page,/id="tc-ticket-grid"/);
+assert.match(page,/assets\/css\/pages\/tour-catalog\.css/);
+assert.match(page,/assets\/js\/attraction-ticket\.js/);
+assert.equal((page.match(/class="tc-card"/g)||[]).length,6,'six selected attraction ticket cards should be present');
+for(const name of ['Waterbom Bali','Bali Zoo','Bali Safari &amp; Marine Park','Bali Bird Park','Sacred Monkey Forest Sanctuary','GWK Cultural Park'])assert.ok(page.includes(name),'missing attraction card: '+name);
+assert.match(page,/Ticket categories, visitor requirements, prices, and availability may vary/);
+assert.match(page,/Ask about tickets/);
+assert.match(js,/tc-ticket-search/);
+assert.match(js,/tc-result-count/);
+assert.match(js,/group\.hidden=!group\.querySelector\('\.tc-card:not\(\[hidden\]\)'\)/);
+assert.match(sharedCss,/\.tc-hero/);
+assert.match(sharedCss,/\.tc-grid/);
+assert.match(sharedCss,/\.tc-card\[hidden\]/);
+console.log('Attraction Ticket catalogue source smoke: PASS');
