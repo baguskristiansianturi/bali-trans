@@ -5,7 +5,7 @@
 - [x] Menambahkan perakitan HTML statis saat build/deploy melalui `scripts/build-one-day-tour-pages.mjs`; tidak ada runtime renderer atau fetch template di browser.
 - [x] Menambahkan pemeriksaan sinkronisasi dinamis `scripts/one-day-tour-page-sync-smoke.mjs` untuk membandingkan urutan dan markup pembungkus setiap section dengan master serta memeriksa konten terhadap data sumber.
 - [x] Menghubungkan build dan pemeriksaan sinkronisasi ke workflow validasi serta GitHub Pages sebelum artefak dipublikasikan.
-- [ ] Menunggu hasil workflow, pemeriksaan halaman publik, dan verifikasi visual setelah deployment.
+- [x] GitHub Pages deployment #7506 sukses pada commit `49eaa1d`; seluruh 10 halaman detail dibangun dari master dan artefak statis berhasil dipublikasikan.
 
 ---
 
@@ -16,7 +16,7 @@
 - [x] Menghapus generator halaman One Day Tour, runtime preview JS/data, dan smoke test khusus preview.
 - [x] Workflow validasi tidak lagi menjalankan generator; smoke test master hanya memeriksa struktur HTML master, stylesheet keluarga, dan shell global.
 - [x] Data JSON produk dipertahankan untuk metadata katalog yang masih digunakan; tidak dihapus atau diubah dalam pekerjaan ini.
-- [ ] Menunggu validasi dan deployment GitHub Pages pada commit perubahan ini.
+- [x] GitHub Pages deployment #7506 sukses pada 2 Januari 2027.
 
 ---
 
