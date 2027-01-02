@@ -4,7 +4,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 
 **Jumlah halaman produk yang sudah dibuat: 9**
 
-Katalog aktif: [Bali One Day Tour Packages](https://baguskristiansianturi.github.io/bali-trans/bali-one-day-tour.html). URL lama `full-day-tour-bali.html` telah dipensiunkan.
+Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL lama `full-day-tour-bali.html` telah dipensiunkan.
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -35,7 +35,7 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 | Item | File | Perlakuan |
 |---|---|---|
 | One Day Tour Template | `one-day-tour-template.html` | Master/preview desain; tidak masuk hitungan produk |
-| Katalog One Day Tour | `full-day-tour-bali.html` | Halaman katalog; bukan detail produk |
+| Katalog Bali Day Tours | `bali-day-tours.html` | Halaman katalog; bukan detail produk |
 
 ## Aturan pemeliharaan
 
@@ -149,8 +149,8 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 
 ## Sinkronisasi katalog — 2 Januari 2027
 
-- URL katalog kanonis: `https://baguskristiansianturi.github.io/bali-trans/bali-one-day-tour.html`.
-- Judul publik: **Bali One Day Tour Packages**.
+- URL katalog kanonis: `https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html`.
+- Judul publik: **Bali Day Tours**.
 - Katalog dibuat otomatis oleh `scripts/build-one-day-tour-catalog.mjs` dari metadata `catalog` pada setiap `data/one-day-tours/*.json`.
 - Jumlah kartu harus sama dengan jumlah data landing page; katalog aktif hanya menampilkan halaman produk yang memiliki file sumber dan tidak menambahkan rute placeholder.
 - URL lama `full-day-tour-bali.html` dipertahankan sebagai pengalihan ke URL baru dan tidak lagi menjadi URL kanonis.
@@ -170,3 +170,13 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - Lebar paragraf mengikuti seluruh container konten katalog (.tc-wrap, maksimum 1180px), tidak lagi dibatasi 920px.
 - Ukuran tipografi tetap 13px desktop dan 12px mobile, warna rgba(0,0,0,.7).
 - Smoke test mengunci batas minimum 250 kata agar konten editorial tidak terpangkas pada perubahan berikutnya.
+
+
+## Perubahan nama dan URL katalog — 2 Januari 2027
+
+- Nama publik katalog diubah menjadi **Bali Day Tours**.
+- SEO title: `Bali Day Tours – Private Full-Day Trips | Bali Trans`; H1: `Bali Day Tours`.
+- Deskripsi pembuka berbahasa Inggris menjelaskan full-day sightseeing options, destinations, itineraries, durations, dan inclusions. Full-Day Tour serta One-Day Tour dipakai sebagai variasi istilah secara natural.
+- URL kanonis baru: `bali-day-tours.html`. URL `bali-one-day-tour.html` tetap disediakan sebagai redirect ke URL baru; jumlah sembilan halaman produk dan klasifikasi kategori tidak berubah.
+- Master katalog: `bali-day-tours-template.html`; generator: `scripts/build-one-day-tour-catalog.mjs`.
+- Deployment dan tes untuk perubahan ini menunggu verifikasi workflow dan URL publik.
