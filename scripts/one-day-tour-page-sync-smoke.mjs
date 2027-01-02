@@ -65,12 +65,12 @@ for (const file of files) {
     const actual = getSection(main, id);
     assert.equal(actual.opening, expected.opening, data.source_page + ' wrapper differs from master: ' + id);
     assert.equal(actual.inner, data.sections[id], data.source_page + ' content differs from its data source: ' + id);
-  }
     const expectedComponentClasses = [...getClassNames(expected.inner)]
       .filter(name => /^(tour-|one-day-tour-|bt-)/.test(name) && !optionalMasterClasses.has(name));
     const actualComponentClasses = getClassNames(actual.inner);
     const missingComponentClasses = expectedComponentClasses.filter(name => !actualComponentClasses.has(name));
     assert.deepEqual(missingComponentClasses, [], data.source_page + ' is missing master component classes in ' + id);
+  }
   assert.ok(html.startsWith(data.head), data.source_page + ' metadata/head differs from its page data');
   assert.ok(html.endsWith(data.tail), data.source_page + ' scripts/tail differs from its page data');
 }
