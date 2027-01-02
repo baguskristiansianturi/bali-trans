@@ -2058,4 +2058,5 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - [x] Menambahkan renderer khusus halaman master `assets/js/pages/one-day-tour-template-preview.js`. Renderer hanya berjalan pada `data-template-id="one-day-tour-template"`; halaman turunan tidak memuatnya.
 - [x] Mempertahankan 11 slot pada master agar generator produk dan kesamaan struktur seluruh halaman turunan tetap utuh.
 - [x] Menambahkan smoke test preview dan memasukkannya ke workflow GitHub Pages.
-- [ ] Menunggu hasil workflow, deployment, dan pemeriksaan visual langsung pada URL master.
+- [x] Workflow build dan seluruh smoke test lulus; deployment GitHub Pages berhasil (run 53282221118, commit `376f52fb15cda5131329747bd349a47886c810a2`).
+- [ ] Pemeriksaan visual langsung melalui browser independen belum dapat dikonfirmasi dari sesi ini.
