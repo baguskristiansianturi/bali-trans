@@ -2599,3 +2599,12 @@ Catatan CI tambahan
 - [x] Smoke sinkronisasi seluruh 10 halaman lulus pada deploy run `53326719946`; katalog, master structure, dan atomic publication smoke juga lulus.
 - [x] Hasil HTML yang dibangun kini disimpan kembali ke repository oleh workflow, bukan hanya berada di artefak build sementara.
 - [x] GitHub Pages deployment run `53326719946` selesai **success**.
+
+
+## 3 Januari 2027 — publikasi Ubud Tour
+
+- [x] Menambahkan data semantik `data/one-day-tours/ubud-tour.json` untuk halaman Ubud Tour.
+- [x] Menghasilkan `ubud-tour.html` melalui workflow dari `one-day-tour-template.html`; render deterministik, urutan 11 section, dan sinkronisasi master lulus.
+- [x] Menambahkan Ubud Tour ke manifest homepage, sitemap, inventaris One Day Tour, dan peta kepemilikan halaman.
+- [ ] Memperbaiki atomic publication smoke yang menemukan manifest homepage dan inventaris belum memuat halaman baru pada build pertama.
+- [ ] Menunggu deployment final dan verifikasi URL publik Ubud Tour serta Rafting & Ubud Tour.
