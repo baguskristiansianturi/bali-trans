@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const masterHtml=fs.readFileSync('one-day-tour-template.html','utf8');
-const master=masterHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
+const master=masterHtml.match(/<main\\b[\\s\\S]*?<\\/main>/i)?.[0];
 assert.ok(master,'master main missing');
 const slots=[...master.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].map(x=>x[1]);
 assert.equal(slots.length,11,'master must own exactly 11 top-level section shells');
@@ -17,11 +17,23 @@ for(const file of dataFiles){
  assert.deepEqual(Object.keys(data.sections||{}).sort(),ids.slice().sort(),file+' must provide exactly the master slots');
  assert.ok(data.source_page&&!targets.has(data.source_page),file+' source_page must be unique');
  targets.add(data.source_page);
+ assert.ok(typeof data.head==='string'&&data.head.includes('</head>'),file+' must provide its page-specific SEO head');
+ assert.ok(data.head.includes('assets/css/navigation.css'),file+' must load shared navigation CSS');
+ assert.ok(data.head.includes('assets/css/pages/one-day-tour.css'),file+' must load the shared One Day Tour layout CSS');
+ assert.ok(data.head.includes('assets/css/pages/one-day-tour-master.css'),file+' must load the shared One Day Tour master CSS');
+ assert.ok(data.head.includes('assets/css/global-shell.css'),file+' must load shared global shell CSS');
+ assert.ok(typeof data.tail==='string'&&data.tail.includes('</body>')&&data.tail.includes('</html>'),file+' must provide a complete document tail');
+ assert.ok(data.tail.includes('assets/js/locale.js'),file+' must load shared locale behavior');
+ assert.ok(data.tail.includes('assets/js/global-shell.js'),file+' must load the shared navbar/footer shell');
+ assert.ok(!data.tail.includes('one-day-tour-template-preview.js'),file+' must not load the master-only preview renderer');
  let expected=master;
  for(const id of slots)expected=expected.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',data.sections[id]);
- const html=fs.readFileSync(data.source_page,'utf8'),actual=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
+ const html=fs.readFileSync(data.source_page,'utf8'),actual=html.match(/<main\\b[\\s\\S]*?<\\/main>/i)?.[0];
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
+ for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
+  assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
+ }
 }
-console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, and exact generated-page parity.');
+console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, exact generated-page parity, and shared shell dependencies.');
