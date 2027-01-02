@@ -1109,3 +1109,12 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Lebar paragraf mengikuti seluruh container konten katalog (.tc-wrap, maksimum 1180px), tidak lagi dibatasi 920px.
 - Ukuran tipografi tetap 13px desktop dan 12px mobile, warna rgba(0,0,0,.7).
 - Smoke test mengunci batas minimum 250 kata agar konten editorial tidak terpangkas pada perubahan berikutnya.
+
+
+## 2 Januari 2027 — jarak CTA dan antar-kategori katalog One Day Tour
+
+- Jarak vertikal antar-section kategori kartu Normal Trip, Long Trip, Combinations Trip, dan Trip Antar Pulau diseragamkan menjadi 60px pada desktop dan mobile.
+- Section CTA “RENCANAKAN HARI ANDA DI BALI” diberi ruang bawah 50px sebelum batas/footer global pada desktop dan mobile.
+- Cache-buster stylesheet katalog dinaikkan; halaman publik dibangun ulang dari template katalog saat proses build.
+- Smoke test katalog ditambah assertion untuk seluruh nilai spacing desktop/mobile.
+- Status validasi dan deployment dicatat setelah workflow selesai.

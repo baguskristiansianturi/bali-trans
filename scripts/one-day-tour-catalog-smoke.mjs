@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 const page=fs.readFileSync('bali-one-day-tour.html','utf8');
+const css=fs.readFileSync('assets/css/pages/tour-catalog.css','utf8');
 const files=fs.readdirSync('data/one-day-tours').filter(file=>file.endsWith('.json'));
 const data=files.map(file=>JSON.parse(fs.readFileSync('data/one-day-tours/'+file,'utf8')));
 const links=[...page.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.html)"/g)].map(match=>match[1]);
@@ -17,6 +18,12 @@ assert.match(page,/tc-editorial/);
 const editorial=page.match(/<section class="tc-editorial"[\s\S]*?<\/section>/)?.[0]||'';
 const editorialWords=editorial.replace(/<[^>]+>/g,' ').trim().split(/\s+/).filter(Boolean).length;
 assert.ok(editorialWords>=250,'editorial copy must contain at least 250 words for SEO');
+
+assert.match(css,/\.tc-trip-group\{margin:0 0 60px;/,'desktop category spacing must be 60px');
+assert.match(css,/\.tc-trip-group\{margin-bottom:60px;/,'mobile category spacing must be 60px');
+assert.match(css,/\.tc-bottom\{padding:30px 0 50px;/,'desktop CTA must have 50px before the footer');
+assert.match(css,/\.tc-bottom\{padding:23px 0 50px\}/,'mobile CTA must have 50px before the footer');
+
 assert.equal(fs.existsSync('full-day-tour-bali.html'),false,'legacy catalogue URL must be deleted');
 assert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy catalogue script must be deleted');
 assert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');
