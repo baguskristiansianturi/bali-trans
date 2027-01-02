@@ -38,6 +38,9 @@ jobs:
       - name: Check Bali Tour Package catalogue
         run: node scripts/bali-tour-package-smoke.mjs
 
+      - name: Check Attraction Ticket catalogue
+        run: node scripts/attraction-ticket-smoke.mjs
+
       - name: Check JavaScript syntax
         shell: bash
         run: |
