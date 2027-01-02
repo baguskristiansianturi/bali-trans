@@ -1,11 +1,11 @@
-## 3 Januari 2027 — perbaikan CTA kartu “Pilihan One Day Tour lainnya”
+## 3 Januari 2027 — koreksi tautan dan CTA kartu “Pilihan One Day Tour lainnya”
 
-- [x] Memperbaiki master `one-day-tour-template.html`: label default CTA menjadi “Lihat detail tour” dan memakai ikon Font Awesome `fa-arrow-right`.
-- [x] Menambahkan aturan CSS bersama untuk CTA related cards: 11px desktop/tablet, 10px mobile; warna sea-blue, semibold, ikon 10px/9px, dan ukuran selalu lebih kecil daripada judul kartu.
-- [x] Menyamakan teks CTA seluruh data tur: “Lihat detail tour” hanya untuk halaman detail yang tersedia; “Jelajahi katalog” untuk tujuan katalog.
-- [x] Memperbaiki tujuan tautan kartu West Nusa Penida dan West & East Nusa Penida ke halaman detail yang sudah tersedia; opsi yang belum punya halaman detail diarahkan ke katalog One Day Tours.
-- [x] Menambahkan regression check untuk teks CTA, tujuan berdasarkan tipe halaman, ikon panah master, dan ukuran CTA.
-- [ ] Menunggu build ulang 10 halaman, smoke, browser validation, dan deployment GitHub Pages. Tampilan publik belum dinyatakan selesai sebelum deploy sukses.
+- [x] Mengoreksi aturan tujuan kartu: tautan hanya ditampilkan bila tersedia halaman detail One Day Tour yang benar-benar sesuai dengan nama pilihan.
+- [x] Pilihan tanpa halaman detail yang terverifikasi tetap tampil sebagai kartu rekomendasi informatif, tanpa tautan palsu ke katalog umum atau halaman yang tidak relevan.
+- [x] CTA hanya muncul pada kartu yang benar-benar dapat dibuka, dengan teks “Lihat detail tour” dan ikon Font Awesome `fa-arrow-right`; kartu non-interaktif tidak menampilkan CTA maupun ikon.
+- [x] Renderer dan smoke test memverifikasi bahwa seluruh tautan related card mengarah ke halaman detail One Day Tour yang ada, dan jumlah CTA sama dengan jumlah tautan aktif.
+- [x] Seluruh data 10 halaman dinormalisasi dan halaman dibangun ulang dari master pada workflow publikasi.
+- [ ] Menunggu validasi, deployment GitHub Pages, dan pemeriksaan hasil publik.
 
 ## 3 Januari 2027 — penyamaan struktur dan komponen seluruh halaman One Day Tour
 
