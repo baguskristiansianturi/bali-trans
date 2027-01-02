@@ -29,3 +29,31 @@
 .one-day-tour-page .one-day-tour-package-cta span {
   color: inherit;
 }
+
+/* Tour Highlights: icon, subtitle and description only; no panel or icon-chip backgrounds. */
+.one-day-tour-page .tour-benefits{
+  margin:18px auto 0;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.one-day-tour-page .tour-benefit{
+  align-items:flex-start;
+  gap:10px;
+  padding:0;
+}
+.one-day-tour-page .tour-benefit>span{
+  display:inline-flex;
+  flex:0 0 auto;
+  width:auto;
+  height:auto;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#66869c;
+  font-size:18px;
+  line-height:1.35;
+}
