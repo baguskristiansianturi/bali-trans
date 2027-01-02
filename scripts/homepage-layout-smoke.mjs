@@ -7,6 +7,12 @@ import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const prefix = '/bali-trans';
+const homeSource = fs.readFileSync(path.join(root, 'assets/js/views/home.js'), 'utf8');
+const manifestStart = homeSource.indexOf('const pageManifest=[');
+const manifestEnd = homeSource.indexOf('\n ];', manifestStart);
+const manifestBlock = manifestStart >= 0 && manifestEnd > manifestStart ? homeSource.slice(manifestStart, manifestEnd) : '';
+const staticManifest = [...manifestBlock.matchAll(/\{slug:'([^']+)',name:'([^']+)',url:'\.\/([^']+)'/g)].map(match => ({slug:match[1],name:match[2],href:'./'+match[3]}));
+assert.ok(staticManifest.length > 0, 'homepage One Day Tour manifest must be discoverable by smoke test');
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -104,7 +110,7 @@ try {
     assert.deepEqual(layout.activityCards.map(x=>x.name), ['Mt Batur Jeep Sunrise','Bali Swing','Bali Zoo','White Water Rafting','Trekking','Bali Safari and Marine Park','Bali Spa Massage','Scuba Diving','Adventure Parasailing','Watching Dolphin','ATV Ride','Bali Zoo – Animal Encounter'], viewport.label + ': activity cards must retain the approved 12-item order');
     assert.ok(layout.activityCards.every(x=>x.price?.startsWith('Perkiraan Rp ') && x.alt===x.name && x.src?.startsWith('https://')), viewport.label + ': all activity cards must show temporary estimated prices and relevant loaded image references');
     assert.equal(layout.popularTourCards.length,12,viewport.label+': homepage must show at most 12 published One Day Tour products');
-    assert.deepEqual(layout.popularTourCards.slice(0,10).map(x=>x.name),['Bedugul Tour Bali','Bali Lovina Tour','Ubud and Bedugul Tour','North Waterfall & Bedugul Tour','Bedugul & Jatiluwih Tour','Bedugul & Tanah Lot Tour','Nusa Dua and Ubud Tour','East Nusa Penida Tour','West Nusa Penida Tour','West and East Nusa Penida Tour'],viewport.label+': all ten existing public One Day Tour pages must be listed first and use CMS names when matching records exist');
+    assert.deepEqual(layout.popularTourCards.slice(0,staticManifest.length).map(x=>x.href),staticManifest.map(x=>x.href),viewport.label+': every homepage manifest page must be listed first in manifest order');
     assert.ok(layout.popularTourCards.every(x=>(x.label==='Harga segera tersedia'||x.label.startsWith('Mulai dari Rp'))&&!/per orang|per mobil|\/ orang|\/ mobil/i.test(x.label)&&!!x.alt&&x.src?.startsWith('https://')),viewport.label+': cards must use real images and only actual Reguler prices without exposing rate units');
     assert.ok(layout.popularTourCards.some(x=>x.label.startsWith('Mulai dari Rp')),viewport.label+': matching published CMS products must expose their actual Reguler price');
     assert.equal(layout.popularTourCards[0]?.href,'./bedugul-tour.html',viewport.label+': configured public detail URL must be used');
@@ -180,10 +186,10 @@ try {
   await fallbackPage.goto('http://127.0.0.1:4175' + prefix + '/', { waitUntil: 'domcontentloaded' });
   await fallbackPage.waitForSelector('#bt-popular-tours .bt-activity-card', { timeout: 15000 });
   const fallbackCards = await fallbackPage.locator('#bt-popular-tours .bt-activity-card').evaluateAll(cards => cards.map(card => ({slug:card.dataset.tourId,name:card.querySelector('strong')?.textContent.trim(),price:card.querySelector('small')?.textContent.trim(),href:card.querySelector('a')?.getAttribute('href'),wishlistRef:card.querySelector('[data-wishlist-ref]')?.getAttribute('data-wishlist-ref')})));
-  assert.deepEqual(fallbackCards.map(card=>card.slug), ['bedugul-tour-bali','bali-lovina-tour','ubud-and-bedugul-tour','north-waterfall-and-bedugul-tour','bedugul-and-jatiluwih-tour','bedugul-and-tanah-lot-tour','nusadua-and-ubud-tour','east-nusa-penida-tour','west-nusa-penida-tour','west-and-east-nusa-penida-tour'], 'CMS outage: all ten existing public One Day Tour pages must remain listed');
-  assert.deepEqual(fallbackCards.map(card=>card.price), Array(10).fill('Harga segera tersedia'), 'CMS outage: never invent or hardcode tour prices');
-  assert.deepEqual(fallbackCards.map(card=>card.href), ['./bedugul-tour.html','./bali-lovina-tour.html','./ubud-and-bedugul-tour.html','./nort-waterfall-and-bedugul-tour.html','./bedugul-and-jatiluwih-tour.html','./bedugul-and-tanah-lot-tour.html','./nusadua-and-ubud-tour.html','./east-nusa-penida-tour.html','./west-nusa-penida-tour.html','./west-and-east-nusa-penida-tour.html'], 'fallback cards must link to all matching existing public pages');
-  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), Array(10).fill(undefined), 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
+  assert.deepEqual(fallbackCards.map(card=>card.slug), staticManifest.map(card=>card.slug), 'CMS outage: every homepage manifest page must remain listed');
+  assert.deepEqual(fallbackCards.map(card=>card.price), Array(staticManifest.length).fill('Harga segera tersedia'), 'CMS outage: never invent or hardcode tour prices');
+  assert.deepEqual(fallbackCards.map(card=>card.href), staticManifest.map(card=>card.href), 'fallback cards must link to all matching existing public pages');
+  assert.deepEqual(fallbackCards.map(card=>card.wishlistRef), Array(staticManifest.length).fill(undefined), 'static fallback pages without canonical CMS records must not expose fake Wishlist controls');
   await fallbackPage.close();
   console.log('PASS homepage One Day Tour static-page fallback when CMS is unavailable');
 

@@ -44,4 +44,4 @@ for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',co
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
-console.log('Bali Day Tours catalogue smoke passed: ten product pages, exact links, fixed taxonomy, retired route cleanup, and editorial copy of at least 250 words.');
+console.log('Bali Day Tours catalogue smoke passed: '+files.length+' product pages, exact links, fixed taxonomy, retired route cleanup, and editorial copy of at least 250 words.');
