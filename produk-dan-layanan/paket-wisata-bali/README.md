@@ -1,10 +1,9 @@
 # Paket Wisata Bali — struktur sumber
 
-Folder ini menjadi pemilik sumber katalog, template, dan data seluruh paket wisata multi-hari. Nama folder paket mengikuti slug halaman atau route yang benar-benar digunakan situs. File HTML entrypoint tetap di root agar URL publik yang sudah ada tidak berubah.
+Folder ini menjadi pemilik template detail dan data seluruh paket wisata multi-hari. Katalog publik kini menggunakan entrypoint root `bali-tour-package.html`; aset CSS/JS katalog berada di `assets/css/pages/bali-tour-package.css` dan `assets/js/bali-tour-package.js`. Folder ini tetap menjadi sumber data paket, bukan nama URL katalog.
 
 ## Struktur
 
-- `catalog/` — katalog publik `/paket-wisata-bali.html`.
 - `template/` — satu template detail bersama untuk seluruh durasi.
 - `packages/` — delapan folder data paket dari 3 Hari 2 Malam sampai 10 Hari 9 Malam.
 
@@ -23,7 +22,7 @@ Folder ini menjadi pemilik sumber katalog, template, dan data seluruh paket wisa
 
 ## Batas kompatibilitas
 
-- Katalog tetap memakai `/paket-wisata-bali.html`.
+- Katalog kanonis memakai `/bali-tour-package.html`; URL lama `/paket-wisata-bali.html` hanya berisi redirect tanpa CSS/JS katalog lama.
 - Detail 3H2M dan 4H3M tetap memakai file HTML publik yang sudah ada.
 - Detail 5H4M sampai 10H9M tetap dirender melalui route SPA `?page=package-...` pada `index.html`.
 - Jangan memindahkan file HTML entrypoint dari root tanpa rencana redirect, canonical, sitemap, internal-link, dan regresi deployment.
