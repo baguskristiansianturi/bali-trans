@@ -2297,3 +2297,8 @@ Workflow terbaru sebelumnya gagal di smoke sinkronisasi, bukan karena stylesheet
 Builder menjalankan render satu per satu untuk sepuluh halaman detail menggunakan DOM `one-day-tour-template.html` dan konten JSON masing-masing. Breadcrumb, urutan dan wrapper 11 section, CSS keluarga, serta script interaksi master dipakai bersama. Integrasi CMS Bedugul yang sudah ada tetap dipertahankan sebagai adapter tambahan untuk data dinamis.
 
 Workflow `.github/workflows/deploy-pages.yml` kini menyimpan hasil render 10 file HTML ke branch setelah smoke sinkronisasi lulus. Dengan demikian, file turunan di repository ikut diperbarui, tidak hanya artefak sementara GitHub Pages. Build, sinkronisasi halaman, master smoke, katalog smoke, atomic publication smoke, dan deployment GitHub Pages run **53326719946** seluruhnya berhasil.
+
+
+## 3 Januari 2027 — pembuatan dan publikasi Ubud Tour
+
+Data semantik `data/one-day-tours/ubud-tour.json` ditambahkan. Workflow deploy berhasil merender 12 halaman dari master; `ubud-tour.html` dan `rafting-and-ubud-tour.html` sama-sama dihasilkan dari `one-day-tour-template.html`. Smoke render dan sinkronisasi 11 section lulus. Build pertama tertahan pada atomic publication smoke karena manifest homepage, sitemap, inventaris, dan peta kepemilikan belum mencatat halaman Ubud yang baru. Manifest, sitemap, inventaris (12 halaman), dan peta kepemilikan telah diperbarui. Deployment final dan pemeriksaan URL publik masih menunggu.
