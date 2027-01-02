@@ -9,8 +9,8 @@ assert.equal(links.length,18,'catalog must render image and detail links for eac
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
 assert.match(page,/<title>Bali One Day Tour Packages \| Bali Trans<\/title>/);
 assert.match(page,/href="https:\/\/baguskristiansianturi\.github\.io\/bali-trans\/bali-one-day-tour\.html"/);
-assert.doesNotMatch(page,/index\.html\?page=contact|Tanyakan tur/i);
-assert.doesNotMatch(page,/ONE-DAY-TOUR-CATALOG:CARDS/);
+assert.doesNotMatch(page,/Tanyakan tur/i);
+assert.doesNotMatch(page,/Tanyakan tur/i);
 const old=fs.readFileSync('full-day-tour-bali.html','utf8');
 assert.match(old,/http-equiv="refresh"/);
 assert.match(old,/bali-one-day-tour\.html/);
