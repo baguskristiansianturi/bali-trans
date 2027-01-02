@@ -27,7 +27,7 @@ Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-tra
 | 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Dibuat · tercantum di sitemap |
 | 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Dibuat · GitHub Pages deployment sukses (workflow run 53191404510; pembaruan Crystal Bay Beach) |
 | 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Dibuat · GitHub Pages deployment sukses (run 53193352559); smoke empat viewport lulus |
-| 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Dibuat · menunggu validasi dan deployment |
+| 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Dibuat · GitHub Pages deployment sukses (run 53278945845); browser smoke empat viewport lulus |
 
 ## Rencana halaman berikutnya — belum dibuat
 
@@ -221,3 +221,9 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - [x] Lima opsi tur kombinasi terkait ditampilkan sebagai kartu rekomendasi non-interaktif karena belum ada landing page detail yang terverifikasi.
 - [x] Menyinkronkan generator detail/katalog, katalog Bali Day Tours, manifest homepage, sitemap, inventaris halaman (10 halaman), page ownership map, dan browser smoke.
 - [ ] Menunggu source smoke, browser smoke, validasi penuh, dan deployment GitHub Pages.
+
+
+### Verifikasi Nusa Dua and Ubud Tour — 2 Januari 2027
+
+- [x] GitHub Pages deployment berhasil (run 53278945845); browser smoke halaman baru lulus pada 320, 390, 768, dan 1280px; tes katalog Bali Day Tours responsif dan pencarian juga lulus.
+- [ ] Validasi repository menyeluruh masih berjalan pada regression homepage carousel dan tes berikutnya; status keseluruhan belum dinyatakan lulus.
