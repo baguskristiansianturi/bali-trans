@@ -20,8 +20,8 @@ for(const file of files){
  const main=actual.match(/<main\b[\s\S]*?<\/main>/i)?.[0]||'';
  assert.deepEqual([...main.matchAll(/<section\b[^>]*data-template-section="([^"]+)"/g)].map(m=>m[1]),expected,file+' must have exactly the master section order');
  assert.equal((actual.match(/assets\/css\/pages\/one-day-tour\.css\?v=/g)||[]).length,1,file+' must inherit one family stylesheet');
- assert.equal(/bedugul-live\\.js/.test(actual),data.source_page==='bedugul-tour.html',file+' Bedugul CMS updates must be loaded through the master-compatible adapter');
- assert.ok(!/bedugul-reviews\\.js|data-odt-/.test(actual),file+' contains a duplicate review script or unfinished marker');
+ assert.equal(/bedugul-live\.js/.test(actual),data.source_page==='bedugul-tour.html',file+' Bedugul CMS updates must be loaded through the master-compatible adapter');
+ assert.ok(!/bedugul-reviews\.js|data-odt-/.test(actual),file+' contains a duplicate review script or unfinished marker');
  assert.equal((actual.match(/class="tour-package-card"/g)||[]).length,2,file+' must use the shared two-card package layout');
  assert.equal((actual.match(/class="tour-review-card"/g)||[]).length,data.content.reviews.items.length,file+' review records must use repeated master component');
 }
