@@ -34,8 +34,9 @@ for(const file of files){
  const relatedEnd=main.indexOf('</section>',relatedStart);
  const relatedSection=relatedStart>=0&&relatedEnd>=0?main.slice(relatedStart,relatedEnd+10):'';
  assert.ok(relatedSection.length,file+' must include related One Day Tour section');
- for(const card of data.content.related.cards){const expectedLabel=card.href&&!card.href.includes('bali-day-tours.html')&&!card.href.includes('bali-private-day-tour.html')?'Lihat detail tour':'Jelajahi katalog';assert.equal(card.ctaText,expectedLabel,file+' related-card CTA must describe its destination');}
- assert.ok(relatedSection.includes('<i class="fas fa-arrow-right" aria-hidden="true"></i>'),'Related cards must use the master arrow-right CTA icon');
+ for(const card of data.content.related.cards){if(card.href){assert.ok([...["./bali-lovina-tour.html","./bedugul-and-jatiluwih-tour.html","./bedugul-and-tanah-lot-tour.html","./bedugul-tour.html","./east-nusa-penida-tour.html","./nort-waterfall-and-bedugul-tour.html","./nusadua-and-ubud-tour.html","./ubud-and-bedugul-tour.html","./west-and-east-nusa-penida-tour.html","./west-nusa-penida-tour.html"]].includes(card.href),file+' related-card links must point to a real One Day Tour detail page');assert.equal(card.ctaText,'Lihat detail tour',file+' linked related-card CTA must describe its detail destination');}else{assert.ok(!card.ctaText,file+' non-interactive related cards must not advertise a click action');}}
+ assert.equal((relatedSection.match(/<em>/g)||[]).length,data.content.related.cards.filter(card=>card.href).length,file+' only linked related cards may show a CTA');
+ assert.ok(relatedSection.includes('<i class="fas fa-arrow-right" aria-hidden="true"></i>')||data.content.related.cards.every(card=>!card.href),'Linked related cards must use the master arrow-right CTA icon');
  assert.ok(fs.readFileSync('assets/css/pages/one-day-tour.css','utf8').includes('.tour-related-section .tour-recommendation-body>em{display:inline-flex;align-items:center;gap:6px;margin-top:auto;color:#176b87;font-size:11px'),'Related-card CTA must remain smaller than the card title');
 }
 console.log('PASS: all ten descendants are exact deterministic renders of master markup from semantic JSON data.');
