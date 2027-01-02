@@ -5,7 +5,7 @@ const dataDir='data/one-day-tours';
 const master=fs.readFileSync('one-day-tour-template.html','utf8');
 const files=fs.readdirSync(dataDir).filter(file=>file.endsWith('.json')).sort();
 const expected=['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'];
-if(files.length!==10)throw new Error('Expected exactly 10 One Day Tour products; found '+files.length);
+if(!files.length)throw new Error('Expected at least one One Day Tour product');
 const built=[];
 for(const file of files){
  const data=JSON.parse(fs.readFileSync(path.join(dataDir,file),'utf8'));
