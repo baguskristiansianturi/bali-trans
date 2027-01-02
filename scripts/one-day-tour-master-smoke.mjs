@@ -66,6 +66,7 @@ for(const file of dataFiles){
 }
 assert.match(destinationCardCss,/\.tour-places-section \.tour-recommendation-overlay small\{[^}]*font-size:12px/s,'Desktop destination overlay must be 12px');
 assert.match(destinationCardCss,/\.tour-places-section \.tour-recommendation-overlay small\{[^}]*font-size:11px/s,'Mobile category overlay must be 11px');
+assert.doesNotMatch(destinationCardCss,/tour-recommendation-body em/,'Destination cards must not retain legacy location-label styling');
 assert.match(destinationCardCss,/\.tour-editorial-inner h2\{margin:0 0 12px;color:var\(--ink\);font-size:clamp\(23px,2\.6vw,30px\);font-weight:550/s,'Editorial heading must share section heading typography');
 assert.match(destinationCardCss,/\.tour-editorial-inner p\{margin:0 0 14px;color:var\(--body\);font-size:14px;font-weight:400;line-height:1\.9\}/,'Editorial copy must use shared body color and size');
 const masterCss=fs.readFileSync('assets/css/pages/one-day-tour-master.css','utf8');
