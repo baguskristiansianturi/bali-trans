@@ -13,3 +13,19 @@
 .one-day-tour-page > section:not(.bt-hero):not(.tour-final-cta) .tour-primary-cta {
   color: #fff;
 }
+
+/* Package-card WhatsApp action is owned by the One Day Tour master. */
+.one-day-tour-page .one-day-tour-package-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.one-day-tour-page .one-day-tour-package-cta .fa-whatsapp {
+  flex: 0 0 auto;
+  font-size: 1.15em;
+  line-height: 1;
+}
+.one-day-tour-page .one-day-tour-package-cta span {
+  color: inherit;
+}
