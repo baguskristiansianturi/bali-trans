@@ -8,6 +8,7 @@ const slots=[...main.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].ma
 if(slots.length!==11||new Set(slots).size!==11)throw new Error('Master must define exactly 11 top-level content slots; found '+slots.length);
 const files=fs.readdirSync(dataDir).filter(x=>x.endsWith('.json')).sort();
 const targets=new Set();
+const masterCssVersion='20270102-tour-highlights-clean-1';
 
 // Package-card actions are a shared master component: preserve each product's
 // WhatsApp destination while standardizing its visible icon and label.
@@ -33,6 +34,8 @@ for(const file of files){
   rendered=rendered.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',section);
  }
  if(rendered.includes('ONE-DAY-TOUR:CONTENT:'))throw new Error(file+' contains unresolved master slot');
- fs.writeFileSync(data.source_page,data.head+rendered+data.tail);
+ const pageHead=data.head.replace(/(one-day-tour-master\.css\?v=)[^\"' ]+/g,'$1'+masterCssVersion);
+ if(!pageHead.includes('one-day-tour-master.css?v='+masterCssVersion))throw new Error(file+' master stylesheet cache version was not updated');
+ fs.writeFileSync(data.source_page,pageHead+rendered+data.tail);
  console.log('Generated '+data.source_page);
 }
