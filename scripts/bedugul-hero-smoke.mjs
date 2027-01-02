@@ -133,8 +133,8 @@ try {
         ['Alasan dan FAQ ke ulasan', '.tour-why-faq-section', '.tour-reviews-section', 60],
         ['Ulasan ke CTA akhir', '.tour-reviews-section', '.tour-final-cta', 60],
         ['CTA akhir ke tur terkait', '.tour-final-cta', '.tour-related-section', 60],
-        ['Tur terkait ke editorial', '.tour-related-section', '.bedugul-editorial-description', 40],
-        ['Editorial ke footer bersama', '.bedugul-editorial-description', '.bt-site-footer', 50]
+        ['Tur terkait ke editorial', '.tour-related-section', '.tour-editorial-section', 40],
+        ['Editorial ke footer bersama', '.tour-editorial-section', '.bt-site-footer', 50]
       ];
       return pairs.map(([label, previous, next, expected]) => {
         const a=document.querySelector(previous), b=document.querySelector(next);
