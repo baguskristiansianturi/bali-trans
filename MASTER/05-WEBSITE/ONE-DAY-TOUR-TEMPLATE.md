@@ -79,7 +79,7 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 4. Jangan menyalin integrasi JS Bedugul yang spesifik untuk semua halaman. Audit fungsi dan sumber data terlebih dahulu, lalu buat adapter bersama hanya bila memang diperlukan.
 5. Jangan membuat navbar atau footer lokal, dan jangan membuat ulang selector geometri global.
 6. Pertahankan semantik heading, aksesibilitas, tautan yang benar-benar tersedia, serta responsivitas yang telah ada.
-7. `bedugul-tour.html` tetap menjadi URL publik Bedugul dan contoh sumber template; pembuatan template tidak mengubah URL atau konten halaman tersebut.
+7. `bedugul-tour.html` tetap menjadi URL publik produk Bedugul; halaman tersebut tidak pernah menjadi sumber template.
 
 ## 6. Aturan isi halaman master/preview\n\nHalaman `one-day-tour-template.html` adalah halaman kerja untuk menunjukkan cara mengisi desain, bukan halaman tur sungguhan. Semua teks dalam tanda kurung siku adalah placeholder yang wajib diganti saat membuat halaman tur baru.\n\n- Hero: kategori/label, judul tur, deskripsi pendek, gambar, dan CTA yang dapat dikonfigurasi. Desain hero masih menunggu perancangan ulang.\n- Overview: judul pengantar dan 2–3 paragraf penjelasan pengalaman.\n- Destinasi: kartu bernomor Destinasi 01, 02, 03 dengan nama, foto, alt text, short description, dan label. Jumlah kartu mengikuti rute aktual.\n- Itinerary: waktu, nama agenda/destinasi, deskripsi kegiatan, dan catatan estimasi. Jumlah agenda tidak dikunci.\n- Paket: nama, deskripsi, basis harga, harga, termasuk/tidak termasuk, dan CTA. Nilai contoh tidak boleh dianggap harga jual.\n- Alasan memilih, FAQ, ulasan terverifikasi, CTA penutup, rekomendasi tur, dan editorial diisi berdasarkan fakta paket yang sebenarnya.\n- Jangan gunakan konten, harga, foto, tautan booking, atau testimoni Bedugul sebagai default template.\n\n## 7. Batas tahap pekerjaan
 
@@ -111,7 +111,7 @@ Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class la
 - [x] Menggunakan Lorem Ipsum untuk deskripsi editorial dan deskripsi contoh, serta foto ilustrasi eksternal yang sesuai untuk menguji komposisi visual.
 - [x] Bagian ulasan tetap mempertahankan struktur carousel master tetapi seluruh kartu dan catatan diberi label demo; tidak menampilkan testimoni pelanggan palsu.
 - [x] CTA demo diarahkan ke bagian paket; halaman tidak mengirim pengguna ke proses booking aktif.
-- [x] Halaman sumber bedugul-tour.html tidak diubah. Struktur section, kelas layout, dan pemanggilan shell global tetap dipertahankan.
+- [x] Halaman produk `bedugul-tour.html` tidak menjadi sumber master. Struktur bersama ditentukan oleh `one-day-tour-template.html`.
 - [ ] Menunggu workflow validasi, deployment GitHub Pages, dan pemeriksaan tampilan aktual desktop/tablet/mobile.
 
 
@@ -126,7 +126,7 @@ Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class la
 - [x] Menambahkan stylesheet khusus `assets/css/pages/one-day-tour-template.css`, dimuat setelah stylesheet visual Bedugul.
 - [x] Judul konten non-hero memakai hitam pekat `#000`; deskripsi, short description, label, dan teks pendukung memakai hitam 80% (`rgba(0,0,0,.8)`).
 - [x] Warna teks, CTA, dan overlay pada hero dipertahankan; CTA penutup bergambar juga tidak diubah.
-- [x] Aturan dibatasi ke `data-template-id="one-day-tour-template"`, sehingga tidak mengubah `bedugul-tour.html` maupun halaman lain yang memakai stylesheet Bedugul.
+- [x] Aturan dibatasi ke `data-template-id="one-day-tour-template"`, sehingga aturan tersebut hanya berlaku pada keluarga One Day Tour melalui stylesheet bersama.
 - [x] Audit aset: tidak ada inline script atau script halaman lama; `locale.js` dan `global-shell.js` tetap diperlukan untuk locale serta navbar/footer bersama. Font Awesome dipakai oleh ikon halaman; Inter dipakai konten dan Manrope dipakai shared shell, sehingga seluruh dependensi aktif dipertahankan.
 - [ ] Menunggu validasi browser desktop/tablet/mobile dan GitHub Pages deploy.
 
@@ -222,7 +222,7 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 
 ## 1 Januari 2027 — audit konsistensi Bedugul terhadap One Day Tour master
 
-- [x] Audit perbandingan langsung antara `bedugul-tour.html`, `one-day-tour-template.html`, dan halaman turunan Lovina: ketiganya memakai 12 penanda section yang sama, urutan section, wrapper utama, class layout, FAQ accordion, panel itinerary, paket, carousel ulasan, CTA penutup, rekomendasi tur, dan editorial summary.
+- [x] Audit perbandingan langsung antara master `one-day-tour-template.html` dan halaman turunan Bedugul serta Lovina: ketiganya memakai 12 penanda section yang sama, urutan section, wrapper utama, class layout, FAQ accordion, panel itinerary, paket, carousel ulasan, CTA penutup, rekomendasi tur, dan editorial summary.
 - [x] Memastikan tiga kartu destinasi Bedugul tetap dipertahankan karena rute produk Bedugul memang terdiri dari Pura Ulun Danu Beratan, Handara Gate, dan Wanagiri Hidden Hills. Jumlah kartu pada grid master fleksibel; enam kartu pada demo Ubud bukan syarat jumlah untuk setiap paket.
 - [x] Menemukan perbedaan isi yang memengaruhi ritme visual: overview Bedugul sebelumnya 3 paragraf/sekitar 110 kata (melewati batas master maksimal 65 kata), editorial summary berupa satu paragraf panjang sekitar 150 kata, serta beberapa copy panel alasan memilih lebih panjang dari pedoman komponen.
 - [x] Memadatkan overview menjadi 2 paragraf dengan total sekitar 40–50 kata dan memperpendek intro/deskripsi panel alasan memilih agar sesuai rentang copy master tanpa mengubah makna layanan.
