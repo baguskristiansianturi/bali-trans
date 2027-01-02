@@ -181,7 +181,6 @@
     });
     timeline.querySelectorAll('.tour-timeline-item').forEach(node=>node.remove());
     items.forEach(item=>timeline.insertBefore(item,note||null));
-    timeline.hidden=false;
   }
   function updateFAQs(pkg) {
     const grid=document.querySelector('.tour-faq-grid');
