@@ -31,7 +31,7 @@ for(const file of dataFiles){
   let section=data.sections[id];
   if(id==='tour-packages'){
    let ctaCount=0;
-   section=section.replace(/(<a\\b(?=[^>]*\\bone-day-tour-package-cta\\b)[^>]*>)[\\s\\S]*?(<\\/a>)/gi,(_match,open,close)=>{
+   section=section.replace(/(<a\b(?=[^>]*\bone-day-tour-package-cta\b)[^>]*>)[\s\S]*?(<\/a>)/gi,(_match,open,close)=>{
     ctaCount++;
     return open+'<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Tanya paket ini</span>'+close;
    });
