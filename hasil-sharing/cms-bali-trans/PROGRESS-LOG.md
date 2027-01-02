@@ -1,3 +1,4 @@
+- Halaman detail terbaru yang dicatat dalam dokumentasi ini: `nusadua-and-ubud-tour.html`.
 
 
 ## 2 Januari 2027 — Standar publikasi terpadu dan audit master One Day Tour
