@@ -56,6 +56,8 @@ Rule: a standalone page's HTML should reference its dedicated page CSS and page 
 - Watersports: individual `watersport-*.css` files and relevant catalogue/checkout controllers.
 - Invoice: `invoice.css`, `invoice-generator.css` and matching scripts.
 
+- One Day Tour family: `one-day-tour-template.html` is the single structural master; product data lives in `data/one-day-tours/`; `assets/css/pages/one-day-tour.css` is the single shared stylesheet for all descendants including Bedugul; `assets/js/pages/one-day-tour-template-preview.js` is preview-only. The page generator and master smoke test are `scripts/build-one-day-tour-pages.mjs` and `scripts/one-day-tour-master-smoke.mjs`.
+
 ## 4. Data and content
 
 - `assets/js/data.js`: SPA runtime datasets (packages, blogs, locale/currency and related view data).

@@ -14,7 +14,7 @@
 - **Navbar dan seluruh navigasi global** tetap dirender oleh `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`.
 - **Footer global** tetap dirender oleh `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`.
 - **Master container dan geometri hero bersama** mengikuti `MASTER/02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md`.
-- **Kerangka visual bersama** memakai komponen kelas One Day Tour yang sama pada semua halaman tur. Seluruh layout dan komponen keluarga berada di `assets/css/pages/one-day-tour.css`. `assets/css/pages/one-day-tour-master.css` hanya berisi aturan editorial tambahan. Tidak ada stylesheet, komponen, atau halaman Bedugul yang menjadi sumber master.
+- **Kerangka visual bersama** memakai komponen kelas One Day Tour yang sama pada semua halaman tur. Seluruh layout, komponen, dan aturan visual keluarga berada dalam satu stylesheet: `assets/css/pages/one-day-tour.css`. Tidak ada stylesheet override kedua. Tidak ada stylesheet, komponen, atau halaman Bedugul yang menjadi sumber master.
 - Identitas template ditandai pada elemen `main` melalui `data-template-name="One Day Tour Template"` dan `data-template-id="one-day-tour-template"`. Bagian konten memiliki penanda `data-template-section` agar dapat dikenali secara konsisten.
 
 Template tidak boleh menyalin markup navbar/footer ke halaman tur baru. Perubahan pada komponen global hanya dilakukan pada sumber globalnya.
@@ -92,7 +92,6 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 
 **Belum dikerjakan dan sengaja ditunda:**
 - Desain ulang dan konfigurasi khusus One Day Tour Hero.
-- Ekstraksi CSS Bedugul menjadi stylesheet keluarga yang benar-benar reusable.
 - Pemisahan seluruh konten Bedugul menjadi data konfigurasi/CMS dan integrasi renderer lintas produk.
 - Pembuatan halaman tur lain dari template.
 - Persetujuan final desain setelah pemeriksaan visual lintas breakpoint.
@@ -328,3 +327,13 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 - Data preview memakai contoh **Ubud Cultural Discovery** yang dipulihkan dari versi master demo terisi dalam riwayat Git. Semua harga/konten contoh hanya ilustrasi; bukan produk aktif atau penawaran.
 - Renderer dibatasi pada halaman dengan `data-template-id="one-day-tour-template"`. Script preview tidak dimasukkan ke `head` atau `tail` halaman turunan, sehingga konten produk dan hasil generator tidak terpengaruh.
 - Kontrak 11 slot master tidak berubah. `scripts/one-day-tour-template-preview-smoke.mjs` memastikan setiap slot memiliki konten demo dan renderer dimuat pada halaman master.
+
+
+## Konsolidasi master dan stylesheet — 2 Januari 2027
+
+- `one-day-tour-template.html` adalah satu-satunya master struktur untuk seluruh keluarga One Day Tour. Bedugul adalah halaman turunan penuh, setara dengan halaman turunan lainnya; bukan pengecualian dan bukan master alternatif.
+- Semua halaman turunan, termasuk `bedugul-tour.html`, menggunakan satu stylesheet keluarga: `assets/css/pages/one-day-tour.css`. File override `one-day-tour-master.css` dihapus setelah seluruh aturannya digabungkan secara berurutan ke stylesheet tunggal agar urutan cascade dan hasil visual tetap sama.
+- Aturan itinerary, paket, Why Choose, dan FAQ adalah aturan bersama keluarga One Day Tour. Komentar/penamaan tidak boleh menyebut Bedugul sebagai pemilik aturan visual bersama.
+- CTA paket WhatsApp kini disimpan dalam data section `tour-packages`. Generator dan preview tidak lagi menulis ulang markup CTA melalui JavaScript; keduanya merender markup data yang sama.
+- `one-day-tour-template-preview.js` tetap diperlukan hanya untuk memuat data preview ke 11 slot master. `locale.js` dan `global-shell.js` tetap menjadi dependensi global. Script review/live Bedugul tetap khusus fungsi produk Bedugul dan tidak dimuat oleh master atau halaman tur lain.
+- Perubahan CSS bersama wajib mempertahankan urutan section, nilai style, breakpoint, dan tampilan semua turunan. Uji kesamaan master/data/generated HTML dan jalankan workflow GitHub Pages sebelum menyatakan selesai.
