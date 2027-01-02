@@ -2406,3 +2406,9 @@ Catatan CI tambahan
 - Seluruh markup data lokasi tambahan dari percobaan keliru dibuang. Tidak menambahkan nama kawasan, alamat, atau label lokasi ke kartu.
 - Tipografi kategori: 12px desktop, 11px mobile, font-weight 400, letter-spacing 0, line-height 1 agar ringkas dan tidak tampak membesar.
 - Tetap menggunakan CSS bersama yang sama; Hero dan file CSS/JS lain tidak diubah. Generator memakai cache-buster baru.
+
+
+## Koreksi tegas kartu Featured Destinations — 2 Januari 2027
+- [ ] Kartu hanya menampilkan label kategori di kiri bawah dalam gambar; tidak boleh ada label lokasi, alamat, ikon pin, atau field lokasi tambahan di bagian kartu.
+- [ ] Source smoke memeriksa keseluruhan markup setiap kartu dan menolak markup lokasi terpisah.
+- [ ] Seluruh halaman turunan dihasilkan ulang dari master; validasi JSON, source smoke, browser smoke, dan deployment harus lulus sebelum dinyatakan selesai.

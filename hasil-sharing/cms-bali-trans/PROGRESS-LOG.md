@@ -2165,3 +2165,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Seluruh markup data lokasi tambahan dari percobaan keliru dibuang. Tidak menambahkan nama kawasan, alamat, atau label lokasi ke kartu.
 - Tipografi kategori: 12px desktop, 11px mobile, font-weight 400, letter-spacing 0, line-height 1 agar ringkas dan tidak tampak membesar.
 - Tetap menggunakan CSS bersama yang sama; Hero dan file CSS/JS lain tidak diubah. Generator memakai cache-buster baru.
+
+
+## 2 Januari 2027 — audit ulang larangan teks lokasi pada kartu One Day Tour
+- Audit ulang terhadap seluruh 10 data halaman: tidak ditemukan markup lokasi terpisah (elemen em, ikon pin, atau class lokasi) di kartu; label kategori tetap berada di dalam gambar.
+- Ditemukan markup penutup span berlebih pada 7 berkas data yang merusak struktur HTML kartu. Perbaikan menghapus penutup liar tanpa mengubah judul destinasi, deskripsi, gambar, atau konten lain.
+- CSS legacy untuk teks lokasi (tour-recommendation-body em) dihapus. Smoke test diperketat agar memeriksa keseluruhan kartu dan gagal bila teks/markup lokasi terpisah muncul kembali.
+- Status validasi dan deployment menunggu workflow; belum menyatakan halaman live selesai.
