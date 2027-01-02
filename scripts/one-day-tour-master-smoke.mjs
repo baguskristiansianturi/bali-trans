@@ -45,7 +45,7 @@ for(const file of dataFiles){
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
- assert.ok(html.includes('one-day-tour-master.css?v=20270102-hero-compact-spacing-1'),file+' must load the current shared master stylesheet');
+ assert.ok(html.includes('one-day-tour-master.css?v=20270102-shared-category-label-11px-1'),file+' must load the current shared master stylesheet');
  for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
@@ -70,6 +70,10 @@ assert.doesNotMatch(destinationCardCss,/tour-recommendation-body em/,'Destinatio
 assert.match(destinationCardCss,/\.tour-editorial-inner h2\{margin:0 0 12px;color:var\(--ink\);font-size:clamp\(23px,2\.6vw,30px\);font-weight:550/s,'Editorial heading must share section heading typography');
 assert.match(destinationCardCss,/\.tour-editorial-inner p\{margin:0 0 14px;color:var\(--body\);font-size:14px;font-weight:400;line-height:1\.9\}/,'Editorial copy must use shared body color and size');
 const masterCss=fs.readFileSync('assets/css/pages/one-day-tour-master.css','utf8');
+assert.doesNotMatch(masterHtml,/<style>[\s\S]*?tour-recommendation-overlay small/i,'Category label styling must not be isolated in the preview document head');
+assert.match(masterHtml,/one-day-tour-master\.css\?v=20270102-shared-category-label-11px-1/,'Master preview must load the current shared family stylesheet');
+assert.match(masterCss,/\.one-day-tour-page \.tour-recommendation-overlay small\s*\{[^}]*font-size:\s*11px\s*!important;[^}]*text-transform:\s*lowercase/s,'Every One Day Tour category label must be lowercase and exactly 11px at all viewports');
+
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*background:\s*transparent/s,'Tour Highlights panel must have no background');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*margin:\s*40px auto 0/s,'Tour Highlights must begin 40px below the Hero');
 assert.match(masterCss,/\.one-day-tour-page > \.one-day-tour-hero \.bt-hero-copy\s*\{[^}]*padding:\s*30px 0 60px/s,'Hero copy must use 30px top and 60px bottom spacing');
