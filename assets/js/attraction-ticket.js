@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const cards=[...document.querySelectorAll('#tc-ticket-grid .tc-card, .tc-trip-group:not(#tc-group-family):not(#tc-group-wildlife):not(#tc-group-culture) .tc-card, #tc-group-wildlife .tc-card, #tc-group-culture .tc-card')];
+ const cards=[...document.querySelectorAll('.tc-trip-group .tc-card')];
  const search=document.getElementById('tc-ticket-search');
  const clear=document.getElementById('tc-search-clear');
  const count=document.getElementById('tc-result-count');
