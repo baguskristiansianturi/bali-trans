@@ -19,6 +19,7 @@ try{
  await page.route('https://bali-trans-api-production.up.railway.app/**',route=>route.fulfill({status:200,contentType:'application/json',body:'{"items":[]}'}));
  await page.goto('http://127.0.0.1:'+port+'/bali-tour-package.html',{waitUntil:'domcontentloaded'});
  await page.locator('.btpw-card').first().waitFor({timeout:15000});
+ await page.waitForFunction(()=>document.getElementById('btpw-package-search')?.dataset.ready==='true',{timeout:10000});
  assert.equal(await page.locator('.btpw-card').count(),8,'all eight package cards should render');
  for(const width of [390,768,1280]){
   await page.setViewportSize({width,height:900});
