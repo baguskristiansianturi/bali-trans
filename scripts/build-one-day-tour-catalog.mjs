@@ -35,6 +35,4 @@ const cards=groups.map(group=>{
 if((cards.match(/class="tc-card"/g)||[]).length!==records.length)throw new Error('Rendered catalog card count does not match product data');
 const output=template.replace(marker,cards).replace('<meta name="robots" content="noindex,follow">','');
 fs.writeFileSync('bali-day-tours.html',output);
-const legacyRedirect='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=./bali-day-tours.html"><link rel="canonical" href="https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html"><title>Moving to Bali Day Tours | Bali Trans</title><script>window.location.replace("./bali-day-tours.html");</script></head><body><p>This catalogue has moved. <a href="./bali-day-tours.html">Continue to Bali Day Tours</a>.</p></body></html>';
-fs.writeFileSync('bali-one-day-tour.html',legacyRedirect);
-console.log('Generated bali-day-tours.html with '+records.length+' published tour pages and a legacy redirect.');
+console.log('Generated bali-day-tours.html with '+records.length+' published tour pages.');
