@@ -1,3 +1,11 @@
+## 3 Januari 2027 — proporsi kartu destinasi One Day Tour pada mobile
+
+- [x] Memperbarui hanya breakpoint mobile (maksimal 700px) pada stylesheet keluarga One Day Tour: frame foto menjadi 35% lebar kartu dan konten teks berada di kolom kanan.
+- [x] Memindahkan tampilan label kategori secara visual ke kolom kanan, di atas judul; deskripsi tetap di bawah judul.
+- [x] Menjaga breakpoint desktop dan aturan layout desktop tetap tidak berubah.
+- [x] Memperbarui cache version stylesheet pada master dan menambahkan regression check untuk proporsi 35%, posisi label, dan susunan teks mobile.
+- [ ] Menunggu validasi, build seluruh halaman turunan, deployment GitHub Pages, dan pemeriksaan hasil publik.
+
 ## 3 Januari 2027 — koreksi tautan dan CTA kartu “Pilihan One Day Tour lainnya”
 
 - [x] Mengoreksi aturan tujuan kartu: tautan hanya ditampilkan bila tersedia halaman detail One Day Tour yang benar-benar sesuai dengan nama pilihan.
