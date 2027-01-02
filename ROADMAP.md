@@ -1054,3 +1054,11 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Layout stylesheet bersama dipindahkan dari nama `bedugul-tour.css` ke `assets/css/pages/one-day-tour.css` dan referensi master + sembilan halaman produk diperbarui.
 - [x] Identitas `data-template-name` pada master diseragamkan menjadi `One Day Tour Template`.
 - [ ] Refactor berikutnya wajib menghapus duplikasi markup halaman produk dengan sistem data + generator yang membaca master tunggal; belum boleh diklaim selesai sebelum implementasi, regression test struktur/isi, dan deployment live berhasil diverifikasi.
+
+
+## 2 Januari 2027 — One Day Tour single-master build
+
+- `one-day-tour-template.html` kini memegang kerangka utama 11 section tingkat atas; FAQ tetap menjadi bagian dari Why Choose.
+- `scripts/build-one-day-tour-pages.mjs` membangun ulang sembilan halaman produk dari kerangka master pada proses deploy GitHub Pages dan proses validasi.
+- `scripts/one-day-tour-master-smoke.mjs` memeriksa slot master dan hasil render seluruh sembilan halaman.
+- Seluruh konten produk dipertahankan dari halaman asal sebagai isi slot. Pemodelan konten tiap kartu/field menjadi JSON terstruktur belum termasuk dalam perubahan renderer ini.

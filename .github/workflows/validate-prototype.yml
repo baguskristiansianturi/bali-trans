@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Build One Day Tour product pages from the single master
+        run: node scripts/build-one-day-tour-pages.mjs
+
       - name: Check One Day Tour single-master renderer
         run: node scripts/one-day-tour-master-smoke.mjs
 
