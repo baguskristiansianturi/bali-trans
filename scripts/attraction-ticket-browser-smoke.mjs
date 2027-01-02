@@ -26,7 +26,7 @@ try{
  assert.equal(await page.locator('.bt-site-header').count(),1,'shared header should mount once');
  assert.equal(await page.locator('.bt-site-footer').count(),1,'shared footer should mount once');
  const footerProductRoutes=await page.locator('.bt-footer-products > a').evaluateAll(links=>links.map(link=>new URL(link.href).pathname));
- assert.deepEqual(footerProductRoutes,['/bali-trans/bali-day-tours.html','/bali-trans/bali-tour-package.html','/bali-trans/bali-activities-tour.html','/bali-trans/bali-private-transport.html','/bali-trans/tiket-atraksi-bali.html'],'shared footer should expose the five active catalogues in order');
+ assert.deepEqual(footerProductRoutes,['/bali-day-tours.html','/bali-tour-package.html','/bali-activities-tour.html','/bali-private-transport.html','/tiket-atraksi-bali.html'],'shared footer should expose the five active catalogues in order');
  assert.equal(await page.locator('.bt-footer-products > .bt-footer-maintenance').count(),1,'only one product should remain in maintenance');
  assert.equal(await page.locator('.bt-footer-products > .bt-footer-maintenance small').evaluate(el=>getComputedStyle(el).fontSize),'9px','remaining maintenance label should retain the 9px status style');
  assert.ok(await page.locator('#btMegaMenu a[href*="tiket-atraksi-bali.html"]').count()>=1,'shared mega menu should link to Attraction Ticket');
