@@ -10,6 +10,15 @@ for(const id of ids){
   assert.ok(typeof data.sections[id]==='string' && data.sections[id].trim().length>0,'preview section empty: '+id);
 }
 assert.deepEqual(Object.keys(data.sections).sort(),ids.slice().sort(),'preview data must contain exactly the 11 master sections');
+const cards=[...data.sections['featured-destinations'].matchAll(/<article class="tour-recommendation-card">([\s\S]*?)<\/article>/g)];
+assert.ok(cards.length>0,'preview must contain destination cards');
+for(const [index,card] of cards.entries()){
+ const media=card[1].match(/<div class="tour-recommendation-media">([\s\S]*?)<\/div>/)?.[1]||'';
+ assert.match(media,/<span class="tour-recommendation-overlay"><small>[^<]+<\/small><em><i class="fas fa-map-marker-alt"[^>]*><\/i>[^<]+<\/em><\/span>/,'preview destination '+(index+1)+' must have category and location overlay');
+ assert.doesNotMatch(card[1],/<small>DESTINASI\s+\d+/i,'preview must not show numbered destination labels');
+}
+assert.match(data.sections['editorial-summary'],/class="tour-editorial-inner"/,'preview Editorial Summary must use shared typography class');
+assert.doesNotMatch(data.sections['editorial-summary'],/bedugul-editorial-inner/,'preview must not use a page-specific editorial class');
 assert.ok(html.includes('one-day-tour-template-preview.js'),'master must load its preview renderer');
 assert.ok(js.includes('one-day-tour-template-preview.json'),'preview renderer must load sample data');
 assert.ok(js.includes('data-template-id="one-day-tour-template"'),'preview renderer must be scoped to the master page');

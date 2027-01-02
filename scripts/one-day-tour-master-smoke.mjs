@@ -50,6 +50,24 @@ for(const file of dataFiles){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
 }
+const baseCss=fs.readFileSync('assets/css/pages/one-day-tour.css','utf8');
+for(const file of dataFiles){
+ const data=JSON.parse(fs.readFileSync('data/one-day-tours/'+file,'utf8'));
+ const cards=[...data.sections['featured-destinations'].matchAll(/<article class="tour-recommendation-card">([\s\S]*?)<\/article>/g)];
+ assert.ok(cards.length>0,file+' must contain featured destination cards');
+ for(const [index,card] of cards.entries()){
+  const media=card[1].match(/<div class="tour-recommendation-media">([\s\S]*?)<\/div>/)?.[1]||'';
+  const body=card[1].match(/<span class="tour-recommendation-body">([\s\S]*?)<\/span><\/article>/)?.[1]||'';
+  assert.match(media,/<span class="tour-recommendation-overlay"><small>[^<]+<\/small><em><i class="fas fa-map-marker-alt"[^>]*><\/i>[^<]+<\/em><\/span>/,file+' destination '+(index+1)+' must show category and location over its image');
+  assert.doesNotMatch(card[1],/<small>DESTINASI\s+\d+/i,file+' must not use numbered destination labels');
+  assert.doesNotMatch(body,/<small>|<em>/,file+' category and location must not remain in the text body');
+ }
+ assert.match(data.sections['editorial-summary'],/class="tour-editorial-inner"/,file+' Editorial Summary must use the shared typography class');
+}
+assert.match(baseCss,/\.tour-places-section \.tour-recommendation-overlay small\{[^}]*font-size:12px/s,'Desktop destination overlay must be 12px');
+assert.match(baseCss,/\.tour-places-section \.tour-recommendation-overlay small,.one-day-tour-page \.tour-places-section \.tour-recommendation-overlay em\{[^}]*font-size:11px/s,'Mobile destination overlay must be 11px');
+assert.match(baseCss,/\.tour-editorial-inner h2\{margin:0 0 12px;color:var\(--ink\);font-size:clamp\(23px,2\.6vw,30px\);font-weight:550/s,'Editorial heading must share section heading typography');
+assert.match(baseCss,/\.tour-editorial-inner p\{margin:0 0 14px;color:var\(--body\);font-size:14px;font-weight:400;line-height:1\.9\}/,'Editorial copy must use shared body color and size');
 const masterCss=fs.readFileSync('assets/css/pages/one-day-tour-master.css','utf8');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*background:\s*transparent/s,'Tour Highlights panel must have no background');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*margin:\s*40px auto 0/s,'Tour Highlights must begin 40px below the Hero');

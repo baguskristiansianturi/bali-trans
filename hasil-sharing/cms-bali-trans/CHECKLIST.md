@@ -2384,3 +2384,11 @@ Catatan CI tambahan
 - Tinggi Hero kini mengikuti tinggi konten dan jarak tersebut. Minimum height global dan ruang kosong vertikal berlebih dinonaktifkan khusus Hero One Day Tour; tidak ada tinggi tetap baru.
 - Aturan berada di stylesheet master dan diwariskan seluruh halaman hasil generator. Cache-buster, generator, smoke test struktur, serta browser regression diperbarui.
 - Tour Highlights tetap berjarak 40px setelah batas Hero; jarak antar-section setelahnya tetap 60px.
+
+
+## 2 Januari 2027 — kategori dan lokasi overlay kartu tempat One Day Tour
+- Label DESTINASI 01/02/dst. diganti dengan kategori faktual setiap tempat, misalnya Pantai, Pura, Air Terjun, Danau, Sawah Terasering, Landmark, dan Spot Panorama.
+- Kategori dan nama area/lokasi kini berada pada overlay kiri bawah di atas foto; teks putih dengan bayangan gelap halus, 12px desktop dan 11px mobile. Nama tempat dan deskripsi tetap di area isi kartu.
+- Perubahan diterapkan pada seluruh 10 sumber data halaman One Day Tour dan data pratinjau master; markup kartu menggunakan pembungkus media reusable, bukan label di atas judul.
+- Editorial Summary memakai class master yang sama pada halaman preview dan halaman produk. Heading mengikuti tipografi heading section; paragraf memakai font Inter dari root, ukuran 14px, warna body bersama, dan line-height 1.9.
+- Aturan lama pada selector stylesheet bersama diedit langsung; tidak menambah file CSS/JS atau override tambalan. Cache-buster base stylesheet, generator, smoke test, dan dokumentasi disinkronkan.
