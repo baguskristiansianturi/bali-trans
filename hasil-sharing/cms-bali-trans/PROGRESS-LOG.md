@@ -1932,3 +1932,14 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Browser smoke katalog lulus pada viewport 320, 390, 768, dan 1280 px; pencarian Handara dan reset pencarian lulus.
 - SEO Monitor run `53260202360` SUCCESS.
 - Validasi repository run `53260202282` FAILURE hanya pada tes terpisah `Run rental master shell and desktop sticky layout tests` dengan assertion `desktop: live date strip remains visible on desktop only`. Build dan seluruh tes katalog yang relevan lulus sebelumnya; kegagalan tersebut bukan berasal dari perubahan katalog.
+
+
+## 2 Januari 2027 — penghapusan permanen URL katalog lama dan pembaruan footer
+
+- Menghapus `bali-one-day-tour.html` dari repository. Keputusan terbaru adalah tidak mempertahankan redirect; URL lama tidak boleh dibuat ulang.
+- Generator katalog dibersihkan sehingga hanya menulis `bali-day-tours.html`.
+- Script katalog diubah namanya menjadi `assets/js/bali-day-tours.js`; template katalog memakai nama baru dan file `assets/js/bali-one-day-tour.js` dihapus.
+- Smoke test katalog kini memastikan file URL dan script lama tidak ada setelah build.
+- Footer Produk & Layanan diganti menjadi lima tautan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, Bali Attraction Ticket. Duplikasi label Activities Tour dihindari.
+- Bali Activities Tour menuju katalog `bali-activity/`; Bali Attraction Ticket menuju bagian kategori `bali-activity/#kategori` sementara belum ada halaman tiket khusus; Bali Private Transport menuju `private-transport.html`.
+- Shared-shell browser smoke ditambah assertion urutan dan href footer. Status test/deploy menunggu workflow commit perubahan.
