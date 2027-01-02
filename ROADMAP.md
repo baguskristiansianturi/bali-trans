@@ -19,7 +19,7 @@
 ## 1 Januari 2027 — pembentukan One Day Tour Template
 
 - [x] Menetapkan nama template **One Day Tour Template** dengan identitas teknis `one-day-tour-template`.
-- [x] Menjadikan `bedugul-tour.html` sebagai sumber struktur/desain master keluarga One Day Tour tanpa mengubah URL publiknya.
+- [x] [CATATAN HISTORIS — DIGANTIKAN 2 JANUARI 2027] Pernah menjadikan `bedugul-tour.html` sebagai acuan; keputusan ini dibatalkan. Master tunggal adalah `one-day-tour-template.html`.
 - [x] Memberi penanda teknis pada elemen `main` dan setiap section: Hero, Tour Highlights, Tour Overview, Featured Destinations, Tour Itinerary, Tour Packages & Pricing, Why Choose This Tour, Frequently Asked Questions, Customer Reviews, Closing CTA, Related One Day Tours, dan Editorial Summary.
 - [x] Memetakan Navbar dan Footer sebagai komponen global yang tetap dipanggil dari `assets/js/global-shell.js` dan ditata oleh `assets/css/global-shell.css`; tidak dibuat salinan lokal.
 - [x] Membuat spesifikasi struktur dan kontrak pemakaian ulang di `MASTER/05-WEBSITE/ONE-DAY-TOUR-TEMPLATE.md`, lalu mencatatnya di Template Registry dan Master Catalog.
@@ -701,7 +701,7 @@ Catatan suite repository — 1 Januari 2027
 
 ## 1 Januari 2027 — Koreksi kesamaan layout One Day Tour Template
 
-- [x] Struktur 12 section pada `one-day-tour-template.html` diselaraskan kembali dengan urutan dan class section `bedugul-tour.html` sebagai master visual.
+- [x] [CATATAN HISTORIS — DIGANTIKAN 2 JANUARI 2027] Penyelarasan lama pernah memakai Bedugul sebagai pembanding; kebijakan saat ini melarang Bedugul menjadi master atau acuan.
 - [x] Memulihkan struktur hero dengan background dan dua CTA, panel informasi di sisi itinerary, kontrol carousel ulasan, lima kartu tur terkait, serta wrapper editorial.
 - [x] Konten spesifik Bedugul diganti dengan placeholder template; aset gambar contoh menggunakan placeholder netral. `bedugul-tour.html` tidak diubah.
 - [x] Menghapus script khusus Bedugul dari halaman template; hanya locale dan global shell yang dimuat.
@@ -721,7 +721,7 @@ Catatan suite repository — 1 Januari 2027
 ## 1 Januari 2027 — kartu destinasi One Day Tour menjadi enam
 - [x] Section destinasi pada `one-day-tour-template.html` kini menampilkan enam kartu contoh dalam grid responsif.
 - [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
-- [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
+- [x] [CATATAN HISTORIS — DIGANTIKAN 2 JANUARI 2027] Perubahan master wajib mengalir dari `one-day-tour-template.html` ke seluruh halaman turunan, termasuk Bedugul.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
 
 
@@ -742,7 +742,7 @@ Catatan suite repository — 1 Januari 2027
 
 ## 1 Januari 2027 — koreksi master One Day Tour dan propagasi ke Bedugul
 
-- [x] Menegaskan `one-day-tour-template.html` sebagai sumber master; `bedugul-tour.html` adalah halaman turunan, bukan master.
+- [x] Menegaskan `one-day-tour-template.html` sebagai satu-satunya master; seluruh halaman produk, termasuk Bedugul, adalah turunan.
 - [x] Memusatkan palet editorial master ke `assets/css/pages/one-day-tour-master.css` tanpa selector yang hanya menargetkan halaman preview.
 - [x] Memuat stylesheet master bersama pada `one-day-tour-template.html` dan `bedugul-tour.html`, sehingga judul section konten menjadi hitam 100% dan deskripsi menjadi hitam 80%; hero dan closing CTA tetap dikecualikan.
 - [x] Menghapus stylesheet palet lama yang hanya berlaku untuk preview agar tidak ada sumber aturan ganda.
