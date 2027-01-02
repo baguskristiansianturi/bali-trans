@@ -1135,3 +1135,13 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Deployment commit `dc40234223840e8a39a326e50abe2a18af89cd6a` berhasil dipublikasikan ke GitHub Pages (run `53258849473`, SUCCESS).
 - [x] Build master produk dan katalog serta smoke test responsif/pencarian katalog lulus; smoke test memverifikasi jarak luar CTA 50px pada desktop dan mobile (run `53258849458`, step katalog SUCCESS).
 - [x] SEO Monitor SUCCESS (run `53258849477`). Validasi repository penuh masih berjalan saat pencatatan.
+
+
+## 2 Januari 2027 — rebranding katalog menjadi Bali Day Tours
+
+- Nama publik katalog ditetapkan **Bali Day Tours** dengan SEO title `Bali Day Tours – Private Full-Day Trips | Bali Trans` dan H1 `Bali Day Tours`.
+- URL kanonis dipindahkan ke `bali-day-tours.html`; `bali-one-day-tour.html` dipertahankan sebagai redirect noindex ke URL baru agar tautan lama tetap aman.
+- Master katalog dipindahkan ke `bali-day-tours-template.html`; generator tetap memakai sembilan data produk One Day Tour sebagai sumber kartu.
+- Copy pembuka dan editorial diubah ke bahasa Inggris dengan istilah Full-Day Tour dan One-Day Tour sebagai variasi pendukung.
+- Shared navigation, homepage CTA, private tour links, sitemap, inventory, dan smoke tests diselaraskan. Klasifikasi empat grup produk tetap sama.
+- Deployment dan tes spesifik katalog masih menunggu verifikasi setelah perubahan.
