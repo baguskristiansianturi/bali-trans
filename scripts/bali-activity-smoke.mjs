@@ -26,7 +26,7 @@ try {
       title: document.querySelector('.td-hero h1')?.textContent?.trim() || '',
       categoryCards: document.querySelectorAll('#tdResultsGrid .td-home-category-card').length,
       destinationCards: document.querySelectorAll('#tdResultsGrid .td-home-destination-card').length,
-      activityRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href') === 'bali-activity/'),
+      activityRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href') === 'bali-activities-tour.html'),
       destinationRoute: [...document.querySelectorAll('#tdResultsGrid a')].some(a => a.getAttribute('href')?.includes('page=destinations')),
       search: !!document.querySelector('#tdSearchInput')
     }));
@@ -61,9 +61,9 @@ try {
       robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
     }));
     if (activityMetrics.scrollWidth > activityMetrics.width + 1) throw new Error(viewport.name + ' Activity catalogue horizontal overflow: ' + JSON.stringify(activityMetrics));
-    if (!activityMetrics.title || activityMetrics.cards < 1 || !activityMetrics.canonical.endsWith('/bali-activities-tour.html') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' Bali Activities Tour catalogue is incomplete: ' + JSON.stringify(activityMetrics));
-    await activityPage.locator('#tc-activity-search').fill('rafting');
-    await activityPage.waitForFunction(() => [...document.querySelectorAll('#tc-activity-grid .tc-card')].some(card => !card.hidden));
+    if (!activityMetrics.title || activityMetrics.cards !== 14 || !activityMetrics.canonical.endsWith('/bali-activities-tour.html') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' Bali Activities Tour catalogue is incomplete: ' + JSON.stringify(activityMetrics));
+    await activityPage.locator('#tc-activity-search').fill('banana boat');
+    await activityPage.waitForFunction(() => [...document.querySelectorAll('#tc-activity-grid .tc-card')].some(card => !card.hidden && card.textContent.toLowerCase().includes('banana boat')));
     const visibleActivityCards = await activityPage.locator('#tc-activity-grid .tc-card:not([hidden])').count();
     if (visibleActivityCards < 1) throw new Error(viewport.name + ' Activity & Experience search returned no rafting result');
     console.log('PASS Activity & Experience catalogue ' + viewport.name + ': dedicated URL, independent search, responsive cards, shared shell, and no overflow');
