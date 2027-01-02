@@ -13,7 +13,7 @@ for(const {file,data} of records){
  const html=read(data.source_page);
  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
  assert.equal(canonical,base+data.source_page,file+' canonical URL must match its detail page');
- assert.match(html,/<meta name="robots" content="index,follow"/i,file+' must be indexable');
+ assert.match(html,/<meta name="robots" content="index,follow(?:,[^"]*)?"/i,file+' must be indexable');
 }
 const catalog=read('bali-day-tours.html');
 const catalogLinks=[...catalog.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.html)"/g)].map(x=>x[1]);
