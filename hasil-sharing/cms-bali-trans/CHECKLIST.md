@@ -1,3 +1,12 @@
+## 3 Januari 2027 — penyamaan struktur dan komponen seluruh halaman One Day Tour
+
+- [x] Memastikan seluruh 10 halaman detail dibangun ulang dari `one-day-tour-template.html` melalui generator master + data produk; konten produk tetap dipertahankan.
+- [x] Memperketat pemeriksaan sinkronisasi: setiap HTML turunan harus identik dengan hasil render deterministik master + JSON, memakai satu stylesheet keluarga dan 11 section dalam urutan baku.
+- [x] Memperbaiki adapter CMS Bedugul agar tidak membuat elemen/tag baru, tidak menambah banner markup, dan tidak menyembunyikan section master; komponen berulang diperbarui dari clone prototype master.
+- [x] Memastikan CTA CMS hanya memperbarui text node yang sudah ada pada master.
+- [x] Menambahkan regression check agar adapter Bedugul tidak menggunakan `document.createElement`, `document.createTextNode`, atau mutasi `.hidden`.
+- [ ] Menunggu seluruh source smoke, page-sync smoke, browser smoke One Day Tour, dan deployment GitHub Pages pada commit rilis terbaru. Status visual live belum dinyatakan selesai sebelum verifikasi.
+
 ## Kontrak aktif — One Day Tour (2 Januari 2027)
 
 - [x] Semua 10 file data produk dimigrasikan ke schema_version 3: source_page, seo, catalog, content, integrations. Tidak ada field head/sections/tail dan tidak ada HTML, class, style, SVG, atau icon glyph di JSON.
