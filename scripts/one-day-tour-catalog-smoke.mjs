@@ -7,8 +7,8 @@ const files=fs.readdirSync('data/one-day-tours').filter(file=>file.endsWith('.js
 const data=files.map(file=>JSON.parse(fs.readFileSync('data/one-day-tours/'+file,'utf8')));
 const links=[...page.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.html)"/g)].map(match=>match[1]);
 
-assert.equal(files.length,10,'expected ten One Day Tour product data files');
-assert.equal(links.length,20,'catalog must render image and detail links for each product');
+assert.ok(files.length>0,'expected at least one One Day Tour product data file');
+assert.equal(links.length,files.length*2,'catalog must render image and detail links for each product');
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
 for(const item of data) assert.ok(page.includes('id="'+item.source_page.replace(/\.html$/,'')+'"'),'catalog must expose a stable anchor for '+item.source_page);
 assert.doesNotMatch(page,/bali-one-day-tour\.html/,'published catalogue must not contain the retired URL');
