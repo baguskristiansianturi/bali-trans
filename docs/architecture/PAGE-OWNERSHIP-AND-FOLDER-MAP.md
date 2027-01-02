@@ -61,6 +61,7 @@ The multi-day tour source module is physically grouped at `produk-dan-layanan/pa
 | `full-day-tour-bali.html` | `full-day-tour-bali` | KEEP; One Day Tour catalogue |
 | `bedugul-tour.html` | `bedugul-tour` | KEEP; Bedugul detail |
 | `nusadua-and-ubud-tour.html` | `nusadua-and-ubud-tour` | KEEP; Nusa Dua and Ubud detail generated from shared One Day Tour master and JSON content |
+| `rafting-and-ubud-tour.html` | `rafting-and-ubud-tour` | KEEP; Rafting & Ubud combination detail generated from shared One Day Tour master and semantic JSON content |
 | `paket-tour-detail.html?slug=...` | `paket-tour-detail` + CMS product slug | KEEP; shared CMS detail renderer |
 | `bedugul-booking.html` | `bedugul-booking` | NOINDEX; booking flow |
 
