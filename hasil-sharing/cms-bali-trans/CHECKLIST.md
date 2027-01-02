@@ -2444,3 +2444,13 @@ Catatan CI tambahan
 - [x] Menyeragamkan struktur review Lovina dan West and East Nusa Penida dengan komponen master tanpa membuat testimoni atau rating baru.
 - [x] Memperketat smoke test untuk memeriksa komponen wajib per section pada setiap record dan melarang catatan itinerary di section destinasi.
 - [ ] Menunggu source smoke, browser regression seluruh halaman, dan deployment Pages.
+
+
+### Hasil verifikasi perbaikan komponen internal — 2 Januari 2027
+
+- [x] Renderer membangun ulang seluruh 10 halaman dari master.
+- [x] Source smoke komponen internal lulus.
+- [x] Browser smoke seluruh halaman One Day Tour yang tercakup workflow lulus: Bedugul, Ubud & Bedugul, Nusa Dua & Ubud, North Waterfall & Bedugul, Bedugul & Jatiluwih, Bedugul & Tanah Lot, East Nusa Penida, West Nusa Penida, serta West and East Nusa Penida (empat viewport untuk dua halaman Nusa Penida).
+- [x] GitHub Pages deployment run **7494** berhasil untuk commit `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`.
+- [ ] Validasi penuh repository masih berjalan pada saat catatan ini dibuat; hasil akhir suite penuh akan dicatat setelah selesai.
+- [!] Pemeriksaan visual manual langsung melalui browser eksternal tidak tersedia pada sesi ini; jangan mengklaim inspeksi visual langsung telah dilakukan.
