@@ -1093,3 +1093,11 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Menyediakan pengalihan dari URL lama `full-day-tour-bali.html` dan memperbarui canonical katalog, sitemap, serta breadcrumb halaman turunan.
 - [x] Menyempurnakan tampilan katalog untuk desktop, tablet, dan mobile dengan grid kartu, filter kawasan, pencarian, serta navigasi kategori.
 - [ ] Menunggu hasil validasi otomatis, deployment GitHub Pages, dan pemeriksaan URL publik.
+
+
+## Label kategori katalog One Day Tour — 2 Januari 2027
+
+- Label baku untuk navigasi, judul kelompok, label pada setiap kartu, dan metadata `catalog.groupLabel`: **Normal Trip**, **Long Trip**, **Combinations Trip**, **Trip Antar Pulau**.
+- ID internal `normal`, `long`, `combination`, `island` dan klasifikasi rute setiap produk tetap; perubahan hanya menyelaraskan nama kategori yang tampil.
+- Bagian editorial “Jelajahi Bali dalam Satu Hari”: font 13px desktop, 12px mobile, warna `rgba(0,0,0,.7)`.
+- Renderer dan smoke test memeriksa konsistensi label kategori sampai ke kartu produk.

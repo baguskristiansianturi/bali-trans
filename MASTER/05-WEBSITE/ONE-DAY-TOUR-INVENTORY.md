@@ -154,3 +154,11 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - Katalog dibuat otomatis oleh `scripts/build-one-day-tour-catalog.mjs` dari metadata `catalog` pada setiap `data/one-day-tours/*.json`.
 - Jumlah kartu harus sama dengan jumlah data landing page; katalog aktif hanya menampilkan halaman produk yang memiliki file sumber dan tidak menambahkan rute placeholder.
 - URL lama `full-day-tour-bali.html` dipertahankan sebagai pengalihan ke URL baru dan tidak lagi menjadi URL kanonis.
+
+
+## Label kategori katalog One Day Tour — 2 Januari 2027
+
+- Label baku untuk navigasi, judul kelompok, label pada setiap kartu, dan metadata `catalog.groupLabel`: **Normal Trip**, **Long Trip**, **Combinations Trip**, **Trip Antar Pulau**.
+- ID internal `normal`, `long`, `combination`, `island` dan klasifikasi rute setiap produk tetap; perubahan hanya menyelaraskan nama kategori yang tampil.
+- Bagian editorial “Jelajahi Bali dalam Satu Hari”: font 13px desktop, 12px mobile, warna `rgba(0,0,0,.7)`.
+- Renderer dan smoke test memeriksa konsistensi label kategori sampai ke kartu produk.
