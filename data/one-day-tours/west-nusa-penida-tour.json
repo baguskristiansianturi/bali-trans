@@ -1,21 +1,66 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "source_page": "west-nusa-penida-tour.html",
-  "head": "<!doctype html>\n<html lang=\"id\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>West Nusa Penida Tour | Bali Day Tours - Bali Trans</title>\n<meta name=\"description\" content=\"Jelajahi Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach dalam West Nusa Penida Tour bersama Bali Trans.\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"canonical\" href=\"https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html\">\n<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:locale\" content=\"id_ID\">\n<meta property=\"og:url\" content=\"https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html\">\n<meta property=\"og:title\" content=\"West Nusa Penida Tour | Bali Trans\">\n<meta property=\"og:description\" content=\"West Nusa Penida Tour: perjalanan fast boat dari Sanur menuju Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach.\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta property=\"og:image\" content=\"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"TouristTrip\",\"name\":\"West Nusa Penida Tour\",\"description\":\"One day tour from Sanur to Kelingking Beach, Angel Billabong, Broken Beach, and Crystal Bay Beach in West Nusa Penida.\",\"itinerary\":{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Kelingking Beach\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Angel Billabong\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Broken Beach\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"Crystal Bay Beach\"}]},\"provider\":{\"@type\":\"Organization\",\"name\":\"Bali Trans\"}}</script>\n<meta name=\"twitter:title\" content=\"West Nusa Penida Tour | Bali Trans\">\n<meta name=\"twitter:description\" content=\"Jelajahi empat destinasi sisi barat Nusa Penida bersama Bali Trans.\">\n<link rel=\"stylesheet\" href=\"./assets/css/navigation.css?v=20261231-one-day-master-clean-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/pages/one-day-tour.css?v=20270102-one-day-tour-single-css-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/global-shell.css?v=20261231-master-shell-contract-2\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n\n</head>\n<body class=\"bt-one-day-tour-page bt-home-view\">\n",
-  "sections": {
-    "hero": "<img class=\"one-day-tour-hero-bg bt-hero-bg\" src=\"https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920\" alt=\"\" aria-hidden=\"true\" fetchpriority=\"high\" decoding=\"async\"><div class=\"bt-wrap bt-hero-copy\"><div class=\"bt-hero-content\"><nav class=\"tour-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"./index.html\">Beranda</a><span aria-hidden=\"true\">›</span><a href=\"./bali-day-tours.html\">Bali Day Tours</a><span aria-hidden=\"true\">›</span><span aria-current=\"page\">West Nusa Penida Tour</span></nav><span class=\"bt-eyebrow\">TRIP ANTAR PULAU · NUSA PENIDA BARAT</span><h1 id=\"tour-title\">West Nusa Penida Tour</h1><p>Explore the Iconic Coastal Highlights of West Nusa Penida</p><div class=\"one-day-tour-hero-actions\"><a class=\"tour-primary-cta one-day-tour-booking-cta\" href=\"#tour-pricing\">Lihat pilihan paket <svg class=\"one-day-tour-button-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"/></svg></a><a class=\"tour-primary-cta one-day-tour-itinerary-cta\" href=\"#tour-itinerary-title\">Lihat itinerary</a></div></div></div><span class=\"one-day-tour-hero-photo-credit\">Foto: Lucas Tran / Pexels</span>",
-    "tour-highlights": "<article class=\"tour-benefit\"><span><i class=\"fas fa-ship\" aria-hidden=\"true\"></i></span><div><strong>Fast boat Sanur–Nusa Penida</strong><p>Perjalanan antar pulau dengan jadwal penyeberangan yang dikonfirmasi operator.</p></div></article><article class=\"tour-benefit\"><span><i class=\"fas fa-umbrella-beach\" aria-hidden=\"true\"></i></span><div><strong>Kelingking Beach &amp; Crystal Bay</strong><p>Nikmati dua panorama pantai unggulan di sisi barat Nusa Penida.</p></div></article><article class=\"tour-benefit\"><span><i class=\"fas fa-camera\" aria-hidden=\"true\"></i></span><div><strong>Broken Beach</strong><p>Nikmati panorama tebing dan laut dari kawasan Broken Beach.</p></div></article><article class=\"tour-benefit\"><span><i class=\"fas fa-mountain\" aria-hidden=\"true\"></i></span><div><strong>Crystal Bay Beach</strong><p>Tutup perjalanan dengan suasana pantai dan panorama laut di sisi barat Nusa Penida.</p></div></article>",
-    "tour-overview": "<div class=\"tour-description-layout\"><div class=\"tour-description-copy\"><span class=\"tour-eyebrow\">PENGANTAR PERJALANAN</span><h2 id=\"tour-intro-title\">Menjelajahi Pantai dan Perbukitan Nusa Penida Barat</h2><p>West Nusa Penida Tour mengajak Anda menyeberang dari Pelabuhan Sanur menuju sisi barat Nusa Penida. Rute ini menggabungkan pantai berpasir putih, tebing pesisir, spot panorama Broken Beach, dan lanskap perbukitan.</p><p>Perjalanan mencakup Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach. Penyeberangan menggunakan fast boat dengan jadwal yang mengikuti konfirmasi operator dan kondisi laut.</p><p>Waktu penjemputan bergantung pada lokasi hotel. Jadwal kunjungan merupakan estimasi dan dapat berubah mengikuti antrean pelabuhan, cuaca, kondisi jalan pulau, serta waktu penyeberangan.</p></div><div class=\"tour-description-media\"><img src=\"https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&amp;fit=crop&amp;w=1200&amp;q=85\" alt=\"Panorama pantai dan tebing pesisir Nusa Penida\" loading=\"lazy\" decoding=\"async\"></div></div>",
-    "featured-destinations": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">4 DESTINASI UTAMA</span><h2 id=\"tour-places-title\">Tempat yang akan dikunjungi</h2><p>Empat persinggahan pilihan untuk menikmati pesisir barat dan perbukitan Nusa Penida.</p></div><div class=\"tour-recommendation-row\">\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"Pantai dan tebing Nusa Penida\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>PANTAI</small></span></div><span class=\"tour-recommendation-body\"><strong>Kelingking Beach</strong><span>Pantai berpasir putih yang dikelilingi tebing dan formasi batu karang.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"Panorama pantai Angel Billabong Nusa Penida\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>LAGUNA ALAM</small></span></div><span class=\"tour-recommendation-body\"><strong>Angel Billabong</strong><span>Nikmati panorama laut biru dan tebing kapur dari area pantai.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"Panorama tebing dan laut Nusa Penida\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>TEBING PESISIR</small></span></div><span class=\"tour-recommendation-body\"><strong>Broken Beach</strong><span>Formasi lengkungan batu alami yang membingkai laguna di tepi laut.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"Pantai Crystal Bay di Nusa Penida\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>PANTAI</small></span></div><span class=\"tour-recommendation-body\"><strong>Crystal Bay Beach</strong><span>Pantai dengan panorama laut yang luas dan suasana pesisir yang menenangkan.</span></span></article></div>",
-    "tour-itinerary": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">RANGKAIAN PERJALANAN</span><h2 id=\"tour-itinerary-title\">Itinerary West Nusa Penida Tour</h2><p>Seluruh waktu di bawah merupakan estimasi yang telah dimajukan 30 menit dari jadwal acuan. Waktu aktual mengikuti lokasi hotel, jadwal fast boat, cuaca, dan kondisi operasional.</p></div><div class=\"tour-itinerary-layout\"><div class=\"tour-timeline\"><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">06.00</div><div class=\"tour-timeline-copy\"><h3>Penjemputan di hotel</h3><p>Penjemputan menyesuaikan lokasi hotel dan waktu tempuh menuju Pelabuhan Sanur.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">07.00</div><div class=\"tour-timeline-copy\"><h3>Tiba di Pelabuhan Sanur dan check-in fast boat</h3><p>Lakukan check-in dan ikuti arahan operator fast boat.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">07.30</div><div class=\"tour-timeline-copy\"><h3>Penyeberangan fast boat menuju Nusa Penida</h3><p>Berangkat menuju Nusa Penida sesuai jadwal dan kondisi penyeberangan.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">08.30</div><div class=\"tour-timeline-copy\"><h3>Tiba di Nusa Penida dan memulai tur</h3><p>Bertemu pengemudi lokal dan memulai perjalanan sisi barat pulau.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">09.30</div><div class=\"tour-timeline-copy\"><h3>Mengunjungi Kelingking Beach</h3><p>Menikmati pantai, tebing, dan panorama pesisir barat Nusa Penida.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">10.30</div><div class=\"tour-timeline-copy\"><h3>Mengunjungi Angel Billabong</h3><p>Melihat panorama Angel Billabong; akses turun ke pantai mengikuti kondisi dan kemampuan fisik.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">11.30</div><div class=\"tour-timeline-copy\"><h3>Mengunjungi Broken Beach</h3><p>Nikmati formasi lengkungan batu alami dan panorama laut di Broken Beach.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">12.30</div><div class=\"tour-timeline-copy\"><h3>Makan siang</h3><p>Waktu istirahat dan makan siang di area Nusa Penida.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">13.30</div><div class=\"tour-timeline-copy\"><h3>Selesai makan siang dan melanjutkan tur</h3><p>Melanjutkan perjalanan menuju Crystal Bay Beach di pesisir barat pulau.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">14.30</div><div class=\"tour-timeline-copy\"><h3>Mengunjungi Crystal Bay Beach</h3><p>Menikmati suasana pantai dan panorama laut di Crystal Bay Beach.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">15.30</div><div class=\"tour-timeline-copy\"><h3>Menuju Pelabuhan Nusa Penida</h3><p>Berangkat kembali menuju pelabuhan untuk check-in fast boat.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">16.00</div><div class=\"tour-timeline-copy\"><h3>Tiba di pelabuhan dan check-in fast boat</h3><p>Persiapan keberangkatan kembali ke Sanur.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">16.30</div><div class=\"tour-timeline-copy\"><h3>Penyeberangan fast boat menuju Pelabuhan Sanur</h3><p>Jadwal aktual mengikuti tiket dan konfirmasi operator.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">17.30</div><div class=\"tour-timeline-copy\"><h3>Tiba di Pelabuhan Sanur dan menuju hotel</h3><p>Melanjutkan perjalanan darat kembali ke hotel.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">18.30</div><div class=\"tour-timeline-copy\"><h3>Tiba di hotel</h3><p>Perkiraan waktu tiba; dapat berubah sesuai lokasi hotel dan kondisi lalu lintas.</p></div></article><p class=\"tour-itinerary-note\"><i class=\"fas fa-circle-info\"></i> Jadwal fast boat dapat berubah sesuai operator dan kondisi laut. Pastikan waktu check-in, tiket, serta titik kumpul dikonfirmasi sebelum keberangkatan. Tiket masuk dan aktivitas tambahan mengikuti rincian paket yang dikonfirmasi.</p></div><article class=\"tour-info-panel\"><span class=\"tour-eyebrow\">SEBELUM BERANGKAT</span><h2>Informasi perjalanan</h2><div class=\"tour-info-row\"><i class=\"fas fa-clock\"></i><span><strong>Durasi perjalanan</strong><small>Perjalanan sehari penuh; estimasi kembali ke hotel sekitar 18.30.</small></span></div><div class=\"tour-info-row\"><i class=\"fas fa-map-marker-alt\"></i><span><strong>Penjemputan hotel</strong><small>Jam penjemputan dan waktu menuju Sanur bergantung pada lokasi hotel.</small></span></div><div class=\"tour-info-row\"><i class=\"fas fa-ship\"></i><span><strong>Fast boat</strong><small>Jadwal penyeberangan dan check-in mengikuti tiket serta ketentuan operator.</small></span></div><div class=\"tour-info-row\"><i class=\"fas fa-ticket-alt\"></i><span><strong>Biaya tambahan</strong><small>Tiket masuk dan biaya aktivitas mengikuti rincian paket yang dikonfirmasi.</small></span></div></article></div>\n<p class=\"tour-itinerary-note\">Akses turun ke area pantai dan spot foto tertentu dapat membutuhkan tangga serta kondisi fisik yang memadai. Ikuti arahan keselamatan pengelola setempat.</p>\n",
-    "tour-packages": "<div class=\"tour-section-intro\"><span class=\"tour-eyebrow\">PENAWARAN</span><h2 id=\"tour-plan-title\">Pilihan Paket Perjalanan</h2><p>Harga final dikonfirmasi berdasarkan tanggal, jumlah peserta, area penjemputan, serta tiket dan fasilitas fast boat.</p></div><div class=\"tour-pricing-layout\"><article class=\"tour-pricing-explainer\"><span class=\"tour-package-tag\">PILIHAN PAKET</span><h3>Sesuaikan dengan kebutuhan</h3><p><strong>Paket Reguler</strong> menggunakan perhitungan harga per mobil untuk layanan darat di Nusa Penida. Tiket fast boat, tiket masuk, dan makan mengikuti rincian penawaran.</p><p><strong>Paket All Inclusive</strong> dapat dirinci per orang dengan fasilitas penyeberangan, transportasi lokal, tiket destinasi, dan makan sesuai penawaran yang dikonfirmasi.</p><p class=\"tour-pricing-hint\">Nominal harga belum ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk penawaran dan konfirmasi jadwal fast boat.</p></article><article class=\"tour-package-card\"><div class=\"tour-package-card-body\"><div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 01</span><h3>Paket Reguler</h3><p>Layanan transportasi lokal privat untuk menjelajahi empat destinasi.</p></div><div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ mobil</span></div><div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Transportasi lokal sesuai penawaran</li><li class=\"is-included\">Pengemudi lokal</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Fast boat dan tiket masuk kecuali dinyatakan</li><li class=\"is-excluded\">Makan dan pengeluaran pribadi</li></ul></div></div><a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a></div></article><article class=\"tour-package-card\"><div class=\"tour-package-card-body\"><div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 02</span><h3>Paket All Inclusive</h3><p>Opsi perjalanan dengan fasilitas fast boat dan destinasi sesuai penawaran.</p></div><div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ orang</span></div><div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Fast boat pulang-pergi sesuai penawaran</li><li class=\"is-included\">Transportasi lokal dan tiket sesuai rincian</li><li class=\"is-included\">Makan sesuai penawaran</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Pengeluaran pribadi di luar fasilitas paket</li></ul></div></div><a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a></div></article></div>",
-    "why-choose-this-tour": "<div class=\"tour-why-faq-layout\"><article class=\"tour-why-panel\" aria-labelledby=\"tour-why-title\"><span class=\"tour-eyebrow\">NILAI PERJALANAN</span><h2 id=\"tour-why-title\">Mengapa Memilih Rute Ini?</h2><p class=\"tour-why-intro\">Satu perjalanan lintas pulau untuk menikmati pantai, panorama tebing, spot ikonik, dan perbukitan Nusa Penida.</p><ol class=\"tour-why-list\"><li><span class=\"tour-why-number\">01</span><div><h3>Empat destinasi sisi barat</h3><p>Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach dalam satu rute.</p></div></li><li><span class=\"tour-why-number\">02</span><div><h3>Perjalanan fast boat</h3><p>Menyeberang dari Sanur menuju Nusa Penida dengan jadwal operator.</p></div></li><li><span class=\"tour-why-number\">03</span><div><h3>Pantai dan lanskap alam</h3><p>Padukan pemandangan pesisir, tebing, dan perbukitan dalam satu hari.</p></div></li><li><span class=\"tour-why-number\">04</span><div><h3>Rute privat di pulau</h3><p>Jelajahi destinasi bersama rombongan Anda sesuai rincian paket.</p></div></li><li><span class=\"tour-why-number\">05</span><div><h3>Jadwal diinformasikan sejak awal</h3><p>Waktu penjemputan dan fast boat dikonfirmasi sebelum keberangkatan.</p></div></li></ol></article><section class=\"tour-faq-panel\" data-template-section=\"frequently-asked-questions\" aria-labelledby=\"tour-faq-title\"><span class=\"tour-eyebrow\">FAQ · ONE DAY TOUR</span><h2 id=\"tour-faq-title\">Pertanyaan yang sering diajukan</h2><p class=\"tour-faq-intro\">Informasi singkat sebelum merencanakan perjalanan.</p><div class=\"tour-faq-grid\"><details><summary>Destinasi apa saja yang dikunjungi?</summary><p>Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach.</p></details><details><summary>Apakah fast boat sudah termasuk?</summary><p>Fasilitas fast boat mengikuti rincian paket dan harus dikonfirmasi bersama jadwal operator.</p></details><details><summary>Apakah ada biaya tambahan di destinasi?</summary><p>Tiket masuk dan aktivitas tambahan mengikuti rincian paket; pastikan seluruh fasilitas dikonfirmasi sebelum berangkat.</p></details><details><summary>Apakah jadwal itinerary pasti?</summary><p>Jadwal merupakan estimasi. Waktu aktual dapat berubah mengikuti lokasi hotel, check-in pelabuhan, operator fast boat, cuaca, dan kondisi jalan.</p></details><details><summary>Apakah perlu turun ke pantai?</summary><p>Tidak wajib. Akses turun ke pantai dapat melibatkan tangga dan jalur curam; sesuaikan dengan kondisi fisik dan arahan keselamatan setempat.</p></details><details><summary>Bagaimana cara mengetahui harga?</summary><p>Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan lokasi hotel untuk konfirmasi harga serta ketersediaan fast boat.</p></details></div></section></div>",
-    "customer-reviews": "\n  <div class=\"tour-reviews-heading\"><div><span class=\"tour-eyebrow\">CERITA PERJALANAN</span><h2 id=\"tour-reviews-title\">Customer Review Preview</h2><p>Komponen ulasan ditampilkan sebagai contoh visual; belum ada ulasan pelanggan terverifikasi untuk rute ini.</p></div>\n   <div class=\"tour-reviews-controls\" aria-label=\"Navigasi ulasan\"><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"-1\" aria-label=\"Ulasan sebelumnya\"><i class=\"fas fa-arrow-left\" aria-hidden=\"true\"></i></button><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"1\" aria-label=\"Ulasan berikutnya\"><i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></button></div>\n  </div>\n  <div class=\"tour-reviews-track\" id=\"tour-reviews-track\" tabindex=\"0\" aria-label=\"Carousel contoh ulasan pelanggan\">\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Komponen ini menampilkan contoh susunan ulasan pelanggan.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Bagian ini mempertahankan desain carousel dari template master.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n  </div><p class=\"tour-review-preview-note\"><i class=\"fas fa-info-circle\" aria-hidden=\"true\"></i> Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual.</p>\n ",
-    "closing-cta": "<div><span class=\"tour-eyebrow\">MULAI RENCANAKAN PERJALANAN</span><h2>Jelajahi West Nusa Penida Bersama Bali Trans</h2><p>Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda untuk mendapatkan penawaran yang sesuai.</p></div><a class=\"tour-primary-cta\" href=\"./index.html?page=contact\">Tanyakan Perjalanan <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></a>",
-    "related-one-day-tours": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">JELAJAHI LEBIH LANJUT</span><h2 id=\"tour-related-title\">Pilihan One Day Tour lainnya</h2><p>Temukan pilihan perjalanan lain di kawasan Nusa Penida.</p></div><div class=\"tour-recommendation-row\">\n<a class=\"tour-recommendation-card\" href=\"./east-nusa-penida-tour.html\"><img src=\"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"East Nusa Penida Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>TRIP ANTAR PULAU · NUSA PENIDA ISLAND</small><strong>East Nusa Penida Tour</strong><span>Jelajahi pantai dan perbukitan di sisi timur Nusa Penida.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\"></i></em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./bali-day-tours.html#west-and-east-nusa-penida-tour\"><img src=\"https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"West and East Nusa Penida Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>TRIP ANTAR PULAU · NUSA PENIDA ISLAND</small><strong>West and East Nusa Penida Tour</strong><span>Gabungkan pilihan destinasi sisi barat dan timur dalam satu perjalanan.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\"></i></em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./bali-day-tours.html\"><img src=\"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"West and South Nusa Penida Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>TRIP ANTAR PULAU · NUSA PENIDA ISLAND</small><strong>West and South Nusa Penida Tour</strong><span>Rute kombinasi untuk mengenal pesisir barat dan selatan Nusa Penida.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\"></i></em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./bali-day-tours.html\"><img src=\"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=900&amp;q=85\" alt=\"Snorkeling and Nusa Penida Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>TRIP ANTAR PULAU · NUSA PENIDA ISLAND</small><strong>Snorkeling and Nusa Penida Tour</strong><span>Pilihan perjalanan yang memadukan aktivitas snorkeling dan kunjungan pulau.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\"></i></em></span></a>\n</div>",
-    "editorial-summary": "<div class=\"tour-editorial-inner\"><h2 id=\"tour-editorial-title\">Mengenal West Nusa Penida Tour</h2><p>West Nusa Penida Tour merupakan perjalanan satu hari dari Bali menuju sisi barat Nusa Penida. Penyeberangan dimulai dari Pelabuhan Sanur menggunakan fast boat, kemudian perjalanan darat menghubungkan Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach.</p><p>Rute ini menawarkan perpaduan pantai berpasir putih, tebing pesisir, panorama laut, dan lanskap perbukitan. Broken Beach dikenal dengan formasi lengkungan batu alami yang membingkai laguna di tepi laut.</p><p>Waktu penjemputan, check-in, penyeberangan, urutan kunjungan, fasilitas paket, dan harga akhir dikonfirmasi berdasarkan area hotel, jadwal operator fast boat, tanggal perjalanan, jumlah peserta, cuaca, serta kondisi operasional di Nusa Penida.</p></div>"
+  "seo": {
+    "language": "id",
+    "title": "West Nusa Penida Tour | Bali Day Tours - Bali Trans",
+    "description": "Jelajahi Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach dalam West Nusa Penida Tour bersama Bali Trans.",
+    "canonical": "https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html",
+    "robots": "index,follow,max-image-preview:large",
+    "themeColor": "#ffffff",
+    "og": {
+      "type": "website",
+      "locale": "id_ID",
+      "url": "https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html",
+      "title": "West Nusa Penida Tour | Bali Trans",
+      "description": "West Nusa Penida Tour: perjalanan fast boat dari Sanur menuju Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach.",
+      "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85",
+      "imageAlt": ""
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "West Nusa Penida Tour | Bali Trans",
+      "description": "Jelajahi empat destinasi sisi barat Nusa Penida bersama Bali Trans.",
+      "image": ""
+    },
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": "West Nusa Penida Tour",
+        "description": "One day tour from Sanur to Kelingking Beach, Angel Billabong, Broken Beach, and Crystal Bay Beach in West Nusa Penida.",
+        "itinerary": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Kelingking Beach"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Angel Billabong"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Broken Beach"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Crystal Bay Beach"
+            }
+          ]
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Bali Trans"
+        }
+      }
+    ]
   },
-  "tail": "\n<script src=\"./assets/js/locale.js?v=20261029-6\" defer></script>\n<script src=\"./assets/js/global-shell.js?v=member-portal-routing-20261231-1\" defer></script>\n</body>\n</html>",
   "catalog": {
     "group": "island",
     "groupLabel": "Trip Antar Pulau",
@@ -27,5 +72,511 @@
     "alt": "Pantai dan tebing Nusa Penida",
     "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=900&amp;q=85",
     "imageAlt": "Pantai dan tebing Nusa Penida"
-  }
+  },
+  "content": {
+    "hero": {
+      "background": {
+        "src": "https://images.pexels.com/photos/27375301/pexels-photo-27375301.jpeg?auto=compress&cs=tinysrgb&w=1920",
+        "alt": ""
+      },
+      "breadcrumb": {
+        "home": {
+          "label": "Beranda",
+          "href": "./index.html"
+        },
+        "catalog": {
+          "label": "Bali Day Tours",
+          "href": "./bali-day-tours.html"
+        },
+        "current": "West Nusa Penida Tour"
+      },
+      "eyebrow": "TRIP ANTAR PULAU · NUSA PENIDA BARAT",
+      "title": "West Nusa Penida Tour",
+      "description": "Explore the Iconic Coastal Highlights of West Nusa Penida",
+      "ctas": {
+        "booking": {
+          "href": "#tour-pricing",
+          "label": "Lihat pilihan paket"
+        },
+        "itinerary": {
+          "href": "#tour-itinerary-title",
+          "label": "Lihat itinerary"
+        }
+      },
+      "photoCredit": {
+        "text": "Foto: Lucas Tran / Pexels",
+        "linkLabel": "",
+        "href": null
+      }
+    },
+    "highlights": [
+      {
+        "icon": "fas fa-ship",
+        "title": "Fast boat Sanur–Nusa Penida",
+        "description": "Perjalanan antar pulau dengan jadwal penyeberangan yang dikonfirmasi operator."
+      },
+      {
+        "icon": "fas fa-umbrella-beach",
+        "title": "Kelingking Beach & Crystal Bay",
+        "description": "Nikmati dua panorama pantai unggulan di sisi barat Nusa Penida."
+      },
+      {
+        "icon": "fas fa-camera",
+        "title": "Broken Beach",
+        "description": "Nikmati panorama tebing dan laut dari kawasan Broken Beach."
+      },
+      {
+        "icon": "fas fa-mountain",
+        "title": "Crystal Bay Beach",
+        "description": "Tutup perjalanan dengan suasana pantai dan panorama laut di sisi barat Nusa Penida."
+      }
+    ],
+    "overview": {
+      "eyebrow": "PENGANTAR PERJALANAN",
+      "title": "Menjelajahi Pantai dan Perbukitan Nusa Penida Barat",
+      "paragraphs": [
+        "West Nusa Penida Tour mengajak Anda menyeberang dari Pelabuhan Sanur menuju sisi barat Nusa Penida. Rute ini menggabungkan pantai berpasir putih, tebing pesisir, spot panorama Broken Beach, dan lanskap perbukitan.",
+        "Perjalanan mencakup Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach. Penyeberangan menggunakan fast boat dengan jadwal yang mengikuti konfirmasi operator dan kondisi laut.",
+        "Waktu penjemputan bergantung pada lokasi hotel. Jadwal kunjungan merupakan estimasi dan dapat berubah mengikuti antrean pelabuhan, cuaca, kondisi jalan pulau, serta waktu penyeberangan."
+      ],
+      "image": {
+        "src": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85",
+        "alt": "Panorama pantai dan tebing pesisir Nusa Penida"
+      }
+    },
+    "destinations": {
+      "eyebrow": "4 DESTINASI UTAMA",
+      "title": "Tempat yang akan dikunjungi",
+      "description": "Empat persinggahan pilihan untuk menikmati pesisir barat dan perbukitan Nusa Penida.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85",
+            "alt": "Pantai dan tebing Nusa Penida"
+          },
+          "category": "PANTAI",
+          "title": "Kelingking Beach",
+          "description": "Pantai berpasir putih yang dikelilingi tebing dan formasi batu karang."
+        },
+        {
+          "image": {
+            "src": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85",
+            "alt": "Panorama pantai Angel Billabong Nusa Penida"
+          },
+          "category": "LAGUNA ALAM",
+          "title": "Angel Billabong",
+          "description": "Nikmati panorama laut biru dan tebing kapur dari area pantai."
+        },
+        {
+          "image": {
+            "src": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
+            "alt": "Panorama tebing dan laut Nusa Penida"
+          },
+          "category": "TEBING PESISIR",
+          "title": "Broken Beach",
+          "description": "Formasi lengkungan batu alami yang membingkai laguna di tepi laut."
+        },
+        {
+          "image": {
+            "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+            "alt": "Pantai Crystal Bay di Nusa Penida"
+          },
+          "category": "PANTAI",
+          "title": "Crystal Bay Beach",
+          "description": "Pantai dengan panorama laut yang luas dan suasana pesisir yang menenangkan."
+        }
+      ]
+    },
+    "itinerary": {
+      "eyebrow": "RANGKAIAN PERJALANAN",
+      "title": "Itinerary West Nusa Penida Tour",
+      "description": "Seluruh waktu di bawah merupakan estimasi yang telah dimajukan 30 menit dari jadwal acuan. Waktu aktual mengikuti lokasi hotel, jadwal fast boat, cuaca, dan kondisi operasional.",
+      "items": [
+        {
+          "time": "06.00",
+          "title": "Penjemputan di hotel",
+          "description": "Penjemputan menyesuaikan lokasi hotel dan waktu tempuh menuju Pelabuhan Sanur."
+        },
+        {
+          "time": "07.00",
+          "title": "Tiba di Pelabuhan Sanur dan check-in fast boat",
+          "description": "Lakukan check-in dan ikuti arahan operator fast boat."
+        },
+        {
+          "time": "07.30",
+          "title": "Penyeberangan fast boat menuju Nusa Penida",
+          "description": "Berangkat menuju Nusa Penida sesuai jadwal dan kondisi penyeberangan."
+        },
+        {
+          "time": "08.30",
+          "title": "Tiba di Nusa Penida dan memulai tur",
+          "description": "Bertemu pengemudi lokal dan memulai perjalanan sisi barat pulau."
+        },
+        {
+          "time": "09.30",
+          "title": "Mengunjungi Kelingking Beach",
+          "description": "Menikmati pantai, tebing, dan panorama pesisir barat Nusa Penida."
+        },
+        {
+          "time": "10.30",
+          "title": "Mengunjungi Angel Billabong",
+          "description": "Melihat panorama Angel Billabong; akses turun ke pantai mengikuti kondisi dan kemampuan fisik."
+        },
+        {
+          "time": "11.30",
+          "title": "Mengunjungi Broken Beach",
+          "description": "Nikmati formasi lengkungan batu alami dan panorama laut di Broken Beach."
+        },
+        {
+          "time": "12.30",
+          "title": "Makan siang",
+          "description": "Waktu istirahat dan makan siang di area Nusa Penida."
+        },
+        {
+          "time": "13.30",
+          "title": "Selesai makan siang dan melanjutkan tur",
+          "description": "Melanjutkan perjalanan menuju Crystal Bay Beach di pesisir barat pulau."
+        },
+        {
+          "time": "14.30",
+          "title": "Mengunjungi Crystal Bay Beach",
+          "description": "Menikmati suasana pantai dan panorama laut di Crystal Bay Beach."
+        },
+        {
+          "time": "15.30",
+          "title": "Menuju Pelabuhan Nusa Penida",
+          "description": "Berangkat kembali menuju pelabuhan untuk check-in fast boat."
+        },
+        {
+          "time": "16.00",
+          "title": "Tiba di pelabuhan dan check-in fast boat",
+          "description": "Persiapan keberangkatan kembali ke Sanur."
+        },
+        {
+          "time": "16.30",
+          "title": "Penyeberangan fast boat menuju Pelabuhan Sanur",
+          "description": "Jadwal aktual mengikuti tiket dan konfirmasi operator."
+        },
+        {
+          "time": "17.30",
+          "title": "Tiba di Pelabuhan Sanur dan menuju hotel",
+          "description": "Melanjutkan perjalanan darat kembali ke hotel."
+        },
+        {
+          "time": "18.30",
+          "title": "Tiba di hotel",
+          "description": "Perkiraan waktu tiba; dapat berubah sesuai lokasi hotel dan kondisi lalu lintas."
+        }
+      ],
+      "notes": [
+        "Jadwal fast boat dapat berubah sesuai operator dan kondisi laut. Pastikan waktu check-in, tiket, serta titik kumpul dikonfirmasi sebelum keberangkatan. Tiket masuk dan aktivitas tambahan mengikuti rincian paket yang dikonfirmasi.",
+        "Akses turun ke area pantai dan spot foto tertentu dapat membutuhkan tangga serta kondisi fisik yang memadai. Ikuti arahan keselamatan pengelola setempat."
+      ],
+      "info": {
+        "eyebrow": "SEBELUM BERANGKAT",
+        "title": "Informasi perjalanan",
+        "rows": [
+          {
+            "icon": "fas fa-clock",
+            "title": "Durasi perjalanan",
+            "description": "Perjalanan sehari penuh; estimasi kembali ke hotel sekitar 18.30."
+          },
+          {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Penjemputan hotel",
+            "description": "Jam penjemputan dan waktu menuju Sanur bergantung pada lokasi hotel."
+          },
+          {
+            "icon": "fas fa-ship",
+            "title": "Fast boat",
+            "description": "Jadwal penyeberangan dan check-in mengikuti tiket serta ketentuan operator."
+          },
+          {
+            "icon": "fas fa-ticket-alt",
+            "title": "Biaya tambahan",
+            "description": "Tiket masuk dan biaya aktivitas mengikuti rincian paket yang dikonfirmasi."
+          }
+        ]
+      }
+    },
+    "packages": {
+      "eyebrow": "PENAWARAN",
+      "title": "Pilihan Paket Perjalanan",
+      "explainer": {
+        "tag": "PILIHAN PAKET",
+        "title": "Sesuaikan dengan kebutuhan",
+        "paragraphs": [
+          {
+            "emphasis": "Paket Reguler",
+            "text": "menggunakan perhitungan harga per mobil untuk layanan darat di Nusa Penida. Tiket fast boat, tiket masuk, dan makan mengikuti rincian penawaran."
+          },
+          {
+            "emphasis": "Paket All Inclusive",
+            "text": "dapat dirinci per orang dengan fasilitas penyeberangan, transportasi lokal, tiket destinasi, dan makan sesuai penawaran yang dikonfirmasi."
+          }
+        ],
+        "hint": "Nominal harga belum ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk penawaran dan konfirmasi jadwal fast boat."
+      },
+      "cards": [
+        {
+          "tag": "PAKET 01",
+          "title": "Paket Reguler",
+          "description": "Layanan transportasi lokal privat untuk menjelajahi empat destinasi.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ mobil"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Transportasi lokal sesuai penawaran",
+                  "included": true
+                },
+                {
+                  "label": "Pengemudi lokal",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Fast boat dan tiket masuk kecuali dinyatakan",
+                  "included": false
+                },
+                {
+                  "label": "Makan dan pengeluaran pribadi",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        },
+        {
+          "tag": "PAKET 02",
+          "title": "Paket All Inclusive",
+          "description": "Opsi perjalanan dengan fasilitas fast boat dan destinasi sesuai penawaran.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ orang"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Fast boat pulang-pergi sesuai penawaran",
+                  "included": true
+                },
+                {
+                  "label": "Transportasi lokal dan tiket sesuai rincian",
+                  "included": true
+                },
+                {
+                  "label": "Makan sesuai penawaran",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Pengeluaran pribadi di luar fasilitas paket",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        }
+      ]
+    },
+    "whyChoose": {
+      "eyebrow": "NILAI PERJALANAN",
+      "title": "Mengapa Memilih Rute Ini?",
+      "intro": "Satu perjalanan lintas pulau untuk menikmati pantai, panorama tebing, spot ikonik, dan perbukitan Nusa Penida.",
+      "reasons": [
+        {
+          "number": "01",
+          "title": "Empat destinasi sisi barat",
+          "description": "Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach dalam satu rute."
+        },
+        {
+          "number": "02",
+          "title": "Perjalanan fast boat",
+          "description": "Menyeberang dari Sanur menuju Nusa Penida dengan jadwal operator."
+        },
+        {
+          "number": "03",
+          "title": "Pantai dan lanskap alam",
+          "description": "Padukan pemandangan pesisir, tebing, dan perbukitan dalam satu hari."
+        },
+        {
+          "number": "04",
+          "title": "Rute privat di pulau",
+          "description": "Jelajahi destinasi bersama rombongan Anda sesuai rincian paket."
+        },
+        {
+          "number": "05",
+          "title": "Jadwal diinformasikan sejak awal",
+          "description": "Waktu penjemputan dan fast boat dikonfirmasi sebelum keberangkatan."
+        }
+      ],
+      "faq": {
+        "eyebrow": "FAQ · ONE DAY TOUR",
+        "title": "Pertanyaan yang sering diajukan",
+        "intro": "Informasi singkat sebelum merencanakan perjalanan.",
+        "items": [
+          {
+            "question": "Destinasi apa saja yang dikunjungi?",
+            "answer": "Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach."
+          },
+          {
+            "question": "Apakah fast boat sudah termasuk?",
+            "answer": "Fasilitas fast boat mengikuti rincian paket dan harus dikonfirmasi bersama jadwal operator."
+          },
+          {
+            "question": "Apakah ada biaya tambahan di destinasi?",
+            "answer": "Tiket masuk dan aktivitas tambahan mengikuti rincian paket; pastikan seluruh fasilitas dikonfirmasi sebelum berangkat."
+          },
+          {
+            "question": "Apakah jadwal itinerary pasti?",
+            "answer": "Jadwal merupakan estimasi. Waktu aktual dapat berubah mengikuti lokasi hotel, check-in pelabuhan, operator fast boat, cuaca, dan kondisi jalan."
+          },
+          {
+            "question": "Apakah perlu turun ke pantai?",
+            "answer": "Tidak wajib. Akses turun ke pantai dapat melibatkan tangga dan jalur curam; sesuaikan dengan kondisi fisik dan arahan keselamatan setempat."
+          },
+          {
+            "question": "Bagaimana cara mengetahui harga?",
+            "answer": "Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan lokasi hotel untuk konfirmasi harga serta ketersediaan fast boat."
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "eyebrow": "CERITA PERJALANAN",
+      "title": "Customer Review Preview",
+      "description": "",
+      "ariaLabel": "Carousel contoh ulasan pelanggan",
+      "items": [
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Komponen ini menampilkan contoh susunan ulasan pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Bagian ini mempertahankan desain carousel dari template master.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        }
+      ],
+      "previewNote": "Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual."
+    },
+    "closing": {
+      "eyebrow": "MULAI RENCANAKAN PERJALANAN",
+      "title": "Jelajahi West Nusa Penida Bersama Bali Trans",
+      "description": "Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda untuk mendapatkan penawaran yang sesuai.",
+      "cta": {
+        "href": "./index.html?page=contact",
+        "label": "Tanyakan Perjalanan",
+        "icon": "fas fa-arrow-right"
+      }
+    },
+    "related": {
+      "eyebrow": "JELAJAHI LEBIH LANJUT",
+      "title": "Pilihan One Day Tour lainnya",
+      "description": "Temukan pilihan perjalanan lain di kawasan Nusa Penida.",
+      "cards": [
+        {
+          "href": "./east-nusa-penida-tour.html",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
+            "alt": "East Nusa Penida Tour"
+          },
+          "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
+          "title": "East Nusa Penida Tour",
+          "description": "Jelajahi pantai dan perbukitan di sisi timur Nusa Penida.",
+          "ctaText": "Lihat pilihan tour"
+        },
+        {
+          "href": "./bali-day-tours.html#west-and-east-nusa-penida-tour",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85",
+            "alt": "West and East Nusa Penida Tour"
+          },
+          "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
+          "title": "West and East Nusa Penida Tour",
+          "description": "Gabungkan pilihan destinasi sisi barat dan timur dalam satu perjalanan.",
+          "ctaText": "Lihat pilihan tour"
+        },
+        {
+          "href": "./bali-day-tours.html",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
+            "alt": "West and South Nusa Penida Tour"
+          },
+          "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
+          "title": "West and South Nusa Penida Tour",
+          "description": "Rute kombinasi untuk mengenal pesisir barat dan selatan Nusa Penida.",
+          "ctaText": "Lihat pilihan tour"
+        },
+        {
+          "href": "./bali-day-tours.html",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
+            "alt": "Snorkeling and Nusa Penida Tour"
+          },
+          "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
+          "title": "Snorkeling and Nusa Penida Tour",
+          "description": "Pilihan perjalanan yang memadukan aktivitas snorkeling dan kunjungan pulau.",
+          "ctaText": "Lihat pilihan tour"
+        }
+      ]
+    },
+    "editorial": {
+      "title": "Mengenal West Nusa Penida Tour",
+      "paragraphs": [
+        "West Nusa Penida Tour merupakan perjalanan satu hari dari Bali menuju sisi barat Nusa Penida. Penyeberangan dimulai dari Pelabuhan Sanur menggunakan fast boat, kemudian perjalanan darat menghubungkan Kelingking Beach, Angel Billabong, Broken Beach, dan Crystal Bay Beach.",
+        "Rute ini menawarkan perpaduan pantai berpasir putih, tebing pesisir, panorama laut, dan lanskap perbukitan. Broken Beach dikenal dengan formasi lengkungan batu alami yang membingkai laguna di tepi laut.",
+        "Waktu penjemputan, check-in, penyeberangan, urutan kunjungan, fasilitas paket, dan harga akhir dikonfirmasi berdasarkan area hotel, jadwal operator fast boat, tanggal perjalanan, jumlah peserta, cuaca, serta kondisi operasional di Nusa Penida."
+      ]
+    }
+  },
+  "integrations": []
 }

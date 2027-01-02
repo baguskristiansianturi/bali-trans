@@ -1,21 +1,46 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "source_page": "nort-waterfall-and-bedugul-tour.html",
-  "head": "<!doctype html>\n<html lang=\"id\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>North Waterfall &amp; Bedugul Tour | Bali Day Tours - Bali Trans</title>\n<meta name=\"description\" content=\"Jelajahi Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring dalam private long trip Bali Utara bersama Bali Trans.\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"canonical\" href=\"https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html\">\n<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:locale\" content=\"id_ID\">\n<meta property=\"og:url\" content=\"https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html\">\n<meta property=\"og:title\" content=\"North Waterfall &amp; Bedugul Tour | Bali Trans\">\n<meta property=\"og:description\" content=\"Private long trip Bali Utara dengan Banyumala, Wanagiri, Tamblingan, Ulun Danu Beratan, dan Banjar Hot Spring.\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta property=\"og:image\" content=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"TouristTrip\",\"name\":\"North Waterfall & Bedugul Tour\",\"description\":\"Private long trip Bali Utara mengunjungi Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring.\",\"touristType\":\"Private tour\",\"image\":[\"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg\"],\"provider\":{\"@type\":\"Organization\",\"name\":\"Bali Trans\",\"url\":\"https://baguskristiansianturi.github.io/bali-trans/\"}}</script>\n<meta name=\"twitter:title\" content=\"North Waterfall &amp; Bedugul Tour | Bali Trans\">\n<meta name=\"twitter:description\" content=\"Private long trip Bali Utara dengan lima destinasi alam dan budaya.\">\n<link rel=\"stylesheet\" href=\"./assets/css/navigation.css?v=20261231-one-day-master-clean-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/pages/one-day-tour.css?v=20270102-one-day-tour-single-css-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/global-shell.css?v=20261231-master-shell-contract-2\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n\n</head>\n<body class=\"bt-one-day-tour-page bt-home-view\">\n",
-  "sections": {
-    "hero": "\n  <img class=\"one-day-tour-hero-bg bt-hero-bg\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg\" alt=\"\" aria-hidden=\"true\" fetchpriority=\"high\" decoding=\"async\">\n  <div class=\"bt-wrap bt-hero-copy\"><div class=\"bt-hero-content\">\n   <nav class=\"tour-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"./index.html\">Beranda</a><span aria-hidden=\"true\">›</span><a href=\"./bali-day-tours.html\">Bali Day Tours</a><span aria-hidden=\"true\">›</span><span aria-current=\"page\">North Waterfall &amp; Bedugul Tour</span></nav>\n   <span class=\"bt-eyebrow\">LONG TRIP · NORTH BALI</span><h1 id=\"tour-title\">North Waterfall &amp; Bedugul Tour</h1><p>A Day of Waterfalls, Highland Lakes &amp; Northern Bali</p>\n   <div class=\"one-day-tour-hero-actions\"><a class=\"tour-primary-cta one-day-tour-booking-cta\" href=\"#tour-pricing\"><svg class=\"one-day-tour-button-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"16\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 14h3m-3 3h6\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.7\"/><path d=\"m15.5 14.5 1.4 1.4 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"/></svg> Lihat pilihan paket</a><a class=\"tour-primary-cta one-day-tour-itinerary-cta\" href=\"#tour-itinerary-title\">Lihat itinerary <svg class=\"one-day-tour-button-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5v14M5 12h14\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.9\"/></svg></a></div>\n  </div></div><span class=\"one-day-tour-hero-photo-credit\">Foto: Made agus devayana · Wikimedia Commons · CC BY-SA 4.0</span>\n ",
-    "tour-highlights": "\n<article class=\"tour-benefit\"><span><i class=\"fas fa-water\" aria-hidden=\"true\"></i></span><div><strong>Air terjun alami</strong><p>Singgah di Banyumala Twin Waterfall yang dikelilingi hutan tropis.</p></div></article>\n<article class=\"tour-benefit\"><span><i class=\"fas fa-mountain-sun\" aria-hidden=\"true\"></i></span><div><strong>Panorama danau kembar</strong><p>Nikmati lanskap perbukitan dan Danau Buyan–Tamblingan dari Wanagiri.</p></div></article>\n<article class=\"tour-benefit\"><span><i class=\"fas fa-landmark\" aria-hidden=\"true\"></i></span><div><strong>Ikon Bedugul</strong><p>Kunjungi Pura Ulun Danu Beratan di tepi danau pegunungan.</p></div></article>\n<article class=\"tour-benefit\"><span><i class=\"fas fa-clock\" aria-hidden=\"true\"></i></span><div><strong>Long trip satu hari</strong><p>Mulai lebih pagi untuk menghubungkan lima lokasi di Bali Utara.</p></div></article>",
-    "tour-overview": "<div class=\"tour-description-layout\"><div class=\"tour-description-copy\">\n<span class=\"tour-eyebrow\">PENGANTAR PERJALANAN</span><h2 id=\"tour-intro-title\">Air Terjun, Danau Pegunungan &amp; Pemandian Air Panas</h2>\n<p>Jelajahi sisi utara Bali melalui rute privat yang menghubungkan hutan tropis, panorama danau dataran tinggi, pura tepi danau, hingga pemandian air panas alami.</p>\n<p>Perjalanan mencakup Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring. Lima tempat ini menawarkan suasana yang berbeda dalam satu perjalanan panjang.</p>\n<p>Karena rute menjangkau kawasan Wanagiri, Bedugul, hingga Banjar di Kabupaten Buleleng, penjemputan pagi sangat disarankan. Urutan dan durasi kunjungan dapat disesuaikan dengan titik hotel, cuaca, serta kondisi jalan.</p>\n</div><div class=\"tour-description-media\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg/960px-Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg\" alt=\"Panorama Danau Buyan dan Danau Tamblingan dari kawasan Wanagiri\" loading=\"lazy\" decoding=\"async\"></div></div>",
-    "featured-destinations": "\n<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">5 DESTINASI UTAMA</span><h2 id=\"tour-places-title\">Tempat yang akan dikunjungi</h2><p>Rangkaian lima persinggahan dari air terjun dan danau pegunungan hingga pemandian air panas di Bali Utara.</p></div><div class=\"tour-recommendation-row\">\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg\" alt=\"Banyumala Twin Waterfall dengan dua aliran air di tebing hijau\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>AIR TERJUN</small></span></div><span class=\"tour-recommendation-body\"><strong>Banyumala Twin Waterfall</strong><span>Temukan dua aliran air terjun yang jatuh di antara dinding hijau dan kolam alami. Jalur menuju air terjun berupa anak tangga dan jalan menurun.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg/960px-Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg\" alt=\"Pemandangan Danau Buyan dan Danau Tamblingan dari Wanagiri\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>SPOT PANORAMA</small></span></div><span class=\"tour-recommendation-body\"><strong>Wanagiri Hidden Hills</strong><span>Nikmati panorama danau kembar dan perbukitan hijau dari area pandang di kawasan Wanagiri.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lake_Tamblingan.jpg/960px-Lake_Tamblingan.jpg\" alt=\"Danau Tamblingan yang dikelilingi hutan dan perbukitan\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>DANAU</small></span></div><span class=\"tour-recommendation-body\"><strong>Tamblingan Lake</strong><span>Rasakan suasana danau yang tenang dengan latar hutan pegunungan. Aktivitas di tepi danau mengikuti kondisi lokasi.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg\" alt=\"Pura Ulun Danu Beratan di tepi Danau Beratan, Bedugul\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>PURA</small></span></div><span class=\"tour-recommendation-body\"><strong>Ulun Danu Beratan Temple</strong><span>Kunjungi kompleks pura ikonik yang berdiri di tepi Danau Beratan, dikelilingi udara sejuk dataran tinggi.</span></span></article>\n<article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Air_Panas_Banjar%2C_Bali_%283784747085%29.jpg/800px-Air_Panas_Banjar%2C_Bali_%283784747085%29.jpg\" alt=\"Kolam pemandian air panas Banjar di Bali Utara\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>PEMANDIAN AIR PANAS</small></span></div><span class=\"tour-recommendation-body\"><strong>Banjar Hot Spring</strong><span>Bersantai di kolam air panas alami yang berada di tengah taman tropis di kawasan Banjar, Buleleng.</span></span></article></div>",
-    "tour-itinerary": "\n<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">RANGKAIAN PERJALANAN</span><h2 id=\"tour-itinerary-title\">Itinerary North Waterfall &amp; Bedugul Tour</h2><p>Contoh jadwal long trip dengan penjemputan pagi. Waktu aktual bergantung pada area hotel, lalu lintas, cuaca, dan lama kunjungan.</p></div>\n<div class=\"tour-itinerary-layout\"><div class=\"tour-timeline\">\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">06.00</div><div class=\"tour-timeline-copy\"><h3>Penjemputan di hotel</h3><p>Mulai perjalanan lebih pagi dari area hotel Anda dengan kendaraan privat.</p></div></article>\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">09.00</div><div class=\"tour-timeline-copy\"><h3>Banyumala Twin Waterfall</h3><p>Jelajahi air terjun dan kolam alami. Akses menuju lokasi melibatkan jalan menurun dan anak tangga; waktu kunjungan menyesuaikan kondisi jalur.</p></div></article>\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">10.45</div><div class=\"tour-timeline-copy\"><h3>Wanagiri Hidden Hills</h3><p>Berhenti untuk menikmati panorama Danau Buyan dan Danau Tamblingan dari kawasan perbukitan.</p></div></article>\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">11.30</div><div class=\"tour-timeline-copy\"><h3>Tamblingan Lake</h3><p>Menikmati suasana danau dan hutan sekitar. Aktivitas air atau akses tepi danau bergantung pada kondisi dan ketersediaan setempat.</p></div></article>\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">13.00</div><div class=\"tour-timeline-copy\"><h3>Ulun Danu Beratan Temple</h3><p>Kunjungi pura dan area tepi Danau Beratan di kawasan Bedugul.</p></div></article>\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">15.30</div><div class=\"tour-timeline-copy\"><h3>Banjar Hot Spring</h3><p>Waktu bersantai di kolam pemandian air panas. Bawa pakaian ganti dan perlengkapan pribadi jika ingin berendam.</p></div></article>\n<article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">17.00</div><div class=\"tour-timeline-copy\"><h3>Perjalanan kembali ke hotel</h3><p>Waktu tiba diperkirakan malam hari dan dapat lebih lama untuk area Bali Selatan.</p></div></article>\n<p class=\"tour-itinerary-note\"><i class=\"fas fa-circle-info\" aria-hidden=\"true\"></i> Jadwal di atas adalah estimasi perencanaan, bukan jadwal tetap. Lima lokasi tersebar di Bali Utara dan Bedugul sehingga perjalanan dapat berlangsung sekitar 12–14 jam, tergantung area jemput, kondisi jalan, cuaca, dan durasi kunjungan. Bila waktu tidak mencukupi, urutan atau jumlah kunjungan perlu disesuaikan bersama tim.</p>\n</div><article class=\"tour-info-panel\"><span class=\"tour-eyebrow\">SEBELUM BERANGKAT</span><h2>Informasi perjalanan</h2>\n<div class=\"tour-info-row\"><i class=\"fas fa-clock\" aria-hidden=\"true\"></i><span><strong>Durasi perjalanan</strong><small>Long trip satu hari; siapkan waktu hingga malam hari.</small></span></div>\n<div class=\"tour-info-row\"><i class=\"fas fa-map-marker-alt\" aria-hidden=\"true\"></i><span><strong>Area penjemputan</strong><small>Lokasi hotel dan jam mulai dikonfirmasi sebelum keberangkatan.</small></span></div>\n<div class=\"tour-info-row\"><i class=\"fas fa-cloud-sun\" aria-hidden=\"true\"></i><span><strong>Cuaca dataran tinggi</strong><small>Wanagiri, Tamblingan, dan Bedugul dapat sejuk, berkabut, atau hujan.</small></span></div>\n<div class=\"tour-info-row\"><i class=\"fas fa-ticket-alt\" aria-hidden=\"true\"></i><span><strong>Tiket dan perlengkapan</strong><small>Biaya masuk mengikuti paket yang disepakati. Siapkan alas kaki nyaman, pakaian ganti, dan perlengkapan berendam.</small></span></div>\n</article></div>\n<p class=\"tour-itinerary-note\">Kredit foto: Banyumala Waterfall — Made agus devayana (CC BY-SA 4.0); panorama Wanagiri/Danau Buyan–Tamblingan — Stefan Fussan (CC BY-SA 3.0); Lake Tamblingan — Dave (CC BY 2.0); Ulun Danu Beratan — Yessykharisma (CC BY-SA 4.0); Air Panas Banjar — chee.hong (CC BY 2.0), Wikimedia Commons.</p>\n",
-    "tour-packages": "\n<div class=\"tour-section-intro\"><span class=\"tour-eyebrow\">PENAWARAN</span><h2 id=\"tour-plan-title\">Pilihan Paket Perjalanan</h2><p>Harga final dikonfirmasi berdasarkan tanggal, jumlah peserta, area penjemputan, dan fasilitas yang dipilih.</p></div>\n<div class=\"tour-pricing-layout\"><article class=\"tour-pricing-explainer\"><span class=\"tour-package-tag\">PILIHAN PAKET</span><h3>Sesuaikan dengan kebutuhan</h3>\n<p><strong>Paket Reguler</strong> menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dibayar terpisah.</p><p><strong>Paket All Inclusive</strong> dapat dirinci per orang dengan fasilitas tiket masuk lima destinasi dan makan sesuai penawaran yang dikonfirmasi.</p><p class=\"tour-pricing-hint\">Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk penawaran sesuai area penjemputan dan kebutuhan perjalanan.</p></article>\n<article class=\"tour-package-card\"><div class=\"tour-package-card-body\"><div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 01</span><h3>Paket Reguler</h3><p>Transportasi privat untuk menjelajahi lima destinasi pilihan.</p></div><div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ mobil</span></div><div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Kendaraan privat</li><li class=\"is-included\">Pengemudi</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Tiket masuk destinasi</li><li class=\"is-excluded\">Makan dan pengeluaran pribadi</li></ul></div></div><a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a></div></article>\n<article class=\"tour-package-card\"><div class=\"tour-package-card-body\"><div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 02</span><h3>Paket All Inclusive</h3><p>Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.</p></div><div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ orang</span></div><div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Transportasi privat</li><li class=\"is-included\">Tiket masuk sesuai penawaran</li><li class=\"is-included\">Makan sesuai penawaran</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Pengeluaran pribadi di luar fasilitas</li></ul></div></div><a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a></div></article></div>",
-    "why-choose-this-tour": "<div class=\"tour-why-faq-layout\">\n<article class=\"tour-why-panel\" aria-labelledby=\"tour-why-title\"><span class=\"tour-eyebrow\">NILAI PERJALANAN</span><h2 id=\"tour-why-title\">Mengapa Memilih Rute Ini?</h2><p class=\"tour-why-intro\">Satu perjalanan privat untuk menikmati air terjun, danau pegunungan, pura, dan pemandian air panas di sisi utara Bali.</p><ol class=\"tour-why-list\">\n<li><span class=\"tour-why-number\">01</span><div><h3>Lima destinasi dalam satu rute</h3><p>Rangkaian alam dan budaya dari Wanagiri hingga Banjar.</p></div></li>\n<li><span class=\"tour-why-number\">02</span><div><h3>Panorama dataran tinggi</h3><p>Jelajahi pemandangan Danau Buyan dan Tamblingan di kawasan pegunungan.</p></div></li>\n<li><span class=\"tour-why-number\">03</span><div><h3>Perjalanan privat</h3><p>Perjalanan dilakukan bersama rombongan Anda tanpa digabung peserta lain.</p></div></li>\n<li><span class=\"tour-why-number\">04</span><div><h3>Penutup yang lebih santai</h3><p>Banjar Hot Spring menjadi pilihan untuk bersantai sebelum perjalanan pulang.</p></div></li>\n<li><span class=\"tour-why-number\">05</span><div><h3>Jadwal dapat disesuaikan</h3><p>Urutan kunjungan menyesuaikan lokasi hotel, kondisi jalan, dan cuaca.</p></div></li></ol></article>\n<section class=\"tour-faq-panel\" data-template-section=\"frequently-asked-questions\" aria-labelledby=\"tour-faq-title\"><span class=\"tour-eyebrow\">FAQ · ONE DAY TOUR</span><h2 id=\"tour-faq-title\">Pertanyaan yang sering diajukan</h2><p class=\"tour-faq-intro\">Informasi singkat sebelum merencanakan perjalanan.</p><div class=\"tour-faq-grid\">\n<details><summary>Destinasi apa saja yang dikunjungi?</summary><p>Perjalanan mencakup Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring.</p></details>\n<details><summary>Apakah perjalanan ini cocok untuk satu hari?</summary><p>Ini merupakan long trip dengan lima lokasi di kawasan Bali Utara dan Bedugul. Penjemputan pagi dan waktu kembali malam hari perlu diperhitungkan.</p></details>\n<details><summary>Apakah Banyumala Twin Waterfall membutuhkan trekking?</summary><p>Akses ke air terjun melibatkan jalan menurun dan anak tangga, lalu pendakian kembali. Gunakan alas kaki yang nyaman dan perhatikan kondisi jalur.</p></details>\n<details><summary>Apakah bisa berenang di Banyumala dan berendam di Banjar?</summary><p>Aktivitas berenang di Banyumala bergantung pada kondisi air, cuaca, dan keselamatan saat kunjungan. Banjar Hot Spring menyediakan kolam air panas; siapkan pakaian ganti jika ingin berendam.</p></details>\n<details><summary>Apakah tiket masuk dan makan sudah termasuk?</summary><p>Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Pada Paket All Inclusive, fasilitas mengikuti rincian penawaran yang dikonfirmasi.</p></details>\n<details><summary>Bagaimana cara mengetahui harga dan ketersediaan?</summary><p>Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk mendapatkan konfirmasi harga serta ketersediaan.</p></details>\n</div></section></div>",
-    "customer-reviews": "\n  <div class=\"tour-reviews-heading\"><div><span class=\"tour-eyebrow\">CERITA PERJALANAN</span><h2 id=\"tour-reviews-title\">Customer Review Preview</h2><p>Komponen ulasan ditampilkan sebagai contoh visual; belum ada ulasan pelanggan terverifikasi untuk rute ini.</p></div>\n   <div class=\"tour-reviews-controls\" aria-label=\"Navigasi ulasan\"><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"-1\" aria-label=\"Ulasan sebelumnya\"><i class=\"fas fa-arrow-left\" aria-hidden=\"true\"></i></button><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"1\" aria-label=\"Ulasan berikutnya\"><i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></button></div>\n  </div>\n  <div class=\"tour-reviews-track\" id=\"tour-reviews-track\" tabindex=\"0\" aria-label=\"Carousel contoh ulasan pelanggan\">\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Komponen ini menampilkan contoh susunan ulasan pelanggan.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Bagian ini mempertahankan desain carousel dari template master.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n  </div><p class=\"tour-review-preview-note\"><i class=\"fas fa-info-circle\" aria-hidden=\"true\"></i> Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual.</p>\n ",
-    "closing-cta": "<div><span class=\"tour-eyebrow\">MULAI RENCANAKAN PERJALANAN</span><h2>Jelajahi Bali Utara Bersama Bali Trans</h2><p>Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda untuk mendapatkan penawaran yang sesuai.</p></div><a class=\"tour-primary-cta\" href=\"./index.html?page=contact\">Tanyakan Perjalanan <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></a>",
-    "related-one-day-tours": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">JELAJAHI LEBIH LANJUT</span><h2 id=\"tour-related-title\">Pilihan One Day Tour lainnya</h2><p>Jelajahi pilihan perjalanan yang saling terhubung di kawasan Bedugul, Bali Utara, dan Tabanan.</p></div><div class=\"tour-recommendation-row\"><a class=\"tour-recommendation-card\" href=\"./bedugul-tour.html\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg\" alt=\"Pura Ulun Danu Beratan di Bedugul\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>NORMAL TRIP</small><strong>Bedugul Tour</strong><span>Jelajahi Ulun Danu Beratan, Handara Gate, dan panorama dataran tinggi Bedugul.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./bali-lovina-tour.html\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/7/78/Lovina_Beach.jpg\" alt=\"Pantai Lovina di Bali Utara\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP</small><strong>Bali Lovina Tour</strong><span>Gabungkan pesisir Bali Utara dengan pilihan destinasi alam dan kawasan Bedugul.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./ubud-and-bedugul-tour.html\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg\" alt=\"Terasering sawah Ubud dalam Ubud dan Bedugul Tour\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud &amp; Bedugul Tour</strong><span>Padukan suasana seni Ubud dengan danau serta pegunungan Bedugul.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./bedugul-and-tanah-lot-tour.html\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/TanahLot.jpg/1280px-TanahLot.jpg\" alt=\"Pura Tanah Lot di tepi laut Bali\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Bedugul &amp; Tanah Lot Tour</strong><span>Padukan dataran tinggi Bedugul dengan panorama pesisir dan pura Tanah Lot.</span><em>Landing page sedang disiapkan</em></span></a>\n<a class=\"tour-recommendation-card\" href=\"./bedugul-and-jatiluwih-tour.html\"><img src=\"https://www.discovabali.com/wp-content/uploads/2020/06/jatiluwih-rice-terraces.jpg\" alt=\"Sawah terasering Jatiluwih di Tabanan\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Bedugul &amp; Jatiluwih Tour</strong><span>Jelajahi Ulun Danu Beratan, Handara Gate, Jatiluwih, Alas Kedaton, dan Taman Ayun.</span><em>Lihat pilihan tour <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></em></span></a></div>",
-    "editorial-summary": "<div class=\"tour-editorial-inner\">\n<h2 id=\"tour-editorial-title\">Mengenal North Waterfall &amp; Bedugul Tour</h2>\n<p>North Waterfall &amp; Bedugul Tour membawa Anda menjelajahi sisi utara Pulau Bali melalui lima tempat pilihan. Perjalanan dimulai dari Banyumala Twin Waterfall di kawasan Wanagiri, air terjun yang dikelilingi vegetasi tropis dan kolam alami. Dari sana, perjalanan berlanjut ke Wanagiri Hidden Hills untuk melihat panorama danau kembar, kemudian menuju Tamblingan Lake yang dikenal dengan suasana hutan dan danau pegunungan.</p>\n<p>Rute kemudian bergerak ke kawasan Bedugul untuk mengunjungi Ulun Danu Beratan Temple, sebelum dilanjutkan ke Banjar Hot Spring di Kabupaten Buleleng. Perpaduan air terjun, danau, pura, dan pemandian air panas menjadikan perjalanan ini lebih panjang dibandingkan tur Bedugul reguler.</p>\n<p>Karena jarak antarlokasi dan perjalanan pulang ke Bali Selatan cukup jauh, jadwal perlu disusun secara realistis. Jam penjemputan, urutan kunjungan, durasi singgah, fasilitas paket, serta harga akhir dikonfirmasi berdasarkan area hotel, tanggal perjalanan, jumlah peserta, cuaca, dan kondisi operasional.</p></div>"
+  "seo": {
+    "language": "id",
+    "title": "North Waterfall &amp; Bedugul Tour | Bali Day Tours - Bali Trans",
+    "description": "Jelajahi Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring dalam private long trip Bali Utara bersama Bali Trans.",
+    "canonical": "https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html",
+    "robots": "index,follow,max-image-preview:large",
+    "themeColor": "#ffffff",
+    "og": {
+      "type": "website",
+      "locale": "id_ID",
+      "url": "https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html",
+      "title": "North Waterfall & Bedugul Tour | Bali Trans",
+      "description": "Private long trip Bali Utara dengan Banyumala, Wanagiri, Tamblingan, Ulun Danu Beratan, dan Banjar Hot Spring.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg",
+      "imageAlt": ""
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "North Waterfall & Bedugul Tour | Bali Trans",
+      "description": "Private long trip Bali Utara dengan lima destinasi alam dan budaya.",
+      "image": ""
+    },
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": "North Waterfall & Bedugul Tour",
+        "description": "Private long trip Bali Utara mengunjungi Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring.",
+        "touristType": "Private tour",
+        "image": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg"
+        ],
+        "provider": {
+          "@type": "Organization",
+          "name": "Bali Trans",
+          "url": "https://baguskristiansianturi.github.io/bali-trans/"
+        }
+      }
+    ]
   },
-  "tail": "\n<script src=\"./assets/js/locale.js?v=20261029-6\" defer></script>\n<script src=\"./assets/js/global-shell.js?v=member-portal-routing-20261231-1\" defer></script>\n</body>\n</html>",
   "catalog": {
     "group": "long",
     "groupLabel": "Long Trip",
@@ -27,5 +52,491 @@
     "alt": "Banyumala Twin Waterfall dengan dua aliran air di tebing hijau",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg",
     "imageAlt": "Banyumala Twin Waterfall dengan dua aliran air di tebing hijau"
-  }
+  },
+  "content": {
+    "hero": {
+      "background": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg",
+        "alt": ""
+      },
+      "breadcrumb": {
+        "home": {
+          "label": "Beranda",
+          "href": "./index.html"
+        },
+        "catalog": {
+          "label": "Bali Day Tours",
+          "href": "./bali-day-tours.html"
+        },
+        "current": "North Waterfall & Bedugul Tour"
+      },
+      "eyebrow": "LONG TRIP · NORTH BALI",
+      "title": "North Waterfall & Bedugul Tour",
+      "description": "A Day of Waterfalls, Highland Lakes & Northern Bali",
+      "ctas": {
+        "booking": {
+          "href": "#tour-pricing",
+          "label": "Lihat pilihan paket"
+        },
+        "itinerary": {
+          "href": "#tour-itinerary-title",
+          "label": "Lihat itinerary"
+        }
+      },
+      "photoCredit": {
+        "text": "Foto: Made agus devayana · Wikimedia Commons · CC BY-SA 4.0",
+        "linkLabel": "",
+        "href": null
+      }
+    },
+    "highlights": [
+      {
+        "icon": "fas fa-water",
+        "title": "Air terjun alami",
+        "description": "Singgah di Banyumala Twin Waterfall yang dikelilingi hutan tropis."
+      },
+      {
+        "icon": "fas fa-mountain-sun",
+        "title": "Panorama danau kembar",
+        "description": "Nikmati lanskap perbukitan dan Danau Buyan–Tamblingan dari Wanagiri."
+      },
+      {
+        "icon": "fas fa-landmark",
+        "title": "Ikon Bedugul",
+        "description": "Kunjungi Pura Ulun Danu Beratan di tepi danau pegunungan."
+      },
+      {
+        "icon": "fas fa-clock",
+        "title": "Long trip satu hari",
+        "description": "Mulai lebih pagi untuk menghubungkan lima lokasi di Bali Utara."
+      }
+    ],
+    "overview": {
+      "eyebrow": "PENGANTAR PERJALANAN",
+      "title": "Air Terjun, Danau Pegunungan & Pemandian Air Panas",
+      "paragraphs": [
+        "Jelajahi sisi utara Bali melalui rute privat yang menghubungkan hutan tropis, panorama danau dataran tinggi, pura tepi danau, hingga pemandian air panas alami.",
+        "Perjalanan mencakup Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring. Lima tempat ini menawarkan suasana yang berbeda dalam satu perjalanan panjang.",
+        "Karena rute menjangkau kawasan Wanagiri, Bedugul, hingga Banjar di Kabupaten Buleleng, penjemputan pagi sangat disarankan. Urutan dan durasi kunjungan dapat disesuaikan dengan titik hotel, cuaca, serta kondisi jalan."
+      ],
+      "image": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg/960px-Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg",
+        "alt": "Panorama Danau Buyan dan Danau Tamblingan dari kawasan Wanagiri"
+      }
+    },
+    "destinations": {
+      "eyebrow": "5 DESTINASI UTAMA",
+      "title": "Tempat yang akan dikunjungi",
+      "description": "Rangkaian lima persinggahan dari air terjun dan danau pegunungan hingga pemandian air panas di Bali Utara.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banyumala_Waterfall.jpg/960px-Banyumala_Waterfall.jpg",
+            "alt": "Banyumala Twin Waterfall dengan dua aliran air di tebing hijau"
+          },
+          "category": "AIR TERJUN",
+          "title": "Banyumala Twin Waterfall",
+          "description": "Temukan dua aliran air terjun yang jatuh di antara dinding hijau dan kolam alami. Jalur menuju air terjun berupa anak tangga dan jalan menurun."
+        },
+        {
+          "image": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg/960px-Danau_Buyan_und_Danau_Tamblingan_SF0001.jpg",
+            "alt": "Pemandangan Danau Buyan dan Danau Tamblingan dari Wanagiri"
+          },
+          "category": "SPOT PANORAMA",
+          "title": "Wanagiri Hidden Hills",
+          "description": "Nikmati panorama danau kembar dan perbukitan hijau dari area pandang di kawasan Wanagiri."
+        },
+        {
+          "image": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lake_Tamblingan.jpg/960px-Lake_Tamblingan.jpg",
+            "alt": "Danau Tamblingan yang dikelilingi hutan dan perbukitan"
+          },
+          "category": "DANAU",
+          "title": "Tamblingan Lake",
+          "description": "Rasakan suasana danau yang tenang dengan latar hutan pegunungan. Aktivitas di tepi danau mengikuti kondisi lokasi."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+            "alt": "Pura Ulun Danu Beratan di tepi Danau Beratan, Bedugul"
+          },
+          "category": "PURA",
+          "title": "Ulun Danu Beratan Temple",
+          "description": "Kunjungi kompleks pura ikonik yang berdiri di tepi Danau Beratan, dikelilingi udara sejuk dataran tinggi."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Air_Panas_Banjar%2C_Bali_%283784747085%29.jpg/800px-Air_Panas_Banjar%2C_Bali_%283784747085%29.jpg",
+            "alt": "Kolam pemandian air panas Banjar di Bali Utara"
+          },
+          "category": "PEMANDIAN AIR PANAS",
+          "title": "Banjar Hot Spring",
+          "description": "Bersantai di kolam air panas alami yang berada di tengah taman tropis di kawasan Banjar, Buleleng."
+        }
+      ]
+    },
+    "itinerary": {
+      "eyebrow": "RANGKAIAN PERJALANAN",
+      "title": "Itinerary North Waterfall & Bedugul Tour",
+      "description": "Contoh jadwal long trip dengan penjemputan pagi. Waktu aktual bergantung pada area hotel, lalu lintas, cuaca, dan lama kunjungan.",
+      "items": [
+        {
+          "time": "06.00",
+          "title": "Penjemputan di hotel",
+          "description": "Mulai perjalanan lebih pagi dari area hotel Anda dengan kendaraan privat."
+        },
+        {
+          "time": "09.00",
+          "title": "Banyumala Twin Waterfall",
+          "description": "Jelajahi air terjun dan kolam alami. Akses menuju lokasi melibatkan jalan menurun dan anak tangga; waktu kunjungan menyesuaikan kondisi jalur."
+        },
+        {
+          "time": "10.45",
+          "title": "Wanagiri Hidden Hills",
+          "description": "Berhenti untuk menikmati panorama Danau Buyan dan Danau Tamblingan dari kawasan perbukitan."
+        },
+        {
+          "time": "11.30",
+          "title": "Tamblingan Lake",
+          "description": "Menikmati suasana danau dan hutan sekitar. Aktivitas air atau akses tepi danau bergantung pada kondisi dan ketersediaan setempat."
+        },
+        {
+          "time": "13.00",
+          "title": "Ulun Danu Beratan Temple",
+          "description": "Kunjungi pura dan area tepi Danau Beratan di kawasan Bedugul."
+        },
+        {
+          "time": "15.30",
+          "title": "Banjar Hot Spring",
+          "description": "Waktu bersantai di kolam pemandian air panas. Bawa pakaian ganti dan perlengkapan pribadi jika ingin berendam."
+        },
+        {
+          "time": "17.00",
+          "title": "Perjalanan kembali ke hotel",
+          "description": "Waktu tiba diperkirakan malam hari dan dapat lebih lama untuk area Bali Selatan."
+        }
+      ],
+      "notes": [
+        "Jadwal di atas adalah estimasi perencanaan, bukan jadwal tetap. Lima lokasi tersebar di Bali Utara dan Bedugul sehingga perjalanan dapat berlangsung sekitar 12–14 jam, tergantung area jemput, kondisi jalan, cuaca, dan durasi kunjungan. Bila waktu tidak mencukupi, urutan atau jumlah kunjungan perlu disesuaikan bersama tim.",
+        "Kredit foto: Banyumala Waterfall — Made agus devayana (CC BY-SA 4.0); panorama Wanagiri/Danau Buyan–Tamblingan — Stefan Fussan (CC BY-SA 3.0); Lake Tamblingan — Dave (CC BY 2.0); Ulun Danu Beratan — Yessykharisma (CC BY-SA 4.0); Air Panas Banjar — chee.hong (CC BY 2.0), Wikimedia Commons."
+      ],
+      "info": {
+        "eyebrow": "SEBELUM BERANGKAT",
+        "title": "Informasi perjalanan",
+        "rows": [
+          {
+            "icon": "fas fa-clock",
+            "title": "Durasi perjalanan",
+            "description": "Long trip satu hari; siapkan waktu hingga malam hari."
+          },
+          {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Area penjemputan",
+            "description": "Lokasi hotel dan jam mulai dikonfirmasi sebelum keberangkatan."
+          },
+          {
+            "icon": "fas fa-cloud-sun",
+            "title": "Cuaca dataran tinggi",
+            "description": "Wanagiri, Tamblingan, dan Bedugul dapat sejuk, berkabut, atau hujan."
+          },
+          {
+            "icon": "fas fa-ticket-alt",
+            "title": "Tiket dan perlengkapan",
+            "description": "Biaya masuk mengikuti paket yang disepakati. Siapkan alas kaki nyaman, pakaian ganti, dan perlengkapan berendam."
+          }
+        ]
+      }
+    },
+    "packages": {
+      "eyebrow": "PENAWARAN",
+      "title": "Pilihan Paket Perjalanan",
+      "explainer": {
+        "tag": "PILIHAN PAKET",
+        "title": "Sesuaikan dengan kebutuhan",
+        "paragraphs": [
+          {
+            "emphasis": "Paket Reguler",
+            "text": "menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dibayar terpisah."
+          },
+          {
+            "emphasis": "Paket All Inclusive",
+            "text": "dapat dirinci per orang dengan fasilitas tiket masuk lima destinasi dan makan sesuai penawaran yang dikonfirmasi."
+          }
+        ],
+        "hint": "Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk penawaran sesuai area penjemputan dan kebutuhan perjalanan."
+      },
+      "cards": [
+        {
+          "tag": "PAKET 01",
+          "title": "Paket Reguler",
+          "description": "Transportasi privat untuk menjelajahi lima destinasi pilihan.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ mobil"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Kendaraan privat",
+                  "included": true
+                },
+                {
+                  "label": "Pengemudi",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Tiket masuk destinasi",
+                  "included": false
+                },
+                {
+                  "label": "Makan dan pengeluaran pribadi",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        },
+        {
+          "tag": "PAKET 02",
+          "title": "Paket All Inclusive",
+          "description": "Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ orang"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Transportasi privat",
+                  "included": true
+                },
+                {
+                  "label": "Tiket masuk sesuai penawaran",
+                  "included": true
+                },
+                {
+                  "label": "Makan sesuai penawaran",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Pengeluaran pribadi di luar fasilitas",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        }
+      ]
+    },
+    "whyChoose": {
+      "eyebrow": "NILAI PERJALANAN",
+      "title": "Mengapa Memilih Rute Ini?",
+      "intro": "Satu perjalanan privat untuk menikmati air terjun, danau pegunungan, pura, dan pemandian air panas di sisi utara Bali.",
+      "reasons": [
+        {
+          "number": "01",
+          "title": "Lima destinasi dalam satu rute",
+          "description": "Rangkaian alam dan budaya dari Wanagiri hingga Banjar."
+        },
+        {
+          "number": "02",
+          "title": "Panorama dataran tinggi",
+          "description": "Jelajahi pemandangan Danau Buyan dan Tamblingan di kawasan pegunungan."
+        },
+        {
+          "number": "03",
+          "title": "Perjalanan privat",
+          "description": "Perjalanan dilakukan bersama rombongan Anda tanpa digabung peserta lain."
+        },
+        {
+          "number": "04",
+          "title": "Penutup yang lebih santai",
+          "description": "Banjar Hot Spring menjadi pilihan untuk bersantai sebelum perjalanan pulang."
+        },
+        {
+          "number": "05",
+          "title": "Jadwal dapat disesuaikan",
+          "description": "Urutan kunjungan menyesuaikan lokasi hotel, kondisi jalan, dan cuaca."
+        }
+      ],
+      "faq": {
+        "eyebrow": "FAQ · ONE DAY TOUR",
+        "title": "Pertanyaan yang sering diajukan",
+        "intro": "Informasi singkat sebelum merencanakan perjalanan.",
+        "items": [
+          {
+            "question": "Destinasi apa saja yang dikunjungi?",
+            "answer": "Perjalanan mencakup Banyumala Twin Waterfall, Wanagiri Hidden Hills, Tamblingan Lake, Ulun Danu Beratan Temple, dan Banjar Hot Spring."
+          },
+          {
+            "question": "Apakah perjalanan ini cocok untuk satu hari?",
+            "answer": "Ini merupakan long trip dengan lima lokasi di kawasan Bali Utara dan Bedugul. Penjemputan pagi dan waktu kembali malam hari perlu diperhitungkan."
+          },
+          {
+            "question": "Apakah Banyumala Twin Waterfall membutuhkan trekking?",
+            "answer": "Akses ke air terjun melibatkan jalan menurun dan anak tangga, lalu pendakian kembali. Gunakan alas kaki yang nyaman dan perhatikan kondisi jalur."
+          },
+          {
+            "question": "Apakah bisa berenang di Banyumala dan berendam di Banjar?",
+            "answer": "Aktivitas berenang di Banyumala bergantung pada kondisi air, cuaca, dan keselamatan saat kunjungan. Banjar Hot Spring menyediakan kolam air panas; siapkan pakaian ganti jika ingin berendam."
+          },
+          {
+            "question": "Apakah tiket masuk dan makan sudah termasuk?",
+            "answer": "Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Pada Paket All Inclusive, fasilitas mengikuti rincian penawaran yang dikonfirmasi."
+          },
+          {
+            "question": "Bagaimana cara mengetahui harga dan ketersediaan?",
+            "answer": "Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk mendapatkan konfirmasi harga serta ketersediaan."
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "eyebrow": "CERITA PERJALANAN",
+      "title": "Customer Review Preview",
+      "description": "",
+      "ariaLabel": "Carousel contoh ulasan pelanggan",
+      "items": [
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Komponen ini menampilkan contoh susunan ulasan pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Bagian ini mempertahankan desain carousel dari template master.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        }
+      ],
+      "previewNote": "Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual."
+    },
+    "closing": {
+      "eyebrow": "MULAI RENCANAKAN PERJALANAN",
+      "title": "Jelajahi Bali Utara Bersama Bali Trans",
+      "description": "Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda untuk mendapatkan penawaran yang sesuai.",
+      "cta": {
+        "href": "./index.html?page=contact",
+        "label": "Tanyakan Perjalanan",
+        "icon": "fas fa-arrow-right"
+      }
+    },
+    "related": {
+      "eyebrow": "JELAJAHI LEBIH LANJUT",
+      "title": "Pilihan One Day Tour lainnya",
+      "description": "Jelajahi pilihan perjalanan yang saling terhubung di kawasan Bedugul, Bali Utara, dan Tabanan.",
+      "cards": [
+        {
+          "href": "./bedugul-tour.html",
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+            "alt": "Pura Ulun Danu Beratan di Bedugul"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Bedugul Tour",
+          "description": "Jelajahi Ulun Danu Beratan, Handara Gate, dan panorama dataran tinggi Bedugul.",
+          "ctaText": "Lihat pilihan tour"
+        },
+        {
+          "href": "./bali-lovina-tour.html",
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/7/78/Lovina_Beach.jpg",
+            "alt": "Pantai Lovina di Bali Utara"
+          },
+          "category": "LONG TRIP",
+          "title": "Bali Lovina Tour",
+          "description": "Gabungkan pesisir Bali Utara dengan pilihan destinasi alam dan kawasan Bedugul.",
+          "ctaText": "Lihat pilihan tour"
+        },
+        {
+          "href": "./ubud-and-bedugul-tour.html",
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Terasering sawah Ubud dalam Ubud dan Bedugul Tour"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud & Bedugul Tour",
+          "description": "Padukan suasana seni Ubud dengan danau serta pegunungan Bedugul.",
+          "ctaText": "Lihat pilihan tour"
+        },
+        {
+          "href": "./bedugul-and-tanah-lot-tour.html",
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/TanahLot.jpg/1280px-TanahLot.jpg",
+            "alt": "Pura Tanah Lot di tepi laut Bali"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Bedugul & Tanah Lot Tour",
+          "description": "Padukan dataran tinggi Bedugul dengan panorama pesisir dan pura Tanah Lot.",
+          "ctaText": "Landing page sedang disiapkan"
+        },
+        {
+          "href": "./bedugul-and-jatiluwih-tour.html",
+          "image": {
+            "src": "https://www.discovabali.com/wp-content/uploads/2020/06/jatiluwih-rice-terraces.jpg",
+            "alt": "Sawah terasering Jatiluwih di Tabanan"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Bedugul & Jatiluwih Tour",
+          "description": "Jelajahi Ulun Danu Beratan, Handara Gate, Jatiluwih, Alas Kedaton, dan Taman Ayun.",
+          "ctaText": "Lihat pilihan tour"
+        }
+      ]
+    },
+    "editorial": {
+      "title": "Mengenal North Waterfall & Bedugul Tour",
+      "paragraphs": [
+        "North Waterfall & Bedugul Tour membawa Anda menjelajahi sisi utara Pulau Bali melalui lima tempat pilihan. Perjalanan dimulai dari Banyumala Twin Waterfall di kawasan Wanagiri, air terjun yang dikelilingi vegetasi tropis dan kolam alami. Dari sana, perjalanan berlanjut ke Wanagiri Hidden Hills untuk melihat panorama danau kembar, kemudian menuju Tamblingan Lake yang dikenal dengan suasana hutan dan danau pegunungan.",
+        "Rute kemudian bergerak ke kawasan Bedugul untuk mengunjungi Ulun Danu Beratan Temple, sebelum dilanjutkan ke Banjar Hot Spring di Kabupaten Buleleng. Perpaduan air terjun, danau, pura, dan pemandian air panas menjadikan perjalanan ini lebih panjang dibandingkan tur Bedugul reguler.",
+        "Karena jarak antarlokasi dan perjalanan pulang ke Bali Selatan cukup jauh, jadwal perlu disusun secara realistis. Jam penjemputan, urutan kunjungan, durasi singgah, fasilitas paket, serta harga akhir dikonfirmasi berdasarkan area hotel, tanggal perjalanan, jumlah peserta, cuaca, dan kondisi operasional."
+      ]
+    }
+  },
+  "integrations": []
 }

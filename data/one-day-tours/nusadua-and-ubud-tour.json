@@ -1,21 +1,82 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "source_page": "nusadua-and-ubud-tour.html",
-  "head": "<!doctype html>\n<html lang=\"id\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Nusa Dua and Ubud Tour | Bali Day Tours - Bali Trans</title>\n<meta name=\"description\" content=\"Jelajahi Nusa Dua Beach, Waterblow, Air Terjun Tegenungan, Tegalalang Rice Terrace, Ubud Art Market, dan Royal Palace Ubud dalam private day tour Bali.\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"canonical\" href=\"https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html\">\n<meta name=\"robots\" content=\"index,follow\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:locale\" content=\"id_ID\">\n<meta property=\"og:url\" content=\"https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html\">\n<meta property=\"og:title\" content=\"Nusa Dua and Ubud Tour | Bali Trans\">\n<meta property=\"og:description\" content=\"Private day tour dari Nusa Dua menuju alam dan budaya Ubud.\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta property=\"og:image\" content=\"https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"TouristTrip\",\"name\":\"Nusa Dua and Ubud Tour\",\"description\":\"Private day tour visiting Nusa Dua Beach, Waterblow, Tegenungan Waterfall, Tegalalang Rice Terrace, Ubud Art Market, and Ubud Royal Palace.\",\"touristType\":\"Private tour\",\"image\":[\"https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200\",\"https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200\"],\"itinerary\":{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Nusa Dua Beach\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Waterblow\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Air Terjun Tegenungan\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"Tegalalang Rice Terrace\"},{\"@type\":\"ListItem\",\"position\":5,\"name\":\"Ubud Art Market\"},{\"@type\":\"ListItem\",\"position\":6,\"name\":\"Royal Palace Ubud\"}]},\"provider\":{\"@type\":\"Organization\",\"name\":\"Bali Trans\",\"url\":\"https://baguskristiansianturi.github.io/bali-trans/\"}}</script>\n<meta name=\"twitter:title\" content=\"Nusa Dua and Ubud Tour | Bali Trans\">\n<meta name=\"twitter:description\" content=\"Private day tour dari Nusa Dua menuju alam dan budaya Ubud, mulai pukul 07.00.\">\n<link rel=\"stylesheet\" href=\"./assets/css/navigation.css?v=20261231-one-day-master-clean-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/pages/one-day-tour.css?v=20270102-one-day-tour-single-css-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/global-shell.css?v=20261231-master-shell-contract-2\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n\n</head>\n<body class=\"bt-one-day-tour-page bt-home-view\">\n",
-  "sections": {
-    "hero": "<img class=\"one-day-tour-hero-bg bt-hero-bg\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200\" alt=\"\" aria-hidden=\"true\" fetchpriority=\"high\"><div class=\"bt-wrap bt-hero-copy\"><div class=\"bt-hero-content\"><nav class=\"tour-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"./index.html\">Beranda</a><span>›</span><a href=\"./bali-day-tours.html\">Bali Day Tours</a><span>›</span><span aria-current=\"page\">Nusa Dua and Ubud Tour</span></nav><span class=\"bt-eyebrow\">PRIVATE DAY TOUR · BALI</span><h1 id=\"tour-title\">Nusa Dua and Ubud Tour</h1><p>From Nusa Dua Coastline to Ubud Heritage</p><div class=\"one-day-tour-hero-actions\"><a class=\"tour-primary-cta one-day-tour-booking-cta\" href=\"#tour-pricing\">Lihat pilihan paket <svg class=\"one-day-tour-button-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"/></svg></a><a class=\"tour-primary-cta one-day-tour-itinerary-cta\" href=\"#tour-itinerary-title\">Lihat itinerary</a></div></div></div><span class=\"one-day-tour-hero-photo-credit\">Foto: <a href=\"https://commons.wikimedia.org/wiki/File:Waterblow.jpg\" target=\"_blank\" rel=\"noopener\">Triy Purnama / Wikimedia Commons</a> · CC BY-SA 4.0</span>",
-    "tour-highlights": "<article class=\"tour-benefit\"><span><i class=\"fas fa-car-side\"></i></span><div><strong>Perjalanan privat</strong><p>Jelajahi enam tempat pilihan bersama rombongan Anda.</p></div></article><article class=\"tour-benefit\"><span><i class=\"fas fa-umbrella-beach\"></i></span><div><strong>Pesisir Nusa Dua</strong><p>Awali hari dengan pantai dan fenomena ombak Waterblow.</p></div></article><article class=\"tour-benefit\"><span><i class=\"fas fa-water\"></i></span><div><strong>Alam dan lanskap</strong><p>Temukan air terjun serta sawah berundak di kawasan Gianyar.</p></div></article><article class=\"tour-benefit\"><span><i class=\"fas fa-clock\"></i></span><div><strong>Mulai pukul 07.00</strong><p>Penjemputan dimulai dari hotel pada pagi hari.</p></div></article>",
-    "tour-overview": "<div class=\"tour-description-layout\"><div class=\"tour-description-copy\"><span class=\"tour-eyebrow\">PENGANTAR PERJALANAN</span><h2 id=\"tour-intro-title\">Dari Pesisir Selatan ke Jantung Budaya Ubud</h2><p>Nusa Dua and Ubud Tour menggabungkan suasana pantai di Bali Selatan dengan alam dan warisan budaya kawasan Ubud dalam satu perjalanan privat.</p><p>Mulai dari Nusa Dua Beach dan Waterblow, perjalanan berlanjut ke Air Terjun Tegenungan dan Tegalalang Rice Terrace. Hari ditutup dengan Ubud Art Market serta Royal Palace Ubud.</p></div><div class=\"tour-description-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Arsitektur tradisional Royal Palace Ubud\" loading=\"lazy\"></div></div>",
-    "featured-destinations": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">6 DESTINASI UTAMA</span><h2 id=\"tour-places-title\">Tempat yang akan dikunjungi</h2><p>Rute pilihan dari pantai dan fenomena alam hingga lanskap sawah serta pusat budaya Ubud.</p></div><div class=\"tour-recommendation-row\"><article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200\" alt=\"Nusa Dua Beach, Bali\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>PANTAI</small></span></div><span class=\"tour-recommendation-body\"><strong>Nusa Dua Beach</strong><span>Pantai berpasir cerah dan panorama laut di kawasan Nusa Dua.</span></span></article><article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200\" alt=\"Waterblow, Bali\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>FENOMENA ALAM</small></span></div><span class=\"tour-recommendation-body\"><strong>Waterblow</strong><span>Ombak yang menghantam celah batu karang di Peninsula Island.</span></span></article><article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://www.nativeindonesia.com/foto/2020/10/Air-Terjun-Tegenungan.jpg\" alt=\"Air Terjun Tegenungan, Bali\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>AIR TERJUN</small></span></div><span class=\"tour-recommendation-body\"><strong>Air Terjun Tegenungan</strong><span>Air terjun yang dikelilingi pepohonan tropis di kawasan Gianyar.</span></span></article><article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg\" alt=\"Tegalalang Rice Terrace, Bali\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>SAWAH TERASERING</small></span></div><span class=\"tour-recommendation-body\"><strong>Tegalalang Rice Terrace</strong><span>Lanskap sawah berundak khas Tegalalang di utara Ubud.</span></span></article><article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg\" alt=\"Ubud Art Market, Bali\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>PASAR SENI</small></span></div><span class=\"tour-recommendation-body\"><strong>Ubud Art Market</strong><span>Kerajinan, karya seni, dan suvenir lokal di pusat Ubud.</span></span></article><article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Royal Palace Ubud, Bali\" loading=\"lazy\"><span class=\"tour-recommendation-overlay\"><small>ISTANA</small></span></div><span class=\"tour-recommendation-body\"><strong>Royal Palace Ubud</strong><span>Arsitektur tradisional Bali pada kompleks istana kerajaan Ubud.</span></span></article></div>",
-    "tour-itinerary": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">RANGKAIAN PERJALANAN</span><h2 id=\"tour-itinerary-title\">Itinerary Nusa Dua and Ubud Tour</h2><p>Penjemputan dimulai dari hotel pukul 07.00. Jam kunjungan adalah estimasi dan dapat berubah mengikuti lokasi hotel, lalu lintas, cuaca, serta durasi persinggahan.</p></div><div class=\"tour-itinerary-layout\"><div class=\"tour-timeline\"><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">07.00</div><div class=\"tour-timeline-copy\"><h3>Penjemputan di hotel</h3><p>Mulai perjalanan privat dari hotel Anda.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">07.30</div><div class=\"tour-timeline-copy\"><h3>Nusa Dua Beach</h3><p>Pantai berpasir cerah dan panorama laut di kawasan Nusa Dua.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">08.30</div><div class=\"tour-timeline-copy\"><h3>Waterblow</h3><p>Singgah di Peninsula Island. Semburan air bergantung pada kondisi ombak dan pasang.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">10.30</div><div class=\"tour-timeline-copy\"><h3>Air Terjun Tegenungan</h3><p>Air terjun yang dikelilingi pepohonan tropis di kawasan Gianyar.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">13.00</div><div class=\"tour-timeline-copy\"><h3>Tegalalang Rice Terrace</h3><p>Lanskap sawah berundak khas Tegalalang di utara Ubud.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">15.00</div><div class=\"tour-timeline-copy\"><h3>Ubud Art Market</h3><p>Kerajinan, karya seni, dan suvenir lokal di pusat Ubud.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">16.00</div><div class=\"tour-timeline-copy\"><h3>Royal Palace Ubud</h3><p>Arsitektur tradisional Bali pada kompleks istana kerajaan Ubud.</p></div></article><article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">17.00</div><div class=\"tour-timeline-copy\"><h3>Perjalanan kembali ke hotel</h3><p>Waktu tiba bergantung pada area hotel dan kondisi lalu lintas.</p></div></article><p class=\"tour-itinerary-note\"><i class=\"fas fa-circle-info\"></i> Waktu kunjungan bukan jadwal tetap. Kondisi ombak Waterblow, cuaca, kepadatan pengunjung, dan lalu lintas dapat memengaruhi perjalanan.</p></div><article class=\"tour-info-panel\"><span class=\"tour-eyebrow\">SEBELUM BERANGKAT</span><h2>Informasi perjalanan</h2><div class=\"tour-info-row\"><i class=\"fas fa-clock\"></i><span><strong>Waktu mulai</strong><small>Penjemputan hotel mulai pukul 07.00.</small></span></div><div class=\"tour-info-row\"><i class=\"fas fa-map-marker-alt\"></i><span><strong>Area penjemputan</strong><small>Lokasi hotel dikonfirmasi sebelum perjalanan.</small></span></div><div class=\"tour-info-row\"><i class=\"fas fa-cloud-sun\"></i><span><strong>Kondisi Waterblow</strong><small>Semburan ombak bergantung pada kondisi laut dan pasang.</small></span></div><div class=\"tour-info-row\"><i class=\"fas fa-ticket-alt\"></i><span><strong>Tiket masuk dan makan</strong><small>Rincian biaya mengikuti paket yang dipilih.</small></span></div></article></div>",
-    "tour-packages": "\n  <div class=\"tour-section-intro\"><span class=\"tour-eyebrow\">PENAWARAN</span><h2 id=\"tour-plan-title\">Pilihan Paket Perjalanan</h2><p>Harga final dikonfirmasi berdasarkan tanggal, jumlah peserta, area penjemputan, dan fasilitas yang dipilih.</p></div>\n  <div class=\"tour-pricing-layout\"><article class=\"tour-pricing-explainer\">\n   <span class=\"tour-package-tag\">PILIHAN PAKET</span><h3>Sesuaikan dengan kebutuhan</h3>\n   <p><strong>Paket Reguler</strong> menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dapat dibayar terpisah.</p>\n   <p><strong>Paket All Inclusive</strong> dapat dirinci per orang dengan fasilitas tiket masuk dan makan sesuai penawaran yang dikonfirmasi.</p>\n   <p class=\"tour-pricing-hint\">Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk mendapatkan penawaran sesuai kebutuhan perjalanan.</p>\n  </article>\n  <article class=\"tour-package-card\"><div class=\"tour-package-card-body\">\n   <div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 01</span><h3>Paket Reguler</h3><p>Transportasi privat untuk menjelajahi enam tempat pilihan.</p></div>\n   <div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ mobil</span></div>\n   <div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Kendaraan privat</li><li class=\"is-included\">Pengemudi</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Tiket masuk destinasi</li><li class=\"is-excluded\">Makan dan pengeluaran pribadi</li></ul></div></div>\n   <a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a>\n  </div></article>\n  <article class=\"tour-package-card\"><div class=\"tour-package-card-body\">\n   <div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 02</span><h3>Paket All Inclusive</h3><p>Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.</p></div>\n   <div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ orang</span></div>\n   <div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Transportasi privat</li><li class=\"is-included\">Tiket masuk sesuai penawaran</li><li class=\"is-included\">Makan sesuai penawaran</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Pengeluaran pribadi di luar fasilitas</li></ul></div></div>\n   <a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a>\n  </div></article></div>\n ",
-    "why-choose-this-tour": "<div class=\"tour-why-faq-layout\"><article class=\"tour-why-panel\" aria-labelledby=\"tour-why-title\"><span class=\"tour-eyebrow\">NILAI PERJALANAN</span><h2 id=\"tour-why-title\">Mengapa Memilih Rute Ini?</h2><p class=\"tour-why-intro\">Satu rute menghubungkan pesisir Nusa Dua, alam Gianyar, serta landmark seni dan budaya Ubud.</p><ol class=\"tour-why-list\"><li><span class=\"tour-why-number\">01</span><div><h3>Enam tempat pilihan</h3><p>Rute mencakup pantai, Waterblow, air terjun, sawah, pasar seni, dan istana.</p></div></li><li><span class=\"tour-why-number\">02</span><div><h3>Berangkat pukul 07.00</h3><p>Penjemputan pagi memberi waktu untuk menjelajahi beberapa kawasan.</p></div></li><li><span class=\"tour-why-number\">03</span><div><h3>Perjalanan privat</h3><p>Perjalanan dilakukan bersama rombongan Anda tanpa digabung peserta lain.</p></div></li><li><span class=\"tour-why-number\">04</span><div><h3>Pilihan paket fleksibel</h3><p>Pilih transportasi reguler atau minta rincian fasilitas All Inclusive.</p></div></li><li><span class=\"tour-why-number\">05</span><div><h3>Rute dapat disesuaikan</h3><p>Urutan singgah menyesuaikan area hotel, lalu lintas, cuaca, dan kondisi laut.</p></div></li></ol></article><section class=\"tour-faq-panel\" data-template-section=\"frequently-asked-questions\" aria-labelledby=\"tour-faq-title\"><span class=\"tour-eyebrow\">FAQ · ONE DAY TOUR</span><h2 id=\"tour-faq-title\">Pertanyaan yang sering diajukan</h2><p class=\"tour-faq-intro\">Informasi singkat sebelum merencanakan perjalanan.</p><div class=\"tour-faq-grid\"><details><summary>Destinasi apa saja yang dikunjungi?</summary><p>Nusa Dua Beach, Waterblow, Air Terjun Tegenungan, Tegalalang Rice Terrace, Ubud Art Market, dan Royal Palace Ubud.</p></details><details><summary>Pukul berapa penjemputan dimulai?</summary><p>Penjemputan dimulai pukul 07.00 dari hotel.</p></details><details><summary>Apakah perjalanan ini cukup untuk satu hari?</summary><p>Rute Nusa Dua, Gianyar, dan Ubud direncanakan sebagai perjalanan panjang satu hari. Durasi bergantung pada lalu lintas dan lama kunjungan.</p></details><details><summary>Apakah Waterblow selalu menyemburkan air?</summary><p>Tidak selalu. Semburan bergantung pada kondisi ombak dan pasang.</p></details><details><summary>Apakah tiket masuk dan makan sudah termasuk?</summary><p>Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Paket All Inclusive mengikuti rincian penawaran.</p></details><details><summary>Bagaimana cara mengetahui harga?</summary><p>Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk konfirmasi harga.</p></details></div></section></div>",
-    "customer-reviews": "\n  <div class=\"tour-reviews-heading\"><div><span class=\"tour-eyebrow\">CERITA PERJALANAN</span><h2 id=\"tour-reviews-title\">Customer Review Preview</h2><p>Komponen ulasan ditampilkan sebagai contoh visual; belum ada ulasan pelanggan terverifikasi untuk rute ini.</p></div>\n   <div class=\"tour-reviews-controls\" aria-label=\"Navigasi ulasan\"><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"-1\" aria-label=\"Ulasan sebelumnya\"><i class=\"fas fa-arrow-left\" aria-hidden=\"true\"></i></button><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"1\" aria-label=\"Ulasan berikutnya\"><i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></button></div>\n  </div>\n  <div class=\"tour-reviews-track\" id=\"tour-reviews-track\" tabindex=\"0\" aria-label=\"Carousel contoh ulasan pelanggan\">\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Komponen ini menampilkan contoh susunan ulasan pelanggan.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Bagian ini mempertahankan desain carousel dari template master.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n  </div><p class=\"tour-review-preview-note\"><i class=\"fas fa-info-circle\" aria-hidden=\"true\"></i> Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual.</p>\n ",
-    "closing-cta": "<div><span class=\"tour-eyebrow\">MULAI RENCANAKAN PERJALANAN</span><h2>Jelajahi Nusa Dua dan Ubud Bersama Bali Trans</h2><p>Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda.</p></div><a class=\"tour-primary-cta\" href=\"./index.html?page=contact\">Tanyakan Perjalanan <i class=\"fas fa-arrow-right\"></i></a>",
-    "related-one-day-tours": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">JELAJAHI LEBIH LANJUT</span><h2 id=\"tour-related-title\">Pilihan One Day Tour lainnya</h2><p>Temukan kombinasi perjalanan lain dari kawasan Nusa Dua.</p></div><div class=\"tour-recommendation-row\"><article class=\"tour-recommendation-card\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200\" alt=\"Nusa Dua and Uluwatu Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Nusa Dua and Uluwatu Tour</strong><span>Pesisir Nusa Dua dan panorama tebing Uluwatu.</span><em>Pilihan One Day Tour</em></span></article><article class=\"tour-recommendation-card\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200\" alt=\"Nusa Dua and Tanah Lot Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Nusa Dua and Tanah Lot Tour</strong><span>Padukan Nusa Dua dengan pura ikonik di pesisir Tanah Lot.</span><em>Pilihan One Day Tour</em></span></article><article class=\"tour-recommendation-card\"><img src=\"https://www.nativeindonesia.com/foto/2020/10/Air-Terjun-Tegenungan.jpg\" alt=\"Nusa Dua and Denpasar City Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Nusa Dua and Denpasar City Tour</strong><span>Jelajahi Nusa Dua dan landmark Kota Denpasar.</span><em>Pilihan One Day Tour</em></span></article><article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg\" alt=\"Nusa Dua and Seminyak Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Nusa Dua and Seminyak Tour</strong><span>Kombinasikan pantai Nusa Dua dengan kawasan Seminyak.</span><em>Pilihan One Day Tour</em></span></article><article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg\" alt=\"Nusa Dua and Canggu Tour\" loading=\"lazy\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Nusa Dua and Canggu Tour</strong><span>Gabungkan pesisir Nusa Dua dengan kawasan Canggu.</span><em>Pilihan One Day Tour</em></span></article></div>",
-    "editorial-summary": "<div class=\"tour-editorial-inner\"><h2 id=\"tour-editorial-title\">Mengenal Nusa Dua and Ubud Tour</h2><p>Nusa Dua and Ubud Tour merupakan perjalanan privat satu hari yang menghubungkan pesisir selatan Bali dengan kawasan Gianyar dan Ubud. Perjalanan dimulai dari hotel pada pukul 07.00, dengan kunjungan awal ke Nusa Dua Beach dan Waterblow di Peninsula Island.</p><p>Dari pesisir, perjalanan berlanjut menuju Air Terjun Tegenungan dan Tegalalang Rice Terrace, lalu ke Ubud Art Market dan Royal Palace Ubud untuk mengenal kerajinan serta arsitektur tradisional Bali.</p><p>Itinerary dan jam kunjungan merupakan perkiraan. Kondisi ombak Waterblow, cuaca, kepadatan pengunjung, lalu lintas, lokasi hotel, serta durasi persinggahan dapat memengaruhi waktu perjalanan. Rincian tiket masuk, makan, fasilitas paket, dan harga akhir dikonfirmasi sebelum pemesanan.</p></div>"
+  "seo": {
+    "language": "id",
+    "title": "Nusa Dua and Ubud Tour | Bali Day Tours - Bali Trans",
+    "description": "Jelajahi Nusa Dua Beach, Waterblow, Air Terjun Tegenungan, Tegalalang Rice Terrace, Ubud Art Market, dan Royal Palace Ubud dalam private day tour Bali.",
+    "canonical": "https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html",
+    "robots": "index,follow",
+    "themeColor": "#ffffff",
+    "og": {
+      "type": "website",
+      "locale": "id_ID",
+      "url": "https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html",
+      "title": "Nusa Dua and Ubud Tour | Bali Trans",
+      "description": "Private day tour dari Nusa Dua menuju alam dan budaya Ubud.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
+      "imageAlt": ""
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Nusa Dua and Ubud Tour | Bali Trans",
+      "description": "Private day tour dari Nusa Dua menuju alam dan budaya Ubud, mulai pukul 07.00.",
+      "image": ""
+    },
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": "Nusa Dua and Ubud Tour",
+        "description": "Private day tour visiting Nusa Dua Beach, Waterblow, Tegenungan Waterfall, Tegalalang Rice Terrace, Ubud Art Market, and Ubud Royal Palace.",
+        "touristType": "Private tour",
+        "image": [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200"
+        ],
+        "itinerary": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nusa Dua Beach"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Waterblow"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Air Terjun Tegenungan"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Tegalalang Rice Terrace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Ubud Art Market"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Royal Palace Ubud"
+            }
+          ]
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Bali Trans",
+          "url": "https://baguskristiansianturi.github.io/bali-trans/"
+        }
+      }
+    ]
   },
-  "tail": "\n<script src=\"./assets/js/locale.js?v=20261029-6\" defer></script>\n<script src=\"./assets/js/global-shell.js?v=member-portal-routing-20261231-1\" defer></script>\n</body>\n</html>",
   "catalog": {
     "group": "combination",
     "groupLabel": "Combinations Trip",
@@ -27,5 +88,503 @@
     "alt": "Pantai Nusa Dua, Bali",
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
     "imageAlt": "Pantai Nusa Dua, Bali"
-  }
+  },
+  "content": {
+    "hero": {
+      "background": {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200",
+        "alt": ""
+      },
+      "breadcrumb": {
+        "home": {
+          "label": "Beranda",
+          "href": "./index.html"
+        },
+        "catalog": {
+          "label": "Bali Day Tours",
+          "href": "./bali-day-tours.html"
+        },
+        "current": "Nusa Dua and Ubud Tour"
+      },
+      "eyebrow": "PRIVATE DAY TOUR · BALI",
+      "title": "Nusa Dua and Ubud Tour",
+      "description": "From Nusa Dua Coastline to Ubud Heritage",
+      "ctas": {
+        "booking": {
+          "href": "#tour-pricing",
+          "label": "Lihat pilihan paket"
+        },
+        "itinerary": {
+          "href": "#tour-itinerary-title",
+          "label": "Lihat itinerary"
+        }
+      },
+      "photoCredit": {
+        "text": "Foto:  · CC BY-SA 4.0",
+        "linkLabel": "Triy Purnama / Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:Waterblow.jpg"
+      }
+    },
+    "highlights": [
+      {
+        "icon": "fas fa-car-side",
+        "title": "Perjalanan privat",
+        "description": "Jelajahi enam tempat pilihan bersama rombongan Anda."
+      },
+      {
+        "icon": "fas fa-umbrella-beach",
+        "title": "Pesisir Nusa Dua",
+        "description": "Awali hari dengan pantai dan fenomena ombak Waterblow."
+      },
+      {
+        "icon": "fas fa-water",
+        "title": "Alam dan lanskap",
+        "description": "Temukan air terjun serta sawah berundak di kawasan Gianyar."
+      },
+      {
+        "icon": "fas fa-clock",
+        "title": "Mulai pukul 07.00",
+        "description": "Penjemputan dimulai dari hotel pada pagi hari."
+      }
+    ],
+    "overview": {
+      "eyebrow": "PENGANTAR PERJALANAN",
+      "title": "Dari Pesisir Selatan ke Jantung Budaya Ubud",
+      "paragraphs": [
+        "Nusa Dua and Ubud Tour menggabungkan suasana pantai di Bali Selatan dengan alam dan warisan budaya kawasan Ubud dalam satu perjalanan privat.",
+        "Mulai dari Nusa Dua Beach dan Waterblow, perjalanan berlanjut ke Air Terjun Tegenungan dan Tegalalang Rice Terrace. Hari ditutup dengan Ubud Art Market serta Royal Palace Ubud."
+      ],
+      "image": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+        "alt": "Arsitektur tradisional Royal Palace Ubud"
+      }
+    },
+    "destinations": {
+      "eyebrow": "6 DESTINASI UTAMA",
+      "title": "Tempat yang akan dikunjungi",
+      "description": "Rute pilihan dari pantai dan fenomena alam hingga lanskap sawah serta pusat budaya Ubud.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
+            "alt": "Nusa Dua Beach, Bali"
+          },
+          "category": "PANTAI",
+          "title": "Nusa Dua Beach",
+          "description": "Pantai berpasir cerah dan panorama laut di kawasan Nusa Dua."
+        },
+        {
+          "image": {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200",
+            "alt": "Waterblow, Bali"
+          },
+          "category": "FENOMENA ALAM",
+          "title": "Waterblow",
+          "description": "Ombak yang menghantam celah batu karang di Peninsula Island."
+        },
+        {
+          "image": {
+            "src": "https://www.nativeindonesia.com/foto/2020/10/Air-Terjun-Tegenungan.jpg",
+            "alt": "Air Terjun Tegenungan, Bali"
+          },
+          "category": "AIR TERJUN",
+          "title": "Air Terjun Tegenungan",
+          "description": "Air terjun yang dikelilingi pepohonan tropis di kawasan Gianyar."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Tegalalang Rice Terrace, Bali"
+          },
+          "category": "SAWAH TERASERING",
+          "title": "Tegalalang Rice Terrace",
+          "description": "Lanskap sawah berundak khas Tegalalang di utara Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Ubud Art Market, Bali"
+          },
+          "category": "PASAR SENI",
+          "title": "Ubud Art Market",
+          "description": "Kerajinan, karya seni, dan suvenir lokal di pusat Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Royal Palace Ubud, Bali"
+          },
+          "category": "ISTANA",
+          "title": "Royal Palace Ubud",
+          "description": "Arsitektur tradisional Bali pada kompleks istana kerajaan Ubud."
+        }
+      ]
+    },
+    "itinerary": {
+      "eyebrow": "RANGKAIAN PERJALANAN",
+      "title": "Itinerary Nusa Dua and Ubud Tour",
+      "description": "Penjemputan dimulai dari hotel pukul 07.00. Jam kunjungan adalah estimasi dan dapat berubah mengikuti lokasi hotel, lalu lintas, cuaca, serta durasi persinggahan.",
+      "items": [
+        {
+          "time": "07.00",
+          "title": "Penjemputan di hotel",
+          "description": "Mulai perjalanan privat dari hotel Anda."
+        },
+        {
+          "time": "07.30",
+          "title": "Nusa Dua Beach",
+          "description": "Pantai berpasir cerah dan panorama laut di kawasan Nusa Dua."
+        },
+        {
+          "time": "08.30",
+          "title": "Waterblow",
+          "description": "Singgah di Peninsula Island. Semburan air bergantung pada kondisi ombak dan pasang."
+        },
+        {
+          "time": "10.30",
+          "title": "Air Terjun Tegenungan",
+          "description": "Air terjun yang dikelilingi pepohonan tropis di kawasan Gianyar."
+        },
+        {
+          "time": "13.00",
+          "title": "Tegalalang Rice Terrace",
+          "description": "Lanskap sawah berundak khas Tegalalang di utara Ubud."
+        },
+        {
+          "time": "15.00",
+          "title": "Ubud Art Market",
+          "description": "Kerajinan, karya seni, dan suvenir lokal di pusat Ubud."
+        },
+        {
+          "time": "16.00",
+          "title": "Royal Palace Ubud",
+          "description": "Arsitektur tradisional Bali pada kompleks istana kerajaan Ubud."
+        },
+        {
+          "time": "17.00",
+          "title": "Perjalanan kembali ke hotel",
+          "description": "Waktu tiba bergantung pada area hotel dan kondisi lalu lintas."
+        }
+      ],
+      "notes": [
+        "Waktu kunjungan bukan jadwal tetap. Kondisi ombak Waterblow, cuaca, kepadatan pengunjung, dan lalu lintas dapat memengaruhi perjalanan."
+      ],
+      "info": {
+        "eyebrow": "SEBELUM BERANGKAT",
+        "title": "Informasi perjalanan",
+        "rows": [
+          {
+            "icon": "fas fa-clock",
+            "title": "Waktu mulai",
+            "description": "Penjemputan hotel mulai pukul 07.00."
+          },
+          {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Area penjemputan",
+            "description": "Lokasi hotel dikonfirmasi sebelum perjalanan."
+          },
+          {
+            "icon": "fas fa-cloud-sun",
+            "title": "Kondisi Waterblow",
+            "description": "Semburan ombak bergantung pada kondisi laut dan pasang."
+          },
+          {
+            "icon": "fas fa-ticket-alt",
+            "title": "Tiket masuk dan makan",
+            "description": "Rincian biaya mengikuti paket yang dipilih."
+          }
+        ]
+      }
+    },
+    "packages": {
+      "eyebrow": "PENAWARAN",
+      "title": "Pilihan Paket Perjalanan",
+      "explainer": {
+        "tag": "PILIHAN PAKET",
+        "title": "Sesuaikan dengan kebutuhan",
+        "paragraphs": [
+          {
+            "emphasis": "Paket Reguler",
+            "text": "menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dapat dibayar terpisah."
+          },
+          {
+            "emphasis": "Paket All Inclusive",
+            "text": "dapat dirinci per orang dengan fasilitas tiket masuk dan makan sesuai penawaran yang dikonfirmasi."
+          }
+        ],
+        "hint": "Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk mendapatkan penawaran sesuai kebutuhan perjalanan."
+      },
+      "cards": [
+        {
+          "tag": "PAKET 01",
+          "title": "Paket Reguler",
+          "description": "Transportasi privat untuk menjelajahi enam tempat pilihan.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ mobil"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Kendaraan privat",
+                  "included": true
+                },
+                {
+                  "label": "Pengemudi",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Tiket masuk destinasi",
+                  "included": false
+                },
+                {
+                  "label": "Makan dan pengeluaran pribadi",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        },
+        {
+          "tag": "PAKET 02",
+          "title": "Paket All Inclusive",
+          "description": "Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ orang"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Transportasi privat",
+                  "included": true
+                },
+                {
+                  "label": "Tiket masuk sesuai penawaran",
+                  "included": true
+                },
+                {
+                  "label": "Makan sesuai penawaran",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Pengeluaran pribadi di luar fasilitas",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        }
+      ]
+    },
+    "whyChoose": {
+      "eyebrow": "NILAI PERJALANAN",
+      "title": "Mengapa Memilih Rute Ini?",
+      "intro": "Satu rute menghubungkan pesisir Nusa Dua, alam Gianyar, serta landmark seni dan budaya Ubud.",
+      "reasons": [
+        {
+          "number": "01",
+          "title": "Enam tempat pilihan",
+          "description": "Rute mencakup pantai, Waterblow, air terjun, sawah, pasar seni, dan istana."
+        },
+        {
+          "number": "02",
+          "title": "Berangkat pukul 07.00",
+          "description": "Penjemputan pagi memberi waktu untuk menjelajahi beberapa kawasan."
+        },
+        {
+          "number": "03",
+          "title": "Perjalanan privat",
+          "description": "Perjalanan dilakukan bersama rombongan Anda tanpa digabung peserta lain."
+        },
+        {
+          "number": "04",
+          "title": "Pilihan paket fleksibel",
+          "description": "Pilih transportasi reguler atau minta rincian fasilitas All Inclusive."
+        },
+        {
+          "number": "05",
+          "title": "Rute dapat disesuaikan",
+          "description": "Urutan singgah menyesuaikan area hotel, lalu lintas, cuaca, dan kondisi laut."
+        }
+      ],
+      "faq": {
+        "eyebrow": "FAQ · ONE DAY TOUR",
+        "title": "Pertanyaan yang sering diajukan",
+        "intro": "Informasi singkat sebelum merencanakan perjalanan.",
+        "items": [
+          {
+            "question": "Destinasi apa saja yang dikunjungi?",
+            "answer": "Nusa Dua Beach, Waterblow, Air Terjun Tegenungan, Tegalalang Rice Terrace, Ubud Art Market, dan Royal Palace Ubud."
+          },
+          {
+            "question": "Pukul berapa penjemputan dimulai?",
+            "answer": "Penjemputan dimulai pukul 07.00 dari hotel."
+          },
+          {
+            "question": "Apakah perjalanan ini cukup untuk satu hari?",
+            "answer": "Rute Nusa Dua, Gianyar, dan Ubud direncanakan sebagai perjalanan panjang satu hari. Durasi bergantung pada lalu lintas dan lama kunjungan."
+          },
+          {
+            "question": "Apakah Waterblow selalu menyemburkan air?",
+            "answer": "Tidak selalu. Semburan bergantung pada kondisi ombak dan pasang."
+          },
+          {
+            "question": "Apakah tiket masuk dan makan sudah termasuk?",
+            "answer": "Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Paket All Inclusive mengikuti rincian penawaran."
+          },
+          {
+            "question": "Bagaimana cara mengetahui harga?",
+            "answer": "Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk konfirmasi harga."
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "eyebrow": "CERITA PERJALANAN",
+      "title": "Customer Review Preview",
+      "description": "",
+      "ariaLabel": "Carousel contoh ulasan pelanggan",
+      "items": [
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Komponen ini menampilkan contoh susunan ulasan pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Bagian ini mempertahankan desain carousel dari template master.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        }
+      ],
+      "previewNote": "Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual."
+    },
+    "closing": {
+      "eyebrow": "MULAI RENCANAKAN PERJALANAN",
+      "title": "Jelajahi Nusa Dua dan Ubud Bersama Bali Trans",
+      "description": "Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda.",
+      "cta": {
+        "href": "./index.html?page=contact",
+        "label": "Tanyakan Perjalanan",
+        "icon": "fas fa-arrow-right"
+      }
+    },
+    "related": {
+      "eyebrow": "JELAJAHI LEBIH LANJUT",
+      "title": "Pilihan One Day Tour lainnya",
+      "description": "Temukan kombinasi perjalanan lain dari kawasan Nusa Dua.",
+      "cards": [
+        {
+          "href": null,
+          "image": {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
+            "alt": "Nusa Dua and Uluwatu Tour"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa Dua and Uluwatu Tour",
+          "description": "Pesisir Nusa Dua dan panorama tebing Uluwatu.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200",
+            "alt": "Nusa Dua and Tanah Lot Tour"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa Dua and Tanah Lot Tour",
+          "description": "Padukan Nusa Dua dengan pura ikonik di pesisir Tanah Lot.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://www.nativeindonesia.com/foto/2020/10/Air-Terjun-Tegenungan.jpg",
+            "alt": "Nusa Dua and Denpasar City Tour"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa Dua and Denpasar City Tour",
+          "description": "Jelajahi Nusa Dua dan landmark Kota Denpasar.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Nusa Dua and Seminyak Tour"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa Dua and Seminyak Tour",
+          "description": "Kombinasikan pantai Nusa Dua dengan kawasan Seminyak.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Nusa Dua and Canggu Tour"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa Dua and Canggu Tour",
+          "description": "Gabungkan pesisir Nusa Dua dengan kawasan Canggu.",
+          "ctaText": "Pilihan One Day Tour"
+        }
+      ]
+    },
+    "editorial": {
+      "title": "Mengenal Nusa Dua and Ubud Tour",
+      "paragraphs": [
+        "Nusa Dua and Ubud Tour merupakan perjalanan privat satu hari yang menghubungkan pesisir selatan Bali dengan kawasan Gianyar dan Ubud. Perjalanan dimulai dari hotel pada pukul 07.00, dengan kunjungan awal ke Nusa Dua Beach dan Waterblow di Peninsula Island.",
+        "Dari pesisir, perjalanan berlanjut menuju Air Terjun Tegenungan dan Tegalalang Rice Terrace, lalu ke Ubud Art Market dan Royal Palace Ubud untuk mengenal kerajinan serta arsitektur tradisional Bali.",
+        "Itinerary dan jam kunjungan merupakan perkiraan. Kondisi ombak Waterblow, cuaca, kepadatan pengunjung, lalu lintas, lokasi hotel, serta durasi persinggahan dapat memengaruhi waktu perjalanan. Rincian tiket masuk, makan, fasilitas paket, dan harga akhir dikonfirmasi sebelum pemesanan."
+      ]
+    }
+  },
+  "integrations": []
 }

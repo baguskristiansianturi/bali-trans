@@ -1,21 +1,66 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "source_page": "ubud-and-bedugul-tour.html",
-  "head": "<!doctype html>\n<html lang=\"id\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Ubud and Bedugul Tour | Bali Day Tours - Bali Trans</title>\n<meta name=\"description\" content=\"Jelajahi Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, dan Pura Ulun Danu Beratan dalam satu perjalanan privat.\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"canonical\" href=\"https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html\">\n<meta name=\"robots\" content=\"index,follow\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:locale\" content=\"id_ID\">\n<meta property=\"og:url\" content=\"https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html\">\n<meta property=\"og:title\" content=\"Ubud and Bedugul Tour | Bali Trans\">\n<meta property=\"og:description\" content=\"Perjalanan privat menjelajahi budaya Ubud dan suasana sejuk Bedugul dalam satu hari.\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta property=\"og:image\" content=\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"TouristTrip\",\"name\":\"Ubud and Bedugul Tour\",\"description\":\"Private day tour visiting Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, and Ulun Danu Beratan.\",\"itinerary\":{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Ulun Danu Beratan\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Tegalalang Rice Terrace\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Ubud Art Market\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"Ubud Royal Palace\"}]},\"provider\":{\"@type\":\"Organization\",\"name\":\"Bali Trans\"}}</script>\n<meta name=\"twitter:title\" content=\"Ubud and Bedugul Tour | Bali Trans\">\n<meta name=\"twitter:description\" content=\"Perjalanan privat menjelajahi budaya Ubud dan suasana sejuk Bedugul dalam satu hari.\">\n<link rel=\"stylesheet\" href=\"./assets/css/navigation.css?v=20261231-one-day-master-clean-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/pages/one-day-tour.css?v=20270102-one-day-tour-single-css-1\">\n<link rel=\"stylesheet\" href=\"./assets/css/global-shell.css?v=20261231-master-shell-contract-2\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n\n</head>\n<body class=\"bt-one-day-tour-page bt-home-view\">\n",
-  "sections": {
-    "hero": "\n  <img class=\"one-day-tour-hero-bg bt-hero-bg\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg\" alt=\"\" aria-hidden=\"true\" fetchpriority=\"high\" decoding=\"async\">\n  <div class=\"bt-wrap bt-hero-copy\"><div class=\"bt-hero-content\">\n   <nav class=\"tour-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"./index.html\">Beranda</a><span aria-hidden=\"true\">›</span><a href=\"./bali-day-tours.html\">Bali Day Tours</a><span aria-hidden=\"true\">›</span><span aria-current=\"page\">Ubud and Bedugul Tour</span></nav>\n   <span class=\"bt-eyebrow\">PRIVATE DAY TOUR · BALI</span><h1 id=\"tour-title\">Ubud and Bedugul Tour</h1><p>A Day of Ubud Heritage and Bedugul Highlands</p>\n   <div class=\"one-day-tour-hero-actions\"><a class=\"tour-primary-cta one-day-tour-booking-cta\" href=\"#tour-pricing\"><svg class=\"one-day-tour-button-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"16\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 14h3m-3 3h6\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.7\"/><path d=\"m15.5 14.5 1.4 1.4 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"/></svg> Lihat pilihan paket</a><a class=\"tour-primary-cta one-day-tour-itinerary-cta\" href=\"#tour-itinerary-title\">Lihat itinerary <svg class=\"one-day-tour-button-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5v14M5 12h14\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.9\"/></svg></a></div>\n  </div></div><span class=\"one-day-tour-hero-photo-credit\">Foto: Yessykharisma · Wikimedia Commons · CC BY-SA 4.0</span>\n ",
-    "tour-highlights": "\n  <article class=\"tour-benefit\"><span><i class=\"fas fa-car-side\" aria-hidden=\"true\"></i></span><div><strong>Perjalanan privat</strong><p>Jelajahi empat destinasi dengan kendaraan privat dan lebih leluasa.</p></div></article>\n  <article class=\"tour-benefit\"><span><i class=\"fas fa-landmark\" aria-hidden=\"true\"></i></span><div><strong>Budaya Ubud</strong><p>Temukan pasar seni dan warisan arsitektur kerajaan Ubud.</p></div></article>\n  <article class=\"tour-benefit\"><span><i class=\"fas fa-mountain-sun\" aria-hidden=\"true\"></i></span><div><strong>Sejuknya Bedugul</strong><p>Nikmati suasana danau serta pegunungan di dataran tinggi Bali.</p></div></article>\n  <article class=\"tour-benefit\"><span><i class=\"fas fa-clock\" aria-hidden=\"true\"></i></span><div><strong>Mulai pukul 07.00</strong><p>Awali perjalanan dari hotel pada pagi hari.</p></div></article>\n ",
-    "tour-overview": "\n  <div class=\"tour-description-layout\"><div class=\"tour-description-copy\">\n   <span class=\"tour-eyebrow\">PENGANTAR PERJALANAN</span><h2 id=\"tour-intro-title\">Dua Kawasan, Satu Perjalanan</h2>\n   <p>Rasakan perpaduan budaya Ubud dan udara sejuk Bedugul melalui perjalanan privat yang dimulai dari hotel pada pukul tujuh pagi.</p>\n   <p>Jelajahi terasering Tegalalang, pasar seni, dan istana kerajaan Ubud sebelum menikmati panorama Danau Beratan.</p>\n  </div><div class=\"tour-description-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Arsitektur tradisional Puri Saren Agung atau Ubud Royal Palace\" loading=\"lazy\" decoding=\"async\"></div></div>\n ",
-    "featured-destinations": "\n  <div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">4 DESTINASI UTAMA</span><h2 id=\"tour-places-title\">Tempat yang akan dikunjungi</h2><p>Empat persinggahan pilihan dari lanskap sawah hingga pura di tepi danau.</p></div>\n  <div class=\"tour-recommendation-row\">\n   <article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg\" alt=\"Terasering sawah hijau di Tegalalang, Ubud, Bali\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>SAWAH TERASERING</small></span></div><span class=\"tour-recommendation-body\"><strong>Tegalalang Rice Terrace</strong><span>Nikmati hamparan sawah berundak dan lanskap hijau khas kawasan utara Ubud.</span></span></article>\n   <article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg\" alt=\"Suasana pasar lokal di depan Ubud Palace, Bali\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>PASAR SENI</small></span></div><span class=\"tour-recommendation-body\"><strong>Ubud Art Market</strong><span>Jelajahi kios kerajinan, suvenir, dan karya lokal di pusat seni Ubud.</span></span></article>\n   <article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Gerbang berukir dan bangunan tradisional Ubud Royal Palace\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>ISTANA</small></span></div><span class=\"tour-recommendation-body\"><strong>Ubud Royal Palace</strong><span>Lihat detail arsitektur Bali pada kompleks istana keluarga kerajaan Ubud.</span></span></article>\n   <article class=\"tour-recommendation-card\"><div class=\"tour-recommendation-media\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg\" alt=\"Pura Ulun Danu Beratan di tepi Danau Beratan, Bedugul\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-overlay\"><small>PURA</small></span></div><span class=\"tour-recommendation-body\"><strong>Ulun Danu Beratan</strong><span>Nikmati suasana pura dan panorama danau yang dikelilingi pegunungan.</span></span></article>\n  </div>",
-    "tour-itinerary": "\n  <div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">RANGKAIAN PERJALANAN</span><h2 id=\"tour-itinerary-title\">Itinerary Ubud and Bedugul Tour</h2><p>Perjalanan dimulai dari hotel pukul 07.00. Waktu berikut merupakan estimasi dan dapat berubah mengikuti lokasi jemput serta kondisi jalan.</p></div>\n  <div class=\"tour-itinerary-layout\"><div class=\"tour-timeline\">\n   <article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">07.00</div><div class=\"tour-timeline-copy\"><h3>Penjemputan di hotel</h3><p>Mulai perjalanan pagi dengan kendaraan privat dari area hotel Anda.</p></div></article>\n   <article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">09.30</div><div class=\"tour-timeline-copy\"><h3>Ulun Danu Beratan</h3><p>Singgah di pura tepi danau dan nikmati udara sejuk kawasan Bedugul.</p></div></article>\n   <article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">12.00</div><div class=\"tour-timeline-copy\"><h3>Tegalalang Rice Terrace</h3><p>Lanjutkan perjalanan ke utara Ubud untuk melihat sawah berundak dan lanskap lembah.</p></div></article>\n   <article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">14.00</div><div class=\"tour-timeline-copy\"><h3>Ubud Art Market</h3><p>Waktu bebas untuk melihat kerajinan lokal dan suvenir di pusat Ubud.</p></div></article>\n   <article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">15.00</div><div class=\"tour-timeline-copy\"><h3>Ubud Royal Palace</h3><p>Kunjungi kompleks istana dan amati detail arsitektur tradisional Bali.</p></div></article>\n   <article class=\"tour-timeline-item\"><span class=\"tour-timeline-pin\" aria-hidden=\"true\"><i class=\"fas fa-map-marker-alt\"></i></span><div class=\"tour-timeline-time\">16.00</div><div class=\"tour-timeline-copy\"><h3>Perjalanan kembali ke hotel</h3><p>Waktu tiba bergantung pada area hotel, lalu lintas, dan durasi persinggahan.</p></div></article>\n   <p class=\"tour-itinerary-note\"><i class=\"fas fa-circle-info\" aria-hidden=\"true\"></i> Susunan kunjungan dapat disesuaikan dengan titik jemput dan kondisi perjalanan. Karena rute menggabungkan Bedugul dan Ubud, durasi total dapat menjadi perjalanan panjang satu hari.</p>\n  </div><article class=\"tour-info-panel\"><span class=\"tour-eyebrow\">SEBELUM BERANGKAT</span><h2>Informasi perjalanan</h2>\n   <div class=\"tour-info-row\"><i class=\"fas fa-clock\" aria-hidden=\"true\"></i><span><strong>Waktu mulai</strong><small>Penjemputan hotel mulai pukul 07.00.</small></span></div>\n   <div class=\"tour-info-row\"><i class=\"fas fa-map-marker-alt\" aria-hidden=\"true\"></i><span><strong>Area penjemputan</strong><small>Lokasi hotel dikonfirmasi sebelum perjalanan.</small></span></div>\n   <div class=\"tour-info-row\"><i class=\"fas fa-cloud-sun\" aria-hidden=\"true\"></i><span><strong>Cuaca Bedugul</strong><small>Udara dataran tinggi dapat lebih sejuk dan berkabut.</small></span></div>\n   <div class=\"tour-info-row\"><i class=\"fas fa-ticket-alt\" aria-hidden=\"true\"></i><span><strong>Tiket masuk dan makan</strong><small>Rincian biaya mengikuti paket yang dipilih dan konfirmasi akhir.</small></span></div>\n  </article></div>\n<p class=\"tour-itinerary-note\">Kredit foto Wikimedia Commons: Tegalalang Rice Terraces — Freddy eduardo (CC BY-SA 4.0); Ubud Market dan Ubud Palace — Jorge Láscar (CC BY 2.0); Ulun Danu Beratan — Yessykharisma (CC BY-SA 4.0); foto Penglipuran pada kartu pilihan — Pwellesley (CC BY-SA 4.0).</p>\n",
-    "tour-packages": "\n  <div class=\"tour-section-intro\"><span class=\"tour-eyebrow\">PENAWARAN</span><h2 id=\"tour-plan-title\">Pilihan Paket Perjalanan</h2><p>Harga final dikonfirmasi berdasarkan tanggal, jumlah peserta, area penjemputan, dan fasilitas yang dipilih.</p></div>\n  <div class=\"tour-pricing-layout\"><article class=\"tour-pricing-explainer\">\n   <span class=\"tour-package-tag\">PILIHAN PAKET</span><h3>Sesuaikan dengan kebutuhan</h3>\n   <p><strong>Paket Reguler</strong> menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dapat dibayar terpisah.</p>\n   <p><strong>Paket All Inclusive</strong> dapat dirinci per orang dengan fasilitas tiket masuk dan makan sesuai penawaran yang dikonfirmasi.</p>\n   <p class=\"tour-pricing-hint\">Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk mendapatkan penawaran sesuai kebutuhan perjalanan.</p>\n  </article>\n  <article class=\"tour-package-card\"><div class=\"tour-package-card-body\">\n   <div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 01</span><h3>Paket Reguler</h3><p>Transportasi privat untuk menjelajahi empat destinasi pilihan.</p></div>\n   <div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ mobil</span></div>\n   <div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Kendaraan privat</li><li class=\"is-included\">Pengemudi</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Tiket masuk destinasi</li><li class=\"is-excluded\">Makan dan pengeluaran pribadi</li></ul></div></div>\n   <a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a>\n  </div></article>\n  <article class=\"tour-package-card\"><div class=\"tour-package-card-body\">\n   <div class=\"one-day-tour-package-heading\"><span class=\"tour-package-tag\">PAKET 02</span><h3>Paket All Inclusive</h3><p>Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.</p></div>\n   <div class=\"one-day-tour-package-price\"><small>Harga</small><strong>Konfirmasi</strong><span>/ orang</span></div>\n   <div class=\"one-day-tour-package-inclusions\"><div class=\"one-day-tour-inclusion-group\"><h4>Termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-included\">Transportasi privat</li><li class=\"is-included\">Tiket masuk sesuai penawaran</li><li class=\"is-included\">Makan sesuai penawaran</li></ul></div><div class=\"one-day-tour-inclusion-group\"><h4>Tidak termasuk</h4><ul class=\"tour-inclusion-list\"><li class=\"is-excluded\">Pengeluaran pribadi di luar fasilitas</li></ul></div></div>\n   <a class=\"tour-primary-cta one-day-tour-package-cta\" href=\"./index.html?page=contact\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Tanya paket ini</span></a>\n  </div></article></div>\n ",
-    "why-choose-this-tour": "\n  <div class=\"tour-why-faq-layout\">\n   <article class=\"tour-why-panel\" aria-labelledby=\"tour-why-title\"><span class=\"tour-eyebrow\">NILAI PERJALANAN</span><h2 id=\"tour-why-title\">Mengapa Memilih Rute Ini?</h2>\n    <p class=\"tour-why-intro\">Satu perjalanan menghubungkan suasana dataran tinggi Bedugul dengan pusat budaya dan seni Ubud.</p>\n    <ol class=\"tour-why-list\">\n     <li><span class=\"tour-why-number\">01</span><div><h3>Empat destinasi utama</h3><p>Rute menggabungkan alam, pasar seni, istana, dan pura danau.</p></div></li>\n     <li><span class=\"tour-why-number\">02</span><div><h3>Berangkat lebih pagi</h3><p>Penjemputan pukul tujuh memberi ruang waktu untuk perjalanan lintas kawasan.</p></div></li>\n     <li><span class=\"tour-why-number\">03</span><div><h3>Perjalanan privat</h3><p>Perjalanan dilakukan bersama rombongan Anda tanpa digabung peserta lain.</p></div></li>\n     <li><span class=\"tour-why-number\">04</span><div><h3>Pilihan paket fleksibel</h3><p>Pilih transportasi reguler atau minta rincian fasilitas All Inclusive.</p></div></li>\n     <li><span class=\"tour-why-number\">05</span><div><h3>Rute dapat disesuaikan</h3><p>Urutan singgah menyesuaikan lokasi hotel, lalu lintas, dan cuaca.</p></div></li>\n    </ol>\n   </article>\n   <section class=\"tour-faq-panel\" data-template-section=\"frequently-asked-questions\" aria-labelledby=\"tour-faq-title\">\n    <span class=\"tour-eyebrow\">FAQ · ONE DAY TOUR</span><h2 id=\"tour-faq-title\">Pertanyaan yang sering diajukan</h2><p class=\"tour-faq-intro\">Informasi singkat sebelum merencanakan perjalanan.</p>\n    <div class=\"tour-faq-grid\">\n     <details><summary>Destinasi apa saja yang dikunjungi?</summary><p>Perjalanan mencakup Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, dan Ulun Danu Beratan.</p></details>\n     <details><summary>Pukul berapa penjemputan dimulai?</summary><p>Penjemputan direncanakan mulai pukul 07.00 dari hotel. Waktu dapat disesuaikan dengan area menginap.</p></details>\n     <details><summary>Apakah perjalanan ini cukup untuk satu hari?</summary><p>Rute ini menggabungkan Bedugul dan Ubud sehingga menjadi perjalanan panjang satu hari. Durasi akhir bergantung pada lokasi hotel, lalu lintas, cuaca, dan lama kunjungan.</p></details>\n     <details><summary>Apakah tiket masuk dan makan sudah termasuk?</summary><p>Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Pada Paket All Inclusive, fasilitas tersebut mengikuti rincian penawaran yang dikonfirmasi.</p></details>\n     <details><summary>Apakah urutan destinasi dapat diubah?</summary><p>Urutan kunjungan dapat disesuaikan dengan lokasi penjemputan dan kondisi perjalanan agar rute lebih efisien.</p></details>\n     <details><summary>Bagaimana cara mengetahui harga dan ketersediaan?</summary><p>Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk mendapatkan konfirmasi harga serta ketersediaan.</p></details>\n    </div>\n   </section>\n  </div>\n ",
-    "customer-reviews": "\n  <div class=\"tour-reviews-heading\"><div><span class=\"tour-eyebrow\">CERITA PERJALANAN</span><h2 id=\"tour-reviews-title\">Customer Review Preview</h2><p>Komponen ulasan ditampilkan sebagai contoh visual; belum ada ulasan pelanggan terverifikasi untuk rute ini.</p></div>\n   <div class=\"tour-reviews-controls\" aria-label=\"Navigasi ulasan\"><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"-1\" aria-label=\"Ulasan sebelumnya\"><i class=\"fas fa-arrow-left\" aria-hidden=\"true\"></i></button><button class=\"tour-review-arrow\" type=\"button\" data-review-direction=\"1\" aria-label=\"Ulasan berikutnya\"><i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></button></div>\n  </div>\n  <div class=\"tour-reviews-track\" id=\"tour-reviews-track\" tabindex=\"0\" aria-label=\"Carousel contoh ulasan pelanggan\">\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Komponen ini menampilkan contoh susunan ulasan pelanggan.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n   <article class=\"tour-review-card\" data-review-demo=\"true\"><div class=\"tour-review-top\"><span class=\"tour-review-avatar\" aria-hidden=\"true\">BT</span><div class=\"tour-review-author\"><strong>Contoh Ulasan</strong><span>Data ilustrasi</span></div><span class=\"tour-review-stars\" aria-label=\"Rating contoh\">★★★★★</span></div><p class=\"tour-review-quote\">“Bagian ini mempertahankan desain carousel dari template master.”</p><span class=\"tour-review-package\">Demo · Bukan ulasan pelanggan asli</span></article>\n  </div><p class=\"tour-review-preview-note\"><i class=\"fas fa-info-circle\" aria-hidden=\"true\"></i> Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual.</p>\n ",
-    "closing-cta": "<div><span class=\"tour-eyebrow\">MULAI RENCANAKAN PERJALANAN</span><h2>Jelajahi Ubud dan Bedugul Bersama Bali Trans</h2><p>Siapkan tanggal perjalanan dan area hotel Anda untuk mendapatkan penawaran yang sesuai.</p></div><a class=\"tour-primary-cta\" href=\"./index.html?page=contact\">Tanyakan Perjalanan <i class=\"fas fa-arrow-right\" aria-hidden=\"true\"></i></a>",
-    "related-one-day-tours": "<div class=\"tour-section-heading\"><span class=\"tour-eyebrow\">JELAJAHI LEBIH LANJUT</span><h2 id=\"tour-related-title\">Pilihan One Day Tour lainnya</h2><p>Pilih perjalanan satu hari dengan rute Ubud dan kawasan lain di Bali.</p>\n</div><div class=\"tour-recommendation-row\"><article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg\" alt=\"Terasering sawah Tegalalang di Ubud\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>NORMAL TRIP</small><strong>Full Day Ubud Tour</strong><span>Jelajahi kawasan Ubud melalui pilihan destinasi alam, seni, dan budaya.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Ubud Royal Palace\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>NORMAL TRIP</small><strong>Ubud and Kintamani Tour</strong><span>Padukan suasana Ubud dengan panorama pegunungan dan kawasan Kintamani.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/TanahLot.jpg/1280px-TanahLot.jpg\" alt=\"Pura Tanah Lot di tepi laut Bali\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud and Tanah Lot Tour</strong><span>Rangkai pengalaman budaya Ubud dengan panorama pesisir Tanah Lot.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Ubud Royal Palace\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud and Uluwatu Tour</strong><span>Gabungkan kawasan seni dan budaya Ubud dengan pesisir selatan Uluwatu.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg\" alt=\"Ubud Art Market\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Nusa dua &amp; Ubud Tour</strong><span>Padukan kawasan Nusa Dua dengan pilihan destinasi seni dan budaya Ubud.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg\" alt=\"Lanskap hijau di kawasan Ubud\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud and Besakih Tour</strong><span>Jelajahi pusat budaya Ubud dan kawasan Pura Besakih di Bali Timur.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg\" alt=\"Ubud Art Market\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud and Canggu Tour</strong><span>Kombinasikan pengalaman Ubud dengan suasana pesisir dan gaya hidup Canggu.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg\" alt=\"Ubud Royal Palace\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud And Seminyak Tour</strong><span>Padukan daya tarik budaya Ubud dengan kawasan pesisir Seminyak.</span><em>Pilihan One Day Tour</em></span></article>\n<article class=\"tour-recommendation-card\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Desa_Wisata_Panglipuran.jpg/960px-Desa_Wisata_Panglipuran.jpg\" alt=\"Jalan utama dengan rumah tradisional di Desa Penglipuran, Bangli\" loading=\"lazy\" decoding=\"async\"><span class=\"tour-recommendation-body\"><small>LONG TRIP · COMBINATION TRIP</small><strong>Ubud and Penglipuran Village Tour</strong><span>Padukan pesona seni dan budaya Ubud dengan suasana desa adat Penglipuran di Bangli.</span><em>Desa adat dan budaya</em></span></article>\n</div>",
-    "editorial-summary": "<div class=\"tour-editorial-inner\">\n  <h2 id=\"tour-editorial-title\">Mengenal Ubud and Bedugul Tour</h2>\n  <p>Ubud and Bedugul Tour menghubungkan suasana dataran tinggi Bali dengan pusat seni dan budaya Ubud. Perjalanan dimulai dari hotel pada pukul 07.00, lalu membawa Anda menuju kawasan Bedugul untuk menikmati Pura Ulun Danu Beratan di tepi danau.</p>\n  <p>Perjalanan berlanjut ke Tegalalang Rice Terrace, sebelum memasuki pusat Ubud untuk mengunjungi Ubud Art Market dan Ubud Royal Palace. Keempat tempat tersebut menghadirkan pengalaman yang beragam, mulai dari lanskap sawah dan danau hingga kerajinan lokal serta arsitektur tradisional Bali.</p>\n  <p>Karena rute mencakup dua kawasan yang cukup berjauhan, perjalanan ini direncanakan sebagai tur panjang satu hari. Waktu penjemputan, urutan kunjungan, fasilitas paket, serta harga akhir dikonfirmasi berdasarkan area hotel, tanggal perjalanan, jumlah peserta, dan kondisi operasional.</p>\n </div>"
+  "seo": {
+    "language": "id",
+    "title": "Ubud and Bedugul Tour | Bali Day Tours - Bali Trans",
+    "description": "Jelajahi Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, dan Pura Ulun Danu Beratan dalam satu perjalanan privat.",
+    "canonical": "https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html",
+    "robots": "index,follow",
+    "themeColor": "#ffffff",
+    "og": {
+      "type": "website",
+      "locale": "id_ID",
+      "url": "https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html",
+      "title": "Ubud and Bedugul Tour | Bali Trans",
+      "description": "Perjalanan privat menjelajahi budaya Ubud dan suasana sejuk Bedugul dalam satu hari.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+      "imageAlt": ""
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Ubud and Bedugul Tour | Bali Trans",
+      "description": "Perjalanan privat menjelajahi budaya Ubud dan suasana sejuk Bedugul dalam satu hari.",
+      "image": ""
+    },
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": "Ubud and Bedugul Tour",
+        "description": "Private day tour visiting Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, and Ulun Danu Beratan.",
+        "itinerary": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Ulun Danu Beratan"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tegalalang Rice Terrace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ubud Art Market"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Ubud Royal Palace"
+            }
+          ]
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Bali Trans"
+        }
+      }
+    ]
   },
-  "tail": "\n<script src=\"./assets/js/locale.js?v=20261029-6\" defer></script>\n<script src=\"./assets/js/global-shell.js?v=member-portal-routing-20261231-1\" defer></script>\n</body>\n</html>",
   "catalog": {
     "group": "combination",
     "groupLabel": "Combinations Trip",
@@ -27,5 +72,520 @@
     "alt": "Terasering sawah hijau di Tegalalang, Ubud, Bali",
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
     "imageAlt": "Terasering sawah hijau di Tegalalang, Ubud, Bali"
-  }
+  },
+  "content": {
+    "hero": {
+      "background": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+        "alt": ""
+      },
+      "breadcrumb": {
+        "home": {
+          "label": "Beranda",
+          "href": "./index.html"
+        },
+        "catalog": {
+          "label": "Bali Day Tours",
+          "href": "./bali-day-tours.html"
+        },
+        "current": "Ubud and Bedugul Tour"
+      },
+      "eyebrow": "PRIVATE DAY TOUR · BALI",
+      "title": "Ubud and Bedugul Tour",
+      "description": "A Day of Ubud Heritage and Bedugul Highlands",
+      "ctas": {
+        "booking": {
+          "href": "#tour-pricing",
+          "label": "Lihat pilihan paket"
+        },
+        "itinerary": {
+          "href": "#tour-itinerary-title",
+          "label": "Lihat itinerary"
+        }
+      },
+      "photoCredit": {
+        "text": "Foto: Yessykharisma · Wikimedia Commons · CC BY-SA 4.0",
+        "linkLabel": "",
+        "href": null
+      }
+    },
+    "highlights": [
+      {
+        "icon": "fas fa-car-side",
+        "title": "Perjalanan privat",
+        "description": "Jelajahi empat destinasi dengan kendaraan privat dan lebih leluasa."
+      },
+      {
+        "icon": "fas fa-landmark",
+        "title": "Budaya Ubud",
+        "description": "Temukan pasar seni dan warisan arsitektur kerajaan Ubud."
+      },
+      {
+        "icon": "fas fa-mountain-sun",
+        "title": "Sejuknya Bedugul",
+        "description": "Nikmati suasana danau serta pegunungan di dataran tinggi Bali."
+      },
+      {
+        "icon": "fas fa-clock",
+        "title": "Mulai pukul 07.00",
+        "description": "Awali perjalanan dari hotel pada pagi hari."
+      }
+    ],
+    "overview": {
+      "eyebrow": "PENGANTAR PERJALANAN",
+      "title": "Dua Kawasan, Satu Perjalanan",
+      "paragraphs": [
+        "Rasakan perpaduan budaya Ubud dan udara sejuk Bedugul melalui perjalanan privat yang dimulai dari hotel pada pukul tujuh pagi.",
+        "Jelajahi terasering Tegalalang, pasar seni, dan istana kerajaan Ubud sebelum menikmati panorama Danau Beratan."
+      ],
+      "image": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+        "alt": "Arsitektur tradisional Puri Saren Agung atau Ubud Royal Palace"
+      }
+    },
+    "destinations": {
+      "eyebrow": "4 DESTINASI UTAMA",
+      "title": "Tempat yang akan dikunjungi",
+      "description": "Empat persinggahan pilihan dari lanskap sawah hingga pura di tepi danau.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Terasering sawah hijau di Tegalalang, Ubud, Bali"
+          },
+          "category": "SAWAH TERASERING",
+          "title": "Tegalalang Rice Terrace",
+          "description": "Nikmati hamparan sawah berundak dan lanskap hijau khas kawasan utara Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Suasana pasar lokal di depan Ubud Palace, Bali"
+          },
+          "category": "PASAR SENI",
+          "title": "Ubud Art Market",
+          "description": "Jelajahi kios kerajinan, suvenir, dan karya lokal di pusat seni Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Gerbang berukir dan bangunan tradisional Ubud Royal Palace"
+          },
+          "category": "ISTANA",
+          "title": "Ubud Royal Palace",
+          "description": "Lihat detail arsitektur Bali pada kompleks istana keluarga kerajaan Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+            "alt": "Pura Ulun Danu Beratan di tepi Danau Beratan, Bedugul"
+          },
+          "category": "PURA",
+          "title": "Ulun Danu Beratan",
+          "description": "Nikmati suasana pura dan panorama danau yang dikelilingi pegunungan."
+        }
+      ]
+    },
+    "itinerary": {
+      "eyebrow": "RANGKAIAN PERJALANAN",
+      "title": "Itinerary Ubud and Bedugul Tour",
+      "description": "Perjalanan dimulai dari hotel pukul 07.00. Waktu berikut merupakan estimasi dan dapat berubah mengikuti lokasi jemput serta kondisi jalan.",
+      "items": [
+        {
+          "time": "07.00",
+          "title": "Penjemputan di hotel",
+          "description": "Mulai perjalanan pagi dengan kendaraan privat dari area hotel Anda."
+        },
+        {
+          "time": "09.30",
+          "title": "Ulun Danu Beratan",
+          "description": "Singgah di pura tepi danau dan nikmati udara sejuk kawasan Bedugul."
+        },
+        {
+          "time": "12.00",
+          "title": "Tegalalang Rice Terrace",
+          "description": "Lanjutkan perjalanan ke utara Ubud untuk melihat sawah berundak dan lanskap lembah."
+        },
+        {
+          "time": "14.00",
+          "title": "Ubud Art Market",
+          "description": "Waktu bebas untuk melihat kerajinan lokal dan suvenir di pusat Ubud."
+        },
+        {
+          "time": "15.00",
+          "title": "Ubud Royal Palace",
+          "description": "Kunjungi kompleks istana dan amati detail arsitektur tradisional Bali."
+        },
+        {
+          "time": "16.00",
+          "title": "Perjalanan kembali ke hotel",
+          "description": "Waktu tiba bergantung pada area hotel, lalu lintas, dan durasi persinggahan."
+        }
+      ],
+      "notes": [
+        "Susunan kunjungan dapat disesuaikan dengan titik jemput dan kondisi perjalanan. Karena rute menggabungkan Bedugul dan Ubud, durasi total dapat menjadi perjalanan panjang satu hari.",
+        "Kredit foto Wikimedia Commons: Tegalalang Rice Terraces — Freddy eduardo (CC BY-SA 4.0); Ubud Market dan Ubud Palace — Jorge Láscar (CC BY 2.0); Ulun Danu Beratan — Yessykharisma (CC BY-SA 4.0); foto Penglipuran pada kartu pilihan — Pwellesley (CC BY-SA 4.0)."
+      ],
+      "info": {
+        "eyebrow": "SEBELUM BERANGKAT",
+        "title": "Informasi perjalanan",
+        "rows": [
+          {
+            "icon": "fas fa-clock",
+            "title": "Waktu mulai",
+            "description": "Penjemputan hotel mulai pukul 07.00."
+          },
+          {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Area penjemputan",
+            "description": "Lokasi hotel dikonfirmasi sebelum perjalanan."
+          },
+          {
+            "icon": "fas fa-cloud-sun",
+            "title": "Cuaca Bedugul",
+            "description": "Udara dataran tinggi dapat lebih sejuk dan berkabut."
+          },
+          {
+            "icon": "fas fa-ticket-alt",
+            "title": "Tiket masuk dan makan",
+            "description": "Rincian biaya mengikuti paket yang dipilih dan konfirmasi akhir."
+          }
+        ]
+      }
+    },
+    "packages": {
+      "eyebrow": "PENAWARAN",
+      "title": "Pilihan Paket Perjalanan",
+      "explainer": {
+        "tag": "PILIHAN PAKET",
+        "title": "Sesuaikan dengan kebutuhan",
+        "paragraphs": [
+          {
+            "emphasis": "Paket Reguler",
+            "text": "menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dapat dibayar terpisah."
+          },
+          {
+            "emphasis": "Paket All Inclusive",
+            "text": "dapat dirinci per orang dengan fasilitas tiket masuk dan makan sesuai penawaran yang dikonfirmasi."
+          }
+        ],
+        "hint": "Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk mendapatkan penawaran sesuai kebutuhan perjalanan."
+      },
+      "cards": [
+        {
+          "tag": "PAKET 01",
+          "title": "Paket Reguler",
+          "description": "Transportasi privat untuk menjelajahi empat destinasi pilihan.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ mobil"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Kendaraan privat",
+                  "included": true
+                },
+                {
+                  "label": "Pengemudi",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Tiket masuk destinasi",
+                  "included": false
+                },
+                {
+                  "label": "Makan dan pengeluaran pribadi",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        },
+        {
+          "tag": "PAKET 02",
+          "title": "Paket All Inclusive",
+          "description": "Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ orang"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Transportasi privat",
+                  "included": true
+                },
+                {
+                  "label": "Tiket masuk sesuai penawaran",
+                  "included": true
+                },
+                {
+                  "label": "Makan sesuai penawaran",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Pengeluaran pribadi di luar fasilitas",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini",
+            "icon": "fa-brands fa-whatsapp"
+          }
+        }
+      ]
+    },
+    "whyChoose": {
+      "eyebrow": "NILAI PERJALANAN",
+      "title": "Mengapa Memilih Rute Ini?",
+      "intro": "Satu perjalanan menghubungkan suasana dataran tinggi Bedugul dengan pusat budaya dan seni Ubud.",
+      "reasons": [
+        {
+          "number": "01",
+          "title": "Empat destinasi utama",
+          "description": "Rute menggabungkan alam, pasar seni, istana, dan pura danau."
+        },
+        {
+          "number": "02",
+          "title": "Berangkat lebih pagi",
+          "description": "Penjemputan pukul tujuh memberi ruang waktu untuk perjalanan lintas kawasan."
+        },
+        {
+          "number": "03",
+          "title": "Perjalanan privat",
+          "description": "Perjalanan dilakukan bersama rombongan Anda tanpa digabung peserta lain."
+        },
+        {
+          "number": "04",
+          "title": "Pilihan paket fleksibel",
+          "description": "Pilih transportasi reguler atau minta rincian fasilitas All Inclusive."
+        },
+        {
+          "number": "05",
+          "title": "Rute dapat disesuaikan",
+          "description": "Urutan singgah menyesuaikan lokasi hotel, lalu lintas, dan cuaca."
+        }
+      ],
+      "faq": {
+        "eyebrow": "FAQ · ONE DAY TOUR",
+        "title": "Pertanyaan yang sering diajukan",
+        "intro": "Informasi singkat sebelum merencanakan perjalanan.",
+        "items": [
+          {
+            "question": "Destinasi apa saja yang dikunjungi?",
+            "answer": "Perjalanan mencakup Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, dan Ulun Danu Beratan."
+          },
+          {
+            "question": "Pukul berapa penjemputan dimulai?",
+            "answer": "Penjemputan direncanakan mulai pukul 07.00 dari hotel. Waktu dapat disesuaikan dengan area menginap."
+          },
+          {
+            "question": "Apakah perjalanan ini cukup untuk satu hari?",
+            "answer": "Rute ini menggabungkan Bedugul dan Ubud sehingga menjadi perjalanan panjang satu hari. Durasi akhir bergantung pada lokasi hotel, lalu lintas, cuaca, dan lama kunjungan."
+          },
+          {
+            "question": "Apakah tiket masuk dan makan sudah termasuk?",
+            "answer": "Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Pada Paket All Inclusive, fasilitas tersebut mengikuti rincian penawaran yang dikonfirmasi."
+          },
+          {
+            "question": "Apakah urutan destinasi dapat diubah?",
+            "answer": "Urutan kunjungan dapat disesuaikan dengan lokasi penjemputan dan kondisi perjalanan agar rute lebih efisien."
+          },
+          {
+            "question": "Bagaimana cara mengetahui harga dan ketersediaan?",
+            "answer": "Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk mendapatkan konfirmasi harga serta ketersediaan."
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "eyebrow": "CERITA PERJALANAN",
+      "title": "Customer Review Preview",
+      "description": "",
+      "ariaLabel": "Carousel contoh ulasan pelanggan",
+      "items": [
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Komponen ini menampilkan contoh susunan ulasan pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Bagian ini mempertahankan desain carousel dari template master.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        }
+      ],
+      "previewNote": "Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual."
+    },
+    "closing": {
+      "eyebrow": "MULAI RENCANAKAN PERJALANAN",
+      "title": "Jelajahi Ubud dan Bedugul Bersama Bali Trans",
+      "description": "Siapkan tanggal perjalanan dan area hotel Anda untuk mendapatkan penawaran yang sesuai.",
+      "cta": {
+        "href": "./index.html?page=contact",
+        "label": "Tanyakan Perjalanan",
+        "icon": "fas fa-arrow-right"
+      }
+    },
+    "related": {
+      "eyebrow": "JELAJAHI LEBIH LANJUT",
+      "title": "Pilihan One Day Tour lainnya",
+      "description": "Pilih perjalanan satu hari dengan rute Ubud dan kawasan lain di Bali.",
+      "cards": [
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Terasering sawah Tegalalang di Ubud"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Full Day Ubud Tour",
+          "description": "Jelajahi kawasan Ubud melalui pilihan destinasi alam, seni, dan budaya.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Ubud and Kintamani Tour",
+          "description": "Padukan suasana Ubud dengan panorama pegunungan dan kawasan Kintamani.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/TanahLot.jpg/1280px-TanahLot.jpg",
+            "alt": "Pura Tanah Lot di tepi laut Bali"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Tanah Lot Tour",
+          "description": "Rangkai pengalaman budaya Ubud dengan panorama pesisir Tanah Lot.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Uluwatu Tour",
+          "description": "Gabungkan kawasan seni dan budaya Ubud dengan pesisir selatan Uluwatu.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Ubud Art Market"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa dua & Ubud Tour",
+          "description": "Padukan kawasan Nusa Dua dengan pilihan destinasi seni dan budaya Ubud.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Lanskap hijau di kawasan Ubud"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Besakih Tour",
+          "description": "Jelajahi pusat budaya Ubud dan kawasan Pura Besakih di Bali Timur.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Ubud Art Market"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Canggu Tour",
+          "description": "Kombinasikan pengalaman Ubud dengan suasana pesisir dan gaya hidup Canggu.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud And Seminyak Tour",
+          "description": "Padukan daya tarik budaya Ubud dengan kawasan pesisir Seminyak.",
+          "ctaText": "Pilihan One Day Tour"
+        },
+        {
+          "href": null,
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Desa_Wisata_Panglipuran.jpg/960px-Desa_Wisata_Panglipuran.jpg",
+            "alt": "Jalan utama dengan rumah tradisional di Desa Penglipuran, Bangli"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Penglipuran Village Tour",
+          "description": "Padukan pesona seni dan budaya Ubud dengan suasana desa adat Penglipuran di Bangli.",
+          "ctaText": "Desa adat dan budaya"
+        }
+      ]
+    },
+    "editorial": {
+      "title": "Mengenal Ubud and Bedugul Tour",
+      "paragraphs": [
+        "Ubud and Bedugul Tour menghubungkan suasana dataran tinggi Bali dengan pusat seni dan budaya Ubud. Perjalanan dimulai dari hotel pada pukul 07.00, lalu membawa Anda menuju kawasan Bedugul untuk menikmati Pura Ulun Danu Beratan di tepi danau.",
+        "Perjalanan berlanjut ke Tegalalang Rice Terrace, sebelum memasuki pusat Ubud untuk mengunjungi Ubud Art Market dan Ubud Royal Palace. Keempat tempat tersebut menghadirkan pengalaman yang beragam, mulai dari lanskap sawah dan danau hingga kerajinan lokal serta arsitektur tradisional Bali.",
+        "Karena rute mencakup dua kawasan yang cukup berjauhan, perjalanan ini direncanakan sebagai tur panjang satu hari. Waktu penjemputan, urutan kunjungan, fasilitas paket, serta harga akhir dikonfirmasi berdasarkan area hotel, tanggal perjalanan, jumlah peserta, dan kondisi operasional."
+      ]
+    }
+  },
+  "integrations": []
 }
