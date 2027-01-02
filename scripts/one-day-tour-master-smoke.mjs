@@ -22,6 +22,9 @@ for(const file of dataFiles){
  assert.ok(data.head.includes('assets/css/pages/one-day-tour.css'),file+' must load the shared One Day Tour layout CSS');
  assert.ok(data.head.includes('assets/css/pages/one-day-tour-master.css'),file+' must load the shared One Day Tour master CSS');
  assert.ok(data.head.includes('assets/css/global-shell.css'),file+' must load shared global shell CSS');
+ assert.ok(data.head.includes('fonts.googleapis.com/css2?family=Inter:'),file+' must use the shared Inter content font');
+ assert.ok(data.head.includes('fonts.googleapis.com/css2?family=Manrope:'),file+' must use the shared Manrope shell font');
+ assert.doesNotMatch(JSON.stringify(data.sections),/<style\\b|\\bstyle\\s*=/i,file+' must not introduce page-specific inline styling outside the shared master stylesheet');
  assert.ok(typeof data.tail==='string'&&data.tail.includes('</body>')&&data.tail.includes('</html>'),file+' must provide a complete document tail');
  assert.ok(data.tail.includes('assets/js/locale.js'),file+' must load shared locale behavior');
  assert.ok(data.tail.includes('assets/js/global-shell.js'),file+' must load the shared navbar/footer shell');
@@ -47,6 +50,12 @@ for(const file of dataFiles){
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
  assert.ok(html.includes('one-day-tour-master.css?v=20270102-shared-category-label-11px-1'),file+' must load the current shared master stylesheet');
  for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
+  assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
+ }
+ assert.ok(html.includes('fonts.googleapis.com/css2?family=Inter:'),file+' generated page must use Inter for content');
+ assert.ok(html.includes('fonts.googleapis.com/css2?family=Manrope:'),file+' generated page must use Manrope for the shared shell');
+ /* shared font dependencies are verified independently of page-specific SEO metadata */
+ for(const dependency of [] ){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
 }
