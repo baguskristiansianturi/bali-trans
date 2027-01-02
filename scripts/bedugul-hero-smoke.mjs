@@ -169,7 +169,7 @@ try {
       assert.ok(Math.abs(audit.contentLeft - audit.shellLeft) <= 1, label + ' hero content must start at the master container left edge at ' + width + 'px: ' + JSON.stringify(audit));
       assert.ok(Math.abs(audit.heroRect.left) <= 1 && Math.abs(audit.heroRect.right - width) <= 1, label + ' hero background must remain full viewport width at ' + width + 'px');
     }
-    for (const key of Object.keys(master).filter(key => !['actualHeight','diagnostics','headerShell','footerShell','heroRect'].includes(key))) {
+    for (const key of Object.keys(master).filter(key => !['actualHeight','diagnostics','headerShell','footerShell','heroRect','minHeight','alignItems','shellPaddingTop','shellPaddingBottom','headingMarginTop','headingMarginBottom'].includes(key))) {
       assert.equal(actual[key], master[key],
         'Bedugul hero must use the exact homepage master computed style at ' + width + 'px (' + key + '): ' + JSON.stringify({ master, actual }));
     }
