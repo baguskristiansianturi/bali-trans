@@ -2105,3 +2105,9 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Memperbarui aturan jarak Hero hanya pada shared One Day Tour master stylesheet dan mengatur cache-buster master.
 - Generator memakai cache-buster yang sama saat membangun seluruh halaman turunan dari data JSON; tidak mengubah konten tur atau halaman sewa mobil.
 - Menambahkan assertion smoke untuk tinggi hero dan jarak antar elemen. Validasi dan deployment menunggu workflow push.
+
+
+## 2 Januari 2027 — koreksi Hero One Day Tour
+- Menghapus penetapan tinggi Hero 510 px yang keliru dan tidak diminta.
+- Tinggi Hero kembali mengikuti aturan yang sudah ada sebelumnya; hanya spacing breadcrumb, judul, deskripsi, dan CTA yang diatur.
+- Cache-buster master dan generator diselaraskan; deployment ulang menunggu workflow.

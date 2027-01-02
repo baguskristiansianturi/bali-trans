@@ -2343,3 +2343,9 @@ Catatan CI tambahan
 - [x] Menetapkan tinggi hero desktop 510 px; jarak atas hero ke breadcrumb 40 px; jarak visual breadcrumb ke judul 70 px (45 px setelah breadcrumb + tinggi eyebrow 15 px + jarak eyebrow 10 px); judul ke deskripsi 20 px; deskripsi ke tombol 50 px; tinggi minimum tombol 46 px.
 - [x] Master HTML dan generator menggunakan versi stylesheet bersama yang sama agar seluruh halaman turunan menerapkan aturan Hero master.
 - [ ] Menunggu workflow khusus perubahan One Day Tour dan verifikasi halaman master serta halaman turunan pada GitHub Pages.
+
+
+## 2 Januari 2027 — koreksi tinggi Hero
+- [x] Menghapus override tinggi/min-height 510 px yang sebelumnya tidak diminta.
+- [x] Mempertahankan tinggi Hero dari aturan desain sebelumnya; perubahan hanya mengatur jarak konten di dalam Hero.
+- [ ] Menunggu build, deployment, dan pemeriksaan halaman master serta turunan.

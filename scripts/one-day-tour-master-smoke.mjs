@@ -45,7 +45,7 @@ for(const file of dataFiles){
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
- assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-hero-spacing-1'),file+' must load the current shared master stylesheet');
+ assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-hero-spacing-2'),file+' must load the current shared master stylesheet');
  for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
@@ -59,8 +59,9 @@ assert.match(baseCss,/\.one-day-tour-page \.tour-benefit>span\s*\{[^}]*border-ra
 assert.match(baseCss,/\.one-day-tour-page \.tour-benefit>span\s*\{[^}]*width:auto[^}]*height:auto/s,'Base Tour Highlights icon must not reserve a circular box');
 console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, exact generated-page parity, shared shell dependencies, WhatsApp package CTAs, and unboxed Tour Highlights.');
 
-assert.match(masterCss,/\.one-day-tour-hero\s*\{[^}]*height:\s*510px/s,'Desktop One Day Tour hero must be 510px tall');
 assert.match(masterCss,/\.tour-breadcrumb\s*\{[^}]*margin:\s*0 0 45px/s,'Hero breadcrumb spacing must account for 70px to the title eyebrow');
 assert.match(masterCss,/\.bt-eyebrow\s*\{[^}]*line-height:\s*15px/s,'Hero eyebrow line height must remain 15px for the title rhythm');
 assert.match(masterCss,/\.bt-hero-content h1\s*\{[^}]*margin:\s*0 0 20px/s,'Hero title-to-description spacing must be 20px');
 assert.match(masterCss,/\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*50px/s,'Hero description-to-button spacing must be 50px');
+
+assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s*\{[^}]*\b(?:height|min-height)\s*:/s,'Hero spacing must not override the existing One Day Tour hero height');
