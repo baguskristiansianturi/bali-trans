@@ -38,8 +38,8 @@ function getSection(html, id) {
 
 function getClassNames(html) {
   const names = new Set();
-  for (const match of html.matchAll(/\\bclass\\s*=\\s*(["'])(.*?)\\1/gs)) {
-    for (const name of match[2].split(/\\s+/).filter(Boolean)) names.add(name);
+  for (const match of html.matchAll(/\bclass\s*=\s*(["'])(.*?)\1/gs)) {
+    for (const name of match[2].split(/\s+/).filter(Boolean)) names.add(name);
   }
   return names;
 }
