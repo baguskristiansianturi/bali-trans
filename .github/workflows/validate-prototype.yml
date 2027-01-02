@@ -20,6 +20,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Assemble One Day Tour descendants from the master template
+        run: node scripts/build-one-day-tour-pages.mjs
+
+      - name: Check master and all synchronized descendants
+        run: node scripts/one-day-tour-page-sync-smoke.mjs
+
       - name: Check standalone One Day Tour master
         run: node scripts/one-day-tour-master-smoke.mjs
 

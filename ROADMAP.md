@@ -1288,3 +1288,12 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - GitHub Pages deployment run 7494 SUCCESS untuk commit `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`.
 - Validasi penuh repository masih berlangsung saat pembaruan status ini dibuat.
 - Pemeriksaan visual manual langsung pada URL publik belum dikonfirmasi.
+
+
+## 2 Januari 2027 — sinkronisasi master One Day Tour
+
+- Sumber markup kerangka section seluruh halaman detail: `one-day-tour-template.html`.
+- Konten per halaman: `data/one-day-tours/*.json`.
+- Proses build-time menghasilkan HTML statis untuk seluruh data yang tersedia; jumlah halaman dinamis.
+- Workflow validasi dan GitHub Pages wajib menjalankan build serta smoke sinkronisasi sebelum publikasi.
+- Runtime template renderer tidak digunakan.

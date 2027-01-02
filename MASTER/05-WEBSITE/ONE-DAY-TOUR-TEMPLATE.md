@@ -1,5 +1,14 @@
 # One Day Tour Template
 
+
+> **Implementasi sinkronisasi master — 2 Januari 2027**
+>
+> `one-day-tour-template.html` adalah sumber markup/kerangka seluruh halaman detail One Day Tour. Setiap halaman turunan menyimpan data konten, metadata SEO, dan skrip spesifiknya pada `data/one-day-tours/*.json`. Saat validasi dan deployment, `scripts/build-one-day-tour-pages.mjs` merakit HTML statis dengan mengambil seluruh pembungkus section langsung dari master, lalu memasukkan konten tiap halaman. Ini adalah proses build-time di GitHub Actions, bukan runtime generator/browser renderer.
+>
+> Perubahan pada urutan section, elemen pembungkus, atribut aksesibilitas, atau struktur section di master otomatis diterapkan ke seluruh turunan pada publikasi berikutnya. Isi konten yang memang berbeda (destinasi, itinerary, harga, FAQ, review, rekomendasi, editorial), metadata SEO, serta skrip khusus halaman tetap berasal dari data halaman. Seluruh turunan wajib melewati `scripts/one-day-tour-page-sync-smoke.mjs`; pemeriksaan membandingkan urutan dan markup pembungkus section dengan master serta memastikan isi halaman sesuai data. Jumlah halaman dibaca dinamis dari berkas JSON, bukan angka tetap.
+>
+> Halaman hasil rakitan disajikan sebagai HTML statis di GitHub Pages. Tidak ada JavaScript runtime untuk mengambil atau merender template master. Jika proses build atau pemeriksaan sinkronisasi gagal, deployment dibatalkan.
+
 **Nama template:** One Day Tour Template  
 **Identitas teknis:** `one-day-tour-template`  
 **Halaman master/struktur:** `one-day-tour-template.html` (sumber acuan keluarga One Day Tour)  

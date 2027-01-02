@@ -16,6 +16,8 @@
 - Kedelapan kartu merupakan opsi katalog/rekomendasi, bukan bukti halaman detail telah dibuat. Kartu yang belum memiliki landing page khusus ditampilkan non-interaktif agar tidak mengarah ke URL yang belum tersedia.
 # Inventaris Halaman One Day Tour
 
+**Arsitektur sinkronisasi aktif (2 Januari 2027):** seluruh halaman detail dirakit ulang saat validasi/deployment dari `one-day-tour-template.html` dan data masing-masing pada `data/one-day-tours/*.json`. Jumlah turunan mengikuti jumlah berkas data; tidak ada batas 10 halaman. Perubahan struktur master tidak diterapkan manual satu per satu.
+
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
 **Jumlah halaman produk yang sudah dibuat: 10**

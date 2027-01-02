@@ -1,3 +1,14 @@
+## 2 Januari 2027 — master tunggal dan sinkronisasi otomatis One Day Tour
+
+- [x] Menetapkan `one-day-tour-template.html` sebagai sumber markup pembungkus/kerangka section untuk seluruh halaman detail One Day Tour.
+- [x] Menggunakan data `data/one-day-tours/*.json` sebagai sumber konten, metadata SEO, dan skrip spesifik tiap halaman.
+- [x] Menambahkan perakitan HTML statis saat build/deploy melalui `scripts/build-one-day-tour-pages.mjs`; tidak ada runtime renderer atau fetch template di browser.
+- [x] Menambahkan pemeriksaan sinkronisasi dinamis `scripts/one-day-tour-page-sync-smoke.mjs` untuk membandingkan urutan dan markup pembungkus setiap section dengan master serta memeriksa konten terhadap data sumber.
+- [x] Menghubungkan build dan pemeriksaan sinkronisasi ke workflow validasi serta GitHub Pages sebelum artefak dipublikasikan.
+- [ ] Menunggu hasil workflow, pemeriksaan halaman publik, dan verifikasi visual setelah deployment.
+
+---
+
 ## 2 Januari 2027 — penyederhanaan master One Day Tour
 
 - [x] Master `one-day-tour-template.html` diisi langsung dengan HTML contoh dari data preview; tidak lagi memiliki slot kosong atau memerlukan runtime preview renderer.

@@ -2193,3 +2193,12 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Scope tidak boleh diperluas ke generator, katalog, inventaris, halaman lain, atau dokumentasi lain tanpa instruksi/persetujuan eksplisit pengguna.
 - Jika ada ketergantungan yang mengharuskan perluasan scope, hentikan pekerjaan dan minta persetujuan terlebih dahulu.
 - Perubahan dokumentasi ini hanya mencatat batas kerja; tidak mengubah kode atau halaman website.
+
+
+## 2 Januari 2027 — arsitektur master One Day Tour disinkronkan
+
+- Mengembalikan satu proses perakitan **build-time** yang sederhana, bukan runtime generator: seluruh HTML turunan dirakit dari pembungkus section master `one-day-tour-template.html` dan konten/metadata tiap halaman dari `data/one-day-tours/*.json`.
+- Build membaca semua file JSON secara dinamis; tidak mengunci jumlah halaman dan tidak memerlukan perubahan manual untuk setiap turunan baru.
+- Workflow validasi dan deploy menjalankan perakitan sebelum pemeriksaan; smoke test baru membandingkan urutan dan markup pembungkus semua section turunan terhadap master serta memverifikasi isi terhadap data sumber.
+- Konten khas tur, SEO head, dan skrip integrasi khusus tetap dipertahankan dari data masing-masing halaman. Tidak ada runtime fetch/renderer di browser.
+- Status publikasi belum dinyatakan selesai sampai workflow sukses dan URL live diperiksa.
