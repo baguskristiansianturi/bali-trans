@@ -22,4 +22,6 @@ assert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy cata
 assert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');
 assert.deepEqual([...page.matchAll(/href="#tc-group-([^"]+)"/g)].map(match=>match[1]),['normal','long','combination','island'],'approved catalogue group taxonomy/order must remain unchanged');
 
+assert.deepEqual([...page.matchAll(/href="#tc-group-([^"]+)"/g)].map(m=>m[1]),['normal','long','combination','island']);
+for(const label of ['Normal Trip','Long Trip','Combinations Trip','Trip Antar Pulau']) assert.ok(page.includes('>'+label+'</a>') || page.includes('>'+label+'</h3>'), 'missing category label '+label);
 console.log('One Day Tour catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy under 200 words.');
