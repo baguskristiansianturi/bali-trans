@@ -1,3 +1,10 @@
+## Status rilis — 3 Januari 2027
+
+- [x] Halaman `rafting-and-ubud-tour.html` berhasil dibangun dari master dan terdaftar di katalog, homepage manifest, sitemap, inventaris, serta page ownership.
+- [x] GitHub Pages deployment run `53335254793` SUCCESS.
+- [x] Browser smoke khusus Rafting & Ubud lulus pada 320, 390, 768, dan 1280px: 11 section master, empat destinasi/pengalaman, delapan itinerary stop, enam FAQ, dua paket, review demo, dan tidak ada horizontal overflow.
+- [!] Validasi repository menyeluruh masih gagal pada smoke lama `scripts/lovina-one-day-tour-smoke.mjs`; tes Rafting & Ubud sendiri sudah PASS dan deployment berhasil.
+
 ## 3 Januari 2027 — Rafting & Ubud Tour
 
 - [x] Menambahkan produk kombinasi Rafting & Ubud sebagai halaman detail One Day Tour dari data semantik `data/one-day-tours/rafting-and-ubud-tour.json`; halaman hasil render: `rafting-and-ubud-tour.html`.
