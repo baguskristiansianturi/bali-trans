@@ -475,7 +475,7 @@
           "category": "NORMAL TRIP",
           "title": "Bedugul Tour",
           "description": "Jelajahi Pura Ulun Danu Beratan, Handara Gate, dan Wanagiri.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Lihat detail tour"
         },
         {
           "href": "./bali-day-tours.html",
@@ -486,7 +486,7 @@
           "category": "KATALOG TOUR",
           "title": "Bali Day Tours",
           "description": "Jelajahi pilihan perjalanan satu hari di berbagai kawasan Bali.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
           "href": "./bali-private-day-tour.html",
@@ -497,7 +497,7 @@
           "category": "PRIVATE TOUR",
           "title": "Bali Private Day Tour",
           "description": "Rencanakan perjalanan privat dengan pilihan rute sesuai kebutuhan.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Jelajahi katalog"
         }
       ]
     },
