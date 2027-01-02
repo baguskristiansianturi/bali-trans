@@ -2299,3 +2299,14 @@ Catatan CI tambahan
 - [x] Menambahkan smoke test preview dan memasukkannya ke workflow GitHub Pages.
 - [x] Workflow build dan seluruh smoke test lulus; deployment GitHub Pages berhasil (run 53282221118, commit `376f52fb15cda5131329747bd349a47886c810a2`).
 - [ ] Pemeriksaan visual langsung melalui browser independen belum dapat dikonfirmasi dari sesi ini.
+
+
+## 2 Januari 2027 — audit integrasi seluruh halaman Bali Day Tours
+
+- [x] Audit seluruh 10 data produk di `data/one-day-tours/`: semuanya memiliki 11 slot yang sama persis dengan kontrak master dan file halaman hasil generate.
+- [x] Memastikan seluruh halaman turunan memuat stylesheet layout One Day Tour, stylesheet editorial master, navigation CSS, dan global shell CSS yang sama.
+- [x] Memastikan seluruh halaman turunan memuat `locale.js` dan `global-shell.js`; renderer preview hanya dimuat pada halaman master.
+- [x] Pengecualian script Bedugul (`bedugul-live.js` dan `bedugul-reviews.js`) dipertahankan karena fungsinya khusus sinkronisasi CMS dan kontrol carousel ulasan; bukan layout alternatif. Tidak ditemukan script preview master pada halaman produk.
+- [x] CI GitHub Pages run `53282322914` pada HEAD `0f7931c46f108505af9be6c1e4cf14c95ffde118` lulus: render master, build katalog, master smoke, preview smoke, katalog smoke, publikasi atomik, upload artefak, dan deploy.
+- [x] Memperkuat `one-day-tour-master-smoke.mjs` agar penambahan halaman berikutnya gagal build bila dependensi stylesheet/shell global tidak lengkap.
+- [ ] Pemeriksaan visual manual langsung pada setiap halaman publik belum dilakukan dalam sesi ini; kesamaan struktur dan build telah diverifikasi otomatis.
