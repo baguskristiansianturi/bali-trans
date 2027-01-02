@@ -2158,3 +2158,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Tipografi kategori dibuat lebih ringan dan ringkas: 12px desktop, 11px mobile, tanpa letter-spacing lebar atau bold berlebihan. Lokasi pada isi kartu memakai 11px desktop dan 10px mobile.
 - Perubahan diterapkan pada seluruh 10 data produk dan preview master, dengan CSS bersama, generator cache-buster, serta smoke test yang memastikan overlay tidak memuat lokasi.
 - Hero dan stylesheet/script terpisah tidak disentuh; tidak menambah file CSS/JS.
+
+
+## 2 Januari 2027 — koreksi label kategori kartu destinasi
+- Makna instruksi diklarifikasi: “lokasinya” berarti posisi teks kategori pada gambar, bukan data lokasi destinasi. Kartu hanya menampilkan kategori (PANTAI/PURA/GUNUNG/AIR TERJUN, dan sejenisnya) di dalam gambar, tepat di sudut kiri bawah.
+- Seluruh markup data lokasi tambahan dari percobaan keliru dibuang. Tidak menambahkan nama kawasan, alamat, atau label lokasi ke kartu.
+- Tipografi kategori: 12px desktop, 11px mobile, font-weight 400, letter-spacing 0, line-height 1 agar ringkas dan tidak tampak membesar.
+- Tetap menggunakan CSS bersama yang sama; Hero dan file CSS/JS lain tidak diubah. Generator memakai cache-buster baru.
