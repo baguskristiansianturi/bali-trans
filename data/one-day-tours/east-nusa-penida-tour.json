@@ -539,26 +539,22 @@
           "ctaText": "Lihat detail tour"
         },
         {
-          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
             "alt": "West and South Nusa Penida Tour"
           },
           "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
           "title": "West and South Nusa Penida Tour",
-          "description": "Rute kombinasi untuk mengenal pesisir barat dan selatan Nusa Penida.",
-          "ctaText": "Jelajahi katalog"
+          "description": "Rute kombinasi untuk mengenal pesisir barat dan selatan Nusa Penida."
         },
         {
-          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
             "alt": "Snorkeling and Nusa Penida Tour"
           },
           "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
           "title": "Snorkeling and Nusa Penida Tour",
-          "description": "Pilihan perjalanan yang memadukan aktivitas snorkeling dan kunjungan pulau.",
-          "ctaText": "Jelajahi katalog"
+          "description": "Pilihan perjalanan yang memadukan aktivitas snorkeling dan kunjungan pulau."
         }
       ]
     },
