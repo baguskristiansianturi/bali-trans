@@ -1,3 +1,11 @@
+## 2 Januari 2027 — koreksi struktur dan mini-card Wildlife & Nature
+
+- [x] Audit DOM menemukan penutup `article` berlebih setelah kartu terakhir Wildlife & Nature; markup diperbaiki agar grid memiliki struktur elemen yang valid.
+- [x] Enam kartu Wildlife & Nature diubah menjadi mini-card horizontal: visual di sisi kiri, konten di kanan, judul maksimal dua baris, deskripsi maksimal dua baris.
+- [x] Grid mini-card dua kolom pada desktop dan satu kolom pada tablet/mobile agar isi tidak terjepit dan kartu tidak memanjang vertikal.
+- [x] Browser regression ditambah untuk memastikan enam kartu tetap horizontal dan tinggi kartu terkendali di lima viewport.
+- [ ] Menunggu CI dan deployment GitHub Pages selesai sebelum menyatakan live.
+
 ## 2 Januari 2027 — perbaikan tinggi kartu Wildlife & Nature
 
 - [x] Membatasi judul kartu Bali Bird Park and Ubud Tour dan Bali Safari Park and Ubud Tour agar seimbang maksimal dua baris; mencegah judul panjang membuat kartu memanjang ke bawah.
