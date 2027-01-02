@@ -1943,3 +1943,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Footer Produk & Layanan diganti menjadi lima tautan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, Bali Attraction Ticket. Duplikasi label Activities Tour dihindari.
 - Bali Activities Tour menuju katalog `bali-activity/`; Bali Attraction Ticket menuju bagian kategori `bali-activity/#kategori` sementara belum ada halaman tiket khusus; Bali Private Transport menuju `private-transport.html`.
 - Shared-shell browser smoke ditambah assertion urutan dan href footer. Status test/deploy menunggu workflow commit perubahan.
+
+
+## 2 Januari 2027 — koreksi footer Produk & Layanan
+
+- Daftar final sesuai keputusan pengguna: Bali Day Tours; Bali Tour Package; Activities Tour; Private Transport; Attraction Ticket (Maintenance); Car & Moto Bike Rentals (Maintenance).
+- Empat item pertama berupa tautan aktif ke katalog/halaman yang sudah tersedia.
+- Dua item maintenance bukan tautan atau tombol; teks penanda `(Maintenance)` ditata 9px dan tidak dapat diklik sampai halaman terkait siap.
+- Browser regression diperbarui untuk memastikan label, urutan, empat href aktif, font 9px, dan non-interaktif pada dua item maintenance.
