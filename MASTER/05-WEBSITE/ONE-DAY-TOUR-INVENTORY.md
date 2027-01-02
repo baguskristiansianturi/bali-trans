@@ -1,7 +1,7 @@
 ## Status arsitektur aktif — 2 Januari 2027
 
 - Master: one-day-tour-template.html. Tepat 11 section dalam urutan yang disetujui; FAQ adalah komponen di dalam Why Choose.
-- Seluruh 10 data produk sudah bermigrasi ke JSON schema_version 3. Data tidak lagi menyimpan head, sections, tail, HTML, class, style, atau glyph ikon.
+- Seluruh 11 data produk sudah bermigrasi ke JSON schema_version 3. Data tidak lagi menyimpan head, sections, tail, HTML, class, style, atau glyph ikon.
 - Renderer merakit seluruh halaman dari DOM master dan data semantik; node berulang diklon dari prototype master. Semua ikon, wrapper, class, font, warna, ukuran, spacing, breakpoint, dan interaksi visual berasal dari master/CSS keluarga.
 - CSS lokal: satu file assets/css/pages/one-day-tour.css. Shared navbar/footer/locale tetap berasal dari global shell.
 - CMS Bedugul dipertahankan sebagai integrasi data; bagian yang diperbarui mengklon prototype master, tidak mengganti layout.
@@ -22,7 +22,7 @@
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
-**Jumlah halaman produk yang sudah dibuat: 10**
+**Jumlah halaman produk yang sudah dibuat: 11**
 
 Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL katalog lama `bali-one-day-tour.html` telah dihapus sepenuhnya dan tidak lagi dibuat oleh generator; tidak ada redirect atau tautan aktif ke URL tersebut.
 
@@ -42,6 +42,7 @@ Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-tra
 | 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Live · deployment #53325996992 |
 | 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #53325996992 |
 | 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #53325996992 |
+| 11 | Rafting & Ubud Tour | `rafting-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/rafting-and-ubud-tour.html) | Dibuat · menunggu deployment |
 
 ## Rencana halaman berikutnya — belum dibuat
 
