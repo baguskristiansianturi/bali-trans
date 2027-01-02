@@ -824,3 +824,13 @@ Bagian “Pilihan One Day Tour lainnya” di `bedugul-tour.html` berisi lima kar
 ## 2 Januari 2027 — penyelarasan komponen internal One Day Tour
 
 Audit 10 record produk menemukan bahwa pemeriksaan sebelumnya hanya mengunci wrapper 11 section dan tidak memvalidasi komponen di dalam slot. Perbaikan menyelaraskan posisi catatan itinerary pada tujuh halaman, hero Nusa Dua and Ubud, serta struktur empty-state review Lovina dan West and East Nusa Penida. Smoke test kini memeriksa komponen internal wajib. Status selesai tetap menunggu hasil workflow source/browser dan deployment Pages.
+
+
+### Verifikasi rilis perbaikan One Day Tour — 2 Januari 2027
+
+- Commit: `f75e5db0dd3f504e89cab0eb91cbd91c9b1f3e7c`.
+- GitHub Pages deployment run 7494: SUCCESS.
+- Source smoke renderer dan kontrak komponen internal: PASS.
+- Browser smoke khusus seluruh halaman One Day Tour yang memiliki test terpisah: PASS, termasuk West and East Nusa Penida pada empat viewport.
+- Validasi penuh repository run 7606 masih berlangsung saat handoff ini ditulis; tidak boleh disamakan dengan kegagalan One Day Tour.
+- Pemeriksaan visual manual langsung pada URL publik belum dikonfirmasi.
