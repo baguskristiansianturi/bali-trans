@@ -135,7 +135,7 @@ for (const file of files) {
     }
   }
 
-  assert.equal((main.match(/<section\\b/gi) || []).length, 11, data.source_page + ' must contain exactly the 11 master sections');
+  assert.equal((main.match(/<section\b/gi) || []).length, 11, data.source_page + ' must contain exactly the 11 master sections');
   const why = getSection(main, 'why-choose-this-tour').inner;
   assert.ok(why.includes('tour-why-panel') && why.includes('tour-faq-panel'), data.source_page + ' Why Choose / FAQ components missing');
   assert.ok(/<div class="tour-faq-panel"[^>]*>/.test(why), data.source_page + ' FAQ must be a component inside Why Choose, not an extra section');
