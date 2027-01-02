@@ -19,7 +19,7 @@ await new Promise(resolve=>server.listen(4176,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:900}});
- await page.goto('http://127.0.0.1:4176/bali-one-day-tour.html',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:4176/bali-day-tours.html',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('.tc-card');
  assert.equal(await page.locator('.tc-card').count(),9,'catalog should contain exactly nine published One Day Tour pages');
  assert.equal(await page.locator('.bt-site-header').count(),1,'shared Bali Trans header should mount once');
@@ -39,5 +39,5 @@ try{
  assert.ok(await page.locator('.tc-card:not([hidden])').count()>=1,'search should find pages mentioning Handara');
  await page.locator('#tc-search-clear').click();
  assert.equal(await page.locator('.tc-card:not([hidden])').count(),9,'clear search should restore all published pages');
- console.log('One Day Tour catalogue browser smoke passed at 320, 390, 768, and 1280px; search passed.');
+ console.log('Bali Day Tours catalogue browser smoke passed at 320, 390, 768, and 1280px; search passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
