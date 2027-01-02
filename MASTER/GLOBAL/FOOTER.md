@@ -22,7 +22,7 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 - Semua tautan footer dirakit dari objek rute bersama di `assets/js/global-shell.js`.
 - Navigasi Blog tetap tersedia pada header bersama dan menuju katalog `/blog/`; footer tidak menampilkan tautan Blog.
 - Kolom **Produk & Layanan** menampilkan empat tautan aktif: **Bali Day Tours**, **Bali Tour Package**, **Activities Tour**, dan **Private Transport**. Dua item berikutnya tampil sebagai teks maintenance non-interaktif: **Attraction Ticket** dan **Car & Moto Bike Rentals**.
-- Bali Day Tours menuju `/bali-day-tours.html`; Bali Tour Package menuju `/bali-tour-package.html`; Activities Tour menuju `/bali-activity/`; Private Transport menuju `/bali-private-transport.html`.
+- Bali Day Tours menuju `/bali-day-tours.html`; Bali Tour Package menuju `/bali-tour-package.html`; Activities Tour menuju `/bali-activities-tour.html`; Private Transport menuju `/bali-private-transport.html`.
 - Attraction Ticket dan Car & Moto Bike Rentals belum memiliki halaman siap-publikasi. Keduanya wajib berupa elemen teks, bukan anchor/button, tidak memiliki href, dan label `(Maintenance)` berukuran 9px. Jangan buat tautan placeholder atau area klik sebelum halaman siap.
 - Penanganan navigasi SPA hanya boleh mengambil alih tautan yang benar-benar menunjuk dokumen entry `index.html` pada origin dan path homepage yang sama.
 - Tautan ke direktori halaman mandiri seperti `/blog/` harus dibiarkan melakukan navigasi browser normal.
