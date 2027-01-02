@@ -517,7 +517,7 @@
       "description": "Temukan pilihan perjalanan lain di kawasan Nusa Penida.",
       "cards": [
         {
-          "href": "./bali-day-tours.html#west-nusa-penida-tour",
+          "href": "./west-nusa-penida-tour.html",
           "image": {
             "src": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85",
             "alt": "West Nusa Penida Tour"
@@ -525,10 +525,10 @@
           "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
           "title": "West Nusa Penida Tour",
           "description": "Jelajahi pantai dan spot panorama di sisi barat Nusa Penida.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Lihat detail tour"
         },
         {
-          "href": "./bali-day-tours.html#west-and-east-nusa-penida-tour",
+          "href": "./west-and-east-nusa-penida-tour.html",
           "image": {
             "src": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85",
             "alt": "West and East Nusa Penida Tour"
@@ -536,7 +536,7 @@
           "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
           "title": "West and East Nusa Penida Tour",
           "description": "Gabungkan pilihan destinasi sisi barat dan timur dalam satu perjalanan.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Lihat detail tour"
         },
         {
           "href": "./bali-day-tours.html",
@@ -547,7 +547,7 @@
           "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
           "title": "West and South Nusa Penida Tour",
           "description": "Rute kombinasi untuk mengenal pesisir barat dan selatan Nusa Penida.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
           "href": "./bali-day-tours.html",
@@ -558,7 +558,7 @@
           "category": "TRIP ANTAR PULAU · NUSA PENIDA ISLAND",
           "title": "Snorkeling and Nusa Penida Tour",
           "description": "Pilihan perjalanan yang memadukan aktivitas snorkeling dan kunjungan pulau.",
-          "ctaText": "Lihat pilihan tour"
+          "ctaText": "Jelajahi katalog"
         }
       ]
     },
