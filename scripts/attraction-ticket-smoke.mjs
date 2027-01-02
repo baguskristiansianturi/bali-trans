@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const page=fs.readFileSync('tiket-atraksi-bali.html','utf8');
 const js=fs.readFileSync('assets/js/attraction-ticket.js','utf8');
 const sharedCss=fs.readFileSync('assets/css/pages/tour-catalog.css','utf8');
-assert.match(page,/<title>Attraction Ticket \| Tiket Atraksi &amp; Tempat Wisata Bali \| Bali Trans<\/title>/);
+assert.match(page,/<title>Attraction Ticket \| Tiket Atraksi & Tempat Wisata Bali \| Bali Trans<\/title>/);
 assert.match(page,/rel="canonical" href="https:\/\/baguskristiansianturi\.github\.io\/bali-trans\/tiket-atraksi-bali\.html"/);
 assert.match(page,/name="robots" content="index,follow"/);
 assert.match(page,/class="tc-hero"/);
