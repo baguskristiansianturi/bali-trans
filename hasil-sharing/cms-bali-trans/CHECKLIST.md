@@ -2521,3 +2521,13 @@ Catatan CI tambahan
 - Catatan itinerary yang tersimpan di luar `.tour-itinerary-layout` dipindahkan saat build ke dalam `.tour-timeline`; teks catatan tidak dihapus atau ditulis ulang.
 - Smoke test memeriksa komponen nyata pada setiap section, termasuk dua kartu paket, empat highlight, timeline dan panel informasi, CTA Hero berikon, struktur kartu, review, FAQ, dan editorial. Konten dinamis tetap dipertahankan.
 - Status source smoke dan deployment belum dinyatakan lulus sampai workflow berjalan pada commit koreksi ini.
+
+
+## 3 Januari 2027 — audit stylesheet dan sinkronisasi One Day Tour
+
+- [x] Audit `one-day-tour-template.html`: master memuat satu stylesheet keluarga `assets/css/pages/one-day-tour.css` serta navigation, global shell, Font Awesome, Inter, dan Manrope.
+- [x] Audit satu per satu 10 halaman: seluruhnya memiliki enam referensi stylesheet yang sama persis dengan master; tidak ditemukan perbedaan href, duplikasi stylesheet keluarga, atau inline style.
+- [x] Memastikan `one-day-tour-master.css` memang sudah digabung ke `one-day-tour.css` pada commit konsolidasi `648950e7`; tidak ada file master CSS terpisah yang perlu dipanggil.
+- [x] Menemukan penyebab workflow terbaru gagal bukan pada CSS: regex pemeriksaan integrasi `bedugul-live.js` dan larangan duplikasi `bedugul-reviews.js` memakai escape titik yang keliru. Pola pemeriksaan diperbaiki pada commit `b353ab1`.
+- [!] File HTML turunan yang tersimpan di branch masih memiliki sebagian markup/script lama; proses build merender ulang output dari master + JSON sebelum sinkronisasi dan upload Pages. Karena itu, pemeriksaan sumber mentah dan hasil artefak deploy harus dibedakan. Belum ada perubahan desain atau CSS dalam audit ini.
+- [ ] Menunggu workflow setelah koreksi regex untuk mengonfirmasi seluruh 10 hasil render, validasi, dan deployment.
