@@ -467,7 +467,7 @@
       "description": "Pilih perjalanan satu hari dengan rute Ubud dan kawasan lain di Bali.",
       "cards": [
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
             "alt": "Terasering sawah Tegalalang di Ubud"
@@ -475,10 +475,10 @@
           "category": "NORMAL TRIP",
           "title": "Full Day Ubud Tour",
           "description": "Jelajahi kawasan Ubud melalui pilihan destinasi alam, seni, dan budaya.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
             "alt": "Ubud Royal Palace"
@@ -486,10 +486,10 @@
           "category": "NORMAL TRIP",
           "title": "Ubud and Kintamani Tour",
           "description": "Padukan suasana Ubud dengan panorama pegunungan dan kawasan Kintamani.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/TanahLot.jpg/1280px-TanahLot.jpg",
             "alt": "Pura Tanah Lot di tepi laut Bali"
@@ -497,10 +497,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Ubud and Tanah Lot Tour",
           "description": "Rangkai pengalaman budaya Ubud dengan panorama pesisir Tanah Lot.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
             "alt": "Ubud Royal Palace"
@@ -508,10 +508,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Ubud and Uluwatu Tour",
           "description": "Gabungkan kawasan seni dan budaya Ubud dengan pesisir selatan Uluwatu.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
             "alt": "Ubud Art Market"
@@ -519,10 +519,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Nusa dua & Ubud Tour",
           "description": "Padukan kawasan Nusa Dua dengan pilihan destinasi seni dan budaya Ubud.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
             "alt": "Lanskap hijau di kawasan Ubud"
@@ -530,10 +530,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Ubud and Besakih Tour",
           "description": "Jelajahi pusat budaya Ubud dan kawasan Pura Besakih di Bali Timur.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
             "alt": "Ubud Art Market"
@@ -541,10 +541,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Ubud and Canggu Tour",
           "description": "Kombinasikan pengalaman Ubud dengan suasana pesisir dan gaya hidup Canggu.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
             "alt": "Ubud Royal Palace"
@@ -552,10 +552,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Ubud And Seminyak Tour",
           "description": "Padukan daya tarik budaya Ubud dengan kawasan pesisir Seminyak.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Desa_Wisata_Panglipuran.jpg/960px-Desa_Wisata_Panglipuran.jpg",
             "alt": "Jalan utama dengan rumah tradisional di Desa Penglipuran, Bangli"
@@ -563,7 +563,7 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Ubud and Penglipuran Village Tour",
           "description": "Padukan pesona seni dan budaya Ubud dengan suasana desa adat Penglipuran di Bangli.",
-          "ctaText": "Desa adat dan budaya"
+          "ctaText": "Jelajahi katalog"
         }
       ]
     },
