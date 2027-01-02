@@ -6,6 +6,7 @@ Induk layanan transportasi Bali Trans. Page-owned assets are grouped by the exac
 - `bali-airport-transfer/` — airport transfer search assets and nested `checkout/` assets.
 - `bali-intercity-transfer/` — intercity transfer page assets.
 - `bali-port-transfer/` — port transfer page assets.
+- `bali-private-transport.html` — root-level catalogue entrypoint; reuses the Bali Day Tours catalogue stylesheet and has its own search script.
 - `private-tour-bali/` — private-tour page styles and enquiry form.
 - `transport-service/` — legacy transport hub assets pending route/content review.
 
