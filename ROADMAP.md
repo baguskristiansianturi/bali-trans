@@ -1158,3 +1158,10 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Footer Produk & Layanan kini memiliki lima tautan berurutan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, Bali Attraction Ticket. Entri Activities yang duplikat tidak dibuat.
 - Bali Attraction Ticket sementara menuju katalog aktivitas `bali-activity/#kategori` karena halaman tiket atraksi terpisah belum tersedia.
 - Browser smoke shared-shell ditambah assertion label, urutan, dan tujuan tautan footer.
+
+
+## 2 Januari 2027 — status aktif dan maintenance Produk & Layanan
+
+- Footer Produk & Layanan menampilkan empat tautan aktif berurutan: Bali Day Tours, Bali Tour Package, Activities Tour, Private Transport.
+- Attraction Ticket dan Car & Moto Bike Rentals tampil sebagai teks `(Maintenance)` 9px tanpa anchor, href, button, atau interaksi klik sampai halaman masing-masing siap.
+- Browser smoke memeriksa empat href aktif, dua label maintenance, ukuran font 9px, dan ketiadaan elemen interaktif.
