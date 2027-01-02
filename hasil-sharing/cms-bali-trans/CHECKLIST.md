@@ -2434,3 +2434,13 @@ Catatan CI tambahan
 - File pendukung milik master (misalnya stylesheet, script, data preview, atau smoke test khusus master) hanya boleh disentuh jika memang diperlukan langsung untuk menyelesaikan permintaan master. Jangan mengubah generator, katalog, inventaris, halaman lain, atau dokumentasi lain yang tidak diminta.
 - Jika perubahan master ternyata tidak dapat dilakukan tanpa memperluas scope, berhenti dan minta persetujuan pengguna sebelum membuka atau mengubah area tambahan. Jangan menebak izin.
 - Sebelum menyatakan selesai, laporkan dengan jelas file yang benar-benar diubah. Jangan mengklaim pekerjaan turunan ikut diperiksa atau diperbarui.
+
+
+## 2 Januari 2027 — perbaikan kesamaan komponen internal One Day Tour
+
+- [x] Audit seluruh 10 data turunan sampai ke markup komponen di dalam 11 slot; sebelumnya smoke hanya membuktikan kesamaan wrapper utama.
+- [x] Memindahkan catatan perjalanan yang salah tempat dari Featured Destinations ke Tour Itinerary pada tujuh halaman, tanpa mengubah isi catatan.
+- [x] Melengkapi ikon CTA dan atribusi foto hero Nusa Dua and Ubud berdasarkan sumber Wikimedia Commons (Triy Purnama, CC BY-SA 4.0).
+- [x] Menyeragamkan struktur review Lovina dan West and East Nusa Penida dengan komponen master tanpa membuat testimoni atau rating baru.
+- [x] Memperketat smoke test untuk memeriksa komponen wajib per section pada setiap record dan melarang catatan itinerary di section destinasi.
+- [ ] Menunggu source smoke, browser regression seluruh halaman, dan deployment Pages.

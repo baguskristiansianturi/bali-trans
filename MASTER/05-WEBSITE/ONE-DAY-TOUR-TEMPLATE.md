@@ -337,3 +337,8 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 - CTA paket WhatsApp kini disimpan dalam data section `tour-packages`. Generator dan preview tidak lagi menulis ulang markup CTA melalui JavaScript; keduanya merender markup data yang sama.
 - `one-day-tour-template-preview.js` tetap diperlukan hanya untuk memuat data preview ke 11 slot master. `locale.js` dan `global-shell.js` tetap menjadi dependensi global. Script review/live Bedugul tetap khusus fungsi produk Bedugul dan tidak dimuat oleh master atau halaman tur lain.
 - Perubahan CSS bersama wajib mempertahankan urutan section, nilai style, breakpoint, dan tampilan semua turunan. Uji kesamaan master/data/generated HTML dan jalankan workflow GitHub Pages sebelum menyatakan selesai.
+
+
+## 2 Januari 2027 — kontrak komponen internal dan pemeriksaan turunan
+
+Setiap halaman turunan wajib menggunakan struktur komponen bersama yang sama di dalam 11 slot master. Data boleh mengubah jumlah item dan isi teks/foto, tetapi tidak boleh menghilangkan wrapper komponen, kontrol, atau struktur layout yang menjadi bagian master. Catatan itinerary harus berada di section Tour Itinerary, bukan Featured Destinations. Bagian ulasan tanpa review terverifikasi memakai empty state pada struktur review bersama; jangan membuat testimoni/rating ilustrasi pada halaman produk. Smoke test memeriksa komponen internal, bukan hanya jumlah dan urutan section tingkat atas.

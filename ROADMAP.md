@@ -1271,3 +1271,11 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - Kini kartu kesembilan berada dalam row rekomendasi yang sama dan menggunakan struktur kartu bersama yang sudah dipakai delapan pilihan lainnya; tidak ada skrip/komponen render khusus.
 - Memperketat smoke test responsif agar memverifikasi satu row bersama dan nol kartu rekomendasi yang berada di luarnya.
 - Menunggu hasil validasi, browser test, dan GitHub Pages deployment.
+
+
+## 2 Januari 2027 — penyelarasan komponen internal One Day Tour
+
+- Audit sampai tingkat komponen menemukan penyimpangan markup di beberapa record turunan meskipun 11 wrapper section sudah sama.
+- Koreksi terbatas pada posisi catatan itinerary, elemen hero Nusa Dua and Ubud, dan struktur review kosong Lovina serta West and East Nusa Penida.
+- Smoke test diperluas agar memeriksa komponen wajib per section pada seluruh record, bukan hanya wrapper.
+- Hasil build, browser regression, dan deployment masih menunggu verifikasi.
