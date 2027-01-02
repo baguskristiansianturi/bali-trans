@@ -38,6 +38,8 @@ try {
           + document.querySelectorAll('main.one-day-tour-page > section [data-template-section="frequently-asked-questions"]').length,
         destinationCards: document.querySelectorAll('[data-template-section="featured-destinations"] .tour-recommendation-card').length,
         relatedCards: document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card').length,
+        relatedTitles: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-body strong')].map(node => node.textContent.trim()),
+        relatedLabels: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-body small')].map(node => node.textContent.trim()),
         itineraryStops: document.querySelectorAll('[data-template-section="tour-itinerary"] .tour-timeline-item').length,
         faqItems: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
         packageCards: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
@@ -52,7 +54,9 @@ try {
     });
     assert.equal(result.sections, 12, 'All 12 One Day Tour master sections must be present');
     assert.equal(result.destinationCards, 4, 'Exactly four main destinations must be rendered');
-    assert.equal(result.relatedCards, 5, 'Exactly five Bedugul-related tours must be rendered');
+    assert.equal(result.relatedCards, 8, 'Exactly eight Ubud-related tours must be rendered');
+    assert.deepEqual(result.relatedTitles, ['Full Day Ubud Tour', 'Ubud and Kintamani Tour', 'Ubud and Tanah Lot Tour', 'Ubud and Uluwatu Tour', 'Nusa dua & Ubud Tour', 'Ubud and Besakih Tour', 'Ubud and Canggu Tour', 'Ubud And Seminyak Tour']);
+    assert.deepEqual(result.relatedLabels, ['NORMAL TRIP', 'NORMAL TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP', 'LONG TRIP · COMBINATION TRIP']);
     assert.equal(result.itineraryStops, 6, 'Itinerary must include pickup, four destinations, and return');
     assert.equal(result.faqItems, 6, 'Six FAQs must be rendered');
     assert.equal(result.packageCards, 2, 'Both package cards must be rendered');
