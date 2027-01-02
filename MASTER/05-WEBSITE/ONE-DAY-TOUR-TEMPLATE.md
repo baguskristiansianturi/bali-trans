@@ -319,3 +319,12 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 - Klasifikasi Rute utama/Normal Trip, Perjalanan lebih jauh, Kombinasi destinasi, dan Nusa Penida bersifat paten; jangan ubah tanpa instruksi pemilik.
 - Filter kawasan tidak digunakan. Pencarian nama tour/destinasi tetap tersedia. Copy pengantar singkat; uraian editorial SEO di atas footer maksimal 200 kata.
 - Status publish/unpublish CMS belum dianggap terintegrasi ke katalog statis dan sitemap sampai alur dashboard-ke-publik teruji.
+
+
+## Pemulihan preview master — 2 Januari 2027
+
+- File `one-day-tour-template.html` tetap menjadi satu-satunya sumber markup master dengan 11 slot konten. Slot tersebut sengaja kosong di HTML sumber agar generator halaman produk dapat mengisinya.
+- Agar URL master tetap dapat dipakai untuk review visual, halaman master memuat `assets/js/pages/one-day-tour-template-preview.js` yang mengisi slot dari `data/one-day-tour-template-preview.json`.
+- Data preview memakai contoh **Ubud Cultural Discovery** yang dipulihkan dari versi master demo terisi dalam riwayat Git. Semua harga/konten contoh hanya ilustrasi; bukan produk aktif atau penawaran.
+- Renderer dibatasi pada halaman dengan `data-template-id="one-day-tour-template"`. Script preview tidak dimasukkan ke `head` atau `tail` halaman turunan, sehingga konten produk dan hasil generator tidak terpengaruh.
+- Kontrak 11 slot master tidak berubah. `scripts/one-day-tour-template-preview-smoke.mjs` memastikan setiap slot memiliki konten demo dan renderer dimuat pada halaman master.
