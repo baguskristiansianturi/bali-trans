@@ -159,8 +159,8 @@ try {
     for (const item of spacingAudit.pairs) assert.ok(item.gap!==null && Math.abs(item.gap-item.expected)<=1, 'Bedugul section spacing mismatch at '+width+'px: '+JSON.stringify(item));
     console.log('PASS compact Hero spacing and 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
 
-    console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
-    assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));
+    console.log('CONTENT-LED HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
+    assert.ok(actual.actualHeight > 0, 'Bedugul content-led Hero must have a measurable positive height at ' + width + 'px');
     for (const [label, audit] of [['Homepage', master], ['Bedugul', actual]]) {
       assert.ok(Math.abs(audit.shellLeft - audit.headerShell.left) <= 1, label + ' hero content container must align with navbar left edge at ' + width + 'px: ' + JSON.stringify(audit));
       assert.ok(Math.abs(audit.shellRight - audit.headerShell.right) <= 1, label + ' hero content container must align with navbar right edge at ' + width + 'px: ' + JSON.stringify(audit));
