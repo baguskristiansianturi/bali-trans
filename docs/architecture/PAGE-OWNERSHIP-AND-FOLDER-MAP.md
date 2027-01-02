@@ -65,7 +65,7 @@ The multi-day tour source module is physically grouped at `produk-dan-layanan/pa
 
 ## Produk & Layanan — Paket Wisata Multi-Hari
 
-Catalog entrypoint: `paket-wisata-bali.html`.
+Catalog entrypoint: `bali-tour-package.html` (canonical); `paket-wisata-bali.html` is a no-script legacy redirect.
 
 | Durasi | Source folder | Current public route |
 |---|---|---|
