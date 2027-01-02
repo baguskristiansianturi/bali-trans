@@ -1911,3 +1911,14 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - [x] Deployment commit `dc40234223840e8a39a326e50abe2a18af89cd6a` berhasil dipublikasikan ke GitHub Pages (run `53258849473`, SUCCESS).
 - [x] Build master produk dan katalog serta smoke test responsif/pencarian katalog lulus; smoke test memverifikasi jarak luar CTA 50px pada desktop dan mobile (run `53258849458`, step katalog SUCCESS).
 - [x] SEO Monitor SUCCESS (run `53258849477`). Validasi repository penuh masih berjalan saat pencatatan.
+
+
+## 2 Januari 2027 — perubahan nama dan URL katalog Bali Day Tours
+
+- Katalog publik diubah dari Bali One Day Tour Packages menjadi **Bali Day Tours**.
+- SEO title: `Bali Day Tours – Private Full-Day Trips | Bali Trans`; H1: `Bali Day Tours`.
+- Copy pembuka menjelaskan private full-day sightseeing options, destinations, itineraries, durations, dan inclusions. Editorial diperbarui ke bahasa Inggris dengan variasi Full-Day Tour dan One-Day Tour.
+- URL kanonis baru `bali-day-tours.html`. URL lama `bali-one-day-tour.html` tetap dihasilkan sebagai redirect noindex ke katalog baru.
+- Master dipindahkan menjadi `bali-day-tours-template.html`; generator menghasilkan katalog baru dan halaman redirect lama.
+- Shared navigation, homepage, private-tour links, sitemap, inventaris, dan smoke tests disinkronkan. Data sembilan produk dan empat grup kategori tidak berubah.
+- Status deployment dan verifikasi live belum ditandai selesai pada saat pencatatan ini.
