@@ -1,0 +1,537 @@
+{
+  "schema_version": 3,
+  "source_page": "rafting-and-ubud-tour.html",
+  "seo": {
+    "language": "id",
+    "title": "Rafting & Ubud Tour Bali | Ayung River Adventure - Bali Trans",
+    "description": "Gabungkan rafting di Sungai Ayung dengan kunjungan ke Tegalalang dan pusat budaya Ubud dalam satu perjalanan privat.",
+    "canonical": "https://baguskristiansianturi.github.io/bali-trans/rafting-and-ubud-tour.html",
+    "robots": "index,follow",
+    "themeColor": "#ffffff",
+    "og": {
+      "type": "website",
+      "locale": "id_ID",
+      "url": "https://baguskristiansianturi.github.io/bali-trans/rafting-and-ubud-tour.html",
+      "title": "Rafting & Ubud Tour Bali | Bali Trans",
+      "description": "Arung jeram di Sungai Ayung dan jelajah budaya Ubud dalam satu hari.",
+      "image": "https://mayaresorts.com/assets/images/ubud/experiences/rafting/gallery-mobile-thumbnails/20240621-rafting-mobile-1.jpg",
+      "imageAlt": "Peserta rafting melintasi jeram Sungai Ayung"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Rafting & Ubud Tour Bali | Bali Trans",
+      "description": "Arung jeram di Sungai Ayung dan jelajah budaya Ubud.",
+      "image": "https://mayaresorts.com/assets/images/ubud/experiences/rafting/gallery-mobile-thumbnails/20240621-rafting-mobile-1.jpg"
+    },
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": "Rafting & Ubud Tour",
+        "description": "Private day tour combining guided rafting on the Ayung River with selected cultural and landscape stops in Ubud, Bali.",
+        "itinerary": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Ayung River Rafting"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tegallalang Rice Terrace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ubud Royal Palace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Ubud Art Market"
+            }
+          ]
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Bali Trans"
+        }
+      }
+    ]
+  },
+  "catalog": {
+    "group": "combination",
+    "groupLabel": "Combinations Trip",
+    "region": "central",
+    "regionLabel": "Bali Tengah · Ubud",
+    "location": "Ayung River · Ubud",
+    "title": "Rafting & Ubud Tour",
+    "description": "Arung jeram di Sungai Ayung dilanjutkan dengan lanskap sawah dan pusat seni budaya Ubud.",
+    "alt": "Peserta rafting menyusuri jeram Sungai Ayung",
+    "image": "https://mayaresorts.com/assets/images/ubud/experiences/rafting/gallery-mobile-thumbnails/20240621-rafting-mobile-1.jpg",
+    "imageAlt": "Peserta rafting menyusuri jeram Sungai Ayung"
+  },
+  "content": {
+    "hero": {
+      "background": {
+        "src": "https://mayaresorts.com/assets/images/ubud/experiences/rafting/gallery-mobile-thumbnails/20240621-rafting-mobile-1.jpg",
+        "alt": "Peserta rafting melintasi jeram Sungai Ayung di Ubud"
+      },
+      "breadcrumb": {
+        "home": {
+          "label": "Beranda",
+          "href": "./index.html"
+        },
+        "catalog": {
+          "label": "Bali Day Tours",
+          "href": "./bali-day-tours.html"
+        },
+        "current": "Rafting & Ubud Tour"
+      },
+      "eyebrow": "ADVENTURE & SIGHTSEEING · BALI",
+      "title": "Rafting & Ubud Tour",
+      "description": "Ayung River Adventure & Ubud Cultural Escape",
+      "ctas": {
+        "booking": {
+          "href": "#tour-pricing",
+          "label": "Lihat pilihan paket"
+        },
+        "itinerary": {
+          "href": "#tour-itinerary-title",
+          "label": "Lihat itinerary"
+        }
+      },
+      "photoCredit": {
+        "text": "Foto rafting: Maya Ubud Resort & Spa · foto destinasi: Wikimedia Commons",
+        "linkLabel": "",
+        "href": null
+      }
+    },
+    "highlights": [
+      {
+        "title": "Arung jeram Sungai Ayung",
+        "description": "Pengarungan sungai berpemandu di kawasan lembah hijau Ubud."
+      },
+      {
+        "title": "Pemandangan alam tropis",
+        "description": "Lanskap hutan, tebing sungai, dan aliran air sepanjang aktivitas."
+      },
+      {
+        "title": "Jelajah Ubud",
+        "description": "Persinggahan seni, budaya, dan sawah terasering."
+      },
+      {
+        "title": "Perjalanan privat",
+        "description": "Rangkaian perjalanan darat mengikuti titik jemput dan kebutuhan rombongan."
+      }
+    ],
+    "overview": {
+      "eyebrow": "PENGANTAR PERJALANAN",
+      "title": "Petualangan Sungai, Dilanjutkan Jelajah Ubud",
+      "paragraphs": [
+        "Mulai hari dengan pengalaman arung jeram berpemandu di Sungai Ayung, salah satu lokasi rafting yang dikenal di kawasan Ubud. Pengarahan, perlengkapan keselamatan, dan ketentuan peserta mengikuti operator yang dikonfirmasi.",
+        "Setelah aktivitas sungai dan waktu istirahat, perjalanan berlanjut ke kawasan Ubud untuk menikmati sawah terasering, arsitektur tradisional, dan suasana pasar seni."
+      ],
+      "image": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+        "alt": "Detail arsitektur tradisional Ubud Royal Palace"
+      }
+    },
+    "destinations": {
+      "eyebrow": "4 PERSINGGAHAN PILIHAN",
+      "title": "Tempat dan pengalaman yang akan dikunjungi",
+      "description": "Kombinasi aktivitas alam dan landmark Ubud dalam satu rute perjalanan.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://mayaresorts.com/assets/images/ubud/experiences/rafting/gallery-mobile-thumbnails/20240621-rafting-mobile-1.jpg",
+            "alt": "Peserta rafting mengenakan helm dan pelampung di Sungai Ayung"
+          },
+          "category": "PETUALANGAN AIR",
+          "title": "Ayung River Rafting",
+          "description": "Pengarungan sungai bersama pemandu operator di tengah lanskap lembah tropis."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Sawah berundak di Tegallalang"
+          },
+          "category": "SAWAH TERASERING",
+          "title": "Tegallalang Rice Terrace",
+          "description": "Panorama sawah berundak dan lanskap hijau di utara pusat Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Arsitektur Ubud Royal Palace"
+          },
+          "category": "BUDAYA",
+          "title": "Ubud Royal Palace",
+          "description": "Detail arsitektur tradisional Bali di kompleks istana kerajaan Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Kios kerajinan di Ubud Art Market"
+          },
+          "category": "PASAR SENI",
+          "title": "Ubud Art Market",
+          "description": "Kios kerajinan dan suvenir lokal di pusat Ubud."
+        }
+      ]
+    },
+    "itinerary": {
+      "eyebrow": "RANGKAIAN PERJALANAN",
+      "title": "Itinerary Rafting & Ubud Tour",
+      "description": "Jadwal ilustratif; sesi rafting, titik temu, durasi aktivitas, dan urutan kunjungan dikonfirmasi sesuai operator serta kondisi hari perjalanan.",
+      "items": [
+        {
+          "time": "07.30",
+          "title": "Penjemputan di hotel",
+          "description": "Perjalanan menuju area rafting Sungai Ayung; waktu jemput menyesuaikan lokasi hotel dan sesi operator."
+        },
+        {
+          "time": "09.00",
+          "title": "Registrasi area rafting",
+          "description": "Check-in dan persiapan aktivitas sesuai prosedur operator."
+        },
+        {
+          "time": "09.30",
+          "title": "Safety briefing",
+          "description": "Pengarahan pemandu dan pemakaian perlengkapan keselamatan sebelum turun ke sungai."
+        },
+        {
+          "time": "10.00",
+          "title": "Ayung River Rafting",
+          "description": "Aktivitas arung jeram berpemandu; durasi dan karakter rute mengikuti kondisi sungai serta operator."
+        },
+        {
+          "time": "12.30",
+          "title": "Bersih diri dan waktu makan",
+          "description": "Selesaikan aktivitas, berganti pakaian, dan beristirahat. Makan mengikuti paket operator."
+        },
+        {
+          "time": "14.00",
+          "title": "Tegallalang Rice Terrace",
+          "description": "Kunjungan ke kawasan sawah terasering dan lanskap pedesaan."
+        },
+        {
+          "time": "15.15",
+          "title": "Ubud Royal Palace dan Art Market",
+          "description": "Jelajahi pusat Ubud sesuai waktu tersisa, lalu lintas, dan jam operasional."
+        },
+        {
+          "time": "17.00",
+          "title": "Kembali ke hotel",
+          "description": "Waktu tiba berubah mengikuti kondisi jalan dan lama persinggahan."
+        }
+      ],
+      "notes": [
+        "Jadwal bersifat ilustratif, bukan jadwal keberangkatan operator yang dijamin. Konfirmasi sesi, titik temu, durasi, usia minimum, batasan kesehatan, dan fasilitas sebelum pembayaran.",
+        "Arung jeram adalah aktivitas fisik di sungai. Peserta wajib mengikuti instruksi pemandu dan ketentuan keselamatan operator."
+      ],
+      "info": {
+        "eyebrow": "SEBELUM BERANGKAT",
+        "title": "Informasi perjalanan",
+        "rows": [
+          {
+            "title": "Sesi rafting",
+            "description": "Jam check-in, durasi, dan titik temu mengikuti konfirmasi operator."
+          },
+          {
+            "title": "Perlengkapan",
+            "description": "Helm, pelampung, dayung, dan perlengkapan lain mengikuti paket operator."
+          },
+          {
+            "title": "Pakaian",
+            "description": "Gunakan pakaian cepat kering, alas kaki sesuai aktivitas sungai, dan siapkan pakaian ganti."
+          },
+          {
+            "title": "Persyaratan peserta",
+            "description": "Batas usia, kondisi kesehatan, dan ketentuan keselamatan berbeda antaroperator; periksa sebelum reservasi."
+          }
+        ]
+      }
+    },
+    "packages": {
+      "eyebrow": "PENAWARAN",
+      "title": "Pilihan Paket Perjalanan",
+      "explainer": {
+        "tag": "PILIHAN PAKET",
+        "title": "Atur perjalanan sesuai kebutuhan",
+        "paragraphs": [
+          {
+            "emphasis": "Paket Reguler",
+            "text": "kendaraan privat untuk perjalanan darat. Biaya aktivitas rafting, tiket destinasi, dan makan dikonfirmasi terpisah."
+          },
+          {
+            "emphasis": "Paket Rafting & Ubud",
+            "text": "transportasi dan aktivitas rafting dalam satu penawaran. Operator, sesi, fasilitas, makan, serta biaya dikonfirmasi sebelum pemesanan."
+          }
+        ],
+        "hint": "Belum ada harga resmi untuk paket ini. Hubungi tim Bali Trans untuk rincian dan konfirmasi operator."
+      },
+      "cards": [
+        {
+          "tag": "PAKET 01",
+          "title": "Paket Reguler",
+          "description": "Kendaraan privat untuk menghubungkan area rafting dan persinggahan Ubud.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ mobil"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Kendaraan privat",
+                  "included": true
+                },
+                {
+                  "label": "Pengemudi",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Biaya aktivitas rafting",
+                  "included": false
+                },
+                {
+                  "label": "Tiket destinasi dan makan",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini"
+          }
+        },
+        {
+          "tag": "PAKET 02",
+          "title": "Paket Rafting & Ubud",
+          "description": "Transportasi privat dan aktivitas rafting sesuai operator serta sesi yang dikonfirmasi.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ orang"
+          },
+          "groups": [
+            {
+              "title": "Termasuk sesuai konfirmasi",
+              "items": [
+                {
+                  "label": "Transportasi privat",
+                  "included": true
+                },
+                {
+                  "label": "Sesi rafting dan perlengkapan operator",
+                  "included": true
+                },
+                {
+                  "label": "Pemandu rafting sesuai operator",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Di luar penawaran",
+              "items": [
+                {
+                  "label": "Pengeluaran pribadi",
+                  "included": false
+                },
+                {
+                  "label": "Tiket destinasi dan makan bila tidak tercantum",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini"
+          }
+        }
+      ]
+    },
+    "whyChoose": {
+      "eyebrow": "NILAI PERJALANAN",
+      "title": "Mengapa Memilih Kombinasi Ini?",
+      "intro": "Satu hari memadukan aktivitas luar ruang di Sungai Ayung dengan seni, budaya, dan lanskap Ubud.",
+      "reasons": [
+        {
+          "number": "01",
+          "title": "Dua pengalaman berbeda",
+          "description": "Aktivitas sungai dilanjutkan kunjungan santai di kawasan Ubud."
+        },
+        {
+          "number": "02",
+          "title": "Lokasi rafting di Ubud",
+          "description": "Sungai Ayung merupakan salah satu lokasi rafting yang dikenal di kawasan Ubud."
+        },
+        {
+          "number": "03",
+          "title": "Rute setelah aktivitas",
+          "description": "Persinggahan Ubud dapat dipilih berdasarkan waktu tersisa dan minat rombongan."
+        },
+        {
+          "number": "04",
+          "title": "Opsi paket jelas",
+          "description": "Biaya kendaraan dapat dipisahkan dari biaya aktivitas atau dibuat satu penawaran gabungan."
+        },
+        {
+          "number": "05",
+          "title": "Konfirmasi sebelum berangkat",
+          "description": "Sesi operator, fasilitas, persyaratan peserta, dan biaya diperjelas sebelum perjalanan."
+        }
+      ],
+      "faq": {
+        "eyebrow": "FAQ · ONE DAY TOUR",
+        "title": "Pertanyaan yang sering diajukan",
+        "intro": "Hal penting sebelum memilih perjalanan rafting dan Ubud.",
+        "items": [
+          {
+            "question": "Di sungai mana aktivitas rafting dilakukan?",
+            "answer": "Rencana aktivitas berada di Sungai Ayung, kawasan Ubud. Operator dan titik pertemuan ditentukan saat konfirmasi."
+          },
+          {
+            "question": "Apakah rafting cocok untuk pemula?",
+            "answer": "Tingkat pengalaman dan kelayakan peserta mengikuti operator. Tanyakan klasifikasi rute, pengarahan, dan persyaratan keselamatan."
+          },
+          {
+            "question": "Apakah perlengkapan keselamatan disediakan?",
+            "answer": "Rincian helm, pelampung, dayung, pemandu, dan asuransi harus dikonfirmasi pada penawaran operator."
+          },
+          {
+            "question": "Apa yang perlu dibawa?",
+            "answer": "Siapkan pakaian cepat kering, alas kaki yang sesuai, pakaian ganti, pelindung matahari, dan barang pribadi seperlunya."
+          },
+          {
+            "question": "Apakah anak-anak atau peserta dengan kondisi kesehatan tertentu dapat ikut?",
+            "answer": "Batas usia dan kondisi kesehatan berbeda antaroperator. Peserta hamil, memiliki riwayat penyakit, cedera, atau keterbatasan fisik perlu meminta penilaian operator."
+          },
+          {
+            "question": "Apakah harga sudah termasuk rafting dan tiket destinasi?",
+            "answer": "Belum ada harga resmi. Paket Reguler memisahkan biaya aktivitas; paket gabungan hanya mencakup fasilitas yang tertulis dan disetujui saat konfirmasi."
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "eyebrow": "CERITA PERJALANAN",
+      "title": "Customer Review Preview",
+      "description": "",
+      "ariaLabel": "Carousel contoh ulasan pelanggan",
+      "items": [
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ini adalah contoh susunan ulasan, bukan testimoni pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ini adalah contoh susunan ulasan, bukan testimoni pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ini adalah contoh susunan ulasan, bukan testimoni pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        }
+      ],
+      "previewNote": "Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual."
+    },
+    "closing": {
+      "eyebrow": "MULAI RENCANAKAN PERJALANAN",
+      "title": "Siap Menjelajahi Sungai Ayung dan Ubud?",
+      "description": "Sampaikan tanggal perjalanan, jumlah peserta, area hotel, dan pilihan aktivitas agar tim dapat mengonfirmasi operator serta penawaran.",
+      "cta": {
+        "href": "./index.html?page=contact",
+        "label": "Tanyakan Perjalanan"
+      }
+    },
+    "related": {
+      "eyebrow": "JELAJAHI LEBIH LANJUT",
+      "title": "Pilihan One Day Tour lainnya",
+      "description": "Temukan rute perjalanan privat lainnya di Bali.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Ubud and Bedugul Tour",
+          "description": "Padukan budaya Ubud dengan panorama dataran tinggi Bedugul.",
+          "href": "./ubud-and-bedugul-tour.html",
+          "ctaText": "Lihat detail tour"
+        },
+        {
+          "image": {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
+            "alt": "Pantai Nusa Dua"
+          },
+          "category": "COMBINATION TRIP",
+          "title": "Nusa Dua and Ubud Tour",
+          "description": "Gabungkan pesisir Nusa Dua dengan persinggahan di Ubud.",
+          "href": "./nusadua-and-ubud-tour.html",
+          "ctaText": "Lihat detail tour"
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+            "alt": "Pura Ulun Danu Beratan"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Bedugul Tour",
+          "description": "Jelajahi pura tepi danau dan lanskap dataran tinggi Bali.",
+          "href": "./bedugul-tour.html",
+          "ctaText": "Lihat detail tour"
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Sawah terasering Tegallalang"
+          },
+          "category": "UBUD AREA",
+          "title": "Ubud Cultural Discovery",
+          "description": "Pilihan eksplorasi kawasan Ubud lainnya."
+        }
+      ]
+    },
+    "editorial": {
+      "title": "Mengenal Rafting & Ubud Tour",
+      "paragraphs": [
+        "Rafting & Ubud Tour memadukan pengalaman arung jeram di Sungai Ayung dengan persinggahan di kawasan Ubud. Operator menyediakan sesi berpemandu dan perlengkapan sesuai paket yang dipilih.",
+        "Setelah aktivitas sungai, perjalanan dapat dilanjutkan menuju Tegallalang Rice Terrace, Ubud Royal Palace, dan Ubud Art Market untuk perpaduan alam terbuka dan suasana budaya.",
+        "Operator, sesi rafting, durasi, fasilitas, persyaratan peserta, harga, dan urutan persinggahan harus dikonfirmasi sebelum pemesanan. Jadwal dapat berubah mengikuti kondisi sungai, cuaca, lalu lintas, dan jam kunjungan."
+      ]
+    }
+  },
+  "integrations": {}
+}
