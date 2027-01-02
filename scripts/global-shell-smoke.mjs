@@ -107,7 +107,7 @@ try {
       { label: 'Bali Day Tours', href: '/bali-trans/bali-day-tours.html' },
       { label: 'Bali Tour Package', href: '/bali-trans/paket-wisata-bali.html' },
       { label: 'Activities Tour', href: '/bali-trans/bali-activity/' },
-      { label: 'Private Transport', href: '/bali-trans/private-transport.html' }
+      { label: 'Private Transport', href: '/bali-trans/bali-private-transport.html' }
     ], item.label + ': four active footer product links and order match the approved catalogue');
     assert.deepEqual(structure.footerMaintenance, [
       { label: 'Attraction Ticket', status: '(Maintenance)', fontSize: '9px', clickable: false },
