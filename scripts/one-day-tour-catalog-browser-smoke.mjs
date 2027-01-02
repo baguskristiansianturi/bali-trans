@@ -32,7 +32,7 @@ try{
    gridColumns:getComputedStyle(document.querySelector('#tc-group-combination .tc-grid')).gridTemplateColumns.split(' ').length
   }));
   assert.ok(audit.documentWidth<=audit.viewport,'horizontal overflow at '+width+'px: '+JSON.stringify(audit));
-  assert.equal(audit.cardCount,9,'all catalog cards should be visible at '+width+'px');
+  assert.equal(audit.cardCount,10,'all catalog cards should be visible at '+width+'px');
   assert.equal(audit.gridColumns,width<=640?1:width<=900?2:3,'responsive card grid columns at '+width+'px');
  }
  await page.locator('#tc-tour-search').fill('Handara');
