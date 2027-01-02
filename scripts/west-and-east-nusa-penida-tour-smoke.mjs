@@ -28,12 +28,12 @@ try {
     const result = await page.evaluate(() => ({
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth,
-      sections: document.querySelectorAll('main.one-day-tour-page > section[data-template-section]').length + document.querySelectorAll('main.one-day-tour-page > section [data-template-section="frequently-asked-questions"]').length,
+      sections: document.querySelectorAll('main.one-day-tour-page > section[data-template-section]').length,
       destinations: [...document.querySelectorAll('[data-template-section="featured-destinations"] .tour-recommendation-card strong')].map(n => n.textContent.trim()),
       related: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card strong')].map(n => n.textContent.trim()),
       times: [...document.querySelectorAll('[data-template-section="tour-itinerary"] .tour-timeline-time')].map(n => n.textContent.trim()),
       title: document.querySelector('#tour-title')?.textContent.trim(),
-      faq: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
+      faq: document.querySelectorAll('[data-template-section="why-choose-this-tour"] .tour-faq-panel details').length,
       packages: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
       reviewDemoCards: document.querySelectorAll('[data-review-demo]').length,
       reviewPreviewNotes: document.querySelectorAll('.tour-review-preview-note').length,
@@ -41,7 +41,7 @@ try {
       robots: document.querySelector('meta[name="robots"]')?.content,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
     }));
-    assert.equal(result.sections, 12, 'All One Day Tour master sections must be present');
+    assert.equal(result.sections, 11, 'Exactly 11 One Day Tour master sections must be present');
     assert.equal(result.title, 'West and East Nusa Penida Tour');
     assert.deepEqual(result.destinations, ['Diamond Beach','Kelingking Beach','Angel Billabong','Broken Beach']);
     assert.deepEqual(result.related, ['East Nusa Penida Tour','West Nusa Penida Tour','West and South Nusa Penida Tour','Snorkeling and Nusa Penida Tour']);

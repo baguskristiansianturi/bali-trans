@@ -34,15 +34,14 @@ try {
       return {
         width: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
-        sections: document.querySelectorAll('main.one-day-tour-page > section[data-template-section]').length
-          + document.querySelectorAll('main.one-day-tour-page > section [data-template-section="frequently-asked-questions"]').length,
+        sections: document.querySelectorAll('main.one-day-tour-page > section[data-template-section]').length,
         destinationCards: document.querySelectorAll('[data-template-section="featured-destinations"] .tour-recommendation-card').length,
         destinationNames: [...document.querySelectorAll('[data-template-section="featured-destinations"] .tour-recommendation-card strong')].map(node => node.textContent.trim()),
         relatedNames: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card strong')].map(node => node.textContent.trim()),
         relatedTags: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card')].map(node => node.tagName),
         relatedCards: document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card').length,
         itineraryStops: document.querySelectorAll('[data-template-section="tour-itinerary"] .tour-timeline-item').length,
-        faqItems: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
+        faqItems: document.querySelectorAll('[data-template-section="why-choose-this-tour"] .tour-faq-panel details').length,
         packageCards: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
         relatedColumns: gridColumns('[data-template-section="related-one-day-tours"] .tour-recommendation-row'),
         destinationColumns: gridColumns('[data-template-section="featured-destinations"] .tour-recommendation-row'),
@@ -53,7 +52,7 @@ try {
         robots: document.querySelector('meta[name="robots"]')?.content
       };
     });
-    assert.equal(result.sections, 12, 'All 12 One Day Tour master sections must be present');
+    assert.equal(result.sections, 11, 'Exactly 11 One Day Tour master sections must be present');
     assert.equal(result.destinationCards, 5, 'Exactly five main destinations must be rendered');
     assert.deepEqual(result.destinationNames, ['Banyumala Twin Waterfall', 'Wanagiri Hidden Hills', 'Tamblingan Lake', 'Ulun Danu Beratan Temple', 'Banjar Hot Spring']);
     assert.deepEqual(result.relatedNames, ['Bedugul Tour', 'Bali Lovina Tour', 'Ubud & Bedugul Tour', 'Bedugul & Tanah Lot Tour', 'Bedugul & Jatiluwih Tour']);
