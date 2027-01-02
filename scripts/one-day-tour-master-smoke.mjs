@@ -45,7 +45,7 @@ for(const file of dataFiles){
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
- assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-spacing-1'),file+' must load the current shared master stylesheet');
+ assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-eyebrow-13px-1'),file+' must load the current shared master stylesheet');
  for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
@@ -71,5 +71,5 @@ assert.match(masterCss,/\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*50px/
 assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero(?:\s*>\s*\.bt-hero-copy|\s+\.bt-hero-content)\s*\{[^}]*\b(?:height|min-height|padding)\s*:/s,'Hero spacing must preserve the original global hero sizing and copy padding');
 assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s+\.tour-primary-cta\s*\{[^}]*\b(?:min-height|padding)\s*:/s,'Hero spacing must preserve the original CTA dimensions');
 
-assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*14px/s,'Desktop One Day Tour hero eyebrow must be 14px maximum');
-assert.match(masterCss,/@media\s*\(max-width:\s*1024px\)\s*\{[^}]*\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*12px/s,'Mobile/tablet One Day Tour hero eyebrow must be 12px');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*13px/s,'Desktop One Day Tour hero eyebrow must be 13px');
+assert.match(masterCss,/@media\s*\(max-width:\s*1024px\)\s*\{[^}]*\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*13px/s,'Mobile/tablet One Day Tour hero eyebrow must be 13px');
