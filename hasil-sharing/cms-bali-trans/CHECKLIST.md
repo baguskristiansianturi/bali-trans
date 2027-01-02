@@ -2098,3 +2098,10 @@ Catatan CI tambahan
 - [x] Browser smoke West and East Nusa Penida lulus kembali pada empat viewport pada run #53193352524; homepage smoke juga lulus.
 - [x] GitHub Pages build dan deploy versi final sukses pada run #53193352559.
 - [!] Validasi penuh run #53193352524 berakhir FAILURE hanya pada tes rental master desktop sticky layout; seluruh langkah One Day Tour dan homepage yang dijalankan sebelumnya lulus. Tidak ada perubahan pada file rental.
+
+
+## 2 Januari 2027 — kebersihan katalog One Day Tour
+- [x] Klasifikasi existing dipertahankan tanpa perubahan.
+- [x] Filter kawasan dan script legacy katalog dibersihkan; URL lama dihapus.
+- [x] Copy pengantar disederhanakan dan uraian SEO maksimal 200 kata dipindahkan tepat di atas footer.
+- [ ] Integrasi publish/unpublish CMS ke katalog publik dan sitemap harus dibuktikan end-to-end.

@@ -311,3 +311,11 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 - `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
 - FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
 - Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.
+
+
+## Katalog One Day Tour — aturan aktif 2 Januari 2027
+
+- URL katalog aktif hanya `bali-one-day-tour.html`; route lama `full-day-tour-bali.html` dihapus.
+- Klasifikasi Rute utama/Normal Trip, Perjalanan lebih jauh, Kombinasi destinasi, dan Nusa Penida bersifat paten; jangan ubah tanpa instruksi pemilik.
+- Filter kawasan tidak digunakan. Pencarian nama tour/destinasi tetap tersedia. Copy pengantar singkat; uraian editorial SEO di atas footer maksimal 200 kata.
+- Status publish/unpublish CMS belum dianggap terintegrasi ke katalog statis dan sitemap sampai alur dashboard-ke-publik teruji.

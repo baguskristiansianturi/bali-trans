@@ -150,3 +150,8 @@ Acceptance remains open until production CMS Owner can edit each module, save, p
 - Public catalogue filters must run against dynamically inserted CMS cards as well as initial static cards.
 
 Migration 025 activates the existing Bedugul catalog record as a published `day_tour` and restores its existing public SEO metadata so the public renderer can read the product. It does not create or modify pricing-rate rows. This activation reflects the fact that the Bedugul landing page and its active prices were already public on the static site.
+
+
+## Katalog One Day Tour statis dan lifecycle CMS
+
+Katalog GitHub Pages saat ini dibangun dari sembilan record editorial `data/one-day-tours/*.json`. Lifecycle publish/unpublish produk pada CMS API belum menjadi sumber status generator katalog statis. Karena itu, aksi Tarik Publikasi di dashboard belum boleh dianggap otomatis menghapus kartu katalog atau URL sitemap sampai bridge API-to-build/runtime dan acceptance test end-to-end diterapkan. Jangan membuat status manual kedua yang berpotensi berbeda dari backend.

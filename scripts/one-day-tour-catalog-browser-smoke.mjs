@@ -35,12 +35,9 @@ try{
   assert.equal(audit.cardCount,9,'all catalog cards should be visible at '+width+'px');
   assert.equal(audit.gridColumns,width<=640?1:width<=900?2:3,'responsive card grid columns at '+width+'px');
  }
- await page.locator('#tc-region-filter').selectOption('island');
- assert.equal(await page.locator('.tc-card:not([hidden])').count(),3,'Nusa Penida filter should show three published pages');
- await page.locator('#tc-region-filter').selectOption('all');
  await page.locator('#tc-tour-search').fill('Handara');
  assert.ok(await page.locator('.tc-card:not([hidden])').count()>=1,'search should find pages mentioning Handara');
  await page.locator('#tc-search-clear').click();
  assert.equal(await page.locator('.tc-card:not([hidden])').count(),9,'clear search should restore all published pages');
- console.log('One Day Tour catalogue browser smoke passed at 320, 390, 768, and 1280px; filters and search passed.');
+ console.log('One Day Tour catalogue browser smoke passed at 320, 390, 768, and 1280px; search passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

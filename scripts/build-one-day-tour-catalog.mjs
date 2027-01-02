@@ -17,7 +17,7 @@ const records=files.map(file=>({file,data:JSON.parse(fs.readFileSync(path.join(d
 const seen=new Set();
 for(const {file,data} of records){
  const c=data.catalog;
- if(!c||!data.source_page||!c.title||!c.description||!c.location||!c.image||!groups.some(g=>g.id===c.group)||!c.region)throw new Error(file+' missing complete catalog metadata');
+ if(!c||!data.source_page||!c.title||!c.description||!c.location||!c.image||!groups.some(g=>g.id===c.group))throw new Error(file+' missing complete catalog metadata');
  if(seen.has(data.source_page))throw new Error('Duplicate catalog source page '+data.source_page);
  seen.add(data.source_page);
 }
@@ -26,7 +26,7 @@ const cards=groups.map(group=>{
  if(!items.length)return '';
  return `<section class="tc-trip-group" id="tc-group-${group.id}" data-group="${group.id}" aria-labelledby="tc-heading-${group.id}">
  <div class="tc-group-heading"><div><h3 id="tc-heading-${group.id}">${group.title}</h3><p>${group.description}</p></div></div>
- <div class="tc-grid">${items.map(({data})=>{const c=data.catalog;return `<article class="tc-card" data-region="${escape(c.region)}" data-search="${escape([c.title,c.location,c.description,c.regionLabel].join(' ').toLocaleLowerCase('id'))}">
+ <div class="tc-grid">${items.map(({data})=>{const c=data.catalog;return `<article class="tc-card" data-search="${escape([c.title,c.location,c.description,c.regionLabel].join(' ').toLocaleLowerCase('id'))}">
   <a class="tc-photo" href="./${escape(data.source_page)}" aria-label="Buka ${escape(c.title)}"><img src="${escape(c.image)}" alt="${escape(c.imageAlt||c.title)}" loading="lazy" decoding="async"><span class="tc-tag">${escape(c.regionLabel)}</span></a>
   <div class="tc-card-body"><span class="tc-location">${escape(c.location)}</span><h4>${escape(c.title)}</h4><p>${escape(c.description)}</p><a class="tc-link" href="./${escape(data.source_page)}">Lihat detail tour <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
  </article>`}).join('')}</div></section>`;

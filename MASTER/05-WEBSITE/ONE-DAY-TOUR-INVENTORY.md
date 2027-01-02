@@ -4,6 +4,8 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 
 **Jumlah halaman produk yang sudah dibuat: 9**
 
+Katalog aktif: [Bali One Day Tour Packages](https://baguskristiansianturi.github.io/bali-trans/bali-one-day-tour.html). URL lama `full-day-tour-bali.html` telah dipensiunkan.
+
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
 ## Halaman yang sudah dibuat

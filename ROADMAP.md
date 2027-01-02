@@ -1,3 +1,14 @@
+
+
+## 2 Januari 2027 — pembersihan katalog Bali One Day Tour
+
+- [x] Menghapus filter kawasan di bawah hero; pencarian tetap tersedia.
+- [x] Menyederhanakan copy pengantar agar fokus langsung ke kartu katalog.
+- [x] Memindahkan uraian editorial SEO ke area tepat di atas footer (maksimal 200 kata).
+- [x] Mempertahankan klasifikasi Rute utama/Normal Trip, Perjalanan lebih jauh, Kombinasi destinasi, dan Nusa Penida tanpa perubahan aturan atau isi.
+- [x] Menghapus route katalog lama `full-day-tour-bali.html` dan skrip lama `assets/js/full-day-tour-bali.js`.
+- [ ] Sinkronisasi publish/unpublish CMS API dengan katalog statis dan sitemap masih memerlukan bridge end-to-end; tidak mengklaim dashboard sudah mengendalikan visibilitas katalog sebelum teruji.
+- [ ] Menunggu validasi dan deployment.
 ## 2 Januari 2027 — koreksi inisialisasi carousel Promo & Penawaran
 
 - [x] Menelusuri penyebab carousel promo tidak bergerak: inisialisasi sebelumnya mencari elemen promo secara sinkron saat `renderHomeView()` masih menyusun HTML; elemen belum masuk DOM sehingga fungsi autoplay tidak pernah terpasang.

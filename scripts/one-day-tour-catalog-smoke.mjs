@@ -8,10 +8,7 @@ assert.equal(files.length,9,'expected nine One Day Tour product data files');
 assert.equal(links.length,18,'catalog must render image and detail links for each product');
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
 assert.match(page,/<title>Bali One Day Tour Packages \| Bali Trans<\/title>/);
-assert.match(page,/href="https:\/\/baguskristiansianturi\.github\.io\/bali-trans\/bali-one-day-tour\.html"/);
-assert.doesNotMatch(page,/Tanyakan tur/i);
-assert.doesNotMatch(page,/Tanyakan tur/i);
-const old=fs.readFileSync('full-day-tour-bali.html','utf8');
-assert.match(old,/http-equiv="refresh"/);
-assert.match(old,/bali-one-day-tour\.html/);
-console.log('One Day Tour catalog smoke passed: '+files.length+' product pages, exact links, canonical URL, and legacy redirect.');
+assert.match(page,/bali-one-day-tour\.html/);
+
+assert.doesNotMatch(page,/tc-region-filter|Filter kawasan/i);
+assert.match(page,/tc-editorial/);

@@ -1870,3 +1870,10 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Aturan kalender rental ditegaskan: preview 7 hari desktop-only (min-width 1025px); tablet dan mobile tidak merender atau memuat preview. Search tanggal terpilih tetap memanggil backend.
 - Implementasi CSS, JS, dan browser smoke test diselaraskan dengan aturan tersebut.
 - ROADMAP diberi catatan override eksplisit agar catatan historis yang bertentangan tidak dipakai sebagai instruksi aktif.
+
+
+## 2 Januari 2027 — katalog Bali One Day Tour
+- URL aktif `bali-one-day-tour.html`; file URL lama dan script filter legacy dihapus.
+- Kategori produk tetap sesuai keputusan yang disetujui. Filter kawasan dihapus; pencarian katalog tetap ada.
+- Uraian editorial dipindahkan ke atas footer (maksimal 200 kata).
+- Publish/unpublish CMS API belum mengendalikan kartu katalog statis dan sitemap secara otomatis; lanjutkan memakai satu sumber status backend.
