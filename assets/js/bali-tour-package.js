@@ -49,7 +49,7 @@
  const clear=document.getElementById('btpw-package-search-clear');
  const cardNodes=[...root.querySelectorAll('.btpw-card')];
  const applySearch=()=>{const query=(search?.value||'').trim().toLocaleLowerCase('id-ID');let visible=0;cardNodes.forEach(card=>{const match=!query||card.dataset.search.includes(query);card.hidden=!match;if(match)visible++;});if(count)count.textContent=query?(visible+' paket ditemukan'):(packages.length+' paket tersedia');};
- if(search){search.addEventListener('input',()=>{if(clear)clear.hidden=!search.value;applySearch();});}
+ if(search){search.addEventListener('input',()=>{if(clear)clear.hidden=!search.value;applySearch();});search.dataset.ready='true';}
  if(clear&&search){clear.addEventListener('click',()=>{search.value='';clear.hidden=true;applySearch();search.focus();});}
  applySearch();
 })();
