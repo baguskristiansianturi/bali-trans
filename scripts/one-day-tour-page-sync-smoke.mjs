@@ -34,6 +34,19 @@ function getSection(html, id) {
   assert.fail('Unclosed section ' + id);
 }
 
+
+
+function getClassNames(html) {
+  const names = new Set();
+  for (const match of html.matchAll(/\\bclass\\s*=\\s*(["'])(.*?)\\1/gs)) {
+    for (const name of match[2].split(/\\s+/).filter(Boolean)) names.add(name);
+  }
+  return names;
+}
+
+// These appear only when a page has verified review ratings or a review-state note.
+const optionalMasterClasses = new Set(['tour-review-stars', 'tour-review-preview-note']);
+
 const masterOrder = [...masterMain.matchAll(/<section\b[^>]*data-template-section="([^"]+)"/g)].map(match => match[1]);
 const files = fs.readdirSync(dataDir).filter(file => file.endsWith('.json')).sort();
 assert.ok(files.length > 0, 'No One Day Tour data files found');
@@ -53,7 +66,12 @@ for (const file of files) {
     assert.equal(actual.opening, expected.opening, data.source_page + ' wrapper differs from master: ' + id);
     assert.equal(actual.inner, data.sections[id], data.source_page + ' content differs from its data source: ' + id);
   }
+    const expectedComponentClasses = [...getClassNames(expected.inner)]
+      .filter(name => /^(tour-|one-day-tour-|bt-)/.test(name) && !optionalMasterClasses.has(name));
+    const actualComponentClasses = getClassNames(actual.inner);
+    const missingComponentClasses = expectedComponentClasses.filter(name => !actualComponentClasses.has(name));
+    assert.deepEqual(missingComponentClasses, [], data.source_page + ' is missing master component classes in ' + id);
   assert.ok(html.startsWith(data.head), data.source_page + ' metadata/head differs from its page data');
   assert.ok(html.endsWith(data.tail), data.source_page + ' scripts/tail differs from its page data');
 }
-console.log('PASS: ' + files.length + ' One Day Tour descendants use the exact master section wrappers and order; page-specific content, metadata and scripts remain data-owned.');
+console.log('PASS: ' + files.length + ' One Day Tour descendants match master section wrappers, order, and required component classes; page-specific content, metadata and scripts remain data-owned.');

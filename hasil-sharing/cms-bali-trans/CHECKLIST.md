@@ -2479,3 +2479,11 @@ Catatan CI tambahan
 
 
 - [x] Pulihkan markup CTA pada lima kartu di section Related One Day Tours pada sumber preview master (`<em>Lihat pilihan tour ...</em>`); tanpa perubahan CSS, desain, atau isi kartu.
+
+
+## 2 Januari 2027 — audit kerangka internal One Day Tour
+
+- [x] Audit satu per satu seluruh 10 data halaman pada 11 section terhadap kelas komponen struktural di master. Seluruh 10 halaman memiliki kelas komponen inti yang diwajibkan master.
+- [x] Memisahkan dua kelas yang memang kondisional berdasarkan keadaan ulasan pelanggan: `tour-review-stars` dan `tour-review-preview-note`; keduanya tidak dipaksakan pada halaman tanpa rating/ulasan terverifikasi.
+- [x] Memperkuat `scripts/one-day-tour-page-sync-smoke.mjs` agar memeriksa kelas komponen `tour-*`, `one-day-tour-*`, dan `bt-*` selain urutan dan pembungkus section.
+- [ ] Menunggu workflow source smoke, browser regression, dan deployment untuk membuktikan pemeriksaan baru pada CI serta halaman publik.
