@@ -5,15 +5,3 @@
 .bt-adventure-catalog .tc-nav-count{margin-left:5px;color:#8a9aaa;font-size:10px;font-variant-numeric:tabular-nums}
 .bt-adventure-catalog .tc-empty-state{padding:24px 0;text-align:center}
 @media(max-width:640px){.bt-adventure-catalog .tc-adventure-visual>i{font-size:30px}.bt-adventure-catalog .tc-adventure-visual .tc-tag{top:8px;left:8px}}
-
-
-/* Wildlife & Nature uses compact horizontal mini-cards so the category does not become a tall stack. */
-.bt-adventure-catalog #tc-wildlife-combinations-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card{display:grid;grid-template-columns:34% minmax(0,1fr);min-height:156px;min-width:0}
-.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-photo{height:100%;min-height:156px;aspect-ratio:auto}
-.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card-body{min-width:0;padding:13px 14px}
-.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card h4{min-width:0;max-width:100%;margin-bottom:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:normal;word-break:normal}
-.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-bottom:6px}
-@media(max-width:900px){.bt-adventure-catalog #tc-wildlife-combinations-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.bt-adventure-catalog #tc-wildlife-combinations-grid{gap:12px}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card{grid-template-columns:35% minmax(0,1fr);min-height:136px}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-photo{min-height:136px}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card-body{padding:10px 11px}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card h4{font-size:13px}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card-body p{font-size:10px;line-height:1.45}}
-@media(max-width:380px){.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card{grid-template-columns:32% minmax(0,1fr)}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card-body{padding:9px}.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card h4{font-size:12px}}
