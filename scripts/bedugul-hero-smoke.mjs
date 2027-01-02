@@ -103,7 +103,7 @@ try {
   await bedugul.waitForSelector('.one-day-tour-hero .bt-hero-bg');
   await waitForSharedShell(bedugul, 'Bedugul');
 
-  const pageCss = await readFile(path.join(root, 'assets/css/pages/bedugul-tour.css'), 'utf8');
+  const pageCss = await readFile(path.join(root, 'assets/css/pages/one-day-tour.css'), 'utf8');
   const homeJs = await readFile(path.join(root, 'assets/js/views/home.js'), 'utf8');
   const sharedCss = await readFile(path.join(root, 'assets/css/global-shell.css'), 'utf8');
   assert.doesNotMatch(pageCss, /\.bt-hero(?:-bg|-copy|-content)?\s*\{/,
