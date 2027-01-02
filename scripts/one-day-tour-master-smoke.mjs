@@ -27,7 +27,20 @@ for(const file of dataFiles){
  assert.ok(data.tail.includes('assets/js/global-shell.js'),file+' must load the shared navbar/footer shell');
  assert.ok(!data.tail.includes('one-day-tour-template-preview.js'),file+' must not load the master-only preview renderer');
  let expected=master;
- for(const id of slots)expected=expected.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',data.sections[id]);
+ for(const id of slots){
+  let section=data.sections[id];
+  if(id==='tour-packages'){
+   let ctaCount=0;
+   section=section.replace(/(<a\\b(?=[^>]*\\bone-day-tour-package-cta\\b)[^>]*>)[\\s\\S]*?(<\\/a>)/gi,(_match,open,close)=>{
+    ctaCount++;
+    return open+'<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Tanya paket ini</span>'+close;
+   });
+   assert.ok(ctaCount>0,file+' must have package CTA buttons');
+   assert.equal((section.match(/fa-whatsapp/g)||[]).length,ctaCount,file+' package CTAs must use WhatsApp icons');
+   assert.equal((section.match(/Tanya paket ini/g)||[]).length,ctaCount,file+' package CTAs must use the shared label');
+  }
+  expected=expected.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',section);
+ }
  const html=fs.readFileSync(data.source_page,'utf8'),actual=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
@@ -36,4 +49,4 @@ for(const file of dataFiles){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
 }
-console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, exact generated-page parity, and shared shell dependencies.');
+console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, exact generated-page parity, shared shell dependencies, and WhatsApp package CTAs.');
