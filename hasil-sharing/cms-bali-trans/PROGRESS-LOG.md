@@ -1,5 +1,13 @@
 
 
+## 2 Januari 2027 — opsi One Day Tour terkait Ubud
+
+- Memperbarui bagian “Pilihan One Day Tour lainnya” pada data `ubud-and-bedugul-tour.json` menjadi delapan opsi sesuai daftar terbaru pengguna.
+- Dua opsi pertama berlabel **Normal Trip**; enam opsi berikutnya berlabel **Long Trip · Combination Trip**.
+- Kartu memakai struktur rekomendasi master yang sama; belum membuat halaman detail baru atau tautan ke route yang belum tersedia.
+- Smoke test khusus diperbarui untuk mengunci delapan judul, label, dan layout responsif. Status browser test, CI, dan deployment menunggu hasil workflow.
+
+
 ## 2 Januari 2027 — koreksi struktur kartu Wildlife & Nature (revisi)
 
 - [x] Menghapus seluruh CSS khusus mini-card dan assertion JS khusus; kartu kembali menggunakan aturan bersama dari `tour-catalog.css`.
