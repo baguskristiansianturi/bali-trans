@@ -54,4 +54,7 @@ const masterCss=fs.readFileSync('assets/css/pages/one-day-tour-master.css','utf8
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*background:\s*transparent/s,'Tour Highlights panel must have no background');
 assert.match(masterCss,/\.tour-benefits\s*\{[^}]*border:\s*0/s,'Tour Highlights panel must have no border');
 assert.match(masterCss,/\.tour-benefit>span\s*\{[^}]*background:\s*transparent/s,'Tour Highlights icon must not sit in a background chip');
+const baseCss=fs.readFileSync('assets/css/pages/one-day-tour.css','utf8');
+assert.match(baseCss,/\.one-day-tour-page \.tour-benefit>span\s*\{[^}]*border-radius:\s*0[^}]*background:\s*transparent/s,'Base Tour Highlights icon must have no circular background');
+assert.match(baseCss,/\.one-day-tour-page \.tour-benefit>span\s*\{[^}]*width:auto[^}]*height:auto/s,'Base Tour Highlights icon must not reserve a circular box');
 console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, exact generated-page parity, shared shell dependencies, WhatsApp package CTAs, and unboxed Tour Highlights.');
