@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const masterHtml=fs.readFileSync('one-day-tour-template.html','utf8');
-const master=masterHtml.match(/<main\\b[\\s\\S]*?<\\/main>/i)?.[0];
+const master=masterHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
 assert.ok(master,'master main missing');
 const slots=[...master.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].map(x=>x[1]);
 assert.equal(slots.length,11,'master must own exactly 11 top-level section shells');
@@ -28,7 +28,7 @@ for(const file of dataFiles){
  assert.ok(!data.tail.includes('one-day-tour-template-preview.js'),file+' must not load the master-only preview renderer');
  let expected=master;
  for(const id of slots)expected=expected.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',data.sections[id]);
- const html=fs.readFileSync(data.source_page,'utf8'),actual=html.match(/<main\\b[\\s\\S]*?<\\/main>/i)?.[0];
+ const html=fs.readFileSync(data.source_page,'utf8'),actual=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
