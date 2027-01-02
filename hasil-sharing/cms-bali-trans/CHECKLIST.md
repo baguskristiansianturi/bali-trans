@@ -2161,3 +2161,15 @@ Catatan CI tambahan
 - [x] Smoke test katalog responsif dan pencarian lulus pada 320/390/768/1280 px; redirect URL lama teruji pada smoke test sumber.
 - [x] GitHub Pages deployment run `53260202377` SUCCESS; SEO Monitor run `53260202360` SUCCESS.
 - [!] Validasi repository run `53260202282` berhenti pada regression terpisah rental master desktop (date strip desktop assertion); tes katalog lulus sebelum langkah tersebut.
+
+
+## Pembersihan URL Bali Day Tours dan footer Produk & Layanan — 2 Januari 2027
+
+- [x] Hapus `bali-one-day-tour.html` sepenuhnya; tidak menggunakan redirect.
+- [x] Hapus pembuatan file URL lama dari `scripts/build-one-day-tour-catalog.mjs`.
+- [x] Ganti script katalog `assets/js/bali-one-day-tour.js` menjadi `assets/js/bali-day-tours.js`; perbarui referensi master dan hapus file lama.
+- [x] Smoke test katalog memeriksa file URL/script lama tidak ada setelah build.
+- [x] Footer Produk & Layanan memakai lima item: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, Bali Attraction Ticket.
+- [x] Tidak menggandakan Bali Activities Tour; tautan Bali Attraction Ticket sementara mengarah ke bagian kategori katalog aktivitas.
+- [x] Tambahkan assertion browser untuk label, urutan, dan href footer.
+- [ ] Build, browser smoke shared-shell, validasi repository, deployment, dan pemeriksaan live menunggu verifikasi workflow.
