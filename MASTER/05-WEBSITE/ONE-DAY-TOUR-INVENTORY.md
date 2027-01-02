@@ -42,7 +42,7 @@ Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-tra
 | 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Live · deployment #53325996992 |
 | 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #53325996992 |
 | 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #53325996992 |
-| 11 | Rafting & Ubud Tour | `rafting-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/rafting-and-ubud-tour.html) | Dibuat · menunggu deployment |
+| 11 | Rafting & Ubud Tour | `rafting-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/rafting-and-ubud-tour.html) | Live · deployment run #53335254793 |
 
 ## Rencana halaman berikutnya — belum dibuat
 
