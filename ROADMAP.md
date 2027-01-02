@@ -1,3 +1,13 @@
+## 2 Januari 2027 — katalog Bali Private Transport
+
+- [x] Membuat `bali-private-transport.html` sebagai katalog empat layanan transportasi privat.
+- [x] Menggunakan kerangka visual, komponen kartu, hero, pencarian, tipografi, dan responsive layout yang sama dengan katalog Bali Day Tours melalui `assets/css/pages/tour-catalog.css`; tidak membuat salinan CSS katalog.
+- [x] Menautkan Bali Car Charter ke `sewa-mobil-bali.html`, Bali Airport Transfer ke `bali-airport-transfer.html`, Bali Port Transfer ke `bali-port-transfer.html`, dan Bali Intercity Transfer ke `bali-intercity-transfer.html`.
+- [x] Menggunakan nama layanan **Bali Intercity Transfer** sebagai koreksi istilah “Bali directly transfer”; ini adalah layanan point-to-point antarkota/area.
+- [x] Mengarahkan tautan Private Transport pada footer global ke katalog baru dan menambahkan URL kanonis ke sitemap.
+- [x] Menambahkan regression smoke test katalog dan memperbarui ekspektasi rute footer.
+- [ ] Menunggu validasi workflow, deployment GitHub Pages, dan pemeriksaan hasil publik pada desktop/mobile.
+
 
 
 ## 2 Januari 2027 — pembersihan katalog Bali One Day Tour
