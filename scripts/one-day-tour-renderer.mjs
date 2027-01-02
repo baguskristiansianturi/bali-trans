@@ -27,7 +27,7 @@ function first(node,predicate){return all(node,predicate)[0]||null;}
 function direct(node,predicate){return(node?.children||[]).filter(child=>child.type==="element"&&predicate(child));}
 function byClass(node,name){return first(node,child=>hasClass(child,name));}
 function setText(node,value){if(node)node.children=[{type:"text",value:String(value??"")}];}
-function setLabel(node,value){if(!node)return;node.children=node.children.filter(child=>child.type!=="text");const index=node.children.findIndex(child=>child.type==="element"&&(child.tag==="i"||child.tag==="svg"));node.children.splice(index<0?0:index,0,{type:"text",value:String(value??"")});}
+function setLabel(node,value){if(!node)return;const textNode=node.children.find(child=>child.type==="text");if(textNode){textNode.value=String(value??"");return;}const span=direct(node,child=>child.tag==="span")[0];if(span){setText(span,value);return;}const iconIndex=node.children.findIndex(child=>child.type==="element"&&(child.tag==="i"||child.tag==="svg"));node.children.splice(iconIndex<0?node.children.length:iconIndex+1,0,{type:"text",value:String(value??"")});}
 function setAfterIcon(node,value){if(!node)return;const iconIndex=node.children.findIndex(child=>child.type==="element"&&child.tag==="i");node.children=node.children.filter(child=>child.type!=="text");node.children.splice(iconIndex<0?0:Math.min(iconIndex,node.children.length),0,{type:"text",value:" "+String(value??"")});}
 function setAttr(node,name,value){if(!node)return;if(value===undefined||value===null||value==="")delete node.attrs[name];else node.attrs[name]=String(value);}
 function setImage(node,image){if(!node)return;setAttr(node,"src",image?.src);setAttr(node,"alt",image?.alt);}

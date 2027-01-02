@@ -24,6 +24,8 @@ for(const file of files){
  assert.equal(actual.includes(cmsAdapter),data.source_page==='bedugul-tour.html',file+' Bedugul CMS adapter must be included only on the Bedugul product');
  assert.ok(!/bedugul-reviews\.js|data-odt-/.test(actual),file+' contains a duplicate review script or unfinished marker');
  assert.equal((actual.match(/class="tour-package-card"/g)||[]).length,2,file+' must use the shared two-card package layout');
+ const packageCtaLabels=[...actual.matchAll(/<a class="[^"]*one-day-tour-package-cta[^"]*"[^>]*>[\\s\\S]*?<span>([^<]*)<\\/span><\\/a>/g)].map(match=>match[1]);
+ assert.deepEqual(packageCtaLabels,data.content.packages.cards.map(card=>card.cta.label),file+' package CTA labels must populate the master span without duplicating its icon/label structure');
  assert.equal((actual.match(/class="tour-review-card"/g)||[]).length,data.content.reviews.items.length,file+' review records must use repeated master component');
 }
 console.log('PASS: all ten descendants are exact deterministic renders of master markup from semantic JSON data.');
