@@ -8,7 +8,7 @@ const slots=[...main.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].ma
 if(slots.length!==11||new Set(slots).size!==11)throw new Error('Master must define exactly 11 top-level content slots; found '+slots.length);
 const files=fs.readdirSync(dataDir).filter(x=>x.endsWith('.json')).sort();
 const targets=new Set();
-const masterCssVersion='20270102-hero-compact-spacing-1';
+const masterCssVersion='20270102-shared-category-label-11px-1';
  const baseCssVersion='20270102-category-only-overlay-3';
 
 // Package-card actions are a shared master component: preserve each product's
