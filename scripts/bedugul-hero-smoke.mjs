@@ -106,8 +106,10 @@ try {
   const pageCss = await readFile(path.join(root, 'assets/css/pages/one-day-tour.css'), 'utf8');
   const homeJs = await readFile(path.join(root, 'assets/js/views/home.js'), 'utf8');
   const sharedCss = await readFile(path.join(root, 'assets/css/global-shell.css'), 'utf8');
-  assert.doesNotMatch(pageCss, /\.bt-hero(?:-bg|-copy|-content)?\s*\{/,
-    'One Day Tour stylesheet must not define or override homepage master hero rules');
+  assert.doesNotMatch(pageCss, /(?:^|,)\s*\.bt-hero(?:-bg|-copy|-content)?\s*\{/m,
+    'One Day Tour stylesheet must not define unscoped homepage master hero rules');
+  assert.match(pageCss, /\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-hero-copy\s*\{/,
+    'One Day Tour hero adjustments must remain scoped to the shared tour-family root');
   assert.doesNotMatch(pageCss, /dolphin-/i, 'One Day Tour stylesheet must not retain legacy Dolphin Tour selectors');
   assert.doesNotMatch(await readFile(path.join(root, 'assets/js/pages/bedugul-live.js'), 'utf8'), /dolphin-|tour-hero-content|tour-hero-subtitle|tour-hero-facts/, 'One Day Tour CMS script must not retain stale Dolphin hero selectors');
   assert.doesNotMatch(await readFile(path.join(root, 'bedugul-tour.html'), 'utf8'), /assets\/css\/styles\.css/, 'Bedugul must not load the legacy combined stylesheet');
