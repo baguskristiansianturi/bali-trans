@@ -32,6 +32,9 @@ jobs:
       - name: Check One Day Tour catalogue synchronization
         run: node scripts/one-day-tour-catalog-smoke.mjs
 
+      - name: Check Bali Private Transport catalogue
+        run: node scripts/bali-private-transport-smoke.mjs
+
       - name: Check JavaScript syntax
         shell: bash
         run: |
