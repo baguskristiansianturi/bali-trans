@@ -125,15 +125,17 @@ Transport Services source assets now live under `produk-dan-layanan/transport-se
 | `vehicle-detail.html` | NOINDEX; generic template |
 | `detail-mobil-bali.html` | REDIRECT/NOINDEX; legacy alias pending reference audit |
 
-## Aktivitas & Pengalaman
+## Things To Do & Aktivitas
 
-| Current page/family | Audit status |
-|---|---|
-| `things-to-do-bali.html` | KEEP; unified activity/experience catalogue |
-| `bali-adventure-activities.html` | REDIRECT; legacy filtered alias |
-| `tiket-atraksi-bali.html` | NOINDEX/REVIEW; ticket fulfillment placeholder |
-| `watersport-tanjung-benoa.html` and individual `watersport-*.html` products | NOINDEX/REVIEW until operator, rate, availability, and fulfillment are verified |
-| `watersport-checkout.html` | NOINDEX; checkout |
+| Current page/family | Canonical identity | Audit status |
+|---|---|---|
+| `things-to-do-bali.html` | Things To Do Bali | KEEP; discovery hub for destinations, places, attractions and ideas |
+| `bali-activities-tour.html` | Bali Activities Tour | KEEP; focused catalogue for bookable activities and experiences |
+| `bali-activity/index.html` | Legacy activity route | REDIRECT/NOINDEX to `/bali-activities-tour.html` |
+| `bali-adventure-activities.html` | Legacy filtered alias | REDIRECT; retain compatibility |
+| `tiket-atraksi-bali.html` | Attraction Ticket | NOINDEX/REVIEW; ticket fulfilment placeholder |
+| `watersport-tanjung-benoa.html` and individual `watersport-*.html` products | Activity detail pages | KEEP as detail routes; operator, rate, availability, and fulfilment remain subject to verification |
+| `watersport-checkout.html` | Watersport checkout | NOINDEX; checkout |
 
 ## Editorial, destination, and internal pages
 
