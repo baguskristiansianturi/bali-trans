@@ -1,5 +1,7 @@
 ## 2 Januari 2027 — kontrak tepat 11 section One Day Tour
 
+> **ATURAN AKTIF — One Day Tour (2 Januari 2027):** hanya 11 section dengan urutan baku yang dicantumkan pada bagian paling atas dokumen ini. FAQ adalah \`div.tour-faq-panel\` di dalam Why Choose, bukan section ke-12. Setiap catatan lama yang menyebut 12 section, menjadikan Bedugul sebagai master, menggunakan stylesheet tambahan, atau memerlukan preview renderer adalah riwayat versi terdahulu dan tidak boleh dijalankan sebagai instruksi aktif. Acuan teknis yang berlaku: \`MASTER/05-WEBSITE/ONE-DAY-TOUR-TEMPLATE.md\`.
+
 - [x] Menetapkan urutan 11 section utama pada `one-day-tour-template.html`: Hero, Tour Highlights, Tour Overview, Featured Destinations, Tour Itinerary, Tour Packages, Why Choose This Tour, Customer Reviews, Closing CTA, Related One Day Tours, Editorial Summary.
 - [x] Mengubah FAQ menjadi komponen `div.tour-faq-panel` di dalam Why Choose This Tour, bukan section ke-12; class komponen dipertahankan agar selector stylesheet tetap bekerja.
 - [x] Generator menormalisasi markup FAQ dari seluruh data turunan menjadi komponen div yang sama sebelum halaman HTML dibangun.

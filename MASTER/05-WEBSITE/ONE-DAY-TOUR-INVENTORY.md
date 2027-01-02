@@ -16,6 +16,14 @@
 - Kedelapan kartu merupakan opsi katalog/rekomendasi, bukan bukti halaman detail telah dibuat. Kartu yang belum memiliki landing page khusus ditampilkan non-interaktif agar tidak mengarah ke URL yang belum tersedia.
 # Inventaris Halaman One Day Tour
 
+> **Kontrak aktif:** semua detail One Day Tour mengikuti tepat 11 section dalam urutan Hero → Tour Highlights → Tour Overview → Featured Destinations → Tour Itinerary → Tour Packages → Why Choose This Tour → Customer Reviews → Closing CTA → Related One Day Tours → Editorial Summary. FAQ adalah komponen di dalam Why Choose, bukan section tersendiri.
+>
+> **Master:** \`one-day-tour-template.html\` · **CSS bersama:** \`assets/css/pages/one-day-tour.css\` · **Generator:** \`scripts/build-one-day-tour-pages.mjs\`.
+> **Status publikasi terakhir:** 10 halaman dibangun dan GitHub Pages deployment run \`53319873148\` sukses pada 2 Januari 2027.
+>
+> Penyebutan 12 section dalam riwayat lama di bawah adalah catatan versi terdahulu, bukan aturan atau struktur aktif.
+
+
 **Arsitektur sinkronisasi aktif (2 Januari 2027):** seluruh halaman detail dirakit ulang saat validasi/deployment dari `one-day-tour-template.html` dan data masing-masing pada `data/one-day-tours/*.json`. Jumlah turunan mengikuti jumlah berkas data; tidak ada batas 10 halaman. Perubahan struktur master tidak diterapkan manual satu per satu. Deployment GitHub Pages #7506 sukses; seluruh 10 data halaman masuk ke artefak publikasi.
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
@@ -30,16 +38,16 @@ Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-tra
 
 | No. | Nama halaman | File sumber | URL publik | Status |
 |---:|---|---|---|---|
-| 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Live · deployment #7506 |
-| 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Live · deployment #7506 |
-| 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Live · deployment #7506 |
-| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Live · deployment #7506 |
-| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Live · deployment #7506 |
-| 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Live · deployment #7506 |
-| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Live · deployment #7506 |
-| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Live · deployment #7506 |
-| 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #7506 |
-| 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #7506 |
+| 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Live · deployment #53319873148 |
+| 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Live · deployment #53319873148 |
+| 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Live · deployment #53319873148 |
+| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Live · deployment #53319873148 |
+| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Live · deployment #53319873148 |
+| 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Live · deployment #53319873148 |
+| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Live · deployment #53319873148 |
+| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Live · deployment #53319873148 |
+| 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #53319873148 |
+| 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #53319873148 |
 
 ## Rencana halaman berikutnya — belum dibuat
 
