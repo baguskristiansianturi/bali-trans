@@ -1,3 +1,14 @@
+## 2 Januari 2027 — penggantian katalog Bali Tour Package
+
+- Katalog baru dibuat di `bali-tour-package.html` dengan canonical URL baru dan identitas **Bali Tour Package**.
+- Hero sekarang memakai markup master Bali Day Tours: hero image/overlay, breadcrumb, eyebrow, heading, deskripsi, dan search control.
+- Kartu paket dipertahankan, termasuk struktur premium, foto, durasi, metadata, harga, dan tombol detail. Sumber paket 3–10 hari dan renderer detail tidak dipindah atau dihapus.
+- Aset katalog dipindah/dirapikan menjadi `assets/css/pages/bali-tour-package.css` dan `assets/js/bali-tour-package.js`. File katalog lama `produk-dan-layanan/paket-wisata-bali/catalog/catalog.css` dan `catalog.js` dihapus.
+- `paket-wisata-bali.html` disisakan sebagai redirect tanpa JS/CSS untuk kompatibilitas tautan lama.
+- Tautan `routes.tours`/mega menu, footer master, sitemap, page ownership map, README folder paket, dan workflow CI diperbarui.
+- Ditambahkan `scripts/bali-tour-package-smoke.mjs` serta `scripts/bali-tour-package-browser-smoke.mjs` untuk pemeriksaan konten, kartu, pencarian, dan viewport 390/768/1280px.
+- Status: implementasi kode dan dokumentasi masuk ke `main`; validasi CI, deployment, dan live visual check belum dikonfirmasi.
+
 ## 2 Januari 2027 — katalog Bali Private Transport
 
 - Dibuat entrypoint publik `bali-private-transport.html` sebagai katalog empat layanan.
