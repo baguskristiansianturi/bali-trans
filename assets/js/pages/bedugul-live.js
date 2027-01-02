@@ -5,11 +5,18 @@
   const CMS_ORIGIN = 'https://bali-trans-api-production.up.railway.app';
   const PREVIEW_MODE = new URLSearchParams(window.location.search).get('cms-preview') === '1';
   const text = (node, value) => { if (node && value != null) node.textContent = String(value); };
-  const element = (tag, className, value) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (value != null) node.textContent = String(value);
-    return node;
+  const setClonedParagraphs = (container, selector, values) => {
+    if (!container || !Array.isArray(values)) return;
+    const existing = [...container.querySelectorAll(selector)];
+    const prototype = existing[0];
+    if (!prototype) return;
+    const clones = values.map(value => {
+      const paragraph = prototype.cloneNode(false);
+      paragraph.textContent = String(value ?? '');
+      return paragraph;
+    });
+    existing.forEach(node => node.remove());
+    container.append(...clones);
   };
   function updateMetadata(pkg) {
     if (pkg.seoTitle) document.title = pkg.seoTitle;
@@ -40,8 +47,7 @@
     text(document.querySelector('.bt-hero-content > p'), pkg.summary);
     const description = document.querySelector('.tour-description-copy');
     if (description && pkg.description) {
-      description.querySelectorAll('p').forEach(node => node.remove());
-      String(pkg.description).split(/\n\s*\n/).filter(Boolean).forEach(paragraph => description.append(element('p','',paragraph.trim())));
+      setClonedParagraphs(description, ':scope > p', String(pkg.description).split(/\n\s*\n/).filter(Boolean).map(paragraph => paragraph.trim()));
     }
     const image=document.querySelector('.tour-description-media img');
     if(pkg.imageUrl){
@@ -54,16 +60,7 @@
     const heroEyebrow=hero?.querySelector('.bt-eyebrow');
     const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
     const isBedugul=product.slug==='bedugul-tour-bali'||/\/bedugul-tour(?:-bali)?\.html$/i.test(window.location.pathname);
-    const benefitsSection=document.querySelector('.tour-benefits'),placesSection=document.querySelector('.tour-places-section');
-    const relatedSection=document.querySelector('.tour-related-section'),closingCTA=document.querySelector('.tour-final-cta');
-    const introSection=document.querySelector('.tour-description-section');
     if(!isBedugul){
-      if(benefitsSection)benefitsSection.hidden=!(Array.isArray(content.benefits)&&content.benefits.length);
-      if(placesSection)placesSection.hidden=!(Array.isArray(content.destinations)&&content.destinations.length);
-      if(relatedSection)relatedSection.hidden=!(Array.isArray(content.related)&&content.related.length);
-      if(closingCTA)closingCTA.hidden=!content.cta_title;
-      if(heroEyebrow)heroEyebrow.hidden=!content.hero_eyebrow;
-      if(introSection)introSection.hidden=!(content.intro_title||content.description||content.intro_paragraphs?.length);
       const booking=hero?.querySelector('.one-day-tour-booking-cta');
       if(booking&&!content.hero_booking_url)booking.href='https://wa.me/628218187917?text='+encodeURIComponent('Halo Bali Trans, saya ingin menanyakan '+(product.name||'paket tour')+'.');
       setText('.tour-description-copy .tour-eyebrow',content.intro_eyebrow||('MENGENAL '+String(product.name||'PERJALANAN').toUpperCase()));
@@ -105,7 +102,7 @@
     if(content.intro_title&&introTitle)introTitle.textContent=content.intro_title;
     if(Array.isArray(content.intro_paragraphs)&&content.intro_paragraphs.length){
       const copy=intro?.querySelector('.tour-description-copy');
-      if(copy){copy.querySelectorAll('p').forEach(node=>node.remove());content.intro_paragraphs.forEach(p=>copy.append(element('p','',p)))}
+      if(copy)setClonedParagraphs(copy, ':scope > p', content.intro_paragraphs);
     }
     const benefits=document.querySelector('.tour-benefits');
     if(benefits&&Array.isArray(content.benefits)&&content.benefits.length){
@@ -143,7 +140,28 @@
     const cta=document.querySelector('.tour-final-cta');
     if(cta){const eyebrow=cta.querySelector('.tour-eyebrow'),title=cta.querySelector('h2'),desc=cta.querySelector('p'),link=cta.querySelector('a');if(content.cta_eyebrow&&eyebrow)eyebrow.textContent=content.cta_eyebrow;if(content.cta_title&&title)title.textContent=content.cta_title;if(content.cta_description&&desc)desc.textContent=content.cta_description;if(content.cta_label&&link)updateCtaLabel(link,content.cta_label);if(content.cta_url&&link)link.href=content.cta_url}
     const related=document.querySelector('.tour-related-section');
-    if(related){const heading=related.querySelector('.tour-section-heading');if(content.related_title&&heading?.querySelector('h2'))heading.querySelector('h2').textContent=content.related_title;if(!isBedugul&&Array.isArray(content.related)&&content.related.length){const row=related.querySelector('.tour-recommendation-row');if(row){row.replaceChildren();content.related.forEach(item=>{const card=element('a','tour-recommendation-card');card.href=item.url||'#';const img=element('img');img.src=item.image_url||'';img.alt=item.image_alt||item.title||'';img.loading='lazy';const body=element('span','tour-recommendation-body');body.append(element('small','',item.label||''),element('strong','',item.title||''),element('span','',item.description||''),element('em','','Lihat perjalanan'));card.append(img,body);row.append(card)})}}}
+    if(related){
+      const heading=related.querySelector('.tour-section-heading');
+      if(content.related_title&&heading?.querySelector('h2'))heading.querySelector('h2').textContent=content.related_title;
+      if(!isBedugul&&Array.isArray(content.related)&&content.related.length){
+        const row=related.querySelector('.tour-recommendation-row');
+        const prototype=row?.querySelector('.tour-recommendation-card');
+        if(row&&prototype){
+          const cards=content.related.map(item=>{
+            const card=prototype.cloneNode(true),img=card.querySelector('img'),body=card.querySelector('.tour-recommendation-body');
+            card.href=item.url||'#';
+            if(img){img.src=item.image_url||img.src;img.alt=item.image_alt||item.title||'';img.loading='lazy';}
+            const category=body?.querySelector('small'),title=body?.querySelector('strong'),description=body?.querySelector('span'),cta=body?.querySelector('em');
+            if(category)category.textContent=item.label||'';
+            if(title)title.textContent=item.title||'';
+            if(description)description.textContent=item.description||'';
+            if(cta){const label=[...cta.childNodes].find(node=>node.nodeType===Node.TEXT_NODE);if(label)label.textContent='Lihat perjalanan';}
+            return card;
+          });
+          row.replaceChildren(...cards);
+        }
+      }
+    }
   }
   function updateItinerary(pkg) {
     const timeline=document.querySelector('.tour-timeline');
@@ -158,7 +176,7 @@
       const description=item.querySelector('.tour-timeline-copy p');
       if(time)time.textContent=stop.time||(stop.dayNumber?'Hari '+stop.dayNumber:'');
       if(title)title.textContent=(stop.dayTitle?stop.dayTitle+' · ':'')+(stop.title||'Lokasi perjalanan');
-      if(description){if(stop.note)description.textContent=stop.note;else description.remove();}
+      if(description)description.textContent=stop.note||'';
       return item;
     });
     timeline.querySelectorAll('.tour-timeline-item').forEach(node=>node.remove());
@@ -210,10 +228,7 @@
   if (PREVIEW_MODE) {
     const robots=document.querySelector('meta[name="robots"]');
     if(robots)robots.setAttribute('content','noindex,nofollow');
-    const banner=element('div','', 'PREVIEW DRAFT · Tampilan pratinjau CMS — belum dipublikasikan');
-    banner.setAttribute('role','status');
-    banner.className='one-day-tour-preview-banner';
-    document.body.prepend(banner);
+    document.documentElement.dataset.cmsPreview='true';
     window.addEventListener('message',event=>{
       if(event.origin!==CMS_ORIGIN||event.source!==window.opener||event.data?.type!=='BALI_TRANS_CMS_PREVIEW'||!event.data.product)return;
       applyProduct(event.data.product,true);
