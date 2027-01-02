@@ -11,7 +11,7 @@ assert.match(html,/assets\/css\/pages\/one-day-tour\.css\?v=/);
 assert.equal((html.match(/assets\/css\/pages\/one-day-tour\.css\?v=/g)||[]).length,1);
 assert.match(html,/one-day-tour-interactions\.js/);
 assert.doesNotMatch(html,/<style\b|\sstyle=/i);
-assert.ok(css.includes('grid-template-columns:minmax(0,35%) minmax(0,1fr)'), 'Mobile destination image frame must occupy 35% of the card');
+assert.ok(css.includes('tour-places-section .tour-recommendation-card{position:relative;grid-template-columns:minmax(0,35%) minmax(0,1fr)'), 'Mobile destination image frame must occupy 35% of the card');
 assert.ok(css.includes('left:calc(35% + 12px)'), 'Mobile category label must sit above the title in the right column');
 assert.ok(css.includes('grid-column:2;grid-row:1;gap:6px;padding:34px 12px 12px'), 'Mobile title and description must remain in the right column below the category label');
 console.log('PASS: the master owns the exact eleven section wrappers, design structure, CSS and shared interactions.');
