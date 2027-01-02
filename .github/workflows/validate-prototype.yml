@@ -159,6 +159,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
+      - name: Run Attraction Ticket responsive and search browser tests
+        shell: bash
+        run: node scripts/attraction-ticket-browser-smoke.mjs
+
       - name: Run Bali Day Tours catalogue responsive and search tests
         shell: bash
         run: node scripts/one-day-tour-catalog-browser-smoke.mjs
