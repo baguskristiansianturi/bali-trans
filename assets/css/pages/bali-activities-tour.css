@@ -1,0 +1,7 @@
+/* Page-owned activity visual tiles; catalogue grid/card structure remains on the Bali Day Tours master. */
+.bt-activities-catalog .tc-activity-visual{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#edf3f7 0%,#dfe9f0 100%);color:#234e70}
+.bt-activities-catalog .tc-activity-visual>i{font-size:clamp(30px,4vw,46px);line-height:1;opacity:.9}
+.bt-activities-catalog .tc-activity-visual .tc-tag{position:absolute;top:12px;left:12px}
+.bt-activities-catalog .tc-nav-count{margin-left:5px;color:#8a9aaa;font-size:10px;font-variant-numeric:tabular-nums}
+.bt-activities-catalog .tc-empty-state{padding:24px 0;text-align:center}
+@media(max-width:640px){.bt-activities-catalog .tc-activity-visual>i{font-size:30px}.bt-activities-catalog .tc-activity-visual .tc-tag{top:8px;left:8px}}

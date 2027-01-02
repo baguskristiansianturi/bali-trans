@@ -151,3 +151,10 @@ Transport Services source assets now live under `produk-dan-layanan/transport-se
 ## Penghapusan halaman yang tidak digunakan
 
 Belum ada file yang dinyatakan aman dihapus. Route `NOINDEX`, `REDIRECT`, atau `REVIEW` bukan bukti tidak digunakan. Sebelum penghapusan, scan seluruh referensi HTML/JS/CSS, navigasi, sitemap, canonical/hreflang, CMS/API-generated links, serta tautan eksternal/backlink. Pertahankan redirect kompatibilitas untuk URL lama yang pernah dibagikan atau terindeks.
+
+## Produk & Layanan — Activities Tour
+
+| Current page | Canonical identity | Audit status |
+|---|---|---|
+| bali-activities-tour.html | bali-activities-tour | KEEP; catalogue of 24 individual activity tours and 17 combo activity tours. Cards lead to internal enquiry; unverified prices and availability are not displayed. |
+| bali-activity/index.html | legacy alias | REDIRECT; compatibility route to bali-activities-tour.html. |
