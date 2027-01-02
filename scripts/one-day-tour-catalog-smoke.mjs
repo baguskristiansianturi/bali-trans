@@ -10,8 +10,8 @@ const links=[...page.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.ht
 assert.equal(files.length,9,'expected nine One Day Tour product data files');
 assert.equal(links.length,18,'catalog must render image and detail links for each product');
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
-assert.match(page,/<title>Bali One Day Tour Packages \| Bali Trans<\/title>/);
-assert.match(page,/bali-one-day-tour\.html/);
+assert.match(page,/<title>Bali Day Tours – Private Full-Day Trips \\| Bali Trans<\\/title>/);
+assert.match(page,/bali-day-tours\\.html/);
 assert.doesNotMatch(page,/tc-region-filter|Filter kawasan/i);
 assert.match(page,/tc-editorial/);
 
@@ -42,4 +42,4 @@ for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',co
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
-console.log('Bali Day Tours catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy of at least 250 words.');
+console.log('Bali Day Tours catalogue smoke passed: nine product pages, exact links, fixed taxonomy, legacy redirect, and editorial copy of at least 250 words.');
