@@ -30,5 +30,10 @@ for(const file of files){
  for(const packageCard of data.content.packages.cards) assert.ok(actual.includes('<span>'+packageCard.cta.label+'</span>'),file+' package CTA label must populate the master-owned span exactly once');
 
  assert.equal((actual.match(/class="tour-review-card"/g)||[]).length,data.content.reviews.items.length,file+' review records must use repeated master component');
+ const relatedSection=main.match(/<section[^>]*data-template-section="related-one-day-tours"[\\s\\S]*?<\\/section>/)?.[0]||'';
+ assert.ok(relatedSection.length,file+' must include related One Day Tour section');
+ for(const card of data.content.related.cards){const expectedLabel=card.href&&!card.href.includes('bali-day-tours.html')&&!card.href.includes('bali-private-day-tour.html')?'Lihat detail tour':'Jelajahi katalog';assert.equal(card.ctaText,expectedLabel,file+' related-card CTA must describe its destination');}
+ assert.match(relatedSection,/<em>[^<]+<i class="fas fa-arrow-right" aria-hidden="true"><\\/i><\\/em>/,'Related cards must use the master arrow-right CTA icon');
+ assert.match(fs.readFileSync('assets/css/pages/one-day-tour.css','utf8'),/tour-related-section \\.tour-recommendation-body>em\\{[^}]*font-size:11px/,'Related-card CTA must remain smaller than the card title');
 }
 console.log('PASS: all ten descendants are exact deterministic renders of master markup from semantic JSON data.');
