@@ -90,7 +90,7 @@
     setText('.tour-related-section .tour-eyebrow',content.related_eyebrow);
     setText('.tour-related-section .tour-section-heading p',content.related_description);
     const book=hero?.querySelector('.one-day-tour-booking-cta'),itineraryLink=hero?.querySelector('.one-day-tour-itinerary-cta');
-    const updateCtaLabel=(link,label)=>{if(!link||!label)return;const textNode=[...link.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());if(textNode)textNode.textContent=' '+label;else link.append(document.createTextNode(label))};
+    const updateCtaLabel=(link,label)=>{if(!link||!label)return;const textNode=[...link.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());if(textNode)textNode.textContent=' '+label};
     updateCtaLabel(book,content.hero_booking_label);
     if(book)book.href=isBedugul?'https://bali-trans-api-production.up.railway.app/member/?product=bedugul-tour-bali#bookings':(content.hero_booking_url||book.href);
     updateCtaLabel(itineraryLink,content.hero_itinerary_label);
