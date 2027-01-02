@@ -1,3 +1,14 @@
+## 2 Januari 2027 — migrasi penuh One Day Tour ke master-driven rendering
+
+- Semua 10 file JSON One Day Tour dimigrasikan dari raw HTML sections/head/tail ke schema_version 3 (SEO, katalog, dan konten semantik).
+- one-day-tour-renderer.mjs merakit seluruh dokumen dari DOM one-day-tour-template.html; tidak ada HTML section di JSON. Daftar berulang diklon dari node prototype master.
+- Master menjadi pemilik ikon dan glyph; semua icon class dihapus dari data produk dan renderer/CMS tidak dapat menggantinya. Gaya ikon tetap pada node master dan CSS keluarga.
+- Bedugul CMS integration dipertahankan untuk data dinamis. Benefit, destinasi, itinerary, dan FAQ kini diperbarui dengan cloneNode dari komponen master; interaksi carousel tetap satu script bersama dari master.
+- Seluruh tes yang sebelumnya memaksa FAQ sebagai section ke-12 telah diubah ke struktur tepat 11 section, FAQ nested di Why Choose.
+- CSS lokal keluarga tetap satu file assets/css/pages/one-day-tour.css; navbar/footer/locale/sticky berasal dari shared global shell.
+- Deployment/validasi harus dibaca dari workflow commit terbaru. Jangan menyamakan keberhasilan deploy dengan seluruh browser regression selesai.
+
+---
 ## 2 Januari 2027 — sinkronisasi desain seluruh halaman turunan One Day Tour
 
 - Master `one-day-tour-template.html` tetap menjadi satu-satunya acuan markup keluarga One Day Tour; seluruh 10 halaman turunan dirender ulang oleh `scripts/build-one-day-tour-pages.mjs` dari 11 slot master dan data JSON masing-masing.

@@ -1,71 +1,76 @@
-# One Day Tour — Kontrak Master Aktif
+# One Day Tour — Kontrak Arsitektur Master
 
-**Status:** Aktif dan menjadi satu-satunya standar struktur keluarga One Day Tour.
-**Master:** \`one-day-tour-template.html\`
-**Stylesheet keluarga:** \`assets/css/pages/one-day-tour.css\`
-**Generator:** \`scripts/build-one-day-tour-pages.mjs\`
-**Pemeriksaan:** \`scripts/one-day-tour-master-smoke.mjs\` dan \`scripts/one-day-tour-page-sync-smoke.mjs\`
+Status: kontrak aktif untuk seluruh halaman detail One Day Tour.
+Master markup: one-day-tour-template.html
+Stylesheet keluarga: assets/css/pages/one-day-tour.css
+Renderer: scripts/one-day-tour-renderer.mjs
+Generator: scripts/build-one-day-tour-pages.mjs
+Data produk: data/one-day-tours/*.json, schema_version 3
 
-## 1. Urutan 11 section wajib
+## 1. Urutan section wajib
 
-Urutan berikut bersifat tetap. Semua halaman detail harus memiliki tepat 11 elemen \`<section>\` di dalam \`.one-day-tour-page\`.
+Setiap halaman detail harus memiliki tepat 11 elemen section dengan urutan persis berikut:
 
-| No. | Nama section | \`data-template-section\` | Wrapper/class master |
+| Urutan | Section | ID | Wrapper utama |
 |---:|---|---|---|
-| 1 | Hero | \`hero\` | \`.bt-hero.one-day-tour-hero\` |
-| 2 | Tour Highlights | \`tour-highlights\` | \`.tour-benefits\` |
-| 3 | Tour Overview | \`tour-overview\` | \`.tour-landing-section.tour-description-section\` |
-| 4 | Featured Destinations | \`featured-destinations\` | \`.tour-landing-section.tour-places-section\` |
-| 5 | Tour Itinerary | \`tour-itinerary\` | \`.tour-landing-section.tour-itinerary-section\` |
-| 6 | Tour Packages | \`tour-packages\` | \`.tour-landing-section#tour-pricing\` |
-| 7 | Why Choose This Tour | \`why-choose-this-tour\` | \`.tour-landing-section.tour-why-faq-section\` |
-| 8 | Customer Reviews | \`customer-reviews\` | \`.tour-landing-section.tour-reviews-section\` |
-| 9 | Closing CTA | \`closing-cta\` | \`.tour-final-cta\` |
-| 10 | Related One Day Tours | \`related-one-day-tours\` | \`.tour-related-section\` |
-| 11 | Editorial Summary | \`editorial-summary\` | \`.tour-landing-section.tour-editorial-section\` |
+| 1 | Hero | hero | .bt-hero.one-day-tour-hero |
+| 2 | Tour Highlights | tour-highlights | .tour-benefits |
+| 3 | Tour Overview | tour-overview | .tour-description-section |
+| 4 | Featured Destinations | featured-destinations | .tour-places-section |
+| 5 | Tour Itinerary | tour-itinerary | .tour-itinerary-section |
+| 6 | Tour Packages | tour-packages | #tour-pricing |
+| 7 | Why Choose This Tour | why-choose-this-tour | .tour-why-faq-section |
+| 8 | Customer Reviews | customer-reviews | .tour-reviews-section |
+| 9 | Closing CTA | closing-cta | .tour-final-cta |
+| 10 | Related One Day Tours | related-one-day-tours | .tour-related-section |
+| 11 | Editorial Summary | editorial-summary | .tour-editorial-section |
 
-FAQ bukan section ke-12. FAQ adalah komponen \`<div class="tour-faq-panel">\` di dalam section Why Choose This Tour.
+FAQ adalah komponen .tour-faq-panel di dalam section Why Choose This Tour. FAQ bukan section ke-12 dan tidak boleh memiliki data-template-section sendiri.
 
-## 2. Aturan struktur dan class
+## 2. Kepemilikan desain — master adalah satu-satunya sumber
 
-- Wrapper, urutan, atribut section, dan class tingkat atas hanya boleh diubah pada \`one-day-tour-template.html\`.
-- Generator mengambil wrapper section langsung dari master. Jangan membuat wrapper atau class khusus per halaman.
-- Komponen berulang boleh memiliki jumlah item berbeda sesuai produk, tetapi setiap item harus memakai komponen dan class keluarga yang sama.
-- Perbedaan yang diperbolehkan adalah isi konten: judul, deskripsi, gambar/alt, ikon destinasi, jam itinerary, jumlah destinasi/titik agenda/rekomendasi, rincian paket, FAQ, ulasan, dan tautan yang benar-benar tersedia.
-- Related card tanpa tujuan tautan memakai class \`tour-recommendation-card-pending\`; jangan membuat URL palsu.
-- Semua catatan itinerary harus menjadi anak \`.tour-timeline\`, bukan saudara \`.tour-itinerary-layout\` atau berada di luar section.
-- Jangan menambahkan section, panel layout, class khusus halaman, atau komponen baru hanya untuk satu tur. Tambahkan pada master dan pastikan semua turunan tetap kompatibel.
+one-day-tour-template.html memiliki markup struktur seluruh section dan semua komponen visual yang dipakai turunannya. Hal ini mencakup tag HTML, wrapper, urutan anak, class, ID, data/ARIA attributes, komponen berulang yang menjadi prototype, ikon SVG/Font Awesome, label CTA, ikon dekoratif, serta elemen interaksi.
 
-## 3. Kepemilikan CSS dan shell
+assets/css/pages/one-day-tour.css adalah satu-satunya stylesheet desain lokal keluarga One Day Tour. Semua warna, font, skala tipografi, ukuran ikon, border, radius, shadow, grid, spacing, breakpoint, hover/focus/active/disabled state, dan perilaku responsif untuk komponen lokal ditentukan di sana.
 
-- Semua komponen lokal One Day Tour menggunakan satu stylesheet: \`assets/css/pages/one-day-tour.css\`.
-- Semua selector lokal harus scoped ke \`.one-day-tour-page\` kecuali selector yang memang dimiliki global shell.
-- Navbar, menu, hero shell bersama, dan footer dimiliki \`assets/js/global-shell.js\` serta \`assets/css/global-shell.css\`.
-- \`assets/css/pages/one-day-tour-master.css\`, \`one-day-tour-template.css\`, dan preview-only renderer bukan aset aktif. Jangan dipanggil kembali.
-- Jangan memuat \`assets/css/styles.css\`, stylesheet halaman lain, CSS inline, atau override khusus produk ke halaman One Day Tour.
-- Perubahan CSS keluarga harus tetap bekerja untuk master dan seluruh halaman turunan tanpa selector khusus Bedugul, Lovina, Nusa Penida, atau halaman tertentu.
+Setiap perubahan desain/kerangka komponen dilakukan satu kali pada master dan stylesheet keluarga. Jangan membuat salinan markup, stylesheet, class khusus produk, inline style, selector khusus Bedugul/Lovina/Nusa Penida, atau override yang ditempelkan setelah CSS utama.
 
-## 4. Sumber data dan proses build saat ini
+Render halaman turunan harus berasal dari DOM master. Renderer hanya mengisi nilai teks/atribut dan mengkloning node prototype yang memang sudah ada pada master untuk daftar berulang. Renderer tidak boleh membuat struktur komponen visual tandingan.
 
-- Setiap produk mempunyai satu file di \`data/one-day-tours/*.json\` yang menyimpan \`source_page\`, \`head\`, \`sections\`, \`tail\`, dan data \`catalog\`.
-- GitHub Actions menjalankan generator untuk merakit HTML statis sebelum upload GitHub Pages. Halaman publik tidak mengambil template atau merender ulang halaman melalui runtime browser.
-- File HTML turunan adalah hasil build; ubah konten produk pada data JSON, bukan mengedit output HTML secara manual.
-- **Batas implementasi yang harus dinyatakan dengan jujur:** nilai \`sections\` pada JSON saat ini masih berupa fragmen HTML. Master mengendalikan seluruh wrapper section dan urutannya, sedangkan sebagian markup komponen bagian dalam masih dibawa oleh fragmen data dan dinormalisasi oleh generator. Karena itu, jangan mengklaim setiap node DOM bagian dalam berasal langsung dari master. Struktur komponen dan class wajib tetap mengikuti kontrak di atas dan diperiksa oleh smoke test.
-- Migrasi fragmen HTML menjadi objek data terstruktur adalah pekerjaan arsitektur terpisah; jangan menyebutnya selesai sebelum seluruh 10 data produk dimigrasikan dan diuji tanpa kehilangan konten.
+## 3. Shell global dan interaksi bersama
 
-## 5. Gerbang publikasi
+Navbar, menu, locale, sticky header, dan footer tetap dimiliki shared shell global: assets/js/global-shell.js dan assets/css/global-shell.css. Halaman detail One Day Tour memanggil shared shell yang sama; halaman turunan tidak membuat shell sendiri.
 
-1. Jalankan generator dan \`one-day-tour-master-smoke.mjs\`.
-2. Jalankan \`one-day-tour-page-sync-smoke.mjs\` untuk seluruh file data.
-3. Pastikan tepat 11 section, urutan dan wrapper master identik, FAQ berada di dalam Why Choose, catatan itinerary berada di timeline, CTA hero memiliki ikon master, dan semua kartu terkait memakai komponen yang sama.
-4. Pastikan hanya satu stylesheet keluarga yang dimuat dan tidak ada referensi aset One Day Tour lama.
-5. Jalankan browser smoke One Day Tour pada viewport 320, 390, 768, dan 1280 px melalui workflow repository.
-6. Periksa hasil deployment GitHub Pages sebelum menyatakan halaman live.
+Carousel/review interaction keluarga dimuat dari assets/js/pages/one-day-tour-interactions.js dan dipanggil dari master. Interaksi bersama harus bekerja dengan komponen master, bukan membangun ulang markup.
 
-## 6. Status publikasi
+Integrasi CMS Bedugul adalah satu-satunya page integration saat ini. Referensinya dinyatakan di integrations pada data Bedugul. Script CMS boleh mengubah nilai data produk, tetapi saat perlu mengganti daftar komponen harus cloneNode dari prototype DOM yang ada pada master. Script itu tidak boleh membuat tag, class, icon, warna, atau layout alternatif. Jangan memasang bedugul-reviews.js terpisah.
 
-- Halaman detail One Day Tour yang tercatat saat ini: 10.
-- Deployment GitHub Pages terakhir yang membangun seluruh 10 turunan: run \`53319873148\` pada 2 Januari 2027, status sukses.
-- Pada validasi run \`53319873178\`, seluruh pemeriksaan build/sinkronisasi serta sembilan browser smoke halaman One Day Tour selesai sukses. Workflow repository keseluruhan gagal pada satu tes rental yang berada di luar ruang lingkup One Day Tour; kegagalan itu tidak boleh dicatat sebagai kegagalan One Day Tour.
+## 4. Kontrak data produk
 
-Dokumen ini menggantikan aturan One Day Tour lama yang menyebut 12 section, menjadikan Bedugul sebagai master, memakai stylesheet tambahan, atau memakai preview renderer runtime. Catatan historis tetap berada di checklist/progress log, tetapi bukan aturan aktif.
+Setiap file JSON menggunakan schema_version 3 dan menyimpan field source_page, seo, catalog, content, serta integrations.
+
+content berisi data semantik: teks, judul, deskripsi, gambar dan alt, breadcrumbs, daftar destinasi, titik itinerary, catatan, informasi perjalanan, pilihan paket dan inklusi, alasan memilih tur, FAQ, review, CTA, dan rekomendasi tur.
+
+JSON tidak boleh menyimpan HTML, tag, wrapper, class, style, selector CSS, inline SVG, markup ikon, atau class glyph Font Awesome. Node ikon dan class glyph-nya tetap berasal dari prototype master. JSON hanya membawa konten produk.
+
+seo memuat nilai metadata per produk (title, description, canonical, Open Graph, Twitter, JSON-LD). Elemen metadata dan slot struktur dokumen dimiliki master; data hanya mengisi nilainya.
+
+catalog memuat nilai untuk halaman katalog, bukan markup detail. integrations hanya berisi script integrasi yang disetujui dan diperlukan oleh produk; saat ini hanya Bedugul CMS adapter.
+
+Perbedaan yang diperbolehkan antar halaman adalah jumlah dan isi item data, bukan jenis tag, struktur wrapper, class, ikon visual, layout, style, atau urutan 11 section.
+
+## 5. Alur build
+
+scripts/build-one-day-tour-pages.mjs membaca master dan setiap JSON produk, lalu memanggil scripts/one-day-tour-renderer.mjs. Renderer mem-parse master, mengisi data SEO/konten, mengkloning prototype master untuk setiap item data, dan menyerialisasi dokumen menjadi HTML statis.
+
+Setiap hasil build harus deterministik: render master + satu JSON harus menghasilkan HTML yang identik pada build berikutnya. HTML turunan adalah artefak build, bukan tempat mengedit desain atau konten secara manual.
+
+## 6. Gerbang kualitas wajib
+
+1. one-day-tour-master-smoke.mjs memeriksa urutan tepat 11 section, FAQ berada di dalam Why Choose, satu stylesheet keluarga, shell global, dan tidak ada inline style.
+2. one-day-tour-page-sync-smoke.mjs memeriksa 10 record schema v3, tidak ada markup/class/icon/style dalam JSON, dan setiap file turunan identik dengan render master + datanya.
+3. Semua browser smoke One Day Tour harus lulus pada viewport yang ditentukan (320, 390, 768, dan 1280 px; beberapa halaman juga menguji 360 px).
+4. Perubahan hanya dinyatakan selesai setelah deployment GitHub Pages sukses dan workflow validasi halaman One Day Tour lulus.
+5. Saat menambah produk, cukup tambah record JSON dan data katalog. Saat mengubah desain, edit master/CSS satu kali dan build ulang seluruh turunan.
+
+Aturan lama yang menyebut 12 section, FAQ sebagai section tersendiri, raw HTML di JSON, Bedugul sebagai master, atau stylesheet terpisah bukan aturan aktif.

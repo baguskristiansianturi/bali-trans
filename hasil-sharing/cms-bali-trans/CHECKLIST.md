@@ -1,3 +1,14 @@
+## Kontrak aktif — One Day Tour (2 Januari 2027)
+
+- [x] Semua 10 file data produk dimigrasikan ke schema_version 3: source_page, seo, catalog, content, integrations. Tidak ada field head/sections/tail dan tidak ada HTML, class, style, SVG, atau icon glyph di JSON.
+- [x] Renderer membaca DOM one-day-tour-template.html sebagai satu-satunya sumber markup; semua daftar destinasi, itinerary, paket, FAQ, review, dan related cards diklon dari prototype master.
+- [x] Metadata SEO diisi pada elemen head milik master. Seluruh 11 section dirender statis dari master + data produk.
+- [x] Glyph ikon tetap di node master; JSON tidak dapat menimpa class ikon. Bedugul CMS adapter memperbarui nilai konten dengan clone prototype master.
+- [x] Seluruh turunan memakai satu stylesheet lokal assets/css/pages/one-day-tour.css; shared shell tetap dipakai untuk navbar/footer/locale/sticky.
+- [x] Regression checks untuk 11 section dan FAQ nested di Why Choose diperbarui. Tidak ada lagi assertion aktif yang mengharuskan 12 section.
+- [ ] Status final menunggu browser smoke seluruh halaman pada commit terakhir dan deployment Pages yang sesuai commit tersebut.
+
+---
 ## 2 Januari 2027 — pembersihan aturan lama dan normalisasi komponen One Day Tour
 
 - [x] Mengganti arahan lama yang bertentangan (12 section, Bedugul sebagai master, stylesheet preview tambahan, dan preview renderer runtime) dengan satu kontrak aktif tepat 11 section.
