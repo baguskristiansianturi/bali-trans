@@ -24,10 +24,10 @@ assert.match(css,/\.tc-trip-group\{margin-bottom:60px;/,'mobile category spacing
 assert.match(css,/\.tc-bottom\{margin-bottom:50px;padding:30px 0;/,'desktop CTA must have 50px outer gap before the footer');
 assert.match(css,/\.tc-bottom\{margin-bottom:50px;padding:23px 0\}/,'mobile CTA must have 50px outer gap before the footer');
 
-assert.ok(fs.existsSync('bali-one-day-tour.html'),'previous catalogue URL must remain as a redirect');
-const legacy=fs.readFileSync('bali-one-day-tour.html','utf8');
-assert.match(legacy,/http-equiv="refresh"/);
-assert.match(legacy,/bali-day-tours\.html/);
+assert.equal(fs.existsSync('bali-one-day-tour.html'),false,'retired Bali One Day Tour URL must not be generated or published');
+assert.equal(fs.existsSync('assets/js/bali-one-day-tour.js'),false,'retired Bali One Day Tour script must not remain');
+assert.ok(fs.existsSync('assets/js/bali-day-tours.js'),'Bali Day Tours catalogue script must exist');
+assert.match(fs.readFileSync('bali-day-tours-template.html','utf8'),/assets\/js\/bali-day-tours\.js/);
 assert.equal(fs.existsSync('full-day-tour-bali.html'),false,'older legacy catalogue URL must remain retired');
 assert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy catalogue script must be deleted');
 assert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');
@@ -42,4 +42,4 @@ for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',co
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
-console.log('Bali Day Tours catalogue smoke passed: nine product pages, exact links, fixed taxonomy, legacy redirect, and editorial copy of at least 250 words.');
+console.log('Bali Day Tours catalogue smoke passed: nine product pages, exact links, fixed taxonomy, retired route cleanup, and editorial copy of at least 250 words.');
