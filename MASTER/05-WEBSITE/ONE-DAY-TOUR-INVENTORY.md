@@ -162,3 +162,11 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - ID internal `normal`, `long`, `combination`, `island` dan klasifikasi rute setiap produk tetap; perubahan hanya menyelaraskan nama kategori yang tampil.
 - Bagian editorial “Jelajahi Bali dalam Satu Hari”: font 13px desktop, 12px mobile, warna `rgba(0,0,0,.7)`.
 - Renderer dan smoke test memeriksa konsistensi label kategori sampai ke kartu produk.
+
+
+## Editorial katalog One Day Tour diperluas — 2 Januari 2027
+
+- Bagian “Jelajahi Bali dalam Satu Hari” diperluas menjadi 287 kata, dengan penyebutan natural Bali One Day Tour Packages, paket wisata Bali sehari, Bali private tour, serta nama rute dan kawasan yang benar-benar tersedia di katalog.
+- Lebar paragraf mengikuti seluruh container konten katalog (.tc-wrap, maksimum 1180px), tidak lagi dibatasi 920px.
+- Ukuran tipografi tetap 13px desktop dan 12px mobile, warna rgba(0,0,0,.7).
+- Smoke test mengunci batas minimum 250 kata agar konten editorial tidak terpangkas pada perubahan berikutnya.

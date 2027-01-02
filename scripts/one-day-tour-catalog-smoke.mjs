@@ -16,7 +16,7 @@ assert.match(page,/tc-editorial/);
 
 const editorial=page.match(/<section class="tc-editorial"[\s\S]*?<\/section>/)?.[0]||'';
 const editorialWords=editorial.replace(/<[^>]+>/g,' ').trim().split(/\s+/).filter(Boolean).length;
-assert.ok(editorialWords<=200,'editorial copy must not exceed 200 words');
+assert.ok(editorialWords>=250,'editorial copy must contain at least 250 words for SEO');
 assert.equal(fs.existsSync('full-day-tour-bali.html'),false,'legacy catalogue URL must be deleted');
 assert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy catalogue script must be deleted');
 assert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');
@@ -31,4 +31,4 @@ for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',co
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
-console.log('One Day Tour catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy under 200 words.');
+console.log('One Day Tour catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy of at least 250 words.');
