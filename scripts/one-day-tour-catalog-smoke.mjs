@@ -10,6 +10,8 @@ const links=[...page.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.ht
 assert.equal(files.length,9,'expected nine One Day Tour product data files');
 assert.equal(links.length,18,'catalog must render image and detail links for each product');
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
+for(const item of data) assert.ok(page.includes('id="'+item.source_page.replace(/\.html$/,'')+'"'),'catalog must expose a stable anchor for '+item.source_page);
+assert.doesNotMatch(page,/bali-one-day-tour\.html/,'published catalogue must not contain the retired URL');
 assert.match(page,/<title>Bali Day Tours – Private Full-Day Trips \| Bali Trans<\/title>/);
 assert.match(page,/bali-day-tours\.html/);
 assert.doesNotMatch(page,/tc-region-filter|Filter kawasan/i);
