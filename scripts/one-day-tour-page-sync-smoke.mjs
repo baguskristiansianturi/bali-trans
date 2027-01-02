@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {renderOneDayTour} from './one-day-tour-renderer.mjs';
 const master=fs.readFileSync('one-day-tour-template.html','utf8');
 const bedugulAdapter=fs.readFileSync('assets/js/pages/bedugul-live.js','utf8');
-assert.doesNotMatch(bedugulAdapter,/document\\.createElement|document\\.createTextNode|\\.hidden\\s*=|one-day-tour-preview-banner/, 'Bedugul CMS adapter must not create new component tags or hide master sections');
+assert.doesNotMatch(bedugulAdapter,/document\.createElement|document\.createTextNode|\.hidden\s*=|one-day-tour-preview-banner/, 'Bedugul CMS adapter must not create new component tags or hide master sections');
 assert.match(bedugulAdapter,/cloneNode\(true\)/, 'Bedugul CMS adapter must clone existing master components');
 const files=fs.readdirSync('data/one-day-tours').filter(file=>file.endsWith('.json')).sort();
 const expected=['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'];
