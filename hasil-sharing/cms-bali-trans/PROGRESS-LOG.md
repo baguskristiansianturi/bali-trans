@@ -2060,3 +2060,15 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - [x] Menambahkan smoke test preview dan memasukkannya ke workflow GitHub Pages.
 - [x] Workflow build dan seluruh smoke test lulus; deployment GitHub Pages berhasil (run 53282221118, commit `376f52fb15cda5131329747bd349a47886c810a2`).
 - [ ] Pemeriksaan visual langsung melalui browser independen belum dapat dikonfirmasi dari sesi ini.
+
+
+## 2 Januari 2027 — audit integrasi keluarga Bali Day Tours
+
+- Audit sumber terbaru repository `main` pada HEAD `0f7931c46f108505af9be6c1e4cf14c95ffde118`.
+- Seluruh 10 halaman detail di `data/one-day-tours/` memakai kontrak 11 slot dari `one-day-tour-template.html`; gerbang CI membandingkan markup `<main>` hasil build dengan render master secara persis.
+- Seluruh halaman memakai stylesheet One Day Tour bersama, navigation/global-shell CSS, `locale.js`, dan `global-shell.js`. SEO head tetap spesifik per produk melalui JSON; ini memang pemisahan metadata, bukan layout halaman alternatif.
+- Dua script tambahan Bedugul tetap khusus fungsi CMS dan carousel review, bukan sumber layout. Script preview master tidak dimuat pada halaman turunan.
+- Katalog, homepage manifest, sitemap, inventaris 10 halaman, ownership map, dan dokumentasi publikasi lulus pemeriksaan sinkronisasi atomik.
+- GitHub Actions run `53282322914` — build dan deploy GitHub Pages SUCCESS. URL katalog: https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html
+- Memperkuat source smoke untuk memeriksa dependensi shared CSS/JS, selain exact parity markup yang sudah ada.
+- Batas verifikasi: pemeriksaan visual manual independen per URL belum dilakukan; tidak mengklaim semua tampilan sudah dilihat satu per satu.
