@@ -144,9 +144,10 @@
       '<nav class="bt-footer-links bt-footer-products" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
         '<a href="' + page('bali-day-tours.html') + '">Bali Day Tours</a>' +
         '<a href="' + routes.tours + '">Bali Tour Package</a>' +
-        '<a href="' + page('bali-activity/') + '">Bali Activities Tour</a>' +
-        '<a href="' + page('private-transport.html') + '">Bali Private Transport</a>' +
-        '<a href="' + page('bali-activity/#kategori') + '">Bali Attraction Ticket</a>' +
+        '<a href="' + page('bali-activity/') + '">Activities Tour</a>' +
+        '<a href="' + page('private-transport.html') + '">Private Transport</a>' +
+        '<span class="bt-footer-maintenance" aria-disabled="true">Attraction Ticket <small>(Maintenance)</small></span>' +
+        '<span class="bt-footer-maintenance" aria-disabled="true">Car &amp; Moto Bike Rentals <small>(Maintenance)</small></span>' +
       '</nav>' +
       '<nav class="bt-footer-links bt-footer-customer" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
         '<a href="' + routes.help + '">Bantuan</a>' +
