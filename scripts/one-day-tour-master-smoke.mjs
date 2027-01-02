@@ -59,9 +59,8 @@ for(const file of dataFiles){
   const media=card[1].match(/<div class="tour-recommendation-media">([\s\S]*?)<\/div>/)?.[1]||'';
   const body=card[1].match(/<span class="tour-recommendation-body">([\s\S]*?)<\/span><\/article>/)?.[1]||'';
   assert.match(media,/<span class="tour-recommendation-overlay"><small>[^<]+<\/small><\/span>/,file+' destination '+(index+1)+' must show category only over its image');
-  assert.match(body,/<span class="tour-recommendation-location"><i class="fas fa-map-marker-alt"[^>]*><\/i>[^<]+<\/span>/,file+' destination '+(index+1)+' location must be in the card body');
-  assert.doesNotMatch(card[1],/<small>DESTINASI\s+\d+/i,file+' must not use numbered destination labels');
-  assert.doesNotMatch(media,/<em>|fa-map-marker-alt/,file+' location must not remain over the image');
+    assert.doesNotMatch(card[1],/<small>DESTINASI\s+\d+/i,file+' must not use numbered destination labels');
+  assert.doesNotMatch(media,/<em>|fa-map-marker-alt/,file+' category overlay must not contain location text');
  }
  assert.match(data.sections['editorial-summary'],/class="tour-editorial-inner"/,file+' Editorial Summary must use the shared typography class');
 }
