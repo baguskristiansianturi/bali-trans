@@ -1,3 +1,16 @@
+## 2 Januari 2027 — pembersihan aturan lama dan normalisasi komponen One Day Tour
+
+- [x] Mengganti arahan lama yang bertentangan (12 section, Bedugul sebagai master, stylesheet preview tambahan, dan preview renderer runtime) dengan satu kontrak aktif tepat 11 section.
+- [x] Menetapkan FAQ sebagai \`div.tour-faq-panel\` di dalam Why Choose, bukan section tambahan.
+- [x] Membuat \`scripts/one-day-tour-section-normalizers.mjs\` sebagai satu sumber normalisasi yang dipakai generator dan smoke test.
+- [x] Menyeragamkan CTA SVG Hero dari master, memindahkan semua catatan itinerary ke dalam \`.tour-timeline\`, serta menyamakan tag kartu Related Tour menjadi anchor; kartu tanpa tujuan memakai \`tour-recommendation-card-pending\`.
+- [x] Memastikan setiap halaman memuat tepat satu stylesheet keluarga \`assets/css/pages/one-day-tour.css\` dan menolak referensi aset CSS/preview One Day Tour yang sudah dipensiunkan.
+- [x] Build, sinkronisasi 10 halaman, dan deployment GitHub Pages run \`53321141461\` SUCCESS.
+- [x] Seluruh 9 browser smoke halaman One Day Tour pada validation run \`53321141214\` SUCCESS.
+- [!] Batas arsitektur yang masih terbuka: nilai \`sections\` di JSON masih berupa fragmen HTML. Master mengendalikan wrapper dan urutan section; migrasi penuh markup internal menjadi objek data terstruktur belum dilakukan dan tidak boleh diklaim selesai.
+
+---
+
 ## 2 Januari 2027 — kontrak tepat 11 section One Day Tour
 
 > **ATURAN AKTIF — One Day Tour (2 Januari 2027):** hanya 11 section dengan urutan baku yang dicantumkan pada bagian paling atas dokumen ini. FAQ adalah \`div.tour-faq-panel\` di dalam Why Choose, bukan section ke-12. Setiap catatan lama yang menyebut 12 section, menjadikan Bedugul sebagai master, menggunakan stylesheet tambahan, atau memerlukan preview renderer adalah riwayat versi terdahulu dan tidak boleh dijalankan sebagai instruksi aktif. Acuan teknis yang berlaku: \`MASTER/05-WEBSITE/ONE-DAY-TOUR-TEMPLATE.md\`.

@@ -38,16 +38,16 @@ Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-tra
 
 | No. | Nama halaman | File sumber | URL publik | Status |
 |---:|---|---|---|---|
-| 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Live · deployment #53319873148 |
-| 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Live · deployment #53319873148 |
-| 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Live · deployment #53319873148 |
-| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Live · deployment #53319873148 |
-| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Live · deployment #53319873148 |
-| 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Live · deployment #53319873148 |
-| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Live · deployment #53319873148 |
-| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Live · deployment #53319873148 |
-| 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #53319873148 |
-| 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #53319873148 |
+| 1 | Bedugul Tour | `bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-tour.html) | Live · deployment #53321141461 |
+| 2 | Lovina Tour | `bali-lovina-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bali-lovina-tour.html) | Live · deployment #53321141461 |
+| 3 | Ubud and Bedugul Tour | `ubud-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-and-bedugul-tour.html) | Live · deployment #53321141461 |
+| 4 | North Waterfall & Bedugul Tour | `nort-waterfall-and-bedugul-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nort-waterfall-and-bedugul-tour.html) | Live · deployment #53321141461 |
+| 5 | Bedugul & Jatiluwih Tour | `bedugul-and-jatiluwih-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-jatiluwih-tour.html) | Live · deployment #53321141461 |
+| 6 | Bedugul & Tanah Lot Tour | `bedugul-and-tanah-lot-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/bedugul-and-tanah-lot-tour.html) | Live · deployment #53321141461 |
+| 7 | East Nusa Penida Tour | `east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/east-nusa-penida-tour.html) | Live · deployment #53321141461 |
+| 8 | West Nusa Penida Tour | `west-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-nusa-penida-tour.html) | Live · deployment #53321141461 |
+| 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #53321141461 |
+| 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #53321141461 |
 
 ## Rencana halaman berikutnya — belum dibuat
 
