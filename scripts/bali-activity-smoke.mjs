@@ -61,11 +61,11 @@ try {
       robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
     }));
     if (activityMetrics.scrollWidth > activityMetrics.width + 1) throw new Error(viewport.name + ' Activity catalogue horizontal overflow: ' + JSON.stringify(activityMetrics));
-    if (!activityMetrics.title || activityMetrics.cards !== 14 || !activityMetrics.canonical.endsWith('/bali-activities-tour.html') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' Bali Activities Tour catalogue is incomplete: ' + JSON.stringify(activityMetrics));
-    await activityPage.locator('#tc-activity-search').fill('banana boat');
-    await activityPage.waitForFunction(() => [...document.querySelectorAll('#tc-activity-grid .tc-card')].some(card => !card.hidden && card.textContent.toLowerCase().includes('banana boat')));
+    if (!activityMetrics.title || activityMetrics.cards !== 41 || !activityMetrics.canonical.endsWith('/bali-activities-tour.html') || !activityMetrics.robots.includes('index')) throw new Error(viewport.name + ' Bali Activities Tour catalogue is incomplete: ' + JSON.stringify(activityMetrics));
+    await activityPage.locator('#tc-activity-search').fill('Bali Rafting Tour');
+    await activityPage.waitForFunction(() => [...document.querySelectorAll('#tc-activity-grid .tc-card')].some(card => !card.hidden && card.textContent.toLowerCase().includes('bali rafting tour')));
     const visibleActivityCards = await activityPage.locator('#tc-activity-grid .tc-card:not([hidden])').count();
-    if (visibleActivityCards < 1) throw new Error(viewport.name + ' Activity & Experience search returned no rafting result');
+    if (visibleActivityCards < 1) throw new Error(viewport.name + ' Activity & Experience search returned no Bali Rafting Tour result');
     console.log('PASS Activity & Experience catalogue ' + viewport.name + ': dedicated URL, independent search, responsive cards, shared shell, and no overflow');
     await activityPage.close();
   }
