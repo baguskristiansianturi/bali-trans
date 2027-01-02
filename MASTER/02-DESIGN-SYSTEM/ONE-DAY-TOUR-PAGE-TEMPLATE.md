@@ -1,8 +1,8 @@
 # Master Template — One Day Tour
 
-**Status:** Template dasar diterapkan, browser smoke Bedugul lulus, dan GitHub Pages deployment berhasil. Validasi suite penuh masih memiliki kegagalan shared-shell terpisah pada `about-us.html`.  
+**Status:** Satu master aktif; sembilan halaman produk dibangun dari data JSON saat build. Validasi renderer dan deployment GitHub Pages berhasil.  
 **Halaman master:** `one-day-tour-template.html`  
-**Halaman turunan pertama:** `bedugul-tour.html`  
+**Contoh halaman turunan:** `bedugul-tour.html` (konten produk, bukan acuan desain/master)  
 **Template shell:** [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md)
 
 ## 1. Batas tanggung jawab
@@ -35,7 +35,7 @@ CSS yang dimuat halaman:
 - `assets/css/base.css` untuk fondasi dasar.
 - `assets/css/navigation.css` hanya untuk ukuran minimum opsi locale yang dipakai header bersama.
 - `assets/css/global-shell.css` untuk seluruh navbar, sticky behavior, hero master, dan footer.
-- `assets/css/pages/bedugul-tour.css` untuk layout dan komponen konten One Day Tour yang scoped di `.one-day-tour-page`.
+- `assets/css/pages/one-day-tour.css` untuk layout dan komponen bersama seluruh keluarga One Day Tour yang scoped di `.one-day-tour-page`.
 - `assets/css/pages/one-day-tour-master.css` untuk aturan visual master lintas halaman, termasuk palet editorial; file ini harus dimuat oleh master preview dan seluruh halaman turunan.
 
 `assets/css/styles.css` tidak boleh dimuat pada template ini karena merupakan entry point gabungan dengan aturan lama halaman Dolphin dan homepage yang tidak diperlukan. `footer.css` juga tidak diperlukan; footer modern sepenuhnya dimiliki global shell.
@@ -67,18 +67,18 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 
 ## 6. Status verifikasi penerapan awal
 
-- Browser smoke khusus halaman acuan lulus pada 320, 390, 768, dan 1280px.
+- Browser smoke responsif dijalankan pada seluruh halaman produk di 320, 390, 768, dan 1280px.
 - Geometri navbar dan hero sama dengan homepage; sticky diuji setelah scroll nyata.
 - Fixture CMS berhasil mengubah H1, ringkasan, dan gambar hero.
 - Deployment Pages berhasil pada commit `1a9eda6d41fc567758e92c139c4d55b0b4c55e78`.
-- Kegagalan suite penuh yang tersisa berada pada regression shared-shell `about-us.html`, bukan tes halaman acuan ini.
+- Kegagalan suite penuh yang tersisa berada pada regression shared-shell `about-us.html`, bukan kegagalan arsitektur master One Day Tour.
 
 
 ## Komponen visual tambahan — CTA, atribusi, dan kartu rekomendasi
 
 - CTA hero memakai ikon SVG inline (bukan icon font eksternal) dan harus memiliki satu ikon yang terlihat pada masing-masing tombol.
 - Atribusi foto hero diletakkan absolut di dalam hero agar tidak mengubah aliran/flex isi hero. Jika sumber menyediakan tautan, nama penyedia ditautkan.
-- `.tour-recommendation-row` dan `.tour-recommendation-card` harus memiliki styling eksplisit dalam stylesheet template; jangan bergantung pada stylesheet legacy yang tidak dimuat halaman Bedugul.
+- `.tour-recommendation-row` dan `.tour-recommendation-card` harus memiliki styling eksplisit dalam stylesheet template; jangan bergantung pada stylesheet legacy; gunakan stylesheet keluarga One Day Tour.
 - Desktop/tablet memakai grid tiga kolom; mobile memakai kartu horizontal dengan gambar dan konten berdampingan. Gambar harus memiliki tinggi/minimum tinggi terdefinisi dan body kartu memakai flex-column.
 - Hero background wajib selebar viewport; container copy tetap mengikuti `.bt-wrap` master.
 
@@ -93,7 +93,7 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 
 ## Booking flow Bedugul — implementasi awal
 
-- Hero CTA untuk Bedugul mengarah ke `bedugul-booking.html`; pertahankan alur ini sebagai acuan awal untuk halaman tour lain setelah kontrak booking backend disepakati.
+- Hero CTA untuk Bedugul mengarah ke `bedugul-booking.html`; perlakukan alur ini sebagai integrasi khusus produk Bedugul; jangan menjadikannya acuan layout atau master halaman lain.
 - Form mengumpulkan negara, kota, nama lengkap, WhatsApp, tanggal tour, pilihan Regular/Inclusive, dan jumlah kendaraan/orang sesuai unit harga.
 - Harga tidak ditulis statis di UI; baca rate katalog CMS dan hitung total berdasarkan unit `per_vehicle` atau `per_person`.
 - Tahap review menampilkan ringkasan dan hanya metode Bayar nanti di hari tour yang aktif. Metode online tetap terkunci sampai integrasi pembayaran siap.
@@ -102,6 +102,13 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 - Browser smoke awal form Bedugul lulus pada 390px dan 1280px, termasuk kedua jenis tarif, total otomatis, review, opsi bayar nanti, metode terkunci, dan layar ringkasan konfirmasi. Full repository validation memiliki kegagalan terpisah pada regression navbar `about-us.html`.
 
 
-## Koreksi sumber master — 1 Januari 2027
+## Koreksi arsitektur aktif — 2 Januari 2027
 
-`one-day-tour-template.html` adalah master struktur dan visual. `bedugul-tour.html` merupakan halaman turunan yang mempertahankan data/isi Bedugul. Aturan visual bersama dipusatkan pada `assets/css/pages/one-day-tour-master.css` dan harus digunakan semua halaman One Day Tour. Struktur HTML Bedugul saat ini sudah memakai urutan section yang sepadan dengan master; karena halaman masih berupa HTML statis terpisah, perubahan markup belum otomatis dipropagasikan oleh runtime. Setiap perubahan struktur master wajib disinkronkan dan diregresikan ke halaman turunan sampai refactor shared partial/build renderer diselesaikan.
+`one-day-tour-template.html` adalah satu-satunya sumber markup kerangka dan wrapper 11 section tingkat atas. Konten spesifik setiap produk berada di `data/one-day-tours/*.json`; `scripts/build-one-day-tour-pages.mjs` mengisi slot konten master dan menghasilkan sembilan HTML produk saat build/deploy. File HTML produk tidak lagi menjadi sumber markup atau master. `bedugul-tour.html` hanya nama output untuk produk Bedugul, setara dengan delapan produk lain. FAQ tetap menjadi subbagian Why Choose. Stylesheet keluarga adalah `assets/css/pages/one-day-tour.css`; tidak ada lagi stylesheet Bedugul yang menjadi sumber desain keluarga.
+
+
+## Ketentuan sumber tunggal yang berlaku
+
+- Jangan gunakan halaman produk Bedugul, CSS lama Bedugul, atau script Bedugul sebagai referensi desain untuk halaman One Day Tour.
+- Perubahan markup/wrapper/urutan section dilakukan hanya di `one-day-tour-template.html` dan otomatis masuk ke sembilan output melalui renderer.
+- Data tiap produk diedit pada JSON masing-masing di `data/one-day-tours/`; bukan dengan mengedit output HTML hasil build.
