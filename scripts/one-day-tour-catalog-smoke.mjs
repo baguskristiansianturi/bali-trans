@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
-const page=fs.readFileSync('bali-one-day-tour.html','utf8');
+const page=fs.readFileSync('bali-day-tours.html','utf8');
 const css=fs.readFileSync('assets/css/pages/tour-catalog.css','utf8');
 const files=fs.readdirSync('data/one-day-tours').filter(file=>file.endsWith('.json'));
 const data=files.map(file=>JSON.parse(fs.readFileSync('data/one-day-tours/'+file,'utf8')));
@@ -24,7 +24,11 @@ assert.match(css,/\.tc-trip-group\{margin-bottom:60px;/,'mobile category spacing
 assert.match(css,/\.tc-bottom\{margin-bottom:50px;padding:30px 0;/,'desktop CTA must have 50px outer gap before the footer');
 assert.match(css,/\.tc-bottom\{margin-bottom:50px;padding:23px 0\}/,'mobile CTA must have 50px outer gap before the footer');
 
-assert.equal(fs.existsSync('full-day-tour-bali.html'),false,'legacy catalogue URL must be deleted');
+assert.ok(fs.existsSync('bali-one-day-tour.html'),'previous catalogue URL must remain as a redirect');
+const legacy=fs.readFileSync('bali-one-day-tour.html','utf8');
+assert.match(legacy,/http-equiv="refresh"/);
+assert.match(legacy,/bali-day-tours\\.html/);
+assert.equal(fs.existsSync('full-day-tour-bali.html'),false,'older legacy catalogue URL must remain retired');
 assert.equal(fs.existsSync('assets/js/full-day-tour-bali.js'),false,'legacy catalogue script must be deleted');
 assert.equal(fs.existsSync('assets/js/pages/one-day-tour-live.js'),false,'unused legacy CMS catalogue script must be deleted');
 assert.deepEqual([...page.matchAll(/href="#tc-group-([^"]+)"/g)].map(match=>match[1]),['normal','long','combination','island'],'approved catalogue group taxonomy/order must remain unchanged');
@@ -38,4 +42,4 @@ for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',co
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
-console.log('One Day Tour catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy of at least 250 words.');
+console.log('Bali Day Tours catalogue smoke passed: nine product pages, exact links, fixed taxonomy, no legacy route/filter, and editorial copy of at least 250 words.');
