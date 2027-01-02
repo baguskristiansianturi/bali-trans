@@ -1,4 +1,5 @@
 ## 2 Januari 2027 — penggantian katalog Bali Tour Package
+- Verifikasi lanjutan: smoke test dan browser test khusus Bali Tour Package lulus; deployment GitHub Pages berhasil. Validasi penuh repository masih berjalan tanpa kegagalan pada langkah yang sudah selesai. Akses pemeriksaan visual langsung ke URL publik tidak tersedia dari sesi ini, sehingga tidak diklaim sudah diperiksa secara visual.
 
 - Katalog baru dibuat di `bali-tour-package.html` dengan canonical URL baru dan identitas **Bali Tour Package**.
 - Hero sekarang memakai markup master Bali Day Tours: hero image/overlay, breadcrumb, eyebrow, heading, deskripsi, dan search control.
