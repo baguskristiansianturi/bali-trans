@@ -126,12 +126,12 @@ Footer menggunakan container yang sama dengan navbar dan isi hero: maksimum 1180
 ## Penyelarasan Produk & Layanan — 2 Januari 2027
 
 - Footer master menampilkan lima tautan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, dan Bali Attraction Ticket.
-- Tautan katalog menggunakan halaman yang sudah tersedia. Bali Attraction Ticket sementara menuju bagian kategori katalog aktivitas (`/bali-activity/#kategori`), bukan halaman tiket terpisah yang belum ada.
+- Tautan Attraction Ticket menuju katalog tersendiri `/tiket-atraksi-bali.html`, dengan hero dan katalog memakai shared master desain Bali Day Tours.
 - Browser smoke memeriksa teks, urutan, dan tujuan kelima tautan pada setiap halaman shared-shell.
 
 
 ## Koreksi status Produk & Layanan — 2 Januari 2027
 
 - Empat produk yang sudah siap dan sedang dikembangkan bertahap tetap berupa tautan aktif: Bali Day Tours, Bali Tour Package, Activities Tour, Private Transport.
-- Dua produk belum siap: Attraction Ticket dan Car & Moto Bike Rentals. Keduanya tampil sebagai teks non-klik dengan penanda `(Maintenance)` 9px; bukan link disabled yang masih memiliki href.
+- Car & Moto Bike Rentals tetap belum siap dan tampil sebagai teks non-klik dengan penanda `(Maintenance)` 9px; bukan link disabled yang masih memiliki href. Attraction Ticket telah aktif sebagai katalog tersendiri.
 - Urutan item mengikuti urutan yang ditetapkan pengguna. Tidak menampilkan halaman maintenance sebagai tujuan navigasi.
