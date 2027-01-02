@@ -32,6 +32,6 @@ const cards=groups.map(group=>{
  </article>`}).join('')}</div></section>`;
 }).join('\n');
 if((cards.match(/class="tc-card"/g)||[]).length!==records.length)throw new Error('Rendered catalog card count does not match product data');
-const output=template.replace(marker,cards);
+const output=template.replace(marker,cards).replace('<meta name="robots" content="noindex,follow">','');
 fs.writeFileSync('bali-one-day-tour.html',output);
 console.log('Generated bali-one-day-tour.html with '+records.length+' published One Day Tour landing pages.');
