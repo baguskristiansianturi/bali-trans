@@ -201,6 +201,10 @@ jobs:
         shell: bash
         run: node scripts/bedugul-hero-smoke.mjs
 
+      - name: Run Lovina One Day Tour responsive tests (four viewports)
+        shell: bash
+        run: node scripts/lovina-one-day-tour-smoke.mjs
+
       - name: Run Ubud and Bedugul One Day Tour responsive tests
         shell: bash
         run: node scripts/ubud-bedugul-tour-smoke.mjs
