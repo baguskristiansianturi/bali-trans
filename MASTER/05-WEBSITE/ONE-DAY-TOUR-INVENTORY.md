@@ -1,3 +1,9 @@
+
+
+## Pilihan terkait Ubud and Bedugul Tour — 2 Januari 2027
+
+- Section rekomendasi pada halaman Ubud and Bedugul Tour berisi delapan opsi: Full Day Ubud Tour dan Ubud and Kintamani Tour berlabel **Normal Trip**; enam rute kombinasi lainnya berlabel **Long Trip · Combination Trip**.
+- Kedelapan kartu merupakan opsi katalog/rekomendasi, bukan bukti halaman detail telah dibuat. Kartu yang belum memiliki landing page khusus ditampilkan non-interaktif agar tidak mengarah ke URL yang belum tersedia.
 # Inventaris Halaman One Day Tour
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
