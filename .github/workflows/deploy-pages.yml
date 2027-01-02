@@ -27,10 +27,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Render all One Day Tour pages from the single master
-        run: node scripts/build-one-day-tour-pages.mjs
       - name: Build One Day Tour catalogue from published product data
         run: node scripts/build-one-day-tour-catalog.mjs
+      - name: Check all One Day Tour pages use the master runtime
+        run: node scripts/one-day-tour-master-smoke.mjs
       - name: Check One Day Tour master structure
         run: node scripts/one-day-tour-master-smoke.mjs
       - name: Check populated One Day Tour master preview
