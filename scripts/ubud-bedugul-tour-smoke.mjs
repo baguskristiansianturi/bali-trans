@@ -34,8 +34,7 @@ try {
       return {
         width: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
-        sections: document.querySelectorAll('main.one-day-tour-page > section[data-template-section]').length
-          + document.querySelectorAll('main.one-day-tour-page > section [data-template-section="frequently-asked-questions"]').length,
+        sections: document.querySelectorAll('main.one-day-tour-page > section[data-template-section]').length,
         destinationCards: document.querySelectorAll('[data-template-section="featured-destinations"] .tour-recommendation-card').length,
         relatedCards: document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card').length,
         relatedTitles: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-body strong')].map(node => node.textContent.trim()),
@@ -43,7 +42,7 @@ try {
         relatedRows: document.querySelectorAll('[data-template-section="related-one-day-tours"] > .tour-recommendation-row').length,
         relatedCardsOutsideRow: [...document.querySelectorAll('[data-template-section="related-one-day-tours"] .tour-recommendation-card')].filter(card => !card.parentElement.matches('.tour-recommendation-row')).length,
         itineraryStops: document.querySelectorAll('[data-template-section="tour-itinerary"] .tour-timeline-item').length,
-        faqItems: document.querySelectorAll('[data-template-section="frequently-asked-questions"] details').length,
+        faqItems: document.querySelectorAll('[data-template-section="why-choose-this-tour"] .tour-faq-panel details').length,
         packageCards: document.querySelectorAll('[data-template-section="tour-packages"] .tour-package-card').length,
         relatedColumns: gridColumns('[data-template-section="related-one-day-tours"] .tour-recommendation-row'),
         destinationColumns: gridColumns('[data-template-section="featured-destinations"] .tour-recommendation-row'),
@@ -54,7 +53,7 @@ try {
         robots: document.querySelector('meta[name="robots"]')?.content
       };
     });
-    assert.equal(result.sections, 12, 'All 12 One Day Tour master sections must be present');
+    assert.equal(result.sections, 11, 'Exactly the 11 approved One Day Tour master sections must be present');
     assert.equal(result.destinationCards, 4, 'Exactly four main destinations must be rendered');
     assert.equal(result.relatedCards, 9, 'Exactly nine Ubud-related tours must be rendered');
     assert.equal(result.relatedRows, 1, 'All related tour cards must use the shared recommendation row');
