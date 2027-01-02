@@ -4,7 +4,7 @@ Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. G
 
 **Jumlah halaman produk yang sudah dibuat: 9**
 
-Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL lama `bali-one-day-tour.html` menjadi redirect noindex ke katalog baru; URL lebih lama `full-day-tour-bali.html` tetap dipensiunkan.
+Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL katalog lama `bali-one-day-tour.html` telah dihapus sepenuhnya dan tidak lagi dibuat oleh generator; tidak ada redirect atau tautan aktif ke URL tersebut.
 
 > Template master dan katalog One Day Tour tidak dihitung sebagai halaman produk. Ide/rencana tur, kartu katalog tanpa halaman detail khusus, serta placeholder juga tidak dihitung.
 
@@ -177,7 +177,7 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - Nama publik katalog diubah menjadi **Bali Day Tours**.
 - SEO title: `Bali Day Tours – Private Full-Day Trips | Bali Trans`; H1: `Bali Day Tours`.
 - Deskripsi pembuka berbahasa Inggris menjelaskan full-day sightseeing options, destinations, itineraries, durations, dan inclusions. Full-Day Tour serta One-Day Tour dipakai sebagai variasi istilah secara natural.
-- URL kanonis baru: `bali-day-tours.html`. URL `bali-one-day-tour.html` tetap disediakan sebagai redirect ke URL baru; jumlah sembilan halaman produk dan klasifikasi kategori tidak berubah.
+- URL kanonis: `bali-day-tours.html`. URL lama `bali-one-day-tour.html` dan script bernama `assets/js/bali-one-day-tour.js` dihapus; generator tidak lagi membuat file URL lama. Script katalog kini bernama `assets/js/bali-day-tours.js`. Jumlah sembilan halaman produk dan klasifikasi kategori tidak berubah.
 - Master katalog: `bali-day-tours-template.html`; generator: `scripts/build-one-day-tour-catalog.mjs`.
 - Deployment dan tes untuk perubahan ini menunggu verifikasi workflow dan URL publik.
 
@@ -190,3 +190,11 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - [x] GitHub Pages deployment run `53260202377` SUCCESS pada commit `fd2928fe1b7f4d619f47918fd3fed994b6ae74f9`.
 - [x] SEO Monitor run `53260202360` SUCCESS.
 - [!] Validasi repository run `53260202282` FAILURE hanya pada regression terpisah rental master desktop (`Run rental master shell and desktop sticky layout tests`: assertion date strip desktop visible). Build katalog, sinkronisasi, dan browser smoke katalog sebelumnya lulus; kegagalan tidak berasal dari katalog.
+
+
+### Pembersihan URL katalog lama dan script — 2 Januari 2027
+
+- File publik `bali-one-day-tour.html` dihapus; tidak ada redirect yang dibuat.
+- Generator `scripts/build-one-day-tour-catalog.mjs` hanya menghasilkan `bali-day-tours.html`.
+- Script katalog diganti menjadi `assets/js/bali-day-tours.js` dan direferensikan dari `bali-day-tours-template.html`; file `assets/js/bali-one-day-tour.js` dihapus.
+- Smoke test memastikan URL dan script lama tidak ada setelah build.
