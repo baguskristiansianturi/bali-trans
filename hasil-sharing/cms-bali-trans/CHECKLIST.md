@@ -2157,4 +2157,7 @@ Catatan CI tambahan
 - [x] URL kanonis baru `bali-day-tours.html`; URL lama `bali-one-day-tour.html` disiapkan sebagai redirect noindex.
 - [x] Shared navigation, homepage link, private tour links, sitemap, inventaris, generator, dan regression test diarahkan ke URL baru.
 - [x] Empat grup kategori dan sembilan data produk tetap dipertahankan.
-- [ ] Build, smoke test, SEO monitor, GitHub Pages deployment, dan pemeriksaan URL publik harus diverifikasi sebelum dinyatakan selesai.
+- [x] Build master produk dan katalog serta sinkronisasi sembilan produk lulus.
+- [x] Smoke test katalog responsif dan pencarian lulus pada 320/390/768/1280 px; redirect URL lama teruji pada smoke test sumber.
+- [x] GitHub Pages deployment run `53260202377` SUCCESS; SEO Monitor run `53260202360` SUCCESS.
+- [!] Validasi repository run `53260202282` berhenti pada regression terpisah rental master desktop (date strip desktop assertion); tes katalog lulus sebelum langkah tersebut.
