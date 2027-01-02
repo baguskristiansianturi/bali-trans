@@ -510,7 +510,7 @@
       "description": "Temukan kombinasi perjalanan lain dari kawasan Nusa Dua.",
       "cards": [
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://commons.wikimedia.org/wiki/Special:FilePath/NusaDuaBeachBali.jpg?width=1200",
             "alt": "Nusa Dua and Uluwatu Tour"
@@ -518,10 +518,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Nusa Dua and Uluwatu Tour",
           "description": "Pesisir Nusa Dua dan panorama tebing Uluwatu.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waterblow.jpg?width=1200",
             "alt": "Nusa Dua and Tanah Lot Tour"
@@ -529,10 +529,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Nusa Dua and Tanah Lot Tour",
           "description": "Padukan Nusa Dua dengan pura ikonik di pesisir Tanah Lot.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://www.nativeindonesia.com/foto/2020/10/Air-Terjun-Tegenungan.jpg",
             "alt": "Nusa Dua and Denpasar City Tour"
@@ -540,10 +540,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Nusa Dua and Denpasar City Tour",
           "description": "Jelajahi Nusa Dua dan landmark Kota Denpasar.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
             "alt": "Nusa Dua and Seminyak Tour"
@@ -551,10 +551,10 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Nusa Dua and Seminyak Tour",
           "description": "Kombinasikan pantai Nusa Dua dengan kawasan Seminyak.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         },
         {
-          "href": null,
+          "href": "./bali-day-tours.html",
           "image": {
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
             "alt": "Nusa Dua and Canggu Tour"
@@ -562,7 +562,7 @@
           "category": "LONG TRIP · COMBINATION TRIP",
           "title": "Nusa Dua and Canggu Tour",
           "description": "Gabungkan pesisir Nusa Dua dengan kawasan Canggu.",
-          "ctaText": "Pilihan One Day Tour"
+          "ctaText": "Jelajahi katalog"
         }
       ]
     },
