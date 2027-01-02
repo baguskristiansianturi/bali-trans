@@ -140,16 +140,24 @@ try {
       const breadcrumb = hero.querySelector('.tour-breadcrumb');
       const highlights = document.querySelector('.tour-benefits');
       const breadcrumbOffset = Number((breadcrumb.getBoundingClientRect().top - hero.getBoundingClientRect().top).toFixed(2));
+      const heading=hero.querySelector('h1'), description=hero.querySelector('.bt-hero-content > p'), actions=hero.querySelector('.one-day-tour-hero-actions');
+      const gap=(next,previous)=>Number((next.getBoundingClientRect().top-previous.getBoundingClientRect().bottom).toFixed(2));
+      const titleDescriptionGap=gap(description,heading);
+      const descriptionButtonGap=gap(actions,description);
+      const buttonBottomGap=Number((hero.getBoundingClientRect().bottom-actions.getBoundingClientRect().bottom).toFixed(2));
       const heroToHighlights = Number((highlights.getBoundingClientRect().top - hero.getBoundingClientRect().bottom).toFixed(2));
-      return { breadcrumbOffset, heroToHighlights, pairs: pairs.map(([label, previous, next, expected]) => {
+      return { breadcrumbOffset, titleDescriptionGap, descriptionButtonGap, buttonBottomGap, heroToHighlights, pairs: pairs.map(([label, previous, next, expected]) => {
         const a=document.querySelector(previous), b=document.querySelector(next);
         return {label,expected,gap:a&&b?Number((b.getBoundingClientRect().top-a.getBoundingClientRect().bottom).toFixed(2)):null};
       }) };
     });
-    assert.ok(spacingAudit.breadcrumbOffset<=40.5, 'Bedugul breadcrumb must be no more than 40px below Hero top at '+width+'px: '+JSON.stringify(spacingAudit));
+    assert.ok(Math.abs(spacingAudit.breadcrumbOffset-30)<=1, 'Bedugul breadcrumb must sit 30px below Hero top at '+width+'px: '+JSON.stringify(spacingAudit));
+    assert.ok(Math.abs(spacingAudit.titleDescriptionGap-15)<=1, 'Bedugul title-to-description gap must be 15px at '+width+'px: '+JSON.stringify(spacingAudit));
+    assert.ok(Math.abs(spacingAudit.descriptionButtonGap-20)<=1, 'Bedugul description-to-button gap must be 20px at '+width+'px: '+JSON.stringify(spacingAudit));
+    assert.ok(Math.abs(spacingAudit.buttonBottomGap-60)<=1, 'Bedugul button-to-Hero-bottom gap must be 60px at '+width+'px: '+JSON.stringify(spacingAudit));
     assert.ok(Math.abs(spacingAudit.heroToHighlights-40)<=1, 'Bedugul Tour Highlights must start 40px below Hero at '+width+'px: '+JSON.stringify(spacingAudit));
     for (const item of spacingAudit.pairs) assert.ok(item.gap!==null && Math.abs(item.gap-item.expected)<=1, 'Bedugul section spacing mismatch at '+width+'px: '+JSON.stringify(item));
-    console.log('PASS 40px Hero offsets and 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
+    console.log('PASS compact Hero spacing and 60px section rhythm Bedugul '+width+'px '+JSON.stringify(spacingAudit));
 
     console.log('HERO HEIGHT AUDIT ' + width + 'px ' + JSON.stringify({ homepage: master.actualHeight, bedugul: actual.actualHeight, masterShell: master.shellWidth, bedugulShell: actual.shellWidth }));
     assert.ok(Math.abs(actual.actualHeight - master.actualHeight) <= 1, 'Bedugul rendered hero height must match homepage master within 1px at ' + width + 'px: ' + JSON.stringify({ master: master.actualHeight, bedugul: actual.actualHeight }));

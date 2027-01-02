@@ -60,44 +60,48 @@
 
 
 
-/* One Day Tour master spacing — preserve the existing hero dimensions. */
+/* One Day Tour Hero: compact, content-led vertical rhythm shared by every tour page. */
+.one-day-tour-page > .one-day-tour-hero {
+  min-height:0;
+  align-items:flex-start;
+}
 .one-day-tour-page > .one-day-tour-hero .bt-hero-copy {
-  padding-top:40px;
-  padding-bottom:99px;
+  padding:30px 0 60px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content {
+  min-height:0;
+  justify-content:flex-start;
+}
+.one-day-tour-page > .one-day-tour-hero .tour-breadcrumb {
+  margin:0 0 45px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
+  margin:0 0 10px;
+  font-size:13px;
+  line-height:15px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content h1 {
+  margin:0 0 15px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content > p {
+  margin:0;
+}
+.one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions {
+  margin-top:20px;
 }
 .one-day-tour-page .tour-editorial-section {
   margin-top:60px;
 }
-@media (max-width:760px) {
+@media (max-width:1024px) {
   .one-day-tour-page > .one-day-tour-hero .bt-hero-copy {
-    padding-top:40px;
-    padding-bottom:45px;
+    padding:30px 0 60px;
   }
-}
-@media (min-width:1025px) {
-.one-day-tour-page > .one-day-tour-hero .bt-hero-content {
-    justify-content:flex-start;
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-content {
+    min-height:0;
   }
   .one-day-tour-page > .one-day-tour-hero .tour-breadcrumb {
-    margin:0 0 45px;
+    margin-bottom:18px;
   }
-  .one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
-    margin:0 0 10px;
-    font-size:13px;
-    line-height:15px;
-  }
-  .one-day-tour-page > .one-day-tour-hero .bt-hero-content h1 {
-    margin:0 0 20px;
-  }
-  .one-day-tour-page > .one-day-tour-hero .bt-hero-content > p {
-    margin:0;
-  }
-  .one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions {
-    margin-top:50px;
-  }
-  }
-
-@media (max-width:1024px) {
   .one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
     font-size:13px;
   }

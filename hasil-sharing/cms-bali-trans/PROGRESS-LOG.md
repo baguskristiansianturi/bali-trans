@@ -2135,3 +2135,11 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Regression browser test diperbarui: breadcrumb maksimum 40px dari atas Hero, jarak Hero ke Tour Highlights 40px, dan semua gap section setelah Highlights (termasuk Tur terkait ke Editorial) 60px. Assertion lama Editorial 40px dihapus karena sudah tidak sesuai standar baru.
 
 - Label teks di atas judul Hero (`PRIVATE DAY TOUR · BALI`) diseragamkan menjadi 13px pada desktop, tablet, dan mobile. Line-height dan jarak elemen Hero tidak diubah; cache-buster, generator, dan smoke test master disinkronkan.
+
+
+## 2 Januari 2027 — pemadatan tinggi Hero One Day Tour
+- Breadcrumb diposisikan tepat 30px dari batas atas Hero pada desktop, tablet, dan mobile.
+- Jarak judul ke deskripsi menjadi 15px; jarak deskripsi ke tombol menjadi 20px; ruang dari bawah tombol ke batas bawah Hero menjadi 60px.
+- Tinggi Hero kini mengikuti tinggi konten dan jarak tersebut. Minimum height global dan ruang kosong vertikal berlebih dinonaktifkan khusus Hero One Day Tour; tidak ada tinggi tetap baru.
+- Aturan berada di stylesheet master dan diwariskan seluruh halaman hasil generator. Cache-buster, generator, smoke test struktur, serta browser regression diperbarui.
+- Tour Highlights tetap berjarak 40px setelah batas Hero; jarak antar-section setelahnya tetap 60px.

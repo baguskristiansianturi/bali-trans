@@ -45,7 +45,7 @@ for(const file of dataFiles){
  assert.ok(actual,file+' generated main missing');
  assert.equal(actual,expected,file+' generated page structure/content must exactly match the current master and JSON source');
  assert.ok(!actual.includes('ONE-DAY-TOUR:CONTENT:'),file+' has unresolved master slots');
- assert.ok(html.includes('one-day-tour-master.css?v=20270102-tour-eyebrow-13px-1'),file+' must load the current shared master stylesheet');
+ assert.ok(html.includes('one-day-tour-master.css?v=20270102-hero-compact-spacing-1'),file+' must load the current shared master stylesheet');
  for(const dependency of ['assets/css/navigation.css','assets/css/pages/one-day-tour.css','assets/css/pages/one-day-tour-master.css','assets/css/global-shell.css','assets/js/locale.js','assets/js/global-shell.js']){
   assert.ok(html.includes(dependency),file+' generated page is missing shared dependency '+dependency);
  }
@@ -63,12 +63,16 @@ assert.match(baseCss,/\.one-day-tour-page \.tour-benefit>span\s*\{[^}]*border-ra
 assert.match(baseCss,/\.one-day-tour-page \.tour-benefit>span\s*\{[^}]*width:auto[^}]*height:auto/s,'Base Tour Highlights icon must not reserve a circular box');
 console.log('PASS: shared One Day Tour master, '+dataFiles.length+' data records, exact generated-page parity, shared shell dependencies, WhatsApp package CTAs, and unboxed Tour Highlights.');
 
-assert.match(masterCss,/\.tour-breadcrumb\s*\{[^}]*margin:\s*0 0 45px/s,'Hero breadcrumb spacing must account for 70px to the title eyebrow');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.tour-breadcrumb\s*\{[^}]*margin:\s*0 0 45px/s,'Desktop breadcrumb-to-eyebrow rhythm must remain 45px');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-hero-copy\s*\{[^}]*padding:\s*30px 0 60px/s,'Hero copy must use 30px top and 60px bottom content spacing');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-hero-content\s*\{[^}]*min-height:\s*0/s,'Hero content must size to its content rather than a fixed minimum height');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-hero-content h1\s*\{[^}]*margin:\s*0 0 15px/s,'Hero title-to-description spacing must be 15px');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*20px/s,'Hero description-to-button spacing must be 20px');
 assert.match(masterCss,/\.bt-eyebrow\s*\{[^}]*line-height:\s*15px/s,'Hero eyebrow line height must remain 15px for the title rhythm');
 assert.match(masterCss,/\.bt-hero-content h1\s*\{[^}]*margin:\s*0 0 20px/s,'Hero title-to-description spacing must be 20px');
 assert.match(masterCss,/\.one-day-tour-hero-actions\s*\{[^}]*margin-top:\s*50px/s,'Hero description-to-button spacing must be 50px');
 
-assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero(?:\s*>\s*\.bt-hero-copy|\s+\.bt-hero-content)\s*\{[^}]*\b(?:height|min-height|padding)\s*:/s,'Hero spacing must preserve the original global hero sizing and copy padding');
+assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s*\{[^}]*min-height:\s*0/s,'One Day Tour Hero must use content-led height');
 assert.doesNotMatch(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.one-day-tour-hero-actions\s+\.tour-primary-cta\s*\{[^}]*\b(?:min-height|padding)\s*:/s,'Hero spacing must preserve the original CTA dimensions');
 
 assert.match(masterCss,/\.one-day-tour-page\s*>\s*\.one-day-tour-hero\s+\.bt-eyebrow\s*\{[^}]*font-size:\s*13px/s,'Desktop One Day Tour hero eyebrow must be 13px');
