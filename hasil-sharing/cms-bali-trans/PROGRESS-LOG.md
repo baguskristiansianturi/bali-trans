@@ -2048,3 +2048,14 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Memindahkan kartu ke dalam satu `.tour-recommendation-row` yang sama dengan delapan kartu lain. Struktur dan kelas mengikuti kartu master yang sudah ada; tidak ada renderer atau skrip khusus kartu baru.
 - Memperkuat `ubud-bedugul-tour-smoke.mjs` untuk memastikan hanya ada satu row rekomendasi dan seluruh sembilan kartu menjadi anak row tersebut.
 - Status validasi dan deployment menunggu workflow commit perbaikan.
+
+
+## 2 Januari 2027 — pemulihan tampilan master One Day Tour
+
+- [x] Menemukan penyebab halaman master kosong: master tetap menyimpan 11 slot konten sebagai sumber kerangka, tetapi halaman preview tidak memiliki mekanisme untuk mengisi slot tersebut.
+- [x] Mengembalikan demo visual Ubud Cultural Discovery dari versi master terisi yang tersimpan di riwayat Git, bukan mengambil konten produk Bedugul.
+- [x] Menyimpan seluruh 11 bagian demo secara terpisah di `data/one-day-tour-template-preview.json`; data ini hanya untuk preview, bukan sumber produk atau harga aktif.
+- [x] Menambahkan renderer khusus halaman master `assets/js/pages/one-day-tour-template-preview.js`. Renderer hanya berjalan pada `data-template-id="one-day-tour-template"`; halaman turunan tidak memuatnya.
+- [x] Mempertahankan 11 slot pada master agar generator produk dan kesamaan struktur seluruh halaman turunan tetap utuh.
+- [x] Menambahkan smoke test preview dan memasukkannya ke workflow GitHub Pages.
+- [ ] Menunggu hasil workflow, deployment, dan pemeriksaan visual langsung pada URL master.
