@@ -21,8 +21,9 @@ Footer publik dibuat dari satu sumber bersama. Jangan menyalin markup footer ke 
 
 - Semua tautan footer dirakit dari objek rute bersama di `assets/js/global-shell.js`.
 - Navigasi Blog tetap tersedia pada header bersama dan menuju katalog `/blog/`; footer tidak menampilkan tautan Blog.
-- Tautan **Aktivitas & Pengalaman** harus menuju satu katalog kanonis `/things-to-do-bali.html`; jangan menambahkan tautan katalog Activity/Experience/Adventure yang terpisah.
-- Jangan menampilkan halaman placeholder `noindex` sebagai jalur utama footer. Halaman tiket atraksi saat ini belum aktif dan tidak ditautkan dari footer.
+- Kolom **Produk & Layanan** menampilkan lima tautan dalam urutan tetap: **Bali Day Tours**, **Bali Tour Package**, **Bali Activities Tour**, **Bali Private Transport**, dan **Bali Attraction Ticket**.
+- Bali Day Tours menuju `/bali-day-tours.html`; Bali Tour Package menuju `/paket-wisata-bali.html`; Bali Activities Tour menuju `/bali-activity/`; Bali Private Transport menuju `/private-transport.html`.
+- Bali Attraction Ticket menuju katalog aktivitas pada anchor kategori `/bali-activity/#kategori` sampai katalog tiket atraksi khusus tersedia. Jangan mengarang atau menautkan halaman tiket placeholder.
 - Penanganan navigasi SPA hanya boleh mengambil alih tautan yang benar-benar menunjuk dokumen entry `index.html` pada origin dan path homepage yang sama.
 - Tautan ke direktori halaman mandiri seperti `/blog/` harus dibiarkan melakukan navigasi browser normal.
 - URL publik yang sudah digunakan tetap dipertahankan; jangan mengubah struktur URL hanya untuk merapikan kode.
@@ -120,3 +121,10 @@ Footer inner width uses the same global shell tokens as the navbar and homepage 
 ## Kontrak container master — 31 Desember 2026
 
 Footer menggunakan container yang sama dengan navbar dan isi hero: maksimum 1180px, gutter desktop 26px, gutter mobile 12px. Aturan lebar berasal dari satu deklarasi container di `assets/css/global-shell.css`; selector footer tidak boleh mendefinisikan ulang lebar atau margin horizontalnya. Lihat [Master Shell Contract](../02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md).
+
+
+## Penyelarasan Produk & Layanan — 2 Januari 2027
+
+- Footer master menampilkan lima tautan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, dan Bali Attraction Ticket.
+- Tautan katalog menggunakan halaman yang sudah tersedia. Bali Attraction Ticket sementara menuju bagian kategori katalog aktivitas (`/bali-activity/#kategori`), bukan halaman tiket terpisah yang belum ada.
+- Browser smoke memeriksa teks, urutan, dan tujuan kelima tautan pada setiap halaman shared-shell.
