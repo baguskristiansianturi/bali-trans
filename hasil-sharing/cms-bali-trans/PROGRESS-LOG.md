@@ -2072,3 +2072,13 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - GitHub Actions run `53282322914` — build dan deploy GitHub Pages SUCCESS. URL katalog: https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html
 - Memperkuat source smoke untuk memeriksa dependensi shared CSS/JS, selain exact parity markup yang sudah ada.
 - Batas verifikasi: pemeriksaan visual manual independen per URL belum dilakukan; tidak mengklaim semua tampilan sudah dilihat satu per satu.
+
+
+## 2 Januari 2027 — CTA WhatsApp pada kartu harga Bali Day Tours
+
+- Mengubah CTA pada seluruh kartu paket harga menjadi ikon WhatsApp + teks `Tanya paket ini`.
+- Implementasi dipusatkan pada renderer master `build-one-day-tour-pages.mjs`; konten tautan WhatsApp per produk tidak diubah sehingga nama paket tetap ikut dalam pesan awal.
+- Master preview juga dirender dengan CTA yang sama. Styling bersama berada di `one-day-tour-master.css`.
+- Memperbarui cache version stylesheet pada 10 data produk dan cache version preview script pada master.
+- Smoke test kini memvalidasi label dan ikon untuk setiap CTA paket, selain exact parity dengan markup master.
+- Status: menunggu hasil workflow CI dan deployment GitHub Pages.
