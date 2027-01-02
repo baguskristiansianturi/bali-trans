@@ -1,4 +1,4 @@
-/* One Day Tour — shared mobile-first page-family stylesheet. */
+/* One Day Tour — single shared mobile-first stylesheet for the master and every product page. */
 body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 .one-day-tour-page{--ink:#172b4d;--body:#52657a;--muted:#718096;--line:#e5eaf0;--pale:#f6f8fb;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .one-day-tour-page *,.one-day-tour-page *::before,.one-day-tour-page *::after{box-sizing:border-box}
@@ -129,9 +129,8 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 }
 
 
-.one-day-tour-preview-banner{position:sticky;top:0;z-index:9999;padding:10px 16px;background:#102d4d;color:#fff;text-align:center;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em}
 
-/* One Day Tour hero actions: retain the page-specific CTA treatment inside the master hero. */
+/* Shared One Day Tour hero actions. */
 .one-day-tour-page .one-day-tour-hero-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;width:100%;max-width:470px;margin-top:20px}
 .one-day-tour-page .one-day-tour-hero-actions .tour-primary-cta{flex:1 1 0;min-width:0;white-space:nowrap}
 .one-day-tour-page .one-day-tour-hero-actions .one-day-tour-booking-cta{background:#fff;color:#172b4d!important}
@@ -202,7 +201,7 @@ body.bt-one-day-tour-page{margin:0;padding:0;background:#fff}
 body.bt-one-day-tour-page .bt-site-footer{margin-block-start:50px}
 
 
-/* Desktop Bedugul itinerary: timeline left, practical travel information right. */
+/* Shared One Day Tour itinerary: timeline left, practical travel information right. */
 @media(min-width:1025px){
  .one-day-tour-page .tour-itinerary-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:20px;align-items:start}
  .one-day-tour-page .tour-timeline{width:100%;max-width:none;margin:0}
@@ -211,7 +210,7 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:50px}
 
 
 
-/* Bedugul offer: three sibling columns on desktop, stacked on tablet/mobile. */
+/* Shared One Day Tour package layout: three sibling columns on desktop, stacked on tablet/mobile. */
 .one-day-tour-page .tour-pricing-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
 .one-day-tour-page .tour-pricing-explainer{min-width:0;padding:22px;border:1px solid var(--line);border-radius:12px;background:#f8fafb}
 .one-day-tour-page .tour-pricing-explainer h3{margin:0 0 14px;color:var(--ink);font-size:19px;font-weight:650;line-height:1.35}
@@ -260,7 +259,7 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:50px}
 }
 
 
-/* Final visual override: keep the Bedugul reasons and FAQ completely open, not card-like. */
+/* Shared One Day Tour Why/FAQ layout: open editorial presentation. */
 .one-day-tour-page .tour-why-faq-section .tour-why-faq-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
 .one-day-tour-page .tour-why-faq-section .tour-why-panel,
 .one-day-tour-page .tour-why-faq-section .tour-faq-panel{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
@@ -319,3 +318,119 @@ body.bt-one-day-tour-page .bt-site-footer{margin-block-start:50px}
 .one-day-tour-page .tour-editorial-section{margin-top:40px;padding:60px 0 0;border-top:1px solid #e7edf1}
 .one-day-tour-page .tour-editorial-inner{width:100%;margin:0}
 @media(max-width:700px){.one-day-tour-page .tour-editorial-section{padding-top:42px}}
+
+
+/* One Day Tour master visual rules.
+   Shared by the visual master preview and every published One Day Tour page.
+   Keep hero and closing CTA colors owned by their own component styles. */
+/* Recommendation-card category labels: one consistent 11px lowercase rule on every viewport and every One Day Tour page. */
+.one-day-tour-page .tour-recommendation-overlay small {
+  font-size: 11px !important;
+  text-transform: lowercase;
+}
+
+.one-day-tour-page > section:not(.bt-hero):not(.tour-final-cta) :is(h2,h3,h4,summary,.tour-benefit strong,.tour-info-row strong,.tour-review-author strong,.tour-recommendation-body strong,.one-day-tour-package-price strong) {
+  color: #000;
+}
+
+.one-day-tour-page > section:not(.bt-hero):not(.tour-final-cta) :is(p,.tour-eyebrow,.tour-package-tag,.tour-benefit p,.tour-section-heading p,.tour-section-intro p,.tour-description-copy p,.tour-timeline-time,.tour-timeline-copy p,.tour-itinerary-note,.tour-recommendation-body small,.tour-recommendation-body > span,.one-day-tour-package-heading p,.one-day-tour-package-price small,.one-day-tour-package-price span,.tour-package-card ul,.tour-info-row small,.tour-why-number,.tour-why-list p,.tour-why-intro,.tour-faq-intro,.tour-faq-grid p,.tour-reviews-heading p,.tour-review-author span,.tour-review-quote,.tour-review-package,.tour-review-preview-note,.tour-editorial-inner p) {
+  color: rgba(0, 0, 0, .8);
+}
+
+/* Keep non-hero action labels legible and preserve their existing CTA treatment. */
+.one-day-tour-page > section:not(.bt-hero):not(.tour-final-cta) .tour-primary-cta {
+  color: #fff;
+}
+
+/* Package-card WhatsApp action is owned by the One Day Tour master. */
+.one-day-tour-page .one-day-tour-package-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.one-day-tour-page .one-day-tour-package-cta .fa-whatsapp {
+  flex: 0 0 auto;
+  font-size: 1.15em;
+  line-height: 1;
+}
+.one-day-tour-page .one-day-tour-package-cta span {
+  color: inherit;
+}
+
+/* Tour Highlights: icon, subtitle and description only; no panel or icon-chip backgrounds. */
+ .one-day-tour-page .tour-benefits{
+  margin:40px auto 0;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.one-day-tour-page .tour-benefit{
+  align-items:flex-start;
+  gap:10px;
+  padding:0;
+}
+.one-day-tour-page .tour-benefit>span{
+  display:inline-flex;
+  flex:0 0 auto;
+  width:auto;
+  height:auto;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#66869c;
+  font-size:18px;
+  line-height:1.35;
+}
+
+
+
+/* One Day Tour Hero: compact, content-led vertical rhythm shared by every tour page. */
+.one-day-tour-page > .one-day-tour-hero {
+  min-height:0;
+  align-items:flex-start;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-copy {
+  padding:30px 0 60px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content {
+  min-height:0;
+  justify-content:flex-start;
+}
+.one-day-tour-page > .one-day-tour-hero .tour-breadcrumb {
+  margin:0 0 45px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
+  margin:0 0 10px;
+  font-size:13px;
+  line-height:15px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content h1 {
+  margin:0 0 15px;
+}
+.one-day-tour-page > .one-day-tour-hero .bt-hero-content > p {
+  margin:0;
+}
+.one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions {
+  margin-top:20px;
+}
+.one-day-tour-page .tour-editorial-section {
+  margin-top:60px;
+}
+@media (max-width:1024px) {
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-copy {
+    padding:30px 0 60px;
+  }
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-content {
+    min-height:0;
+  }
+  .one-day-tour-page > .one-day-tour-hero .tour-breadcrumb {
+    margin-bottom:18px;
+  }
+  .one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
+    font-size:13px;
+  }
+}

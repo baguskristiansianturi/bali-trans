@@ -8,20 +8,7 @@ const slots=[...main.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].ma
 if(slots.length!==11||new Set(slots).size!==11)throw new Error('Master must define exactly 11 top-level content slots; found '+slots.length);
 const files=fs.readdirSync(dataDir).filter(x=>x.endsWith('.json')).sort();
 const targets=new Set();
-const masterCssVersion='20270102-shared-category-label-11px-1';
- const baseCssVersion='20270102-category-only-overlay-3';
-
-// Package-card actions are a shared master component: preserve each product's
-// WhatsApp destination while standardizing its visible icon and label.
-function applyPackageCta(section){
- let count=0;
- const html=section.replace(/(<a\b(?=[^>]*\bone-day-tour-package-cta\b)[^>]*>)[\s\S]*?(<\/a>)/gi,(_match,open,close)=>{
-  count++;
-  return open+'<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Tanya paket ini</span>'+close;
- });
- if(!count)throw new Error('tour-packages section must contain at least one .one-day-tour-package-cta');
- return html;
-}
+const cssVersion='20270102-one-day-tour-single-css-1';
 
 for(const file of files){
  const data=JSON.parse(fs.readFileSync(path.join(dataDir,file),'utf8'));
@@ -31,13 +18,12 @@ for(const file of files){
  let rendered=main;
  for(const id of slots){
   if(typeof data.sections?.[id]!=='string')throw new Error(file+' missing section content '+id);
-  const section=id==='tour-packages'?applyPackageCta(data.sections[id]):data.sections[id];
-  rendered=rendered.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',section);
+  rendered=rendered.replace('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->',data.sections[id]);
  }
  if(rendered.includes('ONE-DAY-TOUR:CONTENT:'))throw new Error(file+' contains unresolved master slot');
- const pageHead=data.head.replace(/(one-day-tour-master\.css\?v=)[^\"' ]+/g,'$1'+masterCssVersion).replace(/(one-day-tour\.css\?v=)[^\"' ]+/g,'$1'+baseCssVersion);
- if(!pageHead.includes('one-day-tour-master.css?v='+masterCssVersion))throw new Error(file+' master stylesheet cache version was not updated');
- if(!pageHead.includes('one-day-tour.css?v='+baseCssVersion))throw new Error(file+' base stylesheet cache version was not updated');
+ const pageHead=data.head.replace(/(one-day-tour\.css\?v=)[^\"' ]+/g,'$1'+cssVersion);
+ if(!pageHead.includes('one-day-tour.css?v='+cssVersion))throw new Error(file+' shared stylesheet cache version was not updated');
+ if(pageHead.includes('one-day-tour-master.css'))throw new Error(file+' must not load a separate One Day Tour override stylesheet');
  fs.writeFileSync(data.source_page,pageHead+rendered+data.tail);
  console.log('Generated '+data.source_page);
 }

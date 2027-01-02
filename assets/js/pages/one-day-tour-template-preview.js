@@ -10,13 +10,6 @@
       const section = root.querySelector('[data-template-section="' + id + '"]');
       if (section) section.innerHTML = html;
     }
-    // Keep the master preview visually identical to generated product pages.
-    const packageSection = root.querySelector('[data-template-section="tour-packages"]');
-    if (packageSection) {
-      packageSection.querySelectorAll('a.one-day-tour-package-cta').forEach((button) => {
-        button.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Tanya paket ini</span>';
-      });
-    }
     root.dataset.previewReady = 'true';
     document.documentElement.dataset.oneDayTourPreview = 'ready';
   } catch (error) {

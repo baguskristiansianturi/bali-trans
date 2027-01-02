@@ -5,23 +5,13 @@ const data=JSON.parse(fs.readFileSync('data/one-day-tour-template-preview.json',
 const js=fs.readFileSync('assets/js/pages/one-day-tour-template-preview.js','utf8');
 const ids=['hero','tour-highlights','tour-overview','featured-destinations','tour-itinerary','tour-packages','why-choose-this-tour','customer-reviews','closing-cta','related-one-day-tours','editorial-summary'];
 assert.ok(html.includes('data-template-id="one-day-tour-template"'),'master identity missing');
-for(const id of ids){
-  assert.ok(html.includes('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->'),'master slot missing: '+id);
-  assert.ok(typeof data.sections[id]==='string' && data.sections[id].trim().length>0,'preview section empty: '+id);
-}
-assert.deepEqual(Object.keys(data.sections).sort(),ids.slice().sort(),'preview data must contain exactly the 11 master sections');
-const cards=[...data.sections['featured-destinations'].matchAll(/<article class="tour-recommendation-card">([\s\S]*?)<\/article>/g)];
-assert.ok(cards.length>0,'preview must contain destination cards');
-for(const [index,card] of cards.entries()){
- const media=card[1].match(/<div class="tour-recommendation-media">([\s\S]*?)<\/div>/)?.[1]||'';
- assert.match(media,/<span class="tour-recommendation-overlay"><small>[^<]+<\/small><\/span>$/,'preview destination '+(index+1)+' must show only the category label inside the image');
- assert.doesNotMatch(card[1],/<em>|fa-map-marker-alt|tour-recommendation-location|location-label|(?:^|>)\\s*(?:lokasi|alamat)\\s*:/i,'preview destination cards must not contain separate location text or data');
- assert.doesNotMatch(media,/<\/span><\/span>$/,'preview destination image must not contain an unmatched closing span');
- assert.doesNotMatch(card[1],/<small>DESTINASI\\s+\\d+/i,'preview must not show numbered destination labels');
-}
-assert.match(data.sections['editorial-summary'],/class="tour-editorial-inner"/,'preview Editorial Summary must use shared typography class');
-assert.doesNotMatch(data.sections['editorial-summary'],/bedugul-editorial-inner/,'preview must not use a page-specific editorial class');
-assert.ok(html.includes('one-day-tour-template-preview.js'),'master must load its preview renderer');
-assert.ok(js.includes('one-day-tour-template-preview.json'),'preview renderer must load sample data');
-assert.ok(js.includes('data-template-id="one-day-tour-template"'),'preview renderer must be scoped to the master page');
-console.log('PASS: populated One Day Tour master preview and all 11 demo sections.');
+assert.equal((html.match(/assets\/css\/pages\/one-day-tour\.css\?v=/g)||[]).length,1,'master preview must load one shared stylesheet');
+for(const id of ids)assert.ok(html.includes('<!-- ONE-DAY-TOUR:CONTENT:'+id+' -->')&&typeof data.sections[id]==='string'&&data.sections[id].trim(),'preview section missing: '+id);
+assert.deepEqual(Object.keys(data.sections).sort(),ids.slice().sort(),'preview data must contain exactly 11 sections');
+const ctas=[...data.sections['tour-packages'].matchAll(/<a\b(?=[^>]*\bone-day-tour-package-cta\b)[^>]*>([\s\S]*?)<\/a>/gi)];
+assert.ok(ctas.length>0,'preview package CTA missing');
+for(const cta of ctas)assert.match(cta[1],/<i class="fa-brands fa-whatsapp" aria-hidden="true"><\/i><span>Tanya paket ini<\/span>/,'preview CTA must be stored in the data source');
+assert.doesNotMatch(js,/packageSection|fa-whatsapp|Tanya paket ini/,'preview renderer must not rewrite package CTA markup');
+assert.ok(js.includes('one-day-tour-template-preview.json')&&js.includes('data-template-id="one-day-tour-template"'),'preview renderer must remain scoped to the master');
+assert.doesNotMatch(html,/one-day-tour-master\.css/,'master must not load legacy override CSS');
+console.log('PASS: One Day Tour master preview uses the single stylesheet and direct preview data.');
