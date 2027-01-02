@@ -200,7 +200,7 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 ## Koreksi arsitektur master — 1 Januari 2027
 
 - `one-day-tour-template.html` adalah sumber master; `bedugul-tour.html` adalah halaman turunan/produk yang wajib mengikuti kerangka master.
-- Perubahan visual bersama tidak boleh dibatasi dengan selector khusus `data-template-id="one-day-tour-template"`. Gunakan `assets/css/pages/one-day-tour-master.css` agar aturan master diterapkan ke preview dan halaman turunan.
+- Perubahan visual bersama tidak boleh dibatasi dengan selector khusus `data-template-id="one-day-tour-template"`. Gunakan satu stylesheet keluarga `assets/css/pages/one-day-tour.css` agar aturan master diterapkan ke preview dan seluruh halaman turunan.
 - `bedugul-tour.html` tetap mempertahankan konten produk, metadata SEO, booking CTA, ulasan, itinerary, harga, dan data destinasi. Yang diwariskan adalah kerangka dan aturan desain, bukan konten demo Ubud.
 - Urutan 12 section utama pada template dan Bedugul harus tetap sejalan. Setiap penambahan/pengubahan section pada master wajib direkonsiliasi ke halaman turunan dan diuji agar tidak ada halaman tertinggal.
 - Implementasi statis saat ini menggunakan HTML halaman terpisah; shared stylesheet menjamin perubahan desain/CSS bersama langsung berlaku pada kedua halaman. Propagasi perubahan markup/struktur otomatis lintas halaman masih memerlukan tahap refactor ke shared partial/build renderer dan tidak boleh diklaim otomatis sebelum mekanisme itu tersedia.
@@ -210,7 +210,7 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 
 - Halaman baru: `bali-lovina-tour.html`, dibuat dari salinan struktur `one-day-tour-template.html` dan mempertahankan 12 penanda section master.
 - Lima destinasi sesuai brief: Pantai Lovina, Air Terjun Banyumala, Wanagiri Hidden Hills, Handara Gate, dan Ulun Danu Beratan Temple.
-- Memakai stylesheet dan dependensi master yang sama: `one-day-tour.css`, `one-day-tour-master.css`, `global-shell.css`, `locale.js`, dan `global-shell.js`.
+- Memakai stylesheet keluarga tunggal `one-day-tour.css` dan dependensi bersama `global-shell.css`, `locale.js`, dan `global-shell.js`.
 - Konten itinerary, foto ilustrasi, dan harga diisi sebagai draft awal. Harga diberi penanda ilustrasi dan bukan penawaran final; review tidak direkayasa dan ditandai belum tersedia.
 - CTA hanya menuju anchor paket/itinerary, bukan alur booking aktif.
 - Kartu Lovina pada `full-day-tour-bali.html` kini membuka halaman detail baru; URL ditambahkan ke `sitemap.xml`.
@@ -256,7 +256,7 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 
 ## 2 Januari 2027 — halaman Ubud and Bedugul Tour
 
-- [x] Membuat `ubud-and-bedugul-tour.html` langsung dari `one-day-tour-template.html`, mempertahankan 12 penanda section, shared shell, CSS master, urutan komponen, FAQ accordion, itinerary timeline, panel informasi, dua kartu paket, carousel review demo, CTA, related tours, dan editorial summary.
+- [x] Membuat `ubud-and-bedugul-tour.html` langsung dari `one-day-tour-template.html`, mempertahankan 12 penanda section, shared shell, CSS keluarga bersama, urutan komponen, FAQ accordion, itinerary timeline, panel informasi, dua kartu paket, carousel review demo, CTA, related tours, dan editorial summary.
 - [x] Mengisi empat destinasi utama sesuai brief: Tegalalang Rice Terrace, Ubud Art Market, Ubud Royal Palace, dan Ulun Danu Beratan.
 - [x] Itinerary dimulai dari penjemputan hotel pukul 07.00. Rute estimasi disusun dari Bedugul ke Tegalalang lalu pusat Ubud; jam singgah diberi keterangan estimasi dan dapat berubah menurut area hotel, lalu lintas, cuaca, serta durasi kunjungan.
 - [x] Mengisi tujuh pilihan tur terkait: Full Day Ubud Tour (Normal Trip), Ubud and Kintamani Tour (Normal Trip), serta Ubud and Tanah Lot, Besakih, Canggu, Penglipuran Village, dan Uluwatu (Long Trip · Combination Trip).
@@ -288,7 +288,7 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 ## Penegasan kepemilikan master — 2 Januari 2027
 
 - `one-day-tour-template.html` adalah satu-satunya master keluarga One Day Tour.
-- `bedugul-tour.html` hanya halaman produk turunan, setara dengan delapan halaman One Day Tour lainnya.
+- `bedugul-tour.html` hanya halaman produk turunan, setara dengan sembilan halaman One Day Tour lainnya.
 - Layout keluarga dimiliki `assets/css/pages/one-day-tour.css`; tidak ada file CSS dengan identitas Bedugul yang menjadi dependensi bersama.
 - Perubahan master tidak boleh memerlukan penyalinan perubahan manual ke halaman produk. Mekanisme propagasi otomatis lintas halaman masih harus diselesaikan dan diuji sebelum arsitektur dinyatakan tuntas.
 
@@ -296,10 +296,10 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 ## 2 Januari 2027 — satu master dijalankan pada proses build
 
 - `one-day-tour-template.html` menjadi satu-satunya pemilik kerangka `<main>` dan wrapper 11 section tingkat atas.
-- `scripts/build-one-day-tour-pages.mjs` mengambil isi konten section dari sembilan halaman produk, lalu membangun ulang seluruh `<main>` menggunakan kerangka master. FAQ tetap berada di dalam section Why Choose sesuai struktur desain saat ini.
+- `scripts/build-one-day-tour-pages.mjs` mengambil isi konten section dari sepuluh record produk, lalu membangun ulang seluruh `<main>` menggunakan kerangka master. FAQ tetap berada di dalam section Why Choose sesuai struktur desain saat ini.
 - Workflow GitHub Pages menjalankan renderer sebelum artefak situs diunggah, sehingga perubahan wrapper/urutan/atribut pada master diterapkan pada seluruh halaman produk dalam setiap deployment.
 - File produk mempertahankan head/SEO dan konten masing-masing; bagian dalam section adalah slot konten produk, bukan sumber wrapper section keluarga.
-- Smoke test `scripts/one-day-tour-master-smoke.mjs` memeriksa 11 slot master dan hasil render sembilan halaman.
+- Smoke test `scripts/one-day-tour-master-smoke.mjs` memeriksa 11 slot master dan hasil render sepuluh halaman.
 - Catatan batasan: isi komponen di dalam slot masih berupa markup konten per produk. Pemisahan setiap kartu/field menjadi JSON terstruktur adalah tahap lanjutan; jangan menyebutnya sudah menjadi CMS data murni.
 
 
@@ -307,7 +307,7 @@ Daftar terpusat seluruh halaman produk yang sudah dibuat dipelihara pada [`ONE-D
 
 - Sembilan halaman produk bukan lagi sumber markup. Konten per produk disimpan pada `data/one-day-tours/*.json` bersama head/SEO dan isi konten 11 slot section.
 - `one-day-tour-template.html` adalah satu-satunya pemilik markup kerangka `<main>` dan wrapper 11 section tingkat atas.
-- `scripts/build-one-day-tour-pages.mjs` membaca sembilan JSON, mengisi slot konten pada master, lalu menghasilkan sembilan file HTML saat build/deploy.
+- `scripts/build-one-day-tour-pages.mjs` membaca sepuluh JSON, mengisi slot konten pada master, lalu menghasilkan sepuluh file HTML saat build/deploy.
 - FAQ tetap menjadi subbagian dalam section Why Choose, sesuai desain yang sudah ada.
 - Halaman HTML produk merupakan artefak hasil build dan tidak lagi disimpan sebagai salinan markup sumber di repository.
 

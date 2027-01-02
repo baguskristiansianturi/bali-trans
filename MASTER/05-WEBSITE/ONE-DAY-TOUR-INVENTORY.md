@@ -237,3 +237,12 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 
 - [x] GitHub Pages deployment berhasil (run 53278945845); browser smoke halaman baru lulus pada 320, 390, 768, dan 1280px; tes katalog Bali Day Tours responsif dan pencarian juga lulus.
 - [ ] Validasi repository menyeluruh masih berjalan pada regression homepage carousel dan tes berikutnya; status keseluruhan belum dinyatakan lulus.
+
+
+## Konsolidasi master dan aset keluarga — 2 Januari 2027
+
+- Master struktur tetap `one-day-tour-template.html`; jumlah record turunan yang terdaftar adalah 10, termasuk `bedugul-tour.html`.
+- Semua sepuluh halaman turunan memakai satu stylesheet `assets/css/pages/one-day-tour.css`. `assets/css/pages/one-day-tour-master.css` sudah dihapus setelah seluruh aturan visualnya digabung berurutan ke stylesheet tunggal.
+- Bedugul merupakan halaman turunan penuh. CSS itinerary, paket, Why Choose, FAQ, hero, dan komponen lain yang selector-nya memakai `.one-day-tour-page` berlaku untuk Bedugul dan semua halaman turunan, bukan aturan khusus Bedugul.
+- Markup CTA paket WhatsApp sekarang menjadi bagian dari data `tour-packages`; generator dan preview tidak lagi melakukan transformasi DOM/HTML terpisah.
+- Workflow deploy Pages #7489 berhasil untuk commit `958d018da3bb9e577c81b9daa53a57bda0ddb215`. Browser/source validation #7601 masih berjalan saat catatan ini diperbarui.

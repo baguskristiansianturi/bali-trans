@@ -1,6 +1,6 @@
 # Master Template — One Day Tour
 
-**Status:** Satu master aktif; sembilan halaman produk dibangun dari data JSON saat build. Validasi renderer dan deployment GitHub Pages berhasil.  
+**Status:** Satu master aktif; sepuluh halaman produk dibangun dari data JSON saat build. Validasi renderer dan deployment GitHub Pages berhasil.  
 **Halaman master:** `one-day-tour-template.html`  
 **Contoh halaman turunan:** `bedugul-tour.html` (konten produk, bukan acuan desain/master)  
 **Template shell:** [Master Shell Contract](./02-DESIGN-SYSTEM/MASTER-SHELL-CONTRACT.md)
@@ -36,14 +36,14 @@ CSS yang dimuat halaman:
 - `assets/css/navigation.css` hanya untuk ukuran minimum opsi locale yang dipakai header bersama.
 - `assets/css/global-shell.css` untuk seluruh navbar, sticky behavior, hero master, dan footer.
 - `assets/css/pages/one-day-tour.css` untuk layout dan komponen bersama seluruh keluarga One Day Tour yang scoped di `.one-day-tour-page`.
-- `assets/css/pages/one-day-tour-master.css` untuk aturan visual master lintas halaman, termasuk palet editorial; file ini harus dimuat oleh master preview dan seluruh halaman turunan.
+- Seluruh aturan visual keluarga, termasuk palet editorial, hero, itinerary, paket, Why/FAQ, dan review, berada di `assets/css/pages/one-day-tour.css`. Tidak ada stylesheet override kedua.
 
 `assets/css/styles.css` tidak boleh dimuat pada template ini karena merupakan entry point gabungan dengan aturan lama halaman Dolphin dan homepage yang tidak diperlukan. `footer.css` juga tidak diperlukan; footer modern sepenuhnya dimiliki global shell.
 
 JavaScript yang dipakai:
 - `global-shell.js`: satu-satunya pemilik navbar/footer dan interaksinya.
 - `locale.js`: terjemahan halaman dan dukungan bahasa.
-- `bedugul-live.js`: pemuatan data CMS/preview, metadata, itinerary, FAQ, harga, dan konten halaman.
+- `one-day-tour-template-preview.js`: memuat data contoh hanya pada halaman master preview; tidak dimuat pada halaman produk.\n- `bedugul-live.js` dan `bedugul-reviews.js`: integrasi CMS/live dan navigasi review yang khusus untuk halaman turunan Bedugul; bukan dependensi layout bersama dan tidak boleh dimuat ke semua tur.
 
 CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"]`, `.bt-hero-content > p`, dan gambar `.bt-hero-bg`. Jangan menyisakan selector lama `.dolphin-*`, `.tour-hero-content`, `.tour-hero-subtitle`, atau `.tour-hero-facts` yang tidak ada pada markup master.
 
@@ -104,11 +104,11 @@ CMS hero harus memperbarui `#tour-title`, `.tour-breadcrumb [aria-current="page"
 
 ## Koreksi arsitektur aktif — 2 Januari 2027
 
-`one-day-tour-template.html` adalah satu-satunya sumber markup kerangka dan wrapper 11 section tingkat atas. Konten spesifik setiap produk berada di `data/one-day-tours/*.json`; `scripts/build-one-day-tour-pages.mjs` mengisi slot konten master dan menghasilkan sembilan HTML produk saat build/deploy. File HTML produk tidak lagi menjadi sumber markup atau master. `bedugul-tour.html` hanya nama output untuk produk Bedugul, setara dengan delapan produk lain. FAQ tetap menjadi subbagian Why Choose. Stylesheet keluarga adalah `assets/css/pages/one-day-tour.css`; tidak ada lagi stylesheet Bedugul yang menjadi sumber desain keluarga.
+`one-day-tour-template.html` adalah satu-satunya sumber markup kerangka dan wrapper 11 section tingkat atas. Konten spesifik setiap produk berada di `data/one-day-tours/*.json`; `scripts/build-one-day-tour-pages.mjs` mengisi slot konten master dan menghasilkan sepuluh HTML produk saat build/deploy. File HTML produk tidak lagi menjadi sumber markup atau master. `bedugul-tour.html` hanya nama output untuk produk Bedugul, setara dengan sembilan produk lain. FAQ tetap menjadi subbagian Why Choose. Stylesheet keluarga adalah `assets/css/pages/one-day-tour.css`; tidak ada lagi stylesheet Bedugul yang menjadi sumber desain keluarga.
 
 
 ## Ketentuan sumber tunggal yang berlaku
 
-- Jangan gunakan halaman produk Bedugul, CSS lama Bedugul, atau script Bedugul sebagai referensi desain untuk halaman One Day Tour.
-- Perubahan markup/wrapper/urutan section dilakukan hanya di `one-day-tour-template.html` dan otomatis masuk ke sembilan output melalui renderer.
+- Bedugul adalah halaman turunan One Day Tour dan wajib mengikuti struktur serta stylesheet bersama. Konten dan integrasi khusus Bedugul boleh menjadi referensi data/fungsi produk, tetapi tidak boleh menjadi stylesheet atau layout terpisah untuk keluarga.
+- Perubahan markup/wrapper/urutan section dilakukan hanya di `one-day-tour-template.html` dan otomatis masuk ke seluruh sepuluh output melalui renderer.
 - Data tiap produk diedit pada JSON masing-masing di `data/one-day-tours/`; bukan dengan mengedit output HTML hasil build.
