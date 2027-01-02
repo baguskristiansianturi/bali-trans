@@ -1,3 +1,11 @@
+## 3 Januari 2027 — Rafting & Ubud Tour
+
+- [x] Menambahkan produk kombinasi Rafting & Ubud sebagai halaman detail One Day Tour dari data semantik `data/one-day-tours/rafting-and-ubud-tour.json`.
+- [x] Menggunakan desain dan struktur One Day Tour yang sudah ada: `one-day-tour-template.html`, stylesheet keluarga, shared shell, dan tepat 11 section; tidak membuat layout tandingan.
+- [x] Konten mencakup Ayung River Rafting, Tegallalang Rice Terrace, Ubud Royal Palace, Ubud Art Market, itinerary ilustratif, dua opsi paket tanpa harga rekaan, FAQ keselamatan, dan review demo berlabel demo.
+- [x] Menyelaraskan generator, validasi sinkronisasi, katalog Bali Day Tours, homepage manifest, sitemap, inventaris, dan page ownership.
+- [ ] Menunggu validasi browser, build, deployment GitHub Pages, serta pemeriksaan URL publik.
+
 ## 3 Januari 2027 — penyempurnaan kartu destinasi mobile dan regression browser
 
 - [x] Mempertahankan layout horizontal kartu Related One Day Tours seperti sebelumnya; rasio 35% hanya berlaku untuk kartu pada Featured Destinations.
