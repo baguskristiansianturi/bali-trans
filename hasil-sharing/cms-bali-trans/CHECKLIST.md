@@ -1,3 +1,14 @@
+## 2 Januari 2027 — penyederhanaan master One Day Tour
+
+- [x] Master `one-day-tour-template.html` diisi langsung dengan HTML contoh dari data preview; tidak lagi memiliki slot kosong atau memerlukan runtime preview renderer.
+- [x] Sepuluh halaman produk One Day Tour disimpan sebagai HTML statis di root repository; proses deploy tidak lagi membangun ulang halaman dari JSON.
+- [x] Menghapus generator halaman One Day Tour, runtime preview JS/data, dan smoke test khusus preview.
+- [x] Workflow validasi tidak lagi menjalankan generator; smoke test master hanya memeriksa struktur HTML master, stylesheet keluarga, dan shell global.
+- [x] Data JSON produk dipertahankan untuk metadata katalog yang masih digunakan; tidak dihapus atau diubah dalam pekerjaan ini.
+- [ ] Menunggu validasi dan deployment GitHub Pages pada commit perubahan ini.
+
+---
+
 ## 2 Januari 2027 — sinkronisasi desain seluruh halaman turunan One Day Tour
 
 - Master `one-day-tour-template.html` tetap menjadi satu-satunya acuan markup keluarga One Day Tour; seluruh 10 halaman turunan dirender ulang oleh `scripts/build-one-day-tour-pages.mjs` dari 11 slot master dan data JSON masing-masing.

@@ -352,3 +352,10 @@ Source smoke dan browser smoke keluarga One Day Tour lulus pada commit `f75e5db0
 ## 2 Januari 2027 — pemulihan markup tautan kartu tur terkait
 
 - Master preview mengembalikan elemen CTA kartu tur terkait ke markup `<em>` dan label `Lihat pilihan tour`, sama seperti markup halaman turunan. Tidak ada perubahan CSS, desain, isi kartu, atau struktur section.
+
+
+## Penyederhanaan implementasi — 2 Januari 2027
+
+- `one-day-tour-template.html` memuat HTML contoh secara langsung dan dapat dibuka tanpa JavaScript renderer khusus.
+- Halaman turunan adalah file HTML statis; struktur halaman tidak dibuat ulang saat deployment. Semua halaman keluarga memuat `assets/css/pages/one-day-tour.css` dan shell global yang sama.
+- Generator halaman, runtime preview master, serta smoke test khusus preview dihapus. Workflow validasi memeriksa master statis dan menjalankan tes halaman/katalog yang relevan.
