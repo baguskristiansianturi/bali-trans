@@ -136,7 +136,7 @@ for (const file of files) {
   }
 
   const closing = getSection(main, 'closing-cta').inner;
-  assert.ok(closing.includes('tour-final-cta') && /<a\b/.test(closing), data.source_page + ' closing CTA structure differs from master');
+  assert.ok(closing.includes('tour-eyebrow') && /<h2\b/.test(closing) && /<p\b/.test(closing) && /<a\b/.test(closing), data.source_page + ' closing CTA structure differs from master');
 
   const related = getSection(main, 'related-one-day-tours').inner;
   assert.ok(related.includes('tour-section-heading') && related.includes('tour-recommendation-row'), data.source_page + ' related tours structure differs from master');
