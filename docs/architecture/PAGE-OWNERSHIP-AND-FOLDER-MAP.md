@@ -133,7 +133,7 @@ Transport Services source assets now live under `produk-dan-layanan/transport-se
 | `bali-activities-tour.html` | Bali Activities Tour | KEEP; focused catalogue for bookable activities and experiences |
 | `bali-activity/index.html` | Legacy activity route | REDIRECT/NOINDEX to `/bali-activities-tour.html` |
 | `bali-adventure-activities.html` | Legacy filtered alias | REDIRECT; retain compatibility |
-| `tiket-atraksi-bali.html` | Attraction Ticket | NOINDEX/REVIEW; ticket fulfilment placeholder |
+| `tiket-atraksi-bali.html` | Attraction Ticket | KEEP; public attraction-ticket catalogue using shared Bali Day Tours design; six curated attraction cards, enquiry-led until Bali Trans ticket rates and fulfilment are confirmed |
 | `watersport-tanjung-benoa.html` and individual `watersport-*.html` products | Activity detail pages | KEEP as detail routes; operator, rate, availability, and fulfilment remain subject to verification |
 | `watersport-checkout.html` | Watersport checkout | NOINDEX; checkout |
 
