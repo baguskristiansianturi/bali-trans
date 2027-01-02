@@ -2542,3 +2542,12 @@ Catatan CI tambahan
 - [x] Menemukan penyebab workflow terbaru gagal bukan pada CSS: regex pemeriksaan integrasi `bedugul-live.js` dan larangan duplikasi `bedugul-reviews.js` memakai escape titik yang keliru. Pola pemeriksaan diperbaiki pada commit `b353ab1`.
 - [!] File HTML turunan yang tersimpan di branch masih memiliki sebagian markup/script lama; proses build merender ulang output dari master + JSON sebelum sinkronisasi dan upload Pages. Karena itu, pemeriksaan sumber mentah dan hasil artefak deploy harus dibedakan. Belum ada perubahan desain atau CSS dalam audit ini.
 - [ ] Menunggu workflow setelah koreksi regex untuk mengonfirmasi seluruh 10 hasil render, validasi, dan deployment.
+
+
+## 3 Januari 2027 — rebuild seluruh halaman One Day Tour dari master
+
+- [x] Build ulang 10 file HTML turunan satu per satu melalui `scripts/build-one-day-tour-pages.mjs` menggunakan `one-day-tour-template.html` dan data JSON masing-masing.
+- [x] Semua hasil memakai breadcrumb dan kerangka 11 section dari master, stylesheet keluarga yang sama, serta script interaksi bersama dari master. Adapter CMS Bedugul tetap dipertahankan sebagai integrasi konten khusus yang sudah ada.
+- [x] Smoke sinkronisasi seluruh 10 halaman lulus pada deploy run `53326719946`; katalog, master structure, dan atomic publication smoke juga lulus.
+- [x] Hasil HTML yang dibangun kini disimpan kembali ke repository oleh workflow, bukan hanya berada di artefak build sementara.
+- [x] GitHub Pages deployment run `53326719946` selesai **success**.
