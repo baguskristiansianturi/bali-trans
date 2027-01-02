@@ -22,7 +22,7 @@
 
 Dokumen ini adalah daftar terpusat halaman produk **One Day Tour** Bali Trans. Gunakan dokumen ini untuk menghitung halaman yang sudah dibuat dan menjawab permintaan daftar halaman. Perbarui setiap kali halaman dibuat, URL berubah, halaman dipensiunkan, atau status publikasinya berubah.
 
-**Jumlah halaman produk yang sudah dibuat: 11**
+**Jumlah halaman produk yang sudah dibuat: 12**
 
 Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-trans/bali-day-tours.html). URL katalog lama `bali-one-day-tour.html` telah dihapus sepenuhnya dan tidak lagi dibuat oleh generator; tidak ada redirect atau tautan aktif ke URL tersebut.
 
@@ -43,6 +43,8 @@ Katalog aktif: [Bali Day Tours](https://baguskristiansianturi.github.io/bali-tra
 | 9 | West and East Nusa Penida Tour | `west-and-east-nusa-penida-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/west-and-east-nusa-penida-tour.html) | Live · deployment #53325996992 |
 | 10 | Nusa Dua and Ubud Tour | `nusadua-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/nusadua-and-ubud-tour.html) | Live · deployment #53325996992 |
 | 11 | Rafting & Ubud Tour | `rafting-and-ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/rafting-and-ubud-tour.html) | Live · deployment run #53335254793 |
+
+| 12 | Ubud Tour | `ubud-tour.html` | [Buka halaman](https://baguskristiansianturi.github.io/bali-trans/ubud-tour.html) | Generated · menunggu deployment terverifikasi |
 
 ## Rencana halaman berikutnya — belum dibuat
 
@@ -251,3 +253,9 @@ Seluruh lima pilihan tur Bedugul terkait kini memiliki halaman detail. East dan 
 - Bedugul merupakan halaman turunan penuh. CSS itinerary, paket, Why Choose, FAQ, hero, dan komponen lain yang selector-nya memakai `.one-day-tour-page` berlaku untuk Bedugul dan semua halaman turunan, bukan aturan khusus Bedugul.
 - Markup CTA paket WhatsApp sekarang menjadi bagian dari data `tour-packages`; generator dan preview tidak lagi melakukan transformasi DOM/HTML terpisah.
 - Workflow deploy Pages #7489 berhasil untuk commit `958d018da3bb9e577c81b9daa53a57bda0ddb215`. Browser/source validation #7601 masih berjalan saat catatan ini diperbarui.
+
+
+## Penambahan Ubud Tour — 3 Januari 2027
+
+- `ubud-tour.html` didaftarkan melalui `data/one-day-tours/ubud-tour.json` dan dibangun dari `one-day-tour-template.html` oleh workflow deploy.
+- Status halaman: terbuat dan lolos render/sinkronisasi master; status live menunggu workflow deployment final dan pemeriksaan URL publik.
