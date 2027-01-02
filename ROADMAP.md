@@ -1046,3 +1046,11 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] Browser regression test setelah perbaikan lulus pada mobile dan desktop: autoplay bergerak, berhenti saat hover/focus, lalu lanjut kembali setelah interaksi selesai.
 - [x] GitHub Pages build dan deploy sukses pada run #7136 untuk commit `b299adedc4f8f62870b31f2ddfdafbfc489e5013`.
 - [!] Validasi penuh tetap berakhir FAILURE pada tes terpisah rental master desktop sticky/date strip; tes khusus carousel promo lulus pada mobile dan desktop. Tidak ada file atau desain halaman sewa mobil yang diubah.
+
+
+## 2 Januari 2027 — penegasan master tunggal One Day Tour
+
+- [x] `one-day-tour-template.html` ditegaskan sebagai satu-satunya master; Bedugul dan seluruh halaman tur lain berstatus halaman turunan.
+- [x] Layout stylesheet bersama dipindahkan dari nama `bedugul-tour.css` ke `assets/css/pages/one-day-tour.css` dan referensi master + sembilan halaman produk diperbarui.
+- [x] Identitas `data-template-name` pada master diseragamkan menjadi `One Day Tour Template`.
+- [ ] Refactor berikutnya wajib menghapus duplikasi markup halaman produk dengan sistem data + generator yang membaca master tunggal; belum boleh diklaim selesai sebelum implementasi, regression test struktur/isi, dan deployment live berhasil diverifikasi.
