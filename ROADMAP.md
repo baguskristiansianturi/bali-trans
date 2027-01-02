@@ -1,3 +1,10 @@
+## 2 Januari 2027 — perbaikan tinggi kartu Wildlife & Nature
+
+- [x] Membatasi judul kartu Bali Bird Park and Ubud Tour dan Bali Safari Park and Ubud Tour agar seimbang maksimal dua baris; mencegah judul panjang membuat kartu memanjang ke bawah.
+- [x] Perbaikan diisolasi pada grup Wildlife & Nature halaman Adventure & Sightseeing Tours; shared master katalog dan kartu kategori lain tidak diubah.
+- [x] Menambahkan browser regression assertion untuk lebar body dan tinggi judul kedua kartu pada lima viewport.
+- [ ] Menunggu browser smoke, validasi CI, deployment GitHub Pages, dan pemeriksaan visual live.
+
 ## 2 Januari 2027 — koreksi jumlah paket Adventure & Sightseeing Tours
 
 - [x] Audit ulang daftar asli pengguna: jumlah yang benar adalah 27 paket (20 Adventure & Outdoor, 6 Wildlife & Nature, 1 Wellness & Dining), bukan 28.

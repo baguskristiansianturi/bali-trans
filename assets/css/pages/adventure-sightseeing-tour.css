@@ -5,3 +5,7 @@
 .bt-adventure-catalog .tc-nav-count{margin-left:5px;color:#8a9aaa;font-size:10px;font-variant-numeric:tabular-nums}
 .bt-adventure-catalog .tc-empty-state{padding:24px 0;text-align:center}
 @media(max-width:640px){.bt-adventure-catalog .tc-adventure-visual>i{font-size:30px}.bt-adventure-catalog .tc-adventure-visual .tc-tag{top:8px;left:8px}}
+
+/* Keep the two long Wildlife & Nature titles compact without changing the shared catalogue card system. */
+.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card-body{min-width:0}
+.bt-adventure-catalog #tc-wildlife-combinations-grid .tc-card h4{min-width:0;max-width:100%;overflow-wrap:normal;word-break:normal;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
