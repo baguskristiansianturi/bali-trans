@@ -442,20 +442,9 @@
     "reviews": {
       "eyebrow": "CERITA PERJALANAN",
       "title": "Ulasan pelanggan",
-      "description": "",
+      "description": "Belum ada ulasan pelanggan terverifikasi untuk perjalanan ini.",
       "ariaLabel": "Ulasan pelanggan West and East Nusa Penida Tour",
-      "items": [
-        {
-          "avatarText": "BT",
-          "name": "Status ulasan",
-          "location": "Belum tersedia",
-          "stars": "",
-          "starsLabel": "",
-          "quote": "Belum ada ulasan pelanggan terverifikasi untuk perjalanan ini.",
-          "package": "Ulasan akan ditampilkan setelah tersedia",
-          "demo": false
-        }
-      ],
+      "items": [],
       "previewNote": ""
     },
     "closing": {
