@@ -143,7 +143,7 @@ for (const file of files) {
   assert.ok((related.match(/<(?:a|article)\b[^>]*class="tour-recommendation-card"/g) || []).length > 0, data.source_page + ' related cards missing');
 
   const editorial = getSection(main, 'editorial-summary').inner;
-  assert.ok(editorial.includes('bedugul-editorial-description') && /<h2/.test(editorial) && /<p/.test(editorial), data.source_page + ' editorial structure differs from master');
+  assert.ok(editorial.includes('tour-editorial-inner') && /<h2/.test(editorial) && /<p/.test(editorial), data.source_page + ' editorial structure differs from master');
 
   assert.ok(html.startsWith(data.head), data.source_page + ' metadata/head differs from its page data');
   assert.ok(html.endsWith(data.tail), data.source_page + ' scripts/tail differs from its page data');
