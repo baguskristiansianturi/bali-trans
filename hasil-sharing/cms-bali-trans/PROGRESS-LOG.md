@@ -1,5 +1,13 @@
 
 
+## 2 Januari 2027 — Nusa Dua and Ubud Tour
+
+- [x] Menambahkan halaman turunan dari master tunggal One Day Tour dengan enam destinasi dan penjemputan hotel pukul 07.00.
+- [x] Lima opsi tur kombinasi terkait ditampilkan sebagai rekomendasi non-interaktif; belum mengarah ke detail yang belum tersedia.
+- [x] Generator halaman/katalog, katalog Bali Day Tours, manifest homepage, sitemap, inventaris (10 halaman), dan page ownership map disinkronkan.
+- [ ] Menunggu source smoke, browser smoke, validasi penuh, dan deployment GitHub Pages.
+
+
 ## 2 Januari 2027 — opsi One Day Tour terkait Ubud
 
 - Memperbarui bagian “Pilihan One Day Tour lainnya” pada data `ubud-and-bedugul-tour.json` menjadi delapan opsi sesuai daftar terbaru pengguna.

@@ -7,8 +7,8 @@ const files=fs.readdirSync('data/one-day-tours').filter(file=>file.endsWith('.js
 const data=files.map(file=>JSON.parse(fs.readFileSync('data/one-day-tours/'+file,'utf8')));
 const links=[...page.matchAll(/<a class="tc-(?:photo|link)" href="\.\/([^"]+\.html)"/g)].map(match=>match[1]);
 
-assert.equal(files.length,9,'expected nine One Day Tour product data files');
-assert.equal(links.length,18,'catalog must render image and detail links for each product');
+assert.equal(files.length,10,'expected ten One Day Tour product data files');
+assert.equal(links.length,20,'catalog must render image and detail links for each product');
 assert.deepEqual([...new Set(links)].sort(),data.map(item=>item.source_page).sort(),'catalog links must exactly match product source pages');
 for(const item of data) assert.ok(page.includes('id="'+item.source_page.replace(/\.html$/,'')+'"'),'catalog must expose a stable anchor for '+item.source_page);
 assert.doesNotMatch(page,/bali-one-day-tour\.html/,'published catalogue must not contain the retired URL');
@@ -44,4 +44,4 @@ for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',co
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
-console.log('Bali Day Tours catalogue smoke passed: nine product pages, exact links, fixed taxonomy, retired route cleanup, and editorial copy of at least 250 words.');
+console.log('Bali Day Tours catalogue smoke passed: ten product pages, exact links, fixed taxonomy, retired route cleanup, and editorial copy of at least 250 words.');

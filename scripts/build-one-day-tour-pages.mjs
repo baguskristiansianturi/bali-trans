@@ -7,7 +7,7 @@ if(!main)throw new Error('Single One Day Tour master main not found');
 const slots=[...main.matchAll(/<!-- ONE-DAY-TOUR:CONTENT:([a-z0-9-]+) -->/g)].map(m=>m[1]);
 if(slots.length!==11||new Set(slots).size!==11)throw new Error('Master must define exactly 11 top-level content slots; found '+slots.length);
 const files=fs.readdirSync(dataDir).filter(x=>x.endsWith('.json')).sort();
-if(files.length!==9)throw new Error('Expected 9 One Day Tour data records; found '+files.length);
+if(files.length!==10)throw new Error('Expected 10 One Day Tour data records; found '+files.length);
 for(const file of files){
  const data=JSON.parse(fs.readFileSync(path.join(dataDir,file),'utf8'));
  if(!data.source_page||typeof data.head!=='string'||typeof data.tail!=='string')throw new Error(file+' missing page metadata shell');

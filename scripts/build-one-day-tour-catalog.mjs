@@ -5,7 +5,7 @@ const template=fs.readFileSync('bali-day-tours-template.html','utf8');
 const marker='<!-- ONE-DAY-TOUR-CATALOG:CARDS -->';
 if(template.split(marker).length!==2)throw new Error('Catalog template must contain exactly one cards marker');
 const files=fs.readdirSync(dataDir).filter(file=>file.endsWith('.json')).sort();
-if(files.length!==9)throw new Error('Expected 9 One Day Tour records; found '+files.length);
+if(files.length!==10)throw new Error('Expected 10 One Day Tour records; found '+files.length);
 const escape=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const groups=[
  {id:'normal',title:'Normal Trip',description:'Pilihan perjalanan utama untuk menikmati kawasan pilihan di Bali.'},

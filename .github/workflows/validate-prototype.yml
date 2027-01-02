@@ -199,6 +199,10 @@ jobs:
         shell: bash
         run: node scripts/ubud-bedugul-tour-smoke.mjs
 
+      - name: Run Nusa Dua and Ubud One Day Tour responsive tests
+        shell: bash
+        run: node scripts/nusadua-ubud-tour-smoke.mjs
+
       - name: Run North Waterfall and Bedugul One Day Tour responsive tests
         shell: bash
         run: node scripts/north-waterfall-bedugul-tour-smoke.mjs

@@ -1,5 +1,14 @@
 
 
+## 2 Januari 2027 — Nusa Dua and Ubud Tour
+
+- [x] Menambahkan halaman turunan dari master tunggal One Day Tour dengan enam destinasi: Nusa Dua Beach, Waterblow, Air Terjun Tegenungan, Tegalalang Rice Terrace, Ubud Art Market, dan Royal Palace Ubud.
+- [x] Itinerary dimulai dari penjemputan hotel pukul 07.00; jam singgah berikutnya merupakan estimasi.
+- [x] Lima opsi tur kombinasi terkait ditampilkan sebagai kartu rekomendasi non-interaktif karena belum ada landing page detail yang terverifikasi.
+- [x] Menyinkronkan generator detail/katalog, katalog Bali Day Tours, manifest homepage, sitemap, inventaris halaman (10 halaman), page ownership map, dan browser smoke.
+- [ ] Menunggu source smoke, browser smoke, validasi penuh, dan deployment GitHub Pages.
+
+
 ## 2 Januari 2027 — opsi One Day Tour terkait Ubud
 
 - Memperbarui bagian “Pilihan One Day Tour lainnya” pada data `ubud-and-bedugul-tour.json` menjadi delapan opsi sesuai daftar terbaru pengguna.
