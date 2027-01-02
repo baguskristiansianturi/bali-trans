@@ -27,7 +27,7 @@ for(const label of ['Normal Trip','Long Trip','Combinations Trip','Trip Antar Pu
 for(const [id,label] of Object.entries({normal:'Normal Trip',long:'Long Trip',combination:'Combinations Trip',island:'Trip Antar Pulau'})){
  const section=page.match(new RegExp('<section class="tc-trip-group"[^>]*data-group="'+id+'"[\\s\\S]*?<\\/section>'))?.[0]||'';
  assert.ok(section.includes('<h3 id="tc-heading-'+id+'">'+label+'</h3>'),id+' heading must match its category');
- const tags=[...section.matchAll(/<span class="tc-tag">([^<]+)<\\/span>/g)].map(m=>m[1]);
+ const tags=[...section.matchAll(/<span class="tc-tag">([^<]+)/g)].map(m=>m[1]);
  assert.ok(tags.length>0,id+' category must contain labelled cards');
  assert.ok(tags.every(tag=>tag===label),id+' card labels must match the category');
 }
