@@ -10,7 +10,7 @@ for(const file of files){
  const data=JSON.parse(fs.readFileSync(path.join('data/one-day-tours',file),'utf8'));
  assert.equal(data.schema_version,3,file+' schema version');
  assert.ok(data.content&&data.seo&&!data.sections&&!data.head&&!data.tail,file+' must be semantic data only');
- assert.doesNotMatch(JSON.stringify(data),/<\/?(?:section|div|article|p|span|a)\b|class\s*=|<svg\b|style\s*=/i,file+' contains HTML/design markup');
+ assert.doesNotMatch(JSON.stringify(data),/<\/?(?:section|div|article|p|span|a)\b|class\s*=|<svg\b|style\s*=|(?:fas|far|fab|fa-solid|fa-brands)\s+fa-/i,file+' contains HTML/design/icon markup');
  assert.equal(data.content.highlights.length,4,file+' highlights must remain four');
  assert.ok(data.content.destinations.cards.length&&data.content.itinerary.items.length,file+' must retain destination and itinerary records');
  assert.equal(data.content.packages.cards.length,2,file+' must retain two package options');

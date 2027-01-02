@@ -115,22 +115,18 @@
     },
     "highlights": [
       {
-        "icon": "fas fa-water",
         "title": "Pesisir Bali Utara",
         "description": "Awali perjalanan dengan suasana pantai dan udara laut Lovina."
       },
       {
-        "icon": "fas fa-waterfall",
         "title": "Alam dan air terjun",
         "description": "Temukan suasana sejuk di kawasan Air Terjun Banyumala."
       },
       {
-        "icon": "fas fa-mountain-sun",
         "title": "Panorama perbukitan",
         "description": "Nikmati sudut pandang dan lanskap hijau di Wanagiri."
       },
       {
-        "icon": "fas fa-route",
         "title": "Lima tempat pilihan",
         "description": "Rangkaian perjalanan dari Lovina hingga kawasan Bedugul."
       }
@@ -243,22 +239,18 @@
         "title": "Informasi perjalanan",
         "rows": [
           {
-            "icon": "fas fa-clock",
             "title": "Durasi perjalanan",
             "description": "Perjalanan panjang satu hari, mulai pagi dan kembali pada malam hari."
           },
           {
-            "icon": "fas fa-map-marker-alt",
             "title": "Area penjemputan",
             "description": "Titik jemput dikonfirmasi berdasarkan lokasi hotel dan cakupan layanan."
           },
           {
-            "icon": "fas fa-cloud-sun",
             "title": "Cuaca dan kondisi alam",
             "description": "Kawasan air terjun dan dataran tinggi dapat basah, berkabut, atau berubah cuaca."
           },
           {
-            "icon": "fas fa-ticket-alt",
             "title": "Tiket masuk dan makan",
             "description": "Periksa rincian paket untuk mengetahui komponen biaya yang sudah termasuk."
           }
@@ -327,8 +319,7 @@
           ],
           "cta": {
             "href": "#tour-itinerary-title",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         },
         {
@@ -374,8 +365,7 @@
           ],
           "cta": {
             "href": "#tour-itinerary-title",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         }
       ]
@@ -468,8 +458,7 @@
       "description": "Rencanakan perjalanan panjang dari pesisir Lovina hingga dataran tinggi Bedugul bersama rombongan Anda.",
       "cta": {
         "href": "#tour-pricing",
-        "label": "Lihat pilihan paket",
-        "icon": "fas fa-arrow-right"
+        "label": "Lihat pilihan paket"
       }
     },
     "related": {

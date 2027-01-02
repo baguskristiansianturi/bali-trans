@@ -112,8 +112,7 @@
       const prototype=benefits.querySelector('.tour-benefit');
       if(prototype){
         const cards=content.benefits.map(item=>{
-          const card=prototype.cloneNode(true),icon=card.querySelector('i');
-          if(icon&&item.icon)icon.className=item.icon;
+          const card=prototype.cloneNode(true);
           const title=card.querySelector('strong'),description=card.querySelector('p');
           if(title)title.textContent=item.title||'';
           if(description)description.textContent=item.description||'';

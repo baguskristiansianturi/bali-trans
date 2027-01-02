@@ -115,22 +115,18 @@
     },
     "highlights": [
       {
-        "icon": "fas fa-car-side",
         "title": "Perjalanan privat",
         "description": "Perjalanan bersama kendaraan dan supir untuk rombongan Anda."
       },
       {
-        "icon": "fas fa-mountain-sun",
         "title": "Suasana dataran tinggi",
         "description": "Nikmati pura tepi danau, gerbang ikonik, dan panorama perbukitan."
       },
       {
-        "icon": "fas fa-route",
         "title": "Rute fleksibel",
         "description": "Susun kunjungan sesuai minat, waktu, dan titik penjemputan."
       },
       {
-        "icon": "fas fa-calendar-day",
         "title": "Praktis dalam sehari",
         "description": "Rangkaian destinasi pilihan dalam satu perjalanan harian."
       }
@@ -220,22 +216,18 @@
         "title": "Informasi perjalanan",
         "rows": [
           {
-            "icon": "fas fa-clock",
             "title": "Durasi perjalanan",
             "description": "Disiapkan sebagai perjalanan satu hari. Lama perjalanan bergantung pada titik penjemputan, pilihan destinasi, dan kondisi lalu lintas."
           },
           {
-            "icon": "fas fa-map-marker-alt",
             "title": "Area penjemputan",
             "description": "Penjemputan dapat dibicarakan untuk area wisata utama Bali. Konfirmasikan lokasi hotel atau villa saat menghubungi tim kami."
           },
           {
-            "icon": "fas fa-cloud-sun",
             "title": "Cuaca dataran tinggi",
             "description": "Udara Bedugul cenderung lebih sejuk. Bawa jaket ringan dan siapkan perlengkapan hujan bila diperlukan."
           },
           {
-            "icon": "fas fa-ticket-alt",
             "title": "Tiket masuk dan makan",
             "description": "Rincian tiket destinasi, makan, dan biaya tambahan akan dijelaskan saat konfirmasi pilihan perjalanan."
           }
@@ -300,8 +292,7 @@
           ],
           "cta": {
             "href": "https://wa.me/628218187917?text=Halo%20Bali%20Trans%2C%20saya%20ingin%20menanyakan%20Paket%20Reguler%20Bedugul%20Tour.",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         },
         {
@@ -343,8 +334,7 @@
           ],
           "cta": {
             "href": "https://wa.me/628218187917?text=Halo%20Bali%20Trans%2C%20saya%20ingin%20menanyakan%20paket%20All%20Inclusive%20Bedugul%20Tour.",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         }
       ]
@@ -467,8 +457,7 @@
       "description": "Ceritakan rencana liburan Anda dan temukan rute Bedugul yang paling sesuai untuk satu hari perjalanan.",
       "cta": {
         "href": "https://wa.me/628218187917?text=Halo%20Bali%20Trans%2C%20saya%20ingin%20merencanakan%20Bedugul%20Tour.",
-        "label": "Hubungi Bali Trans",
-        "icon": "fas fa-arrow-right"
+        "label": "Hubungi Bali Trans"
       }
     },
     "related": {

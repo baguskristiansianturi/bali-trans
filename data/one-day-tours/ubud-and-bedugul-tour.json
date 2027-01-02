@@ -111,22 +111,18 @@
     },
     "highlights": [
       {
-        "icon": "fas fa-car-side",
         "title": "Perjalanan privat",
         "description": "Jelajahi empat destinasi dengan kendaraan privat dan lebih leluasa."
       },
       {
-        "icon": "fas fa-landmark",
         "title": "Budaya Ubud",
         "description": "Temukan pasar seni dan warisan arsitektur kerajaan Ubud."
       },
       {
-        "icon": "fas fa-mountain-sun",
         "title": "Sejuknya Bedugul",
         "description": "Nikmati suasana danau serta pegunungan di dataran tinggi Bali."
       },
       {
-        "icon": "fas fa-clock",
         "title": "Mulai pukul 07.00",
         "description": "Awali perjalanan dari hotel pada pagi hari."
       }
@@ -231,22 +227,18 @@
         "title": "Informasi perjalanan",
         "rows": [
           {
-            "icon": "fas fa-clock",
             "title": "Waktu mulai",
             "description": "Penjemputan hotel mulai pukul 07.00."
           },
           {
-            "icon": "fas fa-map-marker-alt",
             "title": "Area penjemputan",
             "description": "Lokasi hotel dikonfirmasi sebelum perjalanan."
           },
           {
-            "icon": "fas fa-cloud-sun",
             "title": "Cuaca Bedugul",
             "description": "Udara dataran tinggi dapat lebih sejuk dan berkabut."
           },
           {
-            "icon": "fas fa-ticket-alt",
             "title": "Tiket masuk dan makan",
             "description": "Rincian biaya mengikuti paket yang dipilih dan konfirmasi akhir."
           }
@@ -311,8 +303,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         },
         {
@@ -354,8 +345,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         }
       ]
@@ -468,8 +458,7 @@
       "description": "Siapkan tanggal perjalanan dan area hotel Anda untuk mendapatkan penawaran yang sesuai.",
       "cta": {
         "href": "./index.html?page=contact",
-        "label": "Tanyakan Perjalanan",
-        "icon": "fas fa-arrow-right"
+        "label": "Tanyakan Perjalanan"
       }
     },
     "related": {

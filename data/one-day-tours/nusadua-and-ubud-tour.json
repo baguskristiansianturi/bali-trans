@@ -127,22 +127,18 @@
     },
     "highlights": [
       {
-        "icon": "fas fa-car-side",
         "title": "Perjalanan privat",
         "description": "Jelajahi enam tempat pilihan bersama rombongan Anda."
       },
       {
-        "icon": "fas fa-umbrella-beach",
         "title": "Pesisir Nusa Dua",
         "description": "Awali hari dengan pantai dan fenomena ombak Waterblow."
       },
       {
-        "icon": "fas fa-water",
         "title": "Alam dan lanskap",
         "description": "Temukan air terjun serta sawah berundak di kawasan Gianyar."
       },
       {
-        "icon": "fas fa-clock",
         "title": "Mulai pukul 07.00",
         "description": "Penjemputan dimulai dari hotel pada pagi hari."
       }
@@ -274,22 +270,18 @@
         "title": "Informasi perjalanan",
         "rows": [
           {
-            "icon": "fas fa-clock",
             "title": "Waktu mulai",
             "description": "Penjemputan hotel mulai pukul 07.00."
           },
           {
-            "icon": "fas fa-map-marker-alt",
             "title": "Area penjemputan",
             "description": "Lokasi hotel dikonfirmasi sebelum perjalanan."
           },
           {
-            "icon": "fas fa-cloud-sun",
             "title": "Kondisi Waterblow",
             "description": "Semburan ombak bergantung pada kondisi laut dan pasang."
           },
           {
-            "icon": "fas fa-ticket-alt",
             "title": "Tiket masuk dan makan",
             "description": "Rincian biaya mengikuti paket yang dipilih."
           }
@@ -354,8 +346,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         },
         {
@@ -397,8 +388,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         }
       ]
@@ -511,8 +501,7 @@
       "description": "Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda.",
       "cta": {
         "href": "./index.html?page=contact",
-        "label": "Tanyakan Perjalanan",
-        "icon": "fas fa-arrow-right"
+        "label": "Tanyakan Perjalanan"
       }
     },
     "related": {

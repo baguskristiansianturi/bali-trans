@@ -91,22 +91,18 @@
     },
     "highlights": [
       {
-        "icon": "fas fa-water",
         "title": "Air terjun alami",
         "description": "Singgah di Banyumala Twin Waterfall yang dikelilingi hutan tropis."
       },
       {
-        "icon": "fas fa-mountain-sun",
         "title": "Panorama danau kembar",
         "description": "Nikmati lanskap perbukitan dan Danau Buyan–Tamblingan dari Wanagiri."
       },
       {
-        "icon": "fas fa-landmark",
         "title": "Ikon Bedugul",
         "description": "Kunjungi Pura Ulun Danu Beratan di tepi danau pegunungan."
       },
       {
-        "icon": "fas fa-clock",
         "title": "Long trip satu hari",
         "description": "Mulai lebih pagi untuk menghubungkan lima lokasi di Bali Utara."
       }
@@ -226,22 +222,18 @@
         "title": "Informasi perjalanan",
         "rows": [
           {
-            "icon": "fas fa-clock",
             "title": "Durasi perjalanan",
             "description": "Long trip satu hari; siapkan waktu hingga malam hari."
           },
           {
-            "icon": "fas fa-map-marker-alt",
             "title": "Area penjemputan",
             "description": "Lokasi hotel dan jam mulai dikonfirmasi sebelum keberangkatan."
           },
           {
-            "icon": "fas fa-cloud-sun",
             "title": "Cuaca dataran tinggi",
             "description": "Wanagiri, Tamblingan, dan Bedugul dapat sejuk, berkabut, atau hujan."
           },
           {
-            "icon": "fas fa-ticket-alt",
             "title": "Tiket dan perlengkapan",
             "description": "Biaya masuk mengikuti paket yang disepakati. Siapkan alas kaki nyaman, pakaian ganti, dan perlengkapan berendam."
           }
@@ -306,8 +298,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         },
         {
@@ -349,8 +340,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         }
       ]
@@ -463,8 +453,7 @@
       "description": "Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda untuk mendapatkan penawaran yang sesuai.",
       "cta": {
         "href": "./index.html?page=contact",
-        "label": "Tanyakan Perjalanan",
-        "icon": "fas fa-arrow-right"
+        "label": "Tanyakan Perjalanan"
       }
     },
     "related": {

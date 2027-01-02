@@ -111,22 +111,18 @@
     },
     "highlights": [
       {
-        "icon": "fas fa-ship",
         "title": "Speedboat Sanur–Nusa Penida",
         "description": "Perjalanan antar pulau dengan jadwal penyeberangan yang dikonfirmasi operator."
       },
       {
-        "icon": "fas fa-umbrella-beach",
         "title": "Diamond Beach",
         "description": "Menikmati panorama pantai berpasir putih dan tebing di sisi timur Nusa Penida."
       },
       {
-        "icon": "fas fa-camera",
         "title": "Kelingking Beach",
         "description": "Melihat panorama tebing ikonik di pesisir barat Nusa Penida."
       },
       {
-        "icon": "fas fa-water",
         "title": "Angel Billabong & Broken Beach",
         "description": "Mengunjungi formasi alam pesisir di kawasan barat pulau."
       }
@@ -257,22 +253,18 @@
         "title": "Informasi perjalanan",
         "rows": [
           {
-            "icon": "fas fa-clock",
             "title": "Durasi perjalanan",
             "description": "Perjalanan sehari penuh; estimasi kembali ke hotel sekitar 18.30."
           },
           {
-            "icon": "fas fa-map-marker-alt",
             "title": "Penjemputan hotel",
             "description": "Jam penjemputan dan waktu menuju Sanur bergantung pada lokasi hotel."
           },
           {
-            "icon": "fas fa-ship",
             "title": "Speedboat",
             "description": "Jadwal penyeberangan dan check-in mengikuti tiket serta ketentuan operator."
           },
           {
-            "icon": "fas fa-route",
             "title": "Rute pulau",
             "description": "Urutan kunjungan dapat menyesuaikan kondisi jalan, cuaca, dan operasional destinasi."
           }
@@ -337,8 +329,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         },
         {
@@ -380,8 +371,7 @@
           ],
           "cta": {
             "href": "./index.html?page=contact",
-            "label": "Tanya paket ini",
-            "icon": "fa-brands fa-whatsapp"
+            "label": "Tanya paket ini"
           }
         }
       ]
@@ -474,8 +464,7 @@
       "description": "Siapkan tanggal perjalanan, jumlah peserta, dan area hotel Anda untuk mendapatkan penawaran yang sesuai.",
       "cta": {
         "href": "./index.html?page=contact",
-        "label": "Tanyakan Perjalanan",
-        "icon": "fas fa-arrow-right"
+        "label": "Tanyakan Perjalanan"
       }
     },
     "related": {
