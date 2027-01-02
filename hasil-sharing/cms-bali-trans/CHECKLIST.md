@@ -2337,3 +2337,9 @@ Catatan CI tambahan
 - Aturan ukuran ikon mobile yang sebelumnya memberi kotak 30×30 dihapus; grid responsif tetap dipertahankan.
 - Generator memperbarui cache-buster stylesheet dasar pada seluruh halaman turunan; stylesheet master transparan tetap berlaku. Konten, urutan section, dan tautan paket tidak diubah.
 - Smoke test ditambah untuk mendeteksi aturan ikon dengan latar atau ukuran kotak lama.
+
+
+## 2 Januari 2027 — Hero One Day Tour desktop
+- [x] Menetapkan tinggi hero desktop 510 px; jarak atas hero ke breadcrumb 40 px; jarak visual breadcrumb ke judul 70 px (45 px setelah breadcrumb + tinggi eyebrow 15 px + jarak eyebrow 10 px); judul ke deskripsi 20 px; deskripsi ke tombol 50 px; tinggi minimum tombol 46 px.
+- [x] Master HTML dan generator menggunakan versi stylesheet bersama yang sama agar seluruh halaman turunan menerapkan aturan Hero master.
+- [ ] Menunggu workflow khusus perubahan One Day Tour dan verifikasi halaman master serta halaman turunan pada GitHub Pages.

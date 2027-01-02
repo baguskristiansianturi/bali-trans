@@ -57,3 +57,41 @@
   font-size:18px;
   line-height:1.35;
 }
+
+
+/* One Day Tour hero spacing — desktop master contract, inherited by every generated tour. */
+@media (min-width:1025px) {
+  .one-day-tour-page > .one-day-tour-hero {
+    height:510px;
+    min-height:510px;
+    align-items:flex-start;
+  }
+  .one-day-tour-page > .one-day-tour-hero > .bt-hero-copy {
+    padding:40px 0 0;
+  }
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-content {
+    min-height:0;
+    justify-content:flex-start;
+  }
+  .one-day-tour-page > .one-day-tour-hero .tour-breadcrumb {
+    margin:0 0 45px;
+  }
+  .one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
+    margin:0 0 10px;
+    line-height:15px;
+  }
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-content h1 {
+    margin:0 0 20px;
+  }
+  .one-day-tour-page > .one-day-tour-hero .bt-hero-content > p {
+    margin:0;
+  }
+  .one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions {
+    margin-top:50px;
+  }
+  .one-day-tour-page > .one-day-tour-hero .one-day-tour-hero-actions .tour-primary-cta {
+    min-height:46px;
+    padding-top:0;
+    padding-bottom:0;
+  }
+}

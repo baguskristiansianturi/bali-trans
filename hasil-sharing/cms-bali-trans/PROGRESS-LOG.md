@@ -2099,3 +2099,9 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Aturan ukuran ikon mobile yang sebelumnya memberi kotak 30×30 dihapus; grid responsif tetap dipertahankan.
 - Generator memperbarui cache-buster stylesheet dasar pada seluruh halaman turunan; stylesheet master transparan tetap berlaku. Konten, urutan section, dan tautan paket tidak diubah.
 - Smoke test ditambah untuk mendeteksi aturan ikon dengan latar atau ukuran kotak lama.
+
+
+## 2 Januari 2027 — Hero One Day Tour desktop
+- Memperbarui aturan jarak Hero hanya pada shared One Day Tour master stylesheet dan mengatur cache-buster master.
+- Generator memakai cache-buster yang sama saat membangun seluruh halaman turunan dari data JSON; tidak mengubah konten tur atau halaman sewa mobil.
+- Menambahkan assertion smoke untuk tinggi hero dan jarak antar elemen. Validasi dan deployment menunggu workflow push.
