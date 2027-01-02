@@ -1,5 +1,6 @@
 /* Bali Trans — Bali Tour Package cards; hero and catalogue shell reuse the Bali Day Tours master. */
 .btpw-catalog .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.btpw-card[hidden]{display:none!important}
 .btpw-card{min-width:0;overflow:hidden;border:1px solid #e4eaee;border-radius:12px;background:#fff;transition:transform .2s ease,box-shadow .2s ease}
 .btpw-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(24,55,72,.09)}
 .btpw-card-photo{position:relative;display:block;height:220px;overflow:hidden;background:#edf2f4}
