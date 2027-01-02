@@ -142,12 +142,11 @@
         '<p class="bt-footer-tagline">Bali Trans membantu perjalanan Anda di Bali melalui pilihan destinasi, aktivitas, paket wisata, dan layanan transportasi yang praktis. Temukan pengalaman yang sesuai dengan rencana liburan Anda. <a class="bt-footer-about-link" href="' + routes.about + '">Selengkapnya <svg class="bt-footer-about-arrow" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>' +
       '</section>' +
       '<nav class="bt-footer-links bt-footer-products" aria-label="Produk dan layanan"><h2>Produk &amp; Layanan</h2>' +
-        '<a href="' + page('bali-day-tours.html') + '">One Day Tour</a>' +
-        '<a href="' + routes.tours + '">Paket Wisata Multi-Hari</a>' +
-        '<a href="' + page('transport-service.html') + '">Transportasi Privat</a>' +
-        '<a href="' + page('bali-airport-transfer.html') + '">Transfer Bandara</a>' +
-        '<a href="' + page('bali-port-transfer.html') + '">Transfer Pelabuhan</a>' +
-        '<a href="' + page('sewa-mobil-bali.html') + '">Sewa Mobil Bali</a>' +
+        '<a href="' + page('bali-day-tours.html') + '">Bali Day Tours</a>' +
+        '<a href="' + routes.tours + '">Bali Tour Package</a>' +
+        '<a href="' + page('bali-activity/') + '">Bali Activities Tour</a>' +
+        '<a href="' + page('private-transport.html') + '">Bali Private Transport</a>' +
+        '<a href="' + page('bali-activity/#kategori') + '">Bali Attraction Ticket</a>' +
       '</nav>' +
       '<nav class="bt-footer-links bt-footer-customer" aria-label="Layanan pelanggan"><h2>Layanan Pelanggan</h2>' +
         '<a href="' + routes.help + '">Bantuan</a>' +
