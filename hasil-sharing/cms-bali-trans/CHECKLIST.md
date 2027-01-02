@@ -2357,3 +2357,11 @@ Catatan CI tambahan
 - Ukuran Hero kembali mengikuti aturan global yang sudah ada: `min-height:315px`, padding copy `70px 0 69px`, dan `min-height:297px` pada konten. Tidak menetapkan angka tinggi Hero baru.
 - Jarak antar elemen yang masih dipertahankan hanya berupa margin; tidak mengubah dimensi dasar Hero.
 - Menambahkan smoke assertion agar override dimensi/padding tersebut tidak muncul kembali. Deployment menunggu workflow.
+
+
+## 2 Januari 2027 — ukuran label Hero One Day Tour
+- Label `PRIVATE DAY TOUR · BALI` pada Hero diatur maksimal 14px untuk desktop dan 12px untuk mobile/tablet melalui stylesheet master bersama.
+- Tidak mengubah tinggi/padding Hero, jarak antar elemen, judul, deskripsi, maupun tombol.
+- Cache-buster stylesheet diperbarui pada master dan generator agar seluruh halaman turunan mengambil aturan yang sama.
+- Smoke test mengunci ukuran label desktop 14px dan mobile/tablet 12px.
+- Deployment menunggu hasil workflow.

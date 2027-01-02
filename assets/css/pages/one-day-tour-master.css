@@ -70,6 +70,7 @@
   }
   .one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
     margin:0 0 10px;
+    font-size:14px;
     line-height:15px;
   }
   .one-day-tour-page > .one-day-tour-hero .bt-hero-content h1 {
@@ -82,3 +83,9 @@
     margin-top:50px;
   }
   }
+
+@media (max-width:1024px) {
+  .one-day-tour-page > .one-day-tour-hero .bt-eyebrow {
+    font-size:12px;
+  }
+}

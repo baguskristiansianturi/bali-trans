@@ -2118,3 +2118,9 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Ketiga override dimensi tersebut dihapus. Hero kembali memakai ukuran/padding dari `global-shell.css` (min-height 315px; copy padding 70px 0 69px; content min-height 297px), tanpa menetapkan tinggi baru.
 - Margin spacing antar elemen tetap terpisah dari dimensi dasar. Smoke test mengunci agar padding/min-height global dan ukuran CTA tidak dioverride.
 - Menunggu validasi dan deployment commit pemulihan.
+
+
+## 2 Januari 2027 — ukuran label Hero One Day Tour
+- Mengatur `.bt-eyebrow` khusus Hero One Day Tour menjadi 14px pada desktop (min-width 1025px) dan 12px pada mobile/tablet (max-width 1024px).
+- Hanya ukuran teks label yang berubah; tidak menyentuh dimensi Hero, spacing, H1, deskripsi, atau CTA.
+- Versi stylesheet master diperbarui menjadi `20270102-tour-eyebrow-size-1` dan disinkronkan pada template, generator, serta smoke test.
