@@ -2287,3 +2287,14 @@ Catatan CI tambahan
 - [x] Pertahankan satu struktur kartu bersama (`tour-recommendation-card` / `tour-recommendation-body`); tidak membuat skrip render atau komponen khusus Penglipuran.
 - [x] Tambahkan pemeriksaan browser bahwa seluruh sembilan kartu berada di satu baris rekomendasi master dan tidak ada kartu di luar baris.
 - [ ] Menunggu hasil validasi dan deployment.
+
+
+## 2 Januari 2027 — pemulihan tampilan master One Day Tour
+
+- [x] Menemukan penyebab halaman master kosong: master tetap menyimpan 11 slot konten sebagai sumber kerangka, tetapi halaman preview tidak memiliki mekanisme untuk mengisi slot tersebut.
+- [x] Mengembalikan demo visual Ubud Cultural Discovery dari versi master terisi yang tersimpan di riwayat Git, bukan mengambil konten produk Bedugul.
+- [x] Menyimpan seluruh 11 bagian demo secara terpisah di `data/one-day-tour-template-preview.json`; data ini hanya untuk preview, bukan sumber produk atau harga aktif.
+- [x] Menambahkan renderer khusus halaman master `assets/js/pages/one-day-tour-template-preview.js`. Renderer hanya berjalan pada `data-template-id="one-day-tour-template"`; halaman turunan tidak memuatnya.
+- [x] Mempertahankan 11 slot pada master agar generator produk dan kesamaan struktur seluruh halaman turunan tetap utuh.
+- [x] Menambahkan smoke test preview dan memasukkannya ke workflow GitHub Pages.
+- [ ] Menunggu hasil workflow, deployment, dan pemeriksaan visual langsung pada URL master.
