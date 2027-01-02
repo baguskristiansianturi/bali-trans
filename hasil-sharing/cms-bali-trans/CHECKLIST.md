@@ -1,3 +1,13 @@
+## 2 Januari 2027 — katalog Bali Private Transport
+
+- [x] Membuat halaman katalog `bali-private-transport.html` berisi tepat empat layanan: Bali Car Charter, Bali Airport Transfer, Bali Port Transfer, dan Bali Intercity Transfer.
+- [x] Menyamakan desain dengan Bali Day Tours melalui stylesheet master `assets/css/pages/tour-catalog.css`, termasuk hero, breadcrumb, search, service cards, editorial section, CTA, serta layout responsif.
+- [x] Pencarian katalog bekerja melalui skrip halaman tersendiri; seluruh kartu mengarah ke halaman layanan yang sudah ada.
+- [x] Mengarahkan tautan footer Private Transport ke katalog baru; sitemap dan peta kepemilikan halaman diperbarui.
+- [x] Menambahkan `scripts/bali-private-transport-smoke.mjs` dan memasukkannya ke workflow validasi.
+- [ ] Hasil validasi workflow belum diperiksa.
+- [ ] Deployment GitHub Pages dan pemeriksaan tampilan publik desktop/mobile belum dikonfirmasi.
+
 ## 1 Januari 2027 — pembentukan One Day Tour Template
 
 - [x] Menetapkan nama template **One Day Tour Template** dengan identitas teknis `one-day-tour-template`.
