@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { normalizeOneDayTourSection } from './one-day-tour-section-normalizers.mjs';
 
 const dataDir = 'data/one-day-tours';
 const masterHtml = fs.readFileSync('one-day-tour-template.html', 'utf8');
@@ -48,39 +49,7 @@ function timelineInner(html) {
   return null;
 }
 
-function normalizeSectionContent(id, source) {
-  let content = source;
-  if (id === 'hero') {
-    const booking = masterMain.match(/<a class="[^"]*one-day-tour-booking-cta[^"]*"[^>]*>[\s\S]*?<\/a>/i)?.[0]?.match(/<svg\b[\s\S]*?<\/svg>/i)?.[0];
-    const itinerary = masterMain.match(/<a class="[^"]*one-day-tour-itinerary-cta[^"]*"[^>]*>[\s\S]*?<\/a>/i)?.[0]?.match(/<svg\b[\s\S]*?<\/svg>/i)?.[0];
-    for (const [className, svg] of [['one-day-tour-booking-cta', booking], ['one-day-tour-itinerary-cta', itinerary]]) {
-      const re = new RegExp('(<a\\b(?=[^>]*\\bclass="[^"]*' + className + '[^"]*")[^>]*>)([\\s\\S]*?)(<\\/a>)', 'i');
-      content = content.replace(re, (all, open, inside, close) => open + (/<svg\b/i.test(inside) ? inside : inside.trimEnd() + ' ' + svg) + close);
-    }
-    content = content.replace(/(<span class="one-day-tour-hero-photo-credit">[\s\S]*?)\bPexels\b(?![^<]*<\/a>)([\s\S]*?<\/span>)/i,
-      (all, before, after) => before + '<a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a>' + after);
-  }
-  if (id === 'why-choose-this-tour') {
-    content = content.replace(/<section\b(?=[^>]*\bclass="tour-faq-panel")[^>]*>/i, match => match.replace(/^<section\b/i, '<div'));
-    const faqStart = content.indexOf('<div class="tour-faq-panel"');
-    if (faqStart < 0) throw new Error('FAQ component missing in ' + id);
-    const faqEnd = content.indexOf('</section>', faqStart);
-    if (faqEnd < 0) throw new Error('FAQ component is not closed in ' + id);
-    content = content.slice(0, faqEnd) + '</div>' + content.slice(faqEnd + '</section>'.length);
-  }
-
-  if (id === 'tour-itinerary') {
-    const note = content.match(/<p class="tour-itinerary-note"[^>]*>[\s\S]*?<\/p>\s*$/i);
-    if (note) {
-      const text = note[0].trim();
-      const without = content.slice(0, note.index) + content.slice(note.index + note[0].length);
-      content = /<\/div>\s*<article class="tour-info-panel"/i.test(without)
-        ? without.replace(/<\/div>\s*<article class="tour-info-panel"/i, text + '</div><article class="tour-info-panel"')
-        : content;
-    }
-  }
-  return content;
-}
+const normalizeSectionContent = (id, source) => normalizeOneDayTourSection(id, source, masterMain);
 
 const masterOrder = [...masterMain.matchAll(/<section\b[^>]*data-template-section="([^"]+)"/g)].map(match => match[1]);
 const files = fs.readdirSync(dataDir).filter(file => file.endsWith('.json')).sort();
@@ -123,6 +92,7 @@ for (const file of files) {
   const itinerary = getSection(main, 'tour-itinerary').inner;
   const timeline = timelineInner(itinerary);
   assert.ok(timeline && timeline.includes('tour-itinerary-note'), data.source_page + ' itinerary note must be inside the master timeline');
+  assert.equal((itinerary.match(/class="tour-itinerary-note"/g) || []).length, (timeline.match(/class="tour-itinerary-note"/g) || []).length, data.source_page + ' has an itinerary note outside the timeline');
   // timelineInner above verifies that all itinerary notes remain inside the master timeline.
   assert.ok(itinerary.includes('tour-info-panel') && itinerary.includes('tour-timeline-item'), data.source_page + ' itinerary components missing');
 
@@ -152,11 +122,18 @@ for (const file of files) {
 
   const related = getSection(main, 'related-one-day-tours').inner;
   assert.ok(related.includes('tour-section-heading') && related.includes('tour-recommendation-row'), data.source_page + ' related tours structure differs from master');
-  assert.ok((related.match(/<(?:a|article)\b[^>]*class="tour-recommendation-card"/g) || []).length > 0, data.source_page + ' related cards missing');
+  const relatedCards = related.match(/<a\b[^>]*class="[^"]*\btour-recommendation-card\b[^"]*"[^>]*>/gi) || [];
+  assert.ok(relatedCards.length > 0, data.source_page + ' related cards missing');
+  assert.equal((related.match(/<article\b[^>]*class="[^"]*\btour-recommendation-card\b/gi) || []).length, 0, data.source_page + ' related card tag differs from the shared anchor component');
+  for (const card of relatedCards) {
+    if (!/\bhref\s*=/.test(card)) assert.ok(/\btour-recommendation-card-pending\b/.test(card), data.source_page + ' non-linked related card must use the shared pending state');
+  }
 
   const editorial = getSection(main, 'editorial-summary').inner;
   assert.ok(editorial.includes('tour-editorial-inner') && /<h2/.test(editorial) && /<p/.test(editorial), data.source_page + ' editorial structure differs from master');
 
+  assert.equal((html.match(/assets\/css\/pages\/one-day-tour\.css\?v=/g) || []).length, 1, data.source_page + ' must load exactly one shared One Day Tour stylesheet');
+  assert.ok(!/one-day-tour-master\.css|one-day-tour-template\.css|one-day-tour-template-preview\.js/.test(html), data.source_page + ' references a superseded One Day Tour asset');
   assert.ok(html.startsWith(data.head), data.source_page + ' metadata/head differs from its page data');
   assert.ok(html.endsWith(data.tail), data.source_page + ' scripts/tail differs from its page data');
 }
