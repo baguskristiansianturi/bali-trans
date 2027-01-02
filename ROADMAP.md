@@ -1147,3 +1147,14 @@ Homepage smoke #7047 PASS (termasuk redirect Wishlist). Backend #850 PASS (Go te
 - [x] GitHub Pages deployment run `53260202377` SUCCESS pada commit `fd2928fe1b7f4d619f47918fd3fed994b6ae74f9`.
 - [x] Build renderer, sinkronisasi katalog, smoke test responsif/pencarian, dan SEO Monitor run `53260202360` SUCCESS.
 - [!] Validasi repository run `53260202282` gagal hanya pada tes terpisah rental master desktop: assertion date strip harus terlihat di desktop. Seluruh tes katalog yang relevan telah lulus sebelum tes rental tersebut.
+
+
+## 2 Januari 2027 — pembersihan permanen URL dan footer Bali Day Tours
+
+- Menghapus file publik `bali-one-day-tour.html`; tidak mempertahankan redirect.
+- Menghapus output redirect dari generator; hanya `bali-day-tours.html` yang dibuat.
+- Mengganti `assets/js/bali-one-day-tour.js` menjadi `assets/js/bali-day-tours.js`, memperbarui master, dan menghapus file script lama.
+- Membersihkan komentar navigasi lama dan menambahkan regression test bahwa file URL/script lama tidak ada.
+- Footer Produk & Layanan kini memiliki lima tautan berurutan: Bali Day Tours, Bali Tour Package, Bali Activities Tour, Bali Private Transport, Bali Attraction Ticket. Entri Activities yang duplikat tidak dibuat.
+- Bali Attraction Ticket sementara menuju katalog aktivitas `bali-activity/#kategori` karena halaman tiket atraksi terpisah belum tersedia.
+- Browser smoke shared-shell ditambah assertion label, urutan, dan tujuan tautan footer.
