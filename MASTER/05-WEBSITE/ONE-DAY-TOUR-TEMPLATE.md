@@ -66,7 +66,7 @@ Urutan di atas merupakan susunan master saat ini. Jangan memindahkan, menghapus,
 | Navbar, navigasi, menu, pencarian, locale, akun | `assets/js/global-shell.js` | Satu sumber global untuk semua halaman yang menggunakan shell. |
 | Gaya navbar, footer, container, dan geometri hero bersama | `assets/css/global-shell.css` | Jangan ditimpa dengan CSS halaman One Day Tour. |
 | Referensi desain dan struktur | `one-day-tour-template.html` | Satu-satunya master struktur dan desain; semua halaman produk termasuk Bedugul wajib mengikuti master ini. |\n| Halaman master/preview | `one-day-tour-template.html` | Berisi instruksi penggunaan, slot judul/deskripsi, tiga contoh slot destinasi, contoh itinerary, slot paket, FAQ, CTA, ulasan, dan editorial. Tidak boleh berisi harga, destinasi, testimoni, atau CTA Bedugul yang dianggap data master. |
-| Gaya komponen konten One Day Tour | `assets/css/pages/bedugul-tour.css` | Saat ini dimiliki halaman Bedugul; ekstraksi ke stylesheet keluarga baru hanya dilakukan setelah audit pemakai dan validasi tanpa duplikasi. |
+| Gaya komponen konten One Day Tour | `assets/css/pages/one-day-tour.css` | Satu stylesheet keluarga untuk master dan seluruh halaman turunan; tidak dimiliki oleh halaman produk tertentu. |
 | Review Bedugul | `assets/js/pages/bedugul-reviews.js` | Integrasi khusus Bedugul saat ini; jangan disalin mentah ke halaman tur lain. |
 | Data/live rendering Bedugul | `assets/js/pages/bedugul-live.js` | Integrasi khusus Bedugul saat ini; pemakaian ulang harus melalui kontrak data/adapter, bukan salin-tempel. |
 | Bahasa dan mata uang | `assets/js/locale.js` | Tetap mengikuti mekanisme bersama yang sudah ada. |
@@ -102,7 +102,7 @@ Jangan menandai template sebagai standar final/approved sampai desain hero, stru
 
 ## Koreksi kesamaan layout — 1 Januari 2027
 
-Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class layout, urutan section, wrapper, dan komponen responsif dari `bedugul-tour.html`. Yang diganti hanya konten spesifik produk menjadi placeholder, bukan struktur atau layout. Struktur hero (termasuk background dan CTA), panel informasi itinerary, kartu destinasi, paket, why/FAQ, carousel ulasan, CTA penutup, lima kartu terkait, dan editorial harus tetap mengikuti master. Script khusus halaman Bedugul tidak dimuat pada template.
+Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class layout, urutan section, wrapper, dan komponen responsif yang ditetapkan oleh `one-day-tour-template.html`. Yang diganti hanya konten spesifik produk menjadi placeholder, bukan struktur atau layout. Struktur hero (termasuk background dan CTA), panel informasi itinerary, kartu destinasi, paket, why/FAQ, carousel ulasan, CTA penutup, lima kartu terkait, dan editorial harus tetap mengikuti master. Script khusus halaman produk tidak dimuat pada master.
 
 
 ## 1 Januari 2027 — mengubah One Day Tour Template menjadi demo visual terisi
@@ -118,7 +118,7 @@ Halaman `one-day-tour-template.html` wajib mempertahankan struktur DOM, class la
 ## 1 Januari 2027 — kartu destinasi One Day Tour menjadi enam
 - [x] Section destinasi pada `one-day-tour-template.html` kini menampilkan enam kartu contoh dalam grid responsif.
 - [x] Judul section diperjelas menjadi “Tempat yang dikunjungi di Ubud”; nama destinasi dan deskripsi tetap data dummy/Lorem Ipsum untuk pratinjau visual.
-- [x] Struktur section dan kelas kartu master dipertahankan; `bedugul-tour.html` tidak diubah.
+- [x] Struktur section dan kelas kartu mengikuti `one-day-tour-template.html`; halaman Bedugul adalah turunan dan tidak menjadi acuan.
 - [ ] Menunggu validasi dan deployment GitHub Pages.
 
 
@@ -211,7 +211,7 @@ Batas berikut menjadi standar penulisan saat mengisi template. Tujuannya menjaga
 
 - Halaman baru: `bali-lovina-tour.html`, dibuat dari salinan struktur `one-day-tour-template.html` dan mempertahankan 12 penanda section master.
 - Lima destinasi sesuai brief: Pantai Lovina, Air Terjun Banyumala, Wanagiri Hidden Hills, Handara Gate, dan Ulun Danu Beratan Temple.
-- Memakai stylesheet dan dependensi master yang sama: `bedugul-tour.css`, `one-day-tour-master.css`, `global-shell.css`, `locale.js`, dan `global-shell.js`.
+- Memakai stylesheet dan dependensi master yang sama: `one-day-tour.css`, `one-day-tour-master.css`, `global-shell.css`, `locale.js`, dan `global-shell.js`.
 - Konten itinerary, foto ilustrasi, dan harga diisi sebagai draft awal. Harga diberi penanda ilustrasi dan bukan penawaran final; review tidak direkayasa dan ditandai belum tersedia.
 - CTA hanya menuju anchor paket/itinerary, bukan alur booking aktif.
 - Kartu Lovina pada `full-day-tour-bali.html` kini membuka halaman detail baru; URL ditambahkan ke `sitemap.xml`.
