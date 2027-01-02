@@ -2242,3 +2242,10 @@ Audit kelas komponen struktural dilakukan pada seluruh 10 data turunan dan 11 se
 Audit master dan seluruh 10 halaman turunan dilakukan satu per satu. Enam stylesheet pada masing-masing halaman sama persis dengan master: `navigation.css`, `pages/one-day-tour.css`, `global-shell.css`, Font Awesome, Inter, dan Manrope. Tidak ditemukan href CSS yang hilang atau berbeda. `one-day-tour-master.css` bukan lagi file terpisah karena seluruh aturan visualnya sudah dikonsolidasikan ke `one-day-tour.css` pada commit `648950e7`.
 
 Workflow terbaru sebelumnya gagal di smoke sinkronisasi, bukan karena stylesheet. Dua regex untuk `bedugul-live.js` dan `bedugul-reviews.js` memiliki escape titik berlebih; koreksi dibuat pada commit `b353ab1`. Audit juga membedakan file HTML turunan yang tersimpan di branch (sebagian masih memiliki markup/script lama) dari artefak Pages yang dirender ulang oleh builder sebelum upload. Tidak ada desain atau CSS yang diubah. Status final menunggu workflow pascakoreksi.
+
+
+## 3 Januari 2027 — rebuild dan publikasi 10 halaman One Day Tour
+
+Builder menjalankan render satu per satu untuk sepuluh halaman detail menggunakan DOM `one-day-tour-template.html` dan konten JSON masing-masing. Breadcrumb, urutan dan wrapper 11 section, CSS keluarga, serta script interaksi master dipakai bersama. Integrasi CMS Bedugul yang sudah ada tetap dipertahankan sebagai adapter tambahan untuk data dinamis.
+
+Workflow `.github/workflows/deploy-pages.yml` kini menyimpan hasil render 10 file HTML ke branch setelah smoke sinkronisasi lulus. Dengan demikian, file turunan di repository ikut diperbarui, tidak hanya artefak sementara GitHub Pages. Build, sinkronisasi halaman, master smoke, katalog smoke, atomic publication smoke, dan deployment GitHub Pages run **53326719946** seluruhnya berhasil.
