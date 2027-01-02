@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const dataDir = 'data/one-day-tours';
 const masterHtml = fs.readFileSync('one-day-tour-template.html', 'utf8');
-const masterMain = masterHtml.match(/<main\\b[\\s\\S]*?<\\/main>/i)?.[0];
+const masterMain = masterHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
 if (!masterMain) throw new Error('One Day Tour master <main> is missing.');
 
 const sectionIds = [
@@ -17,11 +17,11 @@ function sectionBounds(html, id) {
   const match = opening.exec(html);
   if (!match) throw new Error('Master section missing: ' + id);
   const openEnd = match.index + match[0].length;
-  const tokens = /<\\/?section\\b[^>]*>/gi;
+  const tokens = /<\/?section\b[^>]*>/gi;
   tokens.lastIndex = match.index;
   let depth = 0, token;
   while ((token = tokens.exec(html))) {
-    if (/^<\\//.test(token[0])) depth--;
+    if (/^<\//.test(token[0])) depth--;
     else depth++;
     if (depth === 0) return { start: openEnd, end: token.index };
   }
@@ -34,9 +34,8 @@ function replaceSection(html, id, content) {
 }
 
 function masterSvg(className) {
-  const anchor = new RegExp('<a class="[^"]*' + className + '[^"]*"[^>]*>[\\s\\S]*?<\\/a>', 'i');
-  const match = masterMain.match(anchor)?.[0];
-  const svg = match?.match(/<svg\\b[\\s\\S]*?<\\/svg>/i)?.[0];
+  const anchor = masterMain.match(new RegExp('<a class="[^"]*' + className + '[^"]*"[^>]*>[\\s\\S]*?<\\/a>', 'i'))?.[0];
+  const svg = anchor?.match(/<svg\b[\s\S]*?<\/svg>/i)?.[0];
   if (!svg) throw new Error('Master CTA SVG missing: ' + className);
   return svg;
 }
@@ -53,21 +52,21 @@ function normalizeSectionContent(id, source) {
     ]) {
       const re = new RegExp('(<a\\b(?=[^>]*\\bclass="[^"]*' + className + '[^"]*")[^>]*>)([\\s\\S]*?)(<\\/a>)', 'i');
       content = content.replace(re, (all, open, inside, close) =>
-        open + (/<svg\\b/i.test(inside) ? inside : inside.trimEnd() + ' ' + svg) + close
+        open + (/<svg\b/i.test(inside) ? inside : inside.trimEnd() + ' ' + svg) + close
       );
     }
     content = content.replace(
-      /(<span class="one-day-tour-hero-photo-credit">[\\s\\S]*?)\\bPexels\\b(?![^<]*<\\/a>)([\\s\\S]*?<\\/span>)/i,
+      /(<span class="one-day-tour-hero-photo-credit">[\s\S]*?)\bPexels\b(?![^<]*<\/a>)([\s\S]*?<\/span>)/i,
       (all, before, after) => before + '<a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a>' + after
     );
   }
 
   if (id === 'tour-itinerary') {
-    const noteMatch = content.match(/<p class="tour-itinerary-note"[^>]*>[\\s\\S]*?<\\/p>\\s*$/i);
+    const noteMatch = content.match(/<p class="tour-itinerary-note"[^>]*>[\s\S]*?<\/p>\s*$/i);
     if (noteMatch) {
       const note = noteMatch[0].trim();
       const withoutOuterNote = content.slice(0, noteMatch.index) + content.slice(noteMatch.index + noteMatch[0].length);
-      const timelineEnd = /<\\/div>\\s*<article class="tour-info-panel"/i;
+      const timelineEnd = /<\/div>\s*<article class="tour-info-panel"/i;
       if (timelineEnd.test(withoutOuterNote)) {
         content = withoutOuterNote.replace(timelineEnd, note + '</div><article class="tour-info-panel"');
       }
@@ -78,7 +77,7 @@ function normalizeSectionContent(id, source) {
 
 const files = fs.readdirSync(dataDir).filter(file => file.endsWith('.json')).sort();
 if (!files.length) throw new Error('No One Day Tour data files found.');
-const masterOrder = [...masterMain.matchAll(/<section\\b[^>]*data-template-section="([^"]+)"/g)].map(match => match[1]);
+const masterOrder = [...masterMain.matchAll(/<section\b[^>]*data-template-section="([^"]+)"/g)].map(match => match[1]);
 const generated = [];
 
 for (const file of files) {
@@ -92,11 +91,9 @@ for (const file of files) {
   }
 
   let main = masterMain;
-  for (const id of sectionIds) {
-    main = replaceSection(main, id, normalizeSectionContent(id, data.sections[id]));
-  }
+  for (const id of sectionIds) main = replaceSection(main, id, normalizeSectionContent(id, data.sections[id]));
 
-  const outputOrder = [...main.matchAll(/<section\\b[^>]*data-template-section="([^"]+)"/g)].map(match => match[1]);
+  const outputOrder = [...main.matchAll(/<section\b[^>]*data-template-section="([^"]+)"/g)].map(match => match[1]);
   if (JSON.stringify(masterOrder) !== JSON.stringify(outputOrder)) {
     throw new Error('Section order changed while assembling ' + data.source_page);
   }
