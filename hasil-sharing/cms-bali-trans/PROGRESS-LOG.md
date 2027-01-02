@@ -1922,3 +1922,13 @@ Tidak ada kode, database, harga, vendor, inventori, produk live atau transaksi y
 - Master dipindahkan menjadi `bali-day-tours-template.html`; generator menghasilkan katalog baru dan halaman redirect lama.
 - Shared navigation, homepage, private-tour links, sitemap, inventaris, dan smoke tests disinkronkan. Data sembilan produk dan empat grup kategori tidak berubah.
 - Status deployment dan verifikasi live belum ditandai selesai pada saat pencatatan ini.
+
+
+### Hasil verifikasi perubahan katalog Bali Day Tours — 2 Januari 2027
+
+- GitHub Pages deployment run `53260202377` SUCCESS pada commit `fd2928fe1b7f4d619f47918fd3fed994b6ae74f9`; log deployment melaporkan Pages deployment berhasil.
+- Build halaman tur turunan dari master dan build katalog Bali Day Tours lulus.
+- Katalog smoke test lulus: sembilan halaman produk, tautan detail sesuai data, empat kategori tetap konsisten, SEO title dan URL kanonis baru, editorial minimum 250 kata, serta redirect URL lama.
+- Browser smoke katalog lulus pada viewport 320, 390, 768, dan 1280 px; pencarian Handara dan reset pencarian lulus.
+- SEO Monitor run `53260202360` SUCCESS.
+- Validasi repository run `53260202282` FAILURE hanya pada tes terpisah `Run rental master shell and desktop sticky layout tests` dengan assertion `desktop: live date strip remains visible on desktop only`. Build dan seluruh tes katalog yang relevan lulus sebelumnya; kegagalan tersebut bukan berasal dari perubahan katalog.
