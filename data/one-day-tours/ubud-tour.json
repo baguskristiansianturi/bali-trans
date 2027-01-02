@@ -1,0 +1,548 @@
+{
+  "schema_version": 3,
+  "source_page": "ubud-tour.html",
+  "seo": {
+    "language": "id",
+    "title": "Ubud Tour Bali | Private Ubud Cultural & Nature Day Trip - Bali Trans",
+    "description": "Jelajahi kawasan Ubud dalam perjalanan privat sehari: sawah terasering Tegallalang, pasar seni, istana kerajaan, dan suasana budaya Bali.",
+    "canonical": "https://baguskristiansianturi.github.io/bali-trans/ubud-tour.html",
+    "robots": "index,follow",
+    "themeColor": "#ffffff",
+    "og": {
+      "type": "website",
+      "locale": "id_ID",
+      "url": "https://baguskristiansianturi.github.io/bali-trans/ubud-tour.html",
+      "title": "Ubud Tour Bali | Bali Trans",
+      "description": "Jelajahi kawasan Ubud dalam perjalanan privat sehari: sawah terasering Tegallalang, pasar seni, istana kerajaan, dan suasana budaya Bali.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ulun_Danu_Beratan_Temple.jpg/960px-Ulun_Danu_Beratan_Temple.jpg",
+      "imageAlt": ""
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Ubud Tour Bali | Bali Trans",
+      "description": "Jelajahi kawasan Ubud dalam perjalanan privat sehari: sawah terasering Tegallalang, pasar seni, istana kerajaan, dan suasana budaya Bali.",
+      "image": ""
+    },
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": "Ubud Tour",
+        "description": "Private day tour exploring Ubud's cultural landmarks, traditional art market, and surrounding rice terrace landscape in Bali.",
+        "itinerary": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Tegalalang Rice Terrace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Ubud Art Market"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ubud Royal Palace"
+            }
+          ]
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Bali Trans"
+        }
+      }
+    ]
+  },
+  "catalog": {
+    "group": "normal",
+    "groupLabel": "Normal Trip",
+    "region": "central",
+    "regionLabel": "Bali Tengah · Ubud",
+    "location": "Ubud",
+    "title": "Ubud Tour",
+    "description": "Jelajahi sawah terasering, pasar seni, dan landmark budaya Ubud dalam perjalanan privat satu hari.",
+    "alt": "Lanskap sawah terasering dan kawasan budaya Ubud",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+    "imageAlt": "Terasering sawah hijau di Tegalalang, Ubud, Bali"
+  },
+  "content": {
+    "hero": {
+      "background": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+        "alt": "Sawah terasering hijau di Tegallalang, Ubud"
+      },
+      "breadcrumb": {
+        "home": {
+          "label": "Beranda",
+          "href": "./index.html"
+        },
+        "catalog": {
+          "label": "Bali Day Tours",
+          "href": "./bali-day-tours.html"
+        },
+        "current": "Ubud Tour"
+      },
+      "eyebrow": "CULTURE & NATURE · BALI",
+      "title": "Ubud Tour",
+      "description": "Ubud Cultural & Nature Escape",
+      "ctas": {
+        "booking": {
+          "href": "#tour-pricing",
+          "label": "Lihat pilihan paket"
+        },
+        "itinerary": {
+          "href": "#tour-itinerary-title",
+          "label": "Lihat itinerary"
+        }
+      },
+      "photoCredit": {
+        "text": "Foto: Yessykharisma · Wikimedia Commons · CC BY-SA 4.0",
+        "linkLabel": "",
+        "href": null
+      }
+    },
+    "highlights": [
+      {
+        "title": "Tegallalang Rice Terrace",
+        "description": "Nikmati panorama sawah berundak dan lanskap hijau khas kawasan Ubud."
+      },
+      {
+        "title": "Seni dan kerajinan lokal",
+        "description": "Jelajahi pasar seni dengan pilihan kerajinan dan suvenir khas Bali."
+      },
+      {
+        "title": "Warisan budaya Ubud",
+        "description": "Kunjungi kompleks istana kerajaan dan amati arsitektur tradisional Bali."
+      },
+      {
+        "title": "Perjalanan privat",
+        "description": "Rute perjalanan darat menyesuaikan area penjemputan dan kebutuhan rombongan."
+      }
+    ],
+    "overview": {
+      "eyebrow": "PENGANTAR PERJALANAN",
+      "title": "Menyusuri Alam, Seni, dan Budaya Ubud",
+      "paragraphs": [
+        "Ubud dikenal dengan perpaduan lanskap pedesaan, seni, dan tradisi Bali. Perjalanan privat ini mengajak Anda menikmati kawasan sawah terasering Tegallalang, melihat kerajinan lokal di pasar seni, serta mengenal arsitektur tradisional di pusat Ubud.",
+        "Susunan kunjungan dapat disesuaikan dengan area hotel, minat perjalanan, dan kondisi lalu lintas. Anda memiliki waktu untuk menikmati setiap persinggahan tanpa harus mengikuti rombongan tur gabungan."
+      ],
+      "image": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+        "alt": "Arsitektur tradisional Puri Saren Agung atau Ubud Royal Palace"
+      }
+    },
+    "destinations": {
+      "eyebrow": "3 DESTINASI UTAMA",
+      "title": "Tempat yang akan dikunjungi di Ubud",
+      "description": "Tiga persinggahan pilihan untuk mengenal lanskap, seni, dan warisan budaya Ubud.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Terasering sawah hijau di Tegalalang, Ubud, Bali"
+          },
+          "category": "SAWAH TERASERING",
+          "title": "Tegalalang Rice Terrace",
+          "description": "Nikmati hamparan sawah berundak dan lanskap hijau khas kawasan utara Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Suasana pasar lokal di depan Ubud Palace, Bali"
+          },
+          "category": "PASAR SENI",
+          "title": "Ubud Art Market",
+          "description": "Jelajahi kios kerajinan, suvenir, dan karya lokal di pusat seni Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Gerbang berukir dan bangunan tradisional Ubud Royal Palace"
+          },
+          "category": "ISTANA",
+          "title": "Ubud Royal Palace",
+          "description": "Lihat detail arsitektur Bali pada kompleks istana keluarga kerajaan Ubud."
+        }
+      ]
+    },
+    "itinerary": {
+      "eyebrow": "RANGKAIAN PERJALANAN",
+      "title": "Itinerary Ubud Tour",
+      "description": "Jadwal ilustratif perjalanan privat satu hari. Waktu dapat disesuaikan dengan lokasi hotel, lalu lintas, dan durasi kunjungan.",
+      "items": [
+        {
+          "time": "08.00",
+          "title": "Penjemputan di hotel",
+          "description": "Mulai perjalanan privat menuju kawasan Ubud dari area hotel Anda."
+        },
+        {
+          "time": "09.30",
+          "title": "Tegallalang Rice Terrace",
+          "description": "Nikmati panorama sawah berundak dan lanskap pedesaan Ubud."
+        },
+        {
+          "time": "11.30",
+          "title": "Waktu makan dan istirahat",
+          "description": "Beristirahat dan menikmati makan siang sesuai pilihan rombongan."
+        },
+        {
+          "time": "13.00",
+          "title": "Ubud Art Market",
+          "description": "Jelajahi kios kerajinan, suvenir, dan karya lokal di pusat seni Ubud."
+        },
+        {
+          "time": "14.30",
+          "title": "Ubud Royal Palace",
+          "description": "Kunjungi kompleks istana dan amati detail arsitektur tradisional Bali."
+        },
+        {
+          "time": "15.30",
+          "title": "Kembali ke hotel",
+          "description": "Waktu tiba bergantung pada area hotel dan kondisi lalu lintas."
+        }
+      ],
+      "notes": [
+        "Urutan kunjungan dapat disesuaikan dengan titik penjemputan, minat rombongan, dan kondisi perjalanan.",
+        "Tiket masuk, aktivitas tambahan, makan, dan pengeluaran pribadi mengikuti paket yang dikonfirmasi."
+      ],
+      "info": {
+        "eyebrow": "SEBELUM BERANGKAT",
+        "title": "Informasi perjalanan",
+        "rows": [
+          {
+            "title": "Waktu mulai",
+            "description": "Penjemputan dapat diatur sejak pagi sesuai area hotel."
+          },
+          {
+            "title": "Area penjemputan",
+            "description": "Lokasi hotel dikonfirmasi sebelum perjalanan."
+          },
+          {
+            "title": "Durasi kunjungan",
+            "description": "Waktu di setiap tempat menyesuaikan minat rombongan dan kondisi operasional."
+          },
+          {
+            "title": "Tiket masuk dan makan",
+            "description": "Rincian biaya mengikuti paket yang dipilih dan konfirmasi akhir."
+          }
+        ]
+      }
+    },
+    "packages": {
+      "eyebrow": "PENAWARAN",
+      "title": "Pilihan Paket Perjalanan",
+      "explainer": {
+        "tag": "PILIHAN PAKET",
+        "title": "Sesuaikan dengan kebutuhan",
+        "paragraphs": [
+          {
+            "emphasis": "Paket Reguler",
+            "text": "menggunakan perhitungan harga per mobil untuk perjalanan privat. Tiket masuk dan makan dapat dibayar terpisah."
+          },
+          {
+            "emphasis": "Paket All Inclusive",
+            "text": "dapat dirinci per orang dengan fasilitas tiket masuk dan makan sesuai penawaran yang dikonfirmasi."
+          }
+        ],
+        "hint": "Belum ada nominal harga yang ditetapkan pada halaman ini. Hubungi tim Bali Trans untuk mendapatkan penawaran sesuai kebutuhan perjalanan."
+      },
+      "cards": [
+        {
+          "tag": "PAKET 01",
+          "title": "Paket Reguler",
+          "description": "Transportasi privat untuk menjelajahi tiga persinggahan pilihan di Ubud.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ mobil"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Kendaraan privat",
+                  "included": true
+                },
+                {
+                  "label": "Pengemudi",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Tiket masuk destinasi",
+                  "included": false
+                },
+                {
+                  "label": "Makan dan pengeluaran pribadi",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini"
+          }
+        },
+        {
+          "tag": "PAKET 02",
+          "title": "Paket All Inclusive",
+          "description": "Opsi perjalanan dengan rincian fasilitas dalam satu penawaran.",
+          "price": {
+            "prefix": "Harga",
+            "amount": "Konfirmasi",
+            "unit": "/ orang"
+          },
+          "groups": [
+            {
+              "title": "Termasuk",
+              "items": [
+                {
+                  "label": "Transportasi privat",
+                  "included": true
+                },
+                {
+                  "label": "Tiket masuk sesuai penawaran",
+                  "included": true
+                },
+                {
+                  "label": "Makan sesuai penawaran",
+                  "included": true
+                }
+              ]
+            },
+            {
+              "title": "Tidak termasuk",
+              "items": [
+                {
+                  "label": "Pengeluaran pribadi di luar fasilitas",
+                  "included": false
+                }
+              ]
+            }
+          ],
+          "cta": {
+            "href": "./index.html?page=contact",
+            "label": "Tanya paket ini"
+          }
+        }
+      ]
+    },
+    "whyChoose": {
+      "eyebrow": "NILAI PERJALANAN",
+      "title": "Mengapa Memilih Ubud Tour?",
+      "intro": "Nikmati perpaduan lanskap pedesaan, seni, dan warisan budaya Bali dalam perjalanan privat di kawasan Ubud.",
+      "reasons": [
+        {
+          "number": "01",
+          "title": "Tiga persinggahan pilihan",
+          "description": "Rute mencakup sawah terasering, pasar seni, dan istana kerajaan Ubud."
+        },
+        {
+          "number": "02",
+          "title": "Nuansa alam dan budaya",
+          "description": "Satu perjalanan menghadirkan lanskap hijau sekaligus kehidupan seni dan tradisi lokal."
+        },
+        {
+          "number": "03",
+          "title": "Perjalanan privat",
+          "description": "Jelajahi Ubud bersama rombongan Anda tanpa digabung peserta lain."
+        },
+        {
+          "number": "04",
+          "title": "Pilihan paket fleksibel",
+          "description": "Pilih transportasi reguler atau minta rincian fasilitas dalam penawaran."
+        },
+        {
+          "number": "05",
+          "title": "Rute dapat disesuaikan",
+          "description": "Urutan kunjungan menyesuaikan lokasi hotel, lalu lintas, dan minat perjalanan."
+        }
+      ],
+      "faq": {
+        "eyebrow": "FAQ · ONE DAY TOUR",
+        "title": "Pertanyaan yang sering diajukan",
+        "intro": "Informasi singkat sebelum merencanakan perjalanan.",
+        "items": [
+          {
+            "question": "Destinasi apa saja yang dikunjungi?",
+            "answer": "Rute utama mencakup Tegallalang Rice Terrace, Ubud Art Market, dan Ubud Royal Palace."
+          },
+          {
+            "question": "Apakah penjemputan dari hotel tersedia?",
+            "answer": "Penjemputan privat dapat diatur. Area hotel dan waktu jemput dikonfirmasi sebelum perjalanan."
+          },
+          {
+            "question": "Apakah perjalanan ini cocok untuk keluarga?",
+            "answer": "Rute dapat disesuaikan dengan kebutuhan rombongan. Sampaikan jumlah peserta dan kebutuhan khusus saat meminta penawaran."
+          },
+          {
+            "question": "Apakah tiket masuk dan makan sudah termasuk?",
+            "answer": "Pada Paket Reguler, tiket masuk dan makan dibayar terpisah. Pada paket dengan fasilitas tambahan, cakupan mengikuti rincian penawaran."
+          },
+          {
+            "question": "Apakah urutan destinasi dapat diubah?",
+            "answer": "Urutan kunjungan dapat disesuaikan dengan lokasi penjemputan, minat rombongan, dan kondisi perjalanan."
+          },
+          {
+            "question": "Bagaimana cara mengetahui harga dan ketersediaan?",
+            "answer": "Hubungi tim Bali Trans dengan tanggal perjalanan, jumlah peserta, dan area hotel untuk mendapatkan konfirmasi."
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "eyebrow": "CERITA PERJALANAN",
+      "title": "Customer Review Preview",
+      "description": "",
+      "ariaLabel": "Carousel contoh ulasan pelanggan",
+      "items": [
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Komponen ini menampilkan contoh susunan ulasan pelanggan.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Konten ulasan asli dapat ditampilkan setelah tersedia dan diverifikasi.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        },
+        {
+          "avatarText": "BT",
+          "name": "Contoh Ulasan",
+          "location": "Data ilustrasi",
+          "stars": "★★★★★",
+          "starsLabel": "Rating contoh",
+          "quote": "“Bagian ini mempertahankan desain carousel dari template master.”",
+          "package": "Demo · Bukan ulasan pelanggan asli",
+          "demo": true
+        }
+      ],
+      "previewNote": "Semua kartu di atas hanya data demo, bukan testimoni atau rating aktual."
+    },
+    "closing": {
+      "eyebrow": "MULAI RENCANAKAN PERJALANAN",
+      "title": "Siap Menjelajahi Ubud?",
+      "description": "Sampaikan tanggal perjalanan, jumlah peserta, dan area hotel untuk mendapatkan penawaran Ubud Tour yang sesuai.",
+      "cta": {
+        "href": "./index.html?page=contact",
+        "label": "Tanyakan Perjalanan"
+      }
+    },
+    "related": {
+      "eyebrow": "JELAJAHI LEBIH LANJUT",
+      "title": "Pilihan One Day Tour lainnya",
+      "description": "Pilih perjalanan satu hari dengan rute Ubud dan kawasan lain di Bali.",
+      "cards": [
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Terasering sawah Tegalalang di Ubud"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Full Day Ubud Tour",
+          "description": "Jelajahi kawasan Ubud melalui pilihan destinasi alam, seni, dan budaya."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "NORMAL TRIP",
+          "title": "Ubud and Kintamani Tour",
+          "description": "Padukan suasana Ubud dengan panorama pegunungan dan kawasan Kintamani."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/TanahLot.jpg/1280px-TanahLot.jpg",
+            "alt": "Pura Tanah Lot di tepi laut Bali"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Tanah Lot Tour",
+          "description": "Rangkai pengalaman budaya Ubud dengan panorama pesisir Tanah Lot."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Uluwatu Tour",
+          "description": "Gabungkan kawasan seni dan budaya Ubud dengan pesisir selatan Uluwatu."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Ubud Art Market"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Nusa dua & Ubud Tour",
+          "description": "Padukan kawasan Nusa Dua dengan pilihan destinasi seni dan budaya Ubud."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tegalalang_Rice_Terraces.jpg/960px-Tegalalang_Rice_Terraces.jpg",
+            "alt": "Lanskap hijau di kawasan Ubud"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Besakih Tour",
+          "description": "Jelajahi pusat budaya Ubud dan kawasan Pura Besakih di Bali Timur."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_market_%2816435596274%29.jpg/960px-Ubud_market_%2816435596274%29.jpg",
+            "alt": "Ubud Art Market"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Canggu Tour",
+          "description": "Kombinasikan pengalaman Ubud dengan suasana pesisir dan gaya hidup Canggu."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ubud_Palace_%2816872334519%29.jpg/960px-Ubud_Palace_%2816872334519%29.jpg",
+            "alt": "Ubud Royal Palace"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud And Seminyak Tour",
+          "description": "Padukan daya tarik budaya Ubud dengan kawasan pesisir Seminyak."
+        },
+        {
+          "image": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Desa_Wisata_Panglipuran.jpg/960px-Desa_Wisata_Panglipuran.jpg",
+            "alt": "Jalan utama dengan rumah tradisional di Desa Penglipuran, Bangli"
+          },
+          "category": "LONG TRIP · COMBINATION TRIP",
+          "title": "Ubud and Penglipuran Village Tour",
+          "description": "Padukan pesona seni dan budaya Ubud dengan suasana desa adat Penglipuran di Bangli."
+        }
+      ]
+    },
+    "editorial": {
+      "title": "Mengenal Ubud Tour",
+      "paragraphs": [
+        "Ubud Tour menghadirkan perjalanan privat untuk mengenal salah satu kawasan budaya Bali. Lanskap sawah terasering Tegallalang menjadi pembuka perjalanan sebelum Anda menuju pusat Ubud.",
+        "Di pusat kawasan, Ubud Art Market menawarkan suasana pasar kerajinan lokal, sementara Ubud Royal Palace memperlihatkan detail arsitektur tradisional Bali. Ketiga persinggahan tersebut memberi gambaran beragam tentang alam, seni, dan warisan budaya Ubud.",
+        "Waktu penjemputan, urutan kunjungan, fasilitas paket, serta harga akhir dikonfirmasi berdasarkan area hotel, tanggal perjalanan, jumlah peserta, dan kondisi operasional."
+      ]
+    }
+  },
+  "integrations": []
+}
